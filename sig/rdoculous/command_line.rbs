@@ -1,0 +1,35 @@
+module RDoculous
+  # The rdoculous command, as rdoculous.usage.kdl specifies it.
+  class CommandLine
+    @out: IO
+    @err: IO
+    @folder: String
+
+    # The command run in +folder+, writing its output on +out+ and its
+    # messages on +err+.
+    def initialize: (out: IO, err: IO, folder: String) -> void
+
+    # Runs the command with +arguments+, and returns its exit status: 0 when
+    # it did what it was asked, 1 when a build failed, and 2 for a mistake in
+    # the command line.
+    def run: (Array[String] arguments) -> Integer
+
+    private
+
+    # Prints the help of the command that +arguments+ start with, or of
+    # rdoculous.
+    def help: (Array[String] arguments) -> Integer
+
+    # Does what +request+ asks for.
+    def act: (Request request) -> Integer
+
+    # Builds the site into +output+.
+    def build: (String output) -> Integer
+
+    # Prints +text+ as output, and returns 0.
+    def say: (String text) -> Integer
+
+    # Prints the short help as a message, and returns 2.
+    def usage: () -> Integer
+  end
+end

@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `rdoculous build`, which builds the docs site of the Ruby project in the current git repository into `tmp/site`, or the folder given with `--output`: `trunk/` from the checkout, one `vMAJOR.MINOR/` for each released minor version from its newest patch tag, and an `index.html` that links to each.
+- `rdoculous --help` and `rdoculous --version`.
+- Every page's title holds the project's name and the page's version.
+- A project's settings file, `.config/rdoculous/config.kdl`, read from the checkout for every version. Each release comes with its KDL Schema, `rdoculous.schema.kdl`, and a build stops, printing the line of each fault, when the file doesn't match it.
+- The `name` setting gives the project's name for every page's title and the site's index, in place of the name of the repository's folder.
+- The `check-links` setting makes a build fail, printing each page and link, when a link between the site's pages, or to a heading on one, leads nowhere; the output folder stays as it was.
+- A link in a project's Markdown to its README reaches the site's main page.
+- A link in a project's Markdown to a Ruby file in `lib/` or an RBS file in `sig/` reaches the reference page of the class or module whose name matches the file's path, such as `Shop/Cart.html` for `lib/shop/cart.rb`, or else of the module whose name matches its folder.
+- A Markdown image keeps its whole alt text, as plain text, and none of it shows as text after the image.
+- Markdown inside a `<details>` block, or inside another HTML block, renders as GitHub renders it, and a heading's anchor keeps its underscores.
+- A version switcher on every page lists trunk and every released version, marks the latest release, and shows the version the page is part of; the site's `index.html` marks the latest release too.
+- The sidebar lists a project's pages by their first heading, nested in the folders that hold them.
+- Each Ruby and Markdown file in `examples/` has a page. A Ruby example's page shows its leading comment, then its source, and its classes stay out of the reference, as do those of the signatures in `sig/examples/`. The sidebar lists the examples by folder, and the search finds each by its path.
+- A build stops, and prints the page and the path, when the path in an `:include:` directive leads out of the version's files, so a build never publishes another file of the computer that builds it.
+- Each Markdown file at a project's root, such as `CHANGELOG.md`, has a page, such as `CHANGELOG_md.html`, and the main page is also at the path of its file's page, such as `README_md.html`.
+- `examples/` and each folder in it have an index page, `index.html`, which links to each page in the folder and to the index page of each folder in it.
+- A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
+- A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.

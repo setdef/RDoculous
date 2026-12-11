@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class HtmlPageTest < Minitest::Test
+  def test_lists_the_href_of_each_link = assert_equal %w[a.html b.html#c], page(%(<p><a href="a.html">A</a> <a class="x" href="b.html#c">B</a></p>)).hrefs
+
+  def test_reads_an_href_in_single_quotes_or_none_in_any_case = assert_equal %w[a.html b.html], page(%(<A HREF='a.html'>A</A><a href=b.html>B</a>)).hrefs
+
+  def test_decodes_the_characters_html_escapes_in_an_href = assert_equal ["a.html?x=1&y=2"], page(%(<a href="a.html?x=1&amp;y=2">A</a>)).hrefs
+
+  def test_leaves_out_a_link_without_an_href_and_the_href_of_another_tag = assert_empty page(%(<a id="x">X</a><link href="style.css"><area href="map.html">)).hrefs
+
+  def test_reads_a_tag_whose_attribute_holds_a_greater_than_sign = assert_equal %w[a.html], page(%(<a title="1 > 0" href="a.html">A</a>)).hrefs
+
+  def test_leaves_out_links_in_comments_scripts_and_style_sheets = assert_empty page(<<~HTML).hrefs
+    <!-- <a href="old.html">Old</a> -->
+    <script>let link = '<a href="x.html">';</script>
+    <STYLE>a::after { content: '<a href="y.html">' }</STYLE>
+  HTML
+
+  def test_lists_each_id_and_the_name_of_each_link_as_anchors = assert_equal %w[top install old], page(%(<h1 id="top">T</h1><h2 id='install'>I</h2><a name="old"></a><input name="query">)).anchors.to_a
+
+  def test_reads_a_page_from_a_folder = Dir.mktmpdir do |folder|
+    FileUtils.mkdir_p(File.join(folder, "doc"))
+    File.write(File.join(folder, "doc/a.html"), %(<a href="b.html">B</a>))
+
+    assert_equal ["doc/a.html", %w[b.html]], RDoculous::HtmlPage.read(folder, "doc/a.html").then { [it.path, it.hrefs] }
+  end
+
+  private def page(html) = RDoculous::HtmlPage.new(path: "a.html", html:)
+end

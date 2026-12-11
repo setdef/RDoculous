@@ -1,0 +1,28 @@
+module RDoculous
+  # The comment that leads a Ruby example, which its page shows before its
+  # source: the first CommentBlock that leads and has text, once RDoc blanks
+  # the magic comments at the source's start.
+  class LeadingComment
+    @source: String
+    @path: String
+
+    # The leading comment of +source+, the Ruby of the example at +path+,
+    # relative to the root of the version's files.
+    def initialize: (String source, String path) -> void
+
+    # The comment's text, in RDoc's markup; empty when the example has no
+    # leading comment.
+    def text: () -> String
+
+    private
+
+    # The text of each block that leads, in order.
+    def texts: () -> Array[String]
+
+    # Each block of comment lines in the source, in order.
+    def blocks: () -> Array[CommentBlock]
+
+    # Each match of RubyLine::COMMENTS in the source, in order.
+    def matches: () -> Array[MatchData]
+  end
+end

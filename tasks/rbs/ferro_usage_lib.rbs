@@ -1,0 +1,18 @@
+# The types of ferro-usage_lib that sig/ names, for rbs validate alone. The
+# signatures ferro-usage_lib 0.10.3 ships declare SpecChoices#env in two files,
+# one for each way usage-lib can be built, and rbs validate refuses to load
+# them for that. Steep loads them (Steepfile), and checks every call.
+module Ferro
+  module UsageLib
+    class Spec
+    end
+
+    class SpecCommand
+    end
+
+    module Parse
+      class ParseOutput
+      end
+    end
+  end
+end

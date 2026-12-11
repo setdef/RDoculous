@@ -1,0 +1,19 @@
+module RDoculous
+  # The contents of blobs, as git cat-file --batch prints them: a line that
+  # gives each blob's size, then the blob, then a newline.
+  class Blobs
+    @scanner: StringScanner
+
+    # The blobs in +output+, what git cat-file --batch printed.
+    def initialize: (String output) -> void
+
+    # The contents of each blob, in the order git printed them.
+    def to_a: () -> Array[String]
+
+    private
+
+    # Reads the blob at the scanner's position, and moves the scanner past
+    # it.
+    def next_blob: () -> String
+  end
+end

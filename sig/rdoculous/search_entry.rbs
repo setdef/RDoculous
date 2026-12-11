@@ -1,0 +1,38 @@
+module RDoculous
+  # A file that RDoc parsed, as the site's search finds it when it's an
+  # example: by its path, such as examples/cart/app.rb, which holds the name
+  # of each folder it's in, so a search for a folder's name finds each
+  # example in the folder.
+  class SearchEntry < Data
+    # The type that the search shows beside each example: example.
+    TYPE: String
+
+    # The entry of each example among +files+, as Aliki's search reads it.
+    def self.examples: (Array[RDoc::TopLevel] files) -> Array[Hash[Symbol, String]]
+
+    # An entry for each of +files+.
+    def self.of: (Array[RDoc::TopLevel] files) -> Array[SearchEntry]
+
+    # The file.
+    attr_reader file: RDoc::TopLevel
+
+    # The entry of +file+.
+    def self.new: (RDoc::TopLevel file) -> instance
+
+    # The entry of +file+.
+    def initialize: (RDoc::TopLevel file) -> void
+
+    # Whether the file is an example.
+    def example?: () -> bool
+
+    # The entry as Aliki's search reads it: the file's path as its name and
+    # its full name, its type, the path of its page, and the start of its
+    # text, as HTML.
+    def to_index: () -> Hash[Symbol, String]
+
+    private
+
+    # The file's path, relative to the root of the version's files.
+    def name: () -> String
+  end
+end

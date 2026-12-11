@@ -1,0 +1,38 @@
+module RDoculous
+  # The sidebar's list of a version's pages, as one page shows it: each page
+  # by its title, and each folder nested in the folder that holds it.
+  class Contents
+    # The template of the list of one folder, which renders the list of each
+    # folder in it.
+    LIST: ERB
+
+    @root: Folder
+    @prefix: Pathname
+    @current: String?
+
+    # The list of the pages in +root+, on the page whose path to the root of
+    # the version's docs is +prefix+, and whose own path is +current+; nil,
+    # or a path no page has, marks no page.
+    def initialize: (Folder root, prefix: Pathname, current: String?) -> void
+
+    # Whether the list has no page.
+    def empty?: () -> bool
+
+    # The list as HTML: in each folder, its pages, then its folders, each as a
+    # block a reader can open and close. The page being read is marked, and
+    # each folder that holds it is open.
+    def to_s: () -> String
+
+    # The list of +folder+ as HTML, in a list of the class +kind+.
+    def list: (Folder folder, String kind) -> String
+
+    # The path to +page+ from the page being read.
+    def href: (Page page) -> String
+
+    # Whether +page+ is the page being read.
+    def current?: (Page page) -> bool
+
+    # Whether +folder+ holds the page being read.
+    def open?: (Folder folder) -> bool
+  end
+end

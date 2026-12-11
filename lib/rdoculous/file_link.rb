@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class FileLink < Data.define(:url, :page)
+    # RDoc::Markup::ToHtml#gen_url sends a link to a file of one of these
+    # kinds to the file's page.
+    PAGE = /\.(?:rb|rdoc|md)\z/i
+
+    SOURCE = %r{\A(?:lib/.+\.rb|sig/.+\.rbs)\z}
+
+    UNCOPIED = Regexp.union(Url::OUTSIDE, PAGE, SOURCE)
+
+    def file = (target unless elsewhere? || UNCOPIED.match?(target))
+
+    def source = (target if SOURCE.match?(target))
+
+    private def elsewhere? = address.elsewhere? || url.start_with?("#")
+
+    private def target = address.target
+
+    private def address = Url.new(text: url, page:)
+  end
+end

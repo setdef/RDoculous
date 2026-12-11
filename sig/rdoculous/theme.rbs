@@ -1,0 +1,97 @@
+module RDoculous
+  # What a page of RDoc's must have for the theme to find it in the sidebar.
+  interface _Linked
+    # The page's path in the version's docs.
+    def path: () -> String
+  end
+
+  # What Aliki's page template reads of the file whose page it renders.
+  interface _PageFile
+    # The page's path in the version's docs.
+    def path: () -> String
+
+    # The file's path, relative to the root.
+    def full_name: () -> String
+
+    # The name the page's title shows.
+    def page_name: () -> String
+
+    # The file's text, from which Aliki takes the page's description.
+    def comment: () -> (RDoc::Comment | String)
+
+    # The page's text, as HTML.
+    def description: () -> String
+  end
+
+  # RDoc's Aliki theme, with RDoculous' changes to the pages it renders: a
+  # version switcher right after Aliki's header, and a sidebar that lists
+  # each page by its title, nested by folder, in place of Aliki's, which lists
+  # each by its file's name. Each change renders a partial of RDoculous' own
+  # through RDoc's partials, in the order Aliki's templates render theirs, so
+  # RDoculous never changes a page that RDoc wrote. Its search finds the
+  # examples too. It renders two kinds of page that RDoc doesn't: the main
+  # page again at the path of its file's page, and an index page of each
+  # folder of examples.
+  class Theme < RDoc::Generator::Aliki
+    # The folder of RDoculous' partials and style sheet.
+    FOLDER: String
+
+    # RDoculous' style sheet, which RDoc copies into each version's docs and
+    # links from each page, after Aliki's.
+    STYLESHEET: String
+
+    # The partials that RDoculous renders for each of Aliki's that it changes,
+    # in order: Aliki's own by its name, and RDoculous' by its full path.
+    PARTIALS: Hash[String, Array[String]]
+
+    @switcher: Switcher
+    @pages: Folder?
+
+    # The switcher that each page shows.
+    attr_reader switcher: Switcher
+
+    # The theme that renders the docs that +store+ holds, as +options+ say,
+    # with +switcher+ on each page.
+    def initialize: (RDoc::Store store, RDoc::Options options, Switcher switcher) -> void
+
+    # Renders the partial named +file_name+, for the page being rendered, as
+    # PARTIALS say: Aliki's header, then the switcher; RDoculous' list of
+    # pages in place of Aliki's; any other partial as Aliki has it.
+    def render: (String file_name) -> String
+
+    # The sidebar's list of pages, on the page whose path to the root of the
+    # version's docs is +prefix+, which marks +current+ when it is one of
+    # them.
+    def contents: (Pathname prefix, _Linked? current) -> Contents
+
+    # The entries of the site's search: Aliki's, for each class, module,
+    # constant, and method, then one for each example, by its path, such as
+    # examples/cart/app.rb, of the type example.
+    def build_search_index: () -> Array[Hash[Symbol, String]]
+
+    # Renders the page of each file, as Aliki does, then two kinds of page
+    # that RDoc doesn't render by itself: the main page again at the path of
+    # its file's page, such as README_md.html, and an index page of the
+    # examples' folder and of each folder below it.
+    def generate_file_files: () -> void
+
+    private
+
+    # The folder that holds each page of the docs but the main page, made
+    # once, in the order RDoc sorts the files, which is by path.
+    def pages: () -> Folder
+
+    # The pages that RDoc doesn't render by itself: the main page's copy,
+    # then each index of a folder of examples.
+    def added_pages: () -> Array[MainPageCopy | FolderIndex]
+
+    # A page of each Markdown and RDoc file and each example RDoc parsed.
+    def text_pages: () -> Array[Page]
+
+    # The Markdown and RDoc files and the examples RDoc parsed.
+    def text_files: () -> Array[RDoc::TopLevel]
+
+    # The examples RDoc parsed, Markdown and Ruby.
+    def examples: () -> Array[RDoc::TopLevel]
+  end
+end

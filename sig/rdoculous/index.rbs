@@ -1,0 +1,18 @@
+module RDoculous
+  # The site's index page, at its root: a list of every version, with the
+  # latest release marked, each linking to the main page of its docs.
+  class Index
+    # The page's template.
+    TEMPLATE: ERB
+
+    @name: String
+    @switcher: Switcher
+
+    # The index page of the site of the project named +name+, which lists
+    # the versions that +switcher+ does.
+    def initialize: (name: String, switcher: Switcher) -> void
+
+    # Writes the page into the folder +site+, as index.html.
+    def write: (String site) -> void
+  end
+end

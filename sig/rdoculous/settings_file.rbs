@@ -1,0 +1,36 @@
+module RDoculous
+  # The settings file of a project, .config/rdoculous/config.kdl in its
+  # repository, as the checkout holds it.
+  class SettingsFile
+    @file: String
+    @schema: Schema
+
+    # The path of the settings file in a project's repository.
+    PATH: String
+
+    # The settings file of the project whose repository's root is +root+,
+    # checked against +schema+.
+    def initialize: (String root, ?schema: Schema) -> void
+
+    # The settings the file gives, or Settings::DEFAULT when the project has
+    # no settings file. Raises Error, with the path and the line of each
+    # fault, when the file isn't KDL in UTF-8 or doesn't match the schema.
+    def settings: () -> Settings
+
+    private
+
+    # The settings that +text+, the file's text, gives. Raises Error when the
+    # text doesn't match the schema.
+    def read: (String text) -> Settings
+
+    # The KDL document +text+ is.
+    def parse: (String text) -> Ferro::Kdl::KdlDocument
+
+    # The faults that +error+ describes.
+    def diagnosed: (Ferro::Kdl::KdlError error) -> Array[Fault]
+
+    # Raises Error with +summary+, when there is one, then a line for each of
+    # +faults+ in +text+.
+    def stop: (Array[Fault] faults, String text, *String summary) -> bot
+  end
+end

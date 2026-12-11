@@ -1,0 +1,28 @@
+module RDoculous
+  # A node of a settings file, such as name "Shop".
+  class Setting
+    @node: Ferro::Kdl::KdlNode
+
+    # The settings of +document+, grouped by their names, in the order of
+    # their first appearance.
+    def self.by_name: (Ferro::Kdl::KdlDocument document) -> Hash[String, Array[Setting]]
+
+    # The setting that +node+ is.
+    def initialize: (Ferro::Kdl::KdlNode node) -> void
+
+    # The setting's name, such as check-links.
+    def name: () -> String
+
+    # The setting's place in the file's text, as a Range of byte offsets.
+    def span: () -> Range[Integer]
+
+    # The node's arguments, its entries without a name.
+    def arguments: () -> Array[Ferro::Kdl::KdlEntry]
+
+    # The node's properties, its entries with a name.
+    def properties: () -> Array[Ferro::Kdl::KdlEntry]
+
+    # Whether the node has child nodes.
+    def children?: () -> bool
+  end
+end

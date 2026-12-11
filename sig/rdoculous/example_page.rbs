@@ -1,0 +1,47 @@
+module RDoculous
+  # The page of a Ruby example: the file's name as its title, then its
+  # leading comment, then a Source heading and the whole source, as Ruby.
+  class ExamplePage < Data
+    # The heading of the source.
+    SOURCE: String
+
+    # The file of the example, as RDoc parsed it.
+    attr_reader file: RDoc::TopLevel
+
+    # The example's Ruby.
+    attr_reader source: String
+
+    # The page of +file+, whose Ruby is +source+.
+    def self.new: (file: RDoc::TopLevel, source: String) -> instance
+
+    # The page of +file+, whose Ruby is +source+.
+    def initialize: (file: RDoc::TopLevel, source: String) -> void
+
+    # The comment that RDoc renders as the page: its document is the whole
+    # page, and its text is the leading comment, from which RDoc takes the
+    # page's description.
+    def comment: () -> RDoc::Comment
+
+    private
+
+    # The leading comment.
+    def description: () -> RDoc::Comment
+
+    # The example's LeadingComment.
+    def leading_comment: () -> LeadingComment
+
+    # The page, with +comment+, the leading comment, between the title and
+    # the source.
+    def document: (RDoc::Comment comment) -> RDoc::Markup::Document
+
+    # The page's title: the file's name, as code, which RDoc doesn't turn
+    # into a link.
+    def title: () -> RDoc::Markup::Heading
+
+    # The source's heading, then the source.
+    def listing: () -> [RDoc::Markup::Heading, RDoc::Markup::Verbatim]
+
+    # The whole source, as Ruby.
+    def code: () -> RDoc::Markup::Verbatim
+  end
+end

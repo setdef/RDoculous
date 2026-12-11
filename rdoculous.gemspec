@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+Gem::Specification.new do |spec|
+  spec.name = "rdoculous"
+  # The version lib/rdoculous/version.rb gives, read with a pattern so that
+  # Bundler's load of this file doesn't load lib/, before the tests measure
+  # its coverage.
+  spec.version = File.read(File.expand_path("lib/rdoculous/version.rb", __dir__))[/VERSION = "([^"]+)"/, 1]
+  spec.authors = ["Kerrick Long"]
+  spec.summary = "Build a Ruby project's docs site with RDoc"
+  spec.homepage = "https://github.com/setdef/RDoculous"
+  spec.license = "MIT-0"
+
+  spec.required_ruby_version = ">= 4.0"
+
+  spec.files = Dir["exe/*", "lib/**/*.{rb,erb,rhtml,css}", "sig/**/*.rbs", "rdoculous.usage.kdl", "rdoculous.schema.kdl", "CHANGELOG.md", "REUSE.toml", "LICENSES/MIT-0.txt", "LICENSES/CC0-1.0.txt"]
+  spec.bindir = "exe"
+  spec.executables = ["rdoculous"]
+  spec.require_paths = ["lib"]
+
+  # RDoculous prepends to RDoc's methods, and its tests fail when a move of
+  # this version changes one of them.
+  spec.add_dependency "rdoc", "8.1.0"
+  # Parses a project's settings file, .config/rdoculous/config.kdl, and the
+  # schema it is checked against. Neither this gem nor ferro-usage_lib is on
+  # RubyGems.org, so the Gemfile names each release's tag on GitHub. Before
+  # 1.0.0 a minor release can break their APIs, so each requirement stops
+  # before the next minor release.
+  spec.add_dependency "ferro-kdl", "~> 0.3.0"
+  # Reads RDoculous' command line, and writes its --help, from
+  # rdoculous.usage.kdl at run time.
+  spec.add_dependency "ferro-usage_lib", "~> 0.10.3"
+end

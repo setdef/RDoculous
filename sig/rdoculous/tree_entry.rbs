@@ -1,0 +1,29 @@
+module RDoculous
+  # A file of a tree in git, as git ls-tree -r prints it.
+  class TreeEntry < Data
+    # The modes of the files git keeps as plain files, executable or not. A
+    # symbolic link or a submodule has another.
+    REGULAR_FILES: Array[String]
+
+    # The entry that +line+, one item of git ls-tree -r -z, describes.
+    def self.parse: (String line) -> TreeEntry
+
+    # The file's mode, such as 100644.
+    attr_reader mode: String
+
+    # The name of the file's blob.
+    attr_reader id: String
+
+    # The file's path, relative to the root of the tree.
+    attr_reader path: String
+
+    # The entry of a file with +mode+, whose blob +id+ names, at +path+.
+    def self.new: (mode: String, id: String, path: String) -> instance
+
+    # The entry of a file with +mode+, whose blob +id+ names, at +path+.
+    def initialize: (mode: String, id: String, path: String) -> void
+
+    # Whether the entry is a plain file, executable or not.
+    def plain?: () -> bool
+  end
+end

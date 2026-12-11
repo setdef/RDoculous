@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class CommandLine
+    def initialize(out:, err:, folder:)
+      @out = out
+      @err = err
+      @folder = folder
+    end
+
+    def run(arguments)
+      return help(arguments) if Help.asked?(arguments)
+
+      act(Request.parse(arguments))
+    rescue Error => error
+      error.report_to(@err)
+    end
+
+    private def help(arguments) = say(Help.page(arguments.first, long: true))
+
+    private def act(request)
+      return build(request.output) if request.build?
+      return say("rdoculous #{VERSION}") if request.version?
+
+      usage
+    end
+
+    private def build(output)
+      Site.new(project: Project.at(@folder), output: File.expand_path(output, @folder), err: @err).build
+      0
+    end
+
+    private def say(text)
+      @out.puts(text)
+      0
+    end
+
+    private def usage
+      @err.puts(Help.page(nil, long: false))
+      2
+    end
+  end
+end

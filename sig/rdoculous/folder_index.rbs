@@ -1,0 +1,52 @@
+module RDoculous
+  # The index page of a folder of examples, such as examples/cart/index.html,
+  # which RDoc renders as it renders any page: the folder's path as its
+  # title, then a link to each page right in the folder, by its title, and to
+  # the index of each folder right in it.
+  class FolderIndex < Data
+    # The folder at the root of a version that holds the examples.
+    FOLDER: String
+
+    # The template of the index's text.
+    TEMPLATE: ERB
+
+    # The index of the examples' folder in +root+, and of each folder below
+    # it, outermost first; an empty array when +root+ has no folder of
+    # examples.
+    def self.of: (Folder root) -> Array[FolderIndex]
+
+    # The folder the index lists.
+    attr_reader folder: Folder
+
+    # The index of +folder+.
+    def self.new: (Folder folder) -> instance
+
+    # The index of +folder+.
+    def initialize: (Folder folder) -> void
+
+    # The index's path in the version's docs: the path RDoc gives the page
+    # of a file named index in the folder, in the folder of the folder's
+    # pages, such as examples/v1_0/index.html for examples/v1.0.
+    def path: () -> String
+
+    # The folder's path in the version's files, such as examples/cart.
+    def full_name: () -> String
+
+    # The folder's path in the version's files, which the page's title
+    # shows.
+    def page_name: () -> String
+
+    # What the page is, from which Aliki takes the page's description: An
+    # index of the examples in this folder.
+    def comment: () -> String
+
+    # The index's text, as HTML.
+    def description: () -> String
+
+    # The index of each folder right in the folder.
+    def folders: () -> Array[FolderIndex]
+
+    # The path to +target+, a path in the version's docs, from the index.
+    def href: (String target) -> String
+  end
+end

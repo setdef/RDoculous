@@ -1,0 +1,30 @@
+module RDoculous
+  # The main page at the path RDoc gives the page of any other file, such as
+  # README_md.html for README.md, where RDoc renders the main page only as
+  # the version's index.html. Aliki's page template reads all else of it from
+  # the main page's file, as it is.
+  class MainPageCopy < SimpleDelegator
+    # The copy of the main page among +files+, the file whose page RDoc
+    # renders as index.html; none when no file is the main page.
+    def self.of: (Array[RDoc::TopLevel] files) -> Array[MainPageCopy]
+
+    # The copy of +file+'s page.
+    def initialize: (RDoc::TopLevel file) -> void
+
+    # The path of the copy, the page's path were the file not the main page.
+    def path: () -> String
+
+    # The file's path, relative to the root.
+    def full_name: () -> String
+
+    # The file's name, without its extension.
+    def page_name: () -> String
+
+    # The file's text.
+    def comment: () -> RDoc::Comment
+
+    # The main page's text, as HTML, with each link as it is from index.html,
+    # which is in the same folder as the copy.
+    def description: () -> String
+  end
+end

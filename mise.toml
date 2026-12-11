@@ -1,0 +1,25 @@
+# The tools RDoculous needs on a Mac with Apple silicon, pinned exactly.
+# Run each command through mise, as `mise x -- bundle exec rake`, and mise
+# installs what this file pins first.
+
+[tools]
+# The current stable release of Ruby.
+ruby = "4.0.10"
+
+# Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
+# ferro-kdl needs Rust 1.95 or newer, and ferro-usage_lib needs 1.91 or newer.
+rust = "1.95.0"
+
+# reuse runs on Python (bin/setup installs it with pip).
+python = "3.14.11"
+
+# pre-commit installs from PyPI with uv.
+uv = "0.13.13"
+"pypi:pre-commit" = "4.7.0"
+
+# ShellCheck lints the shell scripts under bin/ (rake shellcheck).
+shellcheck = "0.12.0"
+
+# usage lints rdoculous.usage.kdl and generates docs/reference/cli.md from it
+# (rake usage:lint, rake usage:reference).
+"aqua:jdx/usage" = "7.5.0"

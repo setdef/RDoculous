@@ -1,0 +1,37 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class FileLinksTest < Minitest::Test
+  def test_notes_an_image_a_page_shows = assert_equal %w[doc/images/chart.png], linked("![A chart](images/chart.png)\n")
+
+  def test_notes_a_file_a_page_links_to = assert_equal %w[doc/data.csv], linked("[the prices](data.csv)\n")
+
+  def test_notes_an_image_inside_a_link = assert_equal %w[examples/chart.png], linked("[![A chart](../examples/chart.png)](app.rb)\n")
+
+  def test_notes_a_file_whose_name_rdoc_escapes = assert_equal ["doc/a&b's.png"], linked("[the chart](a&b's.png)\n")
+
+  def test_leaves_out_a_file_given_with_rdoc_s_link_scheme = assert_empty linked("See link:doc/notes.txt.\n", markup: :rdoc)
+
+  def test_notes_each_file_once = assert_equal %w[doc/chart.png], linked("![A chart](chart.png) and ![the same chart](./chart.png)\n")
+
+  def test_leaves_out_a_link_that_rdoc_sends_to_a_page = assert_empty linked("[the app](../examples/app.rb) and [the tour](tour.md)\n")
+
+  def test_leaves_out_a_link_off_the_version = assert_empty linked("[the web](https://example.com/a.png) and ![a secret](../../secret.png)\n")
+
+  def test_leaves_out_a_label_in_rdoc_s_markup = assert_empty linked("See rdoc-label:install.\n", markup: :rdoc)
+
+  def test_leaves_rdoc_s_html_as_it_was = assert_equal(
+    %(\n<p><a href="data.csv">the prices</a> <img src="images/chart.png" alt="chart"></p>\n),
+    render("[the prices](data.csv) ![chart](images/chart.png)\n").first
+  )
+
+  private def linked(text, markup: :markdown) = render(text, markup:).last.to_a
+
+  private def render(text, markup: :markdown)
+    store = RDoc::Store.new(RDoc::Options.new)
+    page = store.add_file("doc/guide.md")
+    document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
+    [RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", page).convert(document), store.linked_files]
+  end
+end

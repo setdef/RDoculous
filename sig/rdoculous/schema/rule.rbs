@@ -1,0 +1,37 @@
+module RDoculous
+  class Schema
+    # A node of a KDL Schema document, such as a node node or a value node,
+    # read by the names of its child nodes.
+    class Rule
+      @node: Ferro::Kdl::KdlNode
+      @parts: Hash[String, Array[Ferro::Kdl::KdlNode]]
+
+      # The rule that +node+ is.
+      def initialize: (Ferro::Kdl::KdlNode node) -> void
+
+      # The node's first argument, such as the check-links of
+      # node check-links. Raises IndexError when it has none.
+      def title: () -> String
+
+      # Each child node named +name+, in order.
+      def all: (String name) -> Array[Ferro::Kdl::KdlNode]
+
+      # The first child node named +name+, as a Rule. Raises IndexError when
+      # there is none.
+      def part: (String name) -> Rule
+
+      # The number that the first child node named +name+ gives, such as the
+      # 1 of max 1. Raises IndexError when there is no such node.
+      def number: (String name) -> Integer
+
+      # The string that the first child node named +name+ gives, such as the
+      # boolean of type boolean. Raises IndexError when there is no such node.
+      def word: (String name) -> String
+
+      private
+
+      # The first child node named +name+.
+      def only: (String name) -> Ferro::Kdl::KdlNode
+    end
+  end
+end

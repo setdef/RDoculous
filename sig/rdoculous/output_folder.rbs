@@ -1,0 +1,43 @@
+module RDoculous
+  # The folder a site is built into, which a build replaces whole, and only
+  # when it's missing, empty, or one RDoculous built.
+  class OutputFolder
+    # The file that marks a folder as one RDoculous built.
+    MARKER: String
+
+    # The mode of a folder that others can read, as the user's umask allows.
+    READABLE: Integer
+
+    @path: String
+
+    # The folder at +path+, relative to the current folder.
+    def initialize: (String path) -> void
+
+    # The folder's full path.
+    def to_s: () -> String
+
+    # Yields a new, empty folder beside this one, then marks it as one
+    # RDoculous built and puts it in this folder's place. Raises Error, and
+    # leaves this folder as it was, when this folder holds files RDoculous
+    # didn't write, or when the block raises.
+    def replace: () { (String folder) -> void } -> void
+
+    private
+
+    # Yields +folder+, a new folder beside this one, then puts it in this
+    # folder's place, and deletes it when the block raises.
+    def build: (String folder) { (String folder) -> void } -> void
+
+    # Marks +folder+, lets others read it, and puts it in this folder's place.
+    def swap: (String folder) -> void
+
+    # The folder that holds this one.
+    def parent: () -> String
+
+    # Raises Error when this folder holds files RDoculous didn't write.
+    def refuse_foreign_folder: () -> void
+
+    # Whether this folder is empty, or one RDoculous built.
+    def ours?: () -> bool
+  end
+end

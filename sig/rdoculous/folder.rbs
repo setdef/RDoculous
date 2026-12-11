@@ -1,0 +1,43 @@
+module RDoculous
+  # A folder of a version's pages, as the sidebar nests them: the pages in
+  # it, and the folders in it, each holding pages of its own.
+  class Folder < Data
+    # The folder that holds +pages+, at the root of the version's docs.
+    def self.root: (Array[Page] pages) -> Folder
+
+    # The names of the folders that lead to it from the root, outermost
+    # first, such as doc and tour; none for the root.
+    attr_reader path: Array[String]
+
+    # Every page in the folder or in a folder below it, in the order given.
+    attr_reader pages: Array[Page]
+
+    # The folder at +path+, which holds +pages+.
+    def self.new: (path: Array[String], pages: Array[Page]) -> instance
+
+    # The folder at +path+, which holds +pages+.
+    def initialize: (path: Array[String], pages: Array[Page]) -> void
+
+    # The folder's name, or nil for the root.
+    def name: () -> String?
+
+    # The pages right in the folder, not in a folder below it.
+    def own_pages: () -> Array[Page]
+
+    # The folders right in the folder, in the order their first pages come.
+    def folders: () -> Array[Folder]
+
+    # The folder named +name+ right in the folder, or none.
+    def named: (String name) -> Array[Folder]
+
+    # The folder, then each folder below it, each before the folders in it.
+    def with_folders_below: () -> Array[Folder]
+
+    private
+
+    # The pages in the folder or below it, by the name of the folder right
+    # in this one that holds each, in the order the pages come; nil for the
+    # pages right in this one.
+    def by_folder: () -> Hash[String?, Array[Page]]
+  end
+end

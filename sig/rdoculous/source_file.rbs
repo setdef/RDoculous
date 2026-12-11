@@ -1,0 +1,34 @@
+module RDoculous
+  # A Ruby file in lib/ or an RBS file in sig/. RDoc doesn't write a page for
+  # such a file: it documents the classes and modules in it on their pages of
+  # the reference.
+  class SourceFile < Data
+    # The folder, lib/ or sig/, at the start of a path, and the extension, .rb
+    # or .rbs, at its end.
+    FOLDER_AND_EXTENSION: Regexp
+
+    # The file's path from the root of the version, such as
+    # lib/shop/cart.rb.
+    attr_reader path: String
+
+    # The file at +path+.
+    def self.new: (String path) -> instance
+                | (path: String) -> instance
+
+    # The file at +path+.
+    def initialize: (String path) -> void
+                  | (path: String) -> void
+
+    # The names that match the file's path by Ruby's convention for naming
+    # files, which RBS's sig/ follows too: the name of the file's class or
+    # module, then those of its folders' modules, nearest first, each as a
+    # path without lib/ or sig/ and the extension: shop/cart and shop for
+    # lib/shop/cart.rb or sig/shop/cart.rbs.
+    def names: () -> Array[String]
+
+    private
+
+    # The file's path without lib/ or sig/ and the extension.
+    def constant_path: () -> Pathname
+  end
+end

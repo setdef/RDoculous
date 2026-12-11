@@ -1,0 +1,189 @@
+# frozen_string_literal: true
+
+require "stringio"
+require_relative "test_helper"
+require_relative "support/shop"
+
+class SiteTest < Minitest::Test
+  # The shop's site, built once for the tests that only read it.
+  def self.built = @built ||= Dir.mktmpdir("rdoculous-site-test-").then { |parent| SiteTest.build_into(File.join(parent, "public")) }
+
+  def self.build_into(output, project: RDoculous::Project.new(Shop.repository.root))
+    err = StringIO.new
+    RDoculous::Site.new(project:, output:, err:).build
+    [output, err.string]
+  end
+
+  Minitest.after_run { FileUtils.rm_rf(File.dirname(built.first)) if @built }
+
+  Failing = Data.define(:root) do
+    def name = "Broken"
+    def versions = raise(RDoculous::Error, "git ls-tree failed")
+    def latest = nil
+  end
+
+  def test_has_trunk_and_the_newest_patch_of_each_minor_version = assert_equal %w[.rdoculous-site index.html trunk v1.1 v1.2], Dir.children(output).sort
+
+  def test_links_its_index_to_each_version_newest_first_marking_the_latest = assert_equal(
+    [%w[trunk/index.html trunk], ["v1.2/index.html", "v1.2.1 (latest)"], %w[v1.1/index.html v1.1.0]],
+    read("index.html").scan(%r{<a href="([^"]+)">([^<]+)</a>})
+  )
+
+  def test_lists_every_version_in_the_switcher_of_every_page_marking_the_latest = %w[trunk v1.2 v1.1].each do |folder|
+    pages = Dir.glob("#{folder}/**/*.html", base: output)
+
+    refute_empty pages
+    pages.each do |page|
+      switcher = read(page)[%r{<nav class="rdoculous-versions".*?</nav>}m].to_s
+
+      assert_equal ["trunk", "v1.2.1 (latest)", "v1.1.0"], switcher.scan(%r{<a href="[^"]+" aria-current="\w+">([^<]+)</a>}).flatten, page
+    end
+  end
+
+  def test_shows_each_page_s_version_in_its_switcher = { "trunk" => "trunk", "v1.2" => "v1.2.1", "v1.1" => "v1.1.0" }.each do |folder, name|
+    assert_includes read("#{folder}/doc/guide_md.html"), "<summary>#{name}</summary>"
+  end
+
+  def test_names_the_project_on_its_index = assert_includes read("index.html"), "<title>#{project_name} documentation</title>"
+
+  def test_names_the_project_and_the_version_on_every_page = { "trunk" => "trunk", "v1.2" => "v1.2.1", "v1.1" => "v1.1.0" }.each do |folder, label|
+    pages = Dir.glob("#{folder}/**/*.html", base: output)
+
+    refute_empty pages
+    pages.each { assert_includes read(it), "#{project_name} #{label}", it }
+  end
+
+  def test_builds_trunk_from_the_checkout = assert_includes read("trunk/index.html"), "On trunk, with an uncommitted change."
+
+  def test_builds_a_release_from_its_tag = assert_includes read("v1.2/index.html"), "Release 1.2.1."
+
+  def test_makes_a_page_of_each_example_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
+    assert_includes read("#{folder}/examples/README_md.html"), "<h1 id=\"examples\">"
+    assert_includes read("#{folder}/examples/cart/app_rb.html"), "<p>Prints the cart.</p>"
+  end
+
+  def test_leaves_the_classes_of_the_examples_signatures_out_of_the_reference = %w[trunk v1.2 v1.1].each do |folder|
+    assert_path_exists File.join(output, folder, "Shop.html")
+    refute_path_exists File.join(output, folder, "CartApp.html")
+    refute_includes read("#{folder}/index.html"), "CartApp"
+  end
+
+  def test_publishes_the_image_a_guide_shows_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
+    assert_includes read("#{folder}/doc/guide_md.html"), '<img src="images/cart.png" alt="cart">'
+    assert_equal "A picture of the cart.\n", read("#{folder}/doc/images/cart.png")
+  end
+
+  def test_shows_an_example_s_image_linked_to_the_example_s_page = %w[trunk v1.2 v1.1].each do |folder|
+    assert_includes read("#{folder}/examples/README_md.html"), '<a href="cart/app_rb.html"><img src="../doc/images/cart.png" alt="The cart"></a>'
+    assert_path_exists File.join(output, folder, "examples", "cart/app_rb.html")
+    assert_path_exists File.join(output, folder, "examples", "../doc/images/cart.png")
+  end
+
+  def test_leaves_out_a_file_no_page_shows = refute_path_exists File.join(output, "trunk/doc/images/unused.png")
+
+  def test_sends_a_link_to_the_readme_to_the_main_page = assert_includes read("v1.1/doc/guide_md.html"), 'href="../index.html#shop"'
+
+  Version = Data.define(:label, :folder, :files) do
+    def read(paths) = files.slice(*paths)
+  end
+
+  Project = Data.define(:name, :versions) do
+    def latest = nil
+    def check_links? = false
+  end
+
+  # A version that notes what the output folder's parent holds while the
+  # site builds.
+  Peeking = Data.define(:parent, :seen) do
+    def label = "trunk"
+    def folder = "trunk"
+    def files = {}.tap { seen.concat(Dir.children(parent)) }
+    def read(_paths) = {}
+  end
+
+  def test_says_what_it_builds = in_folder do |public|
+    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" }), Version.new("v0.1.0", "v0.1", {})]
+    _, err = SiteTest.build_into(public, project: Project.new("Cart", versions))
+
+    assert_equal "rdoculous: building trunk\nrdoculous: building v0.1.0\nrdoculous: wrote the site to #{public}\n", err
+  end
+
+  def test_says_on_the_same_stream_which_file_of_which_version_it_leaves_out = in_folder do |public|
+    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n", "sig/cart.rbs" => "class Cart\n  def total: (\nend\n" }), Version.new("v0.1.0", "v0.1", {})]
+    output, err = SiteTest.build_into(public, project: Project.new("Cart", versions))
+
+    assert_match(%r{\Ardoculous: building trunk\nrdoculous: trunk: leaving out sig/cart\.rbs, which RDoc can't parse: .*\nrdoculous: building v0\.1\.0\n}, err)
+    assert_path_exists File.join(output, "trunk", "index.html")
+  end
+
+  def test_lets_others_read_the_site_as_they_can_a_new_folder = in_folder do |public|
+    SiteTest.build_into(public, project: cart)
+    Dir.mkdir(File.join(File.dirname(public), "new"))
+
+    assert_equal File.stat(File.join(File.dirname(public), "new")).mode, File.stat(public).mode
+  end
+
+  def test_builds_in_a_hidden_folder_beside_the_output_folder = in_folder do |public|
+    peeking = Peeking.new(File.dirname(public), [])
+    SiteTest.build_into(public, project: Project.new("Cart", [peeking]))
+
+    assert_equal 1, peeking.seen.size
+    assert_match(/\A\.rdoculous-/, peeking.seen.first)
+  end
+
+  def test_marks_the_folder_as_one_it_built = in_folder do |public|
+    SiteTest.build_into(public, project: cart)
+
+    assert_equal "RDoculous wrote this folder, and replaces all of it on its next build.\n", File.read(File.join(public, ".rdoculous-site"))
+  end
+
+  def test_replaces_a_folder_it_built = in_folder do |public|
+    SiteTest.build_into(public)
+    File.write(File.join(public, "trunk", "stale.html"), "")
+    SiteTest.build_into(public)
+
+    refute_path_exists File.join(public, "trunk", "stale.html")
+  end
+
+  def test_builds_into_an_empty_folder = in_folder do |public|
+    Dir.mkdir(public)
+    SiteTest.build_into(public)
+
+    assert_path_exists File.join(public, "trunk", "index.html")
+  end
+
+  def test_refuses_a_folder_that_holds_others_files = in_folder do |public|
+    FileUtils.mkdir_p(public)
+    File.write(File.join(public, "keep.txt"), "mine")
+    error = assert_raises(RDoculous::Error) { SiteTest.build_into(public) }
+
+    assert_equal "#{public} holds files that RDoculous didn't write; name an empty folder, or one RDoculous built, with --output", error.message
+    assert_equal %w[keep.txt], Dir.children(public)
+  end
+
+  def test_refuses_a_file = in_folder do |public|
+    File.write(public, "mine")
+
+    assert_raises(RDoculous::Error) { SiteTest.build_into(public) }
+    assert_equal "mine", File.read(public)
+  end
+
+  def test_leaves_the_folder_as_it_was_when_a_build_fails = in_folder do |public|
+    SiteTest.build_into(public)
+    before = Dir.glob("**/*", base: public).sort
+
+    assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: Failing.new(root: "/")) }
+    assert_equal before, Dir.glob("**/*", base: public).sort
+    assert_equal %w[public], Dir.children(File.dirname(public))
+  end
+
+  private def cart = Project.new("Cart", [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" })])
+
+  private def in_folder = Dir.mktmpdir { yield File.join(it, "public") }
+
+  private def output = SiteTest.built.first
+
+  private def project_name = File.basename(Shop.repository.root)
+
+  private def read(path) = File.read(File.join(output, path))
+end

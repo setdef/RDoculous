@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+IFS=$'\n\t'
+set -vx
+
+# pre-commit refuses to install into a repository whose git configuration sets
+# core.hooksPath, because git then reads hooks from that folder alone. Whoever
+# sets it chose where hooks live, so this leaves hooks to them.
+install_git_hook() {
+  if hooks_path=$(git config --get core.hooksPath); then
+    echo "core.hooksPath is ${hooks_path}, so pre-commit's hook is not installed." >&2
+  else
+    mise x -- pre-commit install
+  fi
+}
+
+# reuse detects the encoding of each file with libmagic, and falls back to
+# charset-normalizer when libmagic isn't there, as on Windows. The extra
+# installs the fallback on every system. The version is exact, as the pins in
+# mise.toml are, so the gate doesn't move under a push.
+if command -v mise >/dev/null 2>&1; then
+  mise install
+  mise x -- pip install 'reuse[charset-normalizer]==6.3.0'
+  mise x -- bundle install
+  mise x -- reuse download --all
+  mise x -- bin/install-pym
+  install_git_hook
+else
+  echo "mise isn't installed. Please install it to continue." >&2
+  exit 1
+fi

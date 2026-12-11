@@ -1,0 +1,20 @@
+module RDoculous
+  class Schema
+    # The rule for settings whose name the schema doesn't give, each of which
+    # is a fault.
+    class Unnamed < Data
+      # The name the schema doesn't give.
+      attr_reader name: String
+
+      # The rule for the settings named +name+.
+      def self.new: (String name) -> instance
+                  | (name: String) -> instance
+
+      # The rule for the settings named +name+.
+      def initialize: (name: String) -> void
+
+      # A fault for each of +settings+.
+      def faults: (Array[Setting] settings) -> Array[Fault]
+    end
+  end
+end

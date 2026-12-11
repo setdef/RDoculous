@@ -1,0 +1,28 @@
+module RDoculous
+  # The git command, run in one folder of a repository. It reads; it never
+  # changes the repository.
+  class Git
+    @folder: String
+
+    # Runs git in +folder+.
+    def initialize: (String folder) -> void
+
+    # Runs git with +arguments+, and +input+ on its standard input, and
+    # returns what it printed, as bytes. Raises Error, with what git printed on
+    # standard error, when git fails.
+    def run: (*String arguments, ?input: String) -> String
+
+    # Runs git with +arguments+, which ask for a listing separated by NUL
+    # bytes, such as ls-files -z, and returns its items.
+    def list: (Array[String] arguments) -> Array[String]
+
+    # The contents of the blobs that +ids+ name, in the order of +ids+, read
+    # with one git cat-file.
+    def blobs: (Array[String] ids) -> Array[String]
+
+    private
+
+    # +ids+, each on a line of its own, as git cat-file --batch reads them.
+    def lines: (Array[String] ids) -> String
+  end
+end

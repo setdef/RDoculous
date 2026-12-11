@@ -1,0 +1,54 @@
+module RDoculous
+  # The site's versions, as a reader picks one: on each page, in the switcher
+  # that RDoculous' theme puts after RDoc's header, and on the site's index
+  # page, which lists them all.
+  class Switcher < Data
+    # What follows a label to mark the latest release.
+    LATEST: String
+
+    # Every version the site has docs for, in the order the switcher lists
+    # them.
+    attr_reader versions: Array[_Version]
+
+    # The newest release, or nil when there is no release.
+    attr_reader latest: _Version?
+
+    # The version whose docs the page is part of, or nil on the site's index
+    # page.
+    attr_reader current: _Version?
+
+    # The switcher of +project+'s versions, which marks its latest release,
+    # as the site's index page shows it.
+    def self.of: (Project project) -> Switcher
+
+    # The switcher of +versions+, which marks +latest+ and +current+.
+    def self.new: (versions: Array[_Version], latest: _Version?, current: _Version?) -> instance
+
+    # The switcher of +versions+, which marks +latest+ and +current+.
+    def initialize: (versions: Array[_Version], latest: _Version?, current: _Version?) -> void
+
+    # A copy of the switcher with other values.
+    def with: (?versions: Array[_Version], ?latest: _Version?, ?current: _Version?) -> instance
+
+    # The switcher as the pages of +version+ show it.
+    def showing: (_Version version) -> Switcher
+
+    # A link to each version, in order. Two versions are the same when they
+    # have the same folder.
+    def links: () -> Array[Link]
+
+    private
+
+    # The link to +version+.
+    def link: (_Version version) -> Link
+
+    # The name a reader sees for +version+.
+    def name: (_Version version) -> String
+
+    # Whether the page is part of +version+'s docs.
+    def current?: (_Version version) -> bool
+
+    # Whether +version+ is the latest release.
+    def latest?: (_Version version) -> bool
+  end
+end

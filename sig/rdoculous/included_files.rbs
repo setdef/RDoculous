@@ -1,0 +1,37 @@
+module RDoculous
+  # What RDoc's preprocessor of directives must have for IncludedFiles to wrap
+  # it.
+  interface _FindingIncludedFiles
+    # The file given as +name+ in an :include: directive of the page being
+    # read, or nil when RDoc finds none.
+    def find_include_file: (String name) -> String?
+  end
+
+  # RDoc puts the text of the file given in an :include: directive into the
+  # page, and follows a name such as ../../.ssh/id_ed25519 out of the folder
+  # it reads, so it would publish any file of the computer that a page gives.
+  # This stops the build at such a file instead.
+  module IncludedFiles : _FindingIncludedFiles
+    @input_file_name: String
+    @include_path: Array[String]
+
+    # The file given as +name+ in an :include: directive, as RDoc finds it, or
+    # nil when RDoc finds none. Raises Error, with the page and +name+, when
+    # the file is outside the version's files.
+    def find_include_file: (String name) -> String?
+
+    private
+
+    # Whether +file+ is inside the folder of the version's files.
+    def inside?: (String file) -> bool
+
+    # The path of the page being read, relative to the folder of the version's
+    # files.
+    def page: () -> String
+
+    # The folder of the version's files, which RDoculous gives RDoc as its
+    # root, and RDoc puts last on its include path, after any folder that
+    # --include gives.
+    def root: () -> String
+  end
+end

@@ -1,0 +1,36 @@
+module RDoculous
+  # What RDoc's cross-referencing HTML formatter must have for MainPageLinks to
+  # wrap it.
+  interface _LinkingFiles
+    # RDoc's link for +url+, with +text+ as its label.
+    def gen_url: (String url, String text) -> String
+  end
+
+  # RDoc renders the main page, such as README.md, only as index.html, and
+  # still turns a Markdown link to README.md into one to README_md.html, a
+  # page it never writes. This sends such a link to index.html, as a link to
+  # the main page in rdoc-ref: already goes.
+  module MainPageLinks : _LinkingFiles
+    @from_path: String
+    @context: RDoc::CodeObject
+
+    # The link for +url+, with +text+ as its label: to index.html, with the
+    # same fragment, when +url+ names the main page relative to the page that
+    # links to it, as ../README.md#install does from doc/guide.md; RDoc's link
+    # otherwise.
+    def gen_url: (String url, String text) -> String
+
+    private
+
+    # Whether +file+, a path relative to the page that links to it, is the
+    # main page.
+    def main_page?: (String file) -> bool
+
+    # The path from the page to index.html.
+    def index: () -> String
+
+    # The path of +file+, which the page links to, relative to the root of
+    # the output.
+    def linked: (String file) -> String
+  end
+end

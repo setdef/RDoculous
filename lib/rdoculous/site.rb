@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class Site
+    def initialize(project:, output:, err:)
+      @project = project
+      @output = OutputFolder.new(output)
+      @err = err
+    end
+
+    def build
+      @output.replace { write(it) }
+      @err.puts "rdoculous: wrote the site to #{@output}"
+    end
+
+    private def write(folder)
+      switcher = Switcher.of(@project)
+      write_versions(folder, switcher)
+      Index.new(name: @project.name, switcher:).write(folder)
+      check(folder)
+    end
+
+    private def check(folder) = (Pages.new(folder).check_links if @project.check_links?)
+
+    private def write_versions(folder, switcher) = switcher.versions.each { write_version(folder, it, switcher) }
+
+    private def write_version(folder, version, switcher)
+      @err.puts "rdoculous: building #{version.label}"
+      Reference.new(name: @project.name, version:, switcher: switcher.showing(version), err: @err).write(folder)
+    end
+  end
+end

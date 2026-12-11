@@ -1,0 +1,47 @@
+module RDoculous
+  # A URL on a page, read as a browser reads it relative to the page: a link
+  # on a page of a built site, or a link or an image on a page of a version's
+  # docs as RDoc writes it.
+  class Url < Data
+    # A URL that leads off the folder of the pages: one with a scheme, or one
+    # from the root of the server.
+    ELSEWHERE: Regexp
+
+    # A target that leads out of the folder of the pages.
+    OUTSIDE: Regexp
+
+    # The URL as the page gives it, such as ../README_md.html#install.
+    attr_reader text: String
+
+    # The path of the page in the folder of the pages, such as
+    # trunk/doc/guide_md.html in a site, or doc/guide_md.html in a version's
+    # docs.
+    attr_reader page: String
+
+    # The URL +text+ on +page+.
+    def self.new: (text: String, page: String) -> instance
+
+    # The URL +text+ on +page+.
+    def initialize: (text: String, page: String) -> void
+
+    # Whether the URL leads off the folder of the pages.
+    def elsewhere?: () -> bool
+
+    # The path in the folder of the pages that the URL leads to, without its
+    # query and fragment and with its escapes read: the page itself for a URL
+    # of a fragment alone, and a path that starts with .. for one that leads
+    # out of the folder.
+    def target: () -> String
+
+    private
+
+    # The URL without its query and fragment, with its escapes read.
+    def path: () -> String
+
+    # The path that #path leads to from the page's folder.
+    def resolved: () -> String
+
+    # The folder of the page.
+    def folder: () -> Pathname
+  end
+end

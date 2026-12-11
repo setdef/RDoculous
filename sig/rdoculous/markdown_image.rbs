@@ -1,0 +1,67 @@
+module RDoculous
+  # An image as RDoc's Markdown parser writes it into a paragraph's text, in
+  # RDoc's markup: rdoc-image:, the image's URL, a colon, and its alt text,
+  # such as rdoc-image:chart.png:A chart. RDoc's HTML formatter reads such a
+  # link only up to the first space, so it renders ![A chart](chart.png) with
+  # A as the alt text, and chart as text after the image. GitHub keeps the
+  # whole alt text, as the plain text of the image's description.
+  class MarkdownImage < Data
+    # An image in braces, as #to_s writes one whose alt text holds a space.
+    BRACED: Regexp
+
+    # A space, a tab, or a line break.
+    SPACE: Regexp
+
+    # A brace, which would end an image in braces.
+    BRACE: Regexp
+
+    # A character that RDoc's inline markup reads as markup unless a
+    # backslash comes before it.
+    ESCAPED: Regexp
+
+    # The image as RDoc's Markdown parser writes it, such as
+    # rdoc-image:chart.png:A *chart*.
+    attr_reader link: String
+
+    # The image that RDoc's Markdown parser writes as +link+.
+    def self.new: (String link) -> instance
+                | (link: String) -> instance
+
+    # The image that RDoc's Markdown parser writes as +link+.
+    def initialize: (String link) -> void
+                  | (link: String) -> void
+
+    # +text+, with each image in braces written as RDoc's Markdown parser
+    # writes it, without the braces, such as rdoc-image:logo.png:A logo Shop
+    # for {rdoc-image:logo.png:A logo} Shop.
+    def self.unbrace: (String text) -> String
+
+    # The image in RDoc's markup, with the plain text of its alt text, as
+    # GitHub gives it: the alt text's markup left out, and each character
+    # that RDoc's inline markup reads escaped, so RDoc renders
+    # ![A **bold** chart](chart.png) with the alt text A bold chart. When
+    # the alt text holds a space and no brace, the image is in braces, such
+    # as {rdoc-image:chart.png:A chart}, which RDoc renders whole once
+    # Reading is prepended. An alt text with a brace stays as RDoc reads it,
+    # up to its first space.
+    def to_s: () -> String
+
+    private
+
+    # Whether the image goes in braces.
+    def braced?: () -> bool
+
+    # The image in RDoc's markup, with the plain text of its alt text.
+    def markup: () -> String
+
+    # The image's start, rdoc-image: and its URL, up to the colon that RDoc
+    # reads as the start of the alt text.
+    def source: () -> String
+
+    # The plain text of the alt text.
+    def alt: () -> String
+
+    # The alt text as RDoc's Markdown parser writes it, in RDoc's markup.
+    def written_alt: () -> String
+  end
+end

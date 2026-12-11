@@ -1,0 +1,33 @@
+module RDoculous
+  # What a command line asks for, as rdoculous.usage.kdl reads it.
+  class Request < Data
+    # The request that +arguments+, a command line without the program's
+    # name, make. Raises Mistake when the spec refuses them.
+    def self.parse: (Array[String] arguments) -> Request
+
+    # The request that +parsed+, a command line as ferro-usage_lib parsed it,
+    # makes.
+    def self.from: (Ferro::UsageLib::Parse::ParseOutput parsed) -> Request
+
+    # The command's name, or rdoculous for none.
+    attr_reader command: String
+
+    # The value of each flag, by its name, defaults included.
+    attr_reader flags: Hash[String, String]
+
+    # A request for +command+, with +flags+.
+    def self.new: (command: String, flags: Hash[String, String]) -> instance
+
+    # A request for +command+, with +flags+.
+    def initialize: (command: String, flags: Hash[String, String]) -> void
+
+    # Whether it asks to build the site.
+    def build?: () -> bool
+
+    # Whether it asks for the version.
+    def version?: () -> bool
+
+    # The folder to write the site into, as given.
+    def output: () -> String
+  end
+end

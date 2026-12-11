@@ -1,0 +1,42 @@
+module RDoculous
+  # The classes and modules that have a page in the reference, as RDoc's
+  # store holds them once RDoc has parsed a version's files.
+  class ClassPages < Data
+    # What RDoc found in the version's files.
+    attr_reader store: RDoc::Store
+
+    # The pages of the classes and modules in +store+.
+    def self.new: (RDoc::Store store) -> instance
+                | (store: RDoc::Store) -> instance
+
+    # The pages of the classes and modules in +store+.
+    def initialize: (RDoc::Store store) -> void
+                  | (store: RDoc::Store) -> void
+
+    # +name+, a class's or a module's name, such as Shop::HTMLReceipt, or a
+    # path that matches one, such as shop/html_receipt, as one string for
+    # both: shop/htmlreceipt. By Ruby's convention for naming files, a file's
+    # name is its class's in lowercase, with an underscore between words, and
+    # a class's name can hold an acronym in capitals, so the two match only
+    # without case and underscores.
+    def self.key: (String name) -> String
+
+    # The class or module with a page that documents the file at +path+, a
+    # Ruby file in lib/ or an RBS file in sig/: the class or module of the
+    # first of the file's SourceFile#names that has one, such as Shop::Cart for
+    # lib/shop/cart.rb, or Shop for lib/shop/version.rb when Shop::Version
+    # has no page; nil when none does.
+    def documenting: (String path) -> RDoc::ClassModule?
+
+    private
+
+    # The keys of the names that the file at +path+ gives, nearest first.
+    def keys: (String path) -> Array[String]
+
+    # Each class and module with a page, by its key.
+    def by_key: () -> Hash[String, RDoc::ClassModule]
+
+    # Each class and module with a page.
+    def displayed: () -> Array[RDoc::ClassModule]
+  end
+end

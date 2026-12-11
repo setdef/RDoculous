@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gemspec
+
+# RDoc at an exact release: RDoculous prepends to its methods, and its tests
+# fail when a move of this pin changes one of them.
+gem "rdoc", "8.1.0"
+
+gem "rake", "~> 13.0"
+
+# ferro-usage_lib and ferro-kdl aren't on RubyGems.org. Bundler checks out each
+# release's tag and compiles the gem's Rust extension from source.
+gem "ferro-usage_lib", git: "https://github.com/setdef/Ferro", tag: "ferro-usage_lib/v0.10.4",
+  glob: "gems/usage_lib/*.gemspec"
+gem "ferro-kdl", git: "https://github.com/setdef/Ferro", tag: "ferro-kdl/v0.4.0",
+  glob: "gems/kdl/*.gemspec"
+
+# The gems that only the checks use.
+group :check do
+  gem "minitest", "~> 6.0"
+  gem "simplecov", "~> 1.3"
+
+  gem "rubocop", "~> 1.21"
+  gem "rubycritic", "~> 5.0"
+  gem "ostruct", "~> 0.6.3"
+  gem "flog", "4.8.0"
+  gem "flay", "~> 2.13"
+  gem "reek", "~> 6.5"
+  gem "steep"
+end

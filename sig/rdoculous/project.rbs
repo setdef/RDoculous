@@ -1,0 +1,58 @@
+module RDoculous
+  # A version of a project that the site has docs for.
+  interface _Version
+    # The folder of the version's docs in the site, such as trunk or v1.2.
+    def folder: () -> String
+
+    # The version's name, as each of its pages shows it, such as trunk or
+    # v1.2.3.
+    def label: () -> String
+
+    # The contents of each file the docs are built from, by its path relative
+    # to the root of the repository.
+    def files: () -> Hash[String, String]
+
+    # The contents of each of +paths+, relative to the root of the
+    # repository, that is one of the version's plain files, by its path. A
+    # path of no such file is left out.
+    def read: (Array[String] paths) -> Hash[String, String]
+  end
+
+  # A Ruby project in a git repository, whose docs the site holds.
+  class Project
+    @git: Git
+    @releases: Array[Release]?
+    @settings: Settings
+
+    # The project whose repository holds +folder+, with the settings of its
+    # settings file. Raises Error when no repository holds +folder+, or when
+    # the settings file is wrong.
+    def self.at: (String folder) -> Project
+
+    # The folder at the root of the repository.
+    attr_reader root: String
+
+    # The project whose repository's root is +root+, with +settings+.
+    def initialize: (String root, ?settings: Settings) -> void
+
+    # The project's name: the one its settings give, or else the name of the
+    # repository's folder.
+    def name: () -> String
+
+    # Whether the project's settings opt in to failing a build on a link
+    # that leads nowhere.
+    def check_links?: () -> bool
+
+    # Trunk, then each release, newest first.
+    def versions: () -> Array[_Version]
+
+    # The newest release, which is one of #versions, or nil when the project
+    # has no release.
+    def latest: () -> Release?
+
+    private
+
+    # Each release, newest first, read from git once.
+    def releases: () -> Array[Release]
+  end
+end

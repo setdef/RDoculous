@@ -1,0 +1,28 @@
+module RDoculous
+  # Files written into a folder by their paths, never out of it, and never in
+  # place of a file already there.
+  class Copy
+    @folder: String
+
+    # The copy of files into +folder+, a full path.
+    def initialize: (String folder) -> void
+
+    # Writes the contents of each of +files+ at its path in the folder, but
+    # where a file is already there, and returns the full path of each file
+    # it wrote. Raises Error when a path leads out of the folder.
+    def write: (Hash[String, String] files) -> Array[String]
+
+    private
+
+    # Writes +bytes+ at +path+ in the folder, and returns the file's full
+    # path, or nil when a file is already there.
+    def place: (String path, String bytes) -> String?
+
+    # The full path of +path+ in the folder. Raises Error when it leads out of
+    # the folder.
+    def inside: (String path) -> String
+
+    # Whether +file+, a full path, is in the folder.
+    def inside?: (String file) -> bool
+  end
+end

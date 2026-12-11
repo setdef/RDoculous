@@ -1,0 +1,44 @@
+module RDoculous
+  # What RDoc's cross-referencing HTML formatter must have for FileLinks to
+  # wrap it.
+  interface _LinkingAndShowing
+    # RDoc's link for +url+, with +text+ as its label.
+    def gen_url: (String url, String text) -> String
+
+    # RDoc's HTML for +url+, a link in one of RDoc's own schemes, such as an
+    # image's rdoc-image:.
+    def handle_RDOCLINK: (String url) -> String?
+  end
+
+  # RDoc renders a link to an image, or to another file that is no page, with
+  # its URL as the page gives it, and copies no such file into the docs. This
+  # notes, in the store, each file of the version that a page shows or links
+  # to there, so that RDoculous can copy it, and leaves RDoc's HTML as it is.
+  module FileLinks : _LinkingAndShowing
+    # The source of an image in RDoc's markup, as RDoc reads it from an
+    # rdoc-image: link: up to the first colon that no slash follows.
+    IMAGE: Regexp
+
+    @from_path: String
+    @context: RDoc::CodeObject
+
+    # RDoc's link for +url+, with +text+ as its label. Notes the file the link
+    # leads to, unless RDoc sends it to that file's page.
+    def gen_url: (String url, String text) -> String
+
+    # RDoc's HTML for +url+. Notes the file that an image shows.
+    def handle_RDOCLINK: (String url) -> String?
+
+    private
+
+    # Adds the file that +url+, from the page being rendered, leads to, if
+    # any, to the store's linked files.
+    def note: (String url) -> Set[String]?
+
+    # The file that +url+, from the page being rendered, leads to, if any.
+    def file: (String url) -> String?
+
+    # The files that the pages of this run of RDoc show or link to.
+    def linked_files: () -> Set[String]
+  end
+end

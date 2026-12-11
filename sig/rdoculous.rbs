@@ -1,0 +1,71 @@
+# Builds a Ruby project's docs site with RDoc, for trunk and each released
+# minor version, and makes RDoc render a project's Markdown as GitHub renders
+# it, so a README or a doc/ page reads the same on GitHub and on the docs site.
+# Each change to RDoc prepends to one method of RDoc's, so a move of RDoc that
+# changes the method fails RDoculous' tests.
+module RDoculous
+  # What RDoc's text helper must have for Anchors to wrap it.
+  interface _Anchoring
+    # RDoc's anchor for a heading's text.
+    def to_anchor: (String text) -> String
+  end
+
+  # What RDoc's Markdown parser must have for HtmlBlocks to wrap it.
+  interface _ParsingHtmlBlocks
+    # RDoc's rule for an HTML block, which parses the text at the current
+    # position and returns whether it did.
+    def _HtmlBlock: () -> bool?
+
+    # The position of the parser in the Markdown.
+    def pos: () -> Integer
+
+    # Moves the parser to a position in the Markdown.
+    def pos=: (Integer position) -> Integer
+
+    # Whether RDoc's Markdown passes HTML through.
+    def html?: () -> bool
+  end
+
+  # GitHub keeps underscores in a heading's anchor, and RDoc drops them, so a
+  # link such as reference.md#max_retries works on GitHub and not in RDoc's
+  # output. This keeps them, as GitHub does.
+  module Anchors : _Anchoring
+    # The anchor that GitHub gives a heading with +text+: RDoc's anchor of
+    # each part of +text+ between underscores, joined with underscores, so
+    # max_retries stays max_retries where RDoc makes it maxretries.
+    def to_anchor: (String text) -> String
+  end
+
+  # RDoc's Markdown takes its HTML blocks from Markdown.pl: a fixed list of
+  # tags, each running unparsed to its closing tag, so <details> is escaped
+  # and the Markdown inside a <div> is never parsed. GitHub follows CommonMark,
+  # whose HTML block of this kind starts at a line that begins with one of
+  # these tags and ends at the first blank line, so the Markdown after it is
+  # parsed. This is that rule, tried before RDoc's own.
+  module HtmlBlocks : _ParsingHtmlBlocks
+    # The block-level tags of CommonMark 0.31.2, section 4.6, condition 6.
+    TAGS: Array[String]
+
+    # Matches the start of an HTML block of that condition, at the position
+    # where a match is tried.
+    START: Regexp
+
+    # Matches the end of an HTML block of that condition: a blank line, or the
+    # end of the Markdown.
+    END_OF_BLOCK: Regexp
+
+    @string: String
+    @result: RDoc::Markup::Raw?
+
+    # Parses an HTML block as CommonMark does when the text at the current
+    # position starts one, and as RDoc does otherwise. Returns whether it
+    # parsed a block.
+    def _HtmlBlock: () -> bool?
+
+    private
+
+    # Moves the parser past the block that starts at the current position, and
+    # returns the block's text.
+    def take_block: () -> String
+  end
+end

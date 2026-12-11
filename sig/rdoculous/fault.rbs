@@ -1,0 +1,45 @@
+module RDoculous
+  # A part of a KDL document that has a place in its text, as a node, an
+  # entry, a diagnostic, and a Setting do.
+  interface _Placed
+    # The part's place in the document's text, as a Range of byte offsets.
+    def span: () -> Range[Integer]
+  end
+
+  # What is wrong with a part of a settings file, and where the part is.
+  class Fault < Data
+    # The fault of +part+, described by +message+.
+    def self.at: (_Placed part, String message) -> Fault
+
+    # The fault that +diagnostic+, from a text that isn't KDL, describes.
+    def self.of: (Ferro::Kdl::KdlDiagnostic diagnostic) -> Fault
+
+    # The part's place in the file's text, as a Range of byte offsets.
+    attr_reader span: Range[Integer]
+
+    # What is wrong, such as "name takes a string, not 7".
+    attr_reader message: String
+
+    # The fault at +span+, described by +message+.
+    def self.new: (span: Range[Integer], message: String) -> instance
+
+    # The fault at +span+, described by +message+.
+    def initialize: (span: Range[Integer], message: String) -> void
+
+    # The byte offset in the file's text where the part starts.
+    def place: () -> Integer
+
+    # The fault as one line with +path+ and the number of the line of +text+,
+    # the file's text, that the part starts on, such as
+    # ".config/rdoculous/config.kdl:2: name takes a string, not 7".
+    def report: (String path, String text) -> String
+
+    private
+
+    # The number of the line of +text+ that the part starts on, from 1.
+    def line: (String text) -> Integer
+
+    # The text before the part.
+    def before: (String text) -> String
+  end
+end

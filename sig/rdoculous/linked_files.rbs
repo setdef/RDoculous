@@ -1,0 +1,11 @@
+module RDoculous
+  # The files that a run of RDoc's pages show or link to, kept in RDoc's
+  # store, which RDoc makes anew for each run.
+  module LinkedFiles
+    @linked_files: Set[String]?
+
+    # The path of each file that a page shows or links to, from the root of
+    # the version, as FileLinks notes it.
+    def linked_files: () -> Set[String]
+  end
+end

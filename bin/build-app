@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+# Builds RDoculous's app into build/dist, on Apple silicon or any other
+# platform Fledge supports. Fledge ships every file of the folder it builds,
+# the ones Git ignores included, and reads no .gitignore, so this builds a
+# staging folder that holds a copy of what RDoculous needs to run: the files
+# rdoculous.gemspec lists in spec.files, and the files Fledge reads beside
+# them (setdef/Fledge, docs/how-to/smaller-apps.md and docs/reference/
+# fledge-kdl.md). The gemspec is the one list of what ships: a file the app
+# needs at run time belongs in spec.files. Run it under mise (mise x -- bin/build-app),
+# so that it stages with the Ruby that mise.toml pins.
+
+set -euo pipefail
+IFS=$'\n\t'
+
+# Fledge's gem needs Ruby 4.1, which RDoculous itself doesn't run on. A preview
+# serves until 4.1.0's release (setdef/Fledge, README.md, "Compatibility").
+fledge_ruby=4.1.0-preview2
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+
+# mktemp on macOS ignores TMPDIR unless the template names it.
+staging=$(mktemp -d "${TMPDIR:-/tmp}/rdoculous-app.XXXXXX")
+trap 'rm -rf "${staging}"' EXIT
+
+# tar -h copies what a link points to, so the staging folder holds real files.
+cd "${root}"
+{
+  ruby -e 'puts Gem::Specification.load("rdoculous.gemspec").files'
+  printf '%s\n' rdoculous.gemspec Gemfile Gemfile.lock fledge.kdl
+} | tar -chf - -T - | tar -xf - -C "${staging}"
+
+# Fledge's own bundle is in build/, apart from the project's, so that Fledge
+# and its gems stay out of the app (docs/how-to/smaller-apps.md, "Build with
+# Fledge from a separate Gemfile"). The app goes in build/dist.
+cd "${root}/build"
+mise x "ruby@${fledge_ruby}" -- bundle install
+mise x "ruby@${fledge_ruby}" -- bundle exec fledge build "${staging}"

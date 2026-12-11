@@ -1,0 +1,49 @@
+module RDoculous
+  # A link on a page of a built site, read as a browser reads a URL relative
+  # to the page.
+  class Link < Data
+    # The path of the page in the site, such as trunk/doc/guide_md.html.
+    attr_reader page: String
+
+    # The link's href, such as ../README_md.html#install.
+    attr_reader href: String
+
+    # The link to +href+ on +page+.
+    def self.new: (page: String, href: String) -> instance
+
+    # The link to +href+ on +page+.
+    def initialize: (page: String, href: String) -> void
+
+    # Whether the link leads off the site's folder: with a scheme, or from the
+    # root of the server.
+    def elsewhere?: () -> bool
+
+    # The path in the site that the link leads to, without its query and
+    # fragment and with its escapes read: the page itself for a link to a
+    # fragment alone, and a path that starts with .. for one that leads out
+    # of the site.
+    def target: () -> String
+
+    # Whether the link leads off the site, or to a page of +pages+ and its
+    # place on it, or to another of its files.
+    def leads_within?: (Pages pages) -> bool
+
+    # Whether the link reaches its place on a page with +anchors+: the top,
+    # when it has no fragment, an empty one, or top; otherwise the anchor
+    # that matches its fragment, with or without its escapes read.
+    def reaches?: (Set[String] anchors) -> bool
+
+    # The line that says where the link leads nowhere from, such as
+    # "doc/tour.html links to gide.html, which leads nowhere".
+    def to_s: () -> String
+
+    private
+
+    # Whether the link reaches its place on +found+, or else leads to a
+    # file of +pages+.
+    def lands?: (HtmlPage? found, Pages pages) -> bool
+
+    # The link's href, read relative to its page.
+    def url: () -> Url
+  end
+end

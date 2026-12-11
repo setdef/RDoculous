@@ -1,0 +1,28 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class StageTest < Minitest::Test
+  def test_gives_rdoc_the_root_the_readme_and_each_file = Dir.mktmpdir do |folder|
+    arguments = RDoculous::Stage.new(folder:, files: { "lib/shop.rb" => "", "README.md" => "" }).arguments
+
+    assert_equal ["--root", folder, "--main", "README.md", File.join(folder, "lib/shop.rb"), File.join(folder, "README.md")], arguments
+  end
+
+  def test_gives_rdoc_no_main_page_without_a_readme = Dir.mktmpdir do |folder|
+    assert_equal ["--root", folder, File.join(folder, "lib/shop.rb")], RDoculous::Stage.new(folder:, files: { "lib/shop.rb" => "" }).arguments
+  end
+
+  def test_writes_each_file_in_its_folder = Dir.mktmpdir do |folder|
+    RDoculous::Stage.new(folder:, files: { "doc/guides/start.md" => "# Start\n" }).arguments
+
+    assert_equal "# Start\n", File.read(File.join(folder, "doc/guides/start.md"))
+  end
+
+  def test_refuses_a_path_into_a_sibling_folder_whose_name_starts_with_its_own = Dir.mktmpdir do |parent|
+    folder = File.join(parent, "stage")
+    stage = RDoculous::Stage.new(folder:, files: { "../stage-x/evil.md" => "" })
+
+    assert_raises(RDoculous::Error) { stage.arguments }
+  end
+end

@@ -1,0 +1,58 @@
+module RDoculous
+  class HtmlPage
+    # A start tag on a page of a built site.
+    class Tag < Data
+      # A comment, a script, or a style sheet, in whose text a < never starts
+      # a tag.
+      HIDDEN: Regexp
+
+      # A start tag, with its name and its attributes.
+      PATTERN: Regexp
+
+      # An attribute of a tag, with its name and its value in double quotes,
+      # in single quotes, or in neither.
+      ATTRIBUTE: Regexp
+
+      # Each start tag in +html+, outside comments, scripts, and style
+      # sheets, in order.
+      def self.all: (String html) -> Array[Tag]
+
+      # The tag named +name+ whose attributes +text+ gives, as HTML writes
+      # them, such as href="guide.html" class=x.
+      def self.of: (String name, String text) -> Tag
+
+      # The value of each attribute in +text+, by its name in lowercase.
+      def self.attributes: (String text) -> Hash[String, String]
+
+      # The value that the first of +values+ gives, the forms an attribute's
+      # value takes, with HTML's escapes read; an empty one when none does.
+      def self.value: (Array[String?] values) -> String
+
+      # The tag's name in lowercase, such as a.
+      attr_reader name: String
+
+      # The value of each of the tag's attributes, as a browser reads it, by
+      # the attribute's name in lowercase.
+      attr_reader attributes: Hash[String, String]
+
+      # The tag named +name+ with +attributes+.
+      def self.new: (name: String, attributes: Hash[String, String]) -> instance
+
+      # The tag named +name+ with +attributes+.
+      def initialize: (name: String, attributes: Hash[String, String]) -> void
+
+      # The href of a link, or nil for another tag, or for a link without
+      # one.
+      def href: () -> String?
+
+      # The places on the page the tag gives a fragment to lead to: its id,
+      # and a link's name.
+      def anchors: () -> Array[String]
+
+      private
+
+      # Whether the tag is a link, an a.
+      def link?: () -> bool
+    end
+  end
+end

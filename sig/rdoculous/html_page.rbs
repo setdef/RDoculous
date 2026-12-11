@@ -1,0 +1,26 @@
+module RDoculous
+  # A page of a built site, as the links on it and the anchors in it.
+  class HtmlPage
+    @tags: Array[Tag]
+
+    # The page at +path+ in +folder+.
+    def self.read: (String folder, String path) -> HtmlPage
+
+    # The page's path in the site, such as trunk/doc/guide_md.html.
+    attr_reader path: String
+
+    # Each place on the page that a fragment can lead to: the id of every
+    # element, and the name of every link.
+    attr_reader anchors: Set[String]
+
+    # The page at +path+ whose HTML is +html+.
+    def initialize: (path: String, html: String) -> void
+
+    # The href of each link on the page, as a browser reads it, in the
+    # order of the page.
+    def hrefs: () -> Array[String]
+
+    # Each link on the page, in the order of the page.
+    def links: () -> Array[Link]
+  end
+end

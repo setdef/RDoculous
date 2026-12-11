@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= ERB::Util.h(name) %> documentation</title>
+</head>
+<body>
+<main>
+<h1><%= ERB::Util.h(name) %> documentation</h1>
+<ul>
+<%- switcher.links.each do |link| -%>
+<li><a href="<%= ERB::Util.h(link.href(Pathname("."))) %>"><%= ERB::Util.h(link.name) %></a></li>
+<%- end -%>
+</ul>
+</main>
+</body>
+</html>

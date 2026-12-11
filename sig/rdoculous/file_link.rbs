@@ -1,0 +1,57 @@
+module RDoculous
+  # Where a link or an image on a page of the docs leads, read as a browser
+  # reads a URL relative to the page, which is where GitHub leads it from the
+  # page's file, since each page of RDoc's keeps its file's folder.
+  class FileLink < Data
+    # The files whose links RDoc sends to their pages.
+    PAGE: Regexp
+
+    # A Ruby file in lib/ or an RBS file in sig/, whose link SourceLinks sends
+    # to the reference.
+    SOURCE: Regexp
+
+    # A path that leads to no file RDoculous copies: out of the root, to a
+    # file whose link RDoc sends to its page, or to a file whose link
+    # SourceLinks sends to the reference.
+    UNCOPIED: Regexp
+
+    # The URL as the page gives it, such as ../images/chart.png.
+    attr_reader url: String
+
+    # The path of the page in the version's docs, such as doc/guide_md.html.
+    attr_reader page: String
+
+    # The link to +url+ from +page+.
+    def self.new: (url: String, page: String) -> instance
+
+    # The link to +url+ from +page+.
+    def initialize: (url: String, page: String) -> void
+
+    # The path, from the root of the version, of the file the link leads to,
+    # without the URL's fragment or query and with its escapes read, such as
+    # doc/images/chart.png; nil when the link leads off the version's docs,
+    # with a scheme, RDoc's link: among them, or from the root of the server,
+    # to a place on its own page, out of the root, to the page that RDoc makes
+    # of a file, as a link to a Ruby, RDoc, or Markdown file, such as app.rb,
+    # does, or to a signature in sig/, whose link leads to the reference.
+    def file: () -> String?
+
+    # The path, from the root of the version, of the Ruby file in lib/ or the
+    # RBS file in sig/ that the link leads to, such as lib/shop/cart.rb; nil
+    # when it leads to any other file, or off the version.
+    def source: () -> String?
+
+    private
+
+    # Whether the link leads off the version's docs, or to a place on its own
+    # page.
+    def elsewhere?: () -> bool
+
+    # The path, from the root of the version, that the link leads to, without
+    # the URL's fragment or query and with its escapes read.
+    def target: () -> String
+
+    # The URL, read relative to the page.
+    def address: () -> Url
+  end
+end

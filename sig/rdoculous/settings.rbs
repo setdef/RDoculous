@@ -1,0 +1,28 @@
+module RDoculous
+  # A project's settings for RDoculous, as its settings file gives them.
+  class Settings < Data
+    # The settings of a project without a settings file.
+    DEFAULT: Settings
+
+    # The project's name, which every page's title holds, or nil when the
+    # settings don't give one.
+    attr_reader name: String?
+
+    # Whether a build fails on a link that leads nowhere.
+    attr_reader check_links: bool
+
+    # The settings that +document+, a settings file that matches
+    # Schema::SETTINGS, gives, with each setting it leaves out at its
+    # default.
+    def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
+
+    # The settings with +name+ and +check_links+.
+    def self.new: (name: String?, check_links: bool) -> instance
+
+    # The settings with +name+ and +check_links+.
+    def initialize: (name: String?, check_links: bool) -> void
+
+    # Whether a build fails on a link that leads nowhere.
+    def check_links?: () -> bool
+  end
+end

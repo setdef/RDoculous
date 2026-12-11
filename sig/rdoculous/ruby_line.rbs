@@ -1,0 +1,22 @@
+module RDoculous
+  # Patterns of the lines of an example's Ruby, which LeadingComment and
+  # CommentBlock read around each comment.
+  module RubyLine
+    # Matches lines that each hold only a comment, one line after another.
+    COMMENTS: Regexp
+
+    # Matches what may come before the code: comments and blank lines.
+    BEFORE_CODE: Regexp
+
+    # Matches lines that each start at the margin with a #.
+    UNINDENTED: Regexp
+
+    # Matches text that starts with a blank line, or that is empty.
+    BLANK_LINE: Regexp
+
+    # Matches text whose first line that isn't blank starts a class or a
+    # module, or gives a constant its value: what RDoc documents with the
+    # comment above it.
+    DEFINITION: Regexp
+  end
+end

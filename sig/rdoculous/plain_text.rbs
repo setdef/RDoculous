@@ -1,0 +1,30 @@
+module RDoculous
+  # The text of RDoc's inline markup without its markup, as GitHub gives an
+  # image's alt text: A bold chart for A *bold* chart, and the label alone
+  # for a link.
+  class PlainText < Data
+    # The strings and the nodes of markup that RDoc's inline parser reads
+    # from the markup, each node a hash whose :children are strings and nodes
+    # too.
+    attr_reader nodes: Array[String | Hash[Symbol, untyped]]
+
+    # The text of +markup+, in RDoc's inline markup, such as A *bold* chart.
+    def self.of: (String markup) -> instance
+
+    # The text of +node+, a string or a node of markup from RDoc's inline
+    # parser: the string itself, or the text of the node's children.
+    def self.part: (String | Hash[Symbol, untyped] node) -> (String | instance)
+
+    # The text of +nodes+, as RDoc's inline parser reads them.
+    def self.new: (Array[String | Hash[Symbol, untyped]] nodes) -> instance
+                | (nodes: Array[String | Hash[Symbol, untyped]]) -> instance
+
+    # The text of +nodes+, as RDoc's inline parser reads them.
+    def initialize: (Array[String | Hash[Symbol, untyped]] nodes) -> void
+                  | (nodes: Array[String | Hash[Symbol, untyped]]) -> void
+
+    # The text, with each character as the markup gives it once its escapes
+    # are read, such as a *b* for a \*b\*.
+    def to_s: () -> String
+  end
+end

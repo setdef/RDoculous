@@ -1,0 +1,34 @@
+module RDoculous
+  # A URL in RDoc's markup that starts with one slash, such as
+  # /doc/images/chart.png, which GitHub leads from the root of the repository
+  # and a browser would lead from the root of the server.
+  class RootUrl < Data
+    # A URL that starts with one slash and a path, which may be followed by a
+    # query or a fragment.
+    FROM_ROOT: Regexp
+
+    # The URL as the page gives it.
+    attr_reader text: String
+
+    # The path of the page in the version's docs, such as
+    # examples/cart/app_rb.html.
+    attr_reader page: String
+
+    # The URL +text+ on +page+.
+    def self.new: (text: String, page: String) -> instance
+
+    # The URL +text+ on +page+.
+    def initialize: (text: String, page: String) -> void
+
+    # The URL as a browser reads it from the page, which leads to the same
+    # path from the root of the version's docs, such as ../../doc/images/chart.png;
+    # the URL itself when it doesn't lead from the root.
+    def relative: () -> String
+
+    private
+
+    # The path from +page+ to +path+, which is from the root of the version's
+    # docs.
+    def from_page: (String path) -> String
+  end
+end

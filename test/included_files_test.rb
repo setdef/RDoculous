@@ -1,0 +1,51 @@
+# frozen_string_literal: true
+
+require "fileutils"
+require "tmpdir"
+require_relative "test_helper"
+
+class IncludedFilesTest < Minitest::Test
+  def setup
+    @parent = Dir.mktmpdir("rdoculous-included-files-test-")
+    @root = File.join(@parent, "version")
+    write(File.join(@root, "doc", "shared.txt"), "Shared in doc.\n")
+    write(File.join(@root, "notes.txt"), "Notes at the root.\n")
+    write(File.join(@parent, "secret.txt"), "A secret.\n")
+  end
+
+  def teardown = FileUtils.rm_rf(@parent)
+
+  def test_includes_a_file_beside_the_page = assert_equal "Shared in doc.\n", included("shared.txt")
+
+  def test_includes_a_file_in_a_folder_above_the_page = assert_equal "Notes at the root.\n", included("../notes.txt")
+
+  def test_includes_a_file_from_the_root_of_the_version = assert_equal "Notes at the root.\n", included("notes.txt")
+
+  def test_refuses_a_file_outside_the_version
+    error = assert_raises(RDoculous::Error) { included("../../secret.txt") }
+
+    assert_equal "doc/guide.rdoc includes ../../secret.txt, which is outside the version's files", error.message
+  end
+
+  # RDoc puts its root after the folders that --include gives.
+  def test_refuses_a_file_from_a_folder_that_include_adds
+    error = assert_raises(RDoculous::Error) { included("secret.txt", [@parent, @root]) }
+
+    assert_equal "doc/guide.rdoc includes secret.txt, which is outside the version's files", error.message
+  end
+
+  def test_warns_of_a_file_that_isn_t_there
+    warning = assert_raises(Minitest::UnexpectedWarning) { included("../../missing.txt") }
+
+    assert_equal "Couldn't find file to include '../../missing.txt' from #{page}\n", warning.message
+  end
+
+  private def included(name, include_path = [@root]) = RDoc::Markup::PreProcess.new(page, include_path).include_file(name, "", Encoding::UTF_8)
+
+  private def page = File.join(@root, "doc", "guide.rdoc")
+
+  private def write(file, text)
+    FileUtils.mkdir_p(File.dirname(file))
+    File.binwrite(file, text)
+  end
+end

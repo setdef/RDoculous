@@ -1,0 +1,40 @@
+module RDoculous
+  # A released version of the project: a tag named vMAJOR.MINOR.PATCH, read
+  # from git, never from the checkout.
+  class Release
+    include Documented
+
+    # A tag that names a release, with no prerelease or build part.
+    TAG: Regexp
+
+    @git: Git
+
+    # The newest patch release of each minor version among the tags of the
+    # repository, newest first.
+    def self.all: (Git git) -> Array[Release]
+
+    # The tags that name releases, newest first, as git sorts versions.
+    def self.tags: (Git git) -> Array[String]
+
+    # The tag, such as v1.2.3.
+    attr_reader label: String
+
+    # The release that +tag+ names.
+    def initialize: (git: Git, tag: String) -> void
+
+    # vMAJOR.MINOR, such as v1.2 for v1.2.3.
+    def folder: () -> String
+
+    # The path of each plain file of the tag.
+    def listed: () -> Array[String]
+
+    # The contents of each of +paths+ that is a plain file of the tag, as the
+    # tag has it.
+    def read: (Array[String] paths) -> Hash[String, String]
+
+    private
+
+    # The plain files of the tag, as git ls-tree -r -z lists them.
+    def tree: () -> Tree
+  end
+end

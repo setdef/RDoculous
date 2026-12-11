@@ -1,0 +1,41 @@
+module RDoculous
+  class Schema
+    # The rule of a Schema for the settings of one name: how many of them a
+    # settings file may have, and what each one's arguments must be.
+    class Node
+      @count: Count
+      @value: Value
+
+      # The rule of each node node in +document+, a document node.
+      def self.all: (Rule document) -> Array[Node]
+
+      # The name of the settings the rule is for, such as check-links.
+      attr_reader name: String
+
+      # The rule that +rule+, a node node of a KDL Schema, gives. Raises
+      # IndexError when it lacks a +max+ or a +value+.
+      def initialize: (Rule rule) -> void
+
+      # Each fault of +settings+, the settings of the rule's name.
+      def faults: (Array[Setting] settings) -> Array[Fault]
+
+      private
+
+      # A fault at the first of +settings+ past the most the rule takes, if
+      # any is.
+      def extra: (Array[Setting] settings) -> Array[Fault]
+
+      # What is wrong with giving the setting +count+ times.
+      def too_often: (Integer count) -> String
+
+      # Each fault of +setting+.
+      def faults_of: (Setting setting) -> Array[Fault]
+
+      # A fault for each property of +setting+.
+      def properties: (Setting setting) -> Array[Fault]
+
+      # A fault when +setting+ has child nodes.
+      def children: (Setting setting) -> Array[Fault]
+    end
+  end
+end

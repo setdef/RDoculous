@@ -1,0 +1,37 @@
+module RDoculous
+  # What RDoc's choice of a parser must have for UnparseableFiles to wrap it.
+  interface _ChoosingParsersOfFiles
+    # The parser of +content+, the file that +top_level+ stands for, or nil
+    # when RDoc has none.
+    def for: (*untyped) -> RDoc::Parser?
+  end
+
+  # RDoc stops at a file whose parser raises, and so would stop the build of
+  # a version at a signature that its RBS parser can't read. This leaves such
+  # a file out of the version's docs and builds the rest.
+  module UnparseableFiles : _ChoosingParsersOfFiles
+    # The parser of +content+, the file that +top_level+ stands for, as RDoc
+    # chooses it, but one that leaves the file out when it fails to parse the
+    # file, or nil when RDoc has none.
+    def for: (*untyped) -> RDoc::Parser?
+
+    # What a parser of RDoc's must have for Scanning to wrap it.
+    interface _Scanning
+      # Parses the parser's file into the store.
+      def scan: () -> untyped
+    end
+
+    # A parser's scan of its file, which leaves the file out when the scan
+    # raises an error other than RDoculous' own.
+    module Scanning : _Scanning
+      @top_level: RDoc::TopLevel
+      @store: RDoc::Store
+
+      # Scans the file as the parser does. When RDoc can't parse the file,
+      # removes it from the store and notes why in LeftOutFiles. An Error,
+      # such as a file included from outside the version, goes up as it was
+      # raised.
+      def scan: () -> untyped
+    end
+  end
+end

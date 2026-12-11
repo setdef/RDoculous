@@ -1,0 +1,58 @@
+module RDoculous
+  # Lines that each hold only a comment, one after another, in the source of
+  # a Ruby example, with what comes before and after them.
+  class CommentBlock < Data
+    # What a comment's :include: directive includes: nothing, though RDoc
+    # would read the file given in it.
+    INCLUDED: ^(String file, String indent) -> String
+
+    # The block that +match+, a match of RubyLine::COMMENTS in the source of
+    # the example at +path+, found.
+    def self.of: (MatchData match, String path) -> CommentBlock
+
+    # The block's lines, as the source has them.
+    attr_reader comment: String
+
+    # The source before the block.
+    attr_reader before: String
+
+    # The source after the block.
+    attr_reader after: String
+
+    # The path of the example, relative to the root of the version's files.
+    attr_reader path: String
+
+    # The block of the lines +comment+, between +before+ and +after+, in the
+    # example at +path+.
+    def self.new: (comment: String, before: String, after: String, path: String) -> instance
+
+    # The block of the lines +comment+, between +before+ and +after+, in the
+    # example at +path+.
+    def initialize: (comment: String, before: String, after: String, path: String) -> void
+
+    # Whether the block can lead the example: it comes before the code; or
+    # each of its lines starts at the margin, and a blank line or the end of
+    # the source follows it; or it's right above a class, a module, or a
+    # constant, blank lines aside.
+    def leads?: () -> bool
+
+    # The block's text in RDoc's markup, as RDoc reads a comment: without the
+    # # marks, the directives, and the lines between <tt>#--</tt> and
+    # <tt>#++</tt>, and with nothing where an :include: directive was. A
+    # warning that RDoc prints about a directive gives the example's path and
+    # the directive's line.
+    def text: () -> String
+
+    private
+
+    # Whether each of the block's lines starts at the margin, and a blank line
+    # or the end of the source follows it.
+    def apart?: () -> bool
+
+    # The block's lines, without the spaces and tabs before each.
+    def unindented: () -> String
+
+    # The line of the source where the block starts, counting from 1.
+    def line: () -> Integer
+  end
+end

@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class SettingsFile
+    PATH = ".config/rdoculous/config.kdl"
+
+    def initialize(root, schema: Schema::SETTINGS)
+      @file = File.join(root, PATH)
+      @schema = schema
+    end
+
+    def settings = File.file?(@file) ? read(File.read(@file)) : Settings::DEFAULT
+
+    private def read(text)
+      document = parse(text)
+      faults = @schema.faults(document)
+      stop(faults, text) unless faults.empty?
+      Settings.of(document)
+    end
+
+    private def parse(text)
+      Ferro::Kdl::KdlDocument.parse(text)
+    rescue Ferro::Kdl::KdlError => error
+      stop(diagnosed(error), error.input, "#{PATH} isn't KDL")
+    rescue EncodingError
+      stop([], text, "#{PATH} isn't UTF-8 text")
+    end
+
+    private def diagnosed(error) = error.diagnostics.map { Fault.of(it) }
+
+    private def stop(faults, text, *summary) = raise(Error, [*summary, *faults.map { it.report(PATH, text) }].join("\n"))
+  end
+end

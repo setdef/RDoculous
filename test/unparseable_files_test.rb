@@ -1,0 +1,76 @@
+# frozen_string_literal: true
+
+require "stringio"
+require_relative "test_helper"
+
+class UnparseableFilesTest < Minitest::Test
+  # A version whose docs are built from +files+.
+  Version = Data.define(:files) do
+    def folder = "v0.9"
+    def label = "v0.9.1"
+    def read(paths) = files.slice(*paths)
+  end
+
+  BROKEN_SIGNATURE = "class Event\n  def name: (\nend\n"
+
+  def setup
+    @site = Dir.mktmpdir("rdoculous-unparseable-files-test-")
+    @err = StringIO.new
+  end
+
+  def teardown = FileUtils.rm_rf(@site)
+
+  def test_builds_the_rest_of_the_version_around_a_file_rdoc_can_t_parse
+    build("README.md" => "# Shop\n", "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n", "sig/event.rbs" => BROKEN_SIGNATURE)
+
+    assert_path_exists File.join(@site, "v0.9", "Shop.html")
+    assert_includes File.read(File.join(@site, "v0.9", "index.html")), "<h1 id=\"shop\">"
+  end
+
+  def test_leaves_rdoc_s_own_report_of_the_failure_unprinted = assert_silent { build("sig/event.rbs" => BROKEN_SIGNATURE) }
+
+  def test_says_which_version_and_file_it_left_out_and_why
+    build("sig/event.rbs" => BROKEN_SIGNATURE)
+
+    assert_match(%r{\Ardoculous: v0\.9\.1: leaving out sig/event\.rbs, which RDoc can't parse: .*Syntax error}, @err.string)
+    assert_equal 1, @err.string.lines.size
+  end
+
+  def test_keeps_the_classes_of_the_files_it_can_parse
+    build("sig/shop.rbs" => "# The shop.\nclass Shop\nend\n", "sig/event.rbs" => BROKEN_SIGNATURE)
+
+    assert_path_exists File.join(@site, "v0.9", "Shop.html")
+    assert_empty(@err.string.lines.grep_v(%r{sig/event\.rbs}))
+  end
+
+  def test_says_nothing_of_a_version_whose_files_all_parse
+    build("README.md" => "# Shop\n", "sig/event.rbs" => "class Event\nend\n")
+
+    assert_empty @err.string
+  end
+
+  def test_names_the_file_by_its_path_in_the_version_not_in_the_folder_rdoc_read
+    build("sig/event.rbs" => BROKEN_SIGNATURE)
+
+    refute_includes @err.string, Dir.tmpdir
+  end
+
+  def test_stops_the_build_at_an_include_outside_the_version
+    error = assert_raises(RDoculous::Error) { capture_io { build("lib/shop.rb" => "# :include: ../../../../../../etc/hosts\nmodule Shop\nend\n") } }
+
+    assert_includes error.message, "which is outside the version's files"
+  end
+
+  def test_chooses_no_parser_for_a_binary_file_as_rdoc_does
+    image = File.join(@site, "logo.png")
+    File.binwrite(image, "\0\0")
+
+    assert_nil RDoc::Parser.for(RDoc::TopLevel.new(image), "", RDoc::Options.new, nil)
+  end
+
+  private def build(files)
+    version = Version.new(files)
+    switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
+    RDoculous::Reference.new(name: "Shop", version:, switcher:, err: @err).write(@site)
+  end
+end

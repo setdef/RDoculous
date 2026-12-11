@@ -1,0 +1,21 @@
+module RDoculous
+  # A temporary folder that holds a copy of one version's files, for RDoc to
+  # read, so that RDoc reads nothing else of the repository.
+  class Stage
+    @folder: String
+    @files: Hash[String, String]
+
+    # The copy of +files+, the contents of each file by its path, in +folder+.
+    def initialize: (folder: String, files: Hash[String, String]) -> void
+
+    # Writes the files into the folder, and returns RDoc's arguments for
+    # them: the root, the README as the main page, and each file. Raises
+    # Error when a path leads out of the folder.
+    def arguments: () -> Array[String]
+
+    private
+
+    # RDoc's arguments for the main page.
+    def main_page: () -> Array[String]
+  end
+end

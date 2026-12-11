@@ -1,0 +1,35 @@
+module RDoculous
+  class Schema
+    # The rule of a Schema for the arguments of a setting: how many it takes,
+    # and of which type.
+    class Value
+      @count: Count
+      @type: Type
+
+      # +number+ arguments, in words, such as "2 arguments".
+      def self.arguments: (Integer number) -> String
+
+      # The rule that +rule+, a value node of a KDL Schema, gives. Raises
+      # IndexError when it lacks a +min+, a +max+, or a +type+.
+      def initialize: (Rule rule) -> void
+
+      # Each fault of the arguments of +setting+.
+      def faults: (Setting setting) -> Array[Fault]
+
+      private
+
+      # A fault at +setting+ when it has fewer arguments than the rule takes.
+      def too_few: (Setting setting) -> Array[Fault]
+
+      # A fault at the first argument of +setting+ past the most the rule
+      # takes, if any is.
+      def too_many: (Setting setting) -> Array[Fault]
+
+      # What is wrong with too few arguments to +setting+.
+      def fewest: (Setting setting) -> String
+
+      # What is wrong with too many arguments to +setting+.
+      def most: (Setting setting) -> String
+    end
+  end
+end

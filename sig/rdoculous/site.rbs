@@ -1,0 +1,37 @@
+module RDoculous
+  # A project's docs site: a folder of each version's docs, and an index
+  # page that links to each.
+  class Site
+    @project: Project
+    @output: OutputFolder
+    @err: IO
+
+    # The site of +project+, in the folder +output+, which tells its progress
+    # on +err+.
+    def initialize: (project: Project, output: String, err: IO) -> void
+
+    # Builds every version's docs in a new folder, then puts it in the output
+    # folder's place. Raises Error, and leaves the output folder as it was,
+    # when the output folder holds files RDoculous didn't write, when a
+    # version fails to build, or when the project opts in to checking links
+    # and a link leads nowhere.
+    def build: () -> void
+
+    private
+
+    # Writes every version and the index page into +folder+, then checks
+    # their links if the project opts in.
+    def write: (String folder) -> void
+
+    # Checks the links of the site in +folder+ when the project opts in.
+    # Raises Error when a link leads nowhere.
+    def check: (String folder) -> void
+
+    # Writes the docs of each version that +switcher+ lists into +folder+.
+    def write_versions: (String folder, Switcher switcher) -> void
+
+    # Writes the docs of +version+ into +folder+, with +switcher+ on each
+    # page, showing +version+.
+    def write_version: (String folder, _Version version, Switcher switcher) -> void
+  end
+end

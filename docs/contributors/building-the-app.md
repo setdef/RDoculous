@@ -1,0 +1,25 @@
+# How RDoculous builds its app
+
+This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. [README.md](../../README.md) says how to build it.
+
+## Why the app is built from a staging folder
+
+Fledge copies the whole folder it builds into the app, and leaves out only `.git`, Bundler's folders, the folder it writes the app into, and folders that hold a `CACHEDIR.TAG`. It reads no `.gitignore`, so a build of the project's folder would ship the files that Git ignores, such as `issues/`, `coverage/`, `tmp/`, and local notes for agents (setdef/Fledge, `docs/how-to/smaller-apps.md`, "Keep files out of the project's copy"). Fledge honors a `CACHEDIR.TAG` only for a whole folder, so it ships a single file such as `CLAUDE.local.md` whatever tags the project has, and tagging `docs/` or `test/` would hide them from every backup tool too.
+
+`bin/build-app` instead copies into a temporary folder the files that `rdoculous.gemspec` lists in `spec.files`, and builds that folder. The gemspec is the one list of what ships: a gem built from it holds the same files, so a file that RDoculous needs at run time and the gemspec lacks fails there as well, and the fix is in the gemspec. The copy follows links, so the staging folder holds files and never a link into the working copy.
+
+Fledge reads four more files beside those, so the script copies them too:
+
+- `Gemfile` and `Gemfile.lock`, which list the gems Fledge ships (`Gemfile` has `gemspec`, so Bundler needs `rdoculous.gemspec` as well);
+- `fledge.kdl`, the app's settings;
+- `rdoculous.gemspec`, which Fledge reads for the program to run, `exe/rdoculous`, since `fledge.kdl` lists none.
+
+## Why Fledge has a separate bundle
+
+`build/Gemfile` holds Fledge, apart from the project's `Gemfile`, so that Fledge, `kdl`, and the gems `kdl` needs don't ship in the app and don't hold back the versions of the app's gems (setdef/Fledge, `docs/how-to/smaller-apps.md`, "Build with Fledge from a separate Gemfile"). The script builds the staging folder by its path from `build/`, as that guide does.
+
+## Traps
+
+- Fledge's gem needs Ruby 4.1, and RDoculous runs on the Ruby that `mise.toml` pins, 4.0. The script runs Fledge on a 4.1 preview through `mise x ruby@...`, and the pin in the script moves to 4.1.0 once it's released.
+- Fledge ships every gem `bundle exec` would set up, so the app holds the gems of the `check` group (RuboCop, Steep, and the rest) as well. Leaving a group out is a setting of Bundler's (`BUNDLE_WITHOUT`), which this build doesn't use.
+- Fledge writes `app/.bundle/config` into the app. The working copy's `.gitignore` lists `.bundle/`, so a check that every file of the app is one Git doesn't ignore must skip that file.

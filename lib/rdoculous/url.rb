@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+require "uri"
+
+module RDoculous
+  class Url < Data.define(:text, :page)
+    # A URL with a scheme, such as https: or mailto:, or one that starts
+    # with /, leads off the folder of the pages, to wherever they're served.
+    ELSEWHERE = %r{\A(?:[a-z][a-z\d+.-]*:|/)}i
+
+    OUTSIDE = %r{\A\.\.(?:/|\z)}
+
+    def elsewhere? = ELSEWHERE.match?(text)
+
+    def target = path.empty? ? page : resolved
+
+    private def path = URI.decode_uri_component(text[/\A[^?#]*/].to_s)
+
+    private def resolved = folder.join(path).cleanpath.to_s
+
+    private def folder = Pathname(File.dirname(page))
+  end
+end

@@ -1,0 +1,22 @@
+module RDoculous
+  # What RDoc's store must have for LeftOutFiles to extend it.
+  interface _RemovingFiles
+    # Removes the file at +relative_name+, from the root of the version, and
+    # the classes and modules that it defines.
+    def remove_file: (String relative_name) -> void
+  end
+
+  # The files that RDoc couldn't parse in a run, kept in RDoc's store, which
+  # RDoc makes anew for each run.
+  module LeftOutFiles : _RemovingFiles
+    @left_out_files: Hash[String, String]?
+
+    # Why RDoc couldn't parse each file that the run left out, by the file's
+    # path from the root of the version.
+    def left_out_files: () -> Hash[String, String]
+
+    # Removes the file at +path+, from the root of the version, from the
+    # store, and notes the first line of +error+'s message as why.
+    def leave_out: (String path, StandardError error) -> String
+  end
+end

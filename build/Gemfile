@@ -1,0 +1,7 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+# Fledge builds RDoculous from here, so Fledge and its gems stay out of the
+# app. Fledge's release tag decides which runtime the build downloads.
+gem "fledge", github: "setdef/Fledge", tag: "v0.19.2"

@@ -1,0 +1,12 @@
+.bundle/
+# Bundler's install path, and the gems it copies into vendor/cache.
+/vendor/
+tmp/
+coverage/
+reports/
+.idea/
+/*.gem
+# RDoc writes its HTML into doc/ when no output folder is given.
+/doc/
+# bin/build-app writes the app here.
+/build/dist/

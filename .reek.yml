@@ -1,0 +1,35 @@
+# Reek checks for every smell it knows at its own limits, but two.
+detectors:
+  # IrresponsibleModule asks for a comment directly above each class and
+  # module in lib/. A module's doc comment goes in its signature in sig/
+  # instead (CONTRIBUTING.md, "Writing code"): CONTRIBUTING.md forbids a comment
+  # above a definition in lib/, and the RDoc coverage check fails on a
+  # public module with no doc comment in sig/.
+  IrresponsibleModule:
+    enabled: false
+
+  # RDoc's generated Markdown parser runs each grammar rule as a method named
+  # for the rule, through apply(:_HtmlBlock) and __send__, so a module
+  # prepended to RDoc::Markdown replaces the rule only by defining a method
+  # named _HtmlBlock, or _Image for the rule of an image, which the parser
+  # runs through apply(:_Image) (rdoc 8.1.0, lib/rdoc/markdown.rb). RDoc's
+  # HTML formatter reads an image's rdoc-image: link only in
+  # handle_RDOCLINK, which every path to an image calls (rdoc 8.1.0,
+  # RDoc::Markup::ToHtml), so RDoculous::FileLinks, prepended to it, sees
+  # each image only by defining a method of that name, as does
+  # RDoculous::RootLinks, which must lead an image's source before RDoc
+  # writes it. Reek rejects the
+  # uppercase letters in these names.
+  UncommunicativeMethodName:
+    exclude:
+      - RDoculous::HtmlBlocks#_HtmlBlock
+      - RDoculous::MarkdownImage::Writing#_Image
+      - RDoculous::FileLinks#handle_RDOCLINK
+      - RDoculous::RootLinks#handle_RDOCLINK
+
+  # RDoc chooses the parser of each file with Parser.for(top_level, content,
+  # options, stats), and RDoculous::Example::Choice wraps that method, so it
+  # takes the same four parameters.
+  LongParameterList:
+    exclude:
+      - RDoculous::Example::Choice#for

@@ -1,0 +1,10 @@
+<nav class="rdoculous-versions" aria-label="Versions">
+  <details>
+    <summary><%= h switcher.current.label %></summary>
+    <ul>
+<%- switcher.links.each do |link| -%>
+      <li><a href="<%= h link.href(rel_prefix + "..") %>" aria-current="<%= link.current %>"><%= h link.name %></a></li>
+<%- end -%>
+    </ul>
+  </details>
+</nav>

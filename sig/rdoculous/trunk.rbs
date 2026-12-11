@@ -1,0 +1,42 @@
+module RDoculous
+  # The project as it is in the checkout: the files git tracks, and the ones
+  # it would track, as they are on disk now, changes included.
+  class Trunk
+    include Documented
+
+    @git: Git
+    @root: String
+
+    # Whether +file+ is a plain file, reached through no symbolic link.
+    def self.plain_file?: (String file) -> bool
+
+    # Trunk of the repository whose root is +root+.
+    def initialize: (git: Git, root: String) -> void
+
+    # Always trunk.
+    def folder: () -> String
+
+    # Always trunk.
+    def label: () -> String
+
+    # The path of each file git tracks, and of each it would track.
+    def listed: () -> Array[String]
+
+    # The contents of each of +paths+ that git lists. A symbolic link, or a
+    # file in a folder that is one, is left out, so that the site never shows
+    # a file from outside the repository.
+    def read: (Array[String] paths) -> Hash[String, String]
+
+    private
+
+    # The contents of the file at +path+ in the checkout.
+    def contents: (String path) -> String
+
+    # Those of +paths+ whose files are plain files, reached through no
+    # symbolic link.
+    def plain: (Array[String] paths) -> Array[String]
+
+    # The full path of +path+ in the checkout.
+    def full: (String path) -> String
+  end
+end

@@ -1,0 +1,31 @@
+module RDoculous
+  # The pages of a built site, and the links on them, each of which leads to
+  # a page, to an anchor on one, or to another file of the site, or leads
+  # off the site.
+  class Pages
+    @folder: String
+    @pages: Hash[String, HtmlPage]
+
+    # The pages of the site in +folder+, read once.
+    def initialize: (String folder) -> void
+
+    # Raises Error, with a line for each link that leads nowhere, when any
+    # does.
+    def check_links: () -> void
+
+    # A line for each link that leads nowhere, with its page and its href,
+    # in the order of the pages' paths.
+    def broken_links: () -> Array[String]
+
+    # The page at +path+, or the index page of the folder at +path+, or nil.
+    def at: (String path) -> HtmlPage?
+
+    # Whether +path+ is a file in the site.
+    def file?: (String path) -> bool
+
+    private
+
+    # The links on every page.
+    def links: () -> Array[Link]
+  end
+end

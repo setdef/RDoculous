@@ -1,0 +1,22 @@
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "MIT-0"
+
+[[annotations]]
+path = ["**/*.md", "Gemfile.lock"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "CC0-1.0"
+
+# .rubocop_baseline.yml is a copy of a file from Kerrick/ruby_quality, under MIT,
+# and keeps its own SPDX header. The last table that matches a file is
+# the only one REUSE uses for it, so this table, with no license or copyright
+# of its own, leaves the header as the file's only information instead of
+# adding setdef's copyright and MIT-0 to it, as the table for "**" would.
+[[annotations]]
+path = ".rubocop_baseline.yml"
+precedence = "closest"

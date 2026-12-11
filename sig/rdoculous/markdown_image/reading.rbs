@@ -1,0 +1,29 @@
+module RDoculous
+  class MarkdownImage
+    # What RDoc's HTML formatter must have for Reading to wrap it.
+    interface _ReadingLinks
+      # Adds the patterns of RDoc's markup that the formatter renders, such as
+      # rdoc-image: links.
+      def init_regexp_handlings: () -> void
+
+      # RDoc's HTML for +url+, a link in one of RDoc's schemes, such as an
+      # image's rdoc-image:.
+      def handle_regexp_RDOCLINK: (String url) -> String?
+    end
+
+    # Makes RDoc's HTML formatter render an image in braces, as
+    # MarkdownImage#to_s writes one, with its whole alt text, and leaves the
+    # rest of RDoc's markup to RDoc.
+    module Reading : _ReadingLinks
+      @markup: RDoc::Markup
+
+      # Adds RDoc's patterns, then the pattern of an image in braces.
+      def init_regexp_handlings: () -> void
+
+      # RDoc's HTML for +link+, an image in braces, such as
+      # {rdoc-image:chart.png:A chart}, as for the same image without the
+      # braces: <img src="chart.png" alt="A chart">.
+      def handle_regexp_braced_image: (String link) -> String?
+    end
+  end
+end

@@ -1,0 +1,58 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class ExampleTest < Minitest::Test
+  SOURCE = <<~RUBY
+    # frozen_string_literal: true
+
+    require "shop"
+
+    # Prints the cart.
+    #
+    # Run it with <tt>ruby examples/cart/app.rb</tt>.
+    class CartApp
+      def run = puts(Shop.cart)
+    end
+  RUBY
+
+  def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Example, parser
+
+  def test_makes_a_page = assert_predicate file, :text?
+
+  def test_adds_no_class_to_the_reference = assert_empty file.store.all_classes_and_modules
+
+  def test_titles_the_page_with_the_file_s_name = assert_equal "<code>app.rb</code>", headings.first
+
+  def test_shows_the_leading_comment = assert_includes html, "<p>Run it with <code>ruby examples/cart/app.rb</code>.</p>"
+
+  def test_shows_the_source_under_its_heading = assert_equal ["<code>app.rb</code>", "Source"], headings
+
+  def test_shows_the_whole_source_as_ruby = assert_equal [[:ruby, SOURCE]], verbatims.map { [it.format, it.text] }
+
+  def test_shows_the_source_alone_without_a_leading_comment
+    assert_equal ["<code>app.rb</code>", "Source"], headings("puts 1\n")
+    assert_equal 1, verbatims("puts 1\n").size
+  end
+
+  def test_names_the_example_in_a_warning_about_its_comment
+    warning = assert_raises(Minitest::UnexpectedWarning) { file("# The cart.\n# :call-seq:\n#   cart.total\n# Totals it.\nputs 1\n") }
+
+    assert_equal "examples/cart/app.rb:2 Multiline directive :call-seq: should end with a blank line.\n", warning.message
+  end
+
+  private def parser(source = SOURCE)
+    top_level = RDoc::Store.new(RDoc::Options.new).add_file("/version/examples/cart/app.rb", relative_name: "examples/cart/app.rb")
+    RDoc::Parser.for(top_level, source, top_level.store.options, RDoc::Stats.new(top_level.store, 1, 0))
+  end
+
+  private def file(source = SOURCE) = parser(source).scan
+
+  private def document(source = SOURCE) = file(source).then { it.parse(it.comment) }
+
+  private def headings(source = SOURCE) = document(source).table_of_contents.map(&:plain_html)
+
+  private def verbatims(source = SOURCE) = document(source).parts.grep(RDoc::Markup::Verbatim)
+
+  private def html = file.description
+end

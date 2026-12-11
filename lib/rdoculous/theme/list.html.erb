@@ -1,0 +1,8 @@
+<ul class="<%= kind %>">
+<%- folder.own_pages.each do |page| -%>
+<li><a href="<%= ERB::Util.h(contents.href(page)) %>"<%= ' aria-current="page"' if contents.current?(page) %>><%= page.title %></a></li>
+<%- end -%>
+<%- folder.folders.each do |inner| -%>
+<li><details<%= " open" if contents.open?(inner) %>><summary><%= ERB::Util.h(inner.name) %></summary><%= contents.list(inner, "link-list") %></details></li>
+<%- end -%>
+</ul>

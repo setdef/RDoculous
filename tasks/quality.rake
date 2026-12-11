@@ -1,0 +1,132 @@
+# frozen_string_literal: true
+
+require "rubocop/rake_task"
+
+# A cop that raises RuboCop::Warning, as one with a setting it can't read
+# does, stops checking that code, and RuboCop counts it only as a warning and
+# exits 0. --raise-cop-error makes that, and every other error inside a cop,
+# end the run with status 2.
+#
+# RuboCop reads every file under the project's folder, ignored ones too. The
+# task names the files git lists, tracked or not ignored, and
+# --only-recognized-file-types keeps those RuboCop reads as Ruby.
+RuboCop::RakeTask.new do |task|
+  task.options = %w[--raise-cop-error --only-recognized-file-types]
+  task.patterns = IO.popen(%w[git ls-files -z --cached --others --exclude-standard], &:read).split("\0")
+end
+
+# Flog and Flay read the code that RDoculous runs: each Ruby file under lib/.
+DESIGN_SOURCES = Dir["lib/**/*.rb"].freeze
+
+# The highest Flog score a method may have: that of RDoculous' most complex
+# method. Lower it whenever that method gets simpler; never raise it.
+FLOG_LIMIT = 9.1
+
+# The smallest mass of code that Flay compares. Lower it whenever no
+# duplicate shows at a smaller mass; never raise it.
+FLAY_MASS = 16
+
+desc "Fail when Flog scores a method above #{FLOG_LIMIT}"
+task :flog do
+  require "flog"
+  # RubyCritic 5.0.0 also passes continue: true, with which Flog skips a
+  # file it can't parse, and so checks nothing there. Without it, Flog
+  # raises.
+  flog = Flog.new(methods: true)
+  flog.flog(*DESIGN_SOURCES)
+  scores = flog.totals.sort_by { |_, score| -score }
+  complex = scores.select { |_, score| score.round(1) > FLOG_LIMIT }
+  complex.each { |method, score| puts format("%.1f: %s %s", score, method, flog.method_locations[method]) }
+  abort "Flog scores #{complex.size} method(s) above #{FLOG_LIMIT}" unless complex.empty?
+  puts format("The most complex method, %s, scores %.1f", *scores.first)
+end
+
+desc "Fail when Flay finds the same code twice, at a mass of #{FLAY_MASS} or more"
+task :flay do
+  require "flay"
+  flay = Flay.new(mass: FLAY_MASS)
+  flay.process(*DESIGN_SOURCES)
+  flay.report
+  abort "Flay found duplicated code" unless flay.total.zero?
+end
+
+desc "Fail on every code smell Reek finds (.reek.yml)"
+task :reek do
+  require "reek"
+  # Reek's command line skips a file whose name doesn't end in .rb, even
+  # one named on it, so the task hands each file to Reek's examiner, as
+  # RubyCritic does. The examiner raises on a file it can't read.
+  configuration = Reek::Configuration::AppConfiguration.from_path(Pathname(".reek.yml"))
+  location = Reek::Report::SingleLineLocationFormatter
+  report = Reek::Report::TextReport.new(warning_formatter: Reek::Report::SimpleWarningFormatter.new(location_formatter: location))
+  DESIGN_SOURCES.each { report.add_examiner(Reek::Examiner.new(Pathname(it), configuration:)) }
+  report.show
+  abort "Reek found code smells" if report.smells?
+end
+
+# Run rubycritic in a shell to prevent it from exiting the rake process. It
+# fails when its score falls below minimum_score in .rubycritic.yml, and it
+# reads no .rbs file, so sig/ isn't named.
+desc "Fail when RubyCritic's score of the code falls below .rubycritic.yml's minimum"
+task :rubycritic do
+  sh "bundle", "exec", "rubycritic", "--no-browser", "lib"
+end
+
+desc "Lint the shell scripts under bin/"
+task :shellcheck do
+  scripts = Dir["bin/*"].select { File.open(it, &:readline).match?(/\A#!.*\b(ba)?sh\b/) }
+  sh "shellcheck", *scripts
+end
+
+desc "Fail when Poka-Yoke Mutation's miss rate is over andon in .config/pym/config.kdl"
+task :pym do
+  # pym starts the project's Ruby and sets up the project's bundle itself, so
+  # it runs outside the bundle that runs this task (its documentation:
+  # "Run pym by name ... not through bundle exec").
+  Bundler.with_unbundled_env { sh "pym", "verify" }
+end
+
+namespace :rbs do
+  desc "Validate the signatures in sig/"
+  task :validate do
+    # The libraries the Steepfile gives Steep, whose types sig/ names, but
+    # ferro-usage_lib, which tasks/rbs/ stands in for.
+    libraries = %w[cgi-escape delegate erb ferro-kdl fileutils open3 pathname strscan tmpdir uri].flat_map { ["-r", it] }
+    sh "bundle", "exec", "rbs", *libraries, "-I", "sig", "-I", "tasks/rbs", "validate"
+  end
+end
+
+namespace :reuse do
+  desc "Run the REUSE Tool to confirm REUSE compliance"
+  task :lint do
+    sh "reuse", "lint"
+  end
+end
+task(:reuse) { Rake::Task["reuse:lint"].invoke }
+
+namespace :lint do
+  task :safe_rdoc_coverage do
+    sh "bundle", "exec", "rake", "rdoc:coverage"
+  end
+end
+
+namespace :usage do
+  desc "Lint the command-line spec, rdoculous.usage.kdl: any warning fails"
+  task :lint do
+    sh "usage", "lint", "--warnings-as-errors", "rdoculous.usage.kdl"
+  end
+
+  # usage 7.5.0 has no check mode, so this generates the reference again and
+  # compares it with the file, byte for byte.
+  desc "Fail when docs/reference/cli.md differs from what rdoculous.usage.kdl generates"
+  task :reference do
+    generated = IO.popen(%w[usage generate markdown --file rdoculous.usage.kdl --out-file -], &:read)
+    abort "rake usage:reference: usage generate markdown failed" unless $?.success?
+    next if File.exist?("docs/reference/cli.md") && generated == File.read("docs/reference/cli.md")
+
+    abort <<~MESSAGE
+      rake usage:reference: docs/reference/cli.md isn't what rdoculous.usage.kdl generates. Never edit it by hand. Generate it again with:
+        usage generate markdown --file rdoculous.usage.kdl --out-file docs/reference/cli.md
+    MESSAGE
+  end
+end

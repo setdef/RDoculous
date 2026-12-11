@@ -1,0 +1,20 @@
+module RDoculous
+  class MarkdownImage
+    # What RDoc's Markdown parser must have for Writing to wrap it.
+    interface _ParsingImages
+      # RDoc's rule for an image, which parses the Markdown at the current
+      # position and returns whether it did.
+      def _Image: () -> bool?
+    end
+
+    # Makes RDoc's Markdown parser write each image as MarkdownImage#to_s
+    # gives it.
+    module Writing : _ParsingImages
+      @result: String
+
+      # Parses an image at the current position as RDoc does, and writes it as
+      # MarkdownImage#to_s gives it. Returns whether it parsed an image.
+      def _Image: () -> bool?
+    end
+  end
+end

@@ -1,0 +1,33 @@
+module RDoculous
+  # RDoc doesn't write a page for a Ruby file in lib/, and still sends a
+  # Markdown link to lib/shop/cart.rb to lib/shop/cart_rb.html, a page it
+  # never writes, and a link to sig/shop/cart.rbs to the signature file. This sends
+  # such a link to the page of the class or module that documents the file,
+  # as ClassPages finds it.
+  module SourceLinks : _LinkingFiles
+    @from_path: String
+    @context: RDoc::CodeObject
+
+    # The link for +url+, with +text+ as its label: to the page of the class
+    # or module that documents the file, without the URL's fragment, which
+    # leads to lines of the file on GitHub, when +url+ leads to a Ruby file in lib/ or an
+    # RBS file in sig/; RDoc's link otherwise.
+    def gen_url: (String url, String text) -> String
+
+    private
+
+    # The path from the page to the page of the class or module that
+    # documents the file +url+ leads to, if any.
+    def reference_page: (String url) -> String?
+
+    # The class or module that documents the file +url+ leads to, if any.
+    def class_module: (String url) -> RDoc::ClassModule?
+
+    # The classes and modules with a page in the reference.
+    def class_pages: () -> ClassPages
+
+    # The path of the Ruby file in lib/ or the RBS file in sig/ that +url+
+    # leads to, if it leads to one.
+    def source: (String url) -> String?
+  end
+end

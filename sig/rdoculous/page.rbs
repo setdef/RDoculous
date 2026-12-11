@@ -1,0 +1,47 @@
+module RDoculous
+  # A page of a version's docs, made from a Markdown or RDoc file, as the
+  # sidebar lists it.
+  class Page < Data
+    # The path of the main page, which RDoc renders as the version's
+    # index.html.
+    MAIN: String
+
+    # The page made from +file+, which RDoc has parsed.
+    def self.of: (RDoc::TopLevel file) -> Page
+
+    # The text of +file+'s first heading, of any level, as HTML, such as
+    # The <code>guide</code>; or the file's name without its extension, as
+    # escaped HTML, when the file has no heading.
+    def self.title: (RDoc::TopLevel file) -> String
+
+    # The first heading of +file+, of any level, or nil when it has none.
+    def self.heading: (RDoc::TopLevel file) -> RDoc::Markup::Heading?
+
+    # The folders that hold +file+, outermost first.
+    def self.folders: (RDoc::TopLevel file) -> Array[String]
+
+    # The page's path in the version's docs, such as doc/guide_md.html.
+    attr_reader path: String
+
+    # The page's title, as HTML.
+    attr_reader title: String
+
+    # The folders that hold the page's file, outermost first, such as doc and
+    # tour for doc/tour/start.md; none for a file at the root.
+    attr_reader folders: Array[String]
+
+    # The page at +path+, with +title+, in +folders+.
+    def self.new: (path: String, title: String, folders: Array[String]) -> instance
+
+    # The page at +path+, with +title+, in +folders+.
+    def initialize: (path: String, title: String, folders: Array[String]) -> void
+
+    # Whether the page is the main page, which RDoc renders as the version's
+    # index.html.
+    def main?: () -> bool
+
+    # The name of the folder at +depth+ among those that hold the page,
+    # counting from 0 at the outermost, or nil when the page is less deep.
+    def folder_at: (Integer depth) -> String?
+  end
+end

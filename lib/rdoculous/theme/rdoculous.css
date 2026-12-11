@@ -1,0 +1,157 @@
+/*
+ * RDoculous' additions to the Aliki theme, which RDoc links after Aliki's
+ * own style sheet on every page.
+ */
+
+/*
+ * The version switcher follows Aliki's header in the page, and sits over its
+ * right end, before the theme toggle, as Aliki's sidebar toggle sits over its
+ * left end. On a narrow screen, the header gets a right padding as wide as
+ * the switcher, so that its items stay clear of it.
+ */
+:root {
+  --rdoculous-versions-width: 7rem;
+}
+
+.rdoculous-versions {
+  position: fixed;
+  top: calc(var(--layout-header-height) / 2);
+  right: calc(var(--space-6) + 2.5rem + var(--space-3));
+  z-index: calc(var(--z-fixed) + 1);
+  transform: translateY(-50%);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+}
+
+.rdoculous-versions summary {
+  max-width: var(--rdoculous-versions-width);
+  overflow: hidden;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  list-style: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdoculous-versions summary::-webkit-details-marker {
+  display: none;
+}
+
+.rdoculous-versions summary::after {
+  content: " \25BE";
+}
+
+.rdoculous-versions summary:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.rdoculous-versions ul {
+  position: absolute;
+  right: 0;
+  max-height: calc(100vh - var(--layout-header-height));
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1) 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-background-primary);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+}
+
+.rdoculous-versions a {
+  display: block;
+  padding: var(--space-1) var(--space-4);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rdoculous-versions a:hover {
+  background: var(--color-background-secondary);
+  color: var(--color-accent-primary);
+}
+
+.rdoculous-versions a[aria-current="true"] {
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (width <= 1023px) {
+  .rdoculous-versions {
+    right: var(--space-4);
+  }
+
+  header.top-navbar {
+    padding-right: calc(var(--space-4) + var(--rdoculous-versions-width) + var(--space-3));
+  }
+}
+
+/*
+ * On a phone, the header's first row is as wide as the screen, and holds the
+ * hamburger, the title, the search and the theme toggle, with no room left
+ * for the switcher beside them. The header grows a second row, and the
+ * switcher sits at its left end, under the title. Aliki's own rules size the
+ * sidebar, its toggle, and every anchor's scroll margin from
+ * --layout-header-height, so growing that variable moves them all.
+ * --rdoculous-header-row repeats Aliki's 64px, and a test fails when Aliki's
+ * header height moves. The title wraps, up to three lines, instead of being
+ * cut off, because the title is the project's name and the version's label.
+ */
+@media (width <= 479px) {
+  :root {
+    --rdoculous-header-row: 64px;
+    --rdoculous-versions-row: 2.75rem;
+    --layout-header-height: calc(var(--rdoculous-header-row) + var(--rdoculous-versions-row));
+  }
+
+  header.top-navbar {
+    box-sizing: border-box;
+    padding: 0 var(--space-3) var(--rdoculous-versions-row);
+    gap: var(--space-2);
+  }
+
+  header.top-navbar .navbar-brand {
+    display: -webkit-box;
+    margin-left: var(--space-8);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  #sidebar-navigation-toggle {
+    top: calc(var(--rdoculous-header-row) / 2);
+  }
+
+  .rdoculous-versions {
+    top: calc(var(--rdoculous-header-row) + var(--rdoculous-versions-row) / 2);
+    right: auto;
+    left: var(--space-3);
+  }
+
+  .rdoculous-versions summary {
+    max-width: calc(100vw - 2 * var(--space-3));
+    min-height: 2.5rem;
+    box-sizing: border-box;
+    line-height: 1.5rem;
+  }
+
+  .rdoculous-versions ul {
+    right: auto;
+    left: 0;
+    max-width: calc(100vw - 2 * var(--space-3));
+  }
+}
+
+/* The page being read, in the sidebar's list of pages. */
+#sidebar-navigation a[aria-current="page"] {
+  color: var(--color-accent-primary);
+  font-weight: var(--font-weight-semibold);
+}

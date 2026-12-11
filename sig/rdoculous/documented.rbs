@@ -1,0 +1,20 @@
+module RDoculous
+  # What a version must have for Documented to give its files.
+  interface _ListingFiles
+    # The path of each of the version's files, relative to the root of the
+    # repository.
+    def listed: () -> Array[String]
+
+    # The contents of each of +paths+ that is one of the version's plain
+    # files, by its path.
+    def read: (Array[String] paths) -> Hash[String, String]
+  end
+
+  # A version whose docs are built from those of its files that Sources
+  # selects.
+  module Documented : _ListingFiles
+    # The contents of each plain file the docs are built from, by its path
+    # relative to the root of the repository.
+    def files: () -> Hash[String, String]
+  end
+end

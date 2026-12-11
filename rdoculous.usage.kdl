@@ -1,0 +1,53 @@
+// The command line of `rdoculous`, as a usage spec (https://usage.jdx.dev/spec/).
+// RDoculous reads its command line, and writes its --help, from this file at
+// run time (lib/rdoculous/command_line.rb), and docs/reference/cli.md is
+// generated from it.
+
+min_usage_version "7.5.0"
+name "RDoculous"
+bin "rdoculous"
+// No `version` node: the version is RDoculous::VERSION, and a second copy here
+// would drift from it. A spec with a version also gets a `-V` flag.
+author "setdef"
+license "MIT-0"
+repository "https://github.com/setdef/RDoculous"
+
+about "Build a Ruby project's docs site with RDoc, for trunk and every release"
+long_about #"""
+RDoculous builds the docs site of the Ruby project whose git repository holds the folder you run it in. It reads each version's README and the other Markdown files at its root, its `doc/` and `docs/` folders, `lib/`, `sig/`, and `examples/`, trunk's from the checkout and each release's from git, without installing that version's bundle or running any of its code, and renders them with the RDoc it carries. It copies each other file of the version that a page shows or links to, such as an image, into the site at the path the page gives. It takes the project's settings, for every version, from .config/rdoculous/config.kdl in the checkout.
+"""#
+
+// https://usage.jdx.dev/spec/reference/cmd (`unknown_flags`): a word that starts
+// with `-` and matches no flag is an error.
+unknown_flags "error"
+
+// https://usage.jdx.dev/spec/reference/#root-command-policy: `disable_help`
+// removes usage's built-in `-h` and `help`, and `disable_help_subcommand` takes
+// the `help` command off the help page. RDoculous has `--help` only.
+disable_help #true
+disable_help_subcommand #true
+
+flag "--help" global=#true help="Print how to use RDoculous, or the command before it, and exit" {
+  long_help "Prints how to use RDoculous on standard output, and exits with 0, wherever it stands on the command line and whatever else is there. After a command, as in rdoculous build --help, it prints how to use that command."
+}
+flag "--version" help="Print the version of RDoculous, and exit" {
+  long_help "Prints the version of RDoculous on standard output, and exits with 0."
+}
+
+cmd "build" help="Build the docs site of trunk and every released minor version" {
+  long_help #"""
+Builds the docs of trunk, from the files in the checkout, and of each released minor version, from the newest patch release's tag, and writes them into the output folder: trunk/, one vMAJOR.MINOR/ for each minor version, and an index.html that links to each. A release is a tag named vMAJOR.MINOR.PATCH, such as v1.2.3.
+
+It builds the site in a new folder beside the output folder, then puts it in the output folder's place, so a build that fails leaves the output folder as it was. It refuses an output folder that holds files it didn't write.
+"""#
+  flag "-o --output <dir>" default="tmp/site" help="Write the site into DIR, relative to the folder you run RDoculous in" {
+    long_help "The folder to write the site into, relative to the folder you run RDoculous in. It must be empty, missing, or a folder RDoculous built, which it replaces whole."
+  }
+}
+
+example "rdoculous build" header="Build the site into tmp/site"
+example "rdoculous build --output public" header="Build the site into public"
+
+exit_code 0 "The site is built, or RDoculous printed what you asked for."
+exit_code 1 "The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, or the output folder holds files RDoculous didn't write."
+exit_code 2 "The command line has a mistake."

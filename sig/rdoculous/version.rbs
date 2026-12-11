@@ -1,0 +1,4 @@
+module RDoculous
+  # The version of RDoculous, as rdoculous --version prints it.
+  VERSION: String
+end

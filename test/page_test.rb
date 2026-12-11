@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class PageTest < Minitest::Test
+  # A file as RDoc parsed it, with only what a page reads of it.
+  Parsed = Data.define(:path, :full_name, :page_name, :comment) do
+    def parse(comment) = RDoc::Markdown.parse(comment)
+  end
+
+  def test_is_titled_by_the_first_heading_of_any_level = assert_equal "The <code>guide</code>", page("Intro.\n\n## The `guide`\n\n# Details\n").title
+
+  def test_is_titled_by_its_file_s_name_without_a_heading = assert_equal "a&amp;b", page("No heading.\n", page_name: "a&b").title
+
+  def test_keeps_its_path = assert_equal "doc/tour/start_md.html", page.path
+
+  def test_is_in_the_folders_that_hold_its_file = assert_equal %w[doc tour], page.folders
+
+  def test_is_in_no_folder_at_the_root = assert_equal [], page(full_name: "NOTES.md").folders
+
+  def test_names_the_folder_at_a_depth = assert_equal "tour", page.folder_at(1)
+
+  def test_names_no_folder_below_its_own = assert_nil page.folder_at(2)
+
+  def test_is_the_main_page_at_the_version_s_index = assert page(path: "index.html").main?
+
+  def test_is_another_page_elsewhere = refute page.main?
+
+  private def page(markdown = "# Start here\n", path: "doc/tour/start_md.html", full_name: "doc/tour/start.md", page_name: "start") =
+    RDoculous::Page.of(Parsed.new(path:, full_name:, page_name:, comment: markdown))
+end

@@ -1,0 +1,10 @@
+test-runner minitest
+scope "lib/**/*.rb"
+reporters clear-text progress html
+andon 0
+
+// The tests of the gate's own settings run no code of lib/, and they load
+// Steep and RBS, which would slow every red rabbit's run.
+minitest {
+    test-files "test/**/*_test.rb" "!test/gate/**/*_test.rb"
+}

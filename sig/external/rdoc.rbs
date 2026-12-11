@@ -1,0 +1,286 @@
+# The part of RDoc that RDoculous changes or calls.
+module RDoc
+  # Runs RDoc: parses a project's files and writes its docs.
+  class RDoc
+    # Parses the files that +options+ name, and writes their docs as +options+
+    # say.
+    def document: (Options options) -> void
+
+    # What RDoc knows of the project, once #document has parsed it.
+    def store: () -> Store
+  end
+
+  # The settings of one run of RDoc.
+  class Options
+    # What RDoc makes a run's generator with: anything that, as a generator's
+    # class does, answers new(store, options).
+    interface _GeneratorClass
+      # The generator of the docs that +store+ holds, as +options+ say.
+      def new: (Store store, Options options) -> Generator::Darkfish
+    end
+
+    # Reads RDoc's command line, +argv+, into these settings.
+    def parse: (Array[String] argv) -> void
+
+    # The file of the main page, relative to the root.
+    def main_page: () -> String?
+
+    # Sets what RDoc makes the run's generator with.
+    def generator=: (_GeneratorClass generator) -> _GeneratorClass
+  end
+
+  # RDoc's writers of docs.
+  module Generator
+    # RDoc's HTML generator, which renders each page from ERB templates and
+    # the partials they render.
+    class Darkfish
+      # Each file RDoc parsed, sorted by path, once the generator has set up.
+      def files: () -> Array[TopLevel]
+
+      # What RDoc knows of the project.
+      def store: () -> Store
+
+      # The generator of the docs that +store+ holds, as +options+ say.
+      def initialize: (Store store, Options options) -> void
+
+      # Renders the partial named +file_name+, relative to the template's
+      # folder, for the page being rendered.
+      def render: (String file_name) -> String
+
+      # Renders the page of each file RDoc parsed but the main page.
+      def generate_file_files: () -> void
+
+      # Renders +file+'s page, at its path, with the page template.
+      def generate_page: (::RDoculous::_PageFile file) -> void
+    end
+
+    # RDoc's default theme, Aliki.
+    class Aliki < Darkfish
+      # The entries of the search, one for each class, module, constant, and
+      # method, each with its name, full name, type, and path.
+      def build_search_index: () -> Array[Hash[Symbol, String]]
+    end
+  end
+
+  # A file that RDoc parsed.
+  class TopLevel < CodeObject
+    # The file at +absolute_name+, whose path relative to the root is
+    # +relative_name+.
+    def initialize: (String absolute_name, ?String relative_name) -> void
+
+    # The file's path, relative to the root.
+    def full_name: () -> String
+
+    # The file's path, relative to the root.
+    def relative_name: () -> String
+
+    # The file's name, without its folders.
+    def base_name: () -> String
+
+    # The start of the file's text, as HTML, for the search.
+    def search_snippet: () -> String
+
+    # Gives the file +comment+ as its text.
+    def comment=: (Comment comment) -> Comment
+
+    # The path of the file's page in the docs.
+    def path: () -> String
+
+    # The file's name, without its extension.
+    def page_name: () -> String
+
+    # The path of the file's page, were the file not the main page.
+    def http_url: () -> String
+
+    # The file's text, as HTML.
+    def description: () -> String
+
+    # The file's text, as a comment.
+    def comment: () -> Comment
+
+    # Whether the file is a page, such as a Markdown file, and not code.
+    def text?: () -> bool
+
+    # +comment+, parsed into RDoc's markup.
+    def parse: (Comment comment) -> Markup::Document
+  end
+
+  # The text of a file or a definition, in its markup.
+  class Comment
+    # The text +text+ of the file +location+, in RDoc's markup.
+    def initialize: (String text, TopLevel location) -> void
+
+    # The text, parsed into RDoc's markup, or the document it was given.
+    def parse: () -> Markup::Document
+
+    # Gives the comment +document+ as what it parses into.
+    def document=: (Markup::Document document) -> Markup::Document
+
+    # The text of a comment in the source +text+, from the file +filename+, at
+    # line +line_no+, in the language +type+, without its comment marks,
+    # directives, and hidden lines, and the directives; the block gives the
+    # text of each file that an :include: directive names.
+    def self.parse: (String text, String filename, Integer line_no, Symbol type) { (String filename, String indent) -> String } -> [String, Hash[String, [String?, Integer]]]
+  end
+
+  # Reads files in the encoding they declare.
+  module Encoding
+    # +string+ with the shebang line and magic comments at its start blanked,
+    # keeping each line's newline.
+    def self.remove_magic_comment: (String string) -> String
+  end
+
+  # How many files RDoc parsed, and what it found in them.
+  class Stats
+    # The counts for +num_files+ files of +store+, printed as +verbosity+ says.
+    def initialize: (Store store, Integer num_files, Integer verbosity) -> void
+  end
+
+  # RDoc's parsers, one for each language and markup.
+  class Parser
+    @top_level: TopLevel
+    @content: String
+    @store: Store
+
+    # The parser of +content+, the file that +top_level+ stands for.
+    def self.for: (TopLevel top_level, String content, Options options, Stats stats) -> Parser?
+
+    # The parser of +content+, the file that +top_level+ stands for.
+    def initialize: (TopLevel top_level, String content, Options options, Stats stats) -> void
+
+    # Marks a parser whose file is a page, not code.
+    module Text
+    end
+  end
+
+  # What RDoc knows of a project's code and pages.
+  class Store
+    prepend ::RDoculous::LinkedFiles
+    prepend ::RDoculous::LeftOutFiles
+
+    # The settings of the run that made the store.
+    def options: () -> Options
+
+    # The page, such as a Markdown file, whose path relative to the root is
+    # +file_name+, or nil when the store holds no such page.
+    def find_text_page: (String file_name) -> TopLevel?
+
+    # Each class and module RDoc found in the project.
+    def all_classes_and_modules: () -> Array[ClassModule]
+
+    # Removes the file whose path relative to the root is +relative_name+,
+    # and the classes and modules that only it defines.
+    def remove_file: (String relative_name) -> void
+  end
+
+  # A class, a module, a method, a file, or another thing RDoc documents.
+  class CodeObject
+    # The store that holds it.
+    def store: () -> Store
+
+    # Whether the docs show it, as RDoc decides from its directives, such as
+    # :nodoc:.
+    def display?: () -> bool
+  end
+
+  # A class or a module that RDoc documents on a page of its own.
+  class ClassModule < CodeObject
+    # Its name, with the names of the modules it's in, such as Shop::Cart.
+    def full_name: () -> String
+
+    # The path of its page in the docs, such as Shop/Cart.html.
+    def path: () -> String
+  end
+  # Methods that RDoc's classes share for the text they render.
+  module Text
+    # RDoc's anchor for a heading's text.
+    def self.to_anchor: (String text) -> String
+  end
+
+  # RDoc's Markdown parser, which RDoc generates from a grammar.
+  class Markdown
+    # Parses +markdown+ into RDoc's document.
+    def self.parse: (String markdown) -> Markup::Document
+  end
+
+  # RDoc's markup, the format that every markup language turns into.
+  class Markup
+    # A whole document of markup.
+    class Document
+      # A document of +parts+, such as paragraphs and headings.
+      def initialize: (*Object parts) -> void
+
+      # The document's paragraphs, headings, and other parts, in order.
+      def parts: () -> Array[Object]
+
+      # The document's headings, in order.
+      def table_of_contents: () -> Array[Heading]
+    end
+
+    # A heading of a document.
+    class Heading
+      # A heading of +level+, from 1, whose text is +text+, in RDoc's markup.
+      def initialize: (Integer level, String text) -> void
+
+      # The heading's level, from 1.
+      def level: () -> Integer
+
+      # The heading's text, in RDoc's markup.
+      def text: () -> String
+
+      # The heading's text, as HTML.
+      def plain_html: () -> String
+    end
+
+    # Adds +pattern+ to the patterns of markup that a formatter renders with
+    # its method handle_regexp_ and +name+, such as handle_regexp_RDOCLINK.
+    def add_regexp_handling: (Regexp pattern, Symbol name) -> void
+
+    # Reads the inline markup of RDoc's markup, such as *bold* and
+    # {a link}[url], in a paragraph's text.
+    class InlineParser
+      # The characters that a backslash before them makes plain text.
+      ESCAPING_CHARS: String
+
+      # The parser of +string+.
+      def initialize: (String string) -> void
+
+      # The text, as plain strings and nodes of markup, each a hash whose
+      # :children are strings and nodes too.
+      def parse: () -> Array[String | Hash[Symbol, untyped]]
+    end
+
+    # A section of text that goes into the output document as it is.
+    class Raw
+      # Creates a section that holds +parts+.
+      def initialize: (*String parts) -> void
+    end
+
+    # A section of code, or of other text shown as it is.
+    class Verbatim < Raw
+      # Sets the language of the section, such as :ruby, which RDoc
+      # highlights.
+      def format=: (Symbol format) -> Symbol
+    end
+
+    # Reads the directives in a page or a comment, and puts the file given in
+    # an :include: directive into the text.
+    class PreProcess
+    end
+
+    # Renders markup as HTML.
+    class ToHtml
+      # The path from the page at +path+ to +target+, both relative to the
+      # root of the output.
+      def self.gen_relative_url: (String path, String target) -> String
+
+      # Renders +document+ as HTML.
+      def convert: (Document document) -> String
+    end
+
+    # Renders markup as HTML, with links to the classes, methods, and files it
+    # names.
+    class ToHtmlCrossref < ToHtml
+    end
+  end
+end

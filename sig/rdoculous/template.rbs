@@ -1,0 +1,10 @@
+module RDoculous
+  # RDoculous' ERB templates, whose lines of Ruby start with <%- and end with
+  # -%>, so that ERB leaves those lines out of the page, line breaks and all.
+  module Template
+    # The template at +name+, a path from lib/rdoculous/, such as
+    # theme/list.html.erb, read with ERB's - trim mode, without which ERB
+    # raises SyntaxError on such a line.
+    def self.read: (String name) -> ERB
+  end
+end

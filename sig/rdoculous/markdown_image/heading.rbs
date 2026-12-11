@@ -1,0 +1,31 @@
+module RDoculous
+  class MarkdownImage
+    # What RDoc's heading must have for Heading to wrap it.
+    interface _Heading
+      # The heading's level, from 1.
+      def level: () -> Integer
+
+      # The heading's text, in RDoc's markup.
+      def text: () -> String
+
+      # The heading's text, as HTML.
+      def plain_html: () -> String
+    end
+
+    # RDoc gives the HTML of a heading's text without its image by reading
+    # what follows the image's URL, so an image in braces, as
+    # MarkdownImage#to_s writes one, would leave its closing brace in the
+    # text.
+    module Heading : _Heading
+      # The heading's text, as HTML, as RDoc gives it for the heading's
+      # images without braces: A logo Shop for # ![A logo](logo.png) Shop.
+      def plain_html: () -> String
+
+      private
+
+      # A heading of the same level, whose text holds its images without
+      # braces.
+      def without_braces: () -> RDoc::Markup::Heading
+    end
+  end
+end

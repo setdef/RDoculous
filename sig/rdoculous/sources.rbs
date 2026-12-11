@@ -1,0 +1,48 @@
+module RDoculous
+  # Which of a version's files its docs are built from: the README, the
+  # Markdown files at the root, the pages in doc/ and docs/, the Ruby files in
+  # lib/, the signatures in sig/ except those of the examples, and the Ruby
+  # and Markdown files in examples/, its examples.
+  module Sources
+    # The pattern of the examples' paths.
+    EXAMPLES: String
+
+    # The pattern of the paths of the examples in Ruby.
+    RUBY_EXAMPLES: String
+
+    # The pattern of the paths of the signatures of the examples, which keep
+    # the examples' classes out of the reference as the examples' Ruby files do.
+    EXAMPLE_SIGNATURES: String
+
+    # The patterns of those paths, relative to the root of the repository.
+    PATTERNS: Array[String]
+
+    # The names a README may have, in the order the main page is chosen from.
+    MAIN_PAGES: Array[String]
+
+    # Whether the docs are built from the file at +path+, relative to the root
+    # of the repository, with / between folders. A signature of an example is
+    # not a file the docs are built from, though it is in sig/.
+    def self.include?: (String path) -> bool
+
+    # Whether the file at +path+, relative to the root of the repository, is
+    # an example, in Ruby or Markdown.
+    def self.example?: (String path) -> bool
+
+    # Whether the file at +path+, relative to the root of the repository, is
+    # an example in Ruby.
+    def self.ruby_example?: (String path) -> bool
+
+    # Whether the file at +path+, relative to the root of the repository, is
+    # a signature of an example, which is in sig/examples/.
+    def self.example_signature?: (String path) -> bool
+
+    # Whether +path+, with / between folders, matches +pattern+, in which **
+    # matches any folders and {a,b} either a or b.
+    def self.match?: (String pattern, String path) -> bool
+
+    # The README among +paths+ that is the site's main page, or nil when
+    # there is none.
+    def self.main_page: (Array[String] paths) -> String?
+  end
+end
