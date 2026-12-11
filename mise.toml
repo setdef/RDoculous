@@ -3,8 +3,11 @@
 # installs what this file pins first.
 
 [tools]
-# The current stable release of Ruby.
-ruby = "4.0.10"
+# The Ruby in every Fledge runtime, which the app ships with. Fledge 0.19.2
+# builds its runtimes from this preview and moves to 4.1.0 once Ruby releases
+# it (runtime/sources.yml in setdef/Fledge). Keep this pin on the Ruby that
+# build/Gemfile's Fledge tag ships.
+ruby = "4.1.0-preview2"
 
 # Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
 # ferro-kdl needs Rust 1.95 or newer, and ferro-usage_lib needs 1.91 or newer.

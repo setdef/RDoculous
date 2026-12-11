@@ -6,7 +6,7 @@ inherit_from:
   - .rubocop_baseline.yml
 
 AllCops:
-  TargetRubyVersion: "4.0"
+  TargetRubyVersion: "4.1"
   # RuboCop's tip about extensions is no finding of the gate's, and a gem it
   # names would be another dependency.
   SuggestExtensions: false
