@@ -21,5 +21,5 @@ Fledge reads four more files beside those, so the script copies them too:
 ## Traps
 
 - Fledge's gem needs Ruby 4.1, and RDoculous runs on the Ruby that `mise.toml` pins, 4.0. The script runs Fledge on a 4.1 preview through `mise x ruby@...`, and the pin in the script moves to 4.1.0 once it's released.
-- Fledge ships every gem `bundle exec` would set up, so the app holds the gems of the `check` group (RuboCop, Steep, and the rest) as well. Leaving a group out is a setting of Bundler's (`BUNDLE_WITHOUT`), which this build doesn't use.
-- Fledge writes `app/.bundle/config` into the app. The working copy's `.gitignore` lists `.bundle/`, so a check that every file of the app is one Git doesn't ignore must skip that file.
+- Fledge ships every gem `bundle exec` would set up, so the script leaves the `check` group (RuboCop, Steep, and the rest) out with `BUNDLE_WITHOUT=check`, which sets Bundler's `without` for that build alone (setdef/Fledge, `docs/how-to/smaller-apps.md`, "Leave gem groups out"). A gem that the app loads at run time must not move into that group, and a new group of gems that only the checks use needs naming in `BUNDLE_WITHOUT` too, with a colon between the names.
+- Fledge writes `app/.bundle/config` into the app, with the `without` setting in it. The working copy's `.gitignore` lists `.bundle/`, so a check that every file of the app is one Git doesn't ignore must skip that file.

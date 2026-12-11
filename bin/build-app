@@ -35,4 +35,9 @@ cd "${root}"
 # Fledge from a separate Gemfile"). The app goes in build/dist.
 cd "${root}/build"
 mise x "ruby@${fledge_ruby}" -- bundle install
-mise x "ruby@${fledge_ruby}" -- bundle exec fledge build "${staging}"
+# Fledge ships every gem `bundle exec` would set up, so it ships the gems of
+# the Gemfile's check group unless Bundler's without setting leaves the group
+# out (docs/how-to/smaller-apps.md, "Leave gem groups out"). The environment
+# variable sets it for this build alone, and Fledge records it in the app's
+# .bundle/config.
+BUNDLE_WITHOUT=check mise x "ruby@${fledge_ruby}" -- bundle exec fledge build "${staging}"
