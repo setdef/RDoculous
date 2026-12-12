@@ -14,10 +14,8 @@ module RDoculous
 
     def string = arguments.fetch(0).value.as_string.to_s
 
-    def properties = @node.entries.filter_map { |entry| entry.name&.then { [it.value, entry] } }
+    def properties = @node.entries.select(&:name)
 
     def children? = @node.iter_children.any?
-
-    def children = @node.children&.then { Setting.by_name(it) } || {}
   end
 end

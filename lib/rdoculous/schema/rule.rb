@@ -10,17 +10,15 @@ module RDoculous
 
       def title = @node[0].as_string.to_s
 
-      def integer = @node[0].as_integer.to_i
+      def all(name) = @parts.fetch(name, [])
 
-      def parts(name) = @parts.fetch(name, []).map { Rule.new(it) }
+      def part(name) = Rule.new(only(name))
 
-      def part(name) = parts(name).fetch(0)
+      def number(name) = only(name)[0].as_integer.to_i
 
-      def optional(name) = parts(name).first
+      def word(name) = only(name)[0].as_string.to_s
 
-      def number(name) = part(name).integer
-
-      def word(name) = part(name).title
+      private def only(name) = all(name).fetch(0)
     end
   end
 end

@@ -8,9 +8,11 @@ module RDoculous
 
     def self.parse(text) = new(Rule.new(Ferro::Kdl::KdlDocument.parse(text).nodes.fetch(0)))
 
-    def initialize(document) = @settings = Children.new(document, owner: "RDoculous")
+    def initialize(document) = @nodes = Node.all(document).to_h { [it.name, it] }
 
-    def faults(document) = @settings.faults(Setting.by_name(document)).sort_by(&:place)
+    def faults(document) = Setting.by_name(document).flat_map { |name, settings| rule(name).faults(settings) }.sort_by(&:place)
+
+    private def rule(name) = @nodes.fetch(name) { Unnamed.new(name) }
 
     SETTINGS = parse(File.read(FILE))
   end

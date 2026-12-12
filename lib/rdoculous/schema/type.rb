@@ -5,13 +5,11 @@ module RDoculous
     class Type < Data.define(:name)
       METHODS = { "string" => :is_string, "boolean" => :is_bool }.freeze
 
-      def faults(owner, entries) = entries.reject { fits?(it) }.map { fault(owner, it) }
+      def faults(setting) = setting.arguments.reject { fits?(it) }.map { fault(setting, it) }
 
-      def self.written(entry) = entry.to_s.strip.delete_prefix("#{entry.name&.value}=")
+      private def fault(setting, argument) = Fault.at(argument, "#{setting.name} takes a #{name}, not #{argument.to_s.strip}")
 
-      private def fault(owner, entry) = Fault.at(entry, "#{owner} takes a #{name}, not #{Type.written(entry)}")
-
-      private def fits?(entry) = entry.value.public_send(METHODS.fetch(name))
+      private def fits?(argument) = argument.value.public_send(METHODS.fetch(name))
     end
   end
 end
