@@ -17,6 +17,10 @@ module RDoculous
       # sheets, in order.
       def self.all: (String html) -> Array[Tag]
 
+      # The URLs that the tags in +html+ show or link to, in order, outside
+      # comments, scripts, and style sheets.
+      def self.urls: (String html) -> Array[String]
+
       # Each start tag in +text+, which holds no comment, script, or style
       # sheet, in order.
       def self.in_text: (String text) -> Array[Tag]
@@ -49,6 +53,9 @@ module RDoculous
       # The href of a link, or nil for another tag, or for a link without
       # one.
       def href: () -> String?
+
+      # The URLs the tag shows or links to: its src, and a link's href.
+      def urls: () -> Array[String]
 
       # The places on the page the tag gives a fragment to lead to: its id,
       # and a link's name.

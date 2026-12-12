@@ -254,6 +254,9 @@ module RDoc
     class Raw
       # Creates a section that holds +parts+.
       def initialize: (*String parts) -> void
+
+      # The texts of the section, in order.
+      def parts: () -> Array[String]
     end
 
     # A section of code, or of other text shown as it is.

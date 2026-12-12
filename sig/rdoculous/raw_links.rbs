@@ -1,0 +1,28 @@
+module RDoculous
+  # What RDoc's cross-referencing HTML formatter must have for RawLinks to
+  # wrap it.
+  interface _ShowingRaw
+    # RDoc's HTML for +raw+, a block of HTML that a page gives as it is.
+    def accept_raw: (RDoc::Markup::Raw raw) -> untyped
+
+    # Adds the file that +url+, from the page being rendered, leads to, if
+    # any, to the store's linked files, as FileLinks does.
+    def note: (String url) -> untyped
+  end
+
+  # RDoc writes a block of HTML in a Markdown page as the page gives it, so no
+  # link of RDoc's sees the URLs of its tags. This notes, in the store, each
+  # file of the version that a tag of such a block shows by its src, or links
+  # to by its href, as FileLinks does for a link in markup, and leaves RDoc's
+  # HTML as it is.
+  module RawLinks : _ShowingRaw
+    # RDoc's HTML for +raw+. Notes each file that a tag of the block shows or
+    # links to.
+    def accept_raw: (RDoc::Markup::Raw raw) -> untyped
+
+    private
+
+    # Notes each file that a tag in +html+ shows or links to.
+    def note_tags: (String html) -> Array[String]
+  end
+end

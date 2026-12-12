@@ -29,6 +29,10 @@ class HtmlPageTest < Minitest::Test
 
   def test_reads_an_attribute_with_no_value_as_empty = assert_equal({ "download" => "", "href" => "a.html" }, RDoculous::HtmlPage::Tag.of("A", %( download href="a.html")).attributes)
 
+  def test_lists_the_urls_a_tag_shows_or_links_to = assert_equal %w[a.html logo.png data.csv], urls(%(<a href="a.html">A</a><img src="logo.png" alt="Logo"><a href="data.csv">D</a>))
+
+  def test_leaves_out_a_tag_s_attribute_that_is_no_url = assert_empty urls(%(<a id="x">X</a><link href="style.css"><img alt="none">))
+
   def test_lists_each_id_and_the_name_of_each_link_as_anchors = assert_equal %w[top install old], page(%(<h1 id="top">T</h1><h2 id='install'>I</h2><a name="old"></a><input name="query">)).anchors.to_a
 
   def test_reads_a_page_from_a_folder = Dir.mktmpdir do |folder|
@@ -37,6 +41,8 @@ class HtmlPageTest < Minitest::Test
 
     assert_equal ["doc/a.html", %w[b.html]], RDoculous::HtmlPage.read(folder, "doc/a.html").then { [it.path, it.hrefs] }
   end
+
+  private def urls(html) = RDoculous::HtmlPage::Tag.urls(html)
 
   private def page(html) = RDoculous::HtmlPage.new(path: "a.html", html:)
 end

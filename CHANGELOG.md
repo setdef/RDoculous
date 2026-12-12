@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A file that a tag in a Markdown HTML block shows or links to, such as the image in `<p align="center"><img src="images/logo.png"></p>`, is in the site at the path the tag gives, as a file that a Markdown image or link names is.
+
 ## [0.1.2] - 2026-12-12
 
 ### Changed

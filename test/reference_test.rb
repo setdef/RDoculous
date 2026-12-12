@@ -54,6 +54,14 @@ class ReferenceTest < Minitest::Test
     refute_path_exists File.join(folder, "docs/images/unused.png")
   end
 
+  def test_publishes_the_files_a_raw_html_block_shows_or_links_to = in_folder do |site, folder|
+    write({ "README.md" => "# Shop\n\n<p align=\"center\"><img src=\"docs/images/logo.png\" alt=\"Shop\"></p>\n\n<p><a href=\"docs/prices.csv\">the prices</a></p>\n" }, site,
+      others: { "docs/images/logo.png" => "logo", "docs/prices.csv" => "prices", "docs/images/unused.png" => "unused" })
+
+    assert_equal({ "docs/images/logo.png" => "logo", "docs/prices.csv" => "prices" }, %w[docs/images/logo.png docs/prices.csv].to_h { [it, File.read(File.join(folder, it))] })
+    refute_path_exists File.join(folder, "docs/images/unused.png")
+  end
+
   def test_leaves_a_page_rdoc_wrote_in_place_of_a_file_a_page_links_to = in_folder do |site, folder|
     write({ "README.md" => "# Shop\n\nThe [static page](index.html).\n" }, site, others: { "index.html" => "The project's own page." })
 

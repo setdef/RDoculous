@@ -46,6 +46,8 @@ require_relative "rdoculous/class_pages"
 # sends it to a page of the reference, which is no file of the version.
 require_relative "rdoculous/source_links"
 require_relative "rdoculous/file_links"
+# RawLinks notes each URL through FileLinks' note.
+require_relative "rdoculous/raw_links"
 # RootLinks, prepended last, runs first: every other module reads a URL that
 # leads from the page, as a browser reads it.
 require_relative "rdoculous/root_url"
