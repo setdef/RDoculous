@@ -10,8 +10,9 @@ module RDoculous
     @git: Git
 
     # The newest patch release of each minor version among the tags of the
-    # repository, newest first, whose main page is +main_page+.
-    def self.all: (Git git, ?main_page: MainPage) -> Array[Release]
+    # repository, newest first, whose docs are built from the files that
+    # +sources+ select.
+    def self.all: (Git git, ?sources: Sources) -> Array[Release]
 
     # The tags that name releases, newest first, as git sorts versions.
     def self.tags: (Git git) -> Array[String]
@@ -19,11 +20,12 @@ module RDoculous
     # The tag, such as v1.2.3.
     attr_reader label: String
 
-    # Which file is the main page.
-    attr_reader main_page: MainPage
+    # Which of the repository's files the docs are built from.
+    attr_reader sources: Sources
 
-    # The release that +tag+ names, whose main page is +main_page+.
-    def initialize: (git: Git, tag: String, ?main_page: MainPage) -> void
+    # The release that +tag+ names, whose docs are built from the files that
+    # +sources+ select.
+    def initialize: (git: Git, tag: String, ?sources: Sources) -> void
 
     # vMAJOR.MINOR, such as v1.2 for v1.2.3.
     def folder: () -> String

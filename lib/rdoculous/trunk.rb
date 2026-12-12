@@ -6,12 +6,12 @@ module RDoculous
 
     def self.plain_file?(file) = File.file?(file) && File.realpath(file) == file
 
-    attr_reader :main_page
+    attr_reader :sources
 
-    def initialize(git:, root:, main_page: MainPage::DEFAULT)
+    def initialize(git:, root:, sources: Sources::DEFAULT)
       @git = git
       @root = File.realpath(root)
-      @main_page = main_page
+      @sources = sources
     end
 
     def folder = "trunk"

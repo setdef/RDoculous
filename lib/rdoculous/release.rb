@@ -6,16 +6,16 @@ module RDoculous
 
     TAG = /\Av\d+\.\d+\.\d+\z/
 
-    def self.all(git, main_page: MainPage::DEFAULT) = tags(git).map { new(git:, tag: it, main_page:) }.uniq(&:folder)
+    def self.all(git, sources: Sources::DEFAULT) = tags(git).map { new(git:, tag: it, sources:) }.uniq(&:folder)
 
     def self.tags(git) = git.run("tag", "--list", "--sort=-version:refname").split("\n").grep(TAG)
 
-    attr_reader :label, :main_page
+    attr_reader :label, :sources
 
-    def initialize(git:, tag:, main_page: MainPage::DEFAULT)
+    def initialize(git:, tag:, sources: Sources::DEFAULT)
       @git = git
       @label = tag
-      @main_page = main_page
+      @sources = sources
     end
 
     def folder = label.rpartition(".").first

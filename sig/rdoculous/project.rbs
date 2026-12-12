@@ -68,6 +68,10 @@ module RDoculous
 
     private
 
+    # Which of the repository's files each version's docs are built from, as
+    # the project's settings say.
+    def sources: () -> Sources
+
     # Each release, newest first, read from git once.
     def releases: () -> Array[Release]
   end

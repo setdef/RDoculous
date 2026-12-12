@@ -2,8 +2,8 @@
 
 module RDoculous
   module Documented
-    def files = read(listed.select { documented?(it) })
+    def files = read(listed.select { sources.include?(it) })
 
-    private def documented?(path) = Sources.include?(path) || main_page.selects?(path)
+    def main_page = sources.main_page
   end
 end

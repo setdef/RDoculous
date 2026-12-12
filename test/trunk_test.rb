@@ -31,6 +31,6 @@ class TrunkTest < Minitest::Test
 
   private def trunk(main_page: nil)
     root = Shop.repository.root
-    RDoculous::Trunk.new(git: RDoculous::Git.new(root), root:, main_page: RDoculous::MainPage.new(named: main_page))
+    RDoculous::Trunk.new(git: RDoculous::Git.new(root), root:, sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
   end
 end

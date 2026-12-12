@@ -1,24 +1,45 @@
 module RDoculous
   # Which of a version's files its docs are built from: the README, the
-  # Markdown files at the root, the pages in doc/ and docs/, the Ruby files in
-  # lib/, the signatures in sig/ except those of the examples, and the Ruby
-  # and Markdown files in examples/, its examples.
-  module Sources
-    # The pattern of the guides' paths: the Markdown and RDoc files in doc/ and
-    # docs/, at any depth.
+  # Markdown files at the root, the pages in doc/ and docs/, the Ruby files
+  # in lib/, the signatures in sig/ except those of the examples, the Ruby
+  # and Markdown files in examples/, its examples, and the file that the
+  # main page names.
+  class Sources < Data
+    # The pattern of the guides' paths: the Markdown and RDoc files in doc/
+    # and docs/, at any depth.
     GUIDES: String
 
-    # The patterns of those paths, relative to the root of the repository.
+    # The patterns of the paths the docs are built from, relative to the root
+    # of the repository.
     PATTERNS: Array[String]
 
-    # Whether the docs are built from the file at +path+, relative to the root
-    # of the repository, with / between folders. A signature of an example is
-    # not a file the docs are built from, though it is in sig/.
-    def self.include?: (String path) -> bool
+    # The sources of a project whose settings name no main page.
+    DEFAULT: Sources
 
-    # Whether the file at +path+, relative to the root of the repository, is a
-    # guide, a Markdown or RDoc file in doc/ or docs/. A Markdown file at the
-    # root or in examples/ is not.
+    # Whether the file at +path+, relative to the root of the repository, is
+    # a guide, a Markdown or RDoc file in doc/ or docs/. A Markdown file at
+    # the root or in examples/ is not.
     def self.guide?: (String path) -> bool
+
+    # Which file is the version's main page.
+    attr_reader main_page: MainPage
+
+    # The sources of a version whose main page is +main_page+.
+    def self.new: (main_page: MainPage) -> instance
+
+    # The sources of a version whose main page is +main_page+.
+    def initialize: (main_page: MainPage) -> void
+
+    # Whether the docs are built from the file at +path+, relative to the
+    # root of the repository, with / between folders: a file that matches
+    # one of the patterns and is no signature of an example, or the main
+    # page, which can be anywhere.
+    def include?: (String path) -> bool
+
+    private
+
+    # Whether +path+ matches one of the patterns and is no signature of an
+    # example.
+    def documented?: (String path) -> bool
   end
 end
