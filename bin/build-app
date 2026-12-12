@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 
 # Builds RDoculous's app into build/dist, on Apple silicon or any other
-# platform Fledge supports. Fledge ships every file of the folder it builds,
-# the ones Git ignores included, and reads no .gitignore, so this builds a
-# staging folder that holds a copy of what RDoculous needs to run: the files
-# rdoculous.gemspec lists in spec.files, and the files Fledge reads beside
+# platform Fledge supports. Fledge ships every file of the folder it builds
+# except what Git ignores there, so this builds a staging folder that holds a
+# copy of what RDoculous needs to run: the files rdoculous.gemspec lists in spec.files, and the files Fledge reads beside
 # them (setdef/Fledge, docs/how-to/smaller-apps.md and docs/reference/
 # fledge-kdl.md). The gemspec is the one list of what ships: a file the app
 # needs at run time belongs in spec.files. Run it under mise (mise x -- bin/build-app):
