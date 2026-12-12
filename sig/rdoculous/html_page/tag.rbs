@@ -17,6 +17,10 @@ module RDoculous
       # sheets, in order.
       def self.all: (String html) -> Array[Tag]
 
+      # Each start tag in +text+, which holds no comment, script, or style
+      # sheet, in order.
+      def self.in_text: (String text) -> Array[Tag]
+
       # The tag named +name+ whose attributes +text+ gives, as HTML writes
       # them, such as href="guide.html" class=x.
       def self.of: (String name, String text) -> Tag
@@ -24,8 +28,9 @@ module RDoculous
       # The value of each attribute in +text+, by its name in lowercase.
       def self.attributes: (String text) -> Hash[String, String]
 
-      # The value that the first of +values+ gives, the forms an attribute's
-      # value takes, with HTML's escapes read; an empty one when none does.
+      # The value that +values+ gives, the one of the forms an attribute's
+      # value takes that is there, with HTML's escapes read; an empty one when
+      # none is.
       def self.value: (Array[String?] values) -> String
 
       # The tag's name in lowercase, such as a.

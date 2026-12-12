@@ -15,13 +15,15 @@ module RDoculous
 
       ATTRIBUTE = %r{([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?}
 
-      def self.all(html) = html.gsub(HIDDEN, "").scan(PATTERN).map { |name, text| of(name.to_s, text.to_s) }
+      def self.all(html) = html.split(HIDDEN).flat_map { in_text(it) }
+
+      def self.in_text(text) = text.scan(PATTERN).map { |name, attributes| of(name.to_s, attributes.to_s) }
 
       def self.of(name, text) = new(name: name.downcase, attributes: attributes(text))
 
       def self.attributes(text) = text.scan(ATTRIBUTE).to_h { |name, *values| [name.to_s.downcase, value(values)] }
 
-      def self.value(values) = CGI.unescapeHTML(values.compact.first.to_s)
+      def self.value(values) = CGI.unescapeHTML(values.join)
 
       def href = (attributes["href"] if link?)
 
