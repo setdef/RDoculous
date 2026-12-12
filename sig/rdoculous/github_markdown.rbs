@@ -10,6 +10,10 @@ module RDoculous
       def clean: (String html) -> String
     end
 
+    # The prefix that GitHub gives each heading's id, so that no id of a
+    # page's own can be the id of the theme's elements.
+    ID_PREFIX: String
+
     # comrak's options for GitHub's features.
     OPTIONS: Hash[Symbol, Hash[Symbol, bool | String]]
 

@@ -5,12 +5,21 @@ module RDoculous
   class PageText < Data
     # What a page answers for its title and its snippet.
     interface _Text
+      include _Anchors
+
       # The text of the page's first heading, as HTML, or nil when it has
       # none.
       def title: () -> String?
 
       # A snippet of the page's text, as HTML, for the search.
       def snippet: () -> String
+    end
+
+    # What a link to a place on a page asks of the page.
+    interface _Anchors
+      # The fragment that leads to the place that +fragment+, the text after
+      # a link's #, names on the page.
+      def anchor: (String fragment) -> String
     end
 
     # The page's file.
@@ -35,5 +44,9 @@ module RDoculous
 
     # RDoc's snippet of the page.
     def snippet: () -> String
+
+    # +fragment+ as it is: RDoc gives each heading of its own pages the id
+    # that a link to it names.
+    def anchor: (String fragment) -> String
   end
 end

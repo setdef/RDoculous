@@ -18,6 +18,7 @@ module RDoculous
     # URLs it holds) comes from one walk of the parsed document.
     class Document < RDoc::Markup::Document
       @nodes: Hash[Symbol, Array[Commonmarker::Node]]
+      @page_ids: PageIds?
 
       # What each type of node that holds a URL is to a rendering.
       TARGETS: Hash[Symbol, _TargetKind]
@@ -54,7 +55,16 @@ module RDoculous
       # The page's cleaned HTML, with each link and image as it stands.
       def html: () -> String
 
+      # The id that a link's +fragment+, the text after its #, leads to: the
+      # heading's, with GitHub's prefix, when the fragment names a heading of
+      # the page, and +fragment+ as it is otherwise, for a place that a tag
+      # of the file names.
+      def anchor: (String fragment) -> String
+
       private
+
+      # The places of the page that a fragment may name.
+      def page_ids: () -> PageIds
 
       # The targets that +kind+ makes of the nodes of +type+.
       def of: (Symbol type, _TargetKind kind) -> Array[_Target]

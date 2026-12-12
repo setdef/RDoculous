@@ -37,9 +37,19 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_nests_no_strong_emphasis_in_another_as_github_does = assert_includes html("****a****\n"), "<p><strong>a</strong></p>"
 
-  def test_gives_a_heading_github_s_id = assert_includes html("## Hello, World! snake_case_here\n"), %(<h2 id="hello-world-snake_case_here">)
+  def test_gives_a_heading_github_s_id = assert_includes html("## Hello, World! snake_case_here\n"), %(<h2 id="user-content-hello-world-snake_case_here">)
 
-  def test_numbers_a_repeated_heading_s_id = assert_includes html("# Same\n\n# Same\n"), %(<h1 id="same-1">)
+  def test_numbers_a_repeated_heading_s_id = assert_includes html("# Same\n\n# Same\n"), %(<h1 id="user-content-same-1">)
+
+  def test_links_a_heading_s_anchor_to_its_id = assert_includes html("## Install\n"), %(<a href="#user-content-install")
+
+  def test_prefixes_the_id_of_the_heading_that_shares_aliki_s = assert_includes html("## Table of contents\n"), %(<h2 id="user-content-table-of-contents">)
+
+  def test_anchors_a_fragment_that_names_a_heading = assert_equal "user-content-hello", document("# Hello\n").anchor("hello")
+
+  def test_anchors_a_percent_encoded_fragment_that_names_a_heading = assert_equal "user-content-caf%C3%A9", document("# Café\n").anchor("caf%C3%A9")
+
+  def test_leaves_a_fragment_that_names_no_heading = assert_equal "hello", document("Hello\n").anchor("hello")
 
   def test_titles_the_page_with_its_first_heading_s_text = assert_equal "The guide tour", document("Intro.\n\n## The `guide` *tour*\n\n# Later\n").title
 

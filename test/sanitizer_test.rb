@@ -87,6 +87,16 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_checkbox_that_isn_t_disabled = assert_equal "<p>Done </p>", clean(%(<p>Done <input type="checkbox"></p>))
 
+  def test_prefixes_the_id_of_a_tag_as_github_does = assert_equal %(<div id="user-content-search-results">Text.</div>), clean(%(<div id="search-results">Text.</div>))
+
+  def test_prefixes_the_name_of_a_tag_as_github_does = assert_equal %(<a name="user-content-install"></a>), clean(%(<a name="install"></a>))
+
+  def test_prefixes_the_id_and_the_name_of_one_tag = assert_equal %(<a id="user-content-a" name="user-content-b"></a>), clean(%(<a id="a" name="b"></a>))
+
+  def test_leaves_an_id_that_has_the_prefix_as_it_is = assert_equal %(<h2 id="user-content-install">Install</h2>), clean(%(<h2 id="user-content-install">Install</h2>))
+
+  def test_leaves_the_ids_of_a_footnote_as_they_are = assert_equal %(<li id="fn-1"></li><a href="#fn-1" id="fnref-1"></a>), clean(%(<li id="fn-1"></li><a href="#fn-1" id="fnref-1"></a>))
+
   def test_removes_a_link_to_javascript = assert_equal "<a>Click</a>", clean(%(<a href="javascript:steal()">Click</a>))
 
   private def clean(html) = RDoculous::GitHubMarkdown::Sanitizer.new.clean(html)

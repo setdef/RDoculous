@@ -74,7 +74,7 @@ class SiteTest < Minitest::Test
   def test_builds_a_release_from_its_tag = assert_includes read("v1.2/index.html"), "Release 1.2.1."
 
   def test_makes_a_page_of_each_example_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
-    assert_includes read("#{folder}/examples/README_md.html"), "<h1 id=\"examples\">"
+    assert_includes read("#{folder}/examples/README_md.html"), "<h1 id=\"user-content-examples\">"
     assert_includes read("#{folder}/examples/cart/app_rb.html"), "<p>Prints the cart.</p>"
   end
 
@@ -99,7 +99,7 @@ class SiteTest < Minitest::Test
 
   def test_leaves_out_a_file_no_page_shows = refute_path_exists File.join(output, "trunk/doc/images/unused.png")
 
-  def test_sends_a_link_to_the_readme_to_the_main_page = assert_includes read("v1.1/doc/guide_md.html"), 'href="../index.html#shop"'
+  def test_sends_a_link_to_the_readme_to_the_main_page = assert_includes read("v1.1/doc/guide_md.html"), 'href="../index.html#user-content-shop"'
 
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT

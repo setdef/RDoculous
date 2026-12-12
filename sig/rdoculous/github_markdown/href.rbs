@@ -18,20 +18,29 @@ module RDoculous
       # What RDoc knows of the run that renders the page.
       attr_reader store: RDoc::Store
 
-      # The link to +url+ from +page+, in the run that +store+ holds.
-      def self.new: (url: String, page: String, store: RDoc::Store) -> instance
+      # The page that holds the link, for a link to one of its places.
+      attr_reader own: PageText::_Anchors
 
-      # The link to +url+ from +page+, in the run that +store+ holds.
-      def initialize: (url: String, page: String, store: RDoc::Store) -> void
+      # The link to +url+ from +page+, in the run that +store+ holds, on the
+      # page that +own+ is.
+      def self.new: (url: String, page: String, store: RDoc::Store, own: PageText::_Anchors) -> instance
+
+      # The link to +url+ from +page+, in the run that +store+ holds, on the
+      # page that +own+ is.
+      def initialize: (url: String, page: String, store: RDoc::Store, own: PageText::_Anchors) -> void
 
       # The URL that the page's HTML gives the link, such as
       # ../index.html#install, ../Shop/Cart.html for ../lib/shop/cart.rb#L3,
       # or tour_md.html#start for tour.md#start; the URL as it is when it
-      # leads off the version, out of its root, to a place on the page, or
-      # to any other file.
+      # leads off the version, out of its root, or to any other file. A
+      # fragment that names a heading of the page it leads to is the
+      # heading's id.
       def to_s: () -> String
 
       private
+
+      # The URL before the fragment is led to the heading's id.
+      def link: () -> String
 
       # The URL of the page the link leads to in place of its file, or nil
       # when it leads to a file that has no page of its own.

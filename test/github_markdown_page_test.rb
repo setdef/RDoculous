@@ -47,7 +47,37 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leaves_a_link_to_a_markdown_file_on_another_host = assert_includes html("[elsewhere](https://example.com/a.md)"), 'href="https://example.com/a.md"'
 
-  def test_leaves_a_link_to_a_place_on_the_page = assert_includes html("[below](#details)"), 'href="#details"'
+  def test_leaves_a_link_to_a_place_on_the_page_that_is_no_heading = assert_includes html("[below](#details)"), 'href="#details"'
+
+  def test_leads_a_link_to_a_heading_of_the_page_to_its_id = assert_includes html("[below](#table-of-contents)\n\n## Table of contents\n"), 'href="#user-content-table-of-contents"'
+
+  def test_leads_a_link_with_a_query_to_a_heading_of_the_page_to_its_id = assert_includes html("[below](?plain=1#start)\n\n## Start\n"), 'href="?plain=1#user-content-start"'
+
+  def test_leads_a_link_to_a_repeated_heading_of_the_page_to_its_id = assert_includes html("[below](#same-1)\n\n# Same\n\n# Same\n"), 'href="#user-content-same-1"'
+
+  def test_leads_a_link_to_a_heading_whose_id_is_percent_encoded = assert_includes html("[below](#caf%C3%A9)\n\n# Café\n"), 'href="#user-content-caf%C3%A9"'
+
+  def test_leads_a_link_to_the_id_of_a_tag_to_its_prefixed_id = assert_includes html(%([below](#raw)\n\n<a id="raw"></a>\n)), 'href="#user-content-raw"'
+
+  def test_leads_a_link_to_the_name_of_a_tag_to_its_prefixed_name = assert_includes html(%([below](#old)\n\n<a name="old"></a>\n)), 'href="#user-content-old"'
+
+  def test_leaves_a_link_to_a_footnote_as_written = assert_includes html("A claim.[^1]\n\n[^1]: The source.\n"), 'href="#fn-1"'
+
+  def test_leads_a_link_to_a_heading_of_another_page_to_its_id = assert_includes file("doc/guide.md", "[the tour](tour.md#start)", others: { "doc/tour.md" => "# Tour\n\n## Start\n" }).description, 'href="tour_md.html#user-content-start"'
+
+  def test_leads_a_link_to_a_heading_of_the_main_page_to_its_id = assert_includes file("doc/guide.md", "[the README](../README.md#install)", others: { "README.md" => "## Install\n" }).description, 'href="../index.html#user-content-install"'
+
+  def test_keeps_the_query_of_a_link_to_a_heading = assert_includes file("doc/guide.md", "[the tour](tour.md?plain=1#start)", others: { "doc/tour.md" => "## Start\n" }).description, 'href="tour_md.html?plain=1#user-content-start"'
+
+  def test_leaves_a_link_to_another_page_s_missing_heading_as_written = assert_includes file("doc/guide.md", "[the tour](tour.md#end)", others: { "doc/tour.md" => "## Start\n" }).description, 'href="tour_md.html#end"'
+
+  def test_leaves_a_link_to_a_place_on_a_page_of_rdoc_as_written = assert_includes file("doc/guide.md", "[the FAQ](faq.rdoc#label-Start)", others: { "doc/faq.rdoc" => "== Start\n" }).description, 'href="faq_rdoc.html#label-Start"'
+
+  def test_leaves_a_link_to_a_file_the_run_doesn_t_hold_as_written = assert_includes file("cart/README.md", "[the guide](/doc/guide.md#start)", folders: %w[examples]).description, 'href="../../doc/guide_md.html#start"'
+
+  def test_leads_a_link_to_a_heading_of_a_page_in_the_same_placed_run_to_its_id = assert_includes file("cart/README.md", "[the tour](tour.md#start)", folders: %w[examples], others: { "cart/tour.md" => "## Start\n" }).description, 'href="tour_md.html#user-content-start"'
+
+  def test_leaves_a_link_to_a_heading_on_another_host_as_written = assert_includes html("[elsewhere](https://example.com/a.md#start)\n\n## Start\n"), 'href="https://example.com/a.md#start"'
 
   def test_leaves_a_link_to_a_markdown_file_out_of_the_version = assert_includes html("[outside](../../other.md)"), 'href="../../other.md"'
 
@@ -101,11 +131,16 @@ class GitHubMarkdownPageTest < Minitest::Test
     end
   end
 
-  private def file(name, text, main_page: "README.md", folders: nil)
+  private def file(name, text, main_page: "README.md", folders: nil, others: {})
     options = RDoc::Options.new
     options.main_page = main_page
     options.place(folders) if folders
     store = shop(options)
+    others.each { |other, other_text| scanned(store, options, other, other_text) }
+    scanned(store, options, name, text)
+  end
+
+  private def scanned(store, options, name, text)
     top_level = store.add_file("/version/#{name}", relative_name: name)
     RDoc::Parser.for(top_level, text, options, RDoc::Stats.new(store, 1, 0)).scan
   end

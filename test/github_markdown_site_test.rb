@@ -12,7 +12,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
   FILES = {
     "README.md" => "# Shop\n\nSee [the guide](doc/guide.md).\n",
     "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n",
-    "doc/tour.md" => "# Tour\n\n## Start\n",
+    "doc/tour.md" => "<div id=\"search-field\"></div>\n\n# Tour\n\n## Start\n\n## Table of contents\n\n[up](#table-of-contents)\n",
     "doc/images/chart.png" => "PNG",
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
   }.freeze
@@ -29,7 +29,13 @@ class GitHubMarkdownSiteTest < Minitest::Test
 
   def test_renders_a_guide_as_github_does = assert_includes read("doc/guide_md.html"), %(<div class="markdown-alert markdown-alert-tip">)
 
-  def test_links_a_guide_to_another_s_heading = assert_includes read("doc/guide_md.html"), 'href="tour_md.html#start"'
+  def test_links_a_guide_to_another_s_heading = assert_includes read("doc/guide_md.html"), 'href="tour_md.html#user-content-start"'
+
+  def test_gives_each_id_of_a_page_to_one_element = assert_equal 1, read("doc/tour_md.html").scan('id="table-of-contents"').size
+
+  def test_gives_a_tag_s_id_that_shares_aliki_s_the_prefix = assert_equal 1, read("doc/tour_md.html").scan('id="search-field"').size
+
+  def test_leads_a_link_to_a_heading_that_shares_aliki_s_id_to_the_heading = assert_includes read("doc/tour_md.html"), 'href="#user-content-table-of-contents">up</a>'
 
   def test_renders_the_main_page_as_github_does = assert_includes read("index.html"), 'href="doc/guide_md.html"'
 

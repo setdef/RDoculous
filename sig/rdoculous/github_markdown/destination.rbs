@@ -1,0 +1,49 @@
+module RDoculous
+  class GitHubMarkdown
+    # The page that a link leads to, which the run's store may hold, found by
+    # the URL the link has once it is led from the page.
+    class Destination < Data
+      # The link's URL, led from the page, such as ../README.md#install.
+      attr_reader url: String
+
+      # The path of the page that holds the link in the version.
+      attr_reader page: String
+
+      # What RDoc knows of the run that renders the link.
+      attr_reader store: RDoc::Store
+
+      # The page that holds the link, for a link to one of its places.
+      attr_reader own: PageText::_Anchors
+
+      # The page that +url+ leads to from +page+, in the run that +store+
+      # holds, where +own+ is the page itself.
+      def self.new: (url: String, page: String, store: RDoc::Store, own: PageText::_Anchors) -> instance
+
+      # The page that +url+ leads to from +page+, in the run that +store+
+      # holds, where +own+ is the page itself.
+      def initialize: (url: String, page: String, store: RDoc::Store, own: PageText::_Anchors) -> void
+
+      # The id that +fragment+, the text after a link's #, leads to on the
+      # page: the page's answer for the page itself and for a file the run
+      # holds, else +fragment+ as it is, since a link to another host, or to
+      # a file the run doesn't hold, can't learn the file's ids.
+      def anchor: (String fragment) -> String
+
+      private
+
+      # The text of the page the link leads to, when the link stays on the
+      # host and the version's files.
+      def reached: () -> PageText::_Anchors?
+
+      # The text of the page itself, or of the file the run holds, if any.
+      def page_text: () -> PageText::_Anchors?
+
+      # The text of the file the run holds at the path the link leads to, if
+      # any.
+      def file_text: () -> PageText::_Anchors?
+
+      # The link's URL, for the path it leads to.
+      def address: () -> Url
+    end
+  end
+end

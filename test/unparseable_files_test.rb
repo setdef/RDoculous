@@ -25,7 +25,7 @@ class UnparseableFilesTest < Minitest::Test
     build("README.md" => "# Shop\n", "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n", "sig/event.rbs" => BROKEN_SIGNATURE)
 
     assert_path_exists File.join(@site, "v0.9", "Shop.html")
-    assert_includes File.read(File.join(@site, "v0.9", "index.html")), "<h1 id=\"shop\">"
+    assert_includes File.read(File.join(@site, "v0.9", "index.html")), "<h1 id=\"user-content-shop\">"
   end
 
   def test_leaves_rdoc_s_own_report_of_the_failure_unprinted = assert_silent { build("sig/event.rbs" => BROKEN_SIGNATURE) }

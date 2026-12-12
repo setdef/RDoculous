@@ -1,0 +1,25 @@
+module RDoculous
+  class GitHubMarkdown
+    # A link's URL, with the fragment that the page it leads to gives.
+    class Anchored < Data
+      # The name in a URL's fragment.
+      FRAGMENT: Regexp
+
+      # The URL, such as tour_md.html?plain=1#start.
+      attr_reader url: String
+
+      # The page the URL leads to.
+      attr_reader destination: PageText::_Anchors
+
+      # The URL +url+ to the page +destination+.
+      def self.new: (url: String, destination: PageText::_Anchors) -> instance
+
+      # The URL +url+ to the page +destination+.
+      def initialize: (url: String, destination: PageText::_Anchors) -> void
+
+      # The URL with the fragment that +destination+ gives for the URL's
+      # own; the URL as it is when it has no fragment.
+      def to_s: () -> String
+    end
+  end
+end

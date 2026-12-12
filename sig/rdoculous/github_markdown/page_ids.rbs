@@ -1,0 +1,28 @@
+module RDoculous
+  class GitHubMarkdown
+    # The places of a page that a link's fragment may name: its headings, and
+    # the tags of its raw HTML with an id or a name.
+    class PageIds < Data
+      # An id or a name with the prefix, in a tag of the page.
+      ATTRIBUTE: Regexp
+
+      # The id and the name of each place, without the prefix, in document
+      # order.
+      attr_reader names: Array[String]
+
+      # The places of +html+, the cleaned HTML of a page.
+      def self.of: (String html) -> instance
+
+      # The places +names+.
+      def self.new: (names: Array[String]) -> instance
+
+      # The places +names+.
+      def initialize: (names: Array[String]) -> void
+
+      # The id that a link's +fragment+, the text after its #, leads to: the
+      # place's, with GitHub's prefix, when the fragment names one of
+      # +names+, and +fragment+ as it is otherwise.
+      def anchor: (String fragment) -> String
+    end
+  end
+end

@@ -26,6 +26,10 @@ module RDoculous
 
       def html = markdown.html(root)
 
+      def anchor(fragment) = page_ids.anchor(fragment)
+
+      private def page_ids = @page_ids ||= PageIds.of(html)
+
       private def of(type, kind) = nodes(type).map { kind.of(it) }
 
       private def nodes(type) = @nodes.fetch(type, [])

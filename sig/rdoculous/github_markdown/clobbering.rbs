@@ -1,0 +1,23 @@
+module RDoculous
+  class GitHubMarkdown
+    # The filter that gives each id and name in a page the prefix GitHub
+    # gives, as GitHub does for the raw HTML of a Markdown file, so that a
+    # tag of the file can't give the page two elements with an id of the
+    # theme's, such as search-results. An id that has the prefix already, as
+    # each heading's has, and the ids that commonmarker writes for footnotes,
+    # stay as they are.
+    class Clobbering < HTMLPipeline::NodeFilter
+      # Every element with an id or a name.
+      SELECTOR: Selma::Selector
+
+      # The attributes that hold a place's name.
+      ATTRIBUTES: Array[String]
+
+      # Every element with an id or a name.
+      def selector: () -> Selma::Selector
+
+      # Gives the id and the name of +element+ the prefix.
+      def handle_element: (Selma::HTML::Element element) -> void
+    end
+  end
+end
