@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-12
+
 ### Added
 
 - The `style-sheet` setting gives the path of a CSS file in the project, such as `doc/custom.css`. Every page of every version links it after RDoculous's style sheet, and the file is in each version's docs at its file name. A build stops, printing the setting's line, when git lists no such file in the project.
@@ -68,7 +70,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/setdef/RDoculous/releases/tag/v0.1.5
 [0.1.4]: https://github.com/setdef/RDoculous/releases/tag/v0.1.4
 [0.1.3]: https://github.com/setdef/RDoculous/releases/tag/v0.1.3
 [0.1.2]: https://github.com/setdef/RDoculous/releases/tag/v0.1.2
