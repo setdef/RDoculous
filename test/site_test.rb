@@ -5,16 +5,13 @@ require_relative "test_helper"
 require_relative "support/shop"
 
 class SiteTest < Minitest::Test
-  # The shop's site, built once for the tests that only read it.
-  def self.built = @built ||= Dir.mktmpdir("rdoculous-site-test-").then { |parent| SiteTest.build_into(File.join(parent, "public")) }
-
   def self.build_into(output, project: RDoculous::Project.new(Shop.repository.root))
     err = StringIO.new
     RDoculous::Site.new(project:, output:, err:).build
     [output, err.string]
   end
 
-  Minitest.after_run { FileUtils.rm_rf(File.dirname(built.first)) if @built }
+  def teardown = FileUtils.rm_rf(@parent.to_s)
 
   Failing = Data.define(:root) do
     def name = "Broken"
@@ -181,7 +178,11 @@ class SiteTest < Minitest::Test
 
   private def in_folder = Dir.mktmpdir { yield File.join(it, "public") }
 
-  private def output = SiteTest.built.first
+  # The shop's site, built for the test that reads it. A build shared by the
+  # tests of a class runs its code in the first test alone, so Poka-Yoke
+  # Mutation would count that test as the only control of the code and run no
+  # other test with a defect in it.
+  private def output = @output ||= SiteTest.build_into(File.join(@parent = Dir.mktmpdir("rdoculous-site-test-"), "public")).first
 
   private def project_name = File.basename(Shop.repository.root)
 
