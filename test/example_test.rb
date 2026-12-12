@@ -42,8 +42,9 @@ class ExampleTest < Minitest::Test
   end
 
   private def parser(source = SOURCE)
-    top_level = RDoc::Store.new(RDoc::Options.new).add_file("/version/examples/cart/app.rb", relative_name: "examples/cart/app.rb")
-    RDoc::Parser.for(top_level, source, top_level.store.options, RDoc::Stats.new(top_level.store, 1, 0))
+    options = RDoc::Options.new.tap { it.place(%w[examples]) }
+    top_level = RDoc::Store.new(options).add_file("/run/cart/app.rb", relative_name: "cart/app.rb")
+    RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))
   end
 
   private def file(source = SOURCE) = parser(source).scan

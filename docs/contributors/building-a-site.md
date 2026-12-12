@@ -113,7 +113,7 @@ A project's examples are for trying the library before choosing it, so they sit 
 
 ### Which comment leads
 
-RDoc keeps a comment only with the code below it, never with the file, so RDoculous finds an example's leading comment itself, by line patterns. They match lines, not Ruby, so a line in a heredoc that starts with `#` can read as a comment. Prism would tell the two apart, at the cost of a second walk over the source.
+RDoc keeps a comment only with the code below it, never with the file, so RDoculous finds an example's leading comment itself, by line patterns. They match lines, not Ruby, so a line in a heredoc that starts with `#` can read as a comment. Prism would tell the two apart, at the cost of a second walk over the source. RDoculous gives the comment the example's path in the version, since RDoc names that file in its warning about a directive, and the viewer's run reads each example by a path from its own root.
 
 ### The Examples section
 

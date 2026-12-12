@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The warning that RDoc prints about a directive in an example's comment, such as a `:call-seq:` with no blank line after it, names the example by its path in the project, such as `examples/cart/app.rb`, in place of its path from the examples viewer's root.
 - The Examples section keeps the spaces inside an example's title as its README's heading writes them, in place of one space between each two words.
 - The line that says RDoculous left out a file RDoc can't parse, such as an RBS signature, no longer names the file `a.rbs` in RBS's message. It gives the file's path once, followed by RBS's line, column, and reason.
 

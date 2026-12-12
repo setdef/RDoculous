@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class ExamplePage < Data.define(:file, :source)
+  class ExamplePage < Data.define(:file, :source, :path)
     SOURCE = "Source"
 
     def comment = description.tap { it.document = document(it) }
 
     private def description = RDoc::Comment.new(leading_comment.text, file)
 
-    private def leading_comment = LeadingComment.new(source, file.relative_name)
+    private def leading_comment = LeadingComment.new(source, path)
 
     private def document(comment) = RDoc::Markup::Document.new(title, *comment.parse.parts, *listing)
 

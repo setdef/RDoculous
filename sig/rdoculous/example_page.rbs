@@ -11,11 +11,14 @@ module RDoculous
     # The example's Ruby.
     attr_reader source: String
 
-    # The page of +file+, whose Ruby is +source+.
-    def self.new: (file: RDoc::TopLevel, source: String) -> instance
+    # The example's path in the version, such as examples/cart/app.rb.
+    attr_reader path: String
 
-    # The page of +file+, whose Ruby is +source+.
-    def initialize: (file: RDoc::TopLevel, source: String) -> void
+    # The page of +file+, at +path+ in the version, whose Ruby is +source+.
+    def self.new: (file: RDoc::TopLevel, source: String, path: String) -> instance
+
+    # The page of +file+, at +path+ in the version, whose Ruby is +source+.
+    def initialize: (file: RDoc::TopLevel, source: String, path: String) -> void
 
     # The comment that RDoc renders as the page: its document is the whole
     # page, and its text is the leading comment, from which RDoc takes the
