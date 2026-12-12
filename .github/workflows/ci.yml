@@ -107,7 +107,10 @@ jobs:
         run: mise x -- bundle exec rake
 
       - name: Build the app
-        run: mise x -- bin/build-app
+        run: |
+          cd build
+          mise x -- bundle install
+          BUNDLE_WITHOUT=check mise x -- bundle exec fledge build ..
 
       # From the archive a release publishes, with no Ruby on PATH but the
       # system's, so that an app that reaches for a Ruby outside itself

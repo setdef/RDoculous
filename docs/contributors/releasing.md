@@ -28,7 +28,7 @@ RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0 itself, and b
 
 ## Which platforms ship
 
-A release ships an app only for a platform on which CI runs the gate, so the tests of each app that ships have passed on the system it ships for. Fledge builds an app only for the computer it runs on, so each platform has a separate runner in CI's `app` job, which runs `bin/setup`, the gate, and `bin/build-app` in that order. The platforms are the rows of that job's matrix.
+A release ships an app only for a platform on which CI runs the gate, so the tests of each app that ships have passed on the system it ships for. Fledge builds an app only for the computer it runs on, so each platform has a separate runner in CI's `app` job, which runs `bin/setup`, the gate, and the build of the app in that order (the command is in [building-the-app.md](building-the-app.md)). The platforms are the rows of that job's matrix.
 
 To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. A platform whose row is missing gets no app, and nothing else changes.
 
