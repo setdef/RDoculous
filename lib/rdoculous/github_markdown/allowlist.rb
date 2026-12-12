@@ -10,10 +10,10 @@ $VERBOSE = original
 module RDoculous
   class GitHubMarkdown
     module Allowlist
-      # The HTML that GitHub keeps in a repository's Markdown, as html-pipeline
-      # lists it. GitHub adds what commonmarker writes for alerts, footnotes,
-      # math, task lists, and heading anchors after it sanitizes, and RDoculous
-      # sanitizes the whole page, so it allows that too.
+      # html-pipeline's list is the nearest public one to GitHub's, which no
+      # public source gives. RDoculous sanitizes the whole page after
+      # commonmarker writes it, so the list also has to allow what commonmarker
+      # writes for alerts, footnotes, math, task lists, and heading anchors.
       DEFAULT = HTMLPipeline::SanitizationFilter::DEFAULT_CONFIG
 
       ELEMENTS = %w[input section].freeze
