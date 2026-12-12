@@ -16,8 +16,8 @@ module RDoculous
     def left_out_files: () -> Hash[String, String]
 
     # Removes the file at +path+, from the root of the version, from the
-    # store, and notes the first line of +error+'s message as why, without
-    # the file name "a.rbs" that RBS gives a signature RDoc passes it as text.
+    # store, and notes why +error+ stopped RDoc from parsing it, as
+    # ParseFailure#reason gives it.
     def leave_out: (String path, StandardError error) -> String
   end
 end

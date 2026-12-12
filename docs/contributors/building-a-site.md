@@ -112,7 +112,7 @@ A project's old releases hold files that today's parsers can't read: RDoc 8.1.0 
 ### Traps
 
 - RDoculous' own `Error` goes up past the rescue. `IncludedFiles` raises it from inside a parser's scan, and a build that left out the file with the include outside the version would publish the rest.
-- RDoc's RBS parser reads the text without a file name, so RBS names the buffer `a.rbs` in its message. The line and column are the file's. `LeftOutFiles` drops the `a.rbs:` that starts the message, because the report already names the file by its path in the project.
+- RDoc's RBS parser reads the text without a file name, so RBS names the buffer `a.rbs` in its message. The line and column are the file's. `ParseFailure` drops the `a.rbs:` that starts the message, because the report already names the file by its path in the project.
 - The report is the first line of the error's message, which is all that RBS gives of the file's fault. Another parser's message may have more lines, which RDoc prints in its note only.
 
 ## Why RDoc runs in the same process

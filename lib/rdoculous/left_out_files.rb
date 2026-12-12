@@ -6,7 +6,7 @@ module RDoculous
 
     def leave_out(path, error)
       remove_file(path)
-      left_out_files[path] = error.message[/\A(?:a\.rbs:)?(.*)/, 1].to_s
+      left_out_files[path] = ParseFailure.new(error:).reason
     end
   end
 end
