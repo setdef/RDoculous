@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
 ### Added
 
 - `doc/` and `docs/`, and each folder in them, have an index page, `index.html`, as `examples/` and its folders do. It links to each page in the folder and to the index page of each folder in it.
@@ -14,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Ctrl-C during `rdoculous build` stops the build, prints `rdoculous: build stopped` on standard error instead of Ruby's backtrace, leaves the output folder as it was, and exits with 130.
+- RDoc's warnings, such as for an `:include:` of a file that isn't there or an `rdoc-ref:` that leads nowhere, go to standard error, not standard output, one line each that starts with the version, and name a file by its path in the project, not in a temporary folder.
 
 ## [0.1.0] - 2026-12-12
 
@@ -39,5 +41,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/setdef/RDoculous/releases/tag/v0.1.1
 [0.1.0]: https://github.com/setdef/RDoculous/releases/tag/v0.1.0
