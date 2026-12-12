@@ -10,9 +10,9 @@ module RDoculous
         @type = Type.new(name: rule.word("type"))
       end
 
-      def faults(setting) = [too_few(setting), *too_many(setting), *@type.faults(setting)].compact
+      def faults(setting) = [*too_few(setting), *too_many(setting), *@type.faults(setting)]
 
-      private def too_few(setting) = @count.short?(setting.arguments) ? Fault.at(setting, fewest(setting)) : nil
+      private def too_few(setting) = [Fault.at(setting, fewest(setting))].select { @count.short?(setting.arguments) }
 
       private def too_many(setting) = @count.beyond(setting.arguments).map { Fault.at(it, most(setting)) }
 

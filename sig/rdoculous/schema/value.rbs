@@ -19,7 +19,7 @@ module RDoculous
       private
 
       # A fault at +setting+ when it has fewer arguments than the rule takes.
-      def too_few: (Setting setting) -> Fault?
+      def too_few: (Setting setting) -> Array[Fault]
 
       # A fault at the first argument of +setting+ past the most the rule
       # takes, if any is.
