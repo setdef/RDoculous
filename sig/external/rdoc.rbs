@@ -13,7 +13,6 @@ module RDoc
   # The settings of one run of RDoc.
   class Options
     prepend ::RDoculous::Placement
-    prepend ::RDoculous::GitHubMarkdown::Switch
 
     # What RDoc makes a run's generator with: anything that, as a generator's
     # class does, answers new(store, options).
@@ -144,7 +143,6 @@ module RDoc
     @top_level: TopLevel
     @content: String
     @store: Store
-    @options: Options
 
     # The parser of +content+, the file that +top_level+ stands for.
     def self.for: (TopLevel top_level, String content, Options options, Stats stats) -> Parser?

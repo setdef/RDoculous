@@ -61,13 +61,13 @@ class ThemeTest < Minitest::Test
 
   def test_lists_the_pages_of_a_folder_of_examples_on_its_index = assert_includes read("examples/cart/index.html").delete("\n"), '<li><a href="README_md.html">The cart</a></li><li><a href="app_rb.html"><code>app.rb</code></a></li>'
 
-  def test_writes_an_index_of_a_folder_of_guides_that_links_its_pages_and_folders = assert_includes read("doc/index.html").delete("\n"), '<li><a href="guide_md.html">The <code>guide</code></a></li><li><a href="tour/index.html">tour/</a></li>'
+  def test_writes_an_index_of_a_folder_of_guides_that_links_its_pages_and_folders = assert_includes read("doc/index.html").delete("\n"), '<li><a href="guide_md.html">The guide</a></li><li><a href="tour/index.html">tour/</a></li>'
 
   def test_writes_an_index_of_a_folder_in_a_folder_of_guides = assert_includes read("doc/tour/index.html"), "<title>doc/tour - Shop v1.2.1</title>"
 
-  def test_lists_pages_by_their_first_heading = assert_includes read("index.html"), %(<a href="./doc/guide_md.html">The <code>guide</code></a>)
+  def test_lists_pages_by_the_text_of_their_first_heading = assert_includes read("index.html"), %(<a href="./doc/guide_md.html">The guide</a>)
 
-  def test_lists_a_page_by_its_heading_without_the_links_in_it = assert_includes read("index.html"), %(<a href="./doc/tour/rdoc_md.html">Using <em>RDoc</em></a>)
+  def test_lists_a_page_by_its_heading_without_the_links_in_it = assert_includes read("index.html"), %(<a href="./doc/tour/rdoc_md.html">Using RDoc</a>)
 
   def test_lists_a_page_with_no_heading_by_its_name = assert_includes read("index.html"), %(<a href="./doc/tour/plain_md.html">plain</a>)
 

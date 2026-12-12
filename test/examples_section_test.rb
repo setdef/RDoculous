@@ -21,6 +21,10 @@ class ExamplesSectionTest < Minitest::Test
 
   def test_titles_an_example_by_its_readme_s_first_heading_as_text = assert_equal ["The cart"], titles("examples/cart/README.md" => "Intro.\n\n# The *cart*\n\n## More\n")
 
+  def test_titles_an_example_by_its_heading_s_characters_unescaped = assert_equal ["Q & A"], titles("examples/faq/README.md" => "# Q & A\n")
+
+  def test_takes_an_example_s_title_from_the_page_it_has_in_github_s_markdown = assert_equal ["🎉 Done"], titles("examples/todo/README.md" => "# :tada: Done\n")
+
   def test_titles_an_example_whose_readme_has_no_heading_by_its_folder_s_name = assert_equal ["cart"], titles("examples/cart/README.md" => "Run app.rb.\n")
 
   def test_groups_examples_in_a_tree_by_the_folder_that_holds_them = assert_equal(

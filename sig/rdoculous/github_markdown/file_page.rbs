@@ -1,0 +1,40 @@
+module RDoculous
+  class GitHubMarkdown
+    # The page that RDoc makes of a file of the version that a link leads
+    # to: index.html for the main page's file, and the page named after the
+    # file for a Ruby, RDoc, or Markdown file.
+    class FilePage < Data
+      # The file's path in the version, such as doc/v1.0/guide.md.
+      attr_reader file: String
+
+      # The settings of the run that renders the link's page.
+      attr_reader options: RDoc::Options
+
+      # The page of +file+ in the run whose settings are +options+.
+      def self.new: (file: String, options: RDoc::Options) -> instance
+
+      # The page of +file+ in the run whose settings are +options+.
+      def initialize: (file: String, options: RDoc::Options) -> void
+
+      # The page's path in the version, such as index.html, or
+      # doc/v1_0/guide_md.html, which names a folder's dots as RDoc names
+      # its pages' folders; nil for a file that has no page of its own, or
+      # one out of the version.
+      def path: () -> String?
+
+      private
+
+      # Whether the file is the main page's.
+      def main?: () -> bool
+
+      # The path in the version of the main page's file, if the run has one.
+      def main_file: () -> String?
+
+      # The path in the version of +path+, a path from the run's root.
+      def in_version: (String path) -> String
+
+      # Whether the file is a Ruby, RDoc, or Markdown file of the version.
+      def page_file?: () -> bool
+    end
+  end
+end

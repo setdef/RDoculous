@@ -47,6 +47,10 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_titles_a_page_without_a_heading_with_nil = assert_nil document("Text.\n").title
 
+  def test_keeps_an_emoji_in_the_title = assert_equal "🎉 Done", document("# :tada: Done\n").title
+
+  def test_keeps_math_in_the_title = assert_equal "Area of x^2", document("# Area of $x^2$\n").title
+
   def test_keeps_an_image_s_alt_text_in_a_heading = assert_equal "The logo", document("# The ![logo](logo.png)\n").title
 
   def test_collects_each_heading_s_level_and_text = assert_equal [[1, "One"], [3, "Three"]], document("# One\n\n### Three\n").headings.map { [it.level, it.text] }
@@ -62,6 +66,14 @@ class GitHubMarkdownTest < Minitest::Test
   def test_keeps_a_snippet_of_the_limit_whole = assert_equal "a" * 100, document("#{'a' * 100}\n").snippet
 
   def test_cuts_a_longer_snippet_at_the_limit = assert_equal "#{'a' * 100}…", document("#{'a' * 101}\n").snippet
+
+  def test_parses_a_text_once = markdown.then { assert_same it.document("# A\n"), it.document("# A\n") }
+
+  def test_parses_another_text_apart = markdown.then { refute_same it.document("# A\n"), it.document("# B\n") }
+
+  def test_reads_a_file_s_bytes_as_utf_8 = assert_equal "Café", document("# Café\n".b).title
+
+  def test_reads_a_byte_that_isn_t_utf_8_as_a_replacement = assert_equal "Caf\uFFFD", document("# Caf\xE9\n".b).title
 
   private def markdown = RDoculous::GitHubMarkdown.new(sanitizer: Marking.new)
 

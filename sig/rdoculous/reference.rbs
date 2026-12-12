@@ -9,11 +9,9 @@ module RDoculous
 
     # The docs of +version+, whose pages look as +look+ says: with the
     # project's name, the switcher, the project's style sheets, and the
-    # Examples section. It says
-    # on +err+ each file of the version that RDoc can't parse and so leaves
-    # out. With +github_markdown+, the version's Markdown files render as
-    # GitHub renders them; without it, as RDoc's Markdown does.
-    def initialize: (look: Theme::Look, version: _Version, ?err: IO, ?github_markdown: GitHubMarkdown?) -> void
+    # Examples section. It says on +err+ each file of the version that RDoc
+    # can't parse and so leaves out.
+    def initialize: (look: Theme::Look, version: _Version, ?err: IO) -> void
 
     # Writes the docs into the version's folder in +site+, and the viewer of
     # its examples into the examples folder there, with the project's name

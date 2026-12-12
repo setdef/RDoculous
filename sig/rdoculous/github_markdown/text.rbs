@@ -1,20 +1,28 @@
 module RDoculous
   class GitHubMarkdown
-    # The text of a node of a parsed document, without its markup: its text
-    # and code, with a space for each line break.
+    # The text of a node of a parsed document, without its markup: its text,
+    # code, math, and emoji, with a space for each line break.
     module Text
-      # The types of node whose literal is text.
-      LITERAL: Array[Symbol]
-
-      # The types of node that break a line.
-      BREAK: Array[Symbol]
+      # The method of Text that gives the text of each type of node.
+      PIECES: Hash[Symbol, Symbol]
 
       # The text of +node+ and every node inside it.
       def self.of: (Commonmarker::Node node) -> String
 
-      # The text of +node+ alone: its literal, a space for a line break, or
-      # nothing.
+      # What +node+ alone gives the text.
       def self.piece: (Commonmarker::Node node) -> String
+
+      # The literal of +node+, a text, code, or math node.
+      def self.literal: (Commonmarker::Node node) -> String
+
+      # The emoji that +node+, a shortcode, stands for.
+      def self.emoji: (Commonmarker::Node node) -> String
+
+      # A space, for a line break.
+      def self.space: (Commonmarker::Node node) -> String
+
+      # Nothing, for a node whose type PIECES doesn't list.
+      def self.nothing: (Commonmarker::Node node) -> String
     end
   end
 end

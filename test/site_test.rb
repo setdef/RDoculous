@@ -85,12 +85,12 @@ class SiteTest < Minitest::Test
   end
 
   def test_publishes_the_image_a_guide_shows_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
-    assert_includes read("#{folder}/doc/guide_md.html"), '<img src="images/cart.png" alt="cart">'
+    assert_includes read("#{folder}/doc/guide_md.html"), '<img src="images/cart.png" alt="cart" />'
     assert_equal "A picture of the cart.\n", read("#{folder}/doc/images/cart.png")
   end
 
   def test_shows_an_example_s_image_linked_to_the_example_s_page = %w[trunk v1.2 v1.1].each do |folder|
-    assert_includes read("#{folder}/examples/README_md.html"), '<a href="cart/app_rb.html"><img src="../doc/images/cart.png" alt="The cart"></a>'
+    assert_includes read("#{folder}/examples/README_md.html"), '<a href="cart/app_rb.html"><img src="../doc/images/cart.png" alt="The cart" /></a>'
     assert_path_exists File.join(output, folder, "examples", "cart/app_rb.html")
     assert_path_exists File.join(output, folder, "examples", "../doc/images/cart.png")
   end

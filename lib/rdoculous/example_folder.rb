@@ -8,9 +8,7 @@ module RDoculous
 
     def self.of(file, text) = (new(path: File.dirname(file).delete_prefix("#{ExampleViewer::FOLDER}/"), heading: heading(text)) if Glob.match?(README, file))
 
-    def self.heading(text) = first_heading(text)&.then { Page.plain(it.plain_html) }
-
-    def self.first_heading(text) = RDoc::Markdown.parse(text).table_of_contents.first
+    def self.heading(text) = GitHubMarkdown::Choice::MARKDOWN.document(text).title&.then { Page.plain(it) }
 
     def title = heading || File.basename(path)
 

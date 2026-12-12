@@ -5,12 +5,9 @@ module RDoculous
     module Choice
       FILE = /\.md\z/i
 
-      def for(top_level, content, options, stats)
-        markdown = options.github_markdown
-        return super unless markdown && FILE.match?(top_level.relative_name)
+      MARKDOWN = GitHubMarkdown.new(sanitizer: Sanitizer.new)
 
-        Parser.new(top_level, content, options, stats, markdown)
-      end
+      def for(top_level, content, options, stats) = FILE.match?(top_level.relative_name) ? Parser.new(top_level, content, options, stats, MARKDOWN) : super
     end
   end
 end

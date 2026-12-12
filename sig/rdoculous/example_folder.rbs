@@ -14,13 +14,10 @@ module RDoculous
     # +text+, or nil when +file+ is no example's README.
     def self.of: (String file, String text) -> ExampleFolder?
 
-    # The text of the first heading of +text+, a README in Markdown, without
-    # its formatting, or nil when it has no heading.
+    # The text of the first heading of +text+, a README in Markdown, as the
+    # README's page has it in GitHub's Markdown, or nil when it has no
+    # heading.
     def self.heading: (String text) -> String?
-
-    # The first heading of +text+, a README in Markdown, as RDoc parses it, or
-    # nil when it has no heading.
-    def self.first_heading: (String text) -> RDoc::Markup::Heading?
 
     # The example's path from examples/, such as apps/todo.
     attr_reader path: String

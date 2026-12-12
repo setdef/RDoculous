@@ -111,7 +111,7 @@ class ReferenceTest < Minitest::Test
   def test_shows_an_image_with_its_whole_alt_text = in_folder do |site, folder|
     write({ "docs/guide.md" => "![Pym, the red rabbit, sorts the balls.](images/sorting.webp) Pym sorts.\n" }, site, others: { "docs/images/sorting.webp" => "sorting" })
 
-    assert_includes File.read(File.join(folder, "docs/guide_md.html")), %(<img src="images/sorting.webp" alt="Pym, the red rabbit, sorts the balls."> Pym sorts.)
+    assert_includes File.read(File.join(folder, "docs/guide_md.html")), %(<img src="images/sorting.webp" alt="Pym, the red rabbit, sorts the balls." /> Pym sorts.)
     assert_path_exists File.join(folder, "docs/images/sorting.webp")
   end
 

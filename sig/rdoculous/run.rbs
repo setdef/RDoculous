@@ -5,15 +5,12 @@ module RDoculous
     # How each page of the run looks.
     attr_reader look: Theme::Look
 
-    # The converter of GitHub's Markdown that renders the Markdown files, or
-    # nil for RDoc's Markdown.
-    attr_reader github_markdown: GitHubMarkdown?
+    # The runs whose pages look as +look+ says.
+    def self.new: (Theme::Look look) -> instance
+                | (look: Theme::Look) -> instance
 
-    # The runs whose pages look as +look+ says, with +github_markdown+.
-    def self.new: (look: Theme::Look, github_markdown: GitHubMarkdown?) -> instance
-
-    # The runs whose pages look as +look+ says, with +github_markdown+.
-    def initialize: (look: Theme::Look, github_markdown: GitHubMarkdown?) -> void
+    # The runs whose pages look as +look+ says.
+    def initialize: (look: Theme::Look) -> void
 
     # Runs RDoc on the files of +part+, which it first writes into a
     # temporary folder, and writes the pages into the part's folder in

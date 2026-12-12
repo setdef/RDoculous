@@ -9,11 +9,6 @@ class GitHubMarkdownSiteTest < Minitest::Test
     def read(paths) = files.slice(*paths)
   end
 
-  # A sanitizer that cleans nothing, so a test reads the converter's HTML.
-  class Unchanged
-    def clean(html) = html
-  end
-
   FILES = {
     "README.md" => "# Shop\n\nSee [the guide](doc/guide.md).\n",
     "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n",
@@ -27,8 +22,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-github-markdown-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    markdown = RDoculous::GitHubMarkdown.new(sanitizer: Unchanged.new)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: VERSION, github_markdown: markdown).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)

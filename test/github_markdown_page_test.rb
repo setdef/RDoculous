@@ -3,18 +3,9 @@
 require_relative "test_helper"
 
 class GitHubMarkdownPageTest < Minitest::Test
-  # A sanitizer that cleans nothing, so a test reads the converter's HTML.
-  class Unchanged
-    def clean(html) = html
-  end
-
-  MARKDOWN = RDoculous::GitHubMarkdown.new(sanitizer: Unchanged.new)
-
-  def test_parses_a_markdown_file_with_github_s_markdown_when_switched_on = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md")
+  def test_parses_a_markdown_file_with_github_s_markdown = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md")
 
   def test_parses_a_markdown_file_whose_extension_is_in_capitals_too = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/GUIDE.MD")
-
-  def test_leaves_a_markdown_file_to_rdoc_when_switched_off = assert_instance_of RDoc::Parser::Markdown, parser("doc/guide.md", markdown: nil)
 
   def test_leaves_another_file_to_rdoc = assert_instance_of RDoc::Parser::Simple, parser("doc/guide.rdoc")
 
@@ -30,13 +21,13 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_sends_a_link_to_a_markdown_file_to_its_page = assert_includes html("[the tour](tour/start.md#top)"), 'href="tour/start_md.html#top"'
 
-  def test_sends_a_link_to_an_rdoc_file_to_its_page = assert_includes html("[the FAQ](faq.rdoc)"), 'href="faq_rdoc.html"'
+  def test_sends_a_link_to_an_rdoc_file_to_its_page = assert_includes html("[the FAQ](faq.rdoc)"), 'href="./faq_rdoc.html"'
 
   def test_keeps_the_query_of_a_link_to_a_page = assert_includes html("[the tour](tour.md?plain=1#top)"), 'href="tour_md.html?plain=1#top"'
 
   def test_names_a_page_s_folders_as_rdoc_does = assert_includes html("[the old guide](v1.0/guide.md)"), 'href="v1_0/guide_md.html"'
 
-  def test_leads_a_link_from_the_root_to_a_page = assert_includes html("[the tour](/doc/tour.md)"), 'href="tour_md.html"'
+  def test_leads_a_link_from_the_root_to_a_page = assert_includes html("[the tour](/doc/tour.md)"), 'href="./tour_md.html"'
 
   def test_leads_a_link_from_the_root_from_the_page = assert_includes html("[prices](/data/prices.csv)"), 'href="../data/prices.csv"'
 
@@ -56,11 +47,11 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leaves_a_link_to_a_markdown_file_out_of_the_version = assert_includes html("[outside](../../other.md)"), 'href="../../other.md"'
 
-  def test_leaves_a_link_to_another_file = assert_includes html("[prices](prices.csv)"), 'href="prices.csv"'
+  def test_leaves_a_link_to_another_file = assert_includes html("[prices](prices.csv)"), 'href="./prices.csv"'
 
   def test_leads_an_image_from_the_root_from_the_page = assert_includes html("![A chart](/doc/images/chart.png)"), '<img src="images/chart.png" alt="A chart" />'
 
-  def test_leaves_an_image_that_names_a_markdown_file_as_it_leads = assert_includes html("![A page](tour.md)"), '<img src="tour.md"'
+  def test_leaves_an_image_that_names_a_markdown_file_as_it_leads = assert_includes html("![A page](tour.md)"), '<img src="./tour.md"'
 
   def test_keeps_a_tag_s_url_as_written = assert_includes html(%(<img src="/doc/images/raw.png">\n)), '<img src="/doc/images/raw.png">'
 
@@ -94,9 +85,8 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_gives_the_search_the_first_paragraph = assert_equal "Read this first.", RDoculous::SearchEntry.new(file("doc/guide.md", "# Guide\n\nRead this first.\n")).to_index[:snippet]
 
-  private def parser(name, markdown: MARKDOWN)
+  private def parser(name)
     options = RDoc::Options.new
-    options.render_markdown_with(markdown)
     Dir.mktmpdir do |folder|
       path = File.join(folder, name).tap { FileUtils.mkdir_p(File.dirname(it)) }
       File.write(path, "# Guide\n")
@@ -109,7 +99,6 @@ class GitHubMarkdownPageTest < Minitest::Test
     options = RDoc::Options.new
     options.main_page = main_page
     options.place(folders) if folders
-    options.render_markdown_with(MARKDOWN)
     store = shop(options)
     top_level = store.add_file("/version/#{name}", relative_name: name)
     RDoc::Parser.for(top_level, text, options, RDoc::Stats.new(store, 1, 0)).scan

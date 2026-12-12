@@ -41,27 +41,13 @@ module RDoculous
       # file defines, without the URL's fragment; nil for any other file.
       def reference: () -> String?
 
-      # The class or the module that the Ruby or RBS file defines, if any.
+      # The class or the module that the Ruby file in lib/ or the RBS file in
+      # sig/ that the link leads to defines, if any.
       def class_module: () -> RDoc::ClassModule?
 
-      # The path in the version of the Ruby or RBS file that the link leads
-      # to, or nil when it leads to another file.
-      def source: () -> String?
-
-      # The URL of index.html, with the URL's query and fragment, when the
-      # link leads to the main page's file; else nil.
-      def main_page: () -> String?
-
-      # The path in the version of the main page's file, if the run has one.
-      def main_file: () -> String?
-
-      # The URL of the page RDoc makes of the Ruby, RDoc, or Markdown file
-      # that the link leads to, with the URL's query and fragment; else nil.
-      def rdoc_page: () -> String?
-
-      # Whether the link leads to a Ruby, RDoc, or Markdown file of the
-      # version.
-      def page_file?: () -> bool
+      # The path in the version of the page of the file the link leads to, as
+      # FilePage gives it, or nil when the file has no page of its own.
+      def file_page: () -> String?
 
       # The path in the version that the link leads to, without the URL's
       # query and fragment.
@@ -71,14 +57,8 @@ module RDoculous
       # link's query and fragment.
       def with_rest: (String path) -> String
 
-      # The path in the version of +path+, a path from the run's root.
-      def in_version: (String path) -> String
-
       # The URL of +path+, a path in the version, from the page.
       def from_page: (String path) -> String
-
-      # The run's settings.
-      def options: () -> RDoc::Options
     end
   end
 end

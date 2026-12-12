@@ -19,14 +19,25 @@ module RDoculous
     # What cleans each rendered page.
     attr_reader sanitizer: _Sanitizer
 
-    # The converter whose pages +sanitizer+ cleans.
-    def self.new: (sanitizer: _Sanitizer) -> instance
+    # The documents it has parsed, by their text.
+    attr_reader documents: Hash[String, Document]
 
-    # The converter whose pages +sanitizer+ cleans.
-    def initialize: (sanitizer: _Sanitizer) -> void
+    # The converter whose pages +sanitizer+ cleans, which has parsed
+    # +documents+.
+    def self.new: (sanitizer: _Sanitizer, ?documents: Hash[String, Document]) -> instance
 
-    # The document that +text+, a Markdown file's UTF-8 text, parses to.
+    # The converter whose pages +sanitizer+ cleans, which has parsed
+    # +documents+.
+    def initialize: (sanitizer: _Sanitizer, ?documents: Hash[String, Document]) -> void
+
+    # The document that +text+, a Markdown file's UTF-8 text, parses to,
+    # parsed once for every file and every caller that gives the same text,
+    # since each rendering leads its links again.
     def document: (String text) -> Document
+
+    # +text+, a file's bytes, as UTF-8, with a replacement character for each
+    # byte that isn't.
+    def self.unicode: (String text) -> String
 
     # The cleaned HTML of +root+, a parsed document, as it stands.
     def html: (Commonmarker::Node root) -> String

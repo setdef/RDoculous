@@ -3,18 +3,22 @@
 module RDoculous
   class GitHubMarkdown
     module Text
-      LITERAL = %i[text code].freeze
-
-      BREAK = %i[softbreak linebreak].freeze
+      # What each type of node gives a text: its literal, the emoji a
+      # shortcode stands for, or a space for a line break. Any other node
+      # gives nothing of its own.
+      PIECES = { text: :literal, code: :literal, math: :literal, shortcode: :emoji, softbreak: :space, linebreak: :space }.freeze
 
       def self.of(node) = node.walk.sum("") { piece(it) }
 
-      def self.piece(node)
-        type = node.type
-        return node.literal if LITERAL.include?(type)
+      def self.piece(node) = public_send(PIECES.fetch(node.type, :nothing), node)
 
-        BREAK.include?(type) ? " " : ""
-      end
+      def self.literal(node) = node.literal
+
+      def self.emoji(node) = CONVERTER.to_html(node)
+
+      def self.space(_node) = " "
+
+      def self.nothing(_node) = ""
     end
   end
 end

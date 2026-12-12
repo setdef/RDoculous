@@ -2,9 +2,9 @@
 
 module RDoculous
   class Reference
-    def initialize(look:, version:, err: $stderr, github_markdown: nil)
+    def initialize(look:, version:, err: $stderr)
       @look = look
-      @run = Run.new(look:, github_markdown:)
+      @run = Run.new(look:)
       @version = version
       @publication = Publication.new(version:, err:)
     end
