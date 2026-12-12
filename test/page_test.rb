@@ -10,6 +10,8 @@ class PageTest < Minitest::Test
 
   def test_is_titled_by_the_first_heading_of_any_level = assert_equal "The <code>guide</code>", page("Intro.\n\n## The `guide`\n\n# Details\n").title
 
+  def test_is_titled_by_the_text_of_a_heading_that_holds_a_link = assert_equal "Using RDoc", page("# Using [RDoc](https://ruby.github.io/rdoc/)\n").title
+
   def test_is_titled_by_its_file_s_name_without_a_heading = assert_equal "a&amp;b", page("No heading.\n", page_name: "a&b").title
 
   def test_keeps_its_path = assert_equal "doc/tour/start_md.html", page.path

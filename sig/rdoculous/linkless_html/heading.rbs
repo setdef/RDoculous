@@ -1,0 +1,14 @@
+module RDoculous
+  class LinklessHtml
+    # Makes RDoc's headings give their text as HTML through LinklessHtml, so
+    # that RDoc's Heading#plain_html, which the sidebar and RDoc's table of
+    # contents show inside a link, holds no link.
+    module Heading
+      @linkless_html: LinklessHtml?
+
+      # The formatter that gives a heading's text as HTML, in place of
+      # RDoc's.
+      def to_html: () -> LinklessHtml
+    end
+  end
+end

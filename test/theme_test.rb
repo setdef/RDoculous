@@ -13,6 +13,7 @@ class ThemeTest < Minitest::Test
     "doc/guide.md" => "Read this first.\n\n## The `guide`\n\n### Details\n",
     "doc/tour/start.md" => "# Start here\n",
     "doc/tour/plain.md" => "No heading.\n",
+    "doc/tour/rdoc.md" => "# Using [*RDoc*](https://ruby.github.io/rdoc/)\n",
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
     "examples/cart/README.md" => "# The cart\n\nRun app.rb.\n",
     "examples/cart/app.rb" => "require \"shop\"\n\n# Prints the cart.\nclass CartApp\n  def run = puts(Shop.cart)\nend\n",
@@ -64,6 +65,8 @@ class ThemeTest < Minitest::Test
   def test_writes_an_index_of_a_folder_in_a_folder_of_guides = assert_includes read("doc/tour/index.html"), "<title>doc/tour - Shop v1.2.1</title>"
 
   def test_lists_pages_by_their_first_heading = assert_includes read("index.html"), %(<a href="./doc/guide_md.html">The <code>guide</code></a>)
+
+  def test_lists_a_page_by_its_heading_without_the_links_in_it = assert_includes read("index.html"), %(<a href="./doc/tour/rdoc_md.html">Using <em>RDoc</em></a>)
 
   def test_lists_a_page_with_no_heading_by_its_name = assert_includes read("index.html"), %(<a href="./doc/tour/plain_md.html">plain</a>)
 

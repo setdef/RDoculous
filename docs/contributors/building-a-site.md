@@ -108,6 +108,8 @@ Every version's pages are rendered on every build, so the switcher holds the ful
 
 Aliki renders the sidebar on every page, class pages included. A page's title is its first heading, which takes a walk of the page's parsed document, so `Theme` makes the tree of `Folder`s and `Page`s once for a version and renders it, through `Contents`, with each page's path to the version's root and its current page. The main page is left out because RDoc renders it as the version's `index.html`, which the header's title links to.
 
+A title sits inside the link to its page, and HTML doesn't allow a link inside a link, so the sidebar shows a heading's text without its links. `LinklessHtml` is RDoc's HTML formatter with each link written as its label, and `LinklessHtml::Heading` gives it to RDoc's headings, so `plain_html` is the one place that reads an image in a heading and the one place that drops a link. The change is to the formatter RDoc's hook names, never to the HTML afterward.
+
 ### Traps
 
 - Aliki's partials share one binding per page, so a local a partial sets is visible to every partial after it, and RDoc names each partial's output variable after the file's name: RDoculous' partials use names Aliki's don't.

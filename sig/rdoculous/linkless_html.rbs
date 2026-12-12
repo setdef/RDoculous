@@ -1,0 +1,12 @@
+module RDoculous
+  # RDoc's HTML formatter, for text that sits inside a link already, as a
+  # heading's does in the sidebar: it writes the label of each link without
+  # the link, since HTML doesn't allow a link inside a link. The label keeps
+  # its formatting.
+  class LinklessHtml < RDoc::Markup::ToHtml
+    # The label +text+ alone, as HTML, for the link to +url+ that RDoc would
+    # write around it. RDoc's HTML formatter writes every link through this
+    # method, and answers with the label alone for a URL it won't link.
+    def gen_url: (String url, String text) -> String
+  end
+end
