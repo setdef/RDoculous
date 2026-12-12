@@ -13,6 +13,15 @@ class RawLinksTest < Minitest::Test
 
   def test_leaves_out_what_a_raw_html_block_links_to_that_leads_to_no_file = assert_equal %w[doc/logo.png], linked(%(<p><img src="logo.png"> <a href="https://example.com/a.png">web</a> <a href="#install">here</a> <a href="app.rb">app</a> <img src="../../secret.png"></p>\n))
 
+  def test_reads_a_tag_that_continues_in_the_next_part_of_a_raw_block
+    store = RDoc::Store.new(RDoc::Options.new)
+    formatter = RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", store.add_file("doc/guide.md"))
+    formatter.start_accepting
+    formatter.accept_raw(RDoc::Markup::Raw.new("<p><img", %(src="logo.png"></p>)))
+
+    assert_equal %w[doc/logo.png], store.linked_files.to_a
+  end
+
   private def linked(text)
     store = RDoc::Store.new(RDoc::Options.new)
     page = store.add_file("doc/guide.md")
