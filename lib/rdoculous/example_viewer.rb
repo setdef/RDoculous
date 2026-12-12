@@ -20,7 +20,7 @@ module RDoculous
 
     def empty? = files.empty?
 
-    def place(options) = options.tap { it.place(folders, class_pages:) }
+    def examples? = true
 
     def root_index(pages) = [FolderIndex.new(pages, folders)]
   end

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
+require_relative "support/parts"
 
 class SourceLinksTest < Minitest::Test
   def test_sends_a_link_to_a_ruby_file_in_lib_to_the_page_of_the_class_its_path_names = assert_includes link("../lib/shop/cart.rb"), 'href="../Shop/Cart.html"'
@@ -27,7 +28,7 @@ class SourceLinksTest < Minitest::Test
 
   def test_sends_a_link_from_a_run_in_a_folder_of_the_version_to_the_class_page_of_another_run
     store = RDoc::Store.new(RDoc::Options.new)
-    store.options.place(%w[examples], class_pages: RDoculous::ClassPages.new(shop))
+    store.options.place(Parts.viewer(class_pages: RDoculous::ClassPages.new(shop)))
     page = store.add_file("cart/README.md")
     html = RDoc::Markup::ToHtmlCrossref.new("cart/README_md.html", page).convert(RDoc::Markdown.parse("[the cart](../../lib/shop/cart.rb)"))
 

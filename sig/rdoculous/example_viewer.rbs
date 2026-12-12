@@ -51,9 +51,8 @@ module RDoculous
     # Whether the version has no example files.
     def empty?: () -> bool
 
-    # +options+, placed at the examples folder, with links to a source file
-    # leading to the docs' class pages.
-    def place: (RDoc::Options options) -> RDoc::Options
+    # True: every Ruby file of the viewer is an example.
+    def examples?: () -> bool
 
     # The index of +pages+, as the viewer's main page when the examples
     # folder holds no README.

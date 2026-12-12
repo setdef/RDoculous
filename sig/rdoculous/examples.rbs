@@ -5,9 +5,6 @@ module RDoculous
     # The pattern of the examples' paths.
     PATTERN: String
 
-    # The pattern of the paths of the examples in Ruby.
-    RUBY: String
-
     # The pattern of the paths of the signatures of the examples, which keep
     # the examples' classes out of the reference as the examples' Ruby files do.
     SIGNATURES: String
@@ -19,10 +16,6 @@ module RDoculous
     # Each of +files+, the contents of each file by its path in the version,
     # that isn't an example.
     def self.outside: (Hash[String, String] files) -> Hash[String, String]
-
-    # Whether the file at +path+, relative to the root of the repository, is
-    # an example in Ruby.
-    def self.ruby?: (String path) -> bool
 
     # Whether the file at +path+, relative to the root of the repository, is
     # a signature of an example, which is in sig/examples/.

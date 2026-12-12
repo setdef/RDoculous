@@ -38,8 +38,11 @@ module RDoculous
     # None: the docs are at the root of the version's docs.
     def folders: () -> Array[String]
 
-    # +options+ as they are: a run that nothing places is at the root.
-    def place: (RDoc::Options options) -> RDoc::Options
+    # Nil: a link to a source file leads to the docs' own class pages.
+    def class_pages: () -> ClassPages?
+
+    # False: the docs leave the examples out.
+    def examples?: () -> bool
 
     # An empty array: without a README, the docs keep Aliki's main page.
     def root_index: (Folder _pages) -> Array[FolderIndex]

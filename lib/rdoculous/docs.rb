@@ -10,7 +10,9 @@ module RDoculous
 
     def folders = []
 
-    def place(options) = options
+    def class_pages = nil
+
+    def examples? = false
 
     def root_index(_pages) = []
   end

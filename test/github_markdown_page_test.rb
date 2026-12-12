@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
+require_relative "support/parts"
 
 class GitHubMarkdownPageTest < Minitest::Test
   def test_parses_a_markdown_file_with_github_s_markdown = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md")
@@ -43,9 +44,9 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_sends_a_link_to_the_readme_to_its_page_when_another_file_is_the_main_page = assert_includes file("doc/guide.md", "[the README](../README.md)", main_page: nil).description, 'href="../README_md.html"'
 
-  def test_leads_a_link_on_a_page_of_a_placed_run_from_its_path_in_the_version = assert_includes file("cart/README.md", "[the guide](/doc/guide.md) [the cart](/lib/shop/cart.rb)", folders: %w[examples]).description, 'href="../../doc/guide_md.html">the guide</a> <a href="../../Shop/Cart.html"'
+  def test_leads_a_link_on_a_page_of_a_placed_run_from_its_path_in_the_version = assert_includes file("cart/README.md", "[the guide](/doc/guide.md) [the cart](/lib/shop/cart.rb)", part: Parts.viewer).description, 'href="../../doc/guide_md.html">the guide</a> <a href="../../Shop/Cart.html"'
 
-  def test_notes_the_file_a_page_of_a_placed_run_shows_by_its_path_in_the_version = assert_equal %w[examples/cart/screen.png], file("cart/README.md", "![The cart](screen.png)", folders: %w[examples]).tap(&:description).store.linked_files.to_a
+  def test_notes_the_file_a_page_of_a_placed_run_shows_by_its_path_in_the_version = assert_equal %w[examples/cart/screen.png], file("cart/README.md", "![The cart](screen.png)", part: Parts.viewer).tap(&:description).store.linked_files.to_a
 
   def test_leaves_a_link_to_a_markdown_file_on_another_host = assert_includes html("[elsewhere](https://example.com/a.md)"), 'href="https://example.com/a.md"'
 
@@ -75,13 +76,13 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leaves_a_link_to_a_place_on_a_page_of_rdoc_as_written = assert_includes file("doc/guide.md", "[the FAQ](faq.rdoc#label-Start)", others: { "doc/faq.rdoc" => "== Start\n" }).description, 'href="faq_rdoc.html#label-Start"'
 
-  def test_leaves_a_link_to_a_file_the_run_doesn_t_hold_as_written = assert_includes file("cart/README.md", "[the guide](/doc/guide.md#start)", folders: %w[examples]).description, 'href="../../doc/guide_md.html#start"'
+  def test_leaves_a_link_to_a_file_the_run_doesn_t_hold_as_written = assert_includes file("cart/README.md", "[the guide](/doc/guide.md#start)", part: Parts.viewer).description, 'href="../../doc/guide_md.html#start"'
 
-  def test_leads_a_link_to_a_heading_of_a_page_in_the_same_placed_run_to_its_id = assert_includes file("cart/README.md", "[the tour](tour.md#start)", folders: %w[examples], others: { "cart/tour.md" => "## Start\n" }).description, 'href="tour_md.html#user-content-start"'
+  def test_leads_a_link_to_a_heading_of_a_page_in_the_same_placed_run_to_its_id = assert_includes file("cart/README.md", "[the tour](tour.md#start)", part: Parts.viewer, others: { "cart/tour.md" => "## Start\n" }).description, 'href="tour_md.html#user-content-start"'
 
   def test_leaves_a_link_to_a_heading_on_another_host_as_written_though_the_run_holds_a_page_at_its_path = assert_includes file("doc/guide.md", "[elsewhere](https://example.com/a.md#start)", others: { "doc/https:/example.com/a.md" => "## Start\n" }).description, 'href="https://example.com/a.md#start"'
 
-  def test_leaves_a_link_to_a_heading_of_a_file_outside_a_placed_run_as_written = assert_includes file("cart/README.md", "[the tour](../../tour.md#start)", folders: %w[examples], others: { "tour.md" => "## Start\n" }).description, 'href="../../tour_md.html#start"'
+  def test_leaves_a_link_to_a_heading_of_a_file_outside_a_placed_run_as_written = assert_includes file("cart/README.md", "[the tour](../../tour.md#start)", part: Parts.viewer, others: { "tour.md" => "## Start\n" }).description, 'href="../../tour_md.html#start"'
 
   def test_leaves_a_link_to_a_heading_on_another_host_as_written = assert_includes html("[elsewhere](https://example.com/a.md#start)\n\n## Start\n"), 'href="https://example.com/a.md#start"'
 
@@ -152,10 +153,10 @@ class GitHubMarkdownPageTest < Minitest::Test
     end
   end
 
-  private def file(name, text, main_page: "README.md", folders: nil, others: {})
+  private def file(name, text, main_page: "README.md", part: nil, others: {})
     options = RDoc::Options.new
     options.main_page = main_page
-    options.place(folders) if folders
+    options.place(part) if part
     store = shop(options)
     others.each { |other, other_text| scanned(store, options, other, other_text) }
     scanned(store, options, name, text)

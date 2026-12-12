@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
+require_relative "support/parts"
 
 class FileLinksTest < Minitest::Test
   def test_notes_an_image_a_page_shows = assert_equal %w[doc/images/chart.png], linked("![A chart](images/chart.png)\n")
@@ -35,14 +36,14 @@ class FileLinksTest < Minitest::Test
   )
 
   def test_notes_a_file_by_its_path_in_the_version_from_a_run_in_a_folder_of_it = assert_equal %w[doc/images/chart.png examples/cart/screen.png], linked(
-    "![A chart](../../doc/images/chart.png) ![The cart](screen.png)\n", page: "cart/README.md", from: "cart/README_md.html", folders: %w[examples]
+    "![A chart](../../doc/images/chart.png) ![The cart](screen.png)\n", page: "cart/README.md", from: "cart/README_md.html", part: Parts.viewer
   )
 
   private def linked(text, markup: :markdown, **) = render(text, markup:, **).last.to_a
 
-  private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", folders: [])
+  private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", part: nil)
     store = RDoc::Store.new(RDoc::Options.new)
-    store.options.place(folders)
+    store.options.place(part) if part
     document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
     [RDoc::Markup::ToHtmlCrossref.new(from, store.add_file(page)).convert(document), store.linked_files]
   end

@@ -4,6 +4,12 @@ module RDoculous
   class Example < RDoc::Parser
     include RDoc::Parser::Text
 
+    # The extension of an example in Ruby.
+    RUBY: Regexp
+
+    # Whether the file at +path+ is an example in Ruby.
+    def self.ruby?: (String path) -> bool
+
     @page: ExamplePage
 
     # The parser of +content+, the source of the example that +top_level+

@@ -2,14 +2,13 @@
 
 module RDoculous
   module Placement
-    def place(folders, class_pages: nil)
-      @folders = folders
-      @class_pages = class_pages
-    end
+    def place(part) = @part = part
 
-    def in_version(path) = File.join(*@folders.to_a, path)
+    def in_version(path) = File.join(*@part&.folders.to_a, path)
 
-    def class_pages = @class_pages
+    def class_pages = @part&.class_pages
+
+    def examples? = @part&.examples? || false
   end
 
   module PlacedStore

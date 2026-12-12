@@ -1,5 +1,6 @@
 module RDoculous
-  # What a part must have for Part to stage its files and title its pages.
+  # What a part must have for Part to stage its files, title its pages, and
+  # place its run.
   interface _Staged
     # The version's label, such as v1.2.3.
     def label: () -> String
@@ -17,6 +18,14 @@ module RDoculous
     # The folders, outermost first, from the root of the version's docs to
     # where the run writes.
     def folders: () -> Array[String]
+
+    # The classes and modules that a link to a source file leads to, or nil
+    # when the run's own pages lead there.
+    def class_pages: () -> ClassPages?
+
+    # Whether the part is a version's examples, so that each Ruby file of it
+    # is an example.
+    def examples?: () -> bool
   end
 
   # What a section of the sidebar must have for the theme to render it
@@ -58,8 +67,16 @@ module RDoculous
     # writes into.
     def into: (Pathname root) -> Pathname
 
-    # +options+, the run's, placed at the folders.
+    # +options+, the run's, placed at the part.
     def place: (RDoc::Options options) -> RDoc::Options
+
+    # The classes and modules that a link to a source file leads to, or nil
+    # when the run's own pages lead there.
+    def class_pages: () -> ClassPages?
+
+    # Whether the part is a version's examples, so that each Ruby file of it
+    # is an example.
+    def examples?: () -> bool
 
     # The copy of the files in +folder+, a temporary folder, for RDoc to
     # read.
@@ -88,5 +105,8 @@ module RDoculous
     # The folder in +root+, the version's folder in the site, that the
     # folders lead to.
     def into: (Pathname root) -> Pathname
+
+    # +options+, the run's, placed at the part.
+    def place: (RDoc::Options options) -> RDoc::Options
   end
 end

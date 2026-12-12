@@ -1,20 +1,17 @@
 module RDoculous
-  # Where the pages of a run of RDoc sit in the version, kept in RDoc's
+  # The part of a version that one run of RDoc renders, kept in RDoc's
   # options, which RDoc reads before it parses a file. A run whose root is a
   # folder of the version, such as examples/, writes its pages into that
   # folder of the version's docs, so a URL on one of its pages leads from the
-  # page's path in the version, and a link to a source file leads to a
-  # class's page in another run's pages. A run that nothing places is at the
-  # root of the version.
+  # page's path in the version, and a link to a source file leads to a class's
+  # page in another run's pages. A run that nothing places is at the root of
+  # the version.
   module Placement
-    @folders: Array[String]?
-    @class_pages: ClassPages?
+    @part: _Staged?
 
-    # Places the run's root at the folder of the version that +folders+ name,
-    # outermost first, such as ["examples"], with links to a source file
-    # leading to the pages of +class_pages+, or of the run's own classes and
-    # modules when +class_pages+ is nil.
-    def place: (Array[String] folders, ?class_pages: ClassPages?) -> ClassPages?
+    # Places the run at +part+, the part of the version it renders, whose
+    # folders its pages sit in.
+    def place: (_Staged part) -> _Staged
 
     # The path in the version of +path+, a path from the run's root, such as
     # examples/cart/app_rb.html for cart/app_rb.html.
@@ -24,6 +21,10 @@ module RDoculous
     # pages are at their paths from the root of the version, or nil when the
     # run's own lead there.
     def class_pages: () -> ClassPages?
+
+    # Whether the run renders a version's examples, so that each Ruby file it
+    # reads is an example and no class of theirs joins the reference.
+    def examples?: () -> bool
   end
 
   # What RDoc's store must have for PlacedStore to extend it.
