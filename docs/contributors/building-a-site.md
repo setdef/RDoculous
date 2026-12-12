@@ -104,7 +104,7 @@ On a phone (479 pixels or narrower), that room is too narrow: Aliki's title is t
 
 Every version's pages are rendered on every build, so the switcher holds the full list at build time, and a new release reaches every version's switcher with no script that fetches a list.
 
-A site with one version has nothing to choose, so its pages have no switcher. Whether the versions offer a choice is a fact about them, so `Switcher` answers it, and `Theme` renders the switcher's partial to nothing when it doesn't. The room for the switcher (the header's right padding and the phone's second row) is for a page that has one, so `rdoculous.css` writes those rules with `:has`, and the browser applies them only to a header that a switcher follows, or to a page that contains a switcher. A class that marks the page for the stylesheet would be a second record of whether there is a switcher.
+A site with one version has nothing to choose, so its pages have no switcher. Whether the versions offer a choice is a fact about them, so `Switcher` answers it, and `Theme` renders the switcher's partial to nothing when it doesn't. The room for the switcher (the header's right padding and the phone's second row) is for a page that has one, so the rules in `rdoculous.css` use `:has`, and the browser applies them only to a header that a switcher follows, or to a page that contains a switcher. If `Theme` also put a class on the page for the stylesheet, that class would be a second record of whether there is a switcher.
 
 ### Why the list of pages is built once
 
