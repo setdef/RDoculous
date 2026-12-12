@@ -1,0 +1,8 @@
+module RDoculous
+  # The patterns of paths that RDoculous reads, such as examples/**/*.rb.
+  module Glob
+    # Whether +path+, with / between folders, matches +pattern+, in which **
+    # matches any folders and {a,b} either a or b.
+    def self.match?: (String pattern, String path) -> bool
+  end
+end

@@ -12,15 +12,13 @@ module RDoculous
 
     MAIN_PAGES = %w[README.md README.markdown README.rdoc README.txt README].freeze
 
-    def self.include?(path) = PATTERNS.any? { match?(it, path) } && !example_signature?(path)
+    def self.include?(path) = PATTERNS.any? { Glob.match?(it, path) } && !example_signature?(path)
 
-    def self.example_signature?(path) = match?(EXAMPLE_SIGNATURES, path)
+    def self.example_signature?(path) = Glob.match?(EXAMPLE_SIGNATURES, path)
 
-    def self.example?(path) = match?(EXAMPLES, path)
+    def self.example?(path) = Glob.match?(EXAMPLES, path)
 
-    def self.ruby_example?(path) = match?(RUBY_EXAMPLES, path)
-
-    def self.match?(pattern, path) = File.fnmatch?(pattern, path, File::FNM_PATHNAME | File::FNM_EXTGLOB)
+    def self.ruby_example?(path) = Glob.match?(RUBY_EXAMPLES, path)
 
     def self.main_page(paths) = MAIN_PAGES.find { paths.include?(it) }
   end

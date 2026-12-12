@@ -37,10 +37,6 @@ module RDoculous
     # a signature of an example, which is in sig/examples/.
     def self.example_signature?: (String path) -> bool
 
-    # Whether +path+, with / between folders, matches +pattern+, in which **
-    # matches any folders and {a,b} either a or b.
-    def self.match?: (String pattern, String path) -> bool
-
     # The README among +paths+ that is the site's main page, or nil when
     # there is none.
     def self.main_page: (Array[String] paths) -> String?
