@@ -131,3 +131,21 @@ class ThemeTest < Minitest::Test
 
   private def search = JSON.parse(read("js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
 end
+
+class ThemeOfOneVersionTest < Minitest::Test
+  VERSION = ThemeTest::Version.new("trunk", "trunk", ThemeTest::FILES)
+
+  def setup
+    @site = Dir.mktmpdir("rdoculous-theme-test-")
+    switcher = RDoculous::Switcher.new(versions: [VERSION], latest: nil, current: VERSION)
+    RDoculous::Reference.new(name: "Shop", version: VERSION, switcher:, style_sheets: []).write(@site)
+  end
+
+  def teardown = FileUtils.rm_rf(@site)
+
+  def test_offers_no_switcher_when_there_is_no_other_version = ThemeTest::PAGES.each { refute_includes read(it), "rdoculous-versions", it }
+
+  def test_keeps_the_header_of_a_page_without_a_switcher = ThemeTest::PAGES.each { assert_includes read(it), "</header>", it }
+
+  private def read(path) = File.read(File.join(@site, "trunk", path))
+end

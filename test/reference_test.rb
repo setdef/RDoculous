@@ -58,7 +58,7 @@ class ReferenceTest < Minitest::Test
   def test_renders_with_rdoculous_s_theme_and_stylesheet = in_folder do |site, folder|
     write({ "README.md" => "# Shop\n" }, site)
 
-    assert_includes File.read(File.join(folder, "index.html")), '<nav class="rdoculous-versions"'
+    assert_includes File.read(File.join(folder, "index.html")), 'href="./rdoculous.css'
     assert_path_exists File.join(folder, "rdoculous.css")
   end
 

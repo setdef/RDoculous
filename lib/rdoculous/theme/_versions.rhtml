@@ -1,3 +1,4 @@
+<%- unless switcher.links.one? -%>
 <nav class="rdoculous-versions" aria-label="Versions">
   <details>
     <summary><%= h switcher.current.label %></summary>
@@ -8,3 +9,4 @@
     </ul>
   </details>
 </nav>
+<%- end -%>

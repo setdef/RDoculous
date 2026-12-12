@@ -85,7 +85,7 @@
     right: var(--space-4);
   }
 
-  header.top-navbar {
+  header.top-navbar:has(+ .rdoculous-versions) {
     padding-right: calc(var(--space-4) + var(--rdoculous-versions-width) + var(--space-3));
   }
 }
@@ -102,19 +102,19 @@
  * cut off, because the title is the project's name and the version's label.
  */
 @media (width <= 479px) {
-  :root {
+  :root:has(.rdoculous-versions) {
     --rdoculous-header-row: 64px;
     --rdoculous-versions-row: 2.75rem;
     --layout-header-height: calc(var(--rdoculous-header-row) + var(--rdoculous-versions-row));
   }
 
-  header.top-navbar {
+  header.top-navbar:has(+ .rdoculous-versions) {
     box-sizing: border-box;
     padding: 0 var(--space-3) var(--rdoculous-versions-row);
     gap: var(--space-2);
   }
 
-  header.top-navbar .navbar-brand {
+  header.top-navbar:has(+ .rdoculous-versions) .navbar-brand {
     display: -webkit-box;
     margin-left: var(--space-8);
     font-size: 0.9375rem;
@@ -126,7 +126,7 @@
     line-clamp: 3;
   }
 
-  #sidebar-navigation-toggle {
+  :root:has(.rdoculous-versions) #sidebar-navigation-toggle {
     top: calc(var(--rdoculous-header-row) / 2);
   }
 

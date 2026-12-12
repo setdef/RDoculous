@@ -104,6 +104,8 @@ On a phone (479 pixels or narrower), that room is too narrow: Aliki's title is t
 
 Every version's pages are rendered on every build, so the switcher holds the full list at build time, and a new release reaches every version's switcher with no script that fetches a list.
 
+A site with one version has nothing to choose, so its pages have no switcher. The header's room for the switcher, and the phone's second row, apply only where the switcher follows the header: `rdoculous.css` selects them with `:has`.
+
 ### Why the list of pages is built once
 
 Aliki renders the sidebar on every page, class pages included. A page's title is its first heading, which takes a walk of the page's parsed document, so `Theme` makes the tree of `Folder`s and `Page`s once for a version and renders it, through `Contents`, with each page's path to the version's root and its current page. The main page is left out because RDoc renders it as the version's `index.html`, which the header's title links to.

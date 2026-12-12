@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A site with only one version no longer shows a version switcher on its pages, because there is nothing to choose.
+
 ## [0.1.8] - 2026-12-12
 
 ### Added
