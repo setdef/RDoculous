@@ -1,0 +1,29 @@
+module RDoculous
+  class Theme
+    # How each page of a version's docs looks: the project's name in its
+    # title, the version switcher, and the project's style sheets.
+    class Look < Data
+      # The project's name.
+      attr_reader name: String
+
+      # The switcher that each page shows.
+      attr_reader switcher: Switcher
+
+      # The CSS files that each page links after RDoculous' style sheet.
+      attr_reader style_sheets: Array[String]
+
+      # The look of pages titled with +name+, showing +switcher+, and linking
+      # +style_sheets+.
+      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String]) -> instance
+
+      # The look of pages titled with +name+, showing +switcher+, and linking
+      # +style_sheets+.
+      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String]) -> void
+
+      # RDoc's arguments for the title of +part+'s pages, and for the style
+      # sheets that each page links after Aliki's: RDoculous', then the
+      # look's, in that order, since RDoc links them in the order given.
+      def arguments: (_Part part) -> Array[String]
+    end
+  end
+end
