@@ -41,6 +41,21 @@ GitHub has no runner with musl, so `app-musl` runs the project's commands in an 
 - **mise is its musl build,** from mise's release by the SHA-256 that its `SHA256SUMS` lists, at the version `app`'s mise-action installs. The tools and the gems are those that `mise.musl.toml` changes ([building-the-app.md](building-the-app.md), "The Ruby on musl"), cached in the container's home under a key that holds the SHA-256 of each file that lists them.
 - **The app runs in a container of its own,** of the same image with git alone added, since a build reads a project with git. An app that needs a package a stock Alpine lacks fails there, as an app that reaches for a Ruby outside itself fails in `app`.
 
+## The workflow that projects call
+
+`.github/workflows/github-pages.yml` is a reusable workflow for the projects that RDoculous builds docs for, not a step of RDoculous's own release. No workflow of this repository calls it. A project calls it at a release's tag or commit, and [the how-to guide](../how-to/publish-to-github-pages.md) tells that project's maintainers how.
+
+- **The pin chooses the release.** GitHub runs the workflow file at the commit the caller pinned, and the workflow installs the release whose tag points at that commit, found in `git ls-remote --tags` by `job.workflow_sha`. The commit is what tag, branch, and SHA pins share: a SHA pin has no tag in `job.workflow_ref` to read. Reading a version file at that commit would name the last release on any commit between releases, and building RDoculous from source there would take minutes and run code no release shipped.
+- **The app comes from the release.** The workflow downloads the glibc Linux archive for x86_64 from the release's assets and checks it against `SHA256SUMS`, so it needs neither mise nor the tools of the caller's `mise.toml`.
+- **The build starts from the default branch.** RDoculous labels the checkout `trunk`, so the workflow checks out the caller's default branch whatever event started the run. A run that a pushed tag starts would otherwise show that tag as trunk.
+- **The deploy job sets the environment.** A job that calls a reusable workflow can't set `environment`, and `actions/deploy-pages` expects `github-pages`. `concurrency` uses a fixed group name, because `github.workflow` is the caller's there.
+
+### Traps
+
+- **A caller keeps the workflow it pinned.** A fix to the workflow reaches a project only when its maintainers move the pin.
+- **Moving or renaming the file breaks every caller,** since GitHub doesn't follow a reusable workflow that moved.
+- **The workflow depends on a release's assets.** Dropping the `x86_64-linux` row from CI's `app` job, or renaming its archive or the folder inside it, breaks every caller at its next run. `test/gate/github_pages_install_test.rb` runs the install and build steps against the names the workflow uses.
+
 ## Traps
 
 - **Job names are what the build cop compares.** It judges a commit by the names of the jobs that failed, in the run that failed and in the runs it starts to bisect. Renaming a job, or a matrix row's platform, while trunk is red can make it misjudge that batch.
