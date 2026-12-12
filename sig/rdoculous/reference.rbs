@@ -8,10 +8,10 @@ module RDoculous
     @err: IO
 
     # The docs of +version+ of the project named +name+, whose pages show
-    # +switcher+ and link the CSS file +style_sheet+, when there is one, after
+    # +switcher+ and link the CSS files +style_sheets+, if any, after
     # RDoculous' style sheet, and which says on +err+ each file of the
     # version that RDoc can't parse and so leaves out.
-    def initialize: (name: String, version: _Version, switcher: Switcher, ?style_sheet: String?, ?err: IO) -> void
+    def initialize: (name: String, version: _Version, switcher: Switcher, style_sheets: Array[String], ?err: IO) -> void
 
     # Writes the docs into the version's folder in +site+, with the project's
     # name and the version's label on each page, and RDoculous' theme, and
@@ -37,8 +37,5 @@ module RDoculous
 
     # RDoc's command line for +stage+, into the folder +into+.
     def arguments: (Stage stage, String into) -> Array[String]
-
-    # RDoc's arguments that link the CSS file +path+, or none for nil.
-    def sheet: (String? path) -> Array[String]
   end
 end

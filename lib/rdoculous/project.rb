@@ -19,7 +19,7 @@ module RDoculous
 
     def check_links? = @settings.check_links?
 
-    def style_sheet = @settings.style_sheet&.then { File.join(root, it) }
+    def style_sheets = [@settings.style_sheet].compact.map { File.join(root, it) }
 
     def versions = [Trunk.new(git: @git, root:), *releases]
 

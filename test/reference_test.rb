@@ -42,7 +42,7 @@ class ReferenceTest < Minitest::Test
 
   def test_links_a_style_sheet_from_every_page_after_rdoculous_s_and_publishes_it = in_folder do |site, folder|
     with_style_sheet("body { color: red; }\n") do |sheet|
-      write({ "README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n", "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n" }, site, style_sheet: sheet)
+      write({ "README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n", "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n" }, site, style_sheets: [sheet])
     end
     pages = Dir.glob("**/*.html", base: folder)
 
@@ -108,9 +108,9 @@ class ReferenceTest < Minitest::Test
     refute_path_exists File.join(folder, "sig/shop/cart.rbs")
   end
 
-  private def write(files, site, others: {}, style_sheet: nil)
+  private def write(files, site, others: {}, style_sheets: [])
     version = Version.new(files, others)
-    RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version), style_sheet:).write(site)
+    RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version), style_sheets:).write(site)
   end
 
   private def with_style_sheet(text)

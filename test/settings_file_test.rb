@@ -50,9 +50,9 @@ class SettingsFileTest < Minitest::Test
 
   def test_stops_on_a_style_sheet_that_is_a_folder = assert_match(/:1: style-sheet takes .*doc isn't one\z/, stopped(%(style-sheet "doc"\n), files: { "doc/custom.css" => "body {}\n" }))
 
-  def test_s_project_names_the_checkout_s_file_of_its_style_sheet = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) { assert_equal File.join(it.root, "doc/custom.css"), it.style_sheet }
+  def test_s_project_names_the_checkout_s_file_of_its_style_sheet = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) { assert_equal [File.join(it.root, "doc/custom.css")], it.style_sheets }
 
-  def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_nil it.style_sheet }
+  def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style_sheets }
 
   def test_s_project_takes_its_name_from_the_settings_file = in_repository(%(name "The Shop"\n)) { assert_equal "The Shop", it.name }
 

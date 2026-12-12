@@ -17,7 +17,7 @@ class SiteTest < Minitest::Test
     def name = "Broken"
     def versions = raise(RDoculous::Error, "git ls-tree failed")
     def latest = nil
-    def style_sheet = nil
+    def style_sheets = []
   end
 
   def test_has_trunk_and_the_newest_patch_of_each_minor_version = assert_equal %w[.rdoculous-site index.html trunk v1.1 v1.2], Dir.children(output).sort
@@ -88,7 +88,7 @@ class SiteTest < Minitest::Test
   Project = Data.define(:name, :versions) do
     def latest = nil
     def check_links? = false
-    def style_sheet = nil
+    def style_sheets = []
   end
 
   # A version that notes what the output folder's parent holds while the

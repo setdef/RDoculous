@@ -30,7 +30,7 @@ class ThemeTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [TRUNK, NEWEST, OLDER], latest: NEWEST, current: NEWEST)
-    RDoculous::Reference.new(name: "Shop", version: NEWEST, switcher:).write(@site)
+    RDoculous::Reference.new(name: "Shop", version: NEWEST, switcher:, style_sheets: []).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
