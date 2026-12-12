@@ -5,10 +5,12 @@ This page is for people who change RDoculous's GitHub Actions workflows or its r
 ## Three workflows
 
 - **Gate** (`.github/workflows/gate.yml`) runs the gate, `bundle exec rake`, on Linux, once for each push to trunk. Each push gets a separate verdict within minutes.
-- **CI** (`.github/workflows/ci.yml`) runs the gate on every platform a release ships an app for, builds the app on each, and runs each app from its archive. Pushes that arrive while a run goes wait, and the next run tests all of them at once, so CI never falls behind. Its last job calls Cutter's release workflow.
+- **CI** (`.github/workflows/ci.yml`) runs the gate on every platform a release ships an app for, builds the app on each, and runs each app from its archive. It also runs Poka-Yoke Mutation, on Linux alone, in a job of its own. Pushes that arrive while a run goes wait, and the next run tests all of them at once, so CI never falls behind. Its last job calls Cutter's release workflow, which waits for every other job, Poka-Yoke Mutation's included.
 - **Build cop** (`.github/workflows/build-cop.yml`) calls Cutter's build cop when a run of Gate or CI on trunk ends. When a failed run's jobs fail again, the build cop reverts the commit that broke trunk. A red Gate run shows that commit, since each push has a run, so the build cop judges Gate first (`.config/cutter.yml` lists it as the per-push workflow). A red CI run tested a batch, which the build cop bisects.
 
 Gate is a separate workflow, not a job in CI, because GitHub ends a run only when its slowest job ends, and each of CI's builds of an app takes minutes after the gate.
+
+Poka-Yoke Mutation runs the tests once for each defect it puts into the code, so it takes far longer than the gate and stays out of it. Its job runs `bundle exec rake pym` and fails when the miss rate is over `andon` in `.config/pym/config.kdl`, which is 0, so the release waits until every defect it makes is rejected by a test. The job keeps the run's log, `reports/mutation/mutation.html`, as an artifact, whether it passes or fails. Its runs leave out the tests in `test/gate/`, which run no code of `lib/`.
 
 ## How a commit becomes a release
 
