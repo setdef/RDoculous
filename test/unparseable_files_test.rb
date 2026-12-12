@@ -66,6 +66,7 @@ class UnparseableFilesTest < Minitest::Test
     File.binwrite(image, "\0\0")
 
     assert_nil RDoc::Parser.for(RDoc::TopLevel.new(image), "", RDoc::Options.new, nil)
+    refute_respond_to nil, :scan
   end
 
   private def build(files)
