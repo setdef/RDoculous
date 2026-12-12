@@ -20,7 +20,7 @@ module RDoculous
       private
 
       # The attribute's value, split at whitespace.
-      def words: () -> Array[String]
+      def words: () -> Array[Word]
     end
   end
 end
