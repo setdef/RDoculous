@@ -159,6 +159,20 @@ module RDoc
     # Marks a parser whose file is a page, not code.
     module Text
     end
+
+    # RDoc's colorizer of Ruby, which reads tokens with Ripper.
+    module RubyColorizer
+      # The tokens of +text+, Ruby code, with their colors, which a TokenStream
+      # writes as HTML.
+      def self.colorize: (String text) -> Array[untyped]
+    end
+  end
+
+  # The HTML of the tokens that RubyColorizer reads from Ruby code.
+  module TokenStream
+    # +tokens+ as HTML: a span of the class ruby-keyword, ruby-string, and so
+    # on around each token that has a color.
+    def self.to_html: (Array[untyped] tokens) -> String
   end
 
   # What RDoc knows of a project's code and pages.

@@ -24,19 +24,21 @@ module RDoculous
         "section" => %w[class data-footnotes],
         "div" => %w[class data-math-style],
         "p" => %w[class],
-        "span" => %w[data-math-style],
+        "span" => %w[class data-math-style],
         "code" => %w[data-math-style],
         "pre" => %w[data-math-style],
       }.freeze
 
-      # The classes commonmarker writes, the only ones a page keeps: a class
-      # in a project's raw HTML would restyle the page with the theme's rules.
+      # The classes commonmarker writes, and the ones that color a block of
+      # Ruby, the only ones a page keeps: a class in a project's raw HTML
+      # would restyle the page with the theme's rules.
       CLASSES = {
         "a" => %w[anchor footnote-backref],
         "sup" => %w[footnote-ref],
         "section" => %w[footnotes],
         "div" => %w[markdown-alert markdown-alert-note markdown-alert-tip markdown-alert-important markdown-alert-warning markdown-alert-caution],
         "p" => %w[markdown-alert-title],
+        "span" => %w[ruby-constant ruby-keyword ruby-ivar ruby-operator ruby-identifier ruby-comment ruby-regexp ruby-value ruby-string],
       }.freeze
 
       CONFIG = Selma::Sanitizer::Config.merge(

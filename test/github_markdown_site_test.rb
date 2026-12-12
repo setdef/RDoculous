@@ -11,7 +11,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
 
   FILES = {
     "README.md" => "# Shop\n\nSee [the guide](doc/guide.md).\n",
-    "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n",
+    "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n\n```ruby\ndef shop = 1\n```\n",
     "doc/tour.md" => "<div id=\"search-field\"></div>\n\n# Tour\n\n## Start\n\n## Table of contents\n\n[up](#table-of-contents)\n",
     "doc/images/chart.png" => "PNG",
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
@@ -28,6 +28,8 @@ class GitHubMarkdownSiteTest < Minitest::Test
   def teardown = FileUtils.rm_rf(@site)
 
   def test_renders_a_guide_as_github_does = assert_includes read("doc/guide_md.html"), %(<div class="markdown-alert markdown-alert-tip">)
+
+  def test_colors_a_ruby_block_of_a_guide = assert_includes read("doc/guide_md.html"), %(<pre lang="ruby"><code><span class="ruby-keyword">def</span> <span class="ruby-identifier">shop</span>)
 
   def test_links_a_guide_to_another_s_heading = assert_includes read("doc/guide_md.html"), 'href="tour_md.html#user-content-start"'
 

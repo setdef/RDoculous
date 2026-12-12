@@ -43,7 +43,25 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_marks_a_block_of_math = assert_includes html("$$\nx\n$$\n"), %(<div data-math-style="display">)
 
-  def test_names_a_code_block_s_language_as_github_does = assert_includes html("```ruby\nputs 1\n```\n"), %(<pre lang="ruby"><code>)
+  def test_names_a_code_block_s_language_as_github_does = assert_includes html("```json\n{}\n```\n"), %(<pre lang="json"><code>)
+
+  def test_highlights_a_ruby_block_as_rdoc_does = assert_includes html("```ruby\nputs 1\n```\n"), %(<pre lang="ruby"><code><span class="ruby-identifier">puts</span> <span class="ruby-value">1</span>\n</code></pre>)
+
+  def test_highlights_a_block_by_each_name_linguist_gives_ruby = %w[ruby jruby macruby rake rb rbx].each { assert_includes html("```#{it}\nputs 1\n```\n"), %(<pre lang="#{it}"><code><span class="ruby-identifier">puts</span>) }
+
+  def test_highlights_a_block_whose_language_is_in_capitals = assert_includes html("```Ruby\nputs 1\n```\n"), %(<pre lang="ruby"><code><span class="ruby-identifier">puts</span>)
+
+  def test_highlights_a_block_whose_info_string_has_more_words = assert_includes html("```ruby title=a\nputs 1\n```\n"), %(<pre lang="ruby"><code><span class="ruby-identifier">puts</span>)
+
+  def test_escapes_the_text_of_a_highlighted_block = assert_includes html("```ruby\nx = \"<b>\"\n```\n"), "&lt;b&gt;"
+
+  def test_highlights_ruby_that_does_not_parse = assert_includes html("```ruby\nputs(\n```\n"), %(<span class="ruby-identifier">puts</span>)
+
+  def test_leaves_a_block_without_a_language_as_it_is = assert_includes html("```\nputs 1\n```\n"), "<pre><code>puts 1\n</code></pre>"
+
+  def test_leaves_an_indented_block_as_it_is = assert_includes html("    puts 1\n"), "<pre><code>puts 1\n</code></pre>"
+
+  def test_highlights_each_ruby_block_of_a_page = assert_equal 2, html("```ruby\na\n```\n\nText.\n\n```ruby\nb\n```\n").scan("ruby-identifier").size
 
   def test_nests_no_strong_emphasis_in_another_as_github_does = assert_includes html("****a****\n"), "<p><strong>a</strong></p>"
 

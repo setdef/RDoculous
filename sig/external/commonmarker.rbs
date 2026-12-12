@@ -13,6 +13,9 @@ class Commonmarker
 
   # A node of a parsed document.
   class Node
+    # A new node of +type+, such as :html_block.
+    def self.new: (Symbol type) -> Node
+
     # Yields this node, then each node inside it, in document order; without
     # a block, an enumerator of them.
     def walk: () -> Enumerator[Node, void]
@@ -23,6 +26,17 @@ class Commonmarker
 
     # The text that a text, code, math, or raw HTML node holds.
     def literal: () -> String
+
+    # Sets the text that a code, math, or raw HTML node holds to +text+.
+    def literal=: (String text) -> String
+
+    # The info string of a fenced code block, such as +ruby+ or +ruby title=a+,
+    # and an empty string for an indented one.
+    def fence_info: () -> String
+
+    # Puts +other+ where this node stands in its document, and takes this
+    # node out.
+    def replace: (Node other) -> void
 
     # A heading's level, from 1 to 6.
     def header_level: () -> Integer

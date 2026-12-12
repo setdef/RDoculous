@@ -41,7 +41,7 @@ module RDoculous
 
     private def known(text) = documents.fetch(text) { parsed(text) }
 
-    private def parsed(text) = Document.new(CONVERTER.parse(text), self)
+    private def parsed(text) = Document.new(CONVERTER.parse(text).tap { CodeBlock.highlight(it) }, self)
 
     def self.unicode(text) = String.new(text, encoding: Encoding::UTF_8).scrub
 

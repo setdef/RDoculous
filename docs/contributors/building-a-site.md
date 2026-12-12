@@ -47,13 +47,17 @@ A reader who knows a project from GitHub expects its Markdown files to read the 
 - **Only an example's README is shared between runs,** since the docs' Examples section and the viewer both read it, and it is forgotten when the version's build ends, so a build holds one version's Markdown at a time.
 - **Headings keep GitHub's ids, with GitHub's `user-content-` prefix,** so no heading can take an id that RDoc's theme uses, today or after it adds one. A link to a heading leads to its prefixed id. A heading's id comes from a render of its page, because commonmarker's nodes don't expose ids and a repeated heading's number follows render order; that render is kept for every later link to the page. `rdoculous.js` scrolls to the prefixed place for a URL copied from GitHub, which names a heading without the prefix.
 
+### Ruby blocks are colored before the page is sanitized
+
+A fenced block that names Ruby (`ruby`, or an alias Linguist lists, such as `rb`) is colored as RDoc colors Ruby on any page: `CodeBlock` replaces the block's node with HTML that RDoc's colorizer wrote, spans of classes such as `ruby-keyword`, which Aliki's style sheet colors in both themes. RDoc's colorizer reads Ripper's tokens, so it follows the Ruby that RDoculous runs, where a grammar written for a text editor misreads syntax such as an endless `def`, and it colors Ruby that doesn't parse. The node is replaced after parsing, so each page's HTML, rendered once for its links and once for its ids, is the same.
+
 ### Why the page is sanitized afterward
 
 GitHub keeps some raw HTML, such as `<details>` and `<picture>`, and removes the rest. commonmarker has no tag filter, so RDoculous renders raw HTML unchanged and sanitizes the whole page.
 
 - **The allowlist is html-pipeline's.** GitHub's list isn't public; html-pipeline began as GitHub's pipeline, so its list is the nearest public one. RDoculous depends on the gem for it rather than copy it, and adds what commonmarker writes for alerts, footnotes, math, task lists, and heading anchors.
 - **selma applies it.** sanitize, on Nokogiri, was the other engine that holds html-pipeline's list, and Nokogiri doesn't build its libxml2 on macOS without `xz`.
-- **The page keeps only commonmarker's classes and the task list's checkboxes,** since a class in raw HTML would restyle the page with the theme's rules, and the allowlist's `<input>` would otherwise let a project put a field on the page. The ids and names of raw HTML get the prefix too.
+- **The page keeps only commonmarker's classes, the classes that color Ruby, and the task list's checkboxes,** since a class in raw HTML would restyle the page with the theme's rules, and the allowlist's `<input>` would otherwise let a project put a field on the page. The ids and names of raw HTML get the prefix too.
 
 ### Traps
 

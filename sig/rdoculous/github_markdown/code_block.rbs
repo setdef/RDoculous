@@ -1,0 +1,55 @@
+module RDoculous
+  class GitHubMarkdown
+    # A fenced code block of a Markdown file. A block of Ruby that says so
+    # in its info string is written as RDoc writes Ruby on a page, with a
+    # span of class ruby-keyword, ruby-string, and so on around each token
+    # that has a color, so that Aliki's style sheet colors it. A block of any
+    # other language, or of none, stays as commonmarker writes it.
+    class CodeBlock < Data
+      # The names that Linguist, which GitHub highlights by, gives Ruby.
+      RUBY: Array[String]
+
+      # The block's node in its document.
+      attr_reader node: Commonmarker::Node
+
+      # Replaces each Ruby block in the document of +root+ with its
+      # highlighted HTML.
+      def self.highlight: (Commonmarker::Node root) -> untyped
+
+      # The blocks in the document of +root+, in document order.
+      def self.all: (Commonmarker::Node root) -> Array[instance]
+
+      # The :code_block nodes in the document of +root+.
+      def self.blocks: (Commonmarker::Node root) -> Array[Commonmarker::Node]
+
+      # The block of +node+, a :code_block node.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      # The block of +node+, a :code_block node.
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Replaces the block's node with its highlighted HTML when the block is
+      # Ruby.
+      def highlight: () -> void
+
+      private
+
+      # Whether the block's info string names Ruby.
+      def ruby?: () -> bool
+
+      # The first word of the block's info string, in lowercase, or nil when
+      # it has none.
+      def language: () -> String?
+
+      # The words of the block's info string.
+      def words: () -> Array[String]
+
+      # The node of the block's highlighted HTML.
+      def highlighted: () -> Commonmarker::Node
+
+      # The block as HTML, in the same form that commonmarker writes it, with
+      # RDoc's colors in the code.
+      def html: () -> String
+    end
+  end
+end

@@ -79,6 +79,12 @@ class SanitizerTest < Minitest::Test
 
   def test_keeps_only_the_classes_commonmarker_writes = assert_equal %(<div class="markdown-alert">Text.</div>), clean(%(<div class="markdown-alert hero">Text.</div>))
 
+  def test_keeps_the_classes_that_color_ruby = assert_equal %(<pre lang="ruby"><code><span class="ruby-keyword">def</span></code></pre>), clean(%(<pre lang="ruby"><code><span class="ruby-keyword">def</span></code></pre>))
+
+  def test_keeps_each_class_that_color_ruby = RDoculous::GitHubMarkdown::Allowlist::CLASSES.fetch("span").each { assert_equal %(<span class="#{it}">x</span>), clean(%(<span class="#{it}">x</span>)) }
+
+  def test_removes_a_class_from_a_span_that_does_not_color_ruby = assert_equal %(<span class="ruby-keyword">Text.</span>), clean(%(<span class="ruby-keyword hero">Text.</span>))
+
   def test_removes_a_class_from_an_element_commonmarker_gives_none = assert_equal "<span>Text.</span>", clean(%(<span class="anchor">Text.</span>))
 
   def test_removes_a_data_attribute_commonmarker_doesn_t_write = assert_equal "<div>Text.</div>", clean(%(<div data-x="1">Text.</div>))
