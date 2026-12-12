@@ -83,6 +83,10 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_data_attribute_commonmarker_doesn_t_write = assert_equal "<div>Text.</div>", clean(%(<div data-x="1">Text.</div>))
 
+  def test_removes_a_field_of_the_project_s_own = assert_equal "<p>Name </p>", clean(%(<p>Name <input type="text" name="q"></p>))
+
+  def test_removes_a_checkbox_that_isn_t_disabled = assert_equal "<p>Done </p>", clean(%(<p>Done <input type="checkbox"></p>))
+
   def test_removes_a_link_to_javascript = assert_equal "<a>Click</a>", clean(%(<a href="javascript:steal()">Click</a>))
 
   private def clean(html) = RDoculous::GitHubMarkdown::Sanitizer.new.clean(html)

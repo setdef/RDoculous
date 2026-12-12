@@ -1,0 +1,27 @@
+module RDoculous
+  class GitHubMarkdown
+    # An input in a page's HTML.
+    class Field < Data
+      # The type of the input that commonmarker writes for a task list item.
+      TASK_ITEM_TYPE: String
+
+      # The input's element.
+      attr_reader element: Selma::HTML::Element
+
+      # The input that +element+ is.
+      def self.new: (element: Selma::HTML::Element) -> instance
+
+      # The input that +element+ is.
+      def initialize: (element: Selma::HTML::Element) -> void
+
+      # Removes the input from the page unless it is a task list item's
+      # disabled checkbox.
+      def drop: () -> void
+
+      private
+
+      # Whether the input is a task list item's: a disabled checkbox.
+      def task_item?: () -> bool
+    end
+  end
+end

@@ -57,6 +57,12 @@ module Selma
 
       # Removes the attribute +name+.
       def remove_attribute: (String name) -> void
+
+      # Whether the element has the attribute +name+.
+      def has_attribute?: (String name) -> bool
+
+      # Removes the element.
+      def remove: () -> void
     end
   end
 end
