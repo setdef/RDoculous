@@ -37,6 +37,13 @@ class UnparseableFilesTest < Minitest::Test
     assert_equal 1, @err.string.lines.size
   end
 
+  def test_gives_rbs_s_line_and_reason_without_the_name_rbs_gave_its_buffer
+    build("sig/event.rbs" => BROKEN_SIGNATURE)
+
+    refute_includes @err.string, "a.rbs"
+    assert_match(%r{leaving out sig/event\.rbs, which RDoc can't parse: 3:0\.\.\.3:3: Syntax error}, @err.string)
+  end
+
   def test_keeps_the_classes_of_the_files_it_can_parse
     build("sig/shop.rbs" => "# The shop.\nclass Shop\nend\n", "sig/event.rbs" => BROKEN_SIGNATURE)
 

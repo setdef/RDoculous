@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A version's examples have a separate viewer in the `examples/` folder of the version's docs: a page of each Ruby and Markdown file in `examples/`, at the path its page had before, with a sidebar of the examples' files, a search of the examples alone, and a link back to the docs. The viewer's main page is `examples/README.md`, or else an index of the examples' folders.
 - The docs' pages and search leave the examples out, and the docs' sidebar has an Examples section instead. It lists each example, a folder under `examples/` that holds a `README.md`, by its README's first heading, linked to the README's page in the viewer. In a tree of folders, such as `examples/apps/todo/`, the folder that holds an example is its group, titled from the folder's name, such as Apps, and the section leaves out a word at either end of an example's title that repeats its group's title or "Examples", so "Login Form Example" lists as "Login Form".
 
+### Fixed
+
+- The line that says RDoculous left out a file RDoc can't parse, such as an RBS signature, no longer names the file `a.rbs` in RBS's message. It gives the file's path once, followed by RBS's line, column, and reason.
+
 ## [0.1.9] - 2026-12-12
 
 ### Fixed
