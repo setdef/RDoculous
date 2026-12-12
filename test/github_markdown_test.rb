@@ -49,6 +49,8 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_anchors_a_percent_encoded_fragment_that_names_a_heading = assert_equal "user-content-caf%C3%A9", document("# Café\n").anchor("caf%C3%A9")
 
+  def test_leaves_a_fragment_that_isn_t_percent_encoded_text_as_written = assert_equal "%zz", document("# Hello\n").anchor("%zz")
+
   def test_leaves_a_fragment_that_names_no_heading = assert_equal "hello", document("Hello\n").anchor("hello")
 
   def test_titles_the_page_with_its_first_heading_s_text = assert_equal "The guide tour", document("Intro.\n\n## The `guide` *tour*\n\n# Later\n").title

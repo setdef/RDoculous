@@ -10,7 +10,11 @@ module RDoculous
 
       def self.of(html) = new(names: html.scan(ATTRIBUTE).flatten)
 
-      def anchor(fragment) = names.include?(URI.decode_uri_component(fragment)) ? "#{ID_PREFIX}#{fragment}" : fragment
+      def anchor(fragment)
+        names.include?(URI.decode_uri_component(fragment)) ? "#{ID_PREFIX}#{fragment}" : fragment
+      rescue ArgumentError
+        fragment
+      end
     end
   end
 end
