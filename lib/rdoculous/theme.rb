@@ -18,11 +18,14 @@ module RDoculous
       "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml", "#{FOLDER}/_sidebar_navigation.rhtml"],
     }.freeze
 
+    CLASSLESS_PARTIALS = PARTIALS.merge("_sidebar_classes.rhtml" => Array.new).freeze
+
     attr_reader :switcher
 
     def initialize(store, options, switcher, part)
       super(store, options)
       @switcher = switcher
+      @partials = store.all_classes_and_modules.empty? ? CLASSLESS_PARTIALS : PARTIALS
       @part = part
     end
 
@@ -31,7 +34,7 @@ module RDoculous
       FileUtils.cp(SCRIPT, ".", noop: dry_run)
     end
 
-    def render(file_name) = PARTIALS.fetch(file_name, [file_name]).map { super(it) }.join
+    def render(file_name) = @partials.fetch(file_name, [file_name]).map { super(it) }.join
 
     def contents(prefix, current) = Contents.new(pages, prefix:, current: current&.path)
 

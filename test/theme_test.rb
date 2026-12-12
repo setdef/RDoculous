@@ -105,6 +105,10 @@ class ThemeTest < Minitest::Test
     %r{<div id="docs-section" class="nav-section">.*?<span class="nav-section-title">Docs</span>}m, read("examples/cart/app_rb.html")
   )
 
+  def test_leaves_the_empty_classes_and_modules_section_out_of_the_viewer = refute_includes read("examples/cart/app_rb.html"), "classindex-section"
+
+  def test_lists_the_classes_and_modules_in_the_docs = assert_includes read("doc/guide_md.html"), "classindex-section"
+
   def test_keeps_the_examples_section_out_of_the_viewer = refute_includes read("examples/cart/app_rb.html"), "examples-section"
 
   def test_keeps_the_back_link_out_of_the_docs = refute_includes read("doc/guide_md.html"), "docs-section"

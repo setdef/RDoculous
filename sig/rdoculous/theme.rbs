@@ -29,7 +29,8 @@ module RDoculous
   # each by its file's name. Each change renders a partial of RDoculous' own
   # through RDoc's partials, in the order Aliki's templates render theirs, so
   # RDoculous never changes a page that RDoc wrote. The sidebar shows the
-  # part's navigation after the list of pages. Its search finds the examples
+  # part's navigation after the list of pages. A part whose run holds no
+  # classes or modules shows no list of them. Its search finds the examples
   # and guides too. It renders two kinds of page that RDoc doesn't: the main
   # page again at the path of its file's page, and an index page of each
   # folder of pages. A theme renders one part of a version: its docs, or its
@@ -51,8 +52,13 @@ module RDoculous
     # in order: Aliki's own by its name, and RDoculous' by its full path.
     PARTIALS: Hash[String, Array[String]]
 
+    # PARTIALS for a run whose store holds no classes or modules, such as an
+    # examples viewer's: Aliki's list of them renders as nothing.
+    CLASSLESS_PARTIALS: Hash[String, Array[String]]
+
     @switcher: Switcher
     @part: _Part
+    @partials: Hash[String, Array[String]]
     @pages: Folder?
 
     # The switcher that each page shows.
@@ -78,7 +84,8 @@ module RDoculous
     # Renders the partial named +file_name+, for the page being rendered, as
     # PARTIALS say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' list of
     # pages in place of Aliki's, then the part's navigation; any other partial
-    # as Aliki has it.
+    # as Aliki has it. A run whose store holds no classes or modules renders
+    # nothing for Aliki's list of them.
     def render: (String file_name) -> String
 
     # The sidebar's list of pages, on the page whose path to the root of the
