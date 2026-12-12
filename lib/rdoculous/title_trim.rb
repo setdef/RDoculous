@@ -6,7 +6,6 @@ module RDoculous
 
     def self.of(titles) = new(phrases: forms(titles).map { Words.of(it) })
 
-    # Trims nothing: a project's settings can turn trimming off.
     module NONE
       def self.of(_titles) = TitleTrim.new(phrases: [])
     end
