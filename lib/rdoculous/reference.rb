@@ -4,8 +4,8 @@ require "tmpdir"
 
 module RDoculous
   class Reference
-    def initialize(name:, version:, switcher:, style_sheets:, err: $stderr)
-      @look = Theme::Look.new(name:, switcher:, style_sheets:)
+    def initialize(look:, version:, err: $stderr)
+      @look = look
       @version = version
       @err = err
     end

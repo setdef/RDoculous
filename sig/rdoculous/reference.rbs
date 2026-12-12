@@ -6,11 +6,11 @@ module RDoculous
     @version: _Version
     @err: IO
 
-    # The docs of +version+ of the project named +name+, whose pages show
-    # +switcher+ and link the CSS files +style_sheets+, if any, after
-    # RDoculous' style sheet, and which says on +err+ each file of the
-    # version that RDoc can't parse and so leaves out.
-    def initialize: (name: String, version: _Version, switcher: Switcher, style_sheets: Array[String], ?err: IO) -> void
+    # The docs of +version+, whose pages look as +look+ says: with the
+    # project's name, the switcher, and the project's style sheets. It says
+    # on +err+ each file of the version that RDoc can't parse and so leaves
+    # out.
+    def initialize: (look: Theme::Look, version: _Version, ?err: IO) -> void
 
     # Writes the docs into the version's folder in +site+, with the project's
     # name and the version's label on each page, and RDoculous' theme, and

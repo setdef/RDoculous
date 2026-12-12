@@ -31,7 +31,7 @@ class ThemeTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [TRUNK, NEWEST, OLDER], latest: NEWEST, current: NEWEST)
-    RDoculous::Reference.new(name: "Shop", version: NEWEST, switcher:, style_sheets: []).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: NEWEST).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -138,7 +138,7 @@ class ThemeOfOneVersionTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: nil, current: VERSION)
-    RDoculous::Reference.new(name: "Shop", version: VERSION, switcher:, style_sheets: []).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)

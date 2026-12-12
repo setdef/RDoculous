@@ -132,7 +132,8 @@ class ReferenceTest < Minitest::Test
 
   private def write(files, site, others: {}, style_sheets: [], main_page: nil)
     version = Version.new(files, others, RDoculous::MainPage.new(named: main_page))
-    RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version), style_sheets:).write(site)
+    switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets:), version:).write(site)
   end
 
   private def with_style_sheet(text)

@@ -23,6 +23,10 @@ module RDoculous
     # version, and link the project's style sheet.
     def reference: (_Version version, Switcher switcher) -> Reference
 
+    # How the pages of a version look: with the project's name and style
+    # sheets, and +switcher+.
+    def look: (Switcher switcher) -> Theme::Look
+
     # Writes every version and the index page into +folder+, then checks
     # their links if the project opts in.
     def write: (String folder) -> void
