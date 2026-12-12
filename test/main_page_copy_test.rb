@@ -11,4 +11,19 @@ class MainPageCopyTest < Minitest::Test
 
     assert_equal ["README_md.html"], RDoculous::MainPageCopy.of(files).map(&:path)
   end
+
+  def test_leads_the_text_from_the_copy_s_own_page_for_a_main_page_in_a_folder
+    file = main_page_in_a_folder("[the guide](guide.md) ![logo](images/logo.png)")
+
+    assert_equal %(\n<p><a href="guide_md.html">the guide</a> <img src="images/logo.png" alt="logo"></p>\n), RDoculous::MainPageCopy.new(file).description
+    assert_includes file.description, 'href="profile/guide_md.html"'
+  end
+
+  private def main_page_in_a_folder(text)
+    options = RDoc::Options.new
+    options.main_page = "profile/README.md"
+    file = RDoc::Store.new(options).add_file("profile/README.md")
+    file.comment = RDoc::Comment.new(text).tap { it.format = "markdown" }
+    file
+  end
 end

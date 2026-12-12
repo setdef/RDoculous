@@ -28,5 +28,9 @@ module RDoculous
 
     # +url+, as +RootUrl+ leads it from the page being rendered.
     def root: (String url) -> String
+
+    # The folder that a relative URL on the page leads from: the main page's
+    # file's folder on index.html, where the file is not, and . elsewhere.
+    def folder: () -> String
   end
 end

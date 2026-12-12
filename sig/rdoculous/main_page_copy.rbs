@@ -23,8 +23,13 @@ module RDoculous
     # The file's text.
     def comment: () -> RDoc::Comment
 
-    # The main page's text, as HTML, with each link as it is from index.html,
-    # which is in the same folder as the copy.
+    # The main page's text, as HTML, with each link as it leads from the
+    # copy's own page, as RDoc writes the page of any other file.
     def description: () -> String
+
+    private
+
+    # The formatter that writes the text's HTML for the copy's page.
+    def formatter: () -> RDoc::Markup::ToHtmlCrossref
   end
 end

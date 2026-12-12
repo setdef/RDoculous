@@ -284,6 +284,9 @@ module RDoc
     # Renders markup as HTML, with links to the classes, methods, and files it
     # names.
     class ToHtmlCrossref < ToHtml
+      # The formatter of a page at +from_path+, whose links lead from there,
+      # for the text of +context+.
+      def initialize: (String from_path, TopLevel context) -> void
     end
   end
 end
