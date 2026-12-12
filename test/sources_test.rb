@@ -11,5 +11,15 @@ class SourcesTest < Minitest::Test
 
   def test_leaves_out_every_other_file = assert_empty LEFT_OUT.select { RDoculous::Sources::DEFAULT.include?(it) }
 
+  def test_leaves_out_a_file_a_pattern_of_the_settings_covers = assert_equal %w[README.md docs/setup.rdoc], %w[README.md AGENTS.md docs/setup.rdoc docs/drafts/new.md].select { EXCLUDING.include?(it) }
+
+  def test_leaves_out_the_main_page_when_a_pattern_covers_it = refute RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: "AGENTS.md"), excluded: [RDoculous::PathPattern.new(text: "AGENTS.md")]).include?("AGENTS.md")
+
+  def test_excludes_a_file_of_any_kind_that_a_pattern_covers = assert_equal [true, false], %w[docs/drafts/chart.png doc/chart.png].map { EXCLUDING.excludes?(it) }
+
+  def test_excludes_nothing_by_default = refute RDoculous::Sources::DEFAULT.excludes?("AGENTS.md")
+
+  EXCLUDING = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, excluded: %w[AGENTS.md docs/drafts].map { RDoculous::PathPattern.new(text: it) })
+
   def test_takes_the_markdown_and_rdoc_files_in_doc_and_docs_as_guides = assert_equal %w[doc/guides/start.md docs/setup.rdoc], %w[doc/guides/start.md docs/setup.rdoc doc/logo.png README.md lib/doc/guide.md examples/doc/guide.md CHANGELOG.md].select { RDoculous::Sources.guide?(it) }
 end

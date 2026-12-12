@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The `exclude` setting leaves files out of the site. It takes one or more patterns of paths from the repository's root, such as `exclude "AGENTS.md" "docs/drafts/**"`, and RDoculous doesn't build a page of a file that a pattern covers or copy such a file into the site, even when a page links to it. A pattern matches as Ruby's `File.fnmatch?` matches with `File::FNM_PATHNAME` and `File::FNM_EXTGLOB`, and covers a file when it matches the file's path or the path of a folder the file is in, so `docs/drafts` and `docs/drafts/**` both cover every file below `docs/drafts/`.
+
 ### Changed
 
 - **Breaking:** The docs of trunk come from the commit that `HEAD` names, as each release's come from its tag, and no longer from the files in your checkout. A file that git doesn't track, such as a draft in `doc/`, and a change you haven't committed no longer reach the site, so commit a change before you build to see it. The settings file and a `style-sheet` file are still read from the checkout, and a `style-sheet` file must be one that `HEAD` holds.

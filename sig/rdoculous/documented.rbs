@@ -21,6 +21,11 @@ module RDoculous
     # the repository.
     def files: () -> Hash[String, String]
 
+    # The contents of each of +paths+, relative to the root of the
+    # repository, that is one of the version's plain files and that no
+    # excluded pattern of its sources covers, by its path.
+    def copies: (Array[String] paths) -> Hash[String, String]
+
     # Which file is the version's main page, as its sources name it.
     def main_page: () -> MainPage
   end

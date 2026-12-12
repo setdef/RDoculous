@@ -29,7 +29,7 @@ module RDoculous
 
     def latest = releases.first
 
-    private def sources = Sources.new(main_page:)
+    private def sources = Sources.new(main_page:, excluded: @settings.excluded)
 
     private def releases = @releases ||= Release.all(@git, sources:)
   end

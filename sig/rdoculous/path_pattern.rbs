@@ -1,0 +1,30 @@
+module RDoculous
+  # A pattern of paths in a project's settings, such as docs/drafts/** or
+  # AGENTS.md, matched against a path from the repository's root as
+  # File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so *
+  # never crosses a /.
+  class PathPattern < Data
+    # The patterns that +setting+'s arguments give, in their order.
+    def self.all: (Setting setting) -> Array[PathPattern]
+
+    # The pattern, as the settings give it.
+    attr_reader text: String
+
+    # The pattern +text+.
+    def self.new: (text: String) -> instance
+
+    # The pattern +text+.
+    def initialize: (text: String) -> void
+
+    # Whether the pattern covers the file at +path+, from the repository's
+    # root, with / between folders: whether it matches the path, or the
+    # path of a folder the file is in, so docs/drafts and docs/drafts/**
+    # both cover docs/drafts/old/a.md.
+    def covers?: (String path) -> bool
+
+    private
+
+    # Whether the pattern matches +path+ itself.
+    def matches?: (Pathname path) -> bool
+  end
+end

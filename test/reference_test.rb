@@ -9,7 +9,7 @@ class ReferenceTest < Minitest::Test
   Version = Data.define(:files, :others, :main_page) do
     def folder = "v1.2"
     def label = "v1.2.3"
-    def read(paths) = files.merge(others).slice(*paths)
+    def copies(paths) = files.merge(others).slice(*paths)
   end
 
   def test_makes_the_readme_the_main_page = in_folder do |site, folder|

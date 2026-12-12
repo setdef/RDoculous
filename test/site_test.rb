@@ -110,7 +110,7 @@ class SiteTest < Minitest::Test
 
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT
-    def read(paths) = files.slice(*paths)
+    def copies(paths) = files.slice(*paths)
   end
 
   Project = Data.define(:name, :versions) do
@@ -127,7 +127,7 @@ class SiteTest < Minitest::Test
     def folder = "trunk"
     def main_page = RDoculous::MainPage::DEFAULT
     def files = {}.tap { seen.concat(Dir.children(parent)) }
-    def read(_paths) = {}
+    def copies(_paths) = {}
   end
 
   def test_says_what_it_builds = in_folder do |public|

@@ -12,7 +12,9 @@ module RDoculous
 
     def arguments = @node.entries.reject(&:name)
 
-    def string = arguments.fetch(0).value.as_string.to_s
+    def string = strings.fetch(0)
+
+    def strings = arguments.map { it.value.as_string.to_s }
 
     def short_of(min) = [takes("at least", min)].select { arguments.size < min }
 

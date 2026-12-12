@@ -147,6 +147,8 @@ A project's settings come from the checkout, before any version builds, so a wro
 
 - **A style sheet is checked against the checkout,** by the rules trunk reads every file by, which keeps the path inside the project. KDL Schema describes a file's shape, not the project it's read in, so this check sits outside the schema.
 - **A main page is read from each version,** because each version takes its main page from its files, and a version without the file keeps its README. So a misspelled path builds every version with its README, silently.
+- **A pattern of paths covers a file as a `.gitignore` pattern does,** by the file's path or the path of any folder it is in. `File.fnmatch?` lets a trailing `**` match one level only (on Ruby 4.1.0, `docs/**` matches `docs/a.md` and not `docs/a/b.md`), so matching the path alone would keep files two or more folders down in the site.
+- **`exclude` leaves a file out of the copies too,** not only out of the pages, so a page that links to an excluded image doesn't publish it.
 - **Faults give lines,** counted in bytes, since ferro-kdl gives byte offsets and counting characters would misplace a fault after a multibyte character.
 
 ## The link check

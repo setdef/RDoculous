@@ -23,6 +23,11 @@ module RDoculous
 
     # How the docs' Examples section lists the examples.
     attr_reader examples: ExampleSettings
+
+    # The patterns of the files the site leaves out, from every exclude
+    # setting, in their order.
+    attr_reader excluded: Array[PathPattern]
+
     # The settings that +document+, a settings file that matches
     # Schema::SETTINGS, gives, with each setting it leaves out at its
     # default.
@@ -32,16 +37,24 @@ module RDoculous
     # none.
     def self.examples: (Ferro::Kdl::KdlDocument document) -> ExampleSettings
 
+    # Whether +document+ opts in to failing a build on a link that leads
+    # nowhere: false when it doesn't say.
+    def self.check_links: (Ferro::Kdl::KdlDocument document) -> bool
+
     # The text of the setting +name+ in +document+, or nil when it gives none.
     def self.string: (Ferro::Kdl::KdlDocument document, String name) -> String?
 
-    # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
-    # and +examples+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings) -> instance
+    # The patterns that every setting +name+ in +document+ gives, in their
+    # order: none when it gives no such setting.
+    def self.patterns: (Ferro::Kdl::KdlDocument document, String name) -> Array[PathPattern]
 
     # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
-    # and +examples+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings) -> void
+    # +examples+, and +excluded+.
+    def self.new: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern]) -> instance
+
+    # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
+    # +examples+, and +excluded+.
+    def initialize: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern]) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool

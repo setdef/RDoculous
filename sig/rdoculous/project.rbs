@@ -17,9 +17,10 @@ module RDoculous
     def files: () -> Hash[String, String]
 
     # The contents of each of +paths+, relative to the root of the
-    # repository, that is one of the version's plain files, by its path. A
-    # path of no such file is left out.
-    def read: (Array[String] paths) -> Hash[String, String]
+    # repository, that is one of the version's plain files and that the
+    # settings don't exclude, by its path. A path of no such file is left
+    # out.
+    def copies: (Array[String] paths) -> Hash[String, String]
   end
 
   # A Ruby project in a git repository, whose docs the site holds.

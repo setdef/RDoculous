@@ -34,6 +34,12 @@ document {
             type string
         }
     }
+    node exclude description="Patterns of paths, such as AGENTS.md or docs/drafts/**, of files that RDoculous leaves out of the site: it doesn't build a page of a file that a pattern covers, or copy such a file into the site, even when a page links to it or shows it. A pattern is a path from the repository's root, matched as Ruby's File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so * never crosses a /, and {a,b} matches a or b. It covers a file when it matches the file's path or the path of a folder the file is in, so docs/drafts and docs/drafts/** both cover every file below docs/drafts/. The setting can be given more than once, and RDoculous leaves out a file that any of its patterns covers. Without it, the site holds every file RDoculous reads." {
+        value {
+            min 1
+            type string
+        }
+    }
     node examples description="How the docs' Examples section lists each example, a folder under examples/, at any depth, that holds a README.md. Without it, the folder that holds an example is its group, an example directly in examples/ has none, and the section lists every example." {
         max 1
         prop trim-titles description="Whether the section leaves out the words at either end of an example's title, its README's first heading, that repeat its group's title or Examples, whatever their case and whether singular or plural, so that Login Form Example lists as Login Form. A title made only of those words stays whole. Without it, the section trims titles." {

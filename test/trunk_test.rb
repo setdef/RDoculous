@@ -31,12 +31,17 @@ class TrunkTest < Minitest::Test
     trunk.read(%w[doc/images/cart.png README.md doc/link.md doc/new.md doc/ignored.md doc/old.md doc/missing.png])
   )
 
+  def test_copies_no_file_that_a_pattern_of_the_settings_covers = assert_equal({ "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n" }, trunk(excluded: %w[doc/images]).copies(%w[doc/images/cart.png README.md]))
+
+  def test_builds_no_page_of_a_file_that_a_pattern_of_the_settings_covers = assert_equal %w[README.md doc/old.md lib/shop.rb], trunk(excluded: %w[doc/guide.md examples]).files.keys.sort
+
   def test_is_in_the_trunk_folder = assert_equal "trunk", trunk.folder
 
   def test_is_labeled_trunk = assert_equal "trunk", trunk.label
 
-  private def trunk(main_page: nil)
+  private def trunk(main_page: nil, excluded: [])
     root = Shop.repository.root
-    RDoculous::Trunk.new(git: RDoculous::Git.new(root), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
+    sources = RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page), excluded: excluded.map { RDoculous::PathPattern.new(text: it) })
+    RDoculous::Trunk.new(git: RDoculous::Git.new(root), sources:)
   end
 end

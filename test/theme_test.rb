@@ -6,7 +6,7 @@ require_relative "test_helper"
 class ThemeTest < Minitest::Test
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT
-    def read(paths) = files.slice(*paths)
+    def copies(paths) = files.slice(*paths)
   end
 
   FILES = {

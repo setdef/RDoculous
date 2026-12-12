@@ -24,6 +24,10 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_gives_the_examples_settings = in_repository(%(examples {\n  hide "verify_*"\n}\n)) { assert_equal [RDoculous::ExamplePattern.new(text: "verify_*")], it.examples.hidden }
 
+  def test_reads_the_patterns_of_every_exclude_setting = assert_equal %w[AGENTS.md CLAUDE.md docs/drafts/**], settings(%(exclude "AGENTS.md" "CLAUDE.md"\nexclude "docs/drafts/**"\n)).excluded.map(&:text)
+
+  def test_s_defaults_exclude_nothing = assert_empty RDoculous::Settings::DEFAULT.excluded
+
   def test_reads_the_project_s_name = assert_equal "The Shop", settings(%(name "The Shop"\n)).name
 
   def test_reads_the_opt_in_to_checking_links = assert settings("check-links #true\n").check_links?

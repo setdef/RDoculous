@@ -22,6 +22,9 @@ module RDoculous
     # The text of the node's first argument, which must be a string.
     def string: () -> String
 
+    # The text of each of the node's arguments, which must be strings.
+    def strings: () -> Array[String]
+
     # A fault at the setting when it has fewer arguments than +min+, such as
     # "check-links takes at least 1 argument"; none when it has enough.
     def short_of: (Integer min) -> Array[Fault]

@@ -3,7 +3,8 @@ module RDoculous
   # Markdown files at the root, the pages in doc/ and docs/, the Ruby files
   # in lib/, the signatures in sig/ except those of the examples, the Ruby
   # and Markdown files in examples/, its examples, and the file that the
-  # main page names.
+  # main page names, but a file that one of the settings' exclude patterns
+  # covers.
   class Sources < Data
     # The pattern of the guides' paths: the Markdown and RDoc files in doc/
     # and docs/, at any depth.
@@ -13,7 +14,8 @@ module RDoculous
     # of the repository.
     PATTERNS: Array[String]
 
-    # The sources of a project whose settings name no main page.
+    # The sources of a project whose settings name no main page and exclude
+    # nothing.
     DEFAULT: Sources
 
     # Whether the file at +path+, relative to the root of the repository, is
@@ -24,17 +26,28 @@ module RDoculous
     # Which file is the version's main page.
     attr_reader main_page: MainPage
 
-    # The sources of a version whose main page is +main_page+.
-    def self.new: (main_page: MainPage) -> instance
+    # The patterns of the files that the site leaves out.
+    attr_reader excluded: Array[PathPattern]
 
-    # The sources of a version whose main page is +main_page+.
-    def initialize: (main_page: MainPage) -> void
+    # The sources of a version whose main page is +main_page+, leaving out
+    # the files that +excluded+ cover, or none when it is empty.
+    def self.new: (main_page: MainPage, ?excluded: Array[PathPattern]) -> instance
+
+    # The sources of a version whose main page is +main_page+, leaving out
+    # the files that +excluded+ cover, or none when it is empty.
+    def initialize: (main_page: MainPage, ?excluded: Array[PathPattern]) -> void
 
     # Whether the docs are built from the file at +path+, relative to the
     # root of the repository, with / between folders: a file that matches
     # one of the patterns and is no signature of an example, or the main
-    # page, which can be anywhere.
+    # page, which can be anywhere, unless one of the excluded patterns
+    # covers it.
     def include?: (String path) -> bool
+
+    # Whether one of the excluded patterns covers the file at +path+, of any
+    # kind, so that RDoculous neither builds a page of it nor copies it into
+    # the site.
+    def excludes?: (String path) -> bool
 
     private
 
