@@ -20,10 +20,10 @@ module RDoculous
 
     def folder = label.rpartition(".").first
 
-    def listed = tree.paths
+    def listed = revision.listed
 
-    def read(paths) = tree.where { paths.include?(it) }.read(@git)
+    def read(paths) = revision.read(paths)
 
-    private def tree = Tree.listed(@git.list(["ls-tree", "-r", "-z", "refs/tags/#{label}"]))
+    private def revision = Revision.new(git: @git, name: "refs/tags/#{label}")
   end
 end

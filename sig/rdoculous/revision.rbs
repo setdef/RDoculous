@@ -1,0 +1,22 @@
+module RDoculous
+  # The plain files that a revision of the repository holds, read from git,
+  # never from the checkout.
+  class Revision
+    @git: Git
+    @name: String
+
+    # The revision that +name+ names, such as HEAD or refs/tags/v1.2.3.
+    def initialize: (git: Git, name: String) -> void
+
+    # The path of each plain file of the revision.
+    def listed: () -> Array[String]
+
+    # The contents of each of +paths+ that is a plain file of the revision.
+    def read: (Array[String] paths) -> Hash[String, String]
+
+    private
+
+    # The plain files of the revision, as git ls-tree -r -z lists them.
+    def tree: () -> Tree
+  end
+end

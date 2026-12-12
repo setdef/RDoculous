@@ -37,7 +37,7 @@ module RDoculous
 
     private
 
-    # The plain files of the tag, as git ls-tree -r -z lists them.
-    def tree: () -> Tree
+    # The tag's revision of the repository.
+    def revision: () -> Revision
   end
 end
