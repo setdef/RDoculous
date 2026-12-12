@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A project can publish its docs site to GitHub Pages by calling `setdef/RDoculous/.github/workflows/github-pages.yml` from a workflow in its repository, pinned to a release of RDoculous by tag or by commit. The workflow builds the site with that release, from the project's default branch and its release tags, and deploys it to the project's Pages. `docs/how-to/publish-to-github-pages.md` shows the calling workflow and the settings to change.
+
 ## [0.1.9] - 2026-12-12
 
 ### Fixed
