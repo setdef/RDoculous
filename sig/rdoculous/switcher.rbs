@@ -3,9 +3,6 @@ module RDoculous
   # that RDoculous' theme puts after RDoc's header, and on the site's index
   # page, which lists them all.
   class Switcher < Data
-    # What follows a label to mark the latest release.
-    LATEST: String
-
     # Every version the site has docs for, in the order the switcher lists
     # them.
     attr_reader versions: Array[_Version]

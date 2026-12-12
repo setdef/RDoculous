@@ -14,7 +14,7 @@ class SwitcherTest < Minitest::Test
   Project = Data.define(:versions, :latest)
 
   def test_links_to_each_version_marking_the_latest_and_the_current_one = assert_equal(
-    [Link.new("trunk", "trunk", true), Link.new("v1.2.1 (latest)", "v1.2", false), Link.new("v1.1.0", "v1.1", false)],
+    [Link.new("trunk", "trunk", false, true), Link.new("v1.2.1", "v1.2", true, false), Link.new("v1.1.0", "v1.1", false, false)],
     switcher.links
   )
 
@@ -31,9 +31,9 @@ class SwitcherTest < Minitest::Test
     RDoculous::Switcher.of(Project.new([TRUNK, NEWEST], NEWEST))
   )
 
-  def test_links_to_a_version_s_main_page_from_the_site_s_root = assert_equal "v1.1/index.html", Link.new("v1.1.0", "v1.1", false).href(Pathname("."))
+  def test_links_to_a_version_s_main_page_from_the_site_s_root = assert_equal "v1.1/index.html", Link.new("v1.1.0", "v1.1", false, false).href(Pathname("."))
 
-  def test_links_to_a_version_s_main_page_from_a_page_in_a_folder = assert_equal "../../v1.2/index.html", Link.new("v1.2.1", "v1.2", false).href(Pathname("../.."))
+  def test_links_to_a_version_s_main_page_from_a_page_in_a_folder = assert_equal "../../v1.2/index.html", Link.new("v1.2.1", "v1.2", false, false).href(Pathname("../.."))
 
   private def switcher(latest: NEWEST, current: TRUNK) = RDoculous::Switcher.new(versions: [TRUNK, NEWEST, OLDER], latest:, current:)
 end

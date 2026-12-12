@@ -2,7 +2,16 @@
 
 module RDoculous
   class Switcher
-    class Link < Data.define(:name, :folder, :current)
+    class Link < Data.define(:label, :folder, :latest, :current)
+      LATEST = " (latest)"
+
+      def self.to(version, latest:, current:)
+        folder = version.folder
+        new(label: version.label, folder:, latest: folder == latest&.folder, current: folder == current&.folder)
+      end
+
+      def name = "#{label}#{LATEST if latest}"
+
       def href(root) = root.join(folder, "index.html").to_s
     end
   end

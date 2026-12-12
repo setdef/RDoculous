@@ -2,25 +2,41 @@ module RDoculous
   class Switcher
     # One version in the switcher.
     class Link < Data
-      # The name a reader sees: the version's label, such as v1.2.3, with
-      # (latest) after the latest release's.
-      attr_reader name: String
+      # What follows a label to mark the latest release.
+      LATEST: String
+
+      # The version's label, such as v1.2.3.
+      attr_reader label: String
 
       # The version's folder in the site, such as v1.2.
       attr_reader folder: String
 
+      # Whether the version is the latest release.
+      attr_reader latest: bool
+
       # Whether the page is part of this version's docs.
       attr_reader current: bool
 
-      # The link named +name+ to the version in +folder+, which is the
-      # page's own version when +current+.
-      def self.new: (String name, String folder, bool current) -> instance
-                  | (name: String, folder: String, current: bool) -> instance
+      # The link to +version+, which is the latest release when it has the
+      # folder of +latest+, and the page's own version when it has the folder
+      # of +current+. Either is nil when there is no such version.
+      def self.to: (_Version version, latest: _Version?, current: _Version?) -> Link
 
-      # The link named +name+ to the version in +folder+, which is the
-      # page's own version when +current+.
-      def initialize: (String name, String folder, bool current) -> void
-                    | (name: String, folder: String, current: bool) -> void
+      # The link to the version labeled +label+ in +folder+, which is the
+      # latest release when +latest+, and the page's own version when
+      # +current+.
+      def self.new: (String label, String folder, bool latest, bool current) -> instance
+                  | (label: String, folder: String, latest: bool, current: bool) -> instance
+
+      # The link to the version labeled +label+ in +folder+, which is the
+      # latest release when +latest+, and the page's own version when
+      # +current+.
+      def initialize: (String label, String folder, bool latest, bool current) -> void
+                    | (label: String, folder: String, latest: bool, current: bool) -> void
+
+      # The name a reader sees: the version's label, such as v1.2.3, with
+      # (latest) after the latest release's.
+      def name: () -> String
 
       # The path to the main page of the version's docs, from a page whose
       # path to the site's root is +root+: v1.2/index.html from the root
