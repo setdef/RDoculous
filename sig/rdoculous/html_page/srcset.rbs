@@ -1,0 +1,26 @@
+module RDoculous
+  class HtmlPage
+    # The value of a srcset attribute: the images a browser may choose from.
+    class Srcset < Data
+      # A width or density descriptor, which no URL has the form of.
+      DESCRIPTOR: Regexp
+
+      # The attribute's value, as a browser reads it.
+      attr_reader text: String
+
+      # The srcset whose value is +text+.
+      def self.new: (text: String) -> instance
+
+      # The srcset whose value is +text+.
+      def initialize: (text: String) -> void
+
+      # The URLs of the images, in order, without their descriptors.
+      def urls: () -> Array[String]
+
+      private
+
+      # The attribute's value, split at whitespace.
+      def words: () -> Array[String]
+    end
+  end
+end

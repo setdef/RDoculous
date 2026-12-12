@@ -54,7 +54,8 @@ module RDoculous
       # one.
       def href: () -> String?
 
-      # The URLs the tag shows or links to: its src, and a link's href.
+      # The URLs the tag shows or links to: its src, the URLs of its srcset,
+      # and a link's href.
       def urls: () -> Array[String]
 
       # The places on the page the tag gives a fragment to lead to: its id,
@@ -62,6 +63,9 @@ module RDoculous
       def anchors: () -> Array[String]
 
       private
+
+      # The URLs of the tag's srcset, if it has one.
+      def srcset: () -> Array[String]
 
       # Whether the tag is a link, an a.
       def link?: () -> bool

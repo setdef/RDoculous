@@ -65,6 +65,8 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_notes_the_file_a_tag_in_a_block_shows = assert_equal %w[doc/images/raw.png], noted(%(<img src="images/raw.png">\n))
 
+  def test_notes_the_files_a_picture_shows_for_a_dark_theme = assert_equal %w[doc/images/dark.png doc/images/light.png], noted(%(<picture><source srcset="images/dark.png"><img src="images/light.png"></picture>\n))
+
   def test_notes_the_file_a_tag_in_a_paragraph_links_to = assert_equal %w[doc/prices.csv], noted(%(See <a href="prices.csv">prices</a>.\n))
 
   def test_notes_no_file_for_a_link_to_a_page = assert_empty noted("[the tour](tour.md)")

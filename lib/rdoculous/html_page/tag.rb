@@ -29,9 +29,11 @@ module RDoculous
 
       def href = (attributes["href"] if link?)
 
-      def urls = [href, attributes["src"]].compact
+      def urls = [href, attributes["src"], *srcset].compact
 
       def anchors = [attributes["id"], (attributes["name"] if link?)].compact
+
+      private def srcset = Srcset.new(text: attributes.fetch("srcset", "")).urls
 
       private def link? = name == "a"
     end
