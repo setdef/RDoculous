@@ -25,7 +25,7 @@ module RDoculous
 
     def style_sheets = [@settings.style_sheet].compact.map { File.join(root, it) }
 
-    def versions = [Trunk.new(git: @git, root:, sources:), *releases]
+    def versions = [Trunk.new(git: @git, sources:), *releases]
 
     def latest = releases.first
 

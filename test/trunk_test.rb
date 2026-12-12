@@ -4,11 +4,11 @@ require_relative "test_helper"
 require_relative "support/shop"
 
 class TrunkTest < Minitest::Test
-  def test_reads_the_files_the_docs_are_built_from_as_the_checkout_has_them = assert_equal(
+  def test_reads_the_files_the_docs_are_built_from_as_the_commit_head_names_has_them = assert_equal(
     {
-      "README.md" => "# Shop\n\nOn trunk, with an uncommitted change.\n",
+      "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n",
       "doc/guide.md" => "# Guide\n\nBack to [the README](../README.md#shop).\n\n![cart](images/cart.png)\n",
-      "doc/new.md" => "# New\n",
+      "doc/old.md" => "# Old\n",
       "examples/README.md" => "# Examples\n\n[![The cart](../doc/images/cart.png)](cart/app.rb)\n",
       "examples/cart/app.rb" => "# Prints the cart.\nputs Shop.cart\n",
       "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
@@ -20,9 +20,15 @@ class TrunkTest < Minitest::Test
 
   def test_reads_no_file_the_docs_aren_t_built_from_without_a_main_page = refute_includes trunk.files, "test/shop_test.rb"
 
-  def test_reads_any_plain_file_git_lists_among_the_paths_asked = assert_equal(
-    { "doc/images/cart.png" => "A picture of the cart.\n", "README.md" => "# Shop\n\nOn trunk, with an uncommitted change.\n" },
-    trunk.read(%w[doc/images/cart.png README.md doc/link.md doc/ignored.md doc/old.md doc/missing.png])
+  def test_reads_no_file_git_doesn_t_track = assert_empty trunk.files.keys & %w[doc/new.md doc/ignored.md]
+
+  def test_reads_no_change_the_checkout_holds_uncommitted = refute_includes trunk.files.fetch("README.md"), "uncommitted"
+
+  def test_reads_a_file_the_checkout_lacks_as_the_commit_has_it = assert_equal "# Old\n", trunk.files.fetch("doc/old.md")
+
+  def test_reads_any_plain_file_of_the_commit_among_the_paths_asked = assert_equal(
+    { "doc/images/cart.png" => "A picture of the cart.\n", "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n", "doc/old.md" => "# Old\n" },
+    trunk.read(%w[doc/images/cart.png README.md doc/link.md doc/new.md doc/ignored.md doc/old.md doc/missing.png])
   )
 
   def test_is_in_the_trunk_folder = assert_equal "trunk", trunk.folder
@@ -31,6 +37,6 @@ class TrunkTest < Minitest::Test
 
   private def trunk(main_page: nil)
     root = Shop.repository.root
-    RDoculous::Trunk.new(git: RDoculous::Git.new(root), root:, sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
+    RDoculous::Trunk.new(git: RDoculous::Git.new(root), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
   end
 end

@@ -4,7 +4,7 @@
 - **License:** MIT-0
 - **Repository:** https://github.com/setdef/RDoculous
 
-RDoculous builds the docs site of the Ruby project whose git repository holds the folder you run it in. It reads each version's README and the other Markdown files at its root, its `doc/` and `docs/` folders, `lib/`, `sig/`, and `examples/`, trunk's from the checkout and each release's from git, without installing that version's bundle or running any of its code, and renders them with the RDoc it carries. It copies each other file of the version that a page shows or links to, such as an image, into the site at the path the page gives. It takes the project's settings, for every version, from .config/rdoculous/config.kdl in the checkout.
+RDoculous builds the docs site of the Ruby project whose git repository holds the folder you run it in. It reads each version's README and the other Markdown files at its root, its `doc/` and `docs/` folders, `lib/`, `sig/`, and `examples/`, trunk's from the commit that HEAD names and each release's from its tag, without installing that version's bundle or running any of its code, and renders them with the RDoc it carries. It copies each other file of the version that a page shows or links to, such as an image, into the site at the path the page gives. It takes the project's settings, for every version, from .config/rdoculous/config.kdl in the checkout.
 
 
 ## Examples
@@ -42,7 +42,7 @@ rdoculous build --output public
 
 - **Usage:** `rdoculous build [-o --output <dir>]`
 
-Builds the docs of trunk, from the files in the checkout, and of each released minor version, from the newest patch release's tag, and writes them into the output folder: trunk/, one vMAJOR.MINOR/ for each minor version, and an index.html that links to each. A release is a tag named vMAJOR.MINOR.PATCH, such as v1.2.3.
+Builds the docs of trunk, from the files of the commit that HEAD names, so that a file git doesn't track and a change you haven't committed stay out of the site, and of each released minor version, from the newest patch release's tag, and writes them into the output folder: trunk/, one vMAJOR.MINOR/ for each minor version, and an index.html that links to each. A release is a tag named vMAJOR.MINOR.PATCH, such as v1.2.3.
 
 A version's examples, the Ruby and Markdown files in its examples/ folder, get a separate viewer in the examples/ folder of the version's docs: a page of each file, a search of the examples alone, and a link back to the docs. RDoculous leaves the examples out of the docs' pages and search, and lists each example, a folder under examples/ that holds a README.md, in an Examples section of the docs' sidebar, by its README's first heading, linked to that README's page in the viewer. In a tree of folders, such as examples/apps/todo/, the folder that holds an example is its group, and an example directly in examples/ has none.
 

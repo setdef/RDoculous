@@ -4,13 +4,10 @@ module RDoculous
   class Trunk
     include Documented
 
-    def self.plain_file?(file) = File.file?(file) && File.realpath(file) == file
-
     attr_reader :sources
 
-    def initialize(git:, root:, sources: Sources::DEFAULT)
+    def initialize(git:, sources: Sources::DEFAULT)
       @git = git
-      @root = File.realpath(root)
       @sources = sources
     end
 
@@ -18,14 +15,10 @@ module RDoculous
 
     def label = "trunk"
 
-    def listed = @git.list(%w[ls-files -z --cached --others --exclude-standard])
+    def listed = revision.listed
 
-    def read(paths) = plain(listed & paths).to_h { [it, contents(it)] }
+    def read(paths) = revision.read(paths)
 
-    private def contents(path) = File.binread(full(path))
-
-    private def plain(paths) = paths.select { Trunk.plain_file?(full(it)) }
-
-    private def full(path) = File.join(@root, path)
+    private def revision = Revision.new(git: @git, name: "HEAD")
   end
 end

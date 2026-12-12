@@ -1,21 +1,18 @@
 module RDoculous
-  # The project as it is in the checkout: the files git tracks, and the ones
-  # it would track, as they are on disk now, changes included.
+  # The project as the commit that HEAD names holds it, read from git, never
+  # from the checkout, so a file that git doesn't track, and a change that
+  # isn't committed, never reach the site.
   class Trunk
     include Documented
 
     @git: Git
-    @root: String
-
-    # Whether +file+ is a plain file, reached through no symbolic link.
-    def self.plain_file?: (String file) -> bool
 
     # Which of the repository's files the docs are built from.
     attr_reader sources: Sources
 
-    # Trunk of the repository whose root is +root+, whose docs are built from
-    # the files that +sources+ select.
-    def initialize: (git: Git, root: String, ?sources: Sources) -> void
+    # Trunk of the repository that +git+ reads, whose docs are built from the
+    # files that +sources+ select.
+    def initialize: (git: Git, ?sources: Sources) -> void
 
     # Always trunk.
     def folder: () -> String
@@ -23,24 +20,16 @@ module RDoculous
     # Always trunk.
     def label: () -> String
 
-    # The path of each file git tracks, and of each it would track.
+    # The path of each plain file of the commit that HEAD names.
     def listed: () -> Array[String]
 
-    # The contents of each of +paths+ that git lists. A symbolic link, or a
-    # file in a folder that is one, is left out, so that the site never shows
-    # a file from outside the repository.
+    # The contents of each of +paths+ that is a plain file of that commit, as
+    # the commit has it.
     def read: (Array[String] paths) -> Hash[String, String]
 
     private
 
-    # The contents of the file at +path+ in the checkout.
-    def contents: (String path) -> String
-
-    # Those of +paths+ whose files are plain files, reached through no
-    # symbolic link.
-    def plain: (Array[String] paths) -> Array[String]
-
-    # The full path of +path+ in the checkout.
-    def full: (String path) -> String
+    # HEAD's revision of the repository.
+    def revision: () -> Revision
   end
 end

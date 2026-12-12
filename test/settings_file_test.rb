@@ -92,7 +92,7 @@ class SettingsFileTest < Minitest::Test
 
   private def in_repository(text, files: {})
     repository = Repository.new.write("README.md" => "# Shop\n").commit
-    repository.write(files)
+    repository.write(files).commit
     write(repository.root, text) if text
     yield RDoculous::Project.at(repository.root)
   ensure
@@ -103,8 +103,9 @@ class SettingsFileTest < Minitest::Test
   # repository that holds +files+ and, when +link+ gives a path and a target, a
   # symbolic link. ROOT in +text+ is the repository's root.
   private def stopped(text, files: {}, link: nil)
-    repository = Repository.new.write({ "README.md" => "# Shop\n", **files }).commit
+    repository = Repository.new.write({ "README.md" => "# Shop\n", **files })
     File.symlink(link.last, File.join(repository.root, link.first)) if link
+    repository.commit
     write(repository.root, text.sub("ROOT", repository.root))
     assert_raises(RDoculous::Error) { RDoculous::Project.at(repository.root) }.message
   ensure

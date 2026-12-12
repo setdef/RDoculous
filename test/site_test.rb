@@ -69,7 +69,14 @@ class SiteTest < Minitest::Test
     pages.each { assert_includes read(it), "#{project_name} #{label}", it }
   end
 
-  def test_builds_trunk_from_the_checkout = assert_includes read("trunk/index.html"), "On trunk, with an uncommitted change."
+  def test_builds_trunk_from_the_commit_head_names = assert_includes read("trunk/index.html"), "Release 1.3.0, a preview."
+
+  def test_builds_no_trunk_page_of_a_change_the_checkout_holds_uncommitted
+    refute_includes read("trunk/index.html"), "On trunk, with an uncommitted change."
+    assert_path_exists File.join(output, "trunk", "doc", "old_md.html")
+  end
+
+  def test_builds_no_trunk_page_of_a_file_git_doesn_t_track = refute_path_exists File.join(output, "trunk", "doc", "new_md.html")
 
   def test_builds_a_release_from_its_tag = assert_includes read("v1.2/index.html"), "Release 1.2.1."
 
@@ -176,7 +183,7 @@ class SiteTest < Minitest::Test
 
   def test_links_the_style_sheet_of_the_checkout_from_every_page_of_every_version = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v1.0.0")
-    repository.write(".config/rdoculous/config.kdl" => %(style-sheet "doc/custom.css"\n), "doc/custom.css" => "body { color: red; }\n")
+    repository.write(".config/rdoculous/config.kdl" => %(style-sheet "doc/custom.css"\n), "doc/custom.css" => "body { color: red; }\n").commit
     SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
 
     %w[trunk v1.0].each do |folder|
@@ -190,7 +197,7 @@ class SiteTest < Minitest::Test
 
   def test_takes_each_version_s_main_page_from_its_own_files_at_the_path_of_the_setting = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n\nThe README.\n").commit(tag: "v1.0.0")
-    repository.write(".config/rdoculous/config.kdl" => %(main-page "profile/README.md"\n), "profile/README.md" => "# Org\n\nThe profile.\n")
+    repository.write(".config/rdoculous/config.kdl" => %(main-page "profile/README.md"\n), "profile/README.md" => "# Org\n\nThe profile.\n").commit
     SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
 
     assert_includes File.read(File.join(public, "trunk", "index.html")), "The profile."

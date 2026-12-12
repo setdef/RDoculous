@@ -36,7 +36,7 @@ class CheckLinksTest < Minitest::Test
   end
 
   def test_builds_a_site_whose_links_all_lead_somewhere_when_the_project_opts_in
-    @repository.write("README.md" => "# Shop\n\nRead [the guide](doc/guide.md) and [the install](doc/guide.md#install).\n")
+    @repository.write("README.md" => "# Shop\n\nRead [the guide](doc/guide.md) and [the install](doc/guide.md#install).\n").commit
     settings("check-links #true\n")
 
     assert_equal 0, build.first

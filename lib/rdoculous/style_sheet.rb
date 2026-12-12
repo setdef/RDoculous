@@ -8,6 +8,6 @@ module RDoculous
 
     private def path = setting.string
 
-    private def trunk = Trunk.new(git: Git.new(root), root:)
+    private def trunk = Trunk.new(git: Git.new(root))
   end
 end
