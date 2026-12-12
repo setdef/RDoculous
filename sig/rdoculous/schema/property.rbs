@@ -1,0 +1,20 @@
+module RDoculous
+  class Schema
+    # The rule of a Schema for one property of a setting: KDL Schema's prop
+    # node, with its key and its value's type.
+    class Property
+      @type: Type
+
+      # The property's key, such as trim-titles.
+      attr_reader key: String
+
+      # The rule that +rule+, a prop node with a key, gives. Raises
+      # IndexError when it lacks a key or a +type+.
+      def initialize: (Rule rule) -> void
+
+      # A fault at +entry+, a property with the rule's key, when its value
+      # isn't of the rule's type.
+      def faults: (Ferro::Kdl::KdlEntry entry) -> Array[Fault]
+    end
+  end
+end

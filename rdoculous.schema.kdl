@@ -1,8 +1,9 @@
 // The KDL Schema 1.0.0 (https://github.com/kdl-org/kdl/blob/main/SCHEMA-SPEC.md)
 // of a project's settings for RDoculous, .config/rdoculous/config.kdl.
 // RDoculous checks a project's settings file against this file at run time
-// (lib/rdoculous/schema.rb), and reads only the rules it uses: a node's max
-// and value, and a value's min, max, and type.
+// (lib/rdoculous/schema.rb), and reads only the rules it uses: a node's max,
+// value, prop, and children, a value's min, max, and type, and a prop's key
+// and type.
 document {
     info {
         title "RDoculous settings" lang=en

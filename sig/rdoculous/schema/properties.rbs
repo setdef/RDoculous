@@ -1,0 +1,25 @@
+module RDoculous
+  class Schema
+    # The rules of a Schema for the properties of one setting: KDL Schema's
+    # prop nodes of a node node.
+    class Properties
+      @properties: Hash[String, Property]
+      @node: String
+
+      # The rules that +rules+, prop nodes, give for the properties of the
+      # setting named +node+.
+      def initialize: (Array[Rule] rules, node: String) -> void
+
+      # Each fault of the properties of +setting+.
+      def faults: (Setting setting) -> Array[Fault]
+
+      private
+
+      # Each fault of +entry+, the property of +setting+ whose key is +key+.
+      def faults_of: (String key, Ferro::Kdl::KdlEntry entry) -> Array[Fault]
+
+      # The fault of +entry+, a property whose key, +key+, no rule gives.
+      def unknown: (String key, Ferro::Kdl::KdlEntry entry) -> Fault
+    end
+  end
+end

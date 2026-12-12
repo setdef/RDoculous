@@ -13,12 +13,20 @@ module RDoculous
       # node check-links. Raises IndexError when it has none.
       def title: () -> String
 
-      # Each child node named +name+, in order.
-      def all: (String name) -> Array[Ferro::Kdl::KdlNode]
+      # The node's first argument, as an Integer, such as the 1 of max 1.
+      # Raises IndexError when it has none.
+      def integer: () -> Integer
+
+      # Each child node named +name+, in order, as a Rule.
+      def parts: (String name) -> Array[Rule]
 
       # The first child node named +name+, as a Rule. Raises IndexError when
       # there is none.
       def part: (String name) -> Rule
+
+      # The first child node named +name+, as a Rule, or nil when there is
+      # none.
+      def optional: (String name) -> Rule?
 
       # The number that the first child node named +name+ gives, such as the
       # 1 of max 1. Raises IndexError when there is no such node.
@@ -27,11 +35,6 @@ module RDoculous
       # The string that the first child node named +name+ gives, such as the
       # boolean of type boolean. Raises IndexError when there is no such node.
       def word: (String name) -> String
-
-      private
-
-      # The first child node named +name+.
-      def only: (String name) -> Ferro::Kdl::KdlNode
     end
   end
 end

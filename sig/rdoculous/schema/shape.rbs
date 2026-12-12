@@ -1,0 +1,19 @@
+module RDoculous
+  class Schema
+    # The rule of a Schema for what one setting holds: its arguments, its
+    # properties, and its child nodes.
+    class Shape
+      @value: Value | Valueless
+      @properties: Properties
+      @children: Children | Childless
+
+      # The rule that +rule+, the node node of the settings named +name+,
+      # gives. Without a +value+, it allows no argument; without a +prop+, no
+      # property; and without a +children+, no child node.
+      def initialize: (Rule rule, name: String) -> void
+
+      # Each fault of +setting+.
+      def faults: (Setting setting) -> Array[Fault]
+    end
+  end
+end

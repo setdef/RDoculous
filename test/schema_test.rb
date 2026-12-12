@@ -29,6 +29,10 @@ class SchemaTest < Minitest::Test
 
   def test_finds_a_setting_with_too_many_values = assert_equal ["1: name takes at most 1 argument"], faults(%(name a b c\n))
 
+  def test_finds_the_first_argument_past_the_most_a_value_takes = assert_equal ["2: name takes at most 1 argument"], faults(%(name a \\\n  b \\\n  c\n))
+
+  def test_reads_the_first_of_a_rule_given_twice = assert_equal ["2: pair is given 3 times, and RDoculous takes at most 1"], faults(%(pair\npair\npair\n), schema: RDoculous::Schema.parse("document {\n    node pair {\n        max 1\n        max 3\n    }\n}\n"))
+
   def test_counts_arguments_in_the_plural = assert_equal ["1: pair takes at least 2 arguments", "2: pair takes at most 2 arguments"], faults(%(pair a\npair a b c\n), schema: PAIR)
 
   def test_gives_the_least_and_the_most_a_value_takes_when_they_differ = assert_equal ["1: range takes at least 1 argument", "2: range takes at most 3 arguments"], faults(%(range\nrange a b c d\n), schema: RANGE)
@@ -49,15 +53,33 @@ class SchemaTest < Minitest::Test
     faults(%(a\nname 1\nb\n))
   )
 
+  def test_passes_a_node_with_the_properties_and_child_nodes_it_allows = assert_empty faults(%(shelf sorted=#true {\n  book "a"\n  book "b"\n  book "c"\n}\n), schema: SHELF)
+
+  def test_passes_a_node_without_its_properties_and_child_nodes = assert_empty faults("shelf\n", schema: SHELF)
+
+  def test_finds_a_property_of_the_wrong_type = assert_equal ["1: sorted takes a boolean, not 7", "2: sorted takes a boolean, not \"yes\""], faults(%(shelf sorted=7\nshelf sorted="yes"\n), schema: SHELVES)
+
+  def test_finds_a_property_the_node_doesn_t_name = assert_equal ["1: shelf has no property named colour"], faults(%(shelf colour=red\n), schema: SHELF)
+
+  def test_finds_an_argument_of_a_node_that_takes_none = assert_equal ["1: shelf can't have an argument"], faults(%(shelf "top"\n), schema: SHELF)
+
+  def test_finds_a_child_node_it_doesn_t_name_by_its_parent = assert_equal ["2: shelf has no setting named pen"], faults(%(shelf {\n  pen "a"\n}\n), schema: SHELF)
+
+  def test_finds_the_faults_of_a_child_node = assert_equal ["2: book takes a string, not 7", "3: book can't have a property"], faults(%(shelf {\n  book 7\n  book "a" lang=en\n}\n), schema: SHELF)
+
+  def test_finds_child_nodes_of_a_child_node = assert_equal ["2: book can't have child nodes"], faults(%(shelf {\n  book "a" {\n    page 1\n  }\n}\n), schema: SHELF)
+
+  def test_counts_a_node_in_a_child_block = assert_equal ["3: cover is given 2 times, and RDoculous takes at most 1"], faults(%(shelf {\n  cover "a"\n  cover "b"\n}\n), schema: SHELF)
+
   # Schema reads these rules alone, so a rule of KDL Schema's that its
   # schema gives beyond them would check nothing.
-  READ = { "document" => %w[info node], "node" => %w[max value], "value" => %w[min max type] }.freeze
+  READ = { "document" => %w[info node], "node" => %w[max value prop children], "value" => %w[min max type], "prop" => %w[type], "children" => %w[node] }.freeze
 
-  def test_s_schema_gives_only_the_rules_it_reads
+  def test_s_schema_gives_only_rules_that_schema_reads
     document = Ferro::Kdl::KdlDocument.parse(File.read(RDoculous::Schema::FILE))
     rules = document.nodes.flat_map { rules_in(it) }
 
-    assert_equal READ.flat_map { |parent, children| children.map { [parent, it] } }.sort, rules.uniq.sort
+    assert_empty rules.uniq - READ.flat_map { |parent, children| children.map { [parent, it] } }
   end
 
   PAIR = RDoculous::Schema.parse(<<~KDL)
@@ -81,6 +103,44 @@ class SchemaTest < Minitest::Test
                 min 1
                 max 3
                 type string
+            }
+        }
+    }
+  KDL
+
+  SHELF = RDoculous::Schema.parse(<<~KDL)
+    document {
+        node shelf {
+            max 1
+            prop sorted {
+                type boolean
+            }
+            children {
+                node book {
+                    value {
+                        min 1
+                        max 1
+                        type string
+                    }
+                }
+                node cover {
+                    max 1
+                    value {
+                        min 1
+                        max 1
+                        type string
+                    }
+                }
+            }
+        }
+    }
+  KDL
+
+  SHELVES = RDoculous::Schema.parse(<<~KDL)
+    document {
+        node shelf {
+            prop sorted {
+                type boolean
             }
         }
     }
