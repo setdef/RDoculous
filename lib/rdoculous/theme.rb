@@ -13,19 +13,24 @@ module RDoculous
 
     PARTIALS = {
       "_header.rhtml" => ["_header.rhtml", "#{FOLDER}/_versions.rhtml"],
-      "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml"],
+      "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml", "#{FOLDER}/_sidebar_navigation.rhtml"],
     }.freeze
 
     attr_reader :switcher
 
-    def initialize(store, options, switcher)
+    def initialize(store, options, switcher, part)
       super(store, options)
       @switcher = switcher
+      @part = part
     end
 
     def render(file_name) = PARTIALS.fetch(file_name, [file_name]).map { super(it) }.join
 
     def contents(prefix, current) = Contents.new(pages, prefix:, current: current&.path)
+
+    def navigation = @part.navigation
+
+    def version_root(prefix) = prefix.join(*@part.folders.map { ".." })
 
     def build_search_index = super + SearchEntry.listed(text_files)
 
@@ -34,7 +39,11 @@ module RDoculous
       added_pages.each { generate_page(it) }
     end
 
-    private def added_pages = [*MainPageCopy.of(text_files), *FolderIndex.of(pages)]
+    private def added_pages = MainPageCopy.of(text_files) + indexes
+
+    private def indexes = root_index + FolderIndex.of(pages, base: @part.folders)
+
+    private def root_index = store.options.main_page ? [] : @part.root_index(pages)
 
     private def pages = @pages ||= Folder.root(text_pages.reject(&:main?))
 

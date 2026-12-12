@@ -1,13 +1,17 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Docs < Data.define(:label, :files, :main_page)
-    def title(name) = "#{name} #{label}"
+  class Docs < Data.define(:label, :files, :main_page, :navigation)
+    include Part
 
-    def into(root) = root
+    def self.of(version, files) = new(label: version.label, files: Examples.outside(files), main_page: version.main_page, navigation: ExamplesSection.shown(files))
+
+    def subtitle = nil
+
+    def folders = []
 
     def place(options) = options
 
-    def stage(folder) = Stage.new(folder:, files:, main_page:)
+    def root_index(_pages) = []
   end
 end

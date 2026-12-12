@@ -94,6 +94,8 @@ class SiteTest < Minitest::Test
     assert_path_exists File.join(output, folder, "examples", "../doc/images/cart.png")
   end
 
+  def test_leads_every_link_of_every_page_of_every_version_somewhere = assert_empty RDoculous::Pages.new(output).broken_links
+
   def test_leaves_out_a_file_no_page_shows = refute_path_exists File.join(output, "trunk/doc/images/unused.png")
 
   def test_sends_a_link_to_the_readme_to_the_main_page = assert_includes read("v1.1/doc/guide_md.html"), 'href="../index.html#shop"'

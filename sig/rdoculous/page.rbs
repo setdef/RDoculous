@@ -23,6 +23,10 @@ module RDoculous
     # The folders that hold +file+, outermost first.
     def self.folders: (RDoc::TopLevel file) -> Array[String]
 
+    # +html+, a title, as text: without its tags, and with its character
+    # references read.
+    def self.plain: (String html) -> String
+
     # The page's path in the version's docs, such as doc/guide_md.html.
     attr_reader path: String
 

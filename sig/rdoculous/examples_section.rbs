@@ -1,0 +1,37 @@
+module RDoculous
+  # The section of the docs' sidebar that lists a version's examples, under
+  # their groups, each linked to the page of its README in the viewer.
+  class ExamplesSection < Data
+    # The template of the section's list.
+    TEMPLATE: ERB
+
+    # The section of the examples among +files+, the contents of each file by
+    # its path in the version.
+    def self.of: (Hash[String, String] files) -> ExamplesSection
+
+    # The section of the examples among +files+, or nil when there is none.
+    def self.shown: (Hash[String, String] files) -> ExamplesSection?
+
+    # The groups of examples, in order.
+    attr_reader groups: Array[ExampleGroup]
+
+    # The section of +groups+.
+    def self.new: (groups: Array[ExampleGroup]) -> instance
+
+    # The section of +groups+.
+    def initialize: (groups: Array[ExampleGroup]) -> void
+
+    # Whether the version has no example.
+    def empty?: () -> bool
+
+    # The id of the section's element: examples-section.
+    def id: () -> String
+
+    # The section's title: Examples.
+    def title: () -> String
+
+    # The section's list, as HTML, on a page whose path to the root of the
+    # version's docs is +prefix+.
+    def html: (Pathname prefix) -> String
+  end
+end

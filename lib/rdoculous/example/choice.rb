@@ -3,7 +3,7 @@
 module RDoculous
   class Example
     module Choice
-      def for(top_level, content, options, stats) = Examples.ruby?(top_level.relative_name) ? Example.new(top_level, content, options, stats) : super
+      def for(top_level, content, options, stats) = Examples.ruby?(options.in_version(top_level.relative_name)) ? Example.new(top_level, content, options, stats) : super
     end
   end
 end

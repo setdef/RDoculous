@@ -44,6 +44,8 @@ rdoculous build --output public
 
 Builds the docs of trunk, from the files in the checkout, and of each released minor version, from the newest patch release's tag, and writes them into the output folder: trunk/, one vMAJOR.MINOR/ for each minor version, and an index.html that links to each. A release is a tag named vMAJOR.MINOR.PATCH, such as v1.2.3.
 
+A version's examples, the Ruby and Markdown files in its examples/ folder, get a separate viewer in the examples/ folder of the version's docs: a page of each file, a search of the examples alone, and a link back to the docs. RDoculous leaves the examples out of the docs' pages and search, and lists each example, a folder under examples/ that holds a README.md, in an Examples section of the docs' sidebar, by its README's first heading, linked to that README's page in the viewer. In a tree of folders, such as examples/apps/todo/, the folder that holds an example is its group, and an example directly in examples/ has none.
+
 It builds the site in a new folder beside the output folder, then puts it in the output folder's place, so a build that fails leaves the output folder as it was. It refuses an output folder that holds files it didn't write.
 
 ### Flags

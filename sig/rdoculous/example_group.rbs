@@ -1,0 +1,32 @@
+module RDoculous
+  # The examples that the docs' Examples section lists under one title, or
+  # under none.
+  class ExampleGroup < Data
+    # The group's name, from which its title comes, or nil for the examples
+    # that no group holds.
+    attr_reader name: String?
+
+    # The group's examples.
+    attr_reader examples: Array[ExampleFolder]
+
+    # The group named +name+ of +examples+.
+    def self.new: (name: String?, examples: Array[ExampleFolder]) -> instance
+
+    # The group named +name+ of +examples+.
+    def initialize: (name: String?, examples: Array[ExampleFolder]) -> void
+
+    # The group's title, as Inflection gives it, or nil without a name.
+    def title: () -> String?
+
+    # The group's examples, each by its title as trimmed, ordered by it.
+    def listed: () -> Array[ListedExample]
+
+    private
+
+    # +example+, listed by its title as trimmed.
+    def listing: (ExampleFolder example) -> ListedExample
+
+    # The trimming of the group's title and the section's.
+    def trim: () -> TitleTrim
+  end
+end

@@ -1,0 +1,13 @@
+<ul class="nav-list">
+<%- section.groups.each do |group| -%>
+<%- if group.title -%>
+<li><details open><summary><%= ERB::Util.h(group.title) %></summary><ul class="link-list">
+<%- end -%>
+<%- group.listed.each do |listed| -%>
+<li><a href="<%= ERB::Util.h(listed.href(prefix)) %>"><%= ERB::Util.h(listed.title) %></a></li>
+<%- end -%>
+<%- if group.title -%>
+</ul></details></li>
+<%- end -%>
+<%- end -%>
+</ul>

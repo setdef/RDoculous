@@ -1,0 +1,62 @@
+module RDoculous
+  # The viewer of a version's examples: a page of each of the version's
+  # example files, in the examples folder of the version's docs, with a
+  # search and a sidebar of its own, and a link back to the docs.
+  class ExampleViewer < Data
+    include Part
+
+    # The folder of the version, and of its docs, that the viewer reads and
+    # is written into.
+    FOLDER: String
+
+    # The viewer of the version labeled +label+, whose files are +files+, by
+    # their paths in the version, and whose pages lead a link to a source
+    # file to a page of +class_pages+.
+    def self.of: (String label, Hash[String, String] files, ClassPages class_pages) -> ExampleViewer
+
+    # The examples among +files+, by their paths in the version, by their
+    # paths from FOLDER.
+    def self.inside: (Hash[String, String] files) -> Hash[String, String]
+
+    # The version's label, such as v1.2.3.
+    attr_reader label: String
+
+    # The contents of each example file, by its path from FOLDER.
+    attr_reader files: Hash[String, String]
+
+    # The classes and modules of the docs, to whose pages a link to a source
+    # file leads.
+    attr_reader class_pages: ClassPages
+
+    # The viewer of the version labeled +label+, of +files+, leading a link
+    # to a source file to a page of +class_pages+.
+    def self.new: (label: String, files: Hash[String, String], class_pages: ClassPages) -> instance
+
+    # The viewer of the version labeled +label+, of +files+, leading a link
+    # to a source file to a page of +class_pages+.
+    def initialize: (label: String, files: Hash[String, String], class_pages: ClassPages) -> void
+
+    # What the title adds after the version's label: examples.
+    def subtitle: () -> String
+
+    # The examples folder of the version's docs, as a list of folders.
+    def folders: () -> Array[String]
+
+    # The README in the examples folder, if there is one.
+    def main_page: () -> MainPage
+
+    # A link back to the docs.
+    def navigation: () -> singleton(BackLink)
+
+    # Whether the version has no example files.
+    def empty?: () -> bool
+
+    # +options+, placed at the examples folder, with links to a source file
+    # leading to the docs' class pages.
+    def place: (RDoc::Options options) -> RDoc::Options
+
+    # The index of +pages+, as the viewer's main page when the examples
+    # folder holds no README.
+    def root_index: (Folder pages) -> Array[FolderIndex]
+  end
+end

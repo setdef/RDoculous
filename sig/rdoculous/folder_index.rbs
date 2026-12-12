@@ -9,20 +9,33 @@ module RDoculous
 
     # The index of each folder in +root+, and of each folder below it, each
     # before the folders in it; an empty array when +root+ has no folder.
-    def self.of: (Folder root) -> Array[FolderIndex]
+    # +base+ names the folders, outermost first, of the version that +root+
+    # is.
+    def self.of: (Folder root, base: Array[String]) -> Array[FolderIndex]
+
+    # The path in the run's pages of the index of +folder+: the path RDoc
+    # gives the page of a file named index in the folder, such as
+    # v1_0/index.html for v1.0, or index.html for the root.
+    def self.path: (Folder folder) -> String
 
     # The folder the index lists.
     attr_reader folder: Folder
 
-    # The index of +folder+.
-    def self.new: (Folder folder) -> instance
+    # The folders, outermost first, of the version that the root of the
+    # folder's tree is, such as ["examples"] for the viewer: empty for the
+    # docs.
+    attr_reader base: Array[String]
 
-    # The index of +folder+.
-    def initialize: (Folder folder) -> void
+    # The index of +folder+, in a tree whose root is the folder of the
+    # version that +base+ names.
+    def self.new: (Folder folder, Array[String] base) -> instance
+                | (folder: Folder, base: Array[String]) -> instance
 
-    # The index's path in the version's docs: the path RDoc gives the page
-    # of a file named index in the folder, in the folder of the folder's
-    # pages, such as examples/v1_0/index.html for examples/v1.0.
+    # The index of +folder+, in a tree whose root is the folder of the
+    # version that +base+ names.
+    def initialize: (folder: Folder, base: Array[String]) -> void
+
+    # The index's path in the run's pages, as FolderIndex.path gives it.
     def path: () -> String
 
     # The folder's path in the version's files, such as examples/cart.

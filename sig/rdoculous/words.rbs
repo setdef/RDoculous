@@ -1,0 +1,48 @@
+module RDoculous
+  # A run of words, such as a title or a phrase in one, which compares with
+  # another whatever their case.
+  class Words < Data
+    # The words of +text+, split at its spaces.
+    def self.of: (String text) -> Words
+
+    # The words, as written.
+    attr_reader list: Array[String]
+
+    # The run of +list+.
+    def self.new: (list: Array[String]) -> instance
+
+    # The run of +list+.
+    def initialize: (list: Array[String]) -> void
+
+    # The run without +phrase+ at its start, then without +phrase+ at its
+    # end, wherever it is there, whatever its case.
+    def without: (Words phrase) -> Words
+
+    # Whether +words+ are these words, whatever their case.
+    def same?: (Array[String] words) -> bool
+
+    # How many words the run has.
+    def size: () -> Integer
+
+    # Whether the run has no words.
+    def empty?: () -> bool
+
+    # The words, with a space between each two.
+    def to_s: () -> String
+
+    # The run without +phrase+ at its start, if it is there.
+    def without_start: (Words phrase) -> Words
+
+    # The run without +phrase+ at its end, if it is there.
+    def without_end: (Words phrase) -> Words
+
+    # The run of the first +count+ words.
+    def first: (Integer count) -> Words
+
+    # Whether +words+ start with this run, whatever their case.
+    def starts?: (Array[String] words) -> bool
+
+    # Whether +words+ end with this run, whatever their case.
+    def ends?: (Array[String] words) -> bool
+  end
+end

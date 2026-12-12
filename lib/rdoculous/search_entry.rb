@@ -22,6 +22,6 @@ module RDoculous
 
     private def label = example? ? name : Page.of(file).plain_title
 
-    private def name = file.full_name
+    private def name = file.store.options.in_version(file.full_name)
   end
 end

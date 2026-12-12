@@ -3,7 +3,7 @@
 module RDoculous
   class Theme
     class Factory < Data.define(:look, :part)
-      def new(store, options) = Theme.new(store, options, look.switcher)
+      def new(store, options) = Theme.new(store, options, look.switcher, part)
 
       def run(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }.store
 

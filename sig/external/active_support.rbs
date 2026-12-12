@@ -1,0 +1,15 @@
+# The part of ActiveSupport that RDoculous calls.
+module ActiveSupport
+  # Changes the form of English words.
+  module Inflector
+    # +word+ as a title's first words: underscores as spaces, and the first
+    # letter in uppercase.
+    def self.humanize: (String word) -> String
+
+    # The plural of +word+'s last word.
+    def self.pluralize: (String word) -> String
+
+    # The singular of +word+'s last word.
+    def self.singularize: (String word) -> String
+  end
+end

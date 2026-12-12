@@ -1,0 +1,92 @@
+module RDoculous
+  # What a part must have for Part to stage its files and title its pages.
+  interface _Staged
+    # The version's label, such as v1.2.3.
+    def label: () -> String
+
+    # What the part's title adds after the version's label, if anything.
+    def subtitle: () -> String?
+
+    # The contents of each file the run reads, by its path from the run's
+    # root.
+    def files: () -> Hash[String, String]
+
+    # Which of the files is the main page.
+    def main_page: () -> MainPage
+
+    # The folders, outermost first, from the root of the version's docs to
+    # where the run writes.
+    def folders: () -> Array[String]
+  end
+
+  # What a section of the sidebar must have for the theme to render it
+  # after the list of pages.
+  interface _Navigation
+    # The id of the section's element.
+    def id: () -> String
+
+    # The section's title.
+    def title: () -> String
+
+    # The section's list, as HTML, on a page whose path to the root of the
+    # version's docs is +prefix+.
+    def html: (Pathname prefix) -> String
+  end
+
+  # What one run of RDoc renders of a version, and where in the version's
+  # docs: its title, its files, its main page, the folders of the version's
+  # docs that the run writes into, and what the sidebar adds after the list
+  # of pages.
+  interface _Part
+    # The title of each page, after the page's name, for the project named
+    # +name+.
+    def title: (String name) -> String
+
+    # The contents of each file the run reads, by its path from the run's
+    # root.
+    def files: () -> Hash[String, String]
+
+    # Which of the files is the main page.
+    def main_page: () -> MainPage
+
+    # The folders, outermost first, that lead from the root of the version's
+    # docs to where the run writes, and from the root of the version to the
+    # run's root, such as ["examples"]: empty for the root.
+    def folders: () -> Array[String]
+
+    # The folder in +root+, the version's folder in the site, that the run
+    # writes into.
+    def into: (Pathname root) -> Pathname
+
+    # +options+, the run's, placed at the folders.
+    def place: (RDoc::Options options) -> RDoc::Options
+
+    # The copy of the files in +folder+, a temporary folder, for RDoc to
+    # read.
+    def stage: (String folder) -> Stage
+
+    # What the sidebar shows after the list of pages, or nil for nothing.
+    def navigation: () -> _Navigation?
+
+    # The index of +pages+, the run's folder of pages, that is the run's
+    # main page when it has none, as an array of it, or an empty array when
+    # the run keeps Aliki's.
+    def root_index: (Folder pages) -> Array[FolderIndex]
+  end
+
+  # What every part of a version does alike.
+  module Part : _Staged
+    # The copy of the part's files in +folder+, a temporary folder, for RDoc
+    # to read.
+    def stage: (String folder) -> Stage
+
+    # The title of each page, after the page's name, for the project named
+    # +name+: the name, the version's label, and the subtitle, if any, such
+    # as Shop v1.2.3 examples.
+    def title: (String name) -> String
+
+    # The folder in +root+, the version's folder in the site, that the
+    # folders lead to.
+    def into: (Pathname root) -> Pathname
+  end
+end

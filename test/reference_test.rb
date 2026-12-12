@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "stringio"
 require_relative "test_helper"
 
 class ReferenceTest < Minitest::Test
@@ -128,6 +129,56 @@ class ReferenceTest < Minitest::Test
     assert_includes File.read(File.join(folder, "doc/guide_md.html")), %(<a href="../Shop/Cart.html">the cart</a> <a href="../Shop/Cart.html">its types</a>)
     assert_path_exists File.join(folder, "Shop/Cart.html")
     refute_path_exists File.join(folder, "sig/shop/cart.rbs")
+  end
+
+  CROSSING = {
+    "README.md" => "# Shop\n\nTry [the cart](examples/cart/app.rb), [its guide](examples/cart/README.md), and [the examples](examples/README.md).\n",
+    "doc/guide.md" => "# Guide\n\nSee [the cart's code](../examples/cart/app.rb#source).\n",
+    "lib/shop/cart.rb" => "module Shop\n  # A cart.\n  class Cart\n  end\nend\n",
+    "examples/README.md" => "# Examples\n\nStart with [the cart](cart/README.md), or go back to [the README](../README.md).\n",
+    "examples/cart/README.md" => "# The cart\n\nRead [the guide](../../doc/guide.md), [the class](../../lib/shop/cart.rb), and [the code](app.rb).\n\n![The cart](../../doc/images/cart.png) ![Its icon](icon.png)\n",
+    "examples/cart/app.rb" => "# Prints the cart. See {the guide}[link:doc/guide_md.html].\nputs Shop::Cart.new\n",
+  }.freeze
+
+  def test_leads_every_link_between_the_docs_and_the_examples_to_a_page_or_file_that_exists = in_folder do |site, _folder|
+    write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
+
+    assert_empty RDoculous::Pages.new(site).broken_links
+  end
+
+  def test_leads_a_link_from_an_example_to_a_source_file_to_its_class_s_page_in_the_docs = in_folder do |site, folder|
+    write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
+
+    assert_includes File.read(File.join(folder, "examples/cart/README_md.html")), '<a href="../../Shop/Cart.html">the class</a>'
+  end
+
+  def test_publishes_the_files_an_example_shows_at_their_paths_in_the_version = in_folder do |site, folder|
+    write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
+
+    assert_equal %w[cart icon], %w[doc/images/cart.png examples/cart/icon.png].map { File.read(File.join(folder, it)) }
+  end
+
+  def test_makes_the_readme_in_examples_the_viewer_s_main_page = in_folder do |site, folder|
+    write(CROSSING, site)
+
+    assert_includes File.read(File.join(folder, "examples/index.html")), "Start with"
+    assert_includes File.read(File.join(folder, "examples/README_md.html")), "Start with"
+  end
+
+  def test_writes_no_viewer_and_no_examples_section_for_a_version_without_examples = in_folder do |site, folder|
+    write({ "README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n" }, site)
+
+    refute_path_exists File.join(folder, "examples")
+    refute_includes File.read(File.join(folder, "doc/guide_md.html")), "examples-section"
+  end
+
+  def test_says_which_example_rdoc_can_t_parse_after_the_docs = in_folder do |site, _folder|
+    err = StringIO.new
+    version = Version.new({ "sig/shop.rbs" => "class Shop\n  def a: (\nend\n", "examples/cart/README.md" => "# Cart\n" }, {}, RDoculous::MainPage::DEFAULT)
+    switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version:, err:).write(site)
+
+    assert_match(%r{\Ardoculous: v1\.2\.3: leaving out sig/shop\.rbs}, err.string)
   end
 
   private def write(files, site, others: {}, style_sheets: [], main_page: nil)

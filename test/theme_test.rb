@@ -57,7 +57,7 @@ class ThemeTest < Minitest::Test
 
   def test_writes_an_index_of_the_examples_that_links_each_folder_s_index = assert_includes read("examples/index.html"), '<li><a href="cart/index.html">cart/</a></li>'
 
-  def test_titles_an_index_by_its_folder_s_path = assert_includes read("examples/cart/index.html"), "<title>examples/cart - Shop v1.2.1</title>"
+  def test_titles_an_index_by_its_folder_s_path = assert_includes read("examples/cart/index.html"), "<title>examples/cart - Shop v1.2.1 examples</title>"
 
   def test_lists_the_pages_of_a_folder_of_examples_on_its_index = assert_includes read("examples/cart/index.html").delete("\n"), '<li><a href="README_md.html">The cart</a></li><li><a href="app_rb.html"><code>app.rb</code></a></li>'
 
@@ -73,12 +73,41 @@ class ThemeTest < Minitest::Test
 
   def test_nests_pages_by_folder = assert_includes read("index.html").delete("\n"), '<li><details><summary><a href="./doc/tour/index.html">tour</a></summary><ul class="link-list"><li><a href="./doc/tour/plain_md.html">plain</a></li>'
 
-  def test_leads_each_folder_s_link_in_the_sidebar_to_a_page_that_exists
-    from = "examples/cart/app_rb.html"
-    links = read(from).scan(/<summary><a href="([^"]+)">/).flatten
-    assert_equal %w[../../doc/index.html ../../doc/tour/index.html ../../examples/index.html ../../examples/cart/index.html], links
+  def test_leads_each_folder_s_link_in_the_sidebar_to_a_page_that_exists = { "doc/tour/start_md.html" => %w[../../doc/index.html ../../doc/tour/index.html], "examples/cart/app_rb.html" => %w[../cart/index.html] }.each do |from, links|
+    assert_equal links, read(from).scan(/<summary><a href="([^"]+)">/).flatten
     links.each { assert_path_exists File.expand_path(it, File.dirname(File.join(@site, "v1.2", from))), it }
   end
+
+  def test_leaves_the_examples_out_of_the_docs_pages_and_search
+    refute_includes read("index.html"), "app_rb.html"
+    refute_path_exists File.join(@site, "v1.2", "examples", "cart", "README.md")
+    assert_empty search.select { it["path"].include?("examples") }
+  end
+
+  def test_lists_each_example_in_the_docs_examples_section_linked_to_its_readme_in_the_viewer
+    section = read("doc/tour/start_md.html")[%r{<div id="examples-section".*?</div>}m].to_s.delete("\n")
+
+    assert_includes section, '<span class="nav-section-title">Examples</span>'
+    assert_includes section, '<ul class="nav-list"><li><a href="../../examples/cart/README_md.html">The cart</a></li></ul>'
+    assert_path_exists File.join(@site, "v1.2", "examples/cart/README_md.html")
+  end
+
+  def test_titles_each_page_of_the_viewer_as_the_examples = assert_includes read("examples/cart/README_md.html"), "<title>README - Shop v1.2.1 examples</title>"
+
+  def test_links_each_page_of_the_viewer_back_to_the_docs = { "examples/cart/app_rb.html" => "../../index.html", "examples/index.html" => "../index.html" }.each do |from, href|
+    assert_includes read(from), %(<a href="#{href}">Back to the docs</a>)
+    assert_path_exists File.expand_path(href, File.dirname(File.join(@site, "v1.2", from)))
+  end
+
+  def test_indexes_the_examples_on_the_viewer_s_main_page_without_a_readme_in_examples = assert_includes read("examples/index.html").delete("\n"), '<h1>examples</h1><ul><li><a href="cart/index.html">cart/</a></li></ul>'
+
+  def test_heads_the_viewer_s_link_back_as_the_docs = assert_match(
+    %r{<div id="docs-section" class="nav-section">.*?<span class="nav-section-title">Docs</span>}m, read("examples/cart/app_rb.html")
+  )
+
+  def test_keeps_the_examples_section_out_of_the_viewer = refute_includes read("examples/cart/app_rb.html"), "examples-section"
+
+  def test_keeps_the_back_link_out_of_the_docs = refute_includes read("doc/guide_md.html"), "docs-section"
 
   def test_leaves_the_main_page_out_of_the_pages = refute_includes read("doc/guide_md.html"), '<li><a href="../index.html">'
 
@@ -94,16 +123,18 @@ class ThemeTest < Minitest::Test
 
   def test_leaves_the_classes_of_an_example_out_of_the_reference = refute_path_exists File.join(@site, "v1.2", "CartApp.html")
 
-  def test_lists_the_examples_by_folder_marking_the_one_being_read = assert_includes read("examples/cart/app_rb.html").delete("\n"),
-    '<li><details open><summary><a href="../../examples/index.html">examples</a></summary><ul class="link-list"><li><details open><summary><a href="../../examples/cart/index.html">cart</a></summary><ul class="link-list">' \
-      '<li><a href="../../examples/cart/README_md.html">The cart</a></li><li><a href="../../examples/cart/app_rb.html" aria-current="page"><code>app.rb</code></a></li>'
+  def test_lists_the_examples_by_folder_in_the_viewer_marking_the_one_being_read = assert_includes read("examples/cart/app_rb.html").delete("\n"),
+    '<li><details open><summary><a href="../cart/index.html">cart</a></summary><ul class="link-list">' \
+      '<li><a href="../cart/README_md.html">The cart</a></li><li><a href="../cart/app_rb.html" aria-current="page"><code>app.rb</code></a></li>'
 
-  def test_finds_each_example_in_the_search = assert_equal(
-    [["examples/cart/README.md", "examples/cart/README.md", "examples/cart/README_md.html"], ["examples/cart/app.rb", "examples/cart/app.rb", "examples/cart/app_rb.html"]],
-    search.select { it["type"] == "example" }.map { it.values_at("name", "full_name", "path") }
+  def test_finds_each_example_in_the_viewer_s_search_by_its_path_in_the_version = assert_equal(
+    [["examples/cart/README.md", "examples/cart/README.md", "cart/README_md.html"], ["examples/cart/app.rb", "examples/cart/app.rb", "cart/app_rb.html"]],
+    search("examples/").select { it["type"] == "example" }.map { it.values_at("name", "full_name", "path") }
   )
 
-  def test_shows_a_snippet_of_each_example_in_the_search = assert_includes search.find { it["path"] == "examples/cart/README_md.html" }["snippet"], "Run app.rb."
+  def test_finds_only_the_examples_in_the_viewer_s_search = assert_equal %w[example], search("examples/").map { it["type"] }.uniq
+
+  def test_shows_a_snippet_of_each_example_in_the_search = assert_includes search("examples/").find { it["path"] == "cart/README_md.html" }["snippet"], "Run app.rb."
 
   def test_finds_each_guide_in_the_search_by_its_title = assert_equal(
     [["The guide", "The guide", "doc/guide_md.html"], ["plain", "plain", "doc/tour/plain_md.html"], ["Using RDoc", "Using RDoc", "doc/tour/rdoc_md.html"], ["Start here", "Start here", "doc/tour/start_md.html"]],
@@ -129,7 +160,7 @@ class ThemeTest < Minitest::Test
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))
 
-  private def search = JSON.parse(read("js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
+  private def search(folder = "") = JSON.parse(read("#{folder}js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
 end
 
 class ThemeOfOneVersionTest < Minitest::Test

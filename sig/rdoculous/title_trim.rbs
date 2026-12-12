@@ -1,0 +1,38 @@
+module RDoculous
+  # The trimming of an example's title in the docs' Examples section: the
+  # words at either end that repeat the title of the example's group, or of
+  # the section, in the singular or the plural and whatever their case, are
+  # left out, unless they are the whole title.
+  class TitleTrim < Data
+    # The title of the docs' Examples section.
+    SECTION: String
+
+    # The trimming of the words that repeat any of +titles+, or SECTION.
+    def self.of: (Array[String] titles) -> TitleTrim
+
+    # The singular and the plural of each of +titles+ and of SECTION.
+    def self.forms: (Array[String] titles) -> Array[String]
+
+    # Each phrase that a title's ends may repeat.
+    attr_reader phrases: Array[Words]
+
+    # The trimming of +phrases+.
+    def self.new: (phrases: Array[Words]) -> instance
+
+    # The trimming of +phrases+.
+    def initialize: (phrases: Array[Words]) -> void
+
+    # +title+ without the phrases at its ends, as many times as one is there,
+    # with its other words as written; +title+ itself when nothing else is
+    # left.
+    def trim: (String title) -> String
+
+    private
+
+    # +words+ without the phrases at their ends, until none is there.
+    def cut: (Words words) -> Words
+
+    # +words+ without each phrase once, at the start and at the end.
+    def cut_once: (Words words) -> Words
+  end
+end

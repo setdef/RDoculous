@@ -18,7 +18,9 @@ module RDoculous
 
     def self.folders(file) = file.full_name.split("/")[0...-1].to_a
 
-    def plain_title = CGI.unescapeHTML(title.gsub(TAG, ""))
+    def self.plain(html) = CGI.unescapeHTML(html.gsub(TAG, ""))
+
+    def plain_title = Page.plain(title)
 
     def main? = path == MAIN
 

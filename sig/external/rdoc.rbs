@@ -287,6 +287,10 @@ module RDoc
     # Renders markup as HTML, with links to the classes, methods, and files it
     # names.
     class ToHtmlCrossref < ToHtml
+      # The scheme, the URL, and the HTML id attribute, if any, of +url+, a
+      # link of RDoc's markup.
+      def parse_url: (String url) -> [String, String, String?]
+
       # The formatter of a page at +from_path+, whose links lead from there,
       # for the text of +context+.
       def initialize: (String from_path, TopLevel context) -> void

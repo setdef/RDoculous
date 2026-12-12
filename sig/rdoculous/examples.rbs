@@ -16,6 +16,10 @@ module RDoculous
     # an example, in Ruby or Markdown.
     def self.include?: (String path) -> bool
 
+    # Each of +files+, the contents of each file by its path in the version,
+    # that isn't an example.
+    def self.outside: (Hash[String, String] files) -> Hash[String, String]
+
     # Whether the file at +path+, relative to the root of the repository, is
     # an example in Ruby.
     def self.ruby?: (String path) -> bool

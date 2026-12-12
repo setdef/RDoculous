@@ -28,10 +28,12 @@ module RDoculous
   # each page by its title, nested by folder, in place of Aliki's, which lists
   # each by its file's name. Each change renders a partial of RDoculous' own
   # through RDoc's partials, in the order Aliki's templates render theirs, so
-  # RDoculous never changes a page that RDoc wrote. Its search finds the
-  # examples and guides too. It renders two kinds of page that RDoc doesn't: the main
+  # RDoculous never changes a page that RDoc wrote. The sidebar shows the
+  # part's navigation after the list of pages. Its search finds the examples
+  # and guides too. It renders two kinds of page that RDoc doesn't: the main
   # page again at the path of its file's page, and an index page of each
-  # folder of examples.
+  # folder of pages. A theme renders one part of a version: its docs, or its
+  # examples' viewer.
   class Theme < RDoc::Generator::Aliki
     # The folder of RDoculous' partials and style sheet.
     FOLDER: String
@@ -45,18 +47,29 @@ module RDoculous
     PARTIALS: Hash[String, Array[String]]
 
     @switcher: Switcher
+    @part: _Part
     @pages: Folder?
 
     # The switcher that each page shows.
     attr_reader switcher: Switcher
 
-    # The theme that renders the docs that +store+ holds, as +options+ say,
-    # with +switcher+ on each page.
-    def initialize: (RDoc::Store store, RDoc::Options options, Switcher switcher) -> void
+    # The theme that renders +part+, whose files +store+ holds, as +options+
+    # say, with +switcher+ on each page.
+    def initialize: (RDoc::Store store, RDoc::Options options, Switcher switcher, _Part part) -> void
+
+    # What the sidebar shows after the list of pages: the docs' Examples
+    # section, if the version has examples, or the viewer's link back to the
+    # docs.
+    def navigation: () -> _Navigation?
+
+    # The path to the root of the version's docs from a page whose path to
+    # the root of the run's pages is +prefix+.
+    def version_root: (Pathname prefix) -> Pathname
 
     # Renders the partial named +file_name+, for the page being rendered, as
     # PARTIALS say: Aliki's header, then the switcher; RDoculous' list of
-    # pages in place of Aliki's; any other partial as Aliki has it.
+    # pages in place of Aliki's, then the part's navigation; any other partial
+    # as Aliki has it.
     def render: (String file_name) -> String
 
     # The sidebar's list of pages, on the page whose path to the root of the
@@ -64,35 +77,39 @@ module RDoculous
     # them.
     def contents: (Pathname prefix, _Linked? current) -> Contents
 
-    # The entries of the site's search: Aliki's, for each class, module,
-    # constant, and method, then one for each example, by its path, such as
-    # examples/cart/app.rb, of the type example, and one for each guide in doc/
-    # and docs/, by its title, of the type guide.
+    # The entries of the part's search: Aliki's, for each class, module,
+    # constant, and method, then one for each example, by its path in the
+    # version, such as examples/cart/app.rb, of the type example, and one for
+    # each guide in doc/ and docs/, by its title, of the type guide.
     def build_search_index: () -> Array[Hash[Symbol, String]]
 
     # Renders the page of each file, as Aliki does, then two kinds of page
     # that RDoc doesn't render by itself: the main page again at the path of
-    # its file's page, such as README_md.html, and an index page of the
-    # examples' folder and of each folder below it.
+    # its file's page, such as README_md.html, and an index page of each
+    # folder of pages, and of the root when the part's root_index says so.
     def generate_file_files: () -> void
 
     private
 
-    # The folder that holds each page of the docs but the main page, made
+    # The folder that holds each page of the part but the main page, made
     # once, in the order RDoc sorts the files, which is by path.
     def pages: () -> Folder
 
     # The pages that RDoc doesn't render by itself: the main page's copy,
-    # then each index of a folder of examples.
+    # the root's index, if the part has one, then each index of a folder.
     def added_pages: () -> Array[MainPageCopy | FolderIndex]
+
+    # The index pages: the root's, if the part has one, then each folder's.
+    def indexes: () -> Array[FolderIndex]
+
+    # The index of the root as the main page, when the run has no main page
+    # and the part gives one, as an array of it, or an empty array.
+    def root_index: () -> Array[FolderIndex]
 
     # A page of each Markdown and RDoc file and each example RDoc parsed.
     def text_pages: () -> Array[Page]
 
     # The Markdown and RDoc files and the examples RDoc parsed.
     def text_files: () -> Array[RDoc::TopLevel]
-
-    # The examples RDoc parsed, Markdown and Ruby.
-    def examples: () -> Array[RDoc::TopLevel]
   end
 end

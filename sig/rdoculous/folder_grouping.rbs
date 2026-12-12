@@ -1,0 +1,16 @@
+module RDoculous
+  # The groups of examples without a setting: each folder that holds an
+  # example is a group, named for the folder, and the examples directly in
+  # examples/ have none.
+  module FolderGrouping
+    # The group of an example directly in examples/.
+    TOP: String
+
+    # The groups of +examples+, in the order of their folders' paths, then
+    # the examples directly in examples/.
+    def self.groups: (Array[ExampleFolder] examples) -> Array[ExampleGroup]
+
+    # The group of +examples+ in +folder+, a path from examples/.
+    def self.group: (String folder, Array[ExampleFolder] examples) -> ExampleGroup
+  end
+end

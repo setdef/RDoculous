@@ -18,7 +18,7 @@ module RDoculous
 
     def href(page) = link(page.path)
 
-    def index_href(folder) = link(FolderIndex.new(folder).path)
+    def index_href(folder) = link(FolderIndex.path(folder))
 
     def current?(page) = page.path == @current
 

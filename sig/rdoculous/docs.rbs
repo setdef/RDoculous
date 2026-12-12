@@ -1,34 +1,14 @@
 module RDoculous
-  # What one run of RDoc renders of a version, and where in the version's
-  # docs: its title, its files, its main page, and the folder of the
-  # version's docs that the run writes into.
-  interface _Part
-    # The title of each page, after the page's name, for the project named
-    # +name+.
-    def title: (String name) -> String
-
-    # The contents of each file the run reads, by its path from the run's
-    # root.
-    def files: () -> Hash[String, String]
-
-    # Which of the files is the main page.
-    def main_page: () -> MainPage
-
-    # The folder in +root+, the version's folder in the site, that the run
-    # writes into.
-    def into: (Pathname root) -> Pathname
-
-    # +options+, the run's, placed where its root is in the version.
-    def place: (RDoc::Options options) -> RDoc::Options
-
-    # The copy of the files in +folder+, a temporary folder, for RDoc to
-    # read.
-    def stage: (String folder) -> Stage
-  end
-
   # The docs of a version: its guides, its reference, and its README, at the
-  # root of the version's docs.
+  # root of the version's docs, without its examples, which have a viewer of
+  # their own. Their sidebar lists the examples in a section of its own.
   class Docs < Data
+    include Part
+
+    # The docs of +version+, built from +files+, the version's, but its
+    # examples, with a section that lists the examples, if it has any.
+    def self.of: (_Version version, Hash[String, String] files) -> Docs
+
     # The version's label, such as v1.2.3.
     attr_reader label: String
 
@@ -39,27 +19,28 @@ module RDoculous
     # Which of the files is the main page.
     attr_reader main_page: MainPage
 
-    # The docs of the version labeled +label+, built from +files+, whose
-    # main page +main_page+ names.
-    def self.new: (label: String, files: Hash[String, String], main_page: MainPage) -> instance
+    # The section of the sidebar that lists the version's examples, or nil
+    # when the version has none.
+    attr_reader navigation: ExamplesSection?
 
     # The docs of the version labeled +label+, built from +files+, whose
-    # main page +main_page+ names.
-    def initialize: (label: String, files: Hash[String, String], main_page: MainPage) -> void
+    # main page +main_page+ names, with +navigation+ in the sidebar.
+    def self.new: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?) -> instance
 
-    # The title of each page, after the page's name, for the project named
-    # +name+, such as Shop v1.2.3.
-    def title: (String name) -> String
+    # The docs of the version labeled +label+, built from +files+, whose
+    # main page +main_page+ names, with +navigation+ in the sidebar.
+    def initialize: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?) -> void
 
-    # +root+, the version's folder in the site: the docs are written at its
-    # root.
-    def into: (Pathname root) -> Pathname
+    # Nothing: the docs' title is the project's name and the version's label.
+    def subtitle: () -> nil
+
+    # None: the docs are at the root of the version's docs.
+    def folders: () -> Array[String]
 
     # +options+ as they are: a run that nothing places is at the root.
     def place: (RDoc::Options options) -> RDoc::Options
 
-    # The copy of the files in +folder+, a temporary folder, for RDoc to
-    # read.
-    def stage: (String folder) -> Stage
+    # An empty array: without a README, the docs keep Aliki's main page.
+    def root_index: (Folder _pages) -> Array[FolderIndex]
   end
 end

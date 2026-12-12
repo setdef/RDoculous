@@ -12,15 +12,25 @@ module RDoculous
     # out.
     def initialize: (look: Theme::Look, version: _Version, ?err: IO) -> void
 
-    # Writes the docs into the version's folder in +site+, with the project's
-    # name and the version's label on each page, and RDoculous' theme, and
-    # the version's files that the pages show or link to, at their paths.
-    def write: (String site) -> void
+    # Writes the docs into the version's folder in +site+, and the viewer of
+    # its examples into the examples folder there, with the project's name
+    # and the version's label on each page, and RDoculous' theme, and the
+    # version's files that the pages show or link to, at their paths.
+    def write: (String site) -> Array[RDoc::Store]
 
     private
 
-    # The version's docs.
-    def docs: () -> Docs
+    # The store of each run that writes the version's docs into +site+: the
+    # docs', then the viewer's, if the version has examples.
+    def stores: (String site) -> Array[RDoc::Store]
+
+    # The viewer of the examples among +files+, with links to the class
+    # pages of +docs+, the docs' store.
+    def viewer: (Hash[String, String] files, RDoc::Store docs) -> ExampleViewer
+
+    # +viewer+ rendered into +site+, as an array of its store, or an empty
+    # array when the version has no example.
+    def examples: (ExampleViewer viewer, String site) -> Array[RDoc::Store]
 
     # Runs RDoc, with RDoculous' theme, on the files of +part+, which it first
     # writes into a temporary folder, and writes the pages into the part's
@@ -35,14 +45,23 @@ module RDoculous
     # folder +into+.
     def document: (_Part part, Stage stage, String into) -> RDoc::Store
 
+    # Says what +store+ left out, then copies the files its pages show or
+    # link to into the version's folder in +site+.
+    def publish: (RDoc::Store store, String site) -> Array[String]
+
+    # Copies each file that the pages in +store+ show or link to from the
+    # version into the version's folder in +site+, at its path in the
+    # version, but a file whose path RDoc already wrote, such as the main
+    # page's index.html.
+    def copy: (RDoc::Store store, String site) -> Array[String]
+
+    # The contents of each file of the version that the pages in +store+
+    # show or link to, by its path in the version.
+    def linked: (RDoc::Store store) -> Hash[String, String]
+
     # Says on the error stream, for each file that +store+ left out (its path
     # in the version, and why RDoc couldn't parse it), that the version's
     # docs leave it out.
     def report: (RDoc::Store store) -> Hash[String, String]
-
-    # Copies each file that the pages in +store+ show or link to from the
-    # version into the folder +into+, but a file whose path RDoc already
-    # wrote, such as the main page's index.html.
-    def publish: (RDoc::Store store, String into) -> Array[String]
   end
 end
