@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The site's front page, `index.html`, has the style of the site's other pages: it links Aliki's style sheet, RDoculous's, and a project's `style-sheet`, from the folder of the latest release, or of `trunk/` when there is no release. Its `<body>` has the class `rdoculous-front-page`, so a project's style sheet can single the page out with a selector such as `body.rdoculous-front-page`.
+
 ## [0.1.5] - 2026-12-12
 
 ### Added

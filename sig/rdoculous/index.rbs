@@ -5,14 +5,32 @@ module RDoculous
     # The page's template.
     TEMPLATE: ERB
 
+    # The path of Aliki's style sheet in each version's folder.
+    ALIKI_STYLE_SHEET: String
+
     @name: String
     @switcher: Switcher
+    @style_sheets: Array[String]
 
     # The index page of the site of the project named +name+, which lists
-    # the versions that +switcher+ does.
-    def initialize: (name: String, switcher: Switcher) -> void
+    # the versions that +switcher+ does and links the style sheets that a
+    # page of the latest release links, or of trunk when there is no
+    # release: Aliki's, RDoculous', and the files at +style_sheets+, in that
+    # order.
+    def initialize: (name: String, switcher: Switcher, style_sheets: Array[String]) -> void
 
     # Writes the page into the folder +site+, as index.html.
     def write: (String site) -> void
+
+    private
+
+    # The path of each style sheet from the site's root.
+    def style_sheets: () -> Array[String]
+
+    # The path of each style sheet in a version's folder.
+    def names: () -> Array[String]
+
+    # The folder of the version whose style sheets the page links.
+    def folder: () -> String
   end
 end

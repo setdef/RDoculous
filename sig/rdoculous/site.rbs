@@ -27,6 +27,9 @@ module RDoculous
     # their links if the project opts in.
     def write: (String folder) -> void
 
+    # The index page, which lists the versions that +switcher+ does.
+    def index: (Switcher switcher) -> Index
+
     # Checks the links of the site in +folder+ when the project opts in.
     # Raises Error when a link leads nowhere.
     def check: (String folder) -> void

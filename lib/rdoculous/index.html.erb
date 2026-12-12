@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= ERB::Util.h(name) %> documentation</title>
+<%- style_sheets.each do |style_sheet| -%>
+<link href="<%= ERB::Util.h(style_sheet) %>" rel="stylesheet">
+<%- end -%>
 </head>
-<body>
+<body class="rdoculous-front-page">
 <main>
 <h1><%= ERB::Util.h(name) %> documentation</h1>
 <ul>

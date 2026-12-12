@@ -42,6 +42,23 @@ class SiteTest < Minitest::Test
     assert_includes read("#{folder}/doc/guide_md.html"), "<summary>#{name}</summary>"
   end
 
+  def test_links_the_style_sheets_of_the_latest_release_s_pages_from_its_index_in_the_same_order = begin
+    page = read("v1.2/doc/guide_md.html")
+
+    assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css], stylesheets(read("index.html"))
+    assert_equal stylesheets(page), stylesheets(read("index.html")).map { it.delete_prefix("v1.2/") }
+    stylesheets(read("index.html")).each { assert_path_exists File.join(output, it) }
+  end
+
+  def test_links_the_style_sheets_of_trunk_from_its_index_when_there_is_no_release = in_folder do |public|
+    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" }), Version.new("v0.1.0-rc.1", "v0.1", {})]
+    output, = SiteTest.build_into(public, project: Project.new("Cart", versions))
+
+    assert_equal %w[trunk/css/rdoc.css trunk/rdoculous.css], stylesheets(File.read(File.join(output, "index.html")))
+  end
+
+  def test_marks_the_body_of_its_index_so_that_a_style_sheet_can_single_it_out = assert_includes read("index.html"), '<body class="rdoculous-front-page">'
+
   def test_names_the_project_on_its_index = assert_includes read("index.html"), "<title>#{project_name} documentation</title>"
 
   def test_names_the_project_and_the_version_on_every_page = { "trunk" => "trunk", "v1.2" => "v1.2.1", "v1.1" => "v1.1.0" }.each do |folder, label|
@@ -160,6 +177,7 @@ class SiteTest < Minitest::Test
       assert_equal "body { color: red; }\n", File.read(File.join(public, folder, "custom.css"))
       assert_match(/rdoculous\.css.*custom\.css/m, File.read(File.join(public, folder, "index.html")))
     end
+    assert_equal %w[v1.0/css/rdoc.css v1.0/rdoculous.css v1.0/custom.css], stylesheets(File.read(File.join(public, "index.html")))
   ensure
     repository&.delete
   end
@@ -200,6 +218,8 @@ class SiteTest < Minitest::Test
   private def output = @output ||= SiteTest.build_into(File.join(@parent = Dir.mktmpdir("rdoculous-site-test-"), "public")).first
 
   private def project_name = File.basename(Shop.repository.root)
+
+  private def stylesheets(html) = html.scan(%r{<link\s+href="(?:\.\.?/)*([^"?]+\.css)}).flatten
 
   private def read(path) = File.read(File.join(output, path))
 end

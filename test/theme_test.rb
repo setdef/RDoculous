@@ -117,6 +117,8 @@ class ThemeTest < Minitest::Test
 
   def test_writes_rdoculous_s_stylesheet = assert_equal File.read(RDoculous::Theme::STYLESHEET), read("rdoculous.css")
 
+  def test_lays_out_the_front_page_without_aliki_s_grid = assert_match(/body\.rdoculous-front-page\s*\{\s*display:\s*block;/, read("rdoculous.css"))
+
   # rdoculous.css repeats Aliki's header height for the phone layout, which
   # adds a row under it, so a move of Aliki's height has to reach the repeat.
   def test_repeats_aliki_s_header_height_in_the_phone_layout

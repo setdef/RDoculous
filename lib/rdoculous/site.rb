@@ -16,9 +16,11 @@ module RDoculous
     private def write(folder)
       switcher = Switcher.of(@project)
       write_versions(folder, switcher)
-      Index.new(name: @project.name, switcher:).write(folder)
+      index(switcher).write(folder)
       check(folder)
     end
+
+    private def index(switcher) = Index.new(name: @project.name, switcher:, style_sheets: @project.style_sheets)
 
     private def check(folder) = (Pages.new(folder).check_links if @project.check_links?)
 

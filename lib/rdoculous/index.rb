@@ -4,11 +4,20 @@ module RDoculous
   class Index
     TEMPLATE = Template.read("index.html.erb")
 
-    def initialize(name:, switcher:)
+    ALIKI_STYLE_SHEET = "css/rdoc.css"
+
+    def initialize(name:, switcher:, style_sheets:)
       @name = name
       @switcher = switcher
+      @style_sheets = style_sheets
     end
 
-    def write(site) = File.write(File.join(site, "index.html"), TEMPLATE.result_with_hash(name: @name, switcher: @switcher))
+    def write(site) = File.write(File.join(site, "index.html"), TEMPLATE.result_with_hash(name: @name, switcher: @switcher, style_sheets:))
+
+    private def style_sheets = names.map { File.join(folder, it) }
+
+    private def names = [ALIKI_STYLE_SHEET, *[Theme::STYLESHEET, *@style_sheets].map { File.basename(it) }]
+
+    private def folder = (@switcher.latest || @switcher.versions.first).folder
   end
 end
