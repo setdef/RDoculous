@@ -19,6 +19,13 @@ class SchemaTest < Minitest::Test
 
   def test_counts_arguments_in_the_plural = assert_equal ["1: pair takes at least 2 arguments", "2: pair takes at most 2 arguments"], faults(%(pair a\npair a b c\n), schema: PAIR)
 
+  def test_gives_the_least_and_the_most_a_value_takes_when_they_differ = assert_equal ["1: range takes at least 1 argument", "2: range takes at most 3 arguments"], faults(%(range\nrange a b c d\n), schema: RANGE)
+
+  def test_lists_faults_in_the_order_of_their_lines_when_a_setting_comes_again_after_another = assert_equal(
+    ["1: RDoculous has no setting named a", "2: RDoculous has no setting named b", "3: RDoculous has no setting named a"],
+    faults(%(a\nb\na\n))
+  )
+
   def test_finds_a_property = assert_equal ["1: name can't have a property"], faults(%(name a lang=en\n))
 
   def test_finds_child_nodes = assert_equal ["2: name can't have child nodes"], faults(%(// A comment\nname a {\n  more b\n}\n))
@@ -46,6 +53,19 @@ class SchemaTest < Minitest::Test
             value {
                 min 2
                 max 2
+                type string
+            }
+        }
+    }
+  KDL
+
+  RANGE = RDoculous::Schema.parse(<<~KDL)
+    document {
+        node range {
+            max 2
+            value {
+                min 1
+                max 3
                 type string
             }
         }
