@@ -42,6 +42,8 @@ class MarkdownImageTest < Minitest::Test
 
   def test_keeps_the_colons_of_the_image_s_url = assert_equal "{rdoc-image:https://example.com/chart.png:A chart}", markup("rdoc-image:https://example.com/chart.png:A chart")
 
+  def test_unbraces_every_braced_image_in_a_text = assert_equal "rdoc-image:a.png:A b and rdoc-image:c.png:C d", RDoculous::MarkdownImage.unbrace("{rdoc-image:a.png:A b} and {rdoc-image:c.png:C d}")
+
   def test_leaves_an_alt_text_with_a_brace_unbraced = assert_equal "rdoc-image:chart.png:a \\{b\\} c", markup("rdoc-image:chart.png:a {b} c")
 
   def test_gives_a_heading_s_text_without_the_braces = assert_equal "A logo Shop", RDoc::Markdown.parse("# ![A logo](logo.png) Shop\n").table_of_contents.first.plain_html
