@@ -7,9 +7,6 @@ module RDoculous
       # IndexError when it lacks either.
       def self.of: (Rule rule) -> Count
 
-      # A count of at most +max+.
-      def self.at_most: (Integer max) -> Count
-
       # The fewest allowed.
       attr_reader min: Integer
 

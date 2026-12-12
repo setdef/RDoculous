@@ -1,12 +1,13 @@
 module RDoculous
   # A KDL Schema 1.0.0 of a settings file, which finds each part of a
-  # settings file that doesn't match it. It reads only the rules
-  # rdoculous.schema.kdl gives: each top-level node's name, its +max+, and
-  # its +value+, with the value's +min+, +max+, and +type+ of +string+ or
-  # +boolean+. It takes a node that the schema doesn't name, a property, and
-  # a child node as faults, as KDL Schema does when the schema allows none.
+  # settings file that doesn't match it. It reads only the rules it needs:
+  # each node node's name, its +max+, its +value+, with the value's +min+,
+  # +max+, and +type+ of +string+ or +boolean+, its +prop+ nodes, each with a
+  # key and a +type+, and its +children+, whose node nodes it reads the same
+  # way. It takes a node, a property, an argument, or a child node that the
+  # schema doesn't give as a fault, as KDL Schema does.
   class Schema
-    @nodes: Hash[String, Node]
+    @settings: Children
 
     # rdoculous.schema.kdl, the schema of a project's settings file, which
     # each release of RDoculous publishes.
@@ -26,10 +27,5 @@ module RDoculous
     # Each fault of +document+, a settings file, in the order of its place in
     # the file: empty when +document+ matches the schema.
     def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
-
-    private
-
-    # The rule for the settings named +name+.
-    def rule: (String name) -> (Node | Unnamed)
   end
 end

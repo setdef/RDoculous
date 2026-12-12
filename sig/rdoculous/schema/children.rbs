@@ -1,0 +1,33 @@
+module RDoculous
+  class Schema
+    # The rules of a Schema for the nodes in one block: the top of a
+    # settings file, or a setting's child nodes. KDL Schema gives the first
+    # in its document node and the second in a children node.
+    class Children
+      @nodes: Hash[String, Node]
+      @owner: String
+
+      # The rules that +rule+, the children node of the node node of the
+      # setting named +owner+, gives, or the rule that allows no child node
+      # when +rule+ is nil.
+      def self.of: (Rule? rule, owner: String) -> (Children | Childless)
+
+      # The rules of the node nodes in +rule+, a document or children node,
+      # for the block of +owner+, which the fault of a node the rules don't
+      # name gives as the one that has no such setting: RDoculous at the
+      # top, or the name of the setting whose child nodes they are.
+      def initialize: (Rule rule, owner: String) -> void
+
+      # Each fault of +settings+, the nodes of the block grouped by name.
+      def faults: (Hash[String, Array[Setting]] settings) -> Array[Fault]
+
+      # Each fault of the child nodes of +setting+.
+      def faults_in: (Setting setting) -> Array[Fault]
+
+      private
+
+      # The rule for the nodes named +name+.
+      def rule: (String name) -> (Node | Unnamed)
+    end
+  end
+end

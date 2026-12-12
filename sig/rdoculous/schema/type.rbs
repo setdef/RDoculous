@@ -1,7 +1,7 @@
 module RDoculous
   class Schema
-    # The type a Schema allows a setting's arguments to be: KDL Schema's
-    # type, string or boolean.
+    # The type a Schema allows a setting's arguments, or a property's value,
+    # to be: KDL Schema's type, string or boolean.
     class Type < Data
       # The method of Ferro::Kdl::KdlValue that tells whether a value is of a
       # type, by the type's name in KDL Schema.
@@ -10,22 +10,27 @@ module RDoculous
       # The type's name in KDL Schema, such as boolean.
       attr_reader name: String
 
+      # The value of +entry+ as the file writes it, such as "yes" in quotes,
+      # without a property's key.
+      def self.written: (Ferro::Kdl::KdlEntry entry) -> String
+
       # The type named +name+.
       def self.new: (name: String) -> instance
 
       # The type named +name+.
       def initialize: (name: String) -> void
 
-      # A fault at each argument of +setting+ that isn't of the type.
-      def faults: (Setting setting) -> Array[Fault]
+      # A fault at each of +entries+, the arguments of the setting named
+      # +owner+ or the property with that key, that isn't of the type.
+      def faults: (String owner, Array[Ferro::Kdl::KdlEntry] entries) -> Array[Fault]
 
       private
 
-      # The fault of +argument+ of +setting+, which isn't of the type.
-      def fault: (Setting setting, Ferro::Kdl::KdlEntry argument) -> Fault
+      # The fault of +entry+, of +owner+, which isn't of the type.
+      def fault: (String owner, Ferro::Kdl::KdlEntry entry) -> Fault
 
-      # Whether +argument+ is of the type.
-      def fits?: (Ferro::Kdl::KdlEntry argument) -> bool
+      # Whether +entry+ is of the type.
+      def fits?: (Ferro::Kdl::KdlEntry entry) -> bool
     end
   end
 end

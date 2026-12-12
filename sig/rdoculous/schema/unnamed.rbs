@@ -6,12 +6,16 @@ module RDoculous
       # The name the schema doesn't give.
       attr_reader name: String
 
-      # The rule for the settings named +name+.
-      def self.new: (String name) -> instance
-                  | (name: String) -> instance
+      # What has no setting of the name: RDoculous, at the top of the file, or
+      # the setting whose child node it is.
+      attr_reader owner: String
 
-      # The rule for the settings named +name+.
-      def initialize: (name: String) -> void
+      # The rule for the settings named +name+ in the block of +owner+.
+      def self.new: (String name, String owner) -> instance
+                  | (name: String, owner: String) -> instance
+
+      # The rule for the settings named +name+ in the block of +owner+.
+      def initialize: (name: String, owner: String) -> void
 
       # A fault for each of +settings+.
       def faults: (Array[Setting] settings) -> Array[Fault]

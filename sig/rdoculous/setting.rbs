@@ -22,10 +22,14 @@ module RDoculous
     # The text of the node's first argument, which must be a string.
     def string: () -> String
 
-    # The node's properties, its entries with a name.
-    def properties: () -> Array[Ferro::Kdl::KdlEntry]
+    # The node's properties, its entries with a name, each with its key.
+    def properties: () -> Array[[String, Ferro::Kdl::KdlEntry]]
 
     # Whether the node has child nodes.
     def children?: () -> bool
+
+    # The node's child nodes, as settings grouped by their names, in the
+    # order of their first appearance: empty when it has none.
+    def children: () -> Hash[String, Array[Setting]]
   end
 end

@@ -5,12 +5,14 @@ module RDoculous
     class Value
       def self.arguments(number) = "#{number} argument#{'s' unless number == 1}"
 
+      def self.of(rule, name:) = rule ? new(rule) : Valueless.new(name)
+
       def initialize(rule)
         @count = Count.of(rule)
         @type = Type.new(name: rule.word("type"))
       end
 
-      def faults(setting) = [*too_few(setting), *too_many(setting), *@type.faults(setting)]
+      def faults(setting) = [*too_few(setting), *too_many(setting), *@type.faults(setting.name, setting.arguments)]
 
       private def too_few(setting) = [Fault.at(setting, fewest(setting))].select { @count.short?(setting.arguments) }
 

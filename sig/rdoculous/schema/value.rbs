@@ -9,6 +9,11 @@ module RDoculous
       # +number+ arguments, in words, such as "2 arguments".
       def self.arguments: (Integer number) -> String
 
+      # The rule that +rule+, the value node of the node node of the setting
+      # named +name+, gives, or the rule that allows no argument when +rule+
+      # is nil.
+      def self.of: (Rule? rule, name: String) -> (Value | Valueless)
+
       # The rule that +rule+, a value node of a KDL Schema, gives. Raises
       # IndexError when it lacks a +min+, a +max+, or a +type+.
       def initialize: (Rule rule) -> void
