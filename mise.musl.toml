@@ -22,5 +22,8 @@ platforms.linux-arm64 = { url = "https://github.com/setdef/Fledge/releases/downl
 
 [env]
 # Rust links the C library statically on musl unless told not to, and then
-# can't build the shared library that ferro-kdl and ferro-usage_lib load.
-RUSTFLAGS = "-C target-feature=-crt-static"
+# can't build the shared library that ferro-kdl and ferro-usage_lib load. With
+# it dynamic, Rust links libgcc_s for unwinding, which a stock Alpine lacks and
+# Fledge refuses to ship an app that needs, so the linker finds
+# .config/musl/libgcc_s.so first, which links GCC's static unwinder instead.
+RUSTFLAGS = "-C target-feature=-crt-static -L native={{ config_root }}/.config/musl"

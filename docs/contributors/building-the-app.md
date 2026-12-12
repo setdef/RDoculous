@@ -20,11 +20,22 @@ $ bin/setup
 
 ## The Ruby on musl
 
-mise has no precompiled Ruby for musl, and would compile one from source, which would be a Ruby the app doesn't ship with. So on musl, `mise.musl.toml` installs the Ruby of the Fledge runtime that the app ships with, from the release of the Fledge that `build/Gemfile.lock` locks, by the SHA-256 that release's `SHA256SUMS` lists, and turns off mise's Ruby. The tests and the gate then run on the Ruby that the app ships with.
+mise has no precompiled Ruby for musl, and would compile one from source, which would be a Ruby the app doesn't ship with. So on musl, `mise.musl.toml` installs the Ruby of the Fledge runtime that the app ships with, from the release of the Fledge that `build/Gemfile.lock` locks, by the SHA-256 that release's `SHA256SUMS` lists, and turns off mise's Ruby. The tests, the gate, and the build then run on the Ruby that the app ships with.
 
 mise reads `mise.musl.toml` only when `MISE_ENV` lists `musl`, because nothing in the project can choose it for you: mise 2026.12.2 hangs on a project's `.miserc.toml` that asks for the C library with `libc()`. `bin/setup` stops on musl when `MISE_ENV` lacks it, since mise would otherwise start compiling a Ruby.
 
 The packages in `.config/alpine-packages` need root to install, and `bin/setup` installs nothing as root on any system, so they're a list that a person or CI installs. The list includes Alpine's libclang, because PyPI's libclang has a wheel for musl on x86_64 only, and the wheel that `mise.toml` installs on Linux is built for glibc.
+
+## The gems' unwinder on musl
+
+Rust can't build the shared library that ferro-kdl and ferro-usage_lib compile to while it links musl statically, its default there, so `mise.musl.toml` has it link musl dynamically. The gems then need GCC's shared `libgcc_s.so.1`, which a stock Alpine lacks, and Fledge refuses to ship a gem that needs it: musl Linux provides only musl and zlib to an app (setdef/Fledge, `lib/fledge/linkage.rb`, `SYSTEM_LIBRARIES`).
+
+So `mise.musl.toml` puts `.config/musl` first in the linker's search path, and its `libgcc_s.so` is a GNU ld linker script that links GCC's static unwinder, `libgcc_eh.a`, in its place, and the static `libgcc.a` after it, whose atomic helpers the unwinder calls on aarch64. Each gem carries its unwinder, and the app needs nothing on Alpine but git.
+
+Two other ways lost:
+
+- **Listing `libgcc_s.so.1` in `fledge.kdl`'s `linux { system-libraries }`** would make every user on Alpine install libgcc, and Fledge refuses that list on glibc Linux, where every distribution has `libgcc_s.so.1` and nothing needs it from the list. Fledge, at the commit in `build/Gemfile`, has no list for musl alone.
+- **`-C link-arg=-static-libgcc`** left the gems needing `libgcc_s.so.1`.
 
 ## What ships
 

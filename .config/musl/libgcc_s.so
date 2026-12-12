@@ -1,0 +1,8 @@
+/* A GNU ld linker script in place of GCC's shared libgcc_s, for Rust on musl,
+   which mise.musl.toml points the linker at. A gem that Rust links with the
+   C library dynamically needs libgcc_s.so.1, which a stock Alpine lacks, so
+   this links GCC's static unwinder into each gem instead, with the static
+   libgcc after it: on aarch64 the unwinder calls libgcc's atomic helpers,
+   and Rust links with -nodefaultlibs, which leaves libgcc out.
+   docs/contributors/building-the-app.md says why. */
+INPUT(-lgcc_eh -lgcc)

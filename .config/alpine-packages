@@ -19,6 +19,9 @@ git~2.56.1
 # extensions, and the kernel's headers, which build-base leaves out.
 build-base~0.5
 linux-headers~7.2.1
+# GNU tar, which Fledge writes the app's archive with: BusyBox's tar lacks
+# its options.
+tar~1.35
 # The libclang, and clang's headers with it, that bindgen loads when rb-sys
 # compiles ferro-kdl and ferro-usage_lib.
 clang23-libclang~23.1.6
