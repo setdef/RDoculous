@@ -1,0 +1,28 @@
+module RDoculous
+  class GitHubMarkdown
+    # The filter that writes ./ before a relative URL that names a file
+    # beside the page, such as chart.png, which selma 0.5.4 would otherwise
+    # remove from the page as a URL whose scheme it doesn't allow, though
+    # GitHub keeps it. It runs before the sanitizer.
+    class RelativeUrls < HTMLPipeline::NodeFilter
+      @attributes: Hash[String, Array[String]]
+
+      # A URL with neither a scheme, a slash, a fragment, nor a leading
+      # query.
+      BARE: Regexp
+
+      # The filter of the attributes whose URLs +protocols+, by element and
+      # attribute, as html-pipeline's allowlist gives them, checks.
+      def initialize: (?Hash[String, Hash[String, untyped]] protocols) -> void
+
+      # Every element with one of those attributes.
+      def selector: () -> Selma::Selector
+
+      # Writes ./ before each such URL of +element+ that BARE matches.
+      def handle_element: (Selma::HTML::Element element) -> void
+
+      # Writes ./ before +element+'s attribute +name+ when BARE matches it.
+      def self.lead: (Selma::HTML::Element element, String name) -> String?
+    end
+  end
+end

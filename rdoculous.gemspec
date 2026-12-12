@@ -33,6 +33,10 @@ Gem::Specification.new do |spec|
   # Renders each Markdown file of a version with comrak, the GitHub Flavored
   # Markdown converter that turns on GitHub's documented extensions.
   spec.add_dependency "commonmarker", "~> 3.0"
+  # Cleans each Markdown page of the HTML that GitHub strips: html-pipeline
+  # gives the allowlist, and selma, a wrapper of lol-html, applies it.
+  spec.add_dependency "html-pipeline", "~> 3.2"
+  spec.add_dependency "selma", "~> 0.5"
   # Humanizes, pluralizes, and singularizes the titles of the groups in the
   # docs' Examples section. RDoculous requires its inflector alone.
   spec.add_dependency "activesupport", "~> 8.1"

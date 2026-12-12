@@ -1,0 +1,62 @@
+# The part of html-pipeline that RDoculous calls: a pipeline of filters
+# over HTML, which sanitizes it with selma.
+class HTMLPipeline
+  # A pipeline that sanitizes HTML by +sanitization_config+, or not at all
+  # when it's nil, and runs
+  # +node_filters+ on each element they select, in one pass.
+  def initialize: (sanitization_config: Hash[Symbol, untyped]?, ?node_filters: Array[NodeFilter]) -> void
+
+  # The result of the pipeline on +text+; its :output is the HTML.
+  def call: (String text) -> Hash[Symbol, untyped]
+
+  # The filter that sanitizes HTML.
+  class SanitizationFilter
+    # html-pipeline's allowlist: :elements, :attributes by element (and
+    # :all), and :protocols by element and attribute.
+    DEFAULT_CONFIG: Hash[Symbol, untyped]
+  end
+
+  # A filter that rewrites each element its selector matches.
+  class NodeFilter
+    # A filter, with no context.
+    def initialize: () -> void
+  end
+end
+
+# The part of selma, a wrapper of lol-html, that RDoculous calls.
+module Selma
+  # Which elements a filter rewrites.
+  class Selector
+    # The selector of each element that the CSS selector +match_element+
+    # matches.
+    def initialize: (match_element: String) -> void
+  end
+
+  # Cleans HTML by an allowlist.
+  class Sanitizer
+    # Builds sanitizer configurations.
+    module Config
+      # +config+ with +other_config+ merged into it, a hash at a time; an
+      # array in +other_config+ takes the place of one in +config+.
+      def self.merge: (Hash[Symbol, untyped] config, ?Hash[Symbol, untyped] other_config) -> Hash[Symbol, untyped]
+    end
+  end
+
+  # HTML as selma rewrites it.
+  module HTML
+    # An element that a filter rewrites.
+    class Element
+      # The element's name, in lowercase.
+      def tag_name: () -> String
+
+      # The value of the attribute +name+, or nil when it has none.
+      def []: (String name) -> String?
+
+      # Sets the attribute +name+ to +value+.
+      def []=: (String name, String value) -> String
+
+      # Removes the attribute +name+.
+      def remove_attribute: (String name) -> void
+    end
+  end
+end

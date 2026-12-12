@@ -10,9 +10,10 @@ gem "rdoc", "8.1.0"
 
 gem "rake", "~> 13.0"
 
-# commonmarker's precompiled gems declare Ruby older than 4.1, so Bundler
-# compiles its Rust extension from source on every platform.
+# The precompiled gems of commonmarker and selma declare Ruby older than 4.1,
+# so Bundler compiles their Rust extensions from source on every platform.
 gem "commonmarker", force_ruby_platform: true
+gem "selma", force_ruby_platform: true
 
 # ferro-usage_lib and ferro-kdl aren't on RubyGems.org. Bundler checks out each
 # release's tag and compiles the gem's Rust extension from source.

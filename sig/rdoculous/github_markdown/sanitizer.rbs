@@ -1,0 +1,19 @@
+module RDoculous
+  class GitHubMarkdown
+    # The sanitizer of a page in GitHub's Markdown: html-pipeline's, on
+    # selma, with Allowlist, which removes what GitHub removes, such as a
+    # script with its text, a frame, a style, a handler, and a class of the
+    # project's own.
+    class Sanitizer
+      @relative: HTMLPipeline
+      @pipeline: HTMLPipeline
+
+      # The sanitizer.
+      def initialize: () -> void
+
+      # +html+ without the elements, attributes, and classes that Allowlist
+      # doesn't allow.
+      def clean: (String html) -> String
+    end
+  end
+end

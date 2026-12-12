@@ -1,0 +1,23 @@
+module RDoculous
+  class GitHubMarkdown
+    # The filter that keeps only the classes that commonmarker writes, as
+    # Allowlist lists them, so that a class in a project's raw HTML, which
+    # GitHub removes, can't restyle the page with the theme's rules.
+    class Classes < HTMLPipeline::NodeFilter
+      @allowed: Hash[String, Array[String]]
+
+      # Every element with a class.
+      SELECTOR: Selma::Selector
+
+      # The filter that keeps the classes +allowed+ lists, by element.
+      def initialize: (?Hash[String, Array[String]] allowed) -> void
+
+      # Every element with a class.
+      def selector: () -> Selma::Selector
+
+      # Keeps the classes of +element+ that it may have, or removes its class
+      # attribute when it may have none.
+      def handle_element: (Selma::HTML::Element element) -> void
+    end
+  end
+end
