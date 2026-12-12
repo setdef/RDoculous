@@ -18,9 +18,7 @@ module RDoculous
       publish(store, into)
     end
 
-    private def document(folder, into) = RDocOutput.new(folder:, label: @version.label, err: @err).relay { run(folder, into) }
-
-    private def run(folder, into) = Theme::Factory.new(@switcher).run(arguments(Stage.new(folder:, files: @version.files), into))
+    private def document(folder, into) = Theme::Factory.new(@switcher).run(arguments(Stage.new(folder:, files: @version.files), into))
 
     private def report(store) = store.left_out_files.each { |file, reason| @err.puts "rdoculous: #{@version.label}: leaving out #{file}, which RDoc can't parse: #{reason}" }
 

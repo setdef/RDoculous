@@ -5,7 +5,7 @@ target :lib do
   check "lib"
   check "exe/rdoculous"
 
-  library "cgi-escape", "delegate", "erb", "ferro-kdl", "ferro-usage_lib", "fileutils", "open3", "pathname", "strscan", "tempfile", "tmpdir", "uri"
+  library "cgi-escape", "delegate", "erb", "ferro-kdl", "ferro-usage_lib", "fileutils", "open3", "pathname", "strscan", "tmpdir", "uri"
 
   # Steep reports a crash inside a file (UnexpectedError) as a hint, a file
   # it can't parse (SyntaxError) as information, and syntax it doesn't type

@@ -91,7 +91,7 @@ namespace :rbs do
   task :validate do
     # The libraries the Steepfile gives Steep, whose types sig/ names, but
     # ferro-usage_lib, which tasks/rbs/ stands in for.
-    libraries = %w[cgi-escape delegate erb ferro-kdl fileutils open3 pathname strscan tempfile tmpdir uri].flat_map { ["-r", it] }
+    libraries = %w[cgi-escape delegate erb ferro-kdl fileutils open3 pathname strscan tmpdir uri].flat_map { ["-r", it] }
     sh "bundle", "exec", "rbs", *libraries, "-I", "sig", "-I", "tasks/rbs", "validate"
   end
 end
