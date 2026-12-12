@@ -40,7 +40,7 @@ document {
             type boolean
         }
         children {
-            node group description="A pattern, such as app_* or widgets/*, that matches an example's path from examples/, as Ruby's File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so * never crosses a /. Each group is listed in the order the file gives it, and an example is listed under the first group whose pattern matches it, or after the groups when none does. A group's title is the pattern's text before its first wildcard, without a trailing _, -, /, or ., humanized, and pluralized when the group holds more than one example: app_* gives Apps." {
+            node group description="A pattern, such as app_* or widgets/*, that matches an example's path from examples/, as Ruby's File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so * never crosses a /. The section lists the groups in the order they have in the file, and an example is listed under the first group whose pattern matches it, or after the groups when none does. A group's title is the pattern's text before its first wildcard, without a trailing _, -, /, or ., humanized, and pluralized when the group holds more than one example: app_* gives Apps." {
                 value {
                     min 1
                     max 1
