@@ -117,7 +117,7 @@ RDoc documents a Ruby file in `lib/` and an RBS file in `sig/` on the pages of t
 
 Every page has a version switcher at the right of its header. Its button shows the version the page is part of, such as `v1.1.0`, and opens a list of trunk and every release, newest first, with the latest release marked `(latest)`. Each item links to the main page of that version's docs. The list is in the page's HTML, so it works without JavaScript. Since each build rebuilds every version, a new release appears in the switcher of every version's pages.
 
-The sidebar lists your project's pages by their first heading, such as `Install the shop` for `doc/getting_started/install.md`, in the folders that hold them. A page with no heading shows its file's name. In each folder, the pages come first, in the order of their file names, and then the folders. The folders that hold the page you're reading are open, and that page is marked.
+The sidebar lists your project's pages by their first heading, such as `Install the shop` for `doc/getting_started/install.md`, in the folders that hold them. A page with no heading shows its file's name. In each folder, the pages come first, in the order of their file names, and then the folders. The folders that hold the page you're reading are open, and that page is marked. The name of each folder links to the folder's index page.
 
 `doc/`, `docs/`, `examples/`, and each folder in them have an index page, such as `docs/guides/index.html` or `examples/cart/index.html`. It shows the folder's path as its title, then links to each page in the folder, by the page's title, and to the index page of each folder in it. A folder with no page in it or below it, such as one that holds only images, has no index page.
 

@@ -1,6 +1,7 @@
 module RDoculous
   # The sidebar's list of a version's pages, as one page shows it: each page
-  # by its title, and each folder nested in the folder that holds it.
+  # by its title, and each folder nested in the folder that holds it, its name
+  # linked to the folder's index page.
   class Contents
     # The template of the list of one folder, which renders the list of each
     # folder in it.
@@ -29,10 +30,19 @@ module RDoculous
     # The path to +page+ from the page being read.
     def href: (Page page) -> String
 
+    # The path to the index page of +folder+ from the page being read.
+    def index_href: (Folder folder) -> String
+
     # Whether +page+ is the page being read.
     def current?: (Page page) -> bool
 
     # Whether +folder+ holds the page being read.
     def open?: (Folder folder) -> bool
+
+    private
+
+    # The path to +path+, a path in the version's docs, from the page being
+    # read.
+    def link: (String path) -> String
   end
 end

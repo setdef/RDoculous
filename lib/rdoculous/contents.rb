@@ -16,10 +16,14 @@ module RDoculous
 
     def list(folder, kind) = LIST.result_with_hash(contents: self, folder:, kind:)
 
-    def href(page) = "#{@prefix}/#{page.path}"
+    def href(page) = link(page.path)
+
+    def index_href(folder) = link(FolderIndex.new(folder).path)
 
     def current?(page) = page.path == @current
 
     def open?(folder) = folder.pages.any? { current?(it) }
+
+    private def link(path) = "#{@prefix}/#{path}"
   end
 end

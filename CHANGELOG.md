@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `doc/` and `docs/`, and each folder in them, have an index page, `index.html`, as `examples/` and its folders do. It links to each page in the folder and to the index page of each folder in it.
+- The name of each folder in the sidebar links to the folder's index page.
 
 ### Changed
 
