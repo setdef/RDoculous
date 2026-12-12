@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
 
   spec.required_ruby_version = ">= 4.0"
 
-  spec.files = Dir["exe/*", "lib/**/*.{rb,erb,rhtml,css}", "sig/**/*.rbs", "rdoculous.usage.kdl", "rdoculous.schema.kdl", "CHANGELOG.md", "REUSE.toml", "LICENSES/MIT-0.txt", "LICENSES/CC0-1.0.txt"]
+  spec.files = Dir["exe/*", "lib/**/*.{rb,erb,rhtml,css,js}", "sig/**/*.rbs", "rdoculous.usage.kdl", "rdoculous.schema.kdl", "CHANGELOG.md", "REUSE.toml", "LICENSES/MIT-0.txt", "LICENSES/CC0-1.0.txt"]
   spec.bindir = "exe"
   spec.executables = ["rdoculous"]
   spec.require_paths = ["lib"]

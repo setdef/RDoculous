@@ -42,6 +42,11 @@ module RDoculous
     # links from each page, after Aliki's.
     STYLESHEET: String
 
+    # RDoculous' script, which RDoc's template can't link in a page's head, so
+    # the theme copies it into each version's docs and links it after the
+    # header, on every page.
+    SCRIPT: String
+
     # The partials that RDoculous renders for each of Aliki's that it changes,
     # in order: Aliki's own by its name, and RDoculous' by its full path.
     PARTIALS: Hash[String, Array[String]]
@@ -66,8 +71,12 @@ module RDoculous
     # the root of the run's pages is +prefix+.
     def version_root: (Pathname prefix) -> Pathname
 
+    # Writes Aliki's style sheets and scripts, then RDoculous' script, into the
+    # docs' folder.
+    def write_style_sheet: () -> void
+
     # Renders the partial named +file_name+, for the page being rendered, as
-    # PARTIALS say: Aliki's header, then the switcher; RDoculous' list of
+    # PARTIALS say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' list of
     # pages in place of Aliki's, then the part's navigation; any other partial
     # as Aliki has it.
     def render: (String file_name) -> String

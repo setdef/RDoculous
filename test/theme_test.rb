@@ -147,6 +147,16 @@ class ThemeTest < Minitest::Test
 
   def test_styles_every_page_with_rdoculous_s_stylesheet = PAGES.each { assert_includes read(it), "rdoculous.css", it }
 
+  def test_writes_rdoculous_s_script = assert_equal File.read(RDoculous::Theme::SCRIPT), read("rdoculous.js")
+
+  def test_links_rdoculous_s_script_from_every_page_to_a_file_the_run_wrote = PAGES.each do |page|
+    source = read(page)[%r{<script src="([^"?]+rdoculous\.js)\?v=#{Regexp.escape(RDoculous::VERSION)}" defer></script>}, 1]
+
+    assert_path_exists File.expand_path(source, File.join(@site, "v1.2", File.dirname(page))), page
+  end
+
+  def test_links_rdoculous_s_script_after_the_switcher = PAGES.each { assert_match %r{</nav>\s*<script src="[^"]*rdoculous\.js}, read(it), it }
+
   def test_writes_rdoculous_s_stylesheet = assert_equal File.read(RDoculous::Theme::STYLESHEET), read("rdoculous.css")
 
   def test_lays_out_the_front_page_without_aliki_s_grid = assert_match(/body\.rdoculous-front-page\s*\{\s*display:\s*block;/, read("rdoculous.css"))

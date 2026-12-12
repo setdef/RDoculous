@@ -42,6 +42,9 @@ module RDoc
       # What RDoc knows of the project.
       def store: () -> Store
 
+      # Whether the generator writes no file.
+      def dry_run: () -> bool
+
       # The generator of the docs that +store+ holds, as +options+ say.
       def initialize: (Store store, Options options) -> void
 
@@ -61,6 +64,9 @@ module RDoc
       # The entries of the search, one for each class, module, constant, and
       # method, each with its name, full name, type, and path.
       def build_search_index: () -> Array[Hash[Symbol, String]]
+
+      # Copies Aliki's style sheets and scripts into the docs' folder.
+      def write_style_sheet: () -> void
     end
   end
 

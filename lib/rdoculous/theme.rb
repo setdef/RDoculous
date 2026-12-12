@@ -11,8 +11,10 @@ module RDoculous
 
     STYLESHEET = "#{FOLDER}/rdoculous.css"
 
+    SCRIPT = "#{FOLDER}/rdoculous.js"
+
     PARTIALS = {
-      "_header.rhtml" => ["_header.rhtml", "#{FOLDER}/_versions.rhtml"],
+      "_header.rhtml" => ["_header.rhtml", "#{FOLDER}/_versions.rhtml", "#{FOLDER}/_user_content.rhtml"],
       "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml", "#{FOLDER}/_sidebar_navigation.rhtml"],
     }.freeze
 
@@ -22,6 +24,11 @@ module RDoculous
       super(store, options)
       @switcher = switcher
       @part = part
+    end
+
+    def write_style_sheet
+      super
+      FileUtils.cp(SCRIPT, ".", noop: dry_run)
     end
 
     def render(file_name) = PARTIALS.fetch(file_name, [file_name]).map { super(it) }.join
