@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Ctrl-C during `rdoculous build` stops the build, prints `rdoculous: build stopped` on standard error instead of Ruby's backtrace, leaves the output folder as it was, and exits with 130.
+- RDoc's warnings reach the terminal as RDoc prints them, as they did before 0.1.1: an `rdoc-ref:` that leads nowhere goes to standard output, and a warning names its file by the path RDoc gives it, in a temporary folder, with no version in front.
+
 ## [0.1.1] - 2026-12-12
 
 ### Added
