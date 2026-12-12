@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The `main-page` setting gives the path of a file in the project, such as `profile/README.md`, that is the main page of each version in place of the README at the root of its repository. The file is the version's `index.html` and also has its page at its own path, and a version without a file at that path takes the README at its root. A link in a project's Markdown to the file reaches the main page, and the relative links of the file lead from the folder it is in.
 
+## [0.1.6] - 2026-12-12
+
 ### Fixed
 
 - The site's front page, `index.html`, has the style of the site's other pages: it links Aliki's style sheet, RDoculous's, and a project's `style-sheet`, from the folder of the latest release, or of `trunk/` when there is no release. Its `<body>` has the class `rdoculous-front-page`, so a project's style sheet can single the page out with a selector such as `body.rdoculous-front-page`.
@@ -78,7 +80,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/setdef/RDoculous/releases/tag/v0.1.6
 [0.1.5]: https://github.com/setdef/RDoculous/releases/tag/v0.1.5
 [0.1.4]: https://github.com/setdef/RDoculous/releases/tag/v0.1.4
 [0.1.3]: https://github.com/setdef/RDoculous/releases/tag/v0.1.3
