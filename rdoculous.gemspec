@@ -38,6 +38,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "html-pipeline", "~> 3.2"
   spec.add_dependency "selma", "~> 0.5"
   # Humanizes, pluralizes, and singularizes the titles of the groups in the
-  # docs' Examples section. RDoculous requires its inflector alone.
-  spec.add_dependency "activesupport", "~> 8.1"
+  # docs' Examples section. It has no dependencies of its own.
+  spec.add_dependency "dry-inflector", "~> 1.3"
 end

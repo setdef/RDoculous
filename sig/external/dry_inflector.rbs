@@ -1,0 +1,18 @@
+# The part of dry-inflector that RDoculous calls.
+module Dry
+  # Changes the form of English words.
+  class Inflector
+    # An inflector with dry-inflector's default rules.
+    def initialize: () -> void
+
+    # +word+ as a title's first word: underscores as spaces, and the first
+    # letter in uppercase.
+    def humanize: (String word) -> String
+
+    # The plural of +word+'s last word.
+    def pluralize: (String word) -> String
+
+    # The singular of +word+'s last word.
+    def singularize: (String word) -> String
+  end
+end

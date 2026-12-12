@@ -1,17 +1,20 @@
 # frozen_string_literal: true
 
-require "active_support/inflector"
+require "dry/inflector"
 
 module RDoculous
   module Inflection
-    # ActiveSupport humanizes "app_" as "App ", and pluralizes that as "App s".
+    # Dry::Inflector humanizes "widgets/_" as "Widgets/ ", so the separators at
+    # a name's end are dropped first.
     SEPARATORS = %w[_ - / .].freeze
 
-    def self.title(name, count) = humanized(name).then { (count > 1) ? ActiveSupport::Inflector.pluralize(it) : it }
+    INFLECTOR = Dry::Inflector.new
 
-    def self.forms(phrase) = [ActiveSupport::Inflector.singularize(phrase), ActiveSupport::Inflector.pluralize(phrase)]
+    def self.title(name, count) = humanized(name).then { (count > 1) ? INFLECTOR.pluralize(it) : it }
 
-    def self.humanized(name) = ActiveSupport::Inflector.humanize(trimmed(name))
+    def self.forms(phrase) = [INFLECTOR.singularize(phrase), INFLECTOR.pluralize(phrase)]
+
+    def self.humanized(name) = INFLECTOR.humanize(trimmed(name))
 
     def self.trimmed(name) = name.end_with?(*SEPARATORS) ? trimmed(name.chop) : name
   end
