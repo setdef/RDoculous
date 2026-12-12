@@ -8,7 +8,7 @@ module RDoculous
     # "find a potential indicated element": none, an empty one, and top.
     TOP = /\A(?:top)?\z/i
 
-    def self.of(href) = new(text: href[/#(.*)\z/m, 1].to_s)
+    def self.of(href) = new(text: href[/#(.*)/m, 1].to_s)
 
     def reaches?(anchors) = TOP.match?(text) || names.intersect?(anchors.to_a)
 

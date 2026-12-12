@@ -14,7 +14,7 @@ module RDoculous
 
     def target = path.empty? ? page : resolved
 
-    private def path = URI.decode_uri_component(text[/\A[^?#]*/].to_s)
+    private def path = URI.decode_uri_component(text.sub(/[?#].*/m, ""))
 
     private def resolved = folder.join(path).cleanpath.to_s
 
