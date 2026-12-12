@@ -11,6 +11,8 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_defaults_name_nothing_and_leave_links_unchecked = assert_equal [nil, false], [RDoculous::Settings::DEFAULT.name, RDoculous::Settings::DEFAULT.check_links?]
 
+  def test_s_defaults_add_no_style_sheet = assert_nil RDoculous::Settings::DEFAULT.style_sheet
+
   def test_reads_the_project_s_name = assert_equal "The Shop", settings(%(name "The Shop"\n)).name
 
   def test_reads_the_opt_in_to_checking_links = assert settings("check-links #true\n").check_links?
@@ -33,6 +35,25 @@ class SettingsFileTest < Minitest::Test
 
   def test_counts_lines_by_bytes = assert_equal ".config/rdoculous/config.kdl:2: name takes a string, not 1", failure(%(// Café \u{1F38A}\nname 1\n))
 
+  def test_stops_with_the_line_of_a_style_sheet_that_no_file_of_the_project_is = assert_equal(
+    ".config/rdoculous/config.kdl:2: style-sheet takes the path of a file that git lists in the project, and doc/missing.css isn't one",
+    stopped(%(name "Shop"\nstyle-sheet "doc/missing.css"\n))
+  )
+
+  def test_stops_on_a_style_sheet_that_leads_out_of_the_project = assert_match(/\.css isn't one\z/, stopped(%(style-sheet "../outside.css"\n)))
+
+  def test_stops_on_a_style_sheet_given_by_its_full_path = assert_match(/:1: style-sheet takes/, stopped(%(style-sheet "ROOT/doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }))
+
+  def test_stops_on_a_style_sheet_that_git_ignores = assert_match(%r{:1: style-sheet takes .*doc/custom\.css isn't one\z}, stopped(%(style-sheet "doc/custom.css"\n), files: { ".gitignore" => "doc/custom.css\n", "doc/custom.css" => "body {}\n" }))
+
+  def test_stops_on_a_style_sheet_that_is_a_symbolic_link_to_a_file_outside_the_project = assert_match(%r{:1: style-sheet takes .*doc/custom\.css isn't one\z}, stopped(%(style-sheet "doc/custom.css"\n), files: { "doc/.keep" => "" }, link: ["doc/custom.css", __FILE__]))
+
+  def test_stops_on_a_style_sheet_that_is_a_folder = assert_match(/:1: style-sheet takes .*doc isn't one\z/, stopped(%(style-sheet "doc"\n), files: { "doc/custom.css" => "body {}\n" }))
+
+  def test_s_project_names_the_checkout_s_file_of_its_style_sheet = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) { assert_equal File.join(it.root, "doc/custom.css"), it.style_sheet }
+
+  def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_nil it.style_sheet }
+
   def test_s_project_takes_its_name_from_the_settings_file = in_repository(%(name "The Shop"\n)) { assert_equal "The Shop", it.name }
 
   def test_s_project_is_named_for_its_folder_without_a_name_setting = in_repository("check-links #true\n") { assert_equal File.basename(it.root), it.name }
@@ -54,10 +75,23 @@ class SettingsFileTest < Minitest::Test
     File.binwrite(file, text)
   end
 
-  private def in_repository(text)
+  private def in_repository(text, files: {})
     repository = Repository.new.write("README.md" => "# Shop\n").commit
+    repository.write(files)
     write(repository.root, text) if text
     yield RDoculous::Project.at(repository.root)
+  ensure
+    repository&.delete
+  end
+
+  # The message of the error that a settings file with +text+ raises in a
+  # repository that holds +files+ and, when +link+ gives a path and a target, a
+  # symbolic link. ROOT in +text+ is the repository's root.
+  private def stopped(text, files: {}, link: nil)
+    repository = Repository.new.write({ "README.md" => "# Shop\n", **files }).commit
+    File.symlink(link.last, File.join(repository.root, link.first)) if link
+    write(repository.root, text.sub("ROOT", repository.root))
+    assert_raises(RDoculous::Error) { RDoculous::Project.at(repository.root) }.message
   ensure
     repository&.delete
   end

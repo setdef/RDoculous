@@ -1,0 +1,41 @@
+module RDoculous
+  # The CSS file that a project's settings give for every page to link, and
+  # what makes it unfit.
+  class StyleSheet < Data
+    # The faults of the style sheet that +document+, a settings file that
+    # matches Schema::SETTINGS, gives, as the line of the setting, in the
+    # project whose repository's root is +root+. None when it gives none, or
+    # when the style sheet is fit.
+    def self.faults: (Ferro::Kdl::KdlDocument document, String root) -> Array[Fault]
+
+    # The fault of the style sheet that +setting+ gives, in the project whose
+    # repository's root is +root+, or nil when the style sheet is fit.
+    def self.of: (Setting setting, String root) -> Fault?
+
+    # The style-sheet setting.
+    attr_reader setting: Setting
+
+    # The root of the project's repository.
+    attr_reader root: String
+
+    # The style sheet that +setting+ gives, in the project whose repository's
+    # root is +root+.
+    def self.new: (setting: Setting, root: String) -> instance
+
+    # The style sheet that +setting+ gives, in the project whose repository's
+    # root is +root+.
+    def initialize: (setting: Setting, root: String) -> void
+
+    # The fault at the setting's line when git lists no plain file at the
+    # path as written, or nil.
+    def fault: () -> Fault?
+
+    private
+
+    # The path the setting gives.
+    def path: () -> String
+
+    # The checkout of the project's repository.
+    def trunk: () -> Trunk
+  end
+end

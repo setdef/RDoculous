@@ -4,10 +4,10 @@ require "tmpdir"
 
 module RDoculous
   class Reference
-    def initialize(name:, version:, switcher:, err: $stderr)
-      @name = name
+    def initialize(name:, version:, switcher:, style_sheet: nil, err: $stderr)
       @version = version
       @switcher = switcher
+      @options = ["--title", "#{name} #{version.label}", *sheet(style_sheet)]
       @err = err
     end
 
@@ -24,6 +24,8 @@ module RDoculous
 
     private def publish(store, into) = Copy.new(into).write(@version.read(store.linked_files.to_a))
 
-    private def arguments(stage, into) = ["--output", into, "--title", "#{@name} #{@version.label}", "--quiet", *stage.arguments]
+    private def arguments(stage, into) = ["--output", into, "--quiet", *@options, *stage.arguments]
+
+    private def sheet(path) = path ? ["--template-stylesheets", path] : []
   end
 end

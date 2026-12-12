@@ -25,4 +25,12 @@ document {
             type boolean
         }
     }
+    node style-sheet description="The path of a CSS file of the project, from the project's root, such as doc/custom.css. The file must be one that git lists. Every page of every version links it after RDoculous's style sheet. Without it, pages link no style sheet of the project's." {
+        max 1
+        value {
+            min 1
+            max 1
+            type string
+        }
+    }
 }

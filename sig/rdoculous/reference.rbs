@@ -2,15 +2,16 @@ module RDoculous
   # The docs of one version, which the RDoc that RDoculous carries renders
   # from the version's files.
   class Reference
-    @name: String
     @version: _Version
     @switcher: Switcher
+    @options: Array[String]
     @err: IO
 
     # The docs of +version+ of the project named +name+, whose pages show
-    # +switcher+, and which says on +err+ each file of the version that RDoc
-    # can't parse and so leaves out.
-    def initialize: (name: String, version: _Version, switcher: Switcher, ?err: IO) -> void
+    # +switcher+ and link the CSS file +style_sheet+, when there is one, after
+    # RDoculous' style sheet, and which says on +err+ each file of the
+    # version that RDoc can't parse and so leaves out.
+    def initialize: (name: String, version: _Version, switcher: Switcher, ?style_sheet: String?, ?err: IO) -> void
 
     # Writes the docs into the version's folder in +site+, with the project's
     # name and the version's label on each page, and RDoculous' theme, and
@@ -36,5 +37,8 @@ module RDoculous
 
     # RDoc's command line for +stage+, into the folder +into+.
     def arguments: (Stage stage, String into) -> Array[String]
+
+    # RDoc's arguments that link the CSS file +path+, or none for nil.
+    def sheet: (String? path) -> Array[String]
   end
 end

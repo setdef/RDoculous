@@ -26,7 +26,9 @@ module RDoculous
 
     private def write_version(folder, version, switcher)
       @err.puts "rdoculous: building #{version.label}"
-      Reference.new(name: @project.name, version:, switcher: switcher.showing(version), err: @err).write(folder)
+      reference(version, switcher).write(folder)
     end
+
+    private def reference(version, switcher) = Reference.new(name: @project.name, version:, switcher: switcher.showing(version), style_sheet: @project.style_sheet, err: @err)
   end
 end

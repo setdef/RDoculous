@@ -40,6 +40,23 @@ class ReferenceTest < Minitest::Test
     assert_path_exists File.join(folder, "rdoculous.css")
   end
 
+  def test_links_a_style_sheet_from_every_page_after_rdoculous_s_and_publishes_it = in_folder do |site, folder|
+    with_style_sheet("body { color: red; }\n") do |sheet|
+      write({ "README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n", "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n" }, site, style_sheet: sheet)
+    end
+    pages = Dir.glob("**/*.html", base: folder)
+
+    refute_empty pages
+    pages.each { assert_equal %w[rdoculous.css custom.css], File.read(File.join(folder, it)).scan(%r{<link\s+href="[^"]*?/?(rdoculous\.css|custom\.css)\?}).flatten, it }
+    assert_equal "body { color: red; }\n", File.read(File.join(folder, "custom.css"))
+  end
+
+  def test_links_no_other_style_sheet_without_one = in_folder do |site, folder|
+    write({ "README.md" => "# Shop\n" }, site)
+
+    assert_equal %w[rdoculous.css], File.read(File.join(folder, "index.html")).scan(%r{<link\s+href="[^"]*?/?(rdoculous\.css|custom\.css)\?}).flatten
+  end
+
   def test_refuses_a_path_that_leads_out_of_the_version_s_folder = in_folder do |site, folder|
     error = assert_raises(RDoculous::Error) { write({ "../outside.md" => "# Outside\n" }, site) }
 
@@ -91,9 +108,17 @@ class ReferenceTest < Minitest::Test
     refute_path_exists File.join(folder, "sig/shop/cart.rbs")
   end
 
-  private def write(files, site, others: {})
+  private def write(files, site, others: {}, style_sheet: nil)
     version = Version.new(files, others)
-    RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version)).write(site)
+    RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version), style_sheet:).write(site)
+  end
+
+  private def with_style_sheet(text)
+    Dir.mktmpdir do |folder|
+      sheet = File.join(folder, "custom.css")
+      File.write(sheet, text)
+      yield sheet
+    end
   end
 
   private def in_folder = Dir.mktmpdir { |site| yield site, File.join(site, "v1.2") }

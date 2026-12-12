@@ -17,6 +17,7 @@ class SiteTest < Minitest::Test
     def name = "Broken"
     def versions = raise(RDoculous::Error, "git ls-tree failed")
     def latest = nil
+    def style_sheet = nil
   end
 
   def test_has_trunk_and_the_newest_patch_of_each_minor_version = assert_equal %w[.rdoculous-site index.html trunk v1.1 v1.2], Dir.children(output).sort
@@ -87,6 +88,7 @@ class SiteTest < Minitest::Test
   Project = Data.define(:name, :versions) do
     def latest = nil
     def check_links? = false
+    def style_sheet = nil
   end
 
   # A version that notes what the output folder's parent holds while the
@@ -147,6 +149,19 @@ class SiteTest < Minitest::Test
     SiteTest.build_into(public)
 
     assert_path_exists File.join(public, "trunk", "index.html")
+  end
+
+  def test_links_the_style_sheet_of_the_checkout_from_every_page_of_every_version = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v1.0.0")
+    repository.write(".config/rdoculous/config.kdl" => %(style-sheet "doc/custom.css"\n), "doc/custom.css" => "body { color: red; }\n")
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+
+    %w[trunk v1.0].each do |folder|
+      assert_equal "body { color: red; }\n", File.read(File.join(public, folder, "custom.css"))
+      assert_match(/rdoculous\.css.*custom\.css/m, File.read(File.join(public, folder, "index.html")))
+    end
+  ensure
+    repository&.delete
   end
 
   def test_refuses_a_folder_that_holds_others_files = in_folder do |public|

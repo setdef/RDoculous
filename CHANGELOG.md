@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The site's search finds each guide in `doc/` and `docs/` by its title, as it finds each example by its path, and shows it with the type `guide`.
+- The `style-sheet` setting gives the path of a CSS file in the project, such as `doc/custom.css`. Every page of every version links it after RDoculous's style sheet, and the file is in each version's docs at its file name. A build stops, printing the setting's line, when git lists no such file in the project.
 
 ### Fixed
 

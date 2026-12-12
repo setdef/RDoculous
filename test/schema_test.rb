@@ -5,6 +5,12 @@ require_relative "test_helper"
 class SchemaTest < Minitest::Test
   def test_passes_settings_that_match_it = assert_empty faults(%(name "Shop"\ncheck-links #true\n))
 
+  def test_passes_a_style_sheet = assert_empty faults(%(style-sheet "doc/custom.css"\n))
+
+  def test_finds_a_style_sheet_of_the_wrong_type = assert_equal ["1: style-sheet takes a string, not #true"], faults("style-sheet #true\n")
+
+  def test_finds_a_style_sheet_given_twice = assert_equal ["2: style-sheet is given 2 times, and RDoculous takes at most 1"], faults(%(style-sheet "a.css"\nstyle-sheet "b.css"\n))
+
   def test_passes_no_settings = assert_empty faults("")
 
   def test_finds_a_setting_it_doesn_t_name = assert_equal ["2: RDoculous has no setting named colour"], faults(%(name "Shop"\ncolour red\n))

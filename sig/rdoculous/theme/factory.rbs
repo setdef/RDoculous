@@ -5,7 +5,9 @@ module RDoculous
     # generator's class.
     class Factory < Data
       # RDoc's arguments that copy RDoculous' style sheet into the docs and
-      # link it from each page, after Aliki's.
+      # link it from each page, after Aliki's. They come first in a run's
+      # arguments, so that a style sheet of the project's, which the
+      # arguments give, is linked after it.
       STYLESHEET: Array[String]
 
       # The switcher that each page of the run shows.
@@ -31,7 +33,7 @@ module RDoculous
       # RDoc's settings for +arguments+, with this factory as the generator.
       def options: (Array[String] arguments) -> RDoc::Options
 
-      # RDoc's settings for +arguments+ and RDoculous' style sheet.
+      # RDoc's settings for RDoculous' style sheet and +arguments+.
       def parsed: (Array[String] arguments) -> RDoc::Options
     end
   end

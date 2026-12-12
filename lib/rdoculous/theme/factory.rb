@@ -11,7 +11,7 @@ module RDoculous
 
       private def options(arguments) = parsed(arguments).tap { it.generator = self }
 
-      private def parsed(arguments) = RDoc::Options.new.tap { it.parse([*arguments, *STYLESHEET]) }
+      private def parsed(arguments) = RDoc::Options.new.tap { it.parse([*STYLESHEET, *arguments]) }
     end
   end
 end

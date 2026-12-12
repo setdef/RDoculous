@@ -43,6 +43,10 @@ module RDoculous
     # that leads nowhere.
     def check_links?: () -> bool
 
+    # The full path of the CSS file in the checkout that the project's
+    # settings give for every page to link, or nil when they give none.
+    def style_sheet: () -> String?
+
     # Trunk, then each release, newest first.
     def versions: () -> Array[_Version]
 

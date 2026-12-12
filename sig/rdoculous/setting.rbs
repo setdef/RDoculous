@@ -19,6 +19,9 @@ module RDoculous
     # The node's arguments, its entries without a name.
     def arguments: () -> Array[Ferro::Kdl::KdlEntry]
 
+    # The text of the node's first argument, which must be a string.
+    def string: () -> String
+
     # The node's properties, its entries with a name.
     def properties: () -> Array[Ferro::Kdl::KdlEntry]
 

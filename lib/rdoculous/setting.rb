@@ -12,6 +12,8 @@ module RDoculous
 
     def arguments = @node.entries.reject(&:name)
 
+    def string = arguments.fetch(0).value.as_string.to_s
+
     def properties = @node.entries.select(&:name)
 
     def children? = @node.iter_children.any?

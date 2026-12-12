@@ -19,6 +19,8 @@ module RDoculous
 
     def check_links? = @settings.check_links?
 
+    def style_sheet = @settings.style_sheet&.then { File.join(root, it) }
+
     def versions = [Trunk.new(git: @git, root:), *releases]
 
     def latest = releases.first

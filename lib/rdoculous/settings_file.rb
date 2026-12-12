@@ -5,6 +5,7 @@ module RDoculous
     PATH = ".config/rdoculous/config.kdl"
 
     def initialize(root, schema: Schema::SETTINGS)
+      @root = root
       @file = File.join(root, PATH)
       @schema = schema
     end
@@ -13,10 +14,12 @@ module RDoculous
 
     private def read(text)
       document = parse(text)
-      faults = @schema.faults(document)
+      faults = faults(document)
       stop(faults, text) unless faults.empty?
       Settings.of(document)
     end
+
+    private def faults(document) = @schema.faults(document).then { it.empty? ? StyleSheet.faults(document, @root) : it }
 
     private def parse(text)
       Ferro::Kdl::KdlDocument.parse(text)

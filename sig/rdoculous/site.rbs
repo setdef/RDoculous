@@ -19,6 +19,10 @@ module RDoculous
 
     private
 
+    # The docs of +version+, which show +switcher+ with it as the current
+    # version, and link the project's style sheet.
+    def reference: (_Version version, Switcher switcher) -> Reference
+
     # Writes every version and the index page into +folder+, then checks
     # their links if the project opts in.
     def write: (String folder) -> void
