@@ -1,14 +1,20 @@
 module RDoculous
   # A file that RDoc parsed, as the site's search finds it when it's an
-  # example: by its path, such as examples/cart/app.rb, which holds the name
-  # of each folder it's in, so a search for a folder's name finds each
-  # example in the folder.
+  # example or a guide. An example is found by its path, such as
+  # examples/cart/app.rb, which holds the name of each folder it's in, so a
+  # search for a folder's name finds each example in the folder. A guide is
+  # found by its title, such as Start here for doc/tour/start.md, which is
+  # what a reader searches for.
   class SearchEntry < Data
     # The type that the search shows beside each example: example.
-    TYPE: String
+    EXAMPLE: String
 
-    # The entry of each example among +files+, as Aliki's search reads it.
-    def self.examples: (Array[RDoc::TopLevel] files) -> Array[Hash[Symbol, String]]
+    # The type that the search shows beside each guide: guide.
+    GUIDE: String
+
+    # The entry of each example and each guide among +files+, as Aliki's
+    # search reads it.
+    def self.listed: (Array[RDoc::TopLevel] files) -> Array[Hash[Symbol, String]]
 
     # An entry for each of +files+.
     def self.of: (Array[RDoc::TopLevel] files) -> Array[SearchEntry]
@@ -22,15 +28,28 @@ module RDoculous
     # The entry of +file+.
     def initialize: (RDoc::TopLevel file) -> void
 
+    # Whether the search finds the file: whether it's an example or a guide.
+    def listed?: () -> bool
+
     # Whether the file is an example.
     def example?: () -> bool
 
-    # The entry as Aliki's search reads it: the file's path as its name and
-    # its full name, its type, the path of its page, and the start of its
-    # text, as HTML.
+    # Whether the file is a guide.
+    def guide?: () -> bool
+
+    # The entry as Aliki's search reads it: the name and the full name, which
+    # are the file's path for an example and the title as text for a guide, the
+    # type, the path of the page, and the start of its text, as HTML.
     def to_index: () -> Hash[Symbol, String]
 
     private
+
+    # The type of the entry, example or guide.
+    def type: () -> String
+
+    # What the search matches a query against and shows as the result: an
+    # example's path, or a guide's title as text.
+    def label: () -> String
 
     # The file's path, relative to the root of the version's files.
     def name: () -> String

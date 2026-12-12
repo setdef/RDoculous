@@ -4,6 +4,10 @@ module RDoculous
   # lib/, the signatures in sig/ except those of the examples, and the Ruby
   # and Markdown files in examples/, its examples.
   module Sources
+    # The pattern of the guides' paths: the Markdown and RDoc files in doc/ and
+    # docs/, at any depth.
+    GUIDES: String
+
     # The patterns of those paths, relative to the root of the repository.
     PATTERNS: Array[String]
 
@@ -14,6 +18,11 @@ module RDoculous
     # of the repository, with / between folders. A signature of an example is
     # not a file the docs are built from, though it is in sig/.
     def self.include?: (String path) -> bool
+
+    # Whether the file at +path+, relative to the root of the repository, is a
+    # guide, a Markdown or RDoc file in doc/ or docs/. A Markdown file at the
+    # root or in examples/ is not.
+    def self.guide?: (String path) -> bool
 
     # The README among +paths+ that is the site's main page, or nil when
     # there is none.

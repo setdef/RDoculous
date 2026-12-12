@@ -14,6 +14,10 @@ class PageTest < Minitest::Test
 
   def test_is_titled_by_its_file_s_name_without_a_heading = assert_equal "a&amp;b", page("No heading.\n", page_name: "a&b").title
 
+  def test_has_its_title_as_plain_text = assert_equal "The guide <b> & more", page("## The `guide` &lt;b&gt; &amp; *more*\n").plain_title
+
+  def test_has_its_file_s_name_as_plain_text_without_a_heading = assert_equal "a&b", page("No heading.\n", page_name: "a&b").plain_title
+
   def test_keeps_its_path = assert_equal "doc/tour/start_md.html", page.path
 
   def test_is_in_the_folders_that_hold_its_file = assert_equal %w[doc tour], page.folders

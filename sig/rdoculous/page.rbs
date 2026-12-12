@@ -6,6 +6,9 @@ module RDoculous
     # index.html.
     MAIN: String
 
+    # The pattern of a tag in a title's HTML.
+    TAG: Regexp
+
     # The page made from +file+, which RDoc has parsed.
     def self.of: (RDoc::TopLevel file) -> Page
 
@@ -35,6 +38,11 @@ module RDoculous
 
     # The page at +path+, with +title+, in +folders+.
     def initialize: (path: String, title: String, folders: Array[String]) -> void
+
+    # The page's title as text, without the tags of its formatting and with
+    # each character as the title's HTML escapes it, such as The guide for
+    # The <code>guide</code>.
+    def plain_title: () -> String
 
     # Whether the page is the main page, which RDoc renders as the version's
     # index.html.

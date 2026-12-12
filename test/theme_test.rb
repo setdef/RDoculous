@@ -104,7 +104,14 @@ class ThemeTest < Minitest::Test
 
   def test_shows_a_snippet_of_each_example_in_the_search = assert_includes search.find { it["path"] == "examples/cart/README_md.html" }["snippet"], "Run app.rb."
 
-  def test_keeps_the_classes_and_methods_in_the_search = assert_equal %w[Shop], search.reject { it["type"] == "example" }.map { it["name"] }
+  def test_finds_each_guide_in_the_search_by_its_title = assert_equal(
+    [["The guide", "The guide", "doc/guide_md.html"], ["plain", "plain", "doc/tour/plain_md.html"], ["Using RDoc", "Using RDoc", "doc/tour/rdoc_md.html"], ["Start here", "Start here", "doc/tour/start_md.html"]],
+    search.select { it["type"] == "guide" }.map { it.values_at("name", "full_name", "path") }
+  )
+
+  def test_shows_a_snippet_of_each_guide_in_the_search = assert_includes search.find { it["path"] == "doc/guide_md.html" }["snippet"], "Read this first."
+
+  def test_keeps_the_classes_and_methods_in_the_search = assert_equal %w[Shop], search.reject { %w[example guide].include?(it["type"]) }.map { it["name"] }
 
   def test_styles_every_page_with_rdoculous_s_stylesheet = PAGES.each { assert_includes read(it), "rdoculous.css", it }
 

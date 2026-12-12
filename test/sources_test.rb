@@ -11,6 +11,8 @@ class SourcesTest < Minitest::Test
 
   def test_leaves_out_every_other_file = assert_empty LEFT_OUT.select { RDoculous::Sources.include?(it) }
 
+  def test_takes_the_markdown_and_rdoc_files_in_doc_and_docs_as_guides = assert_equal %w[doc/guides/start.md docs/setup.rdoc], %w[doc/guides/start.md docs/setup.rdoc doc/logo.png README.md lib/doc/guide.md examples/doc/guide.md CHANGELOG.md].select { RDoculous::Sources.guide?(it) }
+
   def test_takes_the_markdown_readme_as_the_main_page = assert_equal "README.md", RDoculous::Sources.main_page(%w[lib/shop.rb README.rdoc README.md])
 
   def test_takes_another_readme_as_the_main_page_when_there_is_no_markdown_one = assert_equal "README.rdoc", RDoculous::Sources.main_page(%w[README.rdoc README])

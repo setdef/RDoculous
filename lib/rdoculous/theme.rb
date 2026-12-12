@@ -27,7 +27,7 @@ module RDoculous
 
     def contents(prefix, current) = Contents.new(pages, prefix:, current: current&.path)
 
-    def build_search_index = super + SearchEntry.examples(text_files)
+    def build_search_index = super + SearchEntry.listed(text_files)
 
     def generate_file_files
       super

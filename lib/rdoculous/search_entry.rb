@@ -2,15 +2,25 @@
 
 module RDoculous
   class SearchEntry < Data.define(:file)
-    TYPE = "example"
+    EXAMPLE = "example"
 
-    def self.examples(files) = of(files).select(&:example?).map(&:to_index)
+    GUIDE = "guide"
+
+    def self.listed(files) = of(files).select(&:listed?).map(&:to_index)
 
     def self.of(files) = files.map { new(it) }
 
+    def listed? = example? || guide?
+
     def example? = Examples.include?(name)
 
-    def to_index = { name:, full_name: name, type: TYPE, path: file.path, snippet: file.search_snippet }
+    def guide? = Sources.guide?(name)
+
+    def to_index = { name: label, full_name: label, type:, path: file.path, snippet: file.search_snippet }
+
+    private def type = example? ? EXAMPLE : GUIDE
+
+    private def label = example? ? name : Page.of(file).plain_title
 
     private def name = file.full_name
   end

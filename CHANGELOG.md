@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The site's search finds each guide in `doc/` and `docs/` by its title, as it finds each example by its path, and shows it with the type `guide`.
+
 ### Fixed
 
 - The sidebar lists a page whose first heading holds a link, such as `# Using [RDoc](https://ruby.github.io/rdoc/)`, by the heading's text with its formatting and without the link, so a link no longer sits inside the link to the page.
