@@ -152,7 +152,7 @@ A site that devtools built has pages at two kinds of path that RDoc doesn't writ
 
 ## Why the output folder is replaced whole
 
-`OutputFolder` builds the site in a new folder beside the output folder, then renames it into place, so a reader never sees half a build, and a failed build changes nothing. A marker file, `.rdoculous-site`, tells a folder RDoculous built from one that holds a person's files; without it, `--output .` would delete the project. `Dir.mktmpdir` makes the new folder readable by its owner alone, so `OutputFolder` gives it the mode a new folder gets under the user's umask, for a web server that runs as another user.
+`OutputFolder` builds the site in a new folder beside the output folder, then renames it into place, so a reader never sees half a build, and a failed build changes nothing. A build that Ctrl-C stops is a failed one: Ruby raises `Interrupt` in the main thread, which unwinds through `OutputFolder#build`'s `ensure`, and `CommandLine` catches it, as it catches an `Error`, and exits with 130. A marker file, `.rdoculous-site`, tells a folder RDoculous built from one that holds a person's files; without it, `--output .` would delete the project. `Dir.mktmpdir` makes the new folder readable by its owner alone, so `OutputFolder` gives it the mode a new folder gets under the user's umask, for a web server that runs as another user.
 
 ## How a build reads a project's settings
 

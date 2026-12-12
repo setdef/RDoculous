@@ -116,6 +116,8 @@ Every page's title holds your project's name and the page's version, such as `sh
 > [!WARNING]
 > Each build replaces the output folder whole. RDoculous refuses an output folder that holds files it didn't write, and a build that fails leaves the output folder as it was.
 
+To stop a build, press Ctrl-C. RDoculous stops at once, prints `rdoculous: build stopped` on standard error, leaves the output folder as it was, and exits with 130.
+
 ## Example pages
 
 Each Ruby and Markdown file in `examples/` has a page, at the file's path with its dots made underscores, such as `examples/cart/app_rb.html` for `examples/cart/app.rb`. RDoc renders a Markdown example as it renders your other pages. A Ruby example's page shows the file's name as its title, then the file's leading comment, then its whole source, highlighted as Ruby. Its classes and methods stay out of your project's reference, and so do the classes in the signatures under `sig/examples/`, such as `sig/examples/cart/app.rbs`.

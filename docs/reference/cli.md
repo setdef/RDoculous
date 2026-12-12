@@ -36,6 +36,7 @@ rdoculous build --output public
 | `0` | The site is built, or RDoculous printed what you asked for. |
 | `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, or the output folder holds files RDoculous didn't write. |
 | `2` | The command line has a mistake. |
+| `130` | Ctrl-C stopped the build, which left the output folder as it was. |
 
 ## `rdoculous build`
 
@@ -57,3 +58,4 @@ It builds the site in a new folder beside the output folder, then puts it in the
 | `0` | The site is built, or RDoculous printed what you asked for. |
 | `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, or the output folder holds files RDoculous didn't write. |
 | `2` | The command line has a mistake. |
+| `130` | Ctrl-C stopped the build, which left the output folder as it was. |

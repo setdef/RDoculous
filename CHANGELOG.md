@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `doc/` and `docs/`, and each folder in them, have an index page, `index.html`, as `examples/` and its folders do. It links to each page in the folder and to the index page of each folder in it.
 - The name of each folder in the sidebar links to the folder's index page.
 
+### Changed
+
+- Ctrl-C during `rdoculous build` stops the build, prints `rdoculous: build stopped` on standard error instead of Ruby's backtrace, leaves the output folder as it was, and exits with 130.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

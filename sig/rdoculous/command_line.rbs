@@ -1,6 +1,10 @@
 module RDoculous
   # The rdoculous command, as rdoculous.usage.kdl specifies it.
   class CommandLine
+    # The exit status of a build that Ctrl-C stopped: 128 plus the number of
+    # SIGINT, 2.
+    STOPPED: Integer
+
     @out: IO
     @err: IO
     @folder: String
@@ -11,7 +15,7 @@ module RDoculous
 
     # Runs the command with +arguments+, and returns its exit status: 0 when
     # it did what it was asked, 1 when a build failed, and 2 for a mistake in
-    # the command line.
+    # the command line, and 130 when Ctrl-C stopped a build.
     def run: (Array[String] arguments) -> Integer
 
     private
@@ -28,6 +32,9 @@ module RDoculous
 
     # Prints +text+ as output, and returns 0.
     def say: (String text) -> Integer
+
+    # Says on standard error that a build stopped, and returns 130.
+    def stopped: () -> Integer
 
     # Prints the short help as a message, and returns 2.
     def usage: () -> Integer

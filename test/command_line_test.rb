@@ -75,14 +75,53 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
+  def test_stops_a_build_on_ctrl_c_with_a_short_message_and_the_status_of_an_interrupt
+    repository = Repository.new.write("README.md" => "# Cart\n").commit
+    err = CtrlCAfter.new("rdoculous: building trunk")
+
+    assert_equal [130, "", "rdoculous: building trunk\nrdoculous: build stopped\n"], run_with("build", folder: repository.root, err:)
+  ensure
+    repository&.delete
+  end
+
+  def test_leaves_the_output_folder_as_it_was_when_a_build_stops_on_ctrl_c
+    repository = Repository.new.write("README.md" => "# Cart\n").commit
+    run_with("build", folder: repository.root)
+    before = Dir.glob("**/*", File::FNM_DOTMATCH, base: File.join(repository.root, "tmp")).sort
+    repository.write("README.md" => "# Changed\n").commit
+    run_with("build", folder: repository.root, err: CtrlCAfter.new("rdoculous: building trunk"))
+
+    assert_equal before, Dir.glob("**/*", File::FNM_DOTMATCH, base: File.join(repository.root, "tmp")).sort
+    assert_match(/Cart/, File.read(File.join(repository.root, "tmp", "site", "trunk", "index.html")))
+  ensure
+    repository&.delete
+  end
+
+  # Raises Interrupt, as Ruby does in the main thread on Ctrl-C, the first time
+  # the build says +line+, which it does after it has made the folder it builds
+  # in.
+  class CtrlCAfter < StringIO
+    def initialize(line)
+      super()
+      @line = line
+    end
+
+    def puts(*lines)
+      super
+      return unless lines == [@line] && !@raised
+
+      @raised = true
+      raise Interrupt
+    end
+  end
+
   private def help(command, long:)
     spec = RDoculous::Help::SPEC
     Ferro::UsageLib::Docs::Cli.render_help(spec, command ? spec.cmd.subcommands.fetch(command) : spec.cmd, long)
   end
 
-  private def run_with(*arguments, folder: @folder)
+  private def run_with(*arguments, folder: @folder, err: StringIO.new)
     out = StringIO.new
-    err = StringIO.new
     status = RDoculous::CommandLine.new(out:, err:, folder:).run(arguments)
     [status, out.string, err.string]
   end

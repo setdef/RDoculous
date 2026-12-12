@@ -2,6 +2,8 @@
 
 module RDoculous
   class CommandLine
+    STOPPED = 130
+
     def initialize(out:, err:, folder:)
       @out = out
       @err = err
@@ -28,11 +30,18 @@ module RDoculous
     private def build(output)
       Site.new(project: Project.at(@folder), output: File.expand_path(output, @folder), err: @err).build
       0
+    rescue Interrupt
+      stopped
     end
 
     private def say(text)
       @out.puts(text)
       0
+    end
+
+    private def stopped
+      @err.puts "rdoculous: build stopped"
+      STOPPED
     end
 
     private def usage
