@@ -26,8 +26,8 @@ module RDoculous
     # root is +root+.
     def initialize: (setting: Setting, root: String) -> void
 
-    # The fault at the setting's line when git lists no plain file at the
-    # path as written, or nil.
+    # The fault at the setting's line when the commit that HEAD names holds no
+    # plain file at the path as written, or nil.
     def fault: () -> Fault?
 
     private
@@ -35,7 +35,8 @@ module RDoculous
     # The path the setting gives.
     def path: () -> String
 
-    # The checkout of the project's repository.
+    # Trunk of the project's repository, which holds the files of the commit
+    # that HEAD names.
     def trunk: () -> Trunk
   end
 end

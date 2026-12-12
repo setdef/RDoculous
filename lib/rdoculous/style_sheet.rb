@@ -4,7 +4,7 @@ module RDoculous
   class StyleSheet < Data.define(:setting, :root)
     def self.faults(document, root) = Setting.by_name(document).fetch("style-sheet", []).filter_map { new(setting: it, root:).fault }
 
-    def fault = (Fault.at(setting, "style-sheet takes the path of a file that git lists in the project, and #{path} isn't one") unless trunk.read([path]).any?)
+    def fault = (Fault.at(setting, "style-sheet takes the path of a file that the commit HEAD names holds, and #{path} isn't one") unless trunk.read([path]).any?)
 
     private def path = setting.string
 

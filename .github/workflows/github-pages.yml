@@ -40,8 +40,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      # RDoculous builds trunk from the checkout and each release from its
-      # tag, so the checkout is the caller's default branch whatever event
+      # RDoculous builds trunk from the commit that HEAD names and each release
+      # from its tag, so the checkout is the caller's default branch whatever event
       # started the run, a pushed tag included, with every tag; actions/checkout
       # fetches only one commit, without tags, by default.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

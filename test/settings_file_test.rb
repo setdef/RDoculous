@@ -47,7 +47,7 @@ class SettingsFileTest < Minitest::Test
   def test_counts_lines_by_bytes = assert_equal ".config/rdoculous/config.kdl:2: name takes a string, not 1", failure(%(// Café \u{1F38A}\nname 1\n))
 
   def test_stops_with_the_line_of_a_style_sheet_that_no_file_of_the_project_is = assert_equal(
-    ".config/rdoculous/config.kdl:2: style-sheet takes the path of a file that git lists in the project, and doc/missing.css isn't one",
+    ".config/rdoculous/config.kdl:2: style-sheet takes the path of a file that the commit HEAD names holds, and doc/missing.css isn't one",
     stopped(%(name "Shop"\nstyle-sheet "doc/missing.css"\n))
   )
 
