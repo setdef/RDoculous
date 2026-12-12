@@ -33,6 +33,10 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_sends_a_link_to_a_ruby_file_in_lib_to_its_class_s_page = assert_includes html("[the cart](../lib/shop/cart.rb#L3)"), 'href="../Shop/Cart.html"'
 
+  def test_keeps_a_link_to_a_file_whose_name_is_a_class_s_but_is_no_source = assert_includes html("[the cart](../lib/shop/cart)"), 'href="../lib/shop/cart"'
+
+  def test_gives_the_search_rdoc_s_snippet_of_a_page_it_renders = assert_equal "<p>Read this first.\n", RDoculous::PageText.of(file("doc/guide.rdoc", "Read this first.\n")).snippet
+
   def test_sends_a_link_to_the_main_page_to_the_index = assert_includes html("[the README](../README.md#install)"), 'href="../index.html#install"'
 
   def test_sends_a_link_to_the_readme_to_its_page_when_another_file_is_the_main_page = assert_includes file("doc/guide.md", "[the README](../README.md)", main_page: nil).description, 'href="../README_md.html"'

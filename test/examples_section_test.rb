@@ -48,6 +48,14 @@ class ExamplesSectionTest < Minitest::Test
     section(readmes("apps/v1.0")).groups.flat_map { it.listed(RDoculous::TitleTrim).map { it.href(Pathname(".")) } }
   )
 
+  def test_asks_for_no_title_to_trim_in_a_group_without_one
+    asked = []
+    trimming = Object.new.tap { |spy| spy.define_singleton_method(:of) { |titles| RDoculous::TitleTrim.of(titles).tap { asked << titles } } }
+    section(readmes("cart")).groups.each { it.listed(trimming) }
+
+    assert_equal [[]], asked
+  end
+
   def test_is_empty_without_examples = assert_predicate section("README.md" => "# Shop\n"), :empty?
 
   def test_lists_each_group_and_example_in_its_html = assert_equal(
