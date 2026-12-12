@@ -35,6 +35,12 @@ class HtmlPageTest < Minitest::Test
 
   def test_lists_the_urls_of_a_srcset_that_a_comma_alone_separates = assert_equal %w[a.png b.png], urls(%(<source srcset="a.png, b.png">))
 
+  def test_lists_the_urls_of_a_srcset_without_their_fractional_descriptors = assert_equal %w[a.png b.png], urls(%(<source srcset="a.png 1.5x, b.png 1.25x">))
+
+  def test_lists_a_url_that_ends_like_a_descriptor = assert_equal %w[logo2x], urls(%(<source srcset="logo2x 2x">))
+
+  def test_lists_a_url_that_starts_like_a_descriptor = assert_equal %w[2x.png], urls(%(<source srcset="2x.png">))
+
   def test_leaves_out_a_tag_s_attribute_that_is_no_url = assert_empty urls(%(<a id="x">X</a><link href="style.css"><img alt="none">))
 
   def test_lists_each_id_and_the_name_of_each_link_as_anchors = assert_equal %w[top install old], page(%(<h1 id="top">T</h1><h2 id='install'>I</h2><a name="old"></a><input name="query">)).anchors.to_a

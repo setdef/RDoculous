@@ -22,12 +22,15 @@ module RDoculous
 
       private
 
-      # The file's page, when the run holds it.
+      # The file's page, when the run's root holds the file and the run holds
+      # its page.
       def file: () -> RDoc::TopLevel?
 
-      # The path of the file from the run's root, or nil when the run's root
-      # doesn't hold it.
-      def in_run: () -> String?
+      # Whether the run's root holds the file.
+      def in_run?: () -> bool
+
+      # The path of the file from the run's root.
+      def from_root: () -> String
 
       # The folders of the run's root, followed by a slash, or an empty string
       # for a run at the root of the version.

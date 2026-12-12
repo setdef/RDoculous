@@ -37,6 +37,8 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_gives_the_search_rdoc_s_snippet_of_a_page_it_renders = assert_equal "<p>Read this first.\n", RDoculous::PageText.of(file("doc/guide.rdoc", "Read this first.\n")).snippet
 
+  def test_leaves_a_fragment_of_a_page_rdoc_renders_as_it_is = assert_equal "label-Start", RDoculous::PageText.of(file("doc/faq.rdoc", "== Start\n")).anchor("label-Start")
+
   def test_sends_a_link_to_the_main_page_to_the_index = assert_includes html("[the README](../README.md#install)"), 'href="../index.html#install"'
 
   def test_sends_a_link_to_the_readme_to_its_page_when_another_file_is_the_main_page = assert_includes file("doc/guide.md", "[the README](../README.md)", main_page: nil).description, 'href="../README_md.html"'
@@ -76,6 +78,10 @@ class GitHubMarkdownPageTest < Minitest::Test
   def test_leaves_a_link_to_a_file_the_run_doesn_t_hold_as_written = assert_includes file("cart/README.md", "[the guide](/doc/guide.md#start)", folders: %w[examples]).description, 'href="../../doc/guide_md.html#start"'
 
   def test_leads_a_link_to_a_heading_of_a_page_in_the_same_placed_run_to_its_id = assert_includes file("cart/README.md", "[the tour](tour.md#start)", folders: %w[examples], others: { "cart/tour.md" => "## Start\n" }).description, 'href="tour_md.html#user-content-start"'
+
+  def test_leaves_a_link_to_a_heading_on_another_host_as_written_though_the_run_holds_a_page_at_its_path = assert_includes file("doc/guide.md", "[elsewhere](https://example.com/a.md#start)", others: { "doc/https:/example.com/a.md" => "## Start\n" }).description, 'href="https://example.com/a.md#start"'
+
+  def test_leaves_a_link_to_a_heading_of_a_file_outside_a_placed_run_as_written = assert_includes file("cart/README.md", "[the tour](../../tour.md#start)", folders: %w[examples], others: { "tour.md" => "## Start\n" }).description, 'href="../../tour_md.html#start"'
 
   def test_leaves_a_link_to_a_heading_on_another_host_as_written = assert_includes html("[elsewhere](https://example.com/a.md#start)\n\n## Start\n"), 'href="https://example.com/a.md#start"'
 

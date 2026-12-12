@@ -85,6 +85,8 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_field_of_the_project_s_own = assert_equal "<p>Name </p>", clean(%(<p>Name <input type="text" name="q"></p>))
 
+  def test_removes_a_disabled_field_that_is_no_checkbox = assert_equal "<p>Name </p>", clean(%(<p>Name <input type="text" disabled></p>))
+
   def test_removes_a_checkbox_that_isn_t_disabled = assert_equal "<p>Done </p>", clean(%(<p>Done <input type="checkbox"></p>))
 
   def test_prefixes_the_id_of_a_tag_as_github_does = assert_equal %(<div id="user-content-search-results">Text.</div>), clean(%(<div id="search-results">Text.</div>))
