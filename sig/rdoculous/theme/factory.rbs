@@ -10,12 +10,18 @@ module RDoculous
       # What the run renders.
       attr_reader part: _Part
 
-      # The factory of themes that render +part+ as +look+ says.
-      def self.new: (Look look, _Part part) -> instance
-                  | (look: Look, part: _Part) -> instance
+      # The converter of the run's Markdown files, or nil for RDoc's own
+      # Markdown.
+      attr_reader github_markdown: GitHubMarkdown?
 
-      # The factory of themes that render +part+ as +look+ says.
-      def initialize: (look: Look, part: _Part) -> void
+      # The factory of themes that render +part+ as +look+ says, with
+      # +github_markdown+ for its Markdown files.
+      def self.new: (Look look, _Part part, GitHubMarkdown? github_markdown) -> instance
+                  | (look: Look, part: _Part, github_markdown: GitHubMarkdown?) -> instance
+
+      # The factory of themes that render +part+ as +look+ says, with
+      # +github_markdown+ for its Markdown files.
+      def initialize: (look: Look, part: _Part, github_markdown: GitHubMarkdown?) -> void
 
       # The theme that renders the part, whose files +store+ holds, as
       # +options+ say, with the look's switcher on each page.
@@ -27,9 +33,15 @@ module RDoculous
 
       private
 
-      # RDoc's settings for +arguments+, placed by the part, with this factory
-      # as the generator.
+      # RDoc's settings for +arguments+, placed by the part, and configured.
       def options: (Array[String] arguments) -> RDoc::Options
+
+      # Makes this factory the generator of the run that +options+ set, and
+      # its converter the converter of the run's Markdown files.
+      def configure: (RDoc::Options options) -> GitHubMarkdown?
+
+      # RDoc's settings for +arguments+, placed by the part.
+      def placed: (Array[String] arguments) -> RDoc::Options
 
       # RDoc's settings for the look and +arguments+.
       def parsed: (Array[String] arguments) -> RDoc::Options

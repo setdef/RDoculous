@@ -13,6 +13,7 @@ module RDoc
   # The settings of one run of RDoc.
   class Options
     prepend ::RDoculous::Placement
+    prepend ::RDoculous::GitHubMarkdown::Switch
 
     # What RDoc makes a run's generator with: anything that, as a generator's
     # class does, answers new(store, options).
@@ -143,6 +144,7 @@ module RDoc
     @top_level: TopLevel
     @content: String
     @store: Store
+    @options: Options
 
     # The parser of +content+, the file that +top_level+ stands for.
     def self.for: (TopLevel top_level, String content, Options options, Stats stats) -> Parser?
@@ -218,6 +220,9 @@ module RDoc
 
       # The document's headings, in order.
       def table_of_contents: () -> Array[Heading]
+
+      # What +visitor+, such as a formatter, makes of the document.
+      def accept: (untyped visitor) -> untyped
     end
 
     # A heading of a document.
@@ -282,6 +287,9 @@ module RDoc
 
       # Renders +document+ as HTML.
       def convert: (Document document) -> String
+
+      # The path of the page being rendered, from the root of the run.
+      def from_path: () -> String
     end
 
     # Renders markup as HTML, with links to the classes, methods, and files it
@@ -294,6 +302,10 @@ module RDoc
       # The formatter of a page at +from_path+, whose links lead from there,
       # for the text of +context+.
       def initialize: (String from_path, TopLevel context) -> void
+
+      # What the page is rendered for: the file of a page, or the class or
+      # module of a comment.
+      def context: () -> (TopLevel | ClassModule)
     end
   end
 end

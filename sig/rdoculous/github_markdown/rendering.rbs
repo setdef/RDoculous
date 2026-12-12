@@ -1,0 +1,58 @@
+module RDoculous
+  class GitHubMarkdown
+    # One rendering of a Markdown page, from where RDoc renders it: the
+    # page's own path, or index.html for the main page. Each link and image
+    # leads from there, as on RDoc's pages, each file of the version that the
+    # page links to or shows is noted for the site to hold, and the page
+    # renders.
+    class Rendering < Data
+      # The page.
+      attr_reader document: Document
+
+      # The path that the page renders at, from the root of the run.
+      attr_reader path: String
+
+      # The file of the page.
+      attr_reader file: RDoc::TopLevel | RDoc::ClassModule
+
+      # The rendering of +document+ that +formatter+, RDoc's formatter of the
+      # page, asks for.
+      def self.of: (Document document, RDoc::Markup::ToHtmlCrossref formatter) -> instance
+
+      # The rendering of +document+ at +path+, for +file+.
+      def self.new: (document: Document, path: String, file: RDoc::TopLevel | RDoc::ClassModule) -> instance
+
+      # The rendering of +document+ at +path+, for +file+.
+      def initialize: (document: Document, path: String, file: RDoc::TopLevel | RDoc::ClassModule) -> void
+
+      # The page's cleaned HTML, with each link and image led from the path,
+      # and each file it links to or shows noted in RDoc's store. A URL in
+      # raw HTML stays as written.
+      def html: () -> String
+
+      # The URL a link to +url+ has on the page: led from the page, as #lead
+      # leads it, then as Href sends it.
+      def href: (String url) -> String
+
+      # +url+ led from the page, as PageUrl leads it, once its file, if any,
+      # is noted.
+      def lead: (String url) -> String
+
+      # Notes the file of the version that +url+, a URL from the page, leads
+      # to, if any.
+      def note: (String url) -> Set[String]?
+
+      private
+
+      # The path in the version of the file that +url+ leads to, or nil when
+      # it leads to none that the site copies.
+      def linked: (String url) -> String?
+
+      # The path of the page in the version.
+      def page: () -> String
+
+      # What RDoc knows of the run.
+      def store: () -> RDoc::Store
+    end
+  end
+end

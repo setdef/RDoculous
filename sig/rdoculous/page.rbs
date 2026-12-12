@@ -17,9 +17,6 @@ module RDoculous
     # escaped HTML, when the file has no heading.
     def self.title: (RDoc::TopLevel file) -> String
 
-    # The first heading of +file+, of any level, or nil when it has none.
-    def self.heading: (RDoc::TopLevel file) -> RDoc::Markup::Heading?
-
     # The folders that hold +file+, outermost first.
     def self.folders: (RDoc::TopLevel file) -> Array[String]
 

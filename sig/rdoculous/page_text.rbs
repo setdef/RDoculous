@@ -1,0 +1,39 @@
+module RDoculous
+  # What the sidebar and the search take from a page that RDoc renders:
+  # its title and its snippet. A page in GitHub's Markdown answers them
+  # from its Document.
+  class PageText < Data
+    # What a page answers for its title and its snippet.
+    interface _Text
+      # The text of the page's first heading, as HTML, or nil when it has
+      # none.
+      def title: () -> String?
+
+      # A snippet of the page's text, as HTML, for the search.
+      def snippet: () -> String
+    end
+
+    # The page's file.
+    attr_reader file: RDoc::TopLevel
+
+    # The page's document, as RDoc parsed it.
+    attr_reader document: RDoc::Markup::Document
+
+    # The text of +file+, which RDoc has parsed: its Document, for a page in
+    # GitHub's Markdown, or else the text RDoc's markup gives.
+    def self.of: (RDoc::TopLevel file) -> _Text
+
+    # The text of +file+, whose document RDoc parsed as +document+.
+    def self.new: (file: RDoc::TopLevel, document: RDoc::Markup::Document) -> instance
+
+    # The text of +file+, whose document RDoc parsed as +document+.
+    def initialize: (file: RDoc::TopLevel, document: RDoc::Markup::Document) -> void
+
+    # The first heading's text, of any level, as HTML, such as
+    # The <code>guide</code>, or nil when the page has none.
+    def title: () -> String?
+
+    # RDoc's snippet of the page.
+    def snippet: () -> String
+  end
+end

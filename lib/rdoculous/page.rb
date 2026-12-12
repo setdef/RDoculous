@@ -12,9 +12,7 @@ module RDoculous
 
     def self.of(file) = new(path: file.path, title: title(file), folders: folders(file))
 
-    def self.title(file) = heading(file)&.plain_html || ERB::Util.h(file.page_name)
-
-    def self.heading(file) = file.parse(file.comment).table_of_contents.first
+    def self.title(file) = PageText.of(file).title || ERB::Util.h(file.page_name)
 
     def self.folders(file) = file.full_name.split("/")[0...-1].to_a
 

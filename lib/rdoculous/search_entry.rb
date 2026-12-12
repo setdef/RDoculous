@@ -16,7 +16,7 @@ module RDoculous
 
     def guide? = Sources.guide?(name)
 
-    def to_index = { name: label, full_name: label, type:, path: file.path, snippet: file.search_snippet }
+    def to_index = { name: label, full_name: label, type:, path: file.path, snippet: PageText.of(file).snippet }
 
     private def type = example? ? EXAMPLE : GUIDE
 

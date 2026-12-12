@@ -1,0 +1,127 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class GitHubMarkdownPageTest < Minitest::Test
+  # A sanitizer that cleans nothing, so a test reads the converter's HTML.
+  class Unchanged
+    def clean(html) = html
+  end
+
+  MARKDOWN = RDoculous::GitHubMarkdown.new(sanitizer: Unchanged.new)
+
+  def test_parses_a_markdown_file_with_github_s_markdown_when_switched_on = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md")
+
+  def test_parses_a_markdown_file_whose_extension_is_in_capitals_too = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/GUIDE.MD")
+
+  def test_leaves_a_markdown_file_to_rdoc_when_switched_off = assert_instance_of RDoc::Parser::Markdown, parser("doc/guide.md", markdown: nil)
+
+  def test_leaves_another_file_to_rdoc = assert_instance_of RDoc::Parser::Simple, parser("doc/guide.rdoc")
+
+  def test_leaves_a_file_whose_name_only_holds_md_to_rdoc = refute_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md.rdoc")
+
+  def test_makes_a_page = assert_predicate file("doc/guide.md", "# Guide\n"), :text?
+
+  def test_keeps_the_file_s_text_for_aliki_s_description = assert_equal "# Guide\n\nRead this.", file("doc/guide.md", "# Guide\n\nRead this.\n").comment.text
+
+  def test_renders_the_page_as_github_does = assert_includes html("> [!NOTE]\n> Read this.\n"), %(<div class="markdown-alert markdown-alert-note">)
+
+  def test_shows_rdoc_s_other_formatters_an_empty_page = assert_equal "", file("doc/guide.md", "Read this.\n").search_snippet
+
+  def test_sends_a_link_to_a_markdown_file_to_its_page = assert_includes html("[the tour](tour/start.md#top)"), 'href="tour/start_md.html#top"'
+
+  def test_sends_a_link_to_an_rdoc_file_to_its_page = assert_includes html("[the FAQ](faq.rdoc)"), 'href="faq_rdoc.html"'
+
+  def test_keeps_the_query_of_a_link_to_a_page = assert_includes html("[the tour](tour.md?plain=1#top)"), 'href="tour_md.html?plain=1#top"'
+
+  def test_names_a_page_s_folders_as_rdoc_does = assert_includes html("[the old guide](v1.0/guide.md)"), 'href="v1_0/guide_md.html"'
+
+  def test_leads_a_link_from_the_root_to_a_page = assert_includes html("[the tour](/doc/tour.md)"), 'href="tour_md.html"'
+
+  def test_leads_a_link_from_the_root_from_the_page = assert_includes html("[prices](/data/prices.csv)"), 'href="../data/prices.csv"'
+
+  def test_sends_a_link_to_a_ruby_file_in_lib_to_its_class_s_page = assert_includes html("[the cart](../lib/shop/cart.rb#L3)"), 'href="../Shop/Cart.html"'
+
+  def test_sends_a_link_to_the_main_page_to_the_index = assert_includes html("[the README](../README.md#install)"), 'href="../index.html#install"'
+
+  def test_sends_a_link_to_the_readme_to_its_page_when_another_file_is_the_main_page = assert_includes file("doc/guide.md", "[the README](../README.md)", main_page: nil).description, 'href="../README_md.html"'
+
+  def test_leads_a_link_on_a_page_of_a_placed_run_from_its_path_in_the_version = assert_includes file("cart/README.md", "[the guide](/doc/guide.md) [the cart](/lib/shop/cart.rb)", folders: %w[examples]).description, 'href="../../doc/guide_md.html">the guide</a> <a href="../../Shop/Cart.html"'
+
+  def test_notes_the_file_a_page_of_a_placed_run_shows_by_its_path_in_the_version = assert_equal %w[examples/cart/screen.png], file("cart/README.md", "![The cart](screen.png)", folders: %w[examples]).tap(&:description).store.linked_files.to_a
+
+  def test_leaves_a_link_to_a_markdown_file_on_another_host = assert_includes html("[elsewhere](https://example.com/a.md)"), 'href="https://example.com/a.md"'
+
+  def test_leaves_a_link_to_a_place_on_the_page = assert_includes html("[below](#details)"), 'href="#details"'
+
+  def test_leaves_a_link_to_a_markdown_file_out_of_the_version = assert_includes html("[outside](../../other.md)"), 'href="../../other.md"'
+
+  def test_leaves_a_link_to_another_file = assert_includes html("[prices](prices.csv)"), 'href="prices.csv"'
+
+  def test_leads_an_image_from_the_root_from_the_page = assert_includes html("![A chart](/doc/images/chart.png)"), '<img src="images/chart.png" alt="A chart" />'
+
+  def test_leaves_an_image_that_names_a_markdown_file_as_it_leads = assert_includes html("![A page](tour.md)"), '<img src="tour.md"'
+
+  def test_keeps_a_tag_s_url_as_written = assert_includes html(%(<img src="/doc/images/raw.png">\n)), '<img src="/doc/images/raw.png">'
+
+  def test_notes_the_file_a_link_leads_to = assert_equal %w[data/prices.csv], noted("[prices](/data/prices.csv)")
+
+  def test_notes_the_file_an_image_shows = assert_equal %w[doc/images/chart.png], noted("![A chart](images/chart.png)")
+
+  def test_notes_the_file_a_tag_in_a_block_shows = assert_equal %w[doc/images/raw.png], noted(%(<img src="images/raw.png">\n))
+
+  def test_notes_the_file_a_tag_in_a_paragraph_links_to = assert_equal %w[doc/prices.csv], noted(%(See <a href="prices.csv">prices</a>.\n))
+
+  def test_notes_no_file_for_a_link_to_a_page = assert_empty noted("[the tour](tour.md)")
+
+  def test_leads_a_link_on_a_main_page_in_a_folder_from_the_file_s_folder
+    page = file("profile/README.md", "![A logo](images/logo.png) [the guide](guide.md)", main_page: "profile/README.md")
+
+    assert_includes page.description, '<img src="profile/images/logo.png"'
+    assert_includes page.description, 'href="profile/guide_md.html"'
+  end
+
+  def test_leads_the_main_page_s_copy_from_its_own_path
+    page = file("profile/README.md", "![A logo](images/logo.png)", main_page: "profile/README.md")
+    page.description
+
+    assert_includes RDoculous::MainPageCopy.new(page).description, '<img src="images/logo.png"'
+  end
+
+  def test_titles_the_page_with_its_first_heading = assert_equal "The guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n\n## The `guide`\n")).title
+
+  def test_titles_a_page_without_a_heading_with_its_name = assert_equal "guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n")).title
+
+  def test_gives_the_search_the_first_paragraph = assert_equal "Read this first.", RDoculous::SearchEntry.new(file("doc/guide.md", "# Guide\n\nRead this first.\n")).to_index[:snippet]
+
+  private def parser(name, markdown: MARKDOWN)
+    options = RDoc::Options.new
+    options.render_markdown_with(markdown)
+    Dir.mktmpdir do |folder|
+      path = File.join(folder, name).tap { FileUtils.mkdir_p(File.dirname(it)) }
+      File.write(path, "# Guide\n")
+      top_level = RDoc::Store.new(options).add_file(path, relative_name: name)
+      RDoc::Parser.for(top_level, "# Guide\n", options, RDoc::Stats.new(top_level.store, 1, 0))
+    end
+  end
+
+  private def file(name, text, main_page: "README.md", folders: nil)
+    options = RDoc::Options.new
+    options.main_page = main_page
+    options.place(folders) if folders
+    options.render_markdown_with(MARKDOWN)
+    store = shop(options)
+    top_level = store.add_file("/version/#{name}", relative_name: name)
+    RDoc::Parser.for(top_level, text, options, RDoc::Stats.new(store, 1, 0)).scan
+  end
+
+  private def shop(options)
+    store = RDoc::Store.new(options)
+    store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop").add_class(RDoc::NormalClass, "Cart")
+    store
+  end
+
+  private def html(text) = file("doc/guide.md", text).description
+
+  private def noted(text) = file("doc/guide.md", text).tap(&:description).store.linked_files.to_a
+end

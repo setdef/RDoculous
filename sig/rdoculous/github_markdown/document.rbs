@@ -1,10 +1,26 @@
 module RDoculous
   class GitHubMarkdown
+    # What a rendering needs of each link, image, and piece of raw HTML of a
+    # page.
+    interface _Target
+      # Leads the target's URLs from the page that +rendering+ renders.
+      def lead_from: (Rendering rendering) -> untyped
+    end
+
+    # What makes a target of a node.
+    interface _TargetKind
+      # The target that +node+ is.
+      def of: (Commonmarker::Node node) -> _Target
+    end
+
     # A Markdown page, parsed once, as RDoc holds a page's document. What the
-    # site needs of the page (its headings, its title, its snippet) comes
-    # from one walk of the parsed document.
+    # site needs of the page (its headings, its title, its snippet, and the
+    # URLs it holds) comes from one walk of the parsed document.
     class Document < RDoc::Markup::Document
       @nodes: Hash[Symbol, Array[Commonmarker::Node]]
+
+      # What each type of node that holds a URL is to a rendering.
+      TARGETS: Hash[Symbol, _TargetKind]
 
       # The parsed document.
       attr_reader root: Commonmarker::Node
@@ -12,8 +28,18 @@ module RDoculous
       # The converter that parsed it, which renders it.
       attr_reader markdown: GitHubMarkdown
 
+      # The page's links, images, and pieces of raw HTML, each with the URLs
+      # the file gives it.
+      attr_reader targets: Array[_Target]
+
       # The page that +root+, which +markdown+ parsed, is.
       def initialize: (Commonmarker::Node root, GitHubMarkdown markdown) -> void
+
+      # The page as +visitor+ renders it: the page's HTML for RDoc's
+      # formatter of a page, which leads each link from where the page
+      # renders; what the visitor makes of an empty document for any other
+      # visitor, such as the formatter of RDoc's search snippet.
+      def accept: (untyped visitor) -> untyped
 
       # The page's headings, in document order.
       def headings: () -> Array[Heading]
@@ -25,10 +51,13 @@ module RDoculous
       # The text of the page's first paragraph, as Snippet cuts it.
       def snippet: () -> String
 
-      # The page's cleaned HTML.
+      # The page's cleaned HTML, with each link and image as it stands.
       def html: () -> String
 
       private
+
+      # The targets that +kind+ makes of the nodes of +type+.
+      def of: (Symbol type, _TargetKind kind) -> Array[_Target]
 
       # The nodes of the page of +type+, in document order.
       def nodes: (Symbol type) -> Array[Commonmarker::Node]

@@ -4,10 +4,11 @@ require "tmpdir"
 
 module RDoculous
   class Reference
-    def initialize(look:, version:, err: $stderr)
+    def initialize(look:, version:, err: $stderr, github_markdown: nil)
       @look = look
       @version = version
       @err = err
+      @github_markdown = github_markdown
     end
 
     def write(site) = stores(site).each { publish(it, site) }
@@ -26,7 +27,7 @@ module RDoculous
 
     private def into(site, part) = part.into(Pathname(site).join(@version.folder)).to_s
 
-    private def document(part, stage, into) = Theme::Factory.new(@look, part).run(["--output", into, "--quiet", *stage.arguments])
+    private def document(part, stage, into) = Theme::Factory.new(@look, part, @github_markdown).run(["--output", into, "--quiet", *stage.arguments])
 
     private def publish(store, site)
       report(store)

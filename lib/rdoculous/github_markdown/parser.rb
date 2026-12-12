@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class GitHubMarkdown
+    class Parser < RDoc::Parser
+      include RDoc::Parser::Text
+
+      def initialize(top_level, content, options, stats, markdown)
+        super(top_level, content, options, stats)
+        @file = top_level
+        @text = content
+        @markdown = markdown
+      end
+
+      def scan = @file.tap { it.comment = comment }
+
+      private def comment = RDoc::Comment.new(@text, @file).tap { it.document = @markdown.document(@text) }
+    end
+  end
+end

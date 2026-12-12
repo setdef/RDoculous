@@ -1,0 +1,22 @@
+module RDoculous
+  class GitHubMarkdown
+    # A link or an image of a Markdown page, with the URL the file gives it,
+    # which each rendering of the page leads from where it renders the page.
+    class Target < Data
+      # The link's or the image's node.
+      attr_reader node: Commonmarker::Node
+
+      # The URL as the file gives it, such as ../images/chart.png.
+      attr_reader url: String
+
+      # The target that +node+ is, with the URL it has as parsed.
+      def self.of: (Commonmarker::Node node) -> instance
+
+      # The link or the image +node+, whose URL in the file is +url+.
+      def self.new: (node: Commonmarker::Node, url: String) -> instance
+
+      # The link or the image +node+, whose URL in the file is +url+.
+      def initialize: (node: Commonmarker::Node, url: String) -> void
+    end
+  end
+end

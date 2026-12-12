@@ -1,0 +1,18 @@
+module RDoculous
+  class GitHubMarkdown
+    # The switch, kept in RDoc's options, that turns GitHub's Markdown on for
+    # a run of RDoc: RDoc hands its options to the choice of each file's
+    # parser.
+    module Switch
+      @github_markdown: GitHubMarkdown?
+
+      # The converter of the run's Markdown files, or nil for RDoc's own
+      # Markdown.
+      attr_reader github_markdown: GitHubMarkdown?
+
+      # Has the run render its Markdown files with +markdown+, or with RDoc's
+      # own Markdown when it's nil, and returns +markdown+.
+      def render_markdown_with: (GitHubMarkdown? markdown) -> GitHubMarkdown?
+    end
+  end
+end

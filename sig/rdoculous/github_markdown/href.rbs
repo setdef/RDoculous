@@ -1,0 +1,84 @@
+module RDoculous
+  class GitHubMarkdown
+    # Where a link on a Markdown page leads on the site, by the rules RDoc's
+    # pages follow: a link to a Ruby file in lib/ or an RBS file in sig/
+    # leads to the page of the class it defines, a link to the main page to
+    # index.html, and a link to a Ruby, RDoc, or Markdown file to the page
+    # RDoc makes of it.
+    class Href < Data
+      # The query and the fragment of a URL.
+      REST: Regexp
+
+      # The URL, led from the page, such as ../README.md#install.
+      attr_reader url: String
+
+      # The path of the page in the version, such as doc/guide_md.html.
+      attr_reader page: String
+
+      # What RDoc knows of the run that renders the page.
+      attr_reader store: RDoc::Store
+
+      # The link to +url+ from +page+, in the run that +store+ holds.
+      def self.new: (url: String, page: String, store: RDoc::Store) -> instance
+
+      # The link to +url+ from +page+, in the run that +store+ holds.
+      def initialize: (url: String, page: String, store: RDoc::Store) -> void
+
+      # The URL that the page's HTML gives the link, such as
+      # ../index.html#install, ../Shop/Cart.html for ../lib/shop/cart.rb#L3,
+      # or tour_md.html#start for tour.md#start; the URL as it is when it
+      # leads off the version, out of its root, to a place on the page, or
+      # to any other file.
+      def to_s: () -> String
+
+      private
+
+      # The URL of the page the link leads to in place of its file, or nil
+      # when it leads to a file that has no page of its own.
+      def page_link: () -> String?
+
+      # The URL of the page of the class or the module that the Ruby or RBS
+      # file defines, without the URL's fragment; nil for any other file.
+      def reference: () -> String?
+
+      # The class or the module that the Ruby or RBS file defines, if any.
+      def class_module: () -> RDoc::ClassModule?
+
+      # The path in the version of the Ruby or RBS file that the link leads
+      # to, or nil when it leads to another file.
+      def source: () -> String?
+
+      # The URL of index.html, with the URL's query and fragment, when the
+      # link leads to the main page's file; else nil.
+      def main_page: () -> String?
+
+      # The path in the version of the main page's file, if the run has one.
+      def main_file: () -> String?
+
+      # The URL of the page RDoc makes of the Ruby, RDoc, or Markdown file
+      # that the link leads to, with the URL's query and fragment; else nil.
+      def rdoc_page: () -> String?
+
+      # Whether the link leads to a Ruby, RDoc, or Markdown file of the
+      # version.
+      def page_file?: () -> bool
+
+      # The path in the version that the link leads to, without the URL's
+      # query and fragment.
+      def target: () -> String
+
+      # The URL of +path+, a path in the version, from the page, with the
+      # link's query and fragment.
+      def with_rest: (String path) -> String
+
+      # The path in the version of +path+, a path from the run's root.
+      def in_version: (String path) -> String
+
+      # The URL of +path+, a path in the version, from the page.
+      def from_page: (String path) -> String
+
+      # The run's settings.
+      def options: () -> RDoc::Options
+    end
+  end
+end
