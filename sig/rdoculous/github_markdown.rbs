@@ -1,0 +1,34 @@
+module RDoculous
+  # The converter that renders a version's Markdown files as GitHub renders a
+  # repository's: GitHub Flavored Markdown with the features GitHub documents,
+  # raw HTML included, through a sanitizer.
+  class GitHubMarkdown < Data
+    # What cleans a rendered page of the HTML that GitHub strips.
+    interface _Sanitizer
+      # +html+ without the elements and attributes that the sanitizer doesn't
+      # allow.
+      def clean: (String html) -> String
+    end
+
+    # comrak's options for GitHub's features.
+    OPTIONS: Hash[Symbol, Hash[Symbol, bool | String]]
+
+    # The converter, which holds OPTIONS.
+    CONVERTER: Commonmarker
+
+    # What cleans each rendered page.
+    attr_reader sanitizer: _Sanitizer
+
+    # The converter whose pages +sanitizer+ cleans.
+    def self.new: (sanitizer: _Sanitizer) -> instance
+
+    # The converter whose pages +sanitizer+ cleans.
+    def initialize: (sanitizer: _Sanitizer) -> void
+
+    # The document that +text+, a Markdown file's UTF-8 text, parses to.
+    def document: (String text) -> Document
+
+    # The cleaned HTML of +root+, a parsed document, as it stands.
+    def html: (Commonmarker::Node root) -> String
+  end
+end

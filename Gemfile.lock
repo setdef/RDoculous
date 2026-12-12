@@ -20,6 +20,7 @@ PATH
   remote: .
   specs:
     rdoculous (0.1.9)
+      commonmarker (~> 3.0)
       ferro-kdl (~> 0.3.0)
       ferro-usage_lib (~> 0.10.3)
       rdoc (= 8.1.0)
@@ -39,6 +40,8 @@ GEM
       logger (~> 1.5)
     coercible (1.0.0)
       descendants_tracker (~> 0.0.1)
+    commonmarker (3.0.1)
+      rb_sys (~> 0.9)
     concurrent-ruby (1.3.8)
     csv (3.3.7)
     descendants_tracker (0.0.4)
@@ -215,6 +218,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  commonmarker
   ferro-kdl!
   ferro-usage_lib!
   flay (~> 2.13)
@@ -238,6 +242,7 @@ CHECKSUMS
   bundler (4.0.22) sha256=d8d5ec84c8555e0af71db63ed7aee4d1a8fb839ec46d84212d61979242a5d75a
   childprocess (5.1.0) sha256=9a8d484be2fd4096a0e90a0cd3e449a05bc3aa33f8ac9e4d6dcef6ac1455b6ec
   coercible (1.0.0) sha256=5081ad24352cc8435ce5472bc2faa30260c7ea7f2102cc6a9f167c4d9bffaadc
+  commonmarker (3.0.1) sha256=43136d4f655f4d9cb8b6b46cb9aabd307881d16e7bf77d364f0b2e88b169e431
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   descendants_tracker (0.0.4) sha256=e9c41dd4cfbb85829a9301ea7e7c48c2a03b26f09319db230e6479ccdc780897

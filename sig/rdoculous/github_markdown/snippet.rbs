@@ -1,0 +1,18 @@
+module RDoculous
+  class GitHubMarkdown
+    # The snippet of a Markdown page that Aliki's search shows under its name:
+    # the text of its first paragraph.
+    module Snippet
+      # The most characters a snippet shows before it ends with an ellipsis.
+      LIMIT: Integer
+
+      # The snippet of +paragraph+, escaped as HTML; empty when the page has
+      # no paragraph.
+      def self.of: (Commonmarker::Node? paragraph) -> String
+
+      # +text+, or its first LIMIT characters and an ellipsis when it's
+      # longer.
+      def self.cut: (String text) -> String
+    end
+  end
+end

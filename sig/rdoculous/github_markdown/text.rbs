@@ -1,0 +1,20 @@
+module RDoculous
+  class GitHubMarkdown
+    # The text of a node of a parsed document, without its markup: its text
+    # and code, with a space for each line break.
+    module Text
+      # The types of node whose literal is text.
+      LITERAL: Array[Symbol]
+
+      # The types of node that break a line.
+      BREAK: Array[Symbol]
+
+      # The text of +node+ and every node inside it.
+      def self.of: (Commonmarker::Node node) -> String
+
+      # The text of +node+ alone: its literal, a space for a line break, or
+      # nothing.
+      def self.piece: (Commonmarker::Node node) -> String
+    end
+  end
+end

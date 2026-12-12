@@ -10,6 +10,10 @@ gem "rdoc", "8.1.0"
 
 gem "rake", "~> 13.0"
 
+# commonmarker's precompiled gems declare Ruby older than 4.1, so Bundler
+# compiles its Rust extension from source on every platform.
+gem "commonmarker", force_ruby_platform: true
+
 # ferro-usage_lib and ferro-kdl aren't on RubyGems.org. Bundler checks out each
 # release's tag and compiles the gem's Rust extension from source.
 gem "ferro-usage_lib", git: "https://github.com/setdef/Ferro", tag: "ferro-usage_lib/v0.10.4",

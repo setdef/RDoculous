@@ -1,0 +1,71 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class GitHubMarkdownTest < Minitest::Test
+  # A sanitizer that marks what it was given, so a test sees that the page
+  # went through it.
+  class Marking
+    def clean(html) = "<!-- cleaned -->#{html}"
+  end
+
+  def test_renders_raw_html_as_written = assert_includes html("<details open>\n<summary>More</summary>\n\nText.\n\n</details>\n"), "<details open>\n<summary>More</summary>\n<p>Text.</p>\n</details>"
+
+  def test_hands_the_page_to_the_sanitizer = assert html("Text.\n").start_with?("<!-- cleaned --><p>Text.</p>")
+
+  def test_renders_an_alert = assert_includes html("> [!WARNING]\n> Careful.\n"), %(<div class="markdown-alert markdown-alert-warning">\n<p class="markdown-alert-title">Warning</p>)
+
+  def test_renders_a_footnote = assert_includes html("A claim.[^1]\n\n[^1]: The source.\n"), %(<section class="footnotes" data-footnotes>)
+
+  def test_renders_a_task_list = assert_includes html("- [x] Done\n"), %(<li><input type="checkbox" checked="" disabled="" /> Done</li>)
+
+  def test_renders_a_table = assert_includes html("| a |\n| - |\n| 1 |\n"), "<td>1</td>"
+
+  def test_renders_a_strikethrough = assert_includes html("~~gone~~\n"), "<del>gone</del>"
+
+  def test_links_a_bare_url = assert_includes html("See www.example.com.\n"), %(<a href="http://www.example.com">www.example.com</a>)
+
+  def test_renders_an_emoji_shortcode = assert_includes html(":tada:\n"), "<p>🎉</p>"
+
+  def test_marks_inline_math = assert_includes html("$x^2$\n"), %(<span data-math-style="inline">x^2</span>)
+
+  def test_marks_math_in_backticks = assert_includes html("$`y`$\n"), %(<code data-math-style="inline">y</code>)
+
+  def test_marks_a_block_of_math = assert_includes html("$$\nx\n$$\n"), %(<div data-math-style="display">)
+
+  def test_names_a_code_block_s_language_as_github_does = assert_includes html("```ruby\nputs 1\n```\n"), %(<pre lang="ruby"><code>)
+
+  def test_nests_no_strong_emphasis_in_another_as_github_does = assert_includes html("****a****\n"), "<p><strong>a</strong></p>"
+
+  def test_gives_a_heading_github_s_id = assert_includes html("## Hello, World! snake_case_here\n"), %(<h2 id="hello-world-snake_case_here">)
+
+  def test_numbers_a_repeated_heading_s_id = assert_includes html("# Same\n\n# Same\n"), %(<h1 id="same-1">)
+
+  def test_titles_the_page_with_its_first_heading_s_text = assert_equal "The guide tour", document("Intro.\n\n## The `guide` *tour*\n\n# Later\n").title
+
+  def test_escapes_the_title = assert_equal "Q &amp; A", document("# Q & A\n").title
+
+  def test_titles_a_page_without_a_heading_with_nil = assert_nil document("Text.\n").title
+
+  def test_keeps_an_image_s_alt_text_in_a_heading = assert_equal "The logo", document("# The ![logo](logo.png)\n").title
+
+  def test_collects_each_heading_s_level_and_text = assert_equal [[1, "One"], [3, "Three"]], document("# One\n\n### Three\n").headings.map { [it.level, it.text] }
+
+  def test_snips_the_first_paragraph = assert_equal "First line second line", document("# Title\n\nFirst line\nsecond line\n\nLater.\n").snippet
+
+  def test_snips_across_a_hard_break = assert_equal "A b", document("A\\\nb\n").snippet
+
+  def test_escapes_the_snippet = assert_equal "A &lt;tag&gt;", document("A `<tag>`\n").snippet
+
+  def test_snips_a_page_without_a_paragraph_as_nothing = assert_equal "", document("# Title\n").snippet
+
+  def test_keeps_a_snippet_of_the_limit_whole = assert_equal "a" * 100, document("#{'a' * 100}\n").snippet
+
+  def test_cuts_a_longer_snippet_at_the_limit = assert_equal "#{'a' * 100}…", document("#{'a' * 101}\n").snippet
+
+  private def markdown = RDoculous::GitHubMarkdown.new(sanitizer: Marking.new)
+
+  private def document(text) = markdown.document(text)
+
+  private def html(text) = document(text).html
+end

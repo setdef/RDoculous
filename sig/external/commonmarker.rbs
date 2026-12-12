@@ -1,0 +1,36 @@
+# The part of commonmarker, Ruby's wrapper of comrak, a converter of GitHub
+# Flavored Markdown, that RDoculous calls.
+class Commonmarker
+  # A converter that parses and renders with +options+, a hash of comrak's
+  # parse, render, and extension options.
+  def initialize: (?options: Hash[Symbol, Hash[Symbol, bool | String]]) -> void
+
+  # The document that +text+, UTF-8 Markdown, parses to.
+  def parse: (String text) -> Node
+
+  # The HTML of +input+, a document from #parse, as it stands.
+  def to_html: (Node input) -> String
+
+  # A node of a parsed document.
+  class Node
+    # Yields this node, then each node inside it, in document order; without
+    # a block, an enumerator of them.
+    def walk: () -> Enumerator[Node, void]
+            | () { (Node node) -> void } -> void
+
+    # The node's type, such as :heading, :link, or :text.
+    def type: () -> Symbol
+
+    # The text that a text, code, math, or raw HTML node holds.
+    def literal: () -> String
+
+    # A heading's level, from 1 to 6.
+    def header_level: () -> Integer
+
+    # A link's or an image's URL.
+    def url: () -> String
+
+    # Sets a link's or an image's URL to +url+.
+    def url=: (String url) -> String
+  end
+end

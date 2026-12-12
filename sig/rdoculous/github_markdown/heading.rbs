@@ -1,0 +1,25 @@
+module RDoculous
+  class GitHubMarkdown
+    # A heading of a Markdown page.
+    class Heading < Data
+      # The heading's level, from 1 to 6.
+      attr_reader level: Integer
+
+      # The heading's text, without its markup, such as The guide for
+      # The `guide`.
+      attr_reader text: String
+
+      # The heading that +node+, a heading of a parsed document, is.
+      def self.of: (Commonmarker::Node node) -> instance
+
+      # The heading of +level+, with +text+.
+      def self.new: (level: Integer, text: String) -> instance
+
+      # The heading of +level+, with +text+.
+      def initialize: (level: Integer, text: String) -> void
+
+      # The text, escaped as HTML.
+      def html: () -> String
+    end
+  end
+end
