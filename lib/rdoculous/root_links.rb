@@ -10,9 +10,7 @@ module RDoculous
 
     private def rooted_source(url, source) = "rdoc-image:#{root(source)}#{url.delete_prefix("rdoc-image:#{source}")}"
 
-    private def root(url) = RootUrl.new(text: FileUrl.new(text: url, folder:).from_root, page: version_page).relative
-
-    private def folder = (@from_path == Page::MAIN) ? File.dirname(@context.full_name) : "."
+    private def root(url) = PageUrl.new(text: url, path: @from_path, file: @context).from_page
   end
 end
 

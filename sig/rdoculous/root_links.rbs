@@ -5,8 +5,10 @@ module RDoculous
   # nothing of the version. This gives RDoc the URL from the page instead, so
   # that RDoc, and the other modules that read a URL, lead it as they lead any
   # other URL from the page.
-  module RootLinks : _LinkingAndShowing, _InVersion
+  module RootLinks : _LinkingAndShowing
     @from_path: String
+
+    @context: PageUrl::_File
 
     # RDoc's link for +url+, with +text+ as its label. Leads +url+ from the
     # page when it starts with a slash.
@@ -26,11 +28,7 @@ module RDoculous
     # page.
     def rooted_source: (String url, String source) -> String
 
-    # +url+, as +RootUrl+ leads it from the page being rendered.
+    # +url+, led from the page being rendered, as PageUrl leads it.
     def root: (String url) -> String
-
-    # The folder that a relative URL on the page leads from: the main page's
-    # file's folder on index.html, where the file is not, and . elsewhere.
-    def folder: () -> String
   end
 end

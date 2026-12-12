@@ -55,6 +55,7 @@ require_relative "rdoculous/raw_links"
 # leads from the page, as a browser reads it.
 require_relative "rdoculous/root_url"
 require_relative "rdoculous/file_url"
+require_relative "rdoculous/page_url"
 require_relative "rdoculous/root_links"
 require_relative "rdoculous/plain_text"
 require_relative "rdoculous/markdown_image"

@@ -1,0 +1,52 @@
+module RDoculous
+  # A URL on a page of the docs, as a browser reads it from the page: GitHub
+  # leads a path that starts with one slash from the root of the repository,
+  # and the main page, which RDoc renders as the version's index.html, leads
+  # a relative URL from its file's folder.
+  class PageUrl < Data
+    # What a page is rendered for: a file, or a class or a module in a
+    # comment.
+    interface _File
+      # The name of the file, from the root of the run, or of the class or
+      # the module.
+      def full_name: () -> String
+
+      # What RDoc knows of the run that holds it.
+      def store: () -> RDoc::Store
+    end
+
+    # The URL as the page gives it, such as /doc/images/chart.png.
+    attr_reader text: String
+
+    # The path of the page from the root of the run, such as
+    # doc/guide_md.html.
+    attr_reader path: String
+
+    # What the page is rendered for.
+    attr_reader file: _File
+
+    # The URL +text+ on the page at +path+, rendered for +file+.
+    def self.new: (text: String, path: String, file: _File) -> instance
+
+    # The URL +text+ on the page at +path+, rendered for +file+.
+    def initialize: (text: String, path: String, file: _File) -> void
+
+    # The URL led from the page, keeping its query and fragment, such as
+    # images/chart.png for /doc/images/chart.png on doc/guide_md.html, and
+    # profile/images/logo.png for images/logo.png on index.html when the
+    # main page's file is profile/README.md; the URL as it is when the page
+    # leads it so already.
+    def from_page: () -> String
+
+    # The path of the page in the version, which is where the run's
+    # placement puts its root, such as examples/cart/app_rb.html for
+    # cart/app_rb.html in a run over examples/.
+    def page: () -> String
+
+    private
+
+    # The folder that a relative URL on the page leads from: the main page's
+    # file's folder on index.html, where the file is not, and . elsewhere.
+    def folder: () -> String
+  end
+end
