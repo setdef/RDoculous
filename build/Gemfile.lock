@@ -20,7 +20,13 @@ GEM
     simpleidn (0.2.3)
 
 PLATFORMS
-  arm64-darwin-25
+  aarch64-linux
+  aarch64-linux-musl
+  aarch64-mingw-ucrt
+  arm64-darwin
+  x64-mingw-ucrt
+  x86_64-linux
+  x86_64-linux-musl
 
 DEPENDENCIES
   fledge!
@@ -28,6 +34,7 @@ DEPENDENCIES
 CHECKSUMS
   base64 (0.2.0) sha256=0f25e9b21a02a0cc0cea8ef92b2041035d39350946e8789c562b2d1a3da01507
   bigdecimal (3.1.9) sha256=2ffc742031521ad69c2dfc815a98e426a230a3d22aeac1995826a75dabfad8cc
+  bundler (4.0.20) sha256=7978a8ac648767f5e635bc522445b79e80a52b907a39a36c2d8085ed6bc762ae
   fledge (0.19.2)
   kdl (2.2.0) sha256=46e56c6686dbb681625a0d6c6193e4b732d6627e8758f8d5e9295309ded958e6
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
