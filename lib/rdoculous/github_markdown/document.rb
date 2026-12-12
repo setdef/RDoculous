@@ -24,11 +24,11 @@ module RDoculous
 
       def snippet = Snippet.of(nodes(:paragraph).first)
 
-      def html = markdown.html(root)
+      def html(page:) = markdown.html(root, page:)
 
       def anchor(fragment) = page_ids.anchor(fragment)
 
-      private def page_ids = @page_ids ||= PageIds.of(html)
+      private def page_ids = @page_ids ||= PageIds.of(html(page: Page::MAIN))
 
       private def of(type, kind) = nodes(type).map { kind.of(it) }
 

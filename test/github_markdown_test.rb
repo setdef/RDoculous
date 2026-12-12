@@ -6,7 +6,7 @@ class GitHubMarkdownTest < Minitest::Test
   # A sanitizer that marks what it was given, so a test sees that the page
   # went through it.
   class Marking
-    def clean(html) = "<!-- cleaned -->#{html}"
+    def clean(html, page:) = "<!-- cleaned -->#{html}"
   end
 
   # A sanitizer that counts the pages it cleans, which is the number of times
@@ -16,7 +16,7 @@ class GitHubMarkdownTest < Minitest::Test
 
     def initialize = @cleaned = 0
 
-    def clean(html) = html.tap { @cleaned += 1 }
+    def clean(html, page:) = html.tap { @cleaned += 1 }
   end
 
   def test_renders_raw_html_as_written = assert_includes html("<details open>\n<summary>More</summary>\n\nText.\n\n</details>\n"), "<details open>\n<summary>More</summary>\n<p>Text.</p>\n</details>"
@@ -114,5 +114,5 @@ class GitHubMarkdownTest < Minitest::Test
 
   private def document(text) = markdown.document(text)
 
-  private def html(text) = document(text).html
+  private def html(text) = document(text).html(page: "index.html")
 end

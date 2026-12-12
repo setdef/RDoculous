@@ -45,6 +45,6 @@ module RDoculous
 
     def self.unicode(text) = String.new(text, encoding: Encoding::UTF_8).scrub
 
-    def html(root) = sanitizer.clean(CONVERTER.to_html(root))
+    def html(root, page:) = sanitizer.clean(CONVERTER.to_html(root), page:)
   end
 end

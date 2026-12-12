@@ -7,7 +7,7 @@ module RDoculous
     interface _Sanitizer
       # +html+ without the elements and attributes that the sanitizer doesn't
       # allow.
-      def clean: (String html) -> String
+      def clean: (String html, page: String) -> String
     end
 
     # The prefix that GitHub gives each heading's id, so that no id of a
@@ -52,8 +52,10 @@ module RDoculous
     # byte that isn't.
     def self.unicode: (String text) -> String
 
-    # The cleaned HTML of +root+, a parsed document, as it stands.
-    def html: (Commonmarker::Node root) -> String
+    # The cleaned HTML of +root+, a parsed document, as it stands, with each
+    # URL in raw HTML that starts with one slash led from the root of the
+    # version's docs, as a browser reads it from +page+.
+    def html: (Commonmarker::Node root, page: String) -> String
 
     private
 

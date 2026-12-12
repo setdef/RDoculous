@@ -87,7 +87,22 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leaves_an_image_that_names_a_markdown_file_as_it_leads = assert_includes html("![A page](tour.md)"), '<img src="./tour.md"'
 
-  def test_keeps_a_tag_s_url_as_written = assert_includes html(%(<img src="/doc/images/raw.png">\n)), '<img src="/doc/images/raw.png">'
+  def test_leads_the_url_of_a_tag_that_starts_with_a_slash_from_the_root = assert_includes html(%(<img src="/doc/images/raw.png">\n)), '<img src="images/raw.png">'
+
+  def test_leads_the_url_of_a_tag_in_a_paragraph_that_starts_with_a_slash_from_the_root = assert_includes html(%(See <a href="/LICENSE">the license</a>.\n)), '<a href="../LICENSE">'
+
+  def test_keeps_the_url_of_a_tag_that_starts_with_two_slashes_as_written = assert_includes html(%(<img src="//example.com/raw.png">\n)), '<img src="//example.com/raw.png">'
+
+  def test_notes_the_file_a_tag_leads_to_from_the_root = assert_equal %w[data/prices.csv], noted(%(<a href="/data/prices.csv">prices</a>\n))
+
+  def test_notes_the_files_a_picture_leads_to_from_the_root = assert_equal %w[doc/images/dark.png doc/images/light.png], noted(%(<picture><source srcset="/doc/images/dark.png"><img src="/doc/images/light.png"></picture>\n))
+
+  def test_leads_the_url_of_a_tag_on_the_main_page_s_copy_from_its_own_path
+    page = file("profile/README.md", %(<img src="/doc/logo.png">), main_page: "profile/README.md")
+    page.description
+
+    assert_includes RDoculous::MainPageCopy.new(page).description, '<img src="../doc/logo.png">'
+  end
 
   def test_notes_the_file_a_link_leads_to = assert_equal %w[data/prices.csv], noted("[prices](/data/prices.csv)")
 

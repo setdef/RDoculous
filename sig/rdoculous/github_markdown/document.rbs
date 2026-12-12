@@ -52,8 +52,10 @@ module RDoculous
       # The text of the page's first paragraph, as Snippet cuts it.
       def snippet: () -> String
 
-      # The page's cleaned HTML, with each link and image as it stands.
-      def html: () -> String
+      # The page's cleaned HTML, with each link and image as it stands, and
+      # each URL in raw HTML that starts with one slash led from the root of
+      # the version's docs, as a browser reads it from +page+.
+      def html: (page: String) -> String
 
       # The id that a link's +fragment+, the text after its #, leads to: the
       # heading's, with GitHub's prefix, when the fragment names a heading of

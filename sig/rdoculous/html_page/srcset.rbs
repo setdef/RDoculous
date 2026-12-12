@@ -17,6 +17,10 @@ module RDoculous
       # The URLs of the images, in order, without their descriptors.
       def urls: () -> Array[String]
 
+      # The value with each URL of an image replaced by what the block gives
+      # for it, and each descriptor and separator as written.
+      def map_urls: () { (String url) -> String } -> String
+
       private
 
       # The attribute's value, split at whitespace.

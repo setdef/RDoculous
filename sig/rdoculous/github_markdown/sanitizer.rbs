@@ -11,9 +11,11 @@ module RDoculous
       # The sanitizer.
       def initialize: () -> void
 
-      # +html+ without the elements, attributes, and classes that Allowlist
-      # doesn't allow.
-      def clean: (String html) -> String
+      # +html+, the HTML of +page+, a path in the version's docs, without the
+      # elements, attributes, and classes that Allowlist doesn't allow, and
+      # with each URL that starts with one slash led from the root of the
+      # version's docs.
+      def clean: (String html, page: String) -> String
     end
   end
 end

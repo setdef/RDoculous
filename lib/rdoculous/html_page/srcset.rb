@@ -8,6 +8,8 @@ module RDoculous
 
       def urls = words.select(&:url?).map(&:url)
 
+      def map_urls(&) = text.gsub(/\S+/) { Word.new(text: it).lead(&) }
+
       private def words = text.split.map { Word.new(text: it) }
     end
   end

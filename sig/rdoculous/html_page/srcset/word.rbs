@@ -18,6 +18,10 @@ module RDoculous
 
         # The URL, without the comma that follows it.
         def url: () -> String
+
+        # The word with its URL replaced by what the block gives for it, and
+        # its comma kept; a descriptor as written.
+        def lead: () { (String url) -> String } -> String
       end
     end
   end

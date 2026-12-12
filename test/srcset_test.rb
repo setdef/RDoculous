@@ -11,5 +11,13 @@ class SrcsetTest < Minitest::Test
 
   def test_takes_a_url_that_starts_like_a_descriptor_for_a_url = assert_equal %w[2x.png 480w.png], srcset("2x.png, 480w.png").urls
 
+  def test_gives_each_url_to_the_block_and_keeps_the_rest = assert_equal "<a.png> 1x, <b.png> 1.25x,  <c.png>", srcset("a.png 1x, b.png 1.25x,  c.png").map_urls { "<#{it}>" }
+
+  def test_keeps_the_comma_after_a_url = assert_equal "<a.png>, <b.png>", srcset("a.png, b.png").map_urls { "<#{it}>" }
+
+  def test_keeps_a_descriptor_as_written = assert_equal "<a.png> 480w, <b.png> 2x", srcset("a.png 480w, b.png 2x").map_urls { "<#{it}>" }
+
+  def test_keeps_a_descriptor_that_ends_with_a_comma_whatever_the_block_gives = assert_equal "X 2x,", srcset("a.png 2x,").map_urls { "X" }
+
   private def srcset(text) = RDoculous::HtmlPage::Srcset.new(text:)
 end

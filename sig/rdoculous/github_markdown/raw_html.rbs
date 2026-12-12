@@ -1,7 +1,8 @@
 module RDoculous
   class GitHubMarkdown
     # Raw HTML in a Markdown page, a block or a tag in a paragraph, whose
-    # URLs stay as written.
+    # URLs the sanitizer leads from the root of the version when they start
+    # with one slash.
     class RawHtml < Data
       # The HTML as written.
       attr_reader html: String

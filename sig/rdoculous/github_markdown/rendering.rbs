@@ -27,7 +27,8 @@ module RDoculous
 
       # The page's cleaned HTML, with each link and image led from the path,
       # and each file it links to or shows noted in RDoc's store. A URL in
-      # raw HTML stays as written.
+      # raw HTML that starts with one slash leads from the root of the
+      # version, as a link's does; any other stays as written.
       def html: () -> String
 
       # The URL a link to +url+ has on the page: led from the page, as #lead
@@ -37,6 +38,10 @@ module RDoculous
       # +url+ led from the page, as PageUrl leads it, once its file, if any,
       # is noted.
       def lead: (String url) -> String
+
+      # +url+ as a browser reads it from the page when it starts with one
+      # slash, which leads from the root of the version; otherwise +url+.
+      def root: (String url) -> String
 
       # Notes the file of the version that +url+, a URL from the page, leads
       # to, if any.
