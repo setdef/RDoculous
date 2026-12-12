@@ -35,7 +35,7 @@ module RDoculous
       def properties: (Setting setting) -> Array[Fault]
 
       # A fault when +setting+ has child nodes.
-      def children: (Setting setting) -> Array[Fault]
+      def children: (Setting setting) -> Fault?
     end
   end
 end

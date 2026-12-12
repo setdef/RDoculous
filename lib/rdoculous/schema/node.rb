@@ -19,11 +19,11 @@ module RDoculous
 
       private def too_often(count) = "#{name} is given #{count} times, and RDoculous takes at most #{@count.max}"
 
-      private def faults_of(setting) = [*properties(setting), *children(setting), *@value.faults(setting)]
+      private def faults_of(setting) = [*properties(setting), children(setting), *@value.faults(setting)].compact
 
       private def properties(setting) = setting.properties.map { Fault.at(it, "#{name} can't have a property") }
 
-      private def children(setting) = setting.children? ? [Fault.at(setting, "#{name} can't have child nodes")] : []
+      private def children(setting) = setting.children? ? Fault.at(setting, "#{name} can't have child nodes") : nil
     end
   end
 end
