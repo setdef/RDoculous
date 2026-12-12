@@ -1,11 +1,11 @@
 # Publish your docs site to GitHub Pages
 
-Each release of RDoculous carries a GitHub Actions workflow that builds your project's docs site with that release and publishes it to your repository's GitHub Pages. You call it from a workflow in your repository, pinned to a release of RDoculous, and that one pin chooses both the workflow and the RDoculous it runs.
+RDoculous publishes a GitHub Actions workflow that builds your project's docs site and deploys it to your repository's GitHub Pages. You call it from a workflow in your repository, pinned to a release of RDoculous. GitHub runs the workflow as it is at that release, and the workflow installs that release of RDoculous to build your site.
 
 ## Before you start
 
 - Your project's repository is on GitHub, and its Actions settings allow actions and reusable workflows from other repositories.
-- RDoculous builds a page for each release of your project from its `vMAJOR.MINOR.PATCH` tag, such as `v1.2.3`. A project with no such tag gets a site of its default branch alone.
+- Your site has a section for your default branch, `trunk/`, and a section for each minor version of your project, such as `v1.2/`, which RDoculous builds from the newest `vMAJOR.MINOR.PATCH` tag of that minor version, such as `v1.2.3`. A project with no such tag gets a site of its default branch alone.
 - Settings for the site go in `.config/rdoculous/config.kdl`, as for a build on your computer. The workflow doesn't need a secret, or any setting beyond those.
 
 ## Turn on Pages for GitHub Actions
@@ -15,7 +15,7 @@ Do this once for each repository:
 1. On GitHub, open your repository's **Settings**, then **Pages**.
 2. Under "Build and deployment", under "Source", select **GitHub Actions**.
 
-The workflow can't turn Pages on: GitHub's `actions/configure-pages` needs a token other than the run's `GITHUB_TOKEN` to do that, and the workflow uses only `GITHUB_TOKEN`.
+The workflow can't turn Pages on: `actions/configure-pages` needs a token other than the run's `GITHUB_TOKEN` to do that, and the workflow uses only `GITHUB_TOKEN`.
 
 ## Add the calling workflow
 
@@ -44,7 +44,7 @@ jobs:
 
 Push it to your default branch. GitHub then runs the workflow on each push to the default branch, on each pushed tag that starts with `v`, and when you start it from your repository's **Actions** tab. Each run builds the site and publishes it at your repository's Pages address, which the run's "Publish the site" job links to.
 
-The `docs` job grants the permissions, because a called workflow gets only the permissions its calling job gives it, and with `permissions: {}` at the top that is nothing. Each job of RDoculous's workflow takes only what it needs of them:
+Set the permissions on the `docs` job: a called workflow gets only the permissions its calling job gives it, and `permissions: {}` at the top gives it none. Each job of RDoculous's workflow asks for only what it needs of them:
 
 | Permission | Job | What it's for |
 | - | - | - |
@@ -54,13 +54,13 @@ The `docs` job grants the permissions, because a called workflow gets only the p
 
 ### What each run builds
 
-Each run checks out your default branch, with every tag, whatever event started it, and builds the site from that checkout: your default branch as `trunk/`, and each release from its tag. So a run that a pushed tag starts builds the same site as a push to your default branch would, with the release that the tag marks in it.
+Each run checks out your default branch, with every tag, whatever event started it, and builds the site from that checkout: your default branch as `trunk/`, and each minor version from its newest patch tag. So a run that a pushed tag starts builds the same site as a push to your default branch would, including the release that the tag marks.
 
 GitHub runs one of these runs at a time in your repository. A run that starts while another runs waits for it, and a newer run takes the place of one that waits, so the last run to publish is the newest.
 
 ## Allow tags to deploy
 
-GitHub creates an environment named `github-pages` for Pages, and the workflow's "Publish the site" job deploys in it. When the environment's "Deployment branches and tags" is set to **Selected branches and tags**, GitHub deploys only from a run whose branch or tag matches one of its rules, and a run that a pushed tag starts has the tag's. To let releases publish the site:
+GitHub creates an environment named `github-pages` for Pages, and the workflow's "Publish the site" job deploys in it. When the environment's "Deployment branches and tags" is set to **Selected branches and tags**, GitHub lets a run deploy only when the run's branch or tag matches one of the rules, and a run that a pushed tag starts runs on that tag. To let releases publish the site:
 
 1. Open your repository's **Settings**, then **Environments**, then **github-pages**.
 2. Under "Deployment branches and tags", click **Add deployment branch or tag rule**.
@@ -70,7 +70,7 @@ Keep the rule that matches your default branch. When the setting is **No restric
 
 ## Move to a newer RDoculous
 
-Change `vX.Y.Z` in your calling workflow to the newer release. The next run uses that release's workflow and installs that release of RDoculous, so your site changes only when you move the pin.
+Change `vX.Y.Z` in your calling workflow to the newer release. The next run installs that release of RDoculous and runs the workflow as it is at that release, so the RDoculous that builds your site changes only when you change the pin.
 
 To pin by commit instead of by tag, as many projects pin every action, give the SHA of the commit that the release's tag points at, and keep the version in a comment:
 
@@ -78,7 +78,7 @@ To pin by commit instead of by tag, as many projects pin every action, give the 
     uses: setdef/RDoculous/.github/workflows/github-pages.yml@0123456789abcdef0123456789abcdef01234567 # vX.Y.Z
 ```
 
-The workflow finds the release by that commit. A pin of a commit that no release's tag points at, such as a branch's newest commit usually is, fails the run with the error "Not a release of RDoculous".
+The workflow installs the release whose tag points at the commit you pinned. When no release's tag points at that commit, as is usual for a branch's newest commit, the step "Find the release of RDoculous that the caller pinned" fails with the error "Not a release of RDoculous", and the run stops.
 
 ## What the workflow doesn't do
 
