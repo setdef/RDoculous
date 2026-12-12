@@ -25,6 +25,14 @@ document {
             type boolean
         }
     }
+    node main-page description="The path of a file of the project, from the project's root, such as profile/README.md, that is each version's main page and so its index.html, and which also has its page at its own path. A version without a file that git lists at that path takes the README at its root, as it does without this setting." {
+        max 1
+        value {
+            min 1
+            max 1
+            type string
+        }
+    }
     node style-sheet description="The path of a CSS file of the project, from the project's root, such as doc/custom.css. The file must be one that git lists. Every page of every version links it after RDoculous's style sheet. Without it, pages link no style sheet of the project's." {
         max 1
         value {

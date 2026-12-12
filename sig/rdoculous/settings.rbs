@@ -16,6 +16,10 @@ module RDoculous
     # give one.
     attr_reader style_sheet: String?
 
+    # The path, relative to the project's root, of the file that each version
+    # takes as its main page when it has one, or nil when the settings don't
+    # give one.
+    attr_reader main_page: String?
     # The settings that +document+, a settings file that matches
     # Schema::SETTINGS, gives, with each setting it leaves out at its
     # default.
@@ -24,11 +28,11 @@ module RDoculous
     # The text of the setting +name+ in +document+, or nil when it gives none.
     def self.string: (Ferro::Kdl::KdlDocument document, String name) -> String?
 
-    # The settings with +name+, +check_links+, and +style_sheet+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?) -> instance
+    # The settings with +name+, +check_links+, +style_sheet+, and +main_page+.
+    def self.new: (name: String?, check_links: bool, style_sheet: String?, main_page: String?) -> instance
 
-    # The settings with +name+, +check_links+, and +style_sheet+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?) -> void
+    # The settings with +name+, +check_links+, +style_sheet+, and +main_page+.
+    def initialize: (name: String?, check_links: bool, style_sheet: String?, main_page: String?) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool

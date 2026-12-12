@@ -5,6 +5,9 @@ module RDoculous
     # repository.
     def listed: () -> Array[String]
 
+    # Which file is the version's main page.
+    def main_page: () -> MainPage
+
     # The contents of each of +paths+ that is one of the version's plain
     # files, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
@@ -13,8 +16,14 @@ module RDoculous
   # A version whose docs are built from those of its files that Sources
   # selects.
   module Documented : _ListingFiles
-    # The contents of each plain file the docs are built from, by its path
-    # relative to the root of the repository.
+    # The contents of each plain file the docs are built from, and of the
+    # file at the path of the main page, by its path relative to the root of
+    # the repository.
     def files: () -> Hash[String, String]
+
+    private
+
+    # Whether the docs are built from the file at +path+.
+    def documented?: (String path) -> bool
   end
 end

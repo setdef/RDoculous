@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The `main-page` setting gives the path of a file in the project, such as `profile/README.md`, that is the main page of each version in place of the README at the root of its repository. The file is the version's `index.html` and also has its page at its own path, and a version without a file at that path takes the README at its root. A link in a project's Markdown to the file reaches the main page, and the relative links of the file lead from the folder it is in.
+
 ### Fixed
 
 - The site's front page, `index.html`, has the style of the site's other pages: it links Aliki's style sheet, RDoculous's, and a project's `style-sheet`, from the folder of the latest release, or of `trunk/` when there is no release. Its `<body>` has the class `rdoculous-front-page`, so a project's style sheet can single the page out with a selector such as `body.rdoculous-front-page`.

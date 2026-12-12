@@ -1,0 +1,35 @@
+module RDoculous
+  # Which file of a version is its main page, which RDoc renders as the
+  # version's index.html: the file that a project's settings name, when the
+  # version has it, or else the README.
+  class MainPage < Data
+    # The names a README may have, in the order the main page is chosen from.
+    READMES: Array[String]
+
+    # The main page of a version whose project names no file: its README.
+    DEFAULT: MainPage
+
+    # The path, relative to the root of the repository, of the file that the
+    # settings name, or nil when they name none.
+    attr_reader named: String?
+
+    # The main page that is the file at +named+, if the version has it.
+    def self.new: (named: String?) -> instance
+
+    # The main page that is the file at +named+, if the version has it.
+    def initialize: (named: String?) -> void
+
+    # RDoc's arguments for the main page among +paths+, the paths of a
+    # version's files: the named file when it is one of them, else the
+    # first README among them; none when there is neither.
+    def arguments: (Array[String] paths) -> Array[String]
+
+    # Whether +path+ is the file that the settings name.
+    def selects?: (String path) -> bool
+
+    private
+
+    # The file among +paths+ that is the main page, or nil.
+    def file: (Array[String] paths) -> String?
+  end
+end

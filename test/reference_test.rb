@@ -5,7 +5,7 @@ require_relative "test_helper"
 class ReferenceTest < Minitest::Test
   # A version whose docs are built from +files+, and which holds +others+
   # too, such as images.
-  Version = Data.define(:files, :others) do
+  Version = Data.define(:files, :others, :main_page) do
     def folder = "v1.2"
     def label = "v1.2.3"
     def read(paths) = files.merge(others).slice(*paths)
@@ -15,6 +15,28 @@ class ReferenceTest < Minitest::Test
     write({ "README.md" => "# Shop\n\nThe shop's README.\n", "doc/guide.md" => "# Guide\n" }, site)
 
     assert_includes File.read(File.join(folder, "index.html")), "The shop&#39;s README."
+  end
+
+  def test_makes_the_named_file_the_main_page_and_gives_it_its_own_page_too = in_folder do |site, folder|
+    write({ "README.md" => "# Shop\n\nThe shop's README.\n", "profile/README.md" => "# The organization\n\nWho we are.\n" }, site, main_page: "profile/README.md")
+
+    assert_includes File.read(File.join(folder, "index.html")), "Who we are."
+    assert_includes File.read(File.join(folder, "profile/README_md.html")), "Who we are."
+    assert_includes File.read(File.join(folder, "README_md.html")), "The shop&#39;s README."
+  end
+
+  def test_makes_the_readme_the_main_page_when_the_version_lacks_the_named_file = in_folder do |site, folder|
+    write({ "README.md" => "# Shop\n\nThe shop's README.\n" }, site, main_page: "profile/README.md")
+
+    assert_includes File.read(File.join(folder, "index.html")), "The shop&#39;s README."
+  end
+
+  def test_leads_the_links_of_a_main_page_in_a_folder_from_its_file_on_both_pages_and_publishes_what_they_show = in_folder do |site, folder|
+    write({ "README.md" => "# Shop\n", "profile/README.md" => "# Org\n\n![Logo](images/logo.png)\n" }, site, others: { "profile/images/logo.png" => "logo" }, main_page: "profile/README.md")
+
+    assert_includes File.read(File.join(folder, "index.html")), 'src="profile/images/logo.png"'
+    assert_includes File.read(File.join(folder, "profile/README_md.html")), 'src="images/logo.png"'
+    assert_equal "logo", File.read(File.join(folder, "profile/images/logo.png"))
   end
 
   def test_writes_a_version_with_no_readme = in_folder do |site, folder|
@@ -108,8 +130,8 @@ class ReferenceTest < Minitest::Test
     refute_path_exists File.join(folder, "sig/shop/cart.rbs")
   end
 
-  private def write(files, site, others: {}, style_sheets: [])
-    version = Version.new(files, others)
+  private def write(files, site, others: {}, style_sheets: [], main_page: nil)
+    version = Version.new(files, others, RDoculous::MainPage.new(named: main_page))
     RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version), style_sheets:).write(site)
   end
 

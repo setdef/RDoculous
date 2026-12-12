@@ -36,6 +36,7 @@ end
 
 RDoc::Text.singleton_class.prepend(RDoculous::Anchors)
 RDoc::Markdown.prepend(RDoculous::HtmlBlocks)
+require_relative "rdoculous/main_page"
 require_relative "rdoculous/main_page_links"
 require_relative "rdoculous/included_files"
 require_relative "rdoculous/url"

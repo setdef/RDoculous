@@ -13,6 +13,10 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_defaults_add_no_style_sheet = assert_nil RDoculous::Settings::DEFAULT.style_sheet
 
+  def test_s_defaults_name_no_main_page = assert_nil RDoculous::Settings::DEFAULT.main_page
+
+  def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
+
   def test_reads_the_project_s_name = assert_equal "The Shop", settings(%(name "The Shop"\n)).name
 
   def test_reads_the_opt_in_to_checking_links = assert settings("check-links #true\n").check_links?
@@ -51,6 +55,10 @@ class SettingsFileTest < Minitest::Test
   def test_stops_on_a_style_sheet_that_is_a_folder = assert_match(/:1: style-sheet takes .*doc isn't one\z/, stopped(%(style-sheet "doc"\n), files: { "doc/custom.css" => "body {}\n" }))
 
   def test_s_project_names_the_checkout_s_file_of_its_style_sheet = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) { assert_equal [File.join(it.root, "doc/custom.css")], it.style_sheets }
+
+  def test_s_project_gives_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.main_page }
+
+  def test_s_project_names_no_main_page_without_a_setting = in_repository(nil) { assert_equal RDoculous::MainPage::DEFAULT, it.main_page }
 
   def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style_sheets }
 

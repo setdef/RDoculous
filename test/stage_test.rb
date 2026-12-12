@@ -9,6 +9,16 @@ class StageTest < Minitest::Test
     assert_equal ["--root", folder, "--main", "README.md", File.join(folder, "lib/shop.rb"), File.join(folder, "README.md")], arguments
   end
 
+  def test_gives_rdoc_the_named_file_as_the_main_page = Dir.mktmpdir do |folder|
+    arguments = RDoculous::Stage.new(folder:, files: { "profile/README.md" => "", "README.md" => "" }, main_page: RDoculous::MainPage.new(named: "profile/README.md")).arguments
+
+    assert_equal ["--root", folder, "--main", "profile/README.md"], arguments.first(4)
+  end
+
+  def test_gives_rdoc_the_readme_as_the_main_page_when_the_files_lack_the_named_file = Dir.mktmpdir do |folder|
+    assert_equal ["--root", folder, "--main", "README.md"], RDoculous::Stage.new(folder:, files: { "README.md" => "" }, main_page: RDoculous::MainPage.new(named: "profile/README.md")).arguments.first(4)
+  end
+
   def test_gives_rdoc_no_main_page_without_a_readme = Dir.mktmpdir do |folder|
     assert_equal ["--root", folder, File.join(folder, "lib/shop.rb")], RDoculous::Stage.new(folder:, files: { "lib/shop.rb" => "" }).arguments
   end

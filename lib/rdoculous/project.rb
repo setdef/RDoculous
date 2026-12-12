@@ -19,12 +19,14 @@ module RDoculous
 
     def check_links? = @settings.check_links?
 
+    def main_page = MainPage.new(named: @settings.main_page)
+
     def style_sheets = [@settings.style_sheet].compact.map { File.join(root, it) }
 
-    def versions = [Trunk.new(git: @git, root:), *releases]
+    def versions = [Trunk.new(git: @git, root:, main_page:), *releases]
 
     def latest = releases.first
 
-    private def releases = @releases ||= Release.all(@git)
+    private def releases = @releases ||= Release.all(@git, main_page:)
   end
 end

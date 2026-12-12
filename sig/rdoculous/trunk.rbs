@@ -10,8 +10,12 @@ module RDoculous
     # Whether +file+ is a plain file, reached through no symbolic link.
     def self.plain_file?: (String file) -> bool
 
-    # Trunk of the repository whose root is +root+.
-    def initialize: (git: Git, root: String) -> void
+    # Which file is the main page.
+    attr_reader main_page: MainPage
+
+    # Trunk of the repository whose root is +root+, whose main page is
+    # +main_page+.
+    def initialize: (git: Git, root: String, ?main_page: MainPage) -> void
 
     # Always trunk.
     def folder: () -> String

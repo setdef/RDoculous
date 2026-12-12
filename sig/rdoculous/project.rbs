@@ -8,8 +8,12 @@ module RDoculous
     # v1.2.3.
     def label: () -> String
 
-    # The contents of each file the docs are built from, by its path relative
-    # to the root of the repository.
+    # Which file is the version's main page.
+    def main_page: () -> MainPage
+
+    # The contents of each file the docs are built from, and of the file at
+    # the path of the main page, by its path relative to the root of the
+    # repository.
     def files: () -> Hash[String, String]
 
     # The contents of each of +paths+, relative to the root of the
@@ -42,6 +46,10 @@ module RDoculous
     # Whether the project's settings opt in to failing a build on a link
     # that leads nowhere.
     def check_links?: () -> bool
+
+    # The main page that each version takes: the file that the project's
+    # settings name, when the version has it, or else its README.
+    def main_page: () -> MainPage
 
     # The full path of each CSS file in the checkout that the project's
     # settings give for every page to link, or none when they give none.

@@ -11,6 +11,12 @@ class SchemaTest < Minitest::Test
 
   def test_finds_a_style_sheet_given_twice = assert_equal ["2: style-sheet is given 2 times, and RDoculous takes at most 1"], faults(%(style-sheet "a.css"\nstyle-sheet "b.css"\n))
 
+  def test_passes_a_main_page = assert_empty faults(%(main-page "profile/README.md"\n))
+
+  def test_finds_a_main_page_of_the_wrong_type = assert_equal ["1: main-page takes a string, not 7"], faults("main-page 7\n")
+
+  def test_finds_a_main_page_given_twice = assert_equal ["2: main-page is given 2 times, and RDoculous takes at most 1"], faults(%(main-page "a.md"\nmain-page "b.md"\n))
+
   def test_passes_no_settings = assert_empty faults("")
 
   def test_finds_a_setting_it_doesn_t_name = assert_equal ["2: RDoculous has no setting named colour"], faults(%(name "Shop"\ncolour red\n))

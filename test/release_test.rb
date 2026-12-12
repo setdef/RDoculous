@@ -25,6 +25,12 @@ class ReleaseTest < Minitest::Test
     release("v1.1.0").files
   )
 
+  def test_reads_the_file_the_main_page_names_with_the_files_the_docs_are_built_from = assert_equal "# A test.\n", release("v1.1.0", main_page: "test/shop_test.rb").files.fetch("test/shop_test.rb")
+
+  def test_reads_no_file_the_docs_aren_t_built_from_without_a_main_page = refute_includes release("v1.1.0").files, "test/shop_test.rb"
+
+  def test_gives_each_release_the_main_page = assert_equal [RDoculous::MainPage.new(named: "profile/README.md")], RDoculous::Release.all(RDoculous::Git.new(Shop.repository.root), main_page: RDoculous::MainPage.new(named: "profile/README.md")).map(&:main_page).uniq
+
   def test_reads_any_plain_file_the_tag_has_among_the_paths_asked = assert_equal(
     { "doc/images/cart.png" => "A picture of the cart.\n", "doc/old.md" => "# Old\n" },
     release("v1.1.0").read(%w[doc/images/cart.png doc/old.md doc/link.md doc/new.md])
@@ -38,5 +44,5 @@ class ReleaseTest < Minitest::Test
     repository&.delete
   end
 
-  private def release(tag) = RDoculous::Release.new(git: RDoculous::Git.new(Shop.repository.root), tag:)
+  private def release(tag, main_page: nil) = RDoculous::Release.new(git: RDoculous::Git.new(Shop.repository.root), tag:, main_page: RDoculous::MainPage.new(named: main_page))
 end

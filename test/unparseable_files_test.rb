@@ -8,6 +8,7 @@ class UnparseableFilesTest < Minitest::Test
   Version = Data.define(:files) do
     def folder = "v0.9"
     def label = "v0.9.1"
+    def main_page = RDoculous::MainPage::DEFAULT
     def read(paths) = files.slice(*paths)
   end
 

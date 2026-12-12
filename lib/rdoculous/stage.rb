@@ -2,13 +2,12 @@
 
 module RDoculous
   class Stage
-    def initialize(folder:, files:)
+    def initialize(folder:, files:, main_page: MainPage::DEFAULT)
       @folder = folder
       @files = files
+      @main_page = main_page
     end
 
-    def arguments = ["--root", @folder, *main_page, *Copy.new(@folder).write(@files)]
-
-    private def main_page = [Sources.main_page(@files.keys)].compact.flat_map { ["--main", it] }
+    def arguments = ["--root", @folder, *@main_page.arguments(@files.keys), *Copy.new(@folder).write(@files)]
   end
 end

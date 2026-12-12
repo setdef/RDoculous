@@ -99,6 +99,7 @@ class SiteTest < Minitest::Test
   def test_sends_a_link_to_the_readme_to_the_main_page = assert_includes read("v1.1/doc/guide_md.html"), 'href="../index.html#shop"'
 
   Version = Data.define(:label, :folder, :files) do
+    def main_page = RDoculous::MainPage::DEFAULT
     def read(paths) = files.slice(*paths)
   end
 
@@ -113,6 +114,7 @@ class SiteTest < Minitest::Test
   Peeking = Data.define(:parent, :seen) do
     def label = "trunk"
     def folder = "trunk"
+    def main_page = RDoculous::MainPage::DEFAULT
     def files = {}.tap { seen.concat(Dir.children(parent)) }
     def read(_paths) = {}
   end
@@ -178,6 +180,17 @@ class SiteTest < Minitest::Test
       assert_match(/rdoculous\.css.*custom\.css/m, File.read(File.join(public, folder, "index.html")))
     end
     assert_equal %w[v1.0/css/rdoc.css v1.0/rdoculous.css v1.0/custom.css], stylesheets(File.read(File.join(public, "index.html")))
+  ensure
+    repository&.delete
+  end
+
+  def test_takes_each_version_s_main_page_from_its_own_files_at_the_path_of_the_setting = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Shop\n\nThe README.\n").commit(tag: "v1.0.0")
+    repository.write(".config/rdoculous/config.kdl" => %(main-page "profile/README.md"\n), "profile/README.md" => "# Org\n\nThe profile.\n")
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+
+    assert_includes File.read(File.join(public, "trunk", "index.html")), "The profile."
+    assert_includes File.read(File.join(public, "v1.0", "index.html")), "The README."
   ensure
     repository&.delete
   end

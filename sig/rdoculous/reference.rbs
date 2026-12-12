@@ -35,6 +35,9 @@ module RDoculous
     # wrote, such as the main page's index.html.
     def publish: (RDoc::Store store, String into) -> Array[String]
 
+    # The stage of the version's files in +folder+.
+    def stage: (String folder) -> Stage
+
     # RDoc's command line for +stage+, into the folder +into+.
     def arguments: (Stage stage, String into) -> Array[String]
   end
