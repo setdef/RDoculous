@@ -1,6 +1,6 @@
 # How RDoculous builds its app
 
-This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. [README.md](../../README.md) says how to build it.
+This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. To build the app for the computer you're on, run `bin/setup` once, then `mise x -- bin/build-app`, which writes `build/dist/rdoculous-PLATFORM.tar.gz`. [README.md](../../README.md) says how a project installs and runs the app.
 
 ## Why the app is built from a staging folder
 
@@ -20,6 +20,6 @@ Fledge reads four more files beside those, so the script copies them too:
 
 ## Traps
 
-- Fledge's gem needs Ruby 4.1, the Ruby in every Fledge runtime, so `mise.toml` pins that Ruby and the tests run on the Ruby the app ships with. Until Ruby 4.1.0's release the pin is a preview, and Fledge's release tag in `build/Gemfile` decides which: move the two together, to the version in that tag's `runtime/sources.yml`.
+- Fledge's gem needs Ruby 4.1, the Ruby in every Fledge runtime, so `mise.toml` pins that Ruby and the tests run on the Ruby the app ships with. Until Ruby 4.1.0's release the pin is a preview: the one that Fledge, at the tag in `build/Gemfile`, builds its runtimes from. Move the two together, to the version in that tag's `runtime/sources.yml`.
 - Fledge ships every gem `bundle exec` would set up, so the script leaves the `check` group (RuboCop, Steep, and the rest) out with `BUNDLE_WITHOUT=check`, which sets Bundler's `without` for that build alone (setdef/Fledge, `docs/how-to/smaller-apps.md`, "Leave gem groups out"). A gem that the app loads at run time must not move into that group, and a new group of gems that only the checks use needs naming in `BUNDLE_WITHOUT` too, with a colon between the names.
 - Fledge writes `app/.bundle/config` into the app, with the `without` setting in it. The working copy's `.gitignore` lists `.bundle/`, so a check that every file of the app is one Git doesn't ignore must skip that file.
