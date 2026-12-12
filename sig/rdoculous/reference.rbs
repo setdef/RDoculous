@@ -8,8 +8,9 @@ module RDoculous
     @err: IO
 
     # The docs of +version+ of the project named +name+, whose pages show
-    # +switcher+, and which says on +err+ each file of the version that RDoc
-    # can't parse and so leaves out.
+    # +switcher+, and which says on +err+ each warning that RDoc prints for
+    # the version, and each file of the version that RDoc can't parse and so
+    # leaves out.
     def initialize: (name: String, version: _Version, switcher: Switcher, ?err: IO) -> void
 
     # Writes the docs into the version's folder in +site+, with the project's
@@ -19,10 +20,15 @@ module RDoculous
 
     private
 
+    # Runs RDoc, with what it prints said on the error stream, on the
+    # version's files, which it first writes into +folder+, and writes the
+    # docs into the folder +into+. Returns what RDoc knew of the version
+    # once it had written them.
+    def document: (String folder, String into) -> RDoc::Store
+
     # Runs RDoc, with RDoculous' theme, on the version's files, which it
     # first writes into +folder+, and writes the docs into the folder +into+.
-    # Returns what RDoc knew of the version once it had written them.
-    def document: (String folder, String into) -> RDoc::Store
+    def run: (String folder, String into) -> RDoc::Store
 
     # Says on the error stream, for each file that +store+ left out (its path
     # in the version, and why RDoc couldn't parse it), that the version's

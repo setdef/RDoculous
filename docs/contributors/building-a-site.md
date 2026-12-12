@@ -84,6 +84,20 @@ A project's old releases hold files that today's parsers can't read: RDoc 8.1.0 
 - RDoc's RBS parser reads the text without a file name, so RBS names the buffer `a.rbs` in its message. The line and column are the file's.
 - The report is the first line of the error's message, which is all that RBS gives of the file's fault. Another parser's message may have more lines, which RDoc prints in its note only.
 
+## Why RDoc's output is held and said again
+
+RDoc's warnings leave it by three routes, and no hook reaches all three: `puts`, as `ToHtmlCrossref` says an unresolved `rdoc-ref:` (to standard output, whatever `--quiet` says), `Kernel#warn`, as `PreProcess` says an `:include:` of a file it can't find, and `$stderr.puts`, as `parse_file` says its note about a file's syntax (RDoc 8.1.0). `--quiet` silences only the warnings that go through `RDoc::Options#warn`. `RDocOutput` holds both of the process's streams for the run of a version and says what RDoc printed on the error stream, so that no warning is left out for want of a hook.
+
+- **Each line starts with the version's label,** as the line about a file left out does, because a project's versions build one after another and a bare warning would not say which one it is about.
+- **The path is the file's in the project.** RDoc names a file by its path in the temporary folder, so `RDocOutput` removes the folder's path from each line, as `UnparseableFiles` reports the path from the root. A warning that names a page by its path in the site, as RDoc's does for an unresolved `rdoc-ref:`, has no folder to remove, and RDoc's warning holds no path of the file the page is from.
+- **Said when the run ends, errors included,** so that RDoc's note about a file's syntax, which comes before the `Error` that `IncludedFiles` raises, reaches the reader with the version, and a build that stops says what RDoc printed before it did.
+- **A file, not a string.** Steep types `$stdout` and `$stderr` as `IO`, which a `StringIO` isn't; `Tempfile.create` gives a `File`.
+
+### Traps
+
+- Swapping `$stdout` and `$stderr` is a change of the whole process, which is safe because versions build one after another, never in threads, as [the next section](#why-rdoc-runs-in-the-same-process) says.
+- The tests make `Kernel#warn` raise, so a test of a warning that goes through it runs inside `UnraisedWarnings.on`.
+
 ## Why RDoc runs in the same process
 
 `Theme::Factory` builds `RDoc::Options` through RDoc's option parser and calls `RDoc::RDoc#document`, so the RDoc that RDoculous pins, with RDoculous' prepends to it, renders every version. Running the RDoc that a version's bundle locks, or the version's Rake tasks, would break on any version whose bundle no longer installs, and would render each version with different fixes. RDoc changes the current folder while it writes, so versions build one after another, never in threads.

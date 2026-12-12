@@ -1,0 +1,30 @@
+module RDoculous
+  # What RDoc prints while it documents one version, said on the error
+  # stream, each line with the version's label.
+  class RDocOutput
+    @folder: String
+    @label: String
+    @err: IO
+
+    # Says what RDoc prints for the version labelled +label+ on +err+, with
+    # the path of a file in +folder+, where RDoc reads the version's files,
+    # given as its path in the version.
+    def initialize: (folder: String, label: String, err: IO) -> void
+
+    # Runs the block, holds what it prints on standard output and standard
+    # error, and says it on the error stream when the block ends, even when
+    # it ends in an error, each line as `rdoculous: LABEL: LINE`, in the
+    # order it was printed, with no blank line. Returns what the block
+    # returns.
+    def relay: [T] () { () -> T } -> T
+
+    private
+
+    # Runs the block with standard output and standard error written into
+    # +held+, and gives them back when it ends, even in an error.
+    def hold: [T] (File held) { () -> T } -> T
+
+    # Says each line that +held+ holds on the error stream.
+    def say: (File held) -> void
+  end
+end

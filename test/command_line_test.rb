@@ -69,7 +69,12 @@ class CommandLineTest < Minitest::Test
     result = nil
     capture_io { result = run_with("build", folder: repository.root) }
 
-    assert_equal [1, "", "rdoculous: building trunk\nrdoculous: doc/guide.rdoc includes #{outside}, which is outside the version's files\n"], result
+    status, out, err = result
+
+    assert_equal [1, ""], [status, out]
+    assert_equal ["rdoculous: building trunk", "rdoculous: doc/guide.rdoc includes #{outside}, which is outside the version's files"], [err.lines.first.chomp, err.lines.last.chomp]
+    # RDoc's note about the file's syntax comes before, with the version, as every line RDoc prints does.
+    assert_includes err, "rdoculous: trunk: The internal error was:\n"
     refute_path_exists File.join(repository.root, "tmp", "site")
   ensure
     repository&.delete

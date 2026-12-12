@@ -99,6 +99,16 @@ rdoculous: v0.9.1: leaving out sig/event.rbs, which RDoc can't parse: a.rbs:3:0.
 
 The line and column in that message are those of the file's own text.
 
+RDoc warns of what it can't make sense of in a version's files, such as a `:include:` of a file that isn't there, or an `rdoc-ref:` that leads to nothing. RDoculous prints each of RDoc's warnings on standard error, as one line that starts with the version, and standard output stays empty:
+
+```text
+rdoculous: building trunk
+rdoculous: trunk: Couldn't find file to include 'notes.txt' from doc/guide.rdoc
+rdoculous: trunk: doc/guide_rdoc.html: `rdoc-ref:Cart#total` can't be resolved for `Cart#total`
+```
+
+A warning that names a file, as the first does, names it by its path in your project. RDoc names the page that holds an unresolved `rdoc-ref:` by its path in the site, as the second does. A warning never stops the build.
+
 A page can show or link to any other file of the version by its path from the page, as on GitHub, and RDoculous copies that file into the version's docs at the same path, so the link works on the site. In `docs/guide.md`, `![A chart](../images/chart.png)` shows `images/chart.png`, and in the README, `[the license](LICENSE.txt)` links to `LICENSE.txt`. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as it does from the root of a repository on GitHub, so it shows the same image from any page. RDoculous copies only the files that a page shows or links to, and only from the version's files, never from elsewhere on your computer or through a symbolic link. Where RDoc writes a file of its own at the same path, such as `index.html`, RDoc's file stays.
 
 RDoc sends a link to a Ruby, RDoc, or Markdown file to that file's page, so in `examples/cart/README.md`, `[the app](app.rb)` goes to the example's page, `app_rb.html`, and RDoculous leaves such a file out. A Markdown file in a folder other than `doc/`, `docs/`, and `examples/`, such as `.github/SECURITY.md`, has no page, so a link to one leads nowhere on the site. RDoculous finds the files in links and images written in Markdown or RDoc markup, not in an HTML tag such as `<img src="images/chart.png">`.

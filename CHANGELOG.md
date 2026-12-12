@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- RDoc's warnings, such as for an `:include:` of a file that isn't there or an `rdoc-ref:` that leads nowhere, go to standard error, not standard output, one line each that starts with the version, and name a file by its path in the project, not in a temporary folder.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

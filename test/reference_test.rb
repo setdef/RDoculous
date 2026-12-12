@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
+require "stringio"
 require_relative "test_helper"
+require_relative "support/unraised_warnings"
 
 class ReferenceTest < Minitest::Test
   # A version whose docs are built from +files+, and which holds +others+
@@ -83,9 +85,23 @@ class ReferenceTest < Minitest::Test
     refute_path_exists File.join(folder, "sig/shop/cart.rbs")
   end
 
-  private def write(files, site, others: {})
+  def test_says_on_the_error_stream_which_page_a_reference_to_nothing_is_on = in_folder do |site, _folder|
+    err = StringIO.new
+    write({ "doc/a.rdoc" => "= A\n\nSee {Gone}[rdoc-ref:Gone].\n" }, site, err:)
+
+    assert_equal "rdoculous: v1.2.3: doc/a_rdoc.html: `rdoc-ref:Gone` can't be resolved for ``\n", err.string
+  end
+
+  def test_says_on_the_error_stream_where_in_the_project_an_include_leads_to_no_file = in_folder do |site, _folder|
+    err = StringIO.new
+    UnraisedWarnings.on { write({ "doc/a.rdoc" => "= A\n\n:include: missing.txt\n" }, site, err:) }
+
+    assert_equal "rdoculous: v1.2.3: Couldn't find file to include 'missing.txt' from doc/a.rdoc\n", err.string
+  end
+
+  private def write(files, site, others: {}, err: $stderr)
     version = Version.new(files, others)
-    RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version)).write(site)
+    RDoculous::Reference.new(name: "Shop", version:, switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version), err:).write(site)
   end
 
   private def in_folder = Dir.mktmpdir { |site| yield site, File.join(site, "v1.2") }
