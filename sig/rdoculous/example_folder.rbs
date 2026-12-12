@@ -16,7 +16,8 @@ module RDoculous
 
     # The text of the first heading of +text+, a README in Markdown, as the
     # README's page has it in GitHub's Markdown, or nil when it has no
-    # heading.
+    # heading. The README's document is shared with the viewer's run, until
+    # the version's build ends.
     def self.heading: (String text) -> String?
 
     # The example's path from examples/, such as apps/todo.

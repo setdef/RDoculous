@@ -30,7 +30,15 @@ module RDoculous
 
     def initialize(sanitizer:, documents: {}) = super
 
-    def document(text) = GitHubMarkdown.unicode(text).then { documents[it] ||= Document.new(CONVERTER.parse(it), self) }
+    def document(text) = known(GitHubMarkdown.unicode(text))
+
+    def shared(text) = GitHubMarkdown.unicode(text).then { documents[it] ||= parsed(it) }
+
+    def forget = documents.clear
+
+    private def known(text) = documents.fetch(text) { parsed(text) }
+
+    private def parsed(text) = Document.new(CONVERTER.parse(text), self)
 
     def self.unicode(text) = String.new(text, encoding: Encoding::UTF_8).scrub
 

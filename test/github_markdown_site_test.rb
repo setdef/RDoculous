@@ -33,6 +33,8 @@ class GitHubMarkdownSiteTest < Minitest::Test
 
   def test_renders_the_main_page_as_github_does = assert_includes read("index.html"), 'href="doc/guide_md.html"'
 
+  def test_holds_no_document_once_the_version_is_built = assert_empty RDoculous::GitHubMarkdown::Choice::MARKDOWN.documents
+
   def test_copies_the_image_a_guide_shows = assert_equal "PNG", read("doc/images/chart.png")
 
   def test_titles_a_guide_in_the_sidebar_with_its_first_heading = assert_includes read("doc/tour_md.html"), ">The guide</a>"

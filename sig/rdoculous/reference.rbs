@@ -16,7 +16,8 @@ module RDoculous
     # Writes the docs into the version's folder in +site+, and the viewer of
     # its examples into the examples folder there, with the project's name
     # and the version's label on each page, and RDoculous' theme, and the
-    # version's files that the pages show or link to, at their paths.
+    # version's files that the pages show or link to, at their paths. No
+    # page's parsed Markdown outlives the call.
     def write: (String site) -> Array[RDoc::Store]
 
     private

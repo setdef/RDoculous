@@ -67,9 +67,15 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_cuts_a_longer_snippet_at_the_limit = assert_equal "#{'a' * 100}…", document("#{'a' * 101}\n").snippet
 
-  def test_parses_a_text_once = markdown.then { assert_same it.document("# A\n"), it.document("# A\n") }
+  def test_parses_a_shared_text_once = markdown.then { assert_same it.shared("# A\n"), it.shared("# A\n") }
 
-  def test_parses_another_text_apart = markdown.then { refute_same it.document("# A\n"), it.document("# B\n") }
+  def test_parses_another_shared_text_apart = markdown.then { refute_same it.shared("# A\n"), it.shared("# B\n") }
+
+  def test_gives_a_file_the_document_that_was_shared = markdown.then { assert_same it.shared("# A\n"), it.document("# A\n") }
+
+  def test_holds_no_document_that_was_not_shared = markdown.tap { it.document("# A\n") }.then { assert_empty it.documents }
+
+  def test_lets_go_of_what_it_shared = markdown.tap { it.shared("# A\n") }.tap(&:forget).then { assert_empty it.documents }
 
   def test_reads_a_file_s_bytes_as_utf_8 = assert_equal "Café", document("# Café\n".b).title
 

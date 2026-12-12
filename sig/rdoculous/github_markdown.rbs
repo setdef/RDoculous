@@ -19,21 +19,30 @@ module RDoculous
     # What cleans each rendered page.
     attr_reader sanitizer: _Sanitizer
 
-    # The documents it has parsed, by their text.
+    # The documents it shares, by their text.
     attr_reader documents: Hash[String, Document]
 
-    # The converter whose pages +sanitizer+ cleans, which has parsed
+    # The converter whose pages +sanitizer+ cleans, which shares
     # +documents+.
     def self.new: (sanitizer: _Sanitizer, ?documents: Hash[String, Document]) -> instance
 
-    # The converter whose pages +sanitizer+ cleans, which has parsed
+    # The converter whose pages +sanitizer+ cleans, which shares
     # +documents+.
     def initialize: (sanitizer: _Sanitizer, ?documents: Hash[String, Document]) -> void
 
-    # The document that +text+, a Markdown file's UTF-8 text, parses to,
-    # parsed once for every file and every caller that gives the same text,
-    # since each rendering leads its links again.
+    # The document that +text+, a Markdown file's UTF-8 text, parses to: the
+    # one that #shared holds for +text+, or else a new one that nothing but
+    # its file holds.
     def document: (String text) -> Document
+
+    # The document that +text+ parses to, which every caller that gives the
+    # same text gets, until #forget. Only what two runs of one version both
+    # read is worth sharing: the README of an example, whose title the docs'
+    # Examples section reads and whose page the viewer renders.
+    def shared: (String text) -> Document
+
+    # Lets go of every shared document, as a version's build ends.
+    def forget: () -> void
 
     # +text+, a file's bytes, as UTF-8, with a replacement character for each
     # byte that isn't.
@@ -41,5 +50,13 @@ module RDoculous
 
     # The cleaned HTML of +root+, a parsed document, as it stands.
     def html: (Commonmarker::Node root) -> String
+
+    private
+
+    # The document that is shared for +text+, or else a new one.
+    def known: (String text) -> Document
+
+    # The document of +text+, parsed.
+    def parsed: (String text) -> Document
   end
 end
