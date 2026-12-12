@@ -26,6 +26,8 @@ class SchemaTest < Minitest::Test
     faults(%(a\nb\na\n))
   )
 
+  def test_finds_every_setting_unnamed_when_the_schema_names_none = assert_equal ["1: RDoculous has no setting named a"], faults("a\n", schema: RDoculous::Schema.parse("document {\n}\n"))
+
   def test_finds_a_property = assert_equal ["1: name can't have a property"], faults(%(name a lang=en\n))
 
   def test_finds_child_nodes = assert_equal ["2: name can't have child nodes"], faults(%(// A comment\nname a {\n  more b\n}\n))
