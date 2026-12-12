@@ -15,5 +15,9 @@ module RDoculous
     # that +main_page+ names, or else the README. Raises Error when a path
     # leads out of the folder.
     def arguments: () -> Array[String]
+
+    # RDoc's whole command line for the copy, quiet, writing the pages into
+    # the folder +into+. Writes the files into the folder as #arguments does.
+    def command: (Pathname into) -> Array[String]
   end
 end

@@ -6,7 +6,16 @@ module RDoculous
 
     def self.of(titles) = new(phrases: forms(titles).map { Words.of(it) })
 
+    # Trims nothing: a project's settings can turn trimming off.
+    module NONE
+      def self.of(_titles) = TitleTrim.new(phrases: [])
+    end
+
     def self.forms(titles) = [*titles, SECTION].flat_map { Inflection.forms(it) }
+
+    def list(examples) = examples.map { listing(it) }.sort_by(&:order)
+
+    def listing(example) = ListedExample.new(example:, title: trim(example.title))
 
     def trim(title) = cut(Words.of(title)).then { it.empty? ? title : it.to_s }
 

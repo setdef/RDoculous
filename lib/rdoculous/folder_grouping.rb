@@ -6,6 +6,6 @@ module RDoculous
 
     def self.groups(examples) = examples.group_by(&:group).sort_by { |folder, _| [(folder == TOP) ? 1 : 0, folder] }.map { |folder, inside| group(folder, inside) }
 
-    def self.group(folder, examples) = ExampleGroup.new(name: (File.basename(folder) unless folder == TOP), examples: examples.sort_by(&:path))
+    def self.group(folder, examples) = ExampleGroup.new(name: (File.basename(folder) unless folder == TOP), examples:)
   end
 end

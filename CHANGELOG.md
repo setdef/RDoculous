@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The `examples` setting says how the docs' Examples section lists the examples. Each `group` takes a pattern, such as `group "app_*"`, that matches an example's path from `examples/` as Ruby's `File.fnmatch?` matches with `File::FNM_PATHNAME` and `File::FNM_EXTGLOB`. The section lists the groups in the order the file gives them, each titled from its pattern's text before the first wildcard, such as Apps, and lists an example that no group matches after them. Each `hide` takes a pattern too, and leaves the examples it matches out of the section while the viewer keeps their pages. `examples trim-titles=#false` lists each example by its README's first heading as written.
 - A project can publish its docs site to GitHub Pages by calling `setdef/RDoculous/.github/workflows/github-pages.yml` from a workflow in its repository, pinned to a release of RDoculous by tag or by commit. The workflow builds the site with that release, from the project's default branch and its release tags, and deploys it to the project's Pages. `docs/how-to/publish-to-github-pages.md` shows the calling workflow and the settings to change.
 
 ### Changed

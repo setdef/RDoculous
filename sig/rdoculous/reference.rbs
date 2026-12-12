@@ -3,12 +3,13 @@ module RDoculous
   # from the version's files.
   class Reference
     @look: Theme::Look
+    @run: Run
     @version: _Version
-    @err: IO
-    @github_markdown: GitHubMarkdown?
+    @publication: Publication
 
     # The docs of +version+, whose pages look as +look+ says: with the
-    # project's name, the switcher, and the project's style sheets. It says
+    # project's name, the switcher, the project's style sheets, and the
+    # Examples section. It says
     # on +err+ each file of the version that RDoc can't parse and so leaves
     # out. With +github_markdown+, the version's Markdown files render as
     # GitHub renders them; without it, as RDoc's Markdown does.
@@ -26,6 +27,10 @@ module RDoculous
     # docs', then the viewer's, if the version has examples.
     def stores: (String site) -> Array[RDoc::Store]
 
+    # The docs of the version, built from +files+, with the Examples section
+    # that the look says.
+    def docs: (Hash[String, String] files) -> Docs
+
     # The viewer of the examples among +files+, with links to the class
     # pages of +docs+, the docs' store.
     def viewer: (Hash[String, String] files, RDoc::Store docs) -> ExampleViewer
@@ -34,36 +39,11 @@ module RDoculous
     # array when the version has no example.
     def examples: (ExampleViewer viewer, String site) -> Array[RDoc::Store]
 
-    # Runs RDoc, with RDoculous' theme, on the files of +part+, which it first
-    # writes into a temporary folder, and writes the pages into the part's
-    # folder of the version's folder in +site+. Returns what RDoc knew of the
-    # files once it had written them.
+    # The run of +part+, written into the version's folder in +site+.
+    # Returns what RDoc knew of the part's files.
     def render: (_Part part, String site) -> RDoc::Store
 
-    # The folder of +part+'s pages in +site+.
-    def into: (String site, _Part part) -> String
 
-    # Runs RDoc on +stage+, the files of +part+, and writes the pages into the
-    # folder +into+.
-    def document: (_Part part, Stage stage, String into) -> RDoc::Store
 
-    # Says what +store+ left out, then copies the files its pages show or
-    # link to into the version's folder in +site+.
-    def publish: (RDoc::Store store, String site) -> Array[String]
-
-    # Copies each file that the pages in +store+ show or link to from the
-    # version into the version's folder in +site+, at its path in the
-    # version, but a file whose path RDoc already wrote, such as the main
-    # page's index.html.
-    def copy: (RDoc::Store store, String site) -> Array[String]
-
-    # The contents of each file of the version that the pages in +store+
-    # show or link to, by its path in the version.
-    def linked: (RDoc::Store store) -> Hash[String, String]
-
-    # Says on the error stream, for each file that +store+ left out (its path
-    # in the version, and why RDoc couldn't parse it), that the version's
-    # docs leave it out.
-    def report: (RDoc::Store store) -> Hash[String, String]
   end
 end

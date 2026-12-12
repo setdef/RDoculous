@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class Publication < Data.define(:version, :err)
+    def publish(store, site)
+      report(store)
+      copy(store, site)
+    end
+
+    private def copy(store, site) = folder(site).write(linked(store))
+
+    private def folder(site) = Copy.new(File.join(site, version.folder))
+
+    private def linked(store) = version.read(store.linked_files.to_a)
+
+    private def report(store) = store.left_out_files.each { |file, reason| err.puts "rdoculous: #{version.label}: leaving out #{file}, which RDoc can't parse: #{reason}" }
+  end
+end

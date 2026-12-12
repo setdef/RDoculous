@@ -1,0 +1,30 @@
+module RDoculous
+  # A run of the RDoc that RDoculous carries, with RDoculous' theme, over one
+  # part of a version.
+  class Run < Data
+    # How each page of the run looks.
+    attr_reader look: Theme::Look
+
+    # The converter of GitHub's Markdown that renders the Markdown files, or
+    # nil for RDoc's Markdown.
+    attr_reader github_markdown: GitHubMarkdown?
+
+    # The runs whose pages look as +look+ says, with +github_markdown+.
+    def self.new: (look: Theme::Look, github_markdown: GitHubMarkdown?) -> instance
+
+    # The runs whose pages look as +look+ says, with +github_markdown+.
+    def initialize: (look: Theme::Look, github_markdown: GitHubMarkdown?) -> void
+
+    # Runs RDoc on the files of +part+, which it first writes into a
+    # temporary folder, and writes the pages into the part's folder in
+    # +root+, the version's folder in the site. Returns what RDoc knew of the
+    # files once it had written them.
+    def render: (_Part part, Pathname root) -> RDoc::Store
+
+    private
+
+    # Runs RDoc on +stage+, the files of +part+, and writes the pages into the
+    # folder +into+.
+    def document: (_Part part, Stage stage, Pathname into) -> RDoc::Store
+  end
+end

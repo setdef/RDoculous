@@ -18,15 +18,13 @@ module RDoculous
     # The group's title, as Inflection gives it, or nil without a name.
     def title: () -> String?
 
-    # The group's examples, each by its title as trimmed, ordered by it.
-    def listed: () -> Array[ListedExample]
+    # The group's examples, each by its title as the trimming that +trimming+
+    # makes of the group's title trims it, ordered by that title.
+    def listed: (_Trimming trimming) -> Array[ListedExample]
 
     private
 
-    # +example+, listed by its title as trimmed.
-    def listing: (ExampleFolder example) -> ListedExample
-
-    # The trimming of the group's title and the section's.
-    def trim: () -> TitleTrim
+    # The group's title, if it has one, as the titles a trimming repeats.
+    def titles: () -> Array[String]
   end
 end

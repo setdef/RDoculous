@@ -18,6 +18,7 @@ class SiteTest < Minitest::Test
     def versions = raise(RDoculous::Error, "git ls-tree failed")
     def latest = nil
     def style_sheets = []
+    def examples = RDoculous::ExampleSettings::DEFAULT
   end
 
   def test_has_trunk_and_the_newest_patch_of_each_minor_version = assert_equal %w[.rdoculous-site index.html trunk v1.1 v1.2], Dir.children(output).sort
@@ -109,6 +110,7 @@ class SiteTest < Minitest::Test
     def latest = nil
     def check_links? = false
     def style_sheets = []
+    def examples = RDoculous::ExampleSettings::DEFAULT
   end
 
   # A version that notes what the output folder's parent holds while the
@@ -193,6 +195,21 @@ class SiteTest < Minitest::Test
 
     assert_includes File.read(File.join(public, "trunk", "index.html")), "The profile."
     assert_includes File.read(File.join(public, "v1.0", "index.html")), "The README."
+  ensure
+    repository&.delete
+  end
+
+  def test_lists_the_examples_as_the_settings_of_the_checkout_say_in_every_version = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Shop\n", "examples/app_todo/README.md" => "# Todo App\n", "examples/verify_readme/README.md" => "# Verify\n").commit(tag: "v1.0.0")
+    repository.write(".config/rdoculous/config.kdl" => %(examples {\n  group "app_*"\n  hide "verify_*"\n}\n))
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+
+    %w[trunk v1.0].each do |folder|
+      page = File.read(File.join(public, folder, "index.html")).delete("\n")
+      assert_includes page, '<li><details open><summary>App</summary><ul class="link-list"><li><a href="./examples/app_todo/README_md.html">Todo</a></li></ul></details></li>'
+      refute_includes page, "verify_readme"
+      assert_path_exists File.join(public, folder, "examples/verify_readme/README_md.html")
+    end
   ensure
     repository&.delete
   end

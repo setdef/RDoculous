@@ -1,7 +1,8 @@
 module RDoculous
   class Theme
     # How each page of a version's docs looks: the project's name in its
-    # title, the version switcher, and the project's style sheets.
+    # title, the version switcher, the project's style sheets, and how the
+    # docs' Examples section lists the examples.
     class Look < Data
       # The project's name.
       attr_reader name: String
@@ -12,13 +13,18 @@ module RDoculous
       # The CSS files that each page links after RDoculous' style sheet.
       attr_reader style_sheets: Array[String]
 
-      # The look of pages titled with +name+, showing +switcher+, and linking
-      # +style_sheets+.
-      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String]) -> instance
+      # How the docs' Examples section lists the examples.
+      attr_reader examples: ExampleSettings
 
-      # The look of pages titled with +name+, showing +switcher+, and linking
-      # +style_sheets+.
-      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String]) -> void
+      # The look of pages titled with +name+, showing +switcher+, linking
+      # +style_sheets+, and listing the examples as +examples+ says, or as
+      # ExampleSettings::DEFAULT does.
+      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String], ?examples: ExampleSettings) -> instance
+
+      # The look of pages titled with +name+, showing +switcher+, linking
+      # +style_sheets+, and listing the examples as +examples+ says, or as
+      # ExampleSettings::DEFAULT does.
+      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], ?examples: ExampleSettings) -> void
 
       # RDoc's arguments for the title of +part+'s pages, and for the style
       # sheets that each page links after Aliki's: RDoculous', then the

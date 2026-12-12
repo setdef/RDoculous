@@ -10,6 +10,13 @@ module RDoculous
     # The trimming of the words that repeat any of +titles+, or SECTION.
     def self.of: (Array[String] titles) -> TitleTrim
 
+    # The trimming that leaves every title whole, which a project's settings
+    # can choose.
+    module NONE
+      # The trimming of no phrase, whatever +_titles+ are.
+      def self.of: (Array[String] _titles) -> TitleTrim
+    end
+
     # The singular and the plural of each of +titles+ and of SECTION.
     def self.forms: (Array[String] titles) -> Array[String]
 
@@ -21,6 +28,12 @@ module RDoculous
 
     # The trimming of +phrases+.
     def initialize: (phrases: Array[Words]) -> void
+
+    # +examples+, each listed by its title as trimmed, ordered by that title.
+    def list: (Array[ExampleFolder] examples) -> Array[ListedExample]
+
+    # +example+, listed by its title as trimmed.
+    def listing: (ExampleFolder example) -> ListedExample
 
     # +title+ without the phrases at its ends, as many times as one is there,
     # with its other words as written; +title+ itself when nothing else is

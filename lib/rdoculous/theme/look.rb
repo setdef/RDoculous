@@ -2,7 +2,9 @@
 
 module RDoculous
   class Theme
-    class Look < Data.define(:name, :switcher, :style_sheets)
+    class Look < Data.define(:name, :switcher, :style_sheets, :examples)
+      def initialize(name:, switcher:, style_sheets:, examples: ExampleSettings::DEFAULT) = super
+
       def arguments(part) = ["--title", part.title(name), *[Theme::STYLESHEET, *style_sheets].flat_map { ["--template-stylesheets", it] }]
     end
   end

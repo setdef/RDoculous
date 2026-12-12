@@ -4,10 +4,8 @@ module RDoculous
   class ExampleGroup < Data.define(:name, :examples)
     def title = name&.then { Inflection.title(it, examples.size) }
 
-    def listed = examples.map { listing(it) }.sort_by(&:order)
+    def listed(trimming) = trimming.of(titles).list(examples)
 
-    private def listing(example) = ListedExample.new(example:, title: trim.trim(example.title))
-
-    private def trim = TitleTrim.of([title].compact)
+    private def titles = [title].compact
   end
 end

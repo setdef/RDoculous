@@ -17,6 +17,13 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
+  def test_reads_the_examples_settings = assert_equal(
+    RDoculous::ExampleSettings.new(groups: [RDoculous::ExamplePattern.new(text: "app_*")], hidden: [RDoculous::ExamplePattern.new(text: "verify_*")], trim_titles: false),
+    settings(%(examples trim-titles=#false {\n  group "app_*"\n  hide "verify_*"\n}\n)).examples
+  )
+
+  def test_s_project_gives_the_examples_settings = in_repository(%(examples {\n  hide "verify_*"\n}\n)) { assert_equal [RDoculous::ExamplePattern.new(text: "verify_*")], it.examples.hidden }
+
   def test_reads_the_project_s_name = assert_equal "The Shop", settings(%(name "The Shop"\n)).name
 
   def test_reads_the_opt_in_to_checking_links = assert settings("check-links #true\n").check_links?

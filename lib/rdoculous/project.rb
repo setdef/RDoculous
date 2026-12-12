@@ -21,6 +21,8 @@ module RDoculous
 
     def main_page = MainPage.new(named: @settings.main_page)
 
+    def examples = @settings.examples
+
     def style_sheets = [@settings.style_sheet].compact.map { File.join(root, it) }
 
     def versions = [Trunk.new(git: @git, root:, main_page:), *releases]

@@ -51,6 +51,10 @@ module RDoculous
     # settings name, when the version has it, or else its README.
     def main_page: () -> MainPage
 
+    # How the docs' Examples section lists each version's examples, as the
+    # project's settings say.
+    def examples: () -> ExampleSettings
+
     # The full path of each CSS file in the checkout that the project's
     # settings give for every page to link, or none when they give none.
     def style_sheets: () -> Array[String]

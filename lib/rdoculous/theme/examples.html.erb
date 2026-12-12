@@ -3,7 +3,7 @@
 <%- if group.title -%>
 <li><details open><summary><%= ERB::Util.h(group.title) %></summary><ul class="link-list">
 <%- end -%>
-<%- group.listed.each do |listed| -%>
+<%- group.listed(section.trimming).each do |listed| -%>
 <li><a href="<%= ERB::Util.h(listed.href(prefix)) %>"><%= ERB::Util.h(listed.title) %></a></li>
 <%- end -%>
 <%- if group.title -%>

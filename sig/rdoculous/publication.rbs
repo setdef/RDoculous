@@ -1,0 +1,44 @@
+module RDoculous
+  # What a run of RDoc over a part of a version adds to the site once its
+  # pages are written: the files of the version that its pages show or link
+  # to, and a line for each file it left out.
+  class Publication < Data
+    # The version.
+    attr_reader version: _Version
+
+    # Where to say which files a run left out.
+    attr_reader err: IO
+
+    # The publication of +version+'s runs, which says on +err+ which files
+    # each left out.
+    def self.new: (version: _Version, err: IO) -> instance
+
+    # The publication of +version+'s runs, which says on +err+ which files
+    # each left out.
+    def initialize: (version: _Version, err: IO) -> void
+
+    # Says what +store+, a run's, left out, then copies the files its pages
+    # show or link to into the version's folder in +site+.
+    def publish: (RDoc::Store store, String site) -> Array[String]
+
+    private
+
+    # Copies each file that the pages in +store+ show or link to from the
+    # version into the version's folder in +site+, at its path in the
+    # version, but a file whose path RDoc already wrote, such as the main
+    # page's index.html.
+    def copy: (RDoc::Store store, String site) -> Array[String]
+
+    # The copy into the version's folder in +site+.
+    def folder: (String site) -> Copy
+
+    # The contents of each file of the version that the pages in +store+
+    # show or link to, by its path in the version.
+    def linked: (RDoc::Store store) -> Hash[String, String]
+
+    # Says on the error stream, for each file that +store+ left out (its path
+    # in the version, and why RDoc couldn't parse it), that the version's
+    # docs leave it out.
+    def report: (RDoc::Store store) -> Hash[String, String]
+  end
+end

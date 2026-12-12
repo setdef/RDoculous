@@ -6,8 +6,9 @@ module RDoculous
     include Part
 
     # The docs of +version+, built from +files+, the version's, but its
-    # examples, with a section that lists the examples, if it has any.
-    def self.of: (_Version version, Hash[String, String] files) -> Docs
+    # examples, with a section that lists the examples as +examples+ says, if
+    # it lists any.
+    def self.of: (_Version version, Hash[String, String] files, ExampleSettings examples) -> Docs
 
     # The version's label, such as v1.2.3.
     attr_reader label: String

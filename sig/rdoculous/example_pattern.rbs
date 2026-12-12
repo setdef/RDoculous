@@ -1,0 +1,34 @@
+module RDoculous
+  # A pattern of the examples setting, such as app_* or widgets/*, that
+  # matches an example's path from examples/ as File.fnmatch? matches with
+  # File::FNM_PATHNAME and File::FNM_EXTGLOB, so * never crosses a /.
+  class ExamplePattern < Data
+    # The text before a pattern's first wildcard.
+    FIXED: Regexp
+
+    # The pattern that +setting+, a group or hide node, gives.
+    def self.of: (Setting setting) -> ExamplePattern
+
+    # The pattern, as the settings give it.
+    attr_reader text: String
+
+    # The pattern +text+.
+    def self.new: (text: String) -> instance
+
+    # The pattern +text+.
+    def initialize: (text: String) -> void
+
+    # Whether the pattern matches +path+, an example's path from examples/.
+    def match?: (String path) -> bool
+
+    # The name of the pattern's group, from which its title comes: the text
+    # before its first wildcard, such as app_ for app_*, or the whole
+    # pattern when it starts with a wildcard.
+    def name: () -> String
+
+    private
+
+    # The text before the pattern's first wildcard, such as app_ for app_*.
+    def fixed: () -> String
+  end
+end
