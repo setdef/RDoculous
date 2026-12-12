@@ -44,7 +44,7 @@ RDoc writes a link's or an image's URL as the page gives it, and copies only the
 - `RootUrl` leaves `//` and a lone `/` as written: `//` leads to another host, and a lone `/` leads to the root, which is a folder, not a file to copy.
 - `gen_url` gets the URL with RDoc's HTML escapes, as in `a&amp;b.png`, and an `rdoc-image:` source gets none. `FileLinks` reads the escapes back for the one and not the other, and `Url` reads the URL's percent escapes, as GitHub does for `my%20chart.png`.
 - An `rdoc-image:` source ends at the first colon that no slash follows, as RDoc splits it from the image's alt text; `FileLinks::IMAGE` repeats that rule.
-- A tag's URL is no link to RDoc: RDoc passes a raw HTML block through as it is, and `accept_raw` is the one method that sees it, so `RawLinks` prepends to it, reads the block's tags with `HtmlPage::Tag`, the scanner the link check uses, and notes each `src` and each link's `href` through `FileLinks`, by the same rules as any other URL. Only a Markdown HTML block reaches it: `HtmlBlocks`' blocks, and the ones Markdown's parser makes, are the only producers of `RDoc::Markup::Raw`, and RDoc escapes a tag in a paragraph as text. The URL stays as written, so `RootLinks` never reads it, and a link in a tag to a Ruby, RDoc, or Markdown file, or to a source file, is neither sent to a page nor copied, so it leads nowhere.
+- A tag's URL is no link to RDoc: RDoc passes a raw HTML block through as it is, and `accept_raw` is the one method that sees it, so `RawLinks` prepends to it, reads the block's tags with `HtmlPage::Tag`, the scanner the link check uses, and notes each `src` and each link's `href` through `FileLinks`, by the same rules as any other URL. Only an HTML block in a comment's Markdown reaches it: RDoc's Markdown parser is the one producer of `RDoc::Markup::Raw`, and RDoc escapes a tag in a paragraph as text. A Markdown page's raw HTML never reaches it, as [GitHub's Markdown](#how-a-markdown-page-renders-as-github-renders-it) notes that page's URLs itself. The URL stays as written, so `RootLinks` never reads it, and a link in a tag to a Ruby, RDoc, or Markdown file, or to a source file, is neither sent to a page nor copied, so it leads nowhere.
 - A relative URL in a comment in `lib/` leads from the folder of its class's page, such as `Shop/` for `Shop::Cart`, as a browser reads it, not from the Ruby file's folder.
 
 ## How a link to a source file reaches the reference
@@ -83,20 +83,6 @@ GitHub keeps `<details>`, `<picture>`, and `<kbd>` from a file's raw HTML, and r
 - A query alone, such as `?plain=1`, is a URL that selma removes and `./` would change, so a link that is only a query loses its URL.
 - html-pipeline 3.2.4's `NodeFilter` warns of an unused variable as Ruby loads it, which fails the tests, so `allowlist.rb` loads it with warnings off.
 - selma's library loads on macOS 27 only with its debug info, as [building-the-app.md](building-the-app.md) says.
-
-## How an image keeps its alt text
-
-RDoc's Markdown parser writes `![A chart](chart.png)` into the paragraph's text as `rdoc-image:chart.png:A chart`, and RDoc's HTML formatter reads an `rdoc-image:` link only up to the first space, so it rendered the alt text `A` and the text `chart` after the image (RDoc 8.1.0, ruby/rdoc#1870). Only the parser has the alt text's end, and no form of RDoc's markup holds an image, outside a link's label, whose alt text holds a space, so the fix needs both sides:
-
-- `MarkdownImage::Writing` prepends to the parser's `_Image` rule and writes such an image in braces, `{rdoc-image:chart.png:A chart}`, the form that ruby/rdoc#1878 proposes, so that the markup is what RDoc writes once a release has that fix, and the prepends can go when the RDoc pin moves to it. Inside a link's label, `[![A chart](chart.png)](app.rb)`, RDoc's inline parser keeps the inner braces as text, and the image renders whole.
-- `MarkdownImage::Reading` prepends to `ToHtml#init_regexp_handlings` and adds a pattern for the braced form, under its own name, so that RDoc's handling of every other `rdoc-` link stays as it is. Its handler passes the image to RDoc's `handle_regexp_RDOCLINK`, so `FileLinks` still sees the image's source.
-- `MarkdownImage::Heading` prepends to `Heading#plain_html`, which RDoculous's sidebar uses for a page's title, because RDoc reads a heading's image there by what follows its URL, which would keep the closing brace.
-- The alt text is the plain text of the image's description, as the GFM spec recommends: `PlainText` reads the parser's markup with RDoc's inline parser and keeps the text, and `MarkdownImage` escapes each character the inline parser would read as markup again.
-
-### Traps
-
-- An alt text that holds a brace stays as RDoc writes it, cut at its first space: a brace would end the braced form early, and RDoc's inline parser reads an escaped brace back before the pattern sees it.
-- RDoc's Markdown reads only the inline form of an image; `![A chart][chart]` is a `!` before a link.
 
 ## Why a file RDoc can't parse is left out
 

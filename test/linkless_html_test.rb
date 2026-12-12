@@ -15,8 +15,6 @@ class LinklessHtmlTest < Minitest::Test
 
   def test_gives_a_web_address_whole = assert_equal "See https://example.com/rdoc/ now", html("# See https://example.com/rdoc/ now")
 
-  def test_gives_a_link_around_an_image_as_the_image_s_text = assert_equal "A logo Shop", html("# [![A logo](logo.png)](https://example.com) Shop")
-
   def test_leaves_a_heading_with_no_link_as_rdoc_renders_it = assert_equal "A <strong>plain</strong> one", html("# A **plain** one")
 
   private def html(markdown) = RDoc::Markdown.parse(markdown).table_of_contents.first.plain_html

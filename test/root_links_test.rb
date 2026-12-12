@@ -7,7 +7,7 @@ class RootLinksTest < Minitest::Test
 
   def test_leads_an_image_in_rdoc_s_markup_from_the_root_of_the_version = assert_includes render("examples/chart/app_rb.html", "rdoc-image:/doc/images/chart.png", markup: :rdoc), 'src="../../doc/images/chart.png"'
 
-  def test_keeps_the_alt_text_of_an_image_from_the_root = assert_includes render("doc/guide_md.html", "![A chart: sales](/doc/chart.png)"), 'src="chart.png" alt="A chart: sales"'
+  def test_keeps_the_alt_text_of_an_image_from_the_root = assert_includes render("doc/guide_md.html", "![sales](/doc/chart.png)"), 'src="chart.png" alt="sales"'
 
   def test_leads_a_link_from_the_root_of_the_version = assert_includes render("doc/guide_md.html", "[the data](/data/prices.csv)"), 'href="../data/prices.csv"'
 

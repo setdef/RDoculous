@@ -2,40 +2,6 @@
 
 require "rdoc"
 
-module RDoculous
-  module Anchors
-    def to_anchor(text) = text.split("_", -1).map { super(it) }.join("_")
-  end
-
-  module HtmlBlocks
-    TAGS = <<~TAGS.split.freeze
-      address article aside base basefont blockquote body caption center col
-      colgroup dd details dialog dir div dl dt fieldset figcaption figure footer
-      form frame frameset h1 h2 h3 h4 h5 h6 head header hr html iframe legend li
-      link main menu menuitem nav noframes ol optgroup option p param search
-      section summary table tbody td tfoot th thead title tr track ul
-    TAGS
-    START = %r{\G {0,3}</?(?:#{TAGS.join('|')})(?=[ \t>]|/>|\n|\z)}i
-    END_OF_BLOCK = /\n[ \t]*(?:\n|\z)/
-
-    def _HtmlBlock
-      return super unless START.match?(@string, pos)
-
-      text = take_block
-      @result = (RDoc::Markup::Raw.new(text) if html?)
-      true
-    end
-
-    private def take_block
-      start = pos
-      self.pos = @string.index(END_OF_BLOCK, start) || @string.size
-      @string[start...pos].to_s
-    end
-  end
-end
-
-RDoc::Text.singleton_class.prepend(RDoculous::Anchors)
-RDoc::Markdown.prepend(RDoculous::HtmlBlocks)
 require_relative "rdoculous/main_page"
 require_relative "rdoculous/main_page_links"
 require_relative "rdoculous/included_files"
@@ -57,11 +23,6 @@ require_relative "rdoculous/root_url"
 require_relative "rdoculous/file_url"
 require_relative "rdoculous/page_url"
 require_relative "rdoculous/root_links"
-require_relative "rdoculous/plain_text"
-require_relative "rdoculous/markdown_image"
-require_relative "rdoculous/markdown_image/writing"
-require_relative "rdoculous/markdown_image/reading"
-require_relative "rdoculous/markdown_image/heading"
 require_relative "rdoculous/linkless_html"
 require_relative "rdoculous/linkless_html/heading"
 require_relative "rdoculous/github_markdown"
