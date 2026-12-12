@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Examples section keeps the spaces inside an example's title as its README's heading writes them, in place of one space between each two words.
 - The line that says RDoculous left out a file RDoc can't parse, such as an RBS signature, no longer names the file `a.rbs` in RBS's message. It gives the file's path once, followed by RBS's line, column, and reason.
 
 ## [0.1.9] - 2026-12-12

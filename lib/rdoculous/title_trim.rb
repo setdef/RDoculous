@@ -1,25 +1,25 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class TitleTrim < Data.define(:phrases)
+  class TitleTrim < Data.define(:repeated)
     SECTION = "Examples"
 
-    def self.of(titles) = new(phrases: forms(titles).map { Words.of(it) })
+    def self.of(titles) = new(repeated: Regexp.union(forms(titles).map { phrase(it) }))
 
     module NONE
-      def self.of(_titles) = TitleTrim.new(phrases: [])
+      def self.of(_titles) = TitleTrim.new(repeated: Regexp.union)
     end
 
     def self.forms(titles) = [*titles, SECTION].flat_map { Inflection.forms(it) }
+
+    def self.phrase(text) = Regexp.new(text.split.map { Regexp.escape(it) }.join('\s+'), Regexp::IGNORECASE)
 
     def list(examples) = examples.map { listing(it) }.sort_by(&:order)
 
     def listing(example) = ListedExample.new(example:, title: trim(example.title))
 
-    def trim(title) = cut(Words.of(title)).then { it.empty? ? title : it.to_s }
+    def trim(title) = title.gsub(ends, "").then { it.empty? ? title : it }
 
-    private def cut(words) = cut_once(words).then { (it == words) ? words : cut(it) }
-
-    private def cut_once(words) = phrases.reduce(words) { |rest, phrase| rest.without(phrase) }
+    private def ends = /\A(?:#{repeated}(?:\s+|\z))+|(?:\s+#{repeated})+\z/
   end
 end

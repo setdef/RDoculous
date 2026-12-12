@@ -20,14 +20,18 @@ module RDoculous
     # The singular and the plural of each of +titles+ and of SECTION.
     def self.forms: (Array[String] titles) -> Array[String]
 
-    # Each phrase that a title's ends may repeat.
-    attr_reader phrases: Array[Words]
+    # The pattern of +text+, a phrase, as a title may repeat it: in any
+    # case, and with any run of spaces between its words.
+    def self.phrase: (String text) -> Regexp
 
-    # The trimming of +phrases+.
-    def self.new: (phrases: Array[Words]) -> instance
+    # The pattern of a phrase that a title's ends may repeat.
+    attr_reader repeated: Regexp
 
-    # The trimming of +phrases+.
-    def initialize: (phrases: Array[Words]) -> void
+    # The trimming of the phrases that +repeated+ matches.
+    def self.new: (repeated: Regexp) -> instance
+
+    # The trimming of the phrases that +repeated+ matches.
+    def initialize: (repeated: Regexp) -> void
 
     # +examples+, each listed by its title as trimmed, ordered by that title.
     def list: (Array[ExampleFolder] examples) -> Array[ListedExample]
@@ -36,16 +40,13 @@ module RDoculous
     def listing: (ExampleFolder example) -> ListedExample
 
     # +title+ without the phrases at its ends, as many times as one is there,
-    # with its other words as written; +title+ itself when nothing else is
-    # left.
+    # with its other words and their spacing as written; +title+ itself when
+    # nothing else is left.
     def trim: (String title) -> String
 
     private
 
-    # +words+ without the phrases at their ends, until none is there.
-    def cut: (Words words) -> Words
-
-    # +words+ without each phrase once, at the start and at the end.
-    def cut_once: (Words words) -> Words
+    # The pattern of the phrases at a title's ends, as many as are there.
+    def ends: () -> Regexp
   end
 end

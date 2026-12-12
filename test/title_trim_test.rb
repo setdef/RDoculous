@@ -28,5 +28,7 @@ class TitleTrimTest < Minitest::Test
 
   def test_trims_repeated_words_at_both_ends_in_turn = assert_equal "Gallery", trim("Example Widget Gallery Examples", "Widgets")
 
+  def test_keeps_the_spaces_inside_a_title_as_the_heading_wrote_them = assert_equal "Weather  App", trim("Weather  App  Example", "Tools")
+
   private def trim(title, group) = RDoculous::TitleTrim.of([group]).trim(title)
 end
