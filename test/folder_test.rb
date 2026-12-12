@@ -25,8 +25,6 @@ class FolderTest < Minitest::Test
 
   def test_is_named_for_its_last_folder = assert_equal "tour", ROOT.folders.first.folders.first.name
 
-  def test_finds_a_folder_right_in_it_by_name = assert_equal [[%w[doc tour]], []], [ROOT.folders.first.named("tour").map(&:path), ROOT.named("tour").map(&:path)]
-
   def test_comes_before_every_folder_below_it_outermost_first = assert_equal [%w[doc], %w[doc tour]], ROOT.folders.first.with_folders_below.map(&:path)
 
   def test_holds_no_page_of_another_folder = assert_equal [FAQ], ROOT.folders.last.pages

@@ -119,6 +119,8 @@ Every page has a version switcher at the right of its header. Its button shows t
 
 The sidebar lists your project's pages by their first heading, such as `Install the shop` for `doc/getting_started/install.md`, in the folders that hold them. A page with no heading shows its file's name. In each folder, the pages come first, in the order of their file names, and then the folders. The folders that hold the page you're reading are open, and that page is marked.
 
+`doc/`, `docs/`, `examples/`, and each folder in them have an index page, such as `docs/guides/index.html` or `examples/cart/index.html`. It shows the folder's path as its title, then links to each page in the folder, by the page's title, and to the index page of each folder in it. A folder with no page in it or below it, such as one that holds only images, has no index page.
+
 Every page's title holds your project's name and the page's version, such as `shop v1.2.1`, in the HTML that a crawler or an AI agent reads without running JavaScript. The project's name is the `name` in your [settings](#settings), or else the name of its repository's folder.
 
 > [!WARNING]
@@ -154,8 +156,6 @@ CartApp.new.run
 Its page shows `app.rb`, then "Prints what's in the cart." and the line after it, then a heading, `Source`, and the whole file.
 
 The sidebar lists the examples in their folders, under `examples`, as it lists your other pages, and a Ruby example by its file's name. As on every page, the table of contents beside an example lists its headings. The site's search finds each example by its path, so a search for `cart` finds `examples/cart/app.rb`.
-
-`examples/` and each folder in it have an index page, such as `examples/cart/index.html`. It shows the folder's path as its title, then links to each page in the folder, by the page's title, and to the index page of each folder in it.
 
 ## Markdown as GitHub renders it
 

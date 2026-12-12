@@ -22,7 +22,7 @@ class ThemeTest < Minitest::Test
   NEWEST = Version.new("v1.2.1", "v1.2", FILES)
   OLDER = Version.new("v1.1.0", "v1.1", FILES)
 
-  PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
+  PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html doc/index.html doc/tour/index.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
 
   # Each test builds the docs, and none shares a build made before it, so a
   # change to the code that renders them changes what each test reads.
@@ -59,7 +59,9 @@ class ThemeTest < Minitest::Test
 
   def test_lists_the_pages_of_a_folder_of_examples_on_its_index = assert_includes read("examples/cart/index.html").delete("\n"), '<li><a href="README_md.html">The cart</a></li><li><a href="app_rb.html"><code>app.rb</code></a></li>'
 
-  def test_writes_no_index_of_a_folder_outside_the_examples = %w[doc/index.html doc/tour/index.html].each { refute_path_exists File.join(@site, "v1.2", it) }
+  def test_writes_an_index_of_a_folder_of_guides_that_links_its_pages_and_folders = assert_includes read("doc/index.html").delete("\n"), '<li><a href="guide_md.html">The <code>guide</code></a></li><li><a href="tour/index.html">tour/</a></li>'
+
+  def test_writes_an_index_of_a_folder_in_a_folder_of_guides = assert_includes read("doc/tour/index.html"), "<title>doc/tour - Shop v1.2.1</title>"
 
   def test_lists_pages_by_their_first_heading = assert_includes read("index.html"), %(<a href="./doc/guide_md.html">The <code>guide</code></a>)
 

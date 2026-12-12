@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `doc/` and `docs/`, and each folder in them, have an index page, `index.html`, as `examples/` and its folders do. It links to each page in the folder and to the index page of each folder in it.
+
 ### Changed
 
 - RDoc's warnings, such as for an `:include:` of a file that isn't there or an `rdoc-ref:` that leads nowhere, go to standard error, not standard output, one line each that starts with the version, and name a file by its path in the project, not in a temporary folder.

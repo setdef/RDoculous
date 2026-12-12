@@ -27,9 +27,6 @@ module RDoculous
     # The folders right in the folder, in the order their first pages come.
     def folders: () -> Array[Folder]
 
-    # The folder named +name+ right in the folder, or none.
-    def named: (String name) -> Array[Folder]
-
     # The folder, then each folder below it, each before the folders in it.
     def with_folders_below: () -> Array[Folder]
 

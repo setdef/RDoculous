@@ -1,18 +1,14 @@
 module RDoculous
-  # The index page of a folder of examples, such as examples/cart/index.html,
-  # which RDoc renders as it renders any page: the folder's path as its
-  # title, then a link to each page right in the folder, by its title, and to
-  # the index of each folder right in it.
+  # The index page of a folder of pages, such as docs/index.html or
+  # examples/cart/index.html, which RDoc renders as it renders any page: the
+  # folder's path as its title, then a link to each page right in the folder,
+  # by its title, and to the index of each folder right in it.
   class FolderIndex < Data
-    # The folder at the root of a version that holds the examples.
-    FOLDER: String
-
     # The template of the index's text.
     TEMPLATE: ERB
 
-    # The index of the examples' folder in +root+, and of each folder below
-    # it, outermost first; an empty array when +root+ has no folder of
-    # examples.
+    # The index of each folder in +root+, and of each folder below it, each
+    # before the folders in it; an empty array when +root+ has no folder.
     def self.of: (Folder root) -> Array[FolderIndex]
 
     # The folder the index lists.
@@ -37,7 +33,7 @@ module RDoculous
     def page_name: () -> String
 
     # What the page is, from which Aliki takes the page's description: An
-    # index of the examples in this folder.
+    # index of the pages in this folder.
     def comment: () -> String
 
     # The index's text, as HTML.
