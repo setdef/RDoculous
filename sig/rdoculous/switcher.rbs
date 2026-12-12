@@ -30,6 +30,10 @@ module RDoculous
     # The switcher as the pages of +version+ show it.
     def showing: (_Version version) -> Switcher
 
+    # Whether a reader has a choice of version, which is so when there are
+    # two or more.
+    def offers_choice?: () -> bool
+
     # A link to each version, in order. Two versions are the same when they
     # have the same folder.
     def links: () -> Array[Link]

@@ -31,6 +31,10 @@ class SwitcherTest < Minitest::Test
     RDoculous::Switcher.of(Project.new([TRUNK, NEWEST], NEWEST))
   )
 
+  def test_offers_a_choice_when_there_are_several_versions = assert_predicate switcher, :offers_choice?
+
+  def test_offers_no_choice_when_there_is_one_version = refute_predicate RDoculous::Switcher.new(versions: [TRUNK], latest: nil, current: TRUNK), :offers_choice?
+
   def test_links_to_a_version_s_main_page_from_the_site_s_root = assert_equal "v1.1/index.html", Link.new("v1.1.0", "v1.1", false, false).href(Pathname("."))
 
   def test_links_to_a_version_s_main_page_from_a_page_in_a_folder = assert_equal "../../v1.2/index.html", Link.new("v1.2.1", "v1.2", false, false).href(Pathname("../.."))

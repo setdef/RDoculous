@@ -1,4 +1,4 @@
-<%- unless switcher.links.one? -%>
+<%- if switcher.offers_choice? -%>
 <nav class="rdoculous-versions" aria-label="Versions">
   <details>
     <summary><%= h switcher.current.label %></summary>

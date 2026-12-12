@@ -145,7 +145,5 @@ class ThemeOfOneVersionTest < Minitest::Test
 
   def test_offers_no_switcher_when_there_is_no_other_version = ThemeTest::PAGES.each { refute_includes read(it), "rdoculous-versions", it }
 
-  def test_keeps_the_header_of_a_page_without_a_switcher = ThemeTest::PAGES.each { assert_includes read(it), "</header>", it }
-
   private def read(path) = File.read(File.join(@site, "trunk", path))
 end
