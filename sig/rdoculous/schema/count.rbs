@@ -1,29 +1,27 @@
 module RDoculous
   class Schema
-    # How many of something a Schema allows, such as nodes of one name or a
-    # node's arguments: KDL Schema's min and max.
+    # How many arguments a Schema allows a setting: KDL Schema's min and max
+    # of a value node.
     class Count < Data
-      # The count that the min and max child nodes of +rule+ give. Raises
-      # IndexError when it lacks either.
+      # The count that the min and max child nodes of +rule+ give, with no
+      # most when it has no max. Raises IndexError when it lacks a min.
       def self.of: (Rule rule) -> Count
 
       # The fewest allowed.
       attr_reader min: Integer
 
-      # The most allowed.
-      attr_reader max: Integer
+      # The most allowed, as a Limit.
+      attr_reader limit: Limit
 
-      # The count from +min+ to +max+.
-      def self.new: (min: Integer, max: Integer) -> instance
+      # The count from +min+ to the most +limit+ allows.
+      def self.new: (min: Integer, limit: Limit) -> instance
 
-      # The count from +min+ to +max+.
-      def initialize: (min: Integer, max: Integer) -> void
+      # The count from +min+ to the most +limit+ allows.
+      def initialize: (min: Integer, limit: Limit) -> void
 
-      # Whether +items+ are fewer than the count allows.
-      def short?: (Array[untyped] items) -> bool
-
-      # The first of +items+ past the most the count allows, if any is.
-      def beyond: [T] (Array[T] items) -> Array[T]
+      # A fault at +setting+ when it has fewer arguments than the count
+      # allows, and one at its first argument past the most, if any is.
+      def faults: (Setting setting) -> Array[Fault]
     end
   end
 end

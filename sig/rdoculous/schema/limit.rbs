@@ -1,10 +1,11 @@
 module RDoculous
   class Schema
-    # How many settings of one name a Schema allows in a block: KDL Schema's
-    # max of a node node.
+    # The most of something a Schema allows, such as settings of one name in
+    # a block or a setting's arguments: KDL Schema's max of a node node or a
+    # value node.
     class Limit < Data
-      # The limit that the max child node of +rule+, a node node, gives, or
-      # no limit when it has none.
+      # The limit that the max child node of +rule+, a node node or a value
+      # node, gives, or no limit when it has none.
       def self.of: (Rule rule) -> Limit
 
       # The most allowed, or nil when any number is.
@@ -16,8 +17,9 @@ module RDoculous
       # The limit of +max+, or no limit when +max+ is nil.
       def initialize: (max: Integer?) -> void
 
-      # The first of +items+ past the most allowed, if any is.
-      def beyond: [T] (Array[T] items) -> Array[T]
+      # The first of +items+ past the most allowed, if any is, with that
+      # most.
+      def beyond: [T] (Array[T] items) -> Array[[T, Integer]]
     end
   end
 end

@@ -25,8 +25,9 @@ module RDoculous
       # any is.
       def extra: (Array[Setting] settings) -> Array[Fault]
 
-      # What is wrong with giving the setting +count+ times.
-      def too_often: (Integer count) -> String
+      # What is wrong with giving the setting +count+ times when the rule
+      # takes at most +most+.
+      def too_often: (Integer count, Integer most) -> String
     end
   end
 end

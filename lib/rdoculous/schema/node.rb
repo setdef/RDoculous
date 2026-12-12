@@ -15,9 +15,9 @@ module RDoculous
 
       def faults(settings) = [*extra(settings), *settings.flat_map { @shape.faults(it) }]
 
-      private def extra(settings) = @limit.beyond(settings).map { Fault.at(it, too_often(settings.size)) }
+      private def extra(settings) = @limit.beyond(settings).map { |setting, most| Fault.at(setting, too_often(settings.size, most)) }
 
-      private def too_often(count) = "#{name} is given #{count} times, and RDoculous takes at most #{@limit.max}"
+      private def too_often(count, most) = "#{name} is given #{count} times, and RDoculous takes at most #{most}"
     end
   end
 end

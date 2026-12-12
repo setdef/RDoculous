@@ -2,12 +2,10 @@
 
 module RDoculous
   class Schema
-    class Count < Data.define(:min, :max)
-      def self.of(rule) = new(min: rule.number("min"), max: rule.number("max"))
+    class Count < Data.define(:min, :limit)
+      def self.of(rule) = new(min: rule.number("min"), limit: Limit.of(rule))
 
-      def short?(items) = items.size < min
-
-      def beyond(items) = items.drop(max).first(1)
+      def faults(setting) = [*setting.short_of(min), *setting.past(limit)]
     end
   end
 end

@@ -44,6 +44,10 @@ class SchemaTest < Minitest::Test
 
   def test_gives_the_least_and_the_most_a_value_takes_when_they_differ = assert_equal ["1: range takes at least 1 argument", "2: range takes at most 3 arguments"], faults(%(range\nrange a b c d\n), schema: RANGE)
 
+  def test_passes_any_number_of_arguments_past_the_least_when_a_value_has_no_most = assert_empty faults(%(tags a b c d e\n), schema: TAGS)
+
+  def test_finds_too_few_arguments_when_a_value_has_no_most = assert_equal ["1: tags takes at least 1 argument"], faults("tags\n", schema: TAGS)
+
   def test_lists_faults_in_the_order_of_their_lines_when_a_setting_comes_again_after_another = assert_equal(
     ["1: RDoculous has no setting named a", "2: RDoculous has no setting named b", "3: RDoculous has no setting named a"],
     faults(%(a\nb\na\n))
@@ -109,6 +113,17 @@ class SchemaTest < Minitest::Test
             value {
                 min 1
                 max 3
+                type string
+            }
+        }
+    }
+  KDL
+
+  TAGS = RDoculous::Schema.parse(<<~KDL)
+    document {
+        node tags {
+            value {
+                min 1
                 type string
             }
         }

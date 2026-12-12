@@ -6,35 +6,18 @@ module RDoculous
       @count: Count
       @type: Type
 
-      # +number+ arguments, in words, such as "2 arguments".
-      def self.arguments: (Integer number) -> String
-
       # The rule that +rule+, the value node of the node node of the setting
       # named +name+, gives, or the rule that allows no argument when +rule+
       # is nil.
       def self.of: (Rule? rule, name: String) -> (Value | Valueless)
 
       # The rule that +rule+, a value node of a KDL Schema, gives. Raises
-      # IndexError when it lacks a +min+, a +max+, or a +type+.
+      # IndexError when it lacks a +min+ or a +type+. Without a +max+, it
+      # allows any number of arguments past the +min+.
       def initialize: (Rule rule) -> void
 
       # Each fault of the arguments of +setting+.
       def faults: (Setting setting) -> Array[Fault]
-
-      private
-
-      # A fault at +setting+ when it has fewer arguments than the rule takes.
-      def too_few: (Setting setting) -> Array[Fault]
-
-      # A fault at the first argument of +setting+ past the most the rule
-      # takes, if any is.
-      def too_many: (Setting setting) -> Array[Fault]
-
-      # What is wrong with too few arguments to +setting+.
-      def fewest: (Setting setting) -> String
-
-      # What is wrong with too many arguments to +setting+.
-      def most: (Setting setting) -> String
     end
   end
 end
