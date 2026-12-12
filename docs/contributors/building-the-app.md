@@ -10,6 +10,22 @@ $ BUNDLE_WITHOUT=check mise x -- bundle exec fledge build ..
 
 That writes `build/dist/rdoculous-PLATFORM.tar.gz`. [README.md](../../README.md) says how a project installs and runs the app.
 
+On Linux with musl, such as Alpine, install the packages that `.config/alpine-packages` lists first, as root, and set `MISE_ENV=musl` for every mise command, `bin/setup` included:
+
+```console
+# grep -v '^#' .config/alpine-packages | xargs apk add --no-cache
+$ export MISE_ENV=musl
+$ bin/setup
+```
+
+## The Ruby on musl
+
+mise has no precompiled Ruby for musl, and would compile one from source, which would be a Ruby the app doesn't ship with. So on musl, `mise.musl.toml` installs the Ruby of the Fledge runtime that the app ships with, from the release of the Fledge that `build/Gemfile.lock` locks, by the SHA-256 that release's `SHA256SUMS` lists, and turns off mise's Ruby. The tests and the gate then run on the Ruby that the app ships with.
+
+mise reads `mise.musl.toml` only when `MISE_ENV` lists `musl`, because nothing in the project can choose it for you: mise 2026.12.2 hangs on a project's `.miserc.toml` that asks for the C library with `libc()`. `bin/setup` stops on musl when `MISE_ENV` lacks it, since mise would otherwise start compiling a Ruby.
+
+The packages in `.config/alpine-packages` need root to install, and `bin/setup` installs nothing as root on any system, so they're a list that a person or CI installs. The list includes Alpine's libclang, because PyPI's libclang has a wheel for musl on x86_64 only, and the wheel that `mise.toml` installs on Linux is built for glibc.
+
 ## What ships
 
 Fledge builds the project's folder as it is, and the app holds a copy of it. Fledge leaves out what Git ignores there, `.git`, Bundler's folders, the folder it writes the app into, and folders that hold a `CACHEDIR.TAG`, unless `ship-ignored` in `fledge.kdl` lists the file (setdef/Fledge, `docs/how-to/smaller-apps.md`, "Keep files out of the project's copy"). RDoculous lists none, because Git tracks every file that the app needs. Fledge prints what it left out, so a build that leaves out a file the app needs shows it there.
@@ -27,5 +43,6 @@ The program is `exe/rdoculous`, which Fledge reads from `rdoculous.gemspec`, sin
 ## Traps
 
 - Fledge's gem needs Ruby 4.1, the Ruby in every Fledge runtime, so `mise.toml` pins that Ruby and the tests run on the Ruby the app ships with. Until Ruby 4.1.0's release the pin is a preview: the one that Fledge, at the commit in `build/Gemfile`, builds its runtimes from. Move the two together, to the version in that commit's `runtime/sources.yml`.
+- A new Fledge in `build/Gemfile` needs its runtimes in `mise.musl.toml` too: that release's URLs and the SHA-256s that its `SHA256SUMS` lists. A test fails while the version there differs from the one `build/Gemfile.lock` locks.
 - Fledge ships every gem `bundle exec` would set up, so the build command leaves the `check` group (RuboCop, Steep, and the rest) out with `BUNDLE_WITHOUT=check`, which sets Bundler's `without` for that build alone (setdef/Fledge, `docs/how-to/smaller-apps.md`, "Leave gem groups out"). A gem that the app loads at run time must not move into that group, and a new group of gems that only the checks use goes in `BUNDLE_WITHOUT` too, with a colon between the names.
 - Fledge writes `app/.bundle/config` into the app, with the `without` setting in it. The working copy's `.gitignore` lists `.bundle/`, so a check that every file of the app is one Git doesn't ignore must skip that file.

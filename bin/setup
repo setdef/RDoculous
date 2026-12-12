@@ -15,6 +15,17 @@ install_git_hook() {
   fi
 }
 
+# mise reads mise.musl.toml, which installs the Ruby of the Fledge runtime, only
+# when MISE_ENV lists musl, and mise 2026.12.2 hangs on a .miserc.toml that asks
+# for the C library, so nothing can choose it for you. Without it, mise would
+# compile a Ruby that the app doesn't ship with. musl's ldd says its name and
+# exits 1 when asked for its version.
+ldd_version=$(ldd --version 2>&1 || true)
+if [[ ${ldd_version} == *musl* && ,${MISE_ENV:-}, != *,musl,* ]]; then
+  echo "This computer's C library is musl, so set MISE_ENV=musl, which makes mise read mise.musl.toml, and run this again." >&2
+  exit 1
+fi
+
 # reuse detects the encoding of each file with libmagic, and falls back to
 # charset-normalizer when libmagic isn't there, as on Windows. The extra
 # installs the fallback on every system. The version is exact, as the pins in

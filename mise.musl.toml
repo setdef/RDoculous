@@ -1,0 +1,26 @@
+# What changes from mise.toml on Linux with musl, such as Alpine. mise reads
+# this file after mise.toml when MISE_ENV lists musl, as in
+# `MISE_ENV=musl mise x -- bundle exec rake`; bin/setup stops on musl without
+# it. docs/contributors/building-the-app.md says what else Alpine needs.
+
+[settings]
+# mise has no precompiled Ruby for musl, and would compile one, so the Ruby is
+# the Fledge runtime's, below. The libclang wheel that mise.toml installs is
+# built for glibc; on musl, bindgen loads the system's libclang.
+disable_tools = ["ruby", "http:libclang"]
+# On Alpine, mise compiles Python unless told not to, and it has a precompiled
+# Python for musl.
+all_compile = false
+
+# The Ruby in the Fledge runtime that the app ships with: the runtime of
+# build/Gemfile.lock's Fledge, from that release, by the SHA-256 its SHA256SUMS
+# lists. Move it with build/Gemfile.
+[tools."http:fledge-runtime"]
+version = "0.20.0"
+platforms.linux-x64 = { url = "https://github.com/setdef/Fledge/releases/download/v0.20.0/fledge-runtime-0.20.0-x86_64-linux-musl.tar.gz", checksum = "sha256:f8e3148fa8221598a06890bac8caa1c4941250d0a8c8789a75b2bdbd91961554" }
+platforms.linux-arm64 = { url = "https://github.com/setdef/Fledge/releases/download/v0.20.0/fledge-runtime-0.20.0-aarch64-linux-musl.tar.gz", checksum = "sha256:452ee5008a623455789a7bf9a22fe83f10a946b7aae35d11589855ccfe265be6" }
+
+[env]
+# Rust links the C library statically on musl unless told not to, and then
+# can't build the shared library that ferro-kdl and ferro-usage_lib load.
+RUSTFLAGS = "-C target-feature=-crt-static"
