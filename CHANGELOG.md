@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
 ### Added
 
 - The `examples` setting says how the docs' Examples section lists the examples. Each `group` takes a pattern, such as `group "app_*"`, that matches an example's path from `examples/` as Ruby's `File.fnmatch?` matches with `File::FNM_PATHNAME` and `File::FNM_EXTGLOB`. The section lists the groups in the order they have in the file, each titled from its pattern's text before the first wildcard, such as Apps, and lists an example that no group matches after them. Each `hide` takes a pattern too, and leaves the examples it matches out of the section while the viewer keeps their pages. With `examples trim-titles=#false`, the section lists each example by its README's first heading as written.
@@ -115,7 +117,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.1.9...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/setdef/RDoculous/releases/tag/v0.2.0
 [0.1.9]: https://github.com/setdef/RDoculous/releases/tag/v0.1.9
 [0.1.8]: https://github.com/setdef/RDoculous/releases/tag/v0.1.8
 [0.1.7]: https://github.com/setdef/RDoculous/releases/tag/v0.1.7
