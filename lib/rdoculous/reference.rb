@@ -5,27 +5,27 @@ require "tmpdir"
 module RDoculous
   class Reference
     def initialize(name:, version:, switcher:, style_sheets:, err: $stderr)
+      @look = Theme::Look.new(name:, switcher:, style_sheets:)
       @version = version
-      @switcher = switcher
-      @options = ["--title", "#{name} #{version.label}", *style_sheets.flat_map { ["--template-stylesheets", it] }]
       @err = err
     end
 
     def write(site)
-      into = File.join(site, @version.folder)
-      store = Dir.mktmpdir { document(it, into) }
+      store = render(docs, site)
       report(store)
-      publish(store, into)
+      publish(store, File.join(site, @version.folder))
     end
 
-    private def document(folder, into) = Theme::Factory.new(@switcher).run(arguments(stage(folder), into))
+    private def docs = Docs.new(label: @version.label, files: @version.files, main_page: @version.main_page)
 
-    private def stage(folder) = Stage.new(folder:, files: @version.files, main_page: @version.main_page)
+    private def render(part, site) = Dir.mktmpdir { document(part, part.stage(it), into(site, part)) }
+
+    private def into(site, part) = Pathname(site).join(@version.folder, part.folder).to_s
+
+    private def document(part, stage, into) = Theme::Factory.new(@look, part).run(["--output", into, "--quiet", *stage.arguments])
 
     private def report(store) = store.left_out_files.each { |file, reason| @err.puts "rdoculous: #{@version.label}: leaving out #{file}, which RDoc can't parse: #{reason}" }
 
     private def publish(store, into) = Copy.new(into).write(@version.read(store.linked_files.to_a))
-
-    private def arguments(stage, into) = ["--output", into, "--quiet", *@options, *stage.arguments]
   end
 end

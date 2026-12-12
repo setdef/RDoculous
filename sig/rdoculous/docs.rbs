@@ -1,0 +1,68 @@
+module RDoculous
+  # What one run of RDoc renders of a version, and where in the version's
+  # docs: its title, its files, its main page, and the folder of the
+  # version's docs that the run writes into.
+  interface _Part
+    # The title of each page, after the page's name, for the project named
+    # +name+.
+    def title: (String name) -> String
+
+    # The contents of each file the run reads, by its path from the run's
+    # root.
+    def files: () -> Hash[String, String]
+
+    # Which of the files is the main page.
+    def main_page: () -> MainPage
+
+    # The folder of the version's docs that the run writes into, and of the
+    # version that its root is, such as examples, or . for the root.
+    def folder: () -> String
+
+    # +store+, the run's, placed at the folder.
+    def place: (RDoc::Store store) -> RDoc::Store
+
+    # The copy of the files in +folder+, a temporary folder, for RDoc to
+    # read.
+    def stage: (String folder) -> Stage
+  end
+
+  # The docs of a version: its guides, its reference, and its README, at the
+  # root of the version's docs.
+  class Docs < Data
+    # The folder of the version's docs that the docs are written into: the
+    # root.
+    FOLDER: String
+
+    # The version's label, such as v1.2.3.
+    attr_reader label: String
+
+    # The contents of each file the docs are built from, by its path from the
+    # root of the version.
+    attr_reader files: Hash[String, String]
+
+    # Which of the files is the main page.
+    attr_reader main_page: MainPage
+
+    # The docs of the version labeled +label+, built from +files+, whose
+    # main page +main_page+ names.
+    def self.new: (label: String, files: Hash[String, String], main_page: MainPage) -> instance
+
+    # The docs of the version labeled +label+, built from +files+, whose
+    # main page +main_page+ names.
+    def initialize: (label: String, files: Hash[String, String], main_page: MainPage) -> void
+
+    # The title of each page, after the page's name, for the project named
+    # +name+, such as Shop v1.2.3.
+    def title: (String name) -> String
+
+    # The root of the version's docs.
+    def folder: () -> String
+
+    # +store+, placed at the root of the version.
+    def place: (RDoc::Store store) -> RDoc::Store
+
+    # The copy of the files in +folder+, a temporary folder, for RDoc to
+    # read.
+    def stage: (String folder) -> Stage
+  end
+end

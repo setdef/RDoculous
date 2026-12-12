@@ -2,16 +2,16 @@
 
 module RDoculous
   class Theme
-    class Factory < Data.define(:switcher)
-      STYLESHEET = ["--template-stylesheets", Theme::STYLESHEET].freeze
-
-      def new(store, options) = Theme.new(store, options, switcher)
+    class Factory < Data.define(:look, :part)
+      def new(store, options) = Theme.new(part.place(store), options, look.switcher)
 
       def run(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }.store
 
       private def options(arguments) = parsed(arguments).tap { it.generator = self }
 
-      private def parsed(arguments) = RDoc::Options.new.tap { it.parse([*STYLESHEET, *arguments]) }
+      private def parsed(arguments) = RDoc::Options.new.tap { it.parse(with_look(arguments)) }
+
+      private def with_look(arguments) = [*look.arguments(part), *arguments]
     end
   end
 end

@@ -4,28 +4,26 @@ module RDoculous
     # options.generator.new(store, options), as it would make one from a
     # generator's class.
     class Factory < Data
-      # RDoc's arguments that copy RDoculous' style sheet into the docs and
-      # link it from each page, after Aliki's. They come first in a run's
-      # arguments, so that a style sheet of the project's, which the
-      # arguments give, is linked after it.
-      STYLESHEET: Array[String]
+      # How each page of the run looks.
+      attr_reader look: Look
 
-      # The switcher that each page of the run shows.
-      attr_reader switcher: Switcher
+      # What the run renders.
+      attr_reader part: _Part
 
-      # The factory of themes that show +switcher+.
-      def self.new: (Switcher switcher) -> instance
+      # The factory of themes that render +part+ as +look+ says.
+      def self.new: (Look look, _Part part) -> instance
+                  | (look: Look, part: _Part) -> instance
 
-      # The factory of themes that show +switcher+.
-      def initialize: (Switcher switcher) -> void
+      # The factory of themes that render +part+ as +look+ says.
+      def initialize: (look: Look, part: _Part) -> void
 
       # The theme that renders the docs that +store+ holds, as +options+ say,
-      # with the switcher on each page.
+      # with the look's switcher on each page, once the part has placed
+      # +store+.
       def new: (RDoc::Store store, RDoc::Options options) -> Theme
 
       # Runs RDoc on its command line +arguments+, with this factory as the
-      # run's generator and RDoculous' style sheet, and returns the run's
-      # store, which holds what RDoc read.
+      # run's generator and the look's title and style sheets, and returns the run's store, which holds what RDoc read.
       def run: (Array[String] arguments) -> RDoc::Store
 
       private
@@ -33,8 +31,12 @@ module RDoculous
       # RDoc's settings for +arguments+, with this factory as the generator.
       def options: (Array[String] arguments) -> RDoc::Options
 
-      # RDoc's settings for RDoculous' style sheet and +arguments+.
+      # RDoc's settings for the look and +arguments+.
       def parsed: (Array[String] arguments) -> RDoc::Options
+
+      # RDoc's arguments for the look's title and style sheets, then
+      # +arguments+.
+      def with_look: (Array[String] arguments) -> Array[String]
     end
   end
 end

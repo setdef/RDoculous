@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class Theme
+    class Look < Data.define(:name, :switcher, :style_sheets)
+      def arguments(part) = ["--title", part.title(name), *[Theme::STYLESHEET, *style_sheets].flat_map { ["--template-stylesheets", it] }]
+    end
+  end
+end
