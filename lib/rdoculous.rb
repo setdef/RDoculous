@@ -43,6 +43,8 @@ require_relative "rdoculous/url"
 require_relative "rdoculous/file_link"
 require_relative "rdoculous/source_file"
 require_relative "rdoculous/class_pages"
+require_relative "rdoculous/placement"
+require_relative "rdoculous/version_page"
 # FileLinks, prepended after SourceLinks, reads each URL before SourceLinks
 # sends it to a page of the reference, which is no file of the version.
 require_relative "rdoculous/source_links"

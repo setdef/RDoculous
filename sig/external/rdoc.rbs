@@ -12,6 +12,8 @@ module RDoc
 
   # The settings of one run of RDoc.
   class Options
+    prepend ::RDoculous::Placement
+
     # What RDoc makes a run's generator with: anything that, as a generator's
     # class does, answers new(store, options).
     interface _GeneratorClass
@@ -157,6 +159,7 @@ module RDoc
   class Store
     prepend ::RDoculous::LinkedFiles
     prepend ::RDoculous::LeftOutFiles
+    prepend ::RDoculous::PlacedStore
 
     # The settings of the run that made the store.
     def options: () -> Options

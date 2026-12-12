@@ -14,7 +14,7 @@ module RDoculous
 
     private def note(url) = file(url)&.then { linked_files << it }
 
-    private def file(url) = FileLink.new(url:, page: @from_path).file
+    private def file(url) = FileLink.new(url:, page: version_page).file
 
     private def linked_files = @context.store.linked_files
   end

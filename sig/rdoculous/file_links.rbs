@@ -14,7 +14,7 @@ module RDoculous
   # its URL as the page gives it, and copies no such file into the docs. This
   # notes, in the store, each file of the version that a page shows or links
   # to there, so that RDoculous can copy it, and leaves RDoc's HTML as it is.
-  module FileLinks : _LinkingAndShowing
+  module FileLinks : _LinkingAndShowing, _InVersion
     # The source of an image in RDoc's markup, as RDoc reads it from an
     # rdoc-image: link: up to the first colon that no slash follows.
     IMAGE: Regexp
