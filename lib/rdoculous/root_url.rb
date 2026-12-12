@@ -7,7 +7,7 @@ module RDoculous
     # that no path follows leads to the root, which has no file to copy.
     FROM_ROOT = %r{\A/(?<path>[^/?#][^?#]*)(?<rest>.*)\z}m
 
-    def relative = text.sub(FROM_ROOT) { "#{from_page(Regexp.last_match(:path).to_s)}#{Regexp.last_match(:rest)}" }
+    def relative = (match = FROM_ROOT.match(text)) ? "#{from_page(match[:path].to_s)}#{match[:rest]}" : text
 
     private def from_page(path) = RDoc::Markup::ToHtml.gen_relative_url(page, path)
   end

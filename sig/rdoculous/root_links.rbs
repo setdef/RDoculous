@@ -18,6 +18,14 @@ module RDoculous
 
     private
 
+    # +url+ as an image's source, with its path led from the page, or nil when
+    # +url+ isn't an image's source.
+    def rooted_image: (String url) -> String?
+
+    # +url+, an image's source, with +source+, the path in it, led from the
+    # page.
+    def rooted_source: (String url, String source) -> String
+
     # +url+, as +RootUrl+ leads it from the page being rendered.
     def root: (String url) -> String
   end
