@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Each release has an app for Linux with musl, such as Alpine, on x86_64 and arm64: `rdoculous-x86_64-linux-musl.tar.gz` and `rdoculous-aarch64-linux-musl.tar.gz`. It needs nothing installed but musl and git.
+
 ## [0.1.7] - 2026-12-12
 
 ### Added

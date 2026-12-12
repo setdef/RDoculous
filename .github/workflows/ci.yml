@@ -140,6 +140,107 @@ jobs:
           # The archive is compressed already.
           compression-level: 0
 
+  # The gate and the app on Linux with musl, in an Alpine container on a
+  # runner of each processor, since Fledge builds a musl app only on musl.
+  # The runner runs the job's actions, and the container the project's
+  # commands: GitHub's runner refuses to run a JavaScript action inside an
+  # Alpine container on arm64. docs/contributors/releasing.md says why it is
+  # shaped this way.
+  app-musl:
+    name: Gate and app (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: x86_64-linux-musl
+            runner: ubuntu-24.04
+            mise: mise-v2026.12.2-linux-x64-musl.tar.xz
+            mise-sha256: 1089a41e173e10bb15bc3462e72c1c79a80c63eca489e8d77b5e1293b01a86a7
+          - platform: aarch64-linux-musl
+            runner: ubuntu-24.04-arm
+            mise: mise-v2026.12.2-linux-arm64-musl.tar.xz
+            mise-sha256: 1b5c3a520b3208fcd22d8d59d3c066ddf68229d58e1cd2bb51ba941587d540f0
+    env:
+      ALPINE: docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The container's home, which holds what mise installs and, in the
+      # runtime's Ruby, the gems, as the cache of mise's folder does in the
+      # app job.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/home
+          key: alpine-${{ matrix.platform }}-${{ hashFiles('.config/alpine-packages', '.config/musl/libgcc_s.so', 'mise.toml', 'mise.musl.toml', 'Gemfile.lock', 'build/Gemfile.lock') }}
+
+      # The container runs as the runner's user, so that what it writes into
+      # the checkout and the cached home stays the runner's, and git finds
+      # the checkout its user's. Only apk runs as root.
+      - name: Start Alpine
+        env:
+          MISE: ${{ matrix.mise }}
+          MISE_SHA256: ${{ matrix.mise-sha256 }}
+        run: |
+          curl --fail --silent --show-error --location --max-time 300 --output "${RUNNER_TEMP}/mise.tar.xz" "https://github.com/jdx/mise/releases/download/v2026.12.2/${MISE}"
+          echo "${MISE_SHA256}  ${RUNNER_TEMP}/mise.tar.xz" | sha256sum --check
+          tar -xJf "${RUNNER_TEMP}/mise.tar.xz" -C "${RUNNER_TEMP}" mise/bin/mise
+          mkdir -p "${RUNNER_TEMP}/home"
+          docker run --detach --name alpine --user "$(id -u):$(id -g)" \
+            --env HOME=/home/ci --env CI --env BUNDLE_FROZEN --env MISE_ENV=musl \
+            --env MISE_TRUSTED_CONFIG_PATHS="${GITHUB_WORKSPACE}" \
+            --volume "${RUNNER_TEMP}/home:/home/ci" \
+            --volume "${RUNNER_TEMP}/mise/bin/mise:/usr/local/bin/mise:ro" \
+            --volume "${GITHUB_WORKSPACE}:${GITHUB_WORKSPACE}" --workdir "${GITHUB_WORKSPACE}" \
+            "${ALPINE}" tail -f /dev/null
+          docker exec --user 0 alpine sh -c "grep -v '^#' .config/alpine-packages | xargs apk add --no-cache"
+
+      - name: Set up
+        run: docker exec alpine bin/setup
+
+      - name: Run the gate
+        run: docker exec alpine mise x -- bundle exec rake
+
+      - name: Build the app
+        run: |
+          docker exec --workdir "${GITHUB_WORKSPACE}/build" alpine mise x -- bundle install
+          docker exec --workdir "${GITHUB_WORKSPACE}/build" --env BUNDLE_WITHOUT=check alpine mise x -- bundle exec fledge build ..
+
+      # From the archive a release publishes, in a new container of the same
+      # image with git alone added, which a build reads the project with, so
+      # that an app that reaches for a Ruby or a package outside itself fails
+      # here.
+      - name: Run the app from its archive
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          mkdir "${RUNNER_TEMP}/app"
+          tar -xzf "build/dist/rdoculous-${PLATFORM}.tar.gz" -C "${RUNNER_TEMP}/app"
+          docker run --detach --name stock --user "$(id -u):$(id -g)" \
+            --volume "${RUNNER_TEMP}:${RUNNER_TEMP}" \
+            --volume "${GITHUB_WORKSPACE}:${GITHUB_WORKSPACE}" --workdir "${GITHUB_WORKSPACE}" \
+            "${ALPINE}" tail -f /dev/null
+          docker exec --user 0 stock apk add --no-cache "$(grep '^git~' .config/alpine-packages)"
+          app="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}/rdoculous"
+          expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
+          actual=$(docker exec stock env -i HOME=/tmp PATH=/usr/bin:/bin "${app}" --version)
+          if [[ ${actual} != "${expected}" ]]; then
+            echo "::error title=Wrong version::The app says '${actual}', not '${expected}'."
+            exit 1
+          fi
+          docker exec stock env -i HOME=/tmp PATH=/usr/bin:/bin "${app}" build --output "${RUNNER_TEMP}/site"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-${{ matrix.platform }}
+          path: build/dist/rdoculous-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
+
   # Poka-Yoke Mutation runs the tests once for each defect it puts into the
   # code, far longer than the gate takes, so it runs apart from the gate, on
   # Linux alone. `rake pym` fails when the miss rate is over andon in
@@ -182,7 +283,7 @@ jobs:
   # publishes. Its pattern leaves out Cutter's cutter-version artifact.
   collect:
     name: Collect the apps
-    needs: app
+    needs: [app, app-musl]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -204,7 +305,7 @@ jobs:
   # nothing, passes no environment.
   release:
     name: Release
-    needs: [version, zero, app, collect, pym]
+    needs: [version, zero, app, app-musl, collect, pym]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
     permissions:

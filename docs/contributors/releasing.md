@@ -28,9 +28,18 @@ RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0 itself, and b
 
 ## Which platforms ship
 
-A release ships an app only for a platform on which CI runs the gate, so the tests of each app that ships have passed on the system it ships for. Fledge builds an app only for the computer it runs on, so each platform has a separate runner in CI's `app` job, which runs `bin/setup`, the gate, and the build of the app in that order (the command is in [building-the-app.md](building-the-app.md)). The platforms are the rows of that job's matrix.
+A release ships an app only for a platform on which CI runs the gate, so the tests of each app that ships have passed on the system it ships for. Fledge builds an app only for the computer it runs on, so each platform has a separate runner in CI's `app` job, or, for Linux with musl, its `app-musl` job, which runs `bin/setup`, the gate, and the build of the app in that order (the command is in [building-the-app.md](building-the-app.md)). The platforms are the rows of those jobs' matrices.
 
 To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. A platform whose row is missing gets no app, and nothing else changes.
+
+### Linux with musl
+
+GitHub has no runner with musl, so `app-musl` runs the project's commands in an Alpine container, pinned by its image's digest, on GitHub's x86_64 and arm64 Ubuntu runners. The container runs on Ubuntu's kernel, so its tests run on the C library, the packages, and the Ruby a user of the app on Alpine has.
+
+- **The runner runs the actions, and the container the commands.** GitHub's runner refuses to run a JavaScript action, such as `actions/checkout` or `actions/upload-artifact`, inside an Alpine container on an arm64 runner (actions/runner, `StepHost.cs`), so a `container:` job can't build `aarch64-linux-musl`. The job starts the container itself, with `docker run`, and each step after it is a `docker exec`, so the steps match `app`'s.
+- **The container runs as the runner's user.** Files it writes into the checkout and its home are then the runner's, so `actions/cache` and `actions/upload-artifact` can read them, and git finds the checkout owned by the user that runs it. Only `apk` runs as root.
+- **mise is its musl build,** from mise's release by the SHA-256 that its `SHA256SUMS` lists, at the version `app`'s mise-action installs. The tools and the gems are those that `mise.musl.toml` changes ([building-the-app.md](building-the-app.md), "The Ruby on musl"), cached in the container's home under a key that holds the SHA-256 of each file that lists them.
+- **The app runs in a container of its own,** of the same image with git alone added, since a build reads a project with git. An app that needs a package a stock Alpine lacks fails there, as an app that reaches for a Ruby outside itself fails in `app`.
 
 ## Traps
 
@@ -38,4 +47,6 @@ To ship another platform, make `bin/setup` and the gate pass on a runner of it, 
 - **A commit that changes a workflow file needs the GitHub App to be reverted.** GitHub refuses a run's token any push that changes `.github/workflows/`, so the build cop and the release job use the token of Cutter's App there. The App's key is a secret of the repository's `release` environment, which only runs for trunk, `release/` branches, and version tags may use. That is why CI's release job passes the environment to Cutter only on those refs: GitHub would otherwise refuse to start the job in a run on one of the build cop's `bisect/` branches.
 - **Never write a higher version into `version.rb` by hand.** Cutter never lowers a version, so it stops releasing until the changelog calls for a higher one than the file states.
 - **Gems are cached with Ruby.** `bin/setup` installs the bundle into the Ruby that mise installs, so the cache of mise's folder holds the gems too. Its key holds the SHA-256 of `Gemfile.lock` and `build/Gemfile.lock`, so a changed lockfile starts a new cache instead of reusing one that lacks its gems.
+- **Alpine drops a package's old version.** An Alpine branch keeps only the newest version of each package, so once it moves one that `.config/alpine-packages` pins to a new version, `app-musl` fails at its first step on every commit, whatever the commit changed. Move the pin; reverting the commit that ran first changes nothing.
+- **mise's version is in three places:** `version` in each mise-action step, and the asset names and SHA-256s of `app-musl`'s rows. Move them together.
 - **Every runner installs exactly what the lockfiles lock.** `BUNDLE_FROZEN` makes Bundler fail where it would otherwise rewrite a lockfile. A lockfile needs every platform CI builds on in its `PLATFORMS` section, `build/Gemfile.lock` included.
