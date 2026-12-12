@@ -8,7 +8,7 @@ module RDoculous
 
     def self.of(files) = files.map { new(it) }
 
-    def example? = Sources.example?(name)
+    def example? = Examples.include?(name)
 
     def to_index = { name:, full_name: name, type: TYPE, path: file.path, snippet: file.search_snippet }
 

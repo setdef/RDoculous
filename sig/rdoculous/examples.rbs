@@ -1,0 +1,27 @@
+module RDoculous
+  # The files of a version that are its examples: the Ruby and Markdown files
+  # in examples/, and the signatures of the examples in sig/examples/.
+  module Examples
+    # The pattern of the examples' paths.
+    PATTERN: String
+
+    # The pattern of the paths of the examples in Ruby.
+    RUBY: String
+
+    # The pattern of the paths of the signatures of the examples, which keep
+    # the examples' classes out of the reference as the examples' Ruby files do.
+    SIGNATURES: String
+
+    # Whether the file at +path+, relative to the root of the repository, is
+    # an example, in Ruby or Markdown.
+    def self.include?: (String path) -> bool
+
+    # Whether the file at +path+, relative to the root of the repository, is
+    # an example in Ruby.
+    def self.ruby?: (String path) -> bool
+
+    # Whether the file at +path+, relative to the root of the repository, is
+    # a signature of an example, which is in sig/examples/.
+    def self.signature?: (String path) -> bool
+  end
+end
