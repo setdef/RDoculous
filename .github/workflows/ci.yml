@@ -1,0 +1,177 @@
+# The full build, for pushes to trunk in batches, for each pushed version
+# tag, and for runs that Cutter's workflows start: the gate on every
+# platform a release ships an app for, and the app built on each and run
+# from its archive. Its last job calls Cutter's release workflow, which
+# releases the run's commit when every other job passed and CHANGELOG.md
+# lists something new. docs/contributors/releasing.md says how it fits
+# with the Gate workflow (gate.yml) and the build cop (build-cop.yml).
+
+name: CI
+
+on:
+  push:
+    branches: [trunk, "release/**"]
+    tags: ["v*"]
+  # Cutter's release workflow starts this workflow on trunk after its
+  # version and record commits, and its build cop after a revert and on its
+  # bisect/ branches, since GitHub starts no workflow for a push made with a
+  # run's token.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A push waits behind the run in progress for its branch or tag, and a newer
+# push may replace a push that is still waiting, so one run tests every
+# commit pushed meanwhile. A run is never canceled while it runs, which
+# Cutter needs. A rerun of a run's failed jobs and a run started by
+# workflow_dispatch each get a separate group, so that no push replaces
+# them while they wait.
+concurrency:
+  group: ci-${{ github.ref }}${{ (github.event_name == 'workflow_dispatch' || github.run_attempt != '1') && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Install exactly what Gemfile.lock and build/Gemfile.lock lock, or fail.
+  BUNDLE_FROZEN: "true"
+
+jobs:
+  # The version this run would release, or nothing. Cutter's release job
+  # releases only what this job named, and both pin one commit of Cutter.
+  version:
+    name: Version
+    uses: setdef/Cutter/.github/workflows/version.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
+    permissions:
+      contents: read
+
+  # RDoculous releases only 0.X.Y versions for now. Cutter never picks
+  # 1.0.0, but it releases a pushed v1.0.0 tag; this job fails that tag's
+  # run, and Cutter then stops the release.
+  zero:
+    name: Version is 0.X.Y
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check the version
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          if [[ -n ${VERSION} && ! ${VERSION} =~ ^0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error title=Not a 0.X.Y version::RDoculous releases only 0.X.Y versions, and this run would release ${VERSION}."
+            exit 1
+          fi
+
+  # Fledge builds an app only for the computer it runs on, so each platform
+  # a release ships has a separate runner, which runs the gate before it
+  # builds. The app states the version lib/rdoculous/version.rb gives, which
+  # Cutter writes before it releases (.config/cutter.yml).
+  app:
+    name: Gate and app (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: arm64-darwin
+            runner: macos-26
+          - platform: x86_64-linux
+            runner: ubuntu-24.04
+          - platform: aarch64-linux
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # As in gate.yml.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        env:
+          LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
+        with:
+          version: 2026.12.2
+          install: false
+          cache_save_post: true
+          cache_key: "{{default}}-{{env.LOCKS}}"
+
+      - name: Set up
+        run: bin/setup
+
+      - name: Run the gate
+        run: mise x -- bundle exec rake
+
+      - name: Build the app
+        run: mise x -- bin/build-app
+
+      # From the archive a release publishes, with no Ruby on PATH but the
+      # system's, so that an app that reaches for a Ruby outside itself
+      # fails here.
+      - name: Run the app from its archive
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          mkdir "${RUNNER_TEMP}/app"
+          tar -xzf "build/dist/rdoculous-${PLATFORM}.tar.gz" -C "${RUNNER_TEMP}/app"
+          app="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}/rdoculous"
+          expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
+          actual=$(env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" --version)
+          if [[ ${actual} != "${expected}" ]]; then
+            echo "::error title=Wrong version::The app says '${actual}', not '${expected}'."
+            exit 1
+          fi
+          env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" build --output "${RUNNER_TEMP}/site"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-${{ matrix.platform }}
+          path: build/dist/rdoculous-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
+          # A rerun of the job replaces the archive of an earlier attempt.
+          overwrite: true
+          # The archive is compressed already.
+          compression-level: 0
+
+  # Every platform's archive in the one artifact that the release job
+  # publishes. Its pattern leaves out Cutter's cutter-version artifact.
+  collect:
+    name: Collect the apps
+    needs: app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/upload-artifact/merge@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          pattern: app-*
+          delete-merged: true
+          compression-level: 0
+
+  # Cutter's release workflow (setdef/Cutter, docs/reference/release.md at
+  # the tag pinned here). Every other job is in its needs, since Cutter
+  # releases only when each passed. It starts even when one failed, so that
+  # Cutter can stop the release and, for a tag, file an issue, where GitHub
+  # would skip the job and tell nobody. It uses the GitHub App's token only
+  # where GitHub refuses the run's; the App's key is a secret of the
+  # release environment, which only trunk, release/ branches, and version
+  # tags may use, so a run on a bisect/ branch, where Cutter releases
+  # nothing, passes no environment.
+  release:
+    name: Release
+    needs: [version, zero, app, collect]
+    if: ${{ !cancelled() }}
+    uses: setdef/Cutter/.github/workflows/release.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+    with:
+      artifact: release
+      app-id: ${{ vars.RELEASE_APP_ID }}
+      app-environment: ${{ (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) && 'release' || '' }}
+    secrets:
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

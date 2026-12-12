@@ -1,0 +1,20 @@
+# The settings of setdef/Cutter's release, version, and build cop
+# workflows, which .github/workflows/ci.yml and build-cop.yml call.
+# docs/contributors/releasing.md says how RDoculous releases.
+
+title: RDoculous
+
+# Cutter writes each version into these in a commit on trunk before it
+# releases it, so that `rdoculous --version`, in the apps and on trunk,
+# says the version of the release it is in. Gemfile.lock states the
+# gemspec's version too, and Bundler refuses a frozen install when the two
+# differ.
+version-files:
+  - path: lib/rdoculous/version.rb
+    kind: version.rb
+  - path: Gemfile.lock
+    kind: Gemfile.lock
+    name: rdoculous
+
+build-cop:
+  per-push-workflow: gate.yml
