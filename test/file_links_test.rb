@@ -21,7 +21,13 @@ class FileLinksTest < Minitest::Test
 
   def test_leaves_out_a_label_in_rdoc_s_markup = assert_empty linked("See rdoc-label:install.\n", markup: :rdoc)
 
-  def test_leaves_out_a_link_whose_target_holds_the_image_scheme_after_its_start = assert_empty linked("See rdoc-ref:notes-rdoc-image:chart.png.\n", markup: :rdoc)
+  def test_leaves_out_a_link_whose_target_holds_the_image_scheme_after_its_start
+    store = RDoc::Store.new(RDoc::Options.new)
+    formatter = RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", store.add_file("doc/guide.md"))
+    formatter.handle_RDOCLINK("rdoc-ref:notes-rdoc-image:chart.png")
+
+    assert_empty store.linked_files
+  end
 
   def test_leaves_rdoc_s_html_as_it_was = assert_equal(
     %(\n<p><a href="data.csv">the prices</a> <img src="images/chart.png" alt="chart"></p>\n),
