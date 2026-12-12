@@ -9,6 +9,16 @@ class GitHubMarkdownTest < Minitest::Test
     def clean(html) = "<!-- cleaned -->#{html}"
   end
 
+  # A sanitizer that counts the pages it cleans, which is the number of times
+  # the page was rendered.
+  class Counting
+    attr_reader :cleaned
+
+    def initialize = @cleaned = 0
+
+    def clean(html) = html.tap { @cleaned += 1 }
+  end
+
   def test_renders_raw_html_as_written = assert_includes html("<details open>\n<summary>More</summary>\n\nText.\n\n</details>\n"), "<details open>\n<summary>More</summary>\n<p>Text.</p>\n</details>"
 
   def test_hands_the_page_to_the_sanitizer = assert html("Text.\n").start_with?("<!-- cleaned --><p>Text.</p>")
@@ -48,6 +58,13 @@ class GitHubMarkdownTest < Minitest::Test
   def test_anchors_a_fragment_that_names_a_heading = assert_equal "user-content-hello", document("# Hello\n").anchor("hello")
 
   def test_anchors_a_percent_encoded_fragment_that_names_a_heading = assert_equal "user-content-caf%C3%A9", document("# Café\n").anchor("caf%C3%A9")
+
+  def test_renders_a_page_once_to_find_its_ids_for_all_the_links_to_it = Counting.new.then { |sanitizer|
+    page = RDoculous::GitHubMarkdown.new(sanitizer:).document("# Hello\n")
+    3.times { page.anchor("hello") }
+
+    assert_equal 1, sanitizer.cleaned
+  }
 
   def test_leaves_a_fragment_that_isn_t_percent_encoded_text_as_written = assert_equal "%zz", document("# Hello\n").anchor("%zz")
 
