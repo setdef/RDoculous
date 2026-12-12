@@ -157,6 +157,7 @@ module RDoc
   class Store
     prepend ::RDoculous::LinkedFiles
     prepend ::RDoculous::LeftOutFiles
+    prepend ::RDoculous::Placement
 
     # The settings of the run that made the store.
     def options: () -> Options

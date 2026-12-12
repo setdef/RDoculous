@@ -4,7 +4,7 @@ module RDoculous
   # never writes, and a link to sig/shop/cart.rbs to the signature file. This sends
   # such a link to the page of the class or module that documents the file,
   # as ClassPages finds it.
-  module SourceLinks : _LinkingFiles
+  module SourceLinks : _LinkingFiles, _InVersion
     @from_path: String
     @context: RDoc::CodeObject
 
@@ -23,7 +23,10 @@ module RDoculous
     # The class or module that documents the file +url+ leads to, if any.
     def class_module: (String url) -> RDoc::ClassModule?
 
-    # The classes and modules with a page in the reference.
+    # The path from the page to +path+, from the root of the version.
+    def from_page: (String path) -> String
+
+    # The classes and modules whose pages a link to a source file leads to.
     def class_pages: () -> ClassPages
 
     # The path of the Ruby file in lib/ or the RBS file in sig/ that +url+

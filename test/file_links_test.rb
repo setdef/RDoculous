@@ -34,12 +34,16 @@ class FileLinksTest < Minitest::Test
     render("[the prices](data.csv) ![chart](images/chart.png)\n").first
   )
 
-  private def linked(text, markup: :markdown) = render(text, markup:).last.to_a
+  def test_notes_a_file_by_its_path_in_the_version_from_a_run_in_a_folder_of_it = assert_equal %w[doc/images/chart.png examples/cart/screen.png], linked(
+    "![A chart](../../doc/images/chart.png) ![The cart](screen.png)\n", page: "cart/README.md", from: "cart/README_md.html", folder: "examples"
+  )
 
-  private def render(text, markup: :markdown)
+  private def linked(text, markup: :markdown, **) = render(text, markup:, **).last.to_a
+
+  private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", folder: ".")
     store = RDoc::Store.new(RDoc::Options.new)
-    page = store.add_file("doc/guide.md")
+    store.place(folder)
     document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
-    [RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", page).convert(document), store.linked_files]
+    [RDoc::Markup::ToHtmlCrossref.new(from, store.add_file(page)).convert(document), store.linked_files]
   end
 end

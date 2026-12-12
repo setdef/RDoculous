@@ -1,0 +1,30 @@
+module RDoculous
+  # Where the pages of a run of RDoc sit in the version, kept in RDoc's
+  # store, which RDoc makes anew for each run. A run whose root is a folder
+  # of the version, such as examples/, writes its pages into that folder of
+  # the version's docs, so a URL on one of its pages leads from the page's
+  # path in the version, and a link to a source file leads to a class's page
+  # in another run's pages.
+  module Placement : _ClassesAndModules
+    @folder: String?
+    @class_pages: ClassPages?
+
+    # Places the run's root at +folder+ of the version, such as examples,
+    # with links to a source file leading to the pages of +class_pages+, or of
+    # the store's own classes and modules when +class_pages+ is nil.
+    def place: (String folder, ?class_pages: ClassPages?) -> ClassPages?
+
+    # The folder of the version that the run's root is, such as examples:
+    # . unless placed elsewhere.
+    def folder: () -> String
+
+    # The path in the version of +path+, a path from the run's root, such as
+    # examples/cart/app_rb.html for cart/app_rb.html.
+    def in_version: (String path) -> String
+
+    # The classes and modules that a link to a source file leads to, whose
+    # pages are at their paths from the root of the version: the store's own
+    # unless placed with others.
+    def class_pages: () -> ClassPages
+  end
+end

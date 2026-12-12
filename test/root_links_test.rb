@@ -39,16 +39,21 @@ class RootLinksTest < Minitest::Test
 
   def test_leaves_a_link_to_another_host_to_the_server = assert_includes render("doc/guide_md.html", "[the web](//example.com/a)"), 'href="//example.com/a"'
 
+  def test_leads_a_link_from_the_root_of_the_version_on_a_page_of_a_run_in_a_folder_of_it = assert_includes(
+    render("cart/app_rb.html", "![A chart](/doc/images/chart.png)", file: "cart/app.rb", folder: "examples"), 'src="../../doc/images/chart.png"'
+  )
+
   def test_leaves_a_link_relative_to_its_page_as_it_was = assert_includes render("doc/guide_md.html", "[the data](data.csv)"), 'href="data.csv"'
 
-  private def render(from_path, text, markup: :markdown, main_page: nil, file: "doc/guide.md") = convert(from_path, text, markup:, main_page:, file:).first
+  private def render(from_path, text, markup: :markdown, main_page: nil, file: "doc/guide.md", folder: ".") = convert(from_path, text, markup:, main_page:, file:, folder:).first
 
-  private def noted(from_path, text, file: "doc/guide.md") = convert(from_path, text, markup: :markdown, main_page: nil, file:).last.to_a
+  private def noted(from_path, text, file: "doc/guide.md") = convert(from_path, text, markup: :markdown, main_page: nil, file:, folder: ".").last.to_a
 
-  private def convert(from_path, text, markup:, main_page:, file:)
+  private def convert(from_path, text, markup:, main_page:, file:, folder:)
     options = RDoc::Options.new
     options.main_page = main_page
     store = RDoc::Store.new(options)
+    store.place(folder)
     document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
     [RDoc::Markup::ToHtmlCrossref.new(from_path, store.add_file(file)).convert(document), store.linked_files]
   end

@@ -1,17 +1,24 @@
 module RDoculous
+  # What ClassPages reads the classes and modules from, as RDoc's store
+  # holds them.
+  interface _ClassesAndModules
+    # Each class and module RDoc found in the project.
+    def all_classes_and_modules: () -> Array[RDoc::ClassModule]
+  end
+
   # The classes and modules that have a page in the reference, as RDoc's
   # store holds them once RDoc has parsed a version's files.
   class ClassPages < Data
     # What RDoc found in the version's files.
-    attr_reader store: RDoc::Store
+    attr_reader store: _ClassesAndModules
 
     # The pages of the classes and modules in +store+.
-    def self.new: (RDoc::Store store) -> instance
-                | (store: RDoc::Store) -> instance
+    def self.new: (_ClassesAndModules store) -> instance
+                | (store: _ClassesAndModules) -> instance
 
     # The pages of the classes and modules in +store+.
-    def initialize: (RDoc::Store store) -> void
-                  | (store: RDoc::Store) -> void
+    def initialize: (_ClassesAndModules store) -> void
+                  | (store: _ClassesAndModules) -> void
 
     # +name+, a class's or a module's name, such as Shop::HTMLReceipt, or a
     # path that matches one, such as shop/html_receipt, as one string for

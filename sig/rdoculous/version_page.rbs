@@ -1,0 +1,23 @@
+module RDoculous
+  # What RDoc's cross-referencing HTML formatter must have for the modules
+  # that lead a URL from the page's path in the version.
+  interface _InVersion
+    # The path in the version of the page being rendered.
+    def version_page: () -> String
+  end
+
+  # RDoc renders each page of a run at its path from the run's root, which
+  # is a folder of the version for a run that Placement places there. This
+  # gives the modules that read a page's URLs the page's path in the
+  # version, so that a URL leads where a browser leads it on the site.
+  module VersionPage
+    @from_path: String
+    @context: RDoc::CodeObject
+
+    private
+
+    # The path in the version of the page being rendered, such as
+    # examples/cart/app_rb.html.
+    def version_page: () -> String
+  end
+end

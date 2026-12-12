@@ -25,6 +25,15 @@ class SourceLinksTest < Minitest::Test
 
   def test_notes_no_file_to_copy_for_a_link_to_a_signature = assert_empty linked_files("../sig/shop/cart.rbs")
 
+  def test_sends_a_link_from_a_run_in_a_folder_of_the_version_to_the_class_page_of_another_run
+    store = RDoc::Store.new(RDoc::Options.new)
+    store.place("examples", class_pages: RDoculous::ClassPages.new(shop))
+    page = store.add_file("cart/README.md")
+    html = RDoc::Markup::ToHtmlCrossref.new("cart/README_md.html", page).convert(RDoc::Markdown.parse("[the cart](../../lib/shop/cart.rb)"))
+
+    assert_includes html, 'href="../../Shop/Cart.html"'
+  end
+
   private def link(url, from: "doc/guide_md.html") = render(url, from).first
 
   private def linked_files(url) = render(url, "doc/guide_md.html").last.to_a
