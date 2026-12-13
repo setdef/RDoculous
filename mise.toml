@@ -22,7 +22,7 @@ shellcheck = "0.12.0"
 
 # usage lints rdoculous.usage.kdl and generates docs/reference/cli.md from it
 # (rake usage:lint, rake usage:reference).
-"aqua:jdx/usage" = "7.5.0"
+"aqua:jdx/usage" = "7.6.0"
 
 # On Linux, libclang, which bindgen loads to read Ruby's headers when rb-sys
 # compiles ferro-kdl and ferro-usage_lib. Xcode's command line tools have one
