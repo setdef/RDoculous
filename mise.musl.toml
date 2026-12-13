@@ -16,9 +16,9 @@ all_compile = false
 # build/Gemfile.lock's Fledge, from that release, by the SHA-256 its SHA256SUMS
 # lists. Move it with build/Gemfile.
 [tools."http:fledge-runtime"]
-version = "0.20.0"
-platforms.linux-x64 = { url = "https://github.com/setdef/Fledge/releases/download/v0.20.0/fledge-runtime-0.20.0-x86_64-linux-musl.tar.gz", checksum = "sha256:f8e3148fa8221598a06890bac8caa1c4941250d0a8c8789a75b2bdbd91961554" }
-platforms.linux-arm64 = { url = "https://github.com/setdef/Fledge/releases/download/v0.20.0/fledge-runtime-0.20.0-aarch64-linux-musl.tar.gz", checksum = "sha256:452ee5008a623455789a7bf9a22fe83f10a946b7aae35d11589855ccfe265be6" }
+version = "0.21.0"
+platforms.linux-x64 = { url = "https://github.com/setdef/Fledge/releases/download/v0.21.0/fledge-runtime-0.21.0-x86_64-linux-musl.tar.gz", checksum = "sha256:e02e5ba80f2ec2a81dfbd40c8a07311319a6e4ef1b4425af6389670e852c3769" }
+platforms.linux-arm64 = { url = "https://github.com/setdef/Fledge/releases/download/v0.21.0/fledge-runtime-0.21.0-aarch64-linux-musl.tar.gz", checksum = "sha256:4cfdf640c71621dd247a38fc29fd8f6b6aff22f0921d975ec31fa9ae573dda05" }
 
 [env]
 # Rust links the C library statically on musl unless told not to, and then
