@@ -18,11 +18,14 @@ module RDoculous
     private def write(folder, sheets)
       look = look_with(sheets)
       notes = write_versions(folder, look)
+      write_latest(folder)
       Index.of(look).write(folder)
       check(folder, notes)
     end
 
     private def look_with(sheets) = Theme::Look.new(name: @project.name, switcher: Switcher.of(@project), style_sheets: @project.style_sheets(sheets), examples: @project.examples, sidebar: @project.sidebar)
+
+    private def write_latest(folder) = @project.latest&.then { LatestFolder.new(it).write(folder) }
 
     private def check(folder, notes) = (Pages.new(folder, notes).check_links if @project.check_links?)
 

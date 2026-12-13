@@ -21,7 +21,7 @@ class SiteTest < Minitest::Test
     def examples = RDoculous::ExampleSettings::DEFAULT
   end
 
-  def test_has_trunk_and_the_newest_patch_of_each_minor_version = assert_equal %w[.rdoculous-site index.html trunk v1.1 v1.2], Dir.children(output).sort
+  def test_has_trunk_the_newest_patch_of_each_minor_version_and_latest = assert_equal %w[.rdoculous-site index.html latest trunk v1.1 v1.2], Dir.children(output).sort
 
   def test_links_its_index_to_each_version_newest_first_marking_the_latest = assert_equal(
     [%w[trunk/index.html trunk], ["v1.2/index.html", "v1.2.1 (latest)"], %w[v1.1/index.html v1.1.0]],
@@ -56,6 +56,20 @@ class SiteTest < Minitest::Test
     output, = SiteTest.build_into(public, project: Project.new("Cart", versions))
 
     assert_equal %w[trunk/css/rdoc.css trunk/rdoculous.css], stylesheets(File.read(File.join(output, "index.html")))
+  end
+
+  def test_leads_latest_to_the_docs_of_the_newest_release = %w[index.html doc/guide_md.html examples/cart/app_rb.html].each do |page|
+    assert_equal read("v1.2/#{page}").sub(%r{<nav class="rdoculous-versions".*?</nav>}m, ""), read("latest/#{page}").sub(%r{<nav class="rdoculous-versions".*?</nav>}m, ""), page
+    assert_includes read("latest/#{page}"), "Release 1.2.1." if page == "index.html"
+  end
+
+  def test_shows_the_newest_release_as_the_current_version_on_the_pages_of_latest = assert_includes read("latest/doc/guide_md.html"), "<summary>v1.2.1</summary>"
+
+  def test_builds_no_latest_before_the_first_release = in_folder do |public|
+    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" })]
+    output, = SiteTest.build_into(public, project: Project.new("Cart", versions))
+
+    refute_path_exists File.join(output, "latest")
   end
 
   def test_marks_the_body_of_its_index_so_that_a_style_sheet_can_single_it_out = assert_includes read("index.html"), '<body class="rdoculous-front-page">'
