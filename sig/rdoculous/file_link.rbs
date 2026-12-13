@@ -6,13 +6,13 @@ module RDoculous
     # The files whose links RDoc sends to their pages.
     PAGE: Regexp
 
-    # A Ruby file in lib/ or an RBS file in sig/, whose link SourceLinks sends
+    # A Ruby file in lib/ or an RBS file in sig/, whose link PageLinks sends
     # to the reference.
     SOURCE: Regexp
 
     # A path that leads to no file RDoculous copies: out of the root, to a
     # file whose link RDoc sends to its page, or to a file whose link
-    # SourceLinks sends to the reference.
+    # PageLinks sends to the reference.
     UNCOPIED: Regexp
 
     # The query and the fragment of a URL.

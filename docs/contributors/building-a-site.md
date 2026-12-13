@@ -36,10 +36,11 @@ A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps
 - **Only the files pages use, and only the version's files.** Copying folders by name would publish unused images and drafts, and miss files such as the `LICENSES/*.txt` a README links to. RDoc's `--copy-files` takes its list before any page renders, so it can't follow the pages' links. RDoculous copies nothing for a URL that leaves the version, by a scheme, by `//`, or out of the root with `..`.
 - **A path from the root leads from the page.** GitHub leads `/doc/images/chart.png` from the root of the repository, and a browser would lead it from the root of the server. `RootLinks` gives RDoc the URL as a browser reads it from the page, before RDoc writes the link.
 - **A link to a source file leads to its class's page.** RDoc doesn't write a page for a file in `lib/` or `sig/`, so a guide's link to `../lib/shop/cart.rb` leads to the page of the class whose name matches the path by Ruby's naming convention, or else of the nearest module that matches its folders. RDoc's record of the classes a file defines can't tell the file's class from the modules around it.
+- **A link leads to a page by one rule in either markup.** `PlacedStore#linked_page` gives the page that a link to a file of the version leads to, for `PageLinks` in RDoc's markup and for `Href` on a Markdown page, so a guide's link leads to the same page whichever markup it is written in. RDoc's own rule sends a link to the main page's file to a page named after the file, and a link to a Ruby file in `lib/` to a page RDoc doesn't write.
 
 ### Traps
 
-- **The order of the prepends matters.** `FileLinks` must read a URL before `SourceLinks` sends it to a class's page, or it would copy the class's page as a file; `RootLinks`, prepended last, runs first, so the others read an ordinary relative URL. `lib/rdoculous.rb` has that order.
+- **The order of the prepends matters.** `FileLinks` must read a URL before `PageLinks` sends it to a page, or it would copy the page as a file; `RootLinks`, prepended last, runs first, so the others read an ordinary relative URL. `lib/rdoculous.rb` has that order.
 - In a page that RDoc renders, such as a Ruby file's comments, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the site, not of the repository.
 - A relative URL in a comment in `lib/` leads from the folder of its class's page, such as `Shop/`, as a browser reads it.
 

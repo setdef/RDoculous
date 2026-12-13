@@ -1,0 +1,32 @@
+module RDoculous
+  # What RDoc's cross-referencing HTML formatter must have for PageLinks to
+  # wrap it.
+  interface _LinkingFiles
+    # RDoc's link for +url+, with +text+ as its label.
+    def gen_url: (String url, String text) -> String
+  end
+
+  # RDoc sends a link to a Ruby, RDoc, or Markdown file to the page named
+  # after it, though it writes no page of a Ruby file in lib/ and renders the
+  # main page, such as README.md, as index.html, and leaves a link to a
+  # signature in sig/ as written. This sends a link to a file of the version
+  # to the page that PlacedStore#linked_page gives, by the rules a link on a
+  # Markdown page follows.
+  module PageLinks : _LinkingFiles, _InVersion
+    @from_path: String
+    @context: RDoc::CodeObject
+
+    # The link for +url+, with +text+ as its label: to the page of the file
+    # +url+ leads to, as PlacedStore#linked_page gives it, such as
+    # ../Shop/Cart.html for ../lib/shop/cart.rb#L3 or ../index.html#install
+    # for ../README.md#install from doc/guide_md.html; RDoc's link when the
+    # file has no page of its own.
+    def gen_url: (String url, String text) -> String
+
+    private
+
+    # The URL, from the page, of the page of the file +url+ leads to, as
+    # PlacedStore#linked_page gives it, if any.
+    def linked_page: (String url) -> String?
+  end
+end

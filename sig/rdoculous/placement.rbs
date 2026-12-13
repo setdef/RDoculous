@@ -71,18 +71,28 @@ module RDoculous
     def all_classes_and_modules: () -> Array[RDoc::ClassModule]
   end
 
-  # The classes and modules whose pages a link to a source file leads to, as
-  # the store of a run that Placement placed answers them.
+  # The pages that a link to a file of the version leads to, as the store
+  # of a run that Placement placed answers them.
   module PlacedStore : _OptionsAndClasses
     # The classes and modules that the run's placement gives, or else the
     # store's own.
     def class_pages: () -> ClassPages
 
-    # The URL, from the link's page, of the page of the class or module of
-    # class_pages that documents the Ruby file in lib/ or the RBS file in sig/
-    # that +link+ leads to, without the link's query and fragment; nil for any
-    # other file, or when no class or module documents it.
-    def class_page: (FileLink link) -> String?
+    # The URL, from the link's page, of the page that +link+ leads to in
+    # place of its file: for a Ruby file in lib/ or an RBS file in sig/, the
+    # page of the class or module of class_pages that documents it, without
+    # the link's query and fragment, such as ../Shop/Cart.html for
+    # ../lib/shop/cart.rb#L3; for any other file, the page FilePage gives it,
+    # with them, such as ../index.html#install for ../README.md#install.
+    # Nil when the file has no page of its own, and when the link leads off
+    # the version or out of its root.
+    def linked_page: (FileLink link) -> String?
+
+    private
+
+    # The path in the version of the page FilePage gives the file +link+
+    # leads to, if any.
+    def page_path: (FileLink link) -> String?
   end
 
   # What RDoc's file must have for PlacedFile to extend it.

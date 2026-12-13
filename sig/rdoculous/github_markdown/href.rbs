@@ -1,10 +1,10 @@
 module RDoculous
   class GitHubMarkdown
     # Where a link on a Markdown page leads on the site, by the rules RDoc's
-    # pages follow: a link to a Ruby file in lib/ or an RBS file in sig/
-    # leads to the page of the class it defines, a link to the main page to
-    # index.html, and a link to a Ruby, RDoc, or Markdown file to the page
-    # RDoc makes of it.
+    # pages follow too, as PlacedStore#linked_page gives them: a link to a
+    # Ruby file in lib/ or an RBS file in sig/ leads to the page of the class
+    # it defines, a link to the main page to index.html, and a link to a
+    # Ruby, RDoc, or Markdown file to the page RDoc makes of it.
     class Href < Data
       # The URL, led from the page, such as ../README.md#install.
       attr_reader url: String
@@ -36,17 +36,9 @@ module RDoculous
 
       private
 
-      # The URL before the fragment is led to the heading's id.
+      # The URL before the fragment is led to the heading's id: the URL of
+      # the page the link leads to in place of its file, or the URL as it is.
       def link: () -> String
-
-      # The URL of the page the link leads to in place of its file, or nil
-      # when it leads to a file that has no page of its own.
-      def page_link: () -> String?
-
-      # The path in the version of the page of the file the link leads to, as
-      # FilePage gives it, or nil when the file has no page of its own, or
-      # the link leads off the version or out of its root.
-      def file_page: () -> String?
 
       # The link to +url+ from +page+, as FileLink reads it.
       def file_link: () -> FileLink
