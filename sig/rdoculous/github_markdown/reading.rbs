@@ -7,10 +7,9 @@ module RDoculous
       def read_file: (String filename, ::Encoding encoding, ?bool force_transcode) -> String?
     end
 
-    # RDoc skips a file whose bytes aren't text in the encoding it reads, and
-    # so would leave out a Markdown file that isn't UTF-8. This reads each
-    # Markdown file's bytes as UTF-8, as RDoculous reads an example's README
-    # for the Examples section.
+    # Gives RDoc the bytes of each Markdown file as UTF-8, with replacement
+    # characters where they aren't, so that RDoc doesn't skip a Markdown file
+    # that isn't UTF-8.
     module Reading : _ReadingFiles
       # The text of a Markdown file as UTF-8, with replacement characters
       # where its bytes aren't UTF-8; the text RDoc reads of any other file.
