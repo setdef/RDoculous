@@ -3,7 +3,7 @@ module RDoculous
     # The HTML that a page in GitHub's Markdown may hold once Sanitizer has
     # cleaned it: html-pipeline's allowlist, and what commonmarker writes
     # for alerts, footnotes, math, task lists, and heading anchors, and the
-    # spans that color a block of Ruby, which html-pipeline's allowlist
+    # spans that color a block of code, which html-pipeline's allowlist
     # removes.
     module Allowlist
       # html-pipeline's allowlist.
@@ -18,8 +18,9 @@ module RDoculous
       ATTRIBUTES: Hash[String, Array[String]]
 
       # The classes commonmarker writes and the classes that color a block of
-      # Ruby, by element: the only classes a page keeps.
-      CLASSES: Hash[String, Array[String]]
+      # code, by element: the only classes a page keeps. A class is a word, or
+      # a pattern that its words match.
+      CLASSES: Hash[String, Array[String | Regexp]]
 
       # selma's configuration of the allowlist: DEFAULT, with ELEMENTS and
       # ATTRIBUTES.

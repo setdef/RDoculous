@@ -43,7 +43,17 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_marks_a_block_of_math = assert_includes html("$$\nx\n$$\n"), %(<div data-math-style="display">)
 
-  def test_names_a_code_block_s_language_as_github_does = assert_includes html("```json\n{}\n```\n"), %(<pre lang="json"><code>)
+  def test_names_a_code_block_s_language_as_github_does = assert_includes html("```json\n{}\n```\n"), %(lang="json")
+
+  def test_colors_a_block_of_another_language_by_the_scopes_of_its_grammar = assert_includes html("```json\n{\"a\": 1}\n```\n"), %(<span class="hl-string hl-quoted hl-double hl-json">)
+
+  def test_prefixes_the_class_of_a_highlighted_block_s_pre = assert_includes html("```json\n{}\n```\n"), %(<pre class="hl-syntax-highlighting" lang="json">)
+
+  def test_writes_no_style_into_a_block_of_another_language = refute_includes html("```json\n{}\n```\n"), "style="
+
+  def test_escapes_the_text_of_a_block_of_another_language = assert_includes html("```html\n<b>x</b>\n```\n"), "&lt;"
+
+  def test_colors_a_block_by_its_first_word_in_capitals = assert_includes html("```JSON title=a\n{}\n```\n"), "hl-json"
 
   def test_highlights_a_ruby_block_as_rdoc_does = assert_includes html("```ruby\nputs 1\n```\n"), %(<pre lang="ruby"><code><span class="ruby-identifier">puts</span> <span class="ruby-value">1</span>\n</code></pre>)
 
@@ -58,6 +68,8 @@ class GitHubMarkdownTest < Minitest::Test
   def test_highlights_ruby_that_does_not_parse = assert_includes html("```ruby\nputs(\n```\n"), %(<span class="ruby-identifier">puts</span>)
 
   def test_leaves_a_block_without_a_language_as_it_is = assert_includes html("```\nputs 1\n```\n"), "<pre><code>puts 1\n</code></pre>"
+
+  def test_leaves_a_block_whose_info_string_is_blank_as_it_is = assert_includes html("```   \nputs 1\n```\n"), "<pre><code>puts 1\n</code></pre>"
 
   def test_leaves_an_indented_block_as_it_is = assert_includes html("    puts 1\n"), "<pre><code>puts 1\n</code></pre>"
 

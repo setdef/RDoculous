@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The `exclude` setting leaves files out of the site. It takes one or more patterns of paths from the repository's root, such as `exclude "AGENTS.md" "docs/drafts/**"`, and RDoculous doesn't build a page of a file that a pattern covers or copy such a file into the site, even when a page links to it. A pattern matches as Ruby's `File.fnmatch?` matches with `File::FNM_PATHNAME` and `File::FNM_EXTGLOB`, and covers a file when it matches the file's path or the path of a folder the file is in, so `docs/drafts` and `docs/drafts/**` both cover every file below `docs/drafts/`.
-- A fenced code block of Ruby in a Markdown file, such as ` ```ruby `, shows highlighted on its page, in the colors RDoc gives Ruby in a comment.
+- A fenced code block with a language in a Markdown file, such as ` ```ruby ` or ` ```json `, shows highlighted on its page, as it does on GitHub.com. A block of Ruby has the colors RDoc gives Ruby in a comment. The first word of the info string names the language, in any case.
 
 ### Fixed
 

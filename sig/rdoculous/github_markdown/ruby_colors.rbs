@@ -1,0 +1,24 @@
+module RDoculous
+  class GitHubMarkdown
+    # A block of Ruby as RDoc writes Ruby on a page: a span of class
+    # ruby-keyword, ruby-string, and so on around each token that has a
+    # color, which Aliki's style sheet colors.
+    class RubyColors < Data
+      # The block's code.
+      attr_reader text: String
+
+      # The language the block's info string names, in lowercase.
+      attr_reader language: String?
+
+      # The colors of +text+, Ruby that +language+ names.
+      def self.new: (text: String, language: String?) -> instance
+
+      # The colors of +text+, Ruby that +language+ names.
+      def initialize: (text: String, language: String?) -> void
+
+      # The block as HTML, in the form commonmarker writes it, with RDoc's
+      # colors in the code.
+      def to_s: () -> String
+    end
+  end
+end

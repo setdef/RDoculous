@@ -4,7 +4,9 @@ module RDoculous
     # in its info string is written as RDoc writes Ruby on a page, with a
     # span of class ruby-keyword, ruby-string, and so on around each token
     # that has a color, so that Aliki's style sheet colors it. A block of any
-    # other language, or of none, stays as commonmarker writes it.
+    # other language is written with a span for each scope of its language's
+    # grammar, whose classes the theme colors. A block of no language stays as
+    # commonmarker writes it.
     class CodeBlock < Data
       # The names that Linguist, which GitHub highlights by, gives Ruby.
       RUBY: Array[String]
@@ -12,8 +14,8 @@ module RDoculous
       # The block's node in its document.
       attr_reader node: Commonmarker::Node
 
-      # Replaces each Ruby block in the document of +root+ with its
-      # highlighted HTML.
+      # Replaces each block in the document of +root+ that names a language
+      # with its highlighted HTML.
       def self.highlight: (Commonmarker::Node root) -> untyped
 
       # The blocks in the document of +root+, in document order.
@@ -28,8 +30,8 @@ module RDoculous
       # The block of +node+, a :code_block node.
       def initialize: (node: Commonmarker::Node) -> void
 
-      # Replaces the block's node with its highlighted HTML when the block is
-      # Ruby.
+      # Replaces the block's node with its highlighted HTML when the block
+      # names a language.
       def highlight: () -> void
 
       private
@@ -41,15 +43,17 @@ module RDoculous
       # it has none.
       def language: () -> String?
 
-      # The words of the block's info string.
-      def words: () -> Array[String]
-
       # The node of the block's highlighted HTML.
       def highlighted: () -> Commonmarker::Node
 
-      # The block as HTML, in the same form that commonmarker writes it, with
-      # RDoc's colors in the code.
+      # The block as HTML, colored as its language is.
       def html: () -> String
+
+      # The block's Ruby, colored as RDoc colors it.
+      def ruby: () -> RubyColors
+
+      # The block's scopes, colored by its language's grammar.
+      def scopes: () -> Scopes
     end
   end
 end

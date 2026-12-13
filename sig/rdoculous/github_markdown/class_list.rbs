@@ -6,16 +6,17 @@ module RDoculous
       # The element.
       attr_reader element: Selma::HTML::Element
 
-      # The classes each element may have, by element.
-      attr_reader allowed: Hash[String, Array[String]]
+      # The classes each element may have, by element, each a word or a pattern
+      # that its words match.
+      attr_reader allowed: Hash[String, Array[String | Regexp]]
 
       # The class attribute of +element+, which may keep the classes that
       # +allowed+ lists for it.
-      def self.new: (element: Selma::HTML::Element, allowed: Hash[String, Array[String]]) -> instance
+      def self.new: (element: Selma::HTML::Element, allowed: Hash[String, Array[String | Regexp]]) -> instance
 
       # The class attribute of +element+, which may keep the classes that
       # +allowed+ lists for it.
-      def initialize: (element: Selma::HTML::Element, allowed: Hash[String, Array[String]]) -> void
+      def initialize: (element: Selma::HTML::Element, allowed: Hash[String, Array[String | Regexp]]) -> void
 
       # Keeps the element's classes that it may have, or removes the
       # attribute when it may keep none.
@@ -26,8 +27,11 @@ module RDoculous
       # The element's classes that it may keep.
       def kept: () -> Array[String]
 
+      # Whether the element may keep +word+ as a class.
+      def permits?: (String word) -> bool
+
       # The classes the element may have.
-      def permitted: () -> Array[String]
+      def permitted: () -> Array[String | Regexp]
 
       # The element's classes.
       def words: () -> Array[String]

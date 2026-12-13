@@ -4,13 +4,13 @@ module RDoculous
     # Allowlist lists them, so that a class in a project's raw HTML, which
     # GitHub removes, can't restyle the page with the theme's rules.
     class Classes < HTMLPipeline::NodeFilter
-      @allowed: Hash[String, Array[String]]
+      @allowed: Hash[String, Array[String | Regexp]]
 
       # Every element with a class.
       SELECTOR: Selma::Selector
 
       # The filter that keeps the classes +allowed+ lists, by element.
-      def initialize: (?Hash[String, Array[String]] allowed) -> void
+      def initialize: (?Hash[String, Array[String | Regexp]] allowed) -> void
 
       # Every element with a class.
       def selector: () -> Selma::Selector

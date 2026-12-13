@@ -250,3 +250,40 @@ main :is(h1, h2, h3, h4, h5, h6) > .anchor {
 main :is(h1, h2, h3, h4, h5, h6):has(> .anchor:hover) {
   text-decoration: underline;
 }
+
+/*
+ * A fenced block in a language other than Ruby, colored by the scopes of the
+ * TextMate grammar that wrote its spans, each class with the prefix hl-. The
+ * colors are Aliki's, as for Ruby, and each scope's color holds inside the
+ * scopes nested in it.
+ */
+main .hl-keyword,
+main .hl-storage,
+main .hl-invalid {
+  color: var(--code-red);
+}
+
+main .hl-string {
+  color: var(--code-green);
+}
+
+main .hl-constant,
+main .hl-markup {
+  color: var(--code-orange);
+}
+
+main .hl-entity,
+main .hl-support,
+main .hl-variable {
+  color: var(--code-blue);
+}
+
+main .hl-comment {
+  color: var(--color-text-tertiary);
+  font-style: italic;
+}
+
+main .hl-keyword.hl-operator,
+main .hl-punctuation {
+  color: var(--code-green);
+}

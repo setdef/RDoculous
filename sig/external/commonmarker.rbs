@@ -38,6 +38,10 @@ class Commonmarker
     # node out.
     def replace: (Node other) -> void
 
+    # The HTML of this node and the nodes inside it, as a converter with
+    # +options+ and +plugins+ writes it.
+    def to_html: (options: Hash[Symbol, Hash[Symbol, bool | String]], plugins: Hash[Symbol, Hash[Symbol, String]]) -> String
+
     # A heading's level, from 1 to 6.
     def header_level: () -> Integer
 

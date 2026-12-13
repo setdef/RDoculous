@@ -11,17 +11,19 @@ module RDoculous
 
       def self.blocks(root) = root.walk.select { it.type == :code_block }
 
-      def highlight = (node.replace(highlighted) if ruby?)
+      def highlight = (node.replace(highlighted) if language)
 
       private def ruby? = RUBY.include?(language)
 
-      private def language = words.first&.downcase
-
-      private def words = node.fence_info.split
+      private def language = node.fence_info.split.first&.downcase
 
       private def highlighted = Commonmarker::Node.new(:html_block).tap { it.literal = html }
 
-      private def html = %(<pre lang="#{language}"><code>#{RDoc::TokenStream.to_html(RDoc::Parser::RubyColorizer.colorize(node.literal))}</code></pre>\n)
+      private def html = (ruby? ? ruby : scopes).to_s
+
+      private def ruby = RubyColors.new(text: node.literal, language:)
+
+      private def scopes = Scopes.new(node:)
     end
   end
 end

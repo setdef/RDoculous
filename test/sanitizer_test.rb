@@ -81,7 +81,15 @@ class SanitizerTest < Minitest::Test
 
   def test_keeps_the_classes_that_color_ruby = assert_equal %(<pre lang="ruby"><code><span class="ruby-keyword">def</span></code></pre>), clean(%(<pre lang="ruby"><code><span class="ruby-keyword">def</span></code></pre>))
 
-  def test_keeps_each_class_that_color_ruby = RDoculous::GitHubMarkdown::Allowlist::CLASSES.fetch("span").each { assert_equal %(<span class="#{it}">x</span>), clean(%(<span class="#{it}">x</span>)) }
+  def test_keeps_each_class_that_color_ruby = RDoculous::GitHubMarkdown::Colors::RUBY.each { assert_equal %(<span class="#{it}">x</span>), clean(%(<span class="#{it}">x</span>)) }
+
+  def test_keeps_the_classes_of_the_scopes_that_color_a_block = assert_equal %(<pre class="hl-syntax-highlighting" lang="json"><code><span class="hl-string hl-quoted">x</span></code></pre>), clean(%(<pre class="hl-syntax-highlighting" lang="json"><code><span class="hl-string hl-quoted">x</span></code></pre>))
+
+  def test_keeps_a_scope_class_once = assert_equal %(<span class="hl-a">x</span>), clean(%(<span class="hl-a hl-a">x</span>))
+
+  def test_removes_a_class_that_only_starts_like_a_scope = assert_equal "<span>x</span>", clean(%(<span class="xhl-a hl-A hl- hl-a_b">x</span>))
+
+  def test_removes_a_scope_class_from_an_element_that_is_no_pre_or_span = assert_equal "<div>x</div>", clean(%(<div class="hl-keyword">x</div>))
 
   def test_removes_a_class_from_a_span_that_does_not_color_ruby = assert_equal %(<span class="ruby-keyword">Text.</span>), clean(%(<span class="ruby-keyword hero">Text.</span>))
 
