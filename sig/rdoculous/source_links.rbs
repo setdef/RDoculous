@@ -19,18 +19,5 @@ module RDoculous
     # The path from the page to the page of the class or module that
     # documents the file +url+ leads to, if any.
     def reference_page: (String url) -> String?
-
-    # The class or module that documents the file +url+ leads to, if any.
-    def class_module: (String url) -> RDoc::ClassModule?
-
-    # The path from the page to +path+, from the root of the version.
-    def from_page: (String path) -> String
-
-    # The classes and modules whose pages a link to a source file leads to.
-    def class_pages: () -> ClassPages
-
-    # The path of the Ruby file in lib/ or the RBS file in sig/ that +url+
-    # leads to, if it leads to one.
-    def source: (String url) -> String?
   end
 end

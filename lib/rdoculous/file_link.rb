@@ -14,6 +14,10 @@ module RDoculous
 
     def source = (target if SOURCE.match?(target))
 
+    def class_page(class_pages) = class_module(class_pages)&.then { RDoc::Markup::ToHtml.gen_relative_url(page, it.path) }
+
+    private def class_module(class_pages) = source&.then { class_pages.documenting(it) }
+
     private def elsewhere? = address.elsewhere? || url.start_with?("#")
 
     private def target = address.target

@@ -50,10 +50,6 @@ module RDoculous
       # file defines, without the URL's fragment; nil for any other file.
       def reference: () -> String?
 
-      # The class or the module that the Ruby file in lib/ or the RBS file in
-      # sig/ that the link leads to defines, if any.
-      def class_module: () -> RDoc::ClassModule?
-
       # The path in the version of the page of the file the link leads to, as
       # FilePage gives it, or nil when the file has no page of its own.
       def file_page: () -> String?

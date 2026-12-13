@@ -41,7 +41,17 @@ module RDoculous
     # when it leads to any other file, or off the version.
     def source: () -> String?
 
+    # The URL, from the page, of the page of the class or module of
+    # +class_pages+ that documents the Ruby file in lib/ or the RBS file in
+    # sig/ that the link leads to, without the link's query and fragment;
+    # nil for any other file, or when no class or module documents it.
+    def class_page: (ClassPages class_pages) -> String?
+
     private
+
+    # The class or module of +class_pages+ that documents the source file
+    # the link leads to, if any.
+    def class_module: (ClassPages class_pages) -> RDoc::ClassModule?
 
     # Whether the link leads off the version's docs, or to a place on its own
     # page.

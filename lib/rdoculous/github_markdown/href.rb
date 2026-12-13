@@ -12,9 +12,7 @@ module RDoculous
 
       private def page_link = reference || file_page&.then { with_rest(it) }
 
-      private def reference = class_module&.then { from_page(it.path) }
-
-      private def class_module = (store.class_pages.documenting(target) if FileLink::SOURCE.match?(target))
+      private def reference = FileLink.new(url:, page:).class_page(store.class_pages)
 
       private def file_page = FilePage.new(file: target, options: store.options).path
 
