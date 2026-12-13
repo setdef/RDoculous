@@ -2,6 +2,7 @@
 
 require_relative "test_helper"
 require_relative "support/repository"
+require_relative "support/counting_git"
 require_relative "support/shop"
 
 class ReleaseTest < Minitest::Test
@@ -35,6 +36,15 @@ class ReleaseTest < Minitest::Test
     { "doc/images/cart.png" => "A picture of the cart.\n", "doc/old.md" => "# Old\n" },
     release("v1.1.0").read(%w[doc/images/cart.png doc/old.md doc/link.md doc/new.md])
   )
+
+  def test_lists_the_tag_once_for_the_files_and_the_copies_of_a_build
+    git = CountingGit.new(Shop.repository.root)
+    release = RDoculous::Release.new(git:, tag: "v1.1.0")
+    release.files
+    release.copies(%w[doc/images/cart.png])
+
+    assert_equal 1, git.tree_listings
+  end
 
   private def labels(tags)
     repository = Repository.new.commit

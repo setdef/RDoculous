@@ -1,9 +1,11 @@
 module RDoculous
   # The plain files that a revision of the repository holds, read from git,
-  # never from the checkout.
+  # never from the checkout. A revision lists its tree from git once, and
+  # answers every later call from that listing.
   class Revision
     @git: Git
     @name: String
+    @tree: Tree?
 
     # The revision that +name+ names, such as HEAD or refs/tags/v1.2.3.
     def initialize: (git: Git, name: String) -> void

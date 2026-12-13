@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
+require_relative "support/counting_git"
 require_relative "support/shop"
 
 class TrunkTest < Minitest::Test
@@ -38,6 +39,15 @@ class TrunkTest < Minitest::Test
   def test_is_in_the_trunk_folder = assert_equal "trunk", trunk.folder
 
   def test_is_labeled_trunk = assert_equal "trunk", trunk.label
+
+  def test_lists_the_commit_once_for_the_files_and_the_copies_of_a_build
+    git = CountingGit.new(Shop.repository.root)
+    trunk = RDoculous::Trunk.new(git:)
+    trunk.files
+    trunk.copies(%w[doc/images/cart.png])
+
+    assert_equal 1, git.tree_listings
+  end
 
   private def trunk(main_page: nil, excluded: [])
     root = Shop.repository.root

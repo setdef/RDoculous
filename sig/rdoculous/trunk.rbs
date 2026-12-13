@@ -5,7 +5,7 @@ module RDoculous
   class Trunk
     include Documented
 
-    @git: Git
+    @revision: Revision
 
     # Which of the repository's files the docs are built from.
     attr_reader sources: Sources
@@ -26,10 +26,5 @@ module RDoculous
     # The contents of each of +paths+ that is a plain file of that commit, as
     # the commit has it.
     def read: (Array[String] paths) -> Hash[String, String]
-
-    private
-
-    # HEAD's revision of the repository.
-    def revision: () -> Revision
   end
 end

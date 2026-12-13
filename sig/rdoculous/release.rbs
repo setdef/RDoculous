@@ -7,7 +7,7 @@ module RDoculous
     # A tag that names a release, with no prerelease or build part.
     TAG: Regexp
 
-    @git: Git
+    @revision: Revision
 
     # The newest patch release of each minor version among the tags of the
     # repository, newest first, whose docs are built from the files that
@@ -36,10 +36,5 @@ module RDoculous
     # The contents of each of +paths+ that is a plain file of the tag, as the
     # tag has it.
     def read: (Array[String] paths) -> Hash[String, String]
-
-    private
-
-    # The tag's revision of the repository.
-    def revision: () -> Revision
   end
 end

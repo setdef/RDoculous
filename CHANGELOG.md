@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** The `examples` setting no longer takes a `hide` child node. Use the `hide` setting with a path from the repository's root, such as `hide "examples/verify_*"` in place of `examples { hide "verify_*" }`.
 - **Breaking:** The `hide` setting leaves the pages its patterns cover out of the site's search too, as well as out of the sidebar: the search of the docs and the search of the examples viewer. To keep such pages in the search, give the setting `searchable=#true`, as in `hide "docs/faq.md" searchable=#true`.
 - The sidebar shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to. This holds for the Pages section and for the examples viewer's sidebar.
+- A build reads each version's list of files from git once, where it read the list three times, so a build of a project with many versions makes fewer calls to git.
 
 ## [0.3.1] - 2026-12-13
 

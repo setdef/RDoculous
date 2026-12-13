@@ -11,6 +11,6 @@ module RDoculous
 
     def read(paths) = tree.where { paths.include?(it) }.read(@git)
 
-    private def tree = Tree.listed(@git.list(["ls-tree", "-r", "-z", @name]))
+    private def tree = @tree ||= Tree.listed(@git.list(["ls-tree", "-r", "-z", @name]))
   end
 end

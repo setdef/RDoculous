@@ -21,6 +21,8 @@ RDoc reads files from disk, so each version's selected files are written as plai
 - A symbolic link could point anywhere on the computer, and RDoc would publish what it points to. A release keeps only the files git stores as plain files, and trunk only a file whose real path is the path git lists.
 - RDoc reads every `.rbs` under its root's `sig/`, whatever files it was given.
 
+A version's tree is listed once, by the `Revision` that its `Release` or `Trunk` holds, and every read of the version's files, the pages' and the linked files', takes its paths from that one listing. Two listings could differ if `HEAD` moved between them.
+
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what a version's `.gitattributes` marks `export-ignore`, as a project may mark `doc/`.
 
 The folder doesn't keep RDoc's `:include:` directive in, since RDoc follows a path such as `../../.ssh/id_ed25519` out of it. So `IncludedFiles` stops the build when the file RDoc found is outside the folder. It checks the file RDoc found, not the directive's path, so it repeats none of RDoc's search.

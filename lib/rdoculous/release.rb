@@ -13,17 +13,15 @@ module RDoculous
     attr_reader :label, :sources
 
     def initialize(git:, tag:, sources: Sources::DEFAULT)
-      @git = git
       @label = tag
       @sources = sources
+      @revision = Revision.new(git:, name: "refs/tags/#{label}")
     end
 
     def folder = label.rpartition(".").first
 
-    def listed = revision.listed
+    def listed = @revision.listed
 
-    def read(paths) = revision.read(paths)
-
-    private def revision = Revision.new(git: @git, name: "refs/tags/#{label}")
+    def read(paths) = @revision.read(paths)
   end
 end
