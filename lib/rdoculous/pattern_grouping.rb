@@ -2,12 +2,10 @@
 
 module RDoculous
   class PatternGrouping < Data.define(:patterns)
-    def groups(examples) = in_order(by_pattern(examples))
+    def groups(examples) = in_order(by_pattern(examples)).map { |pattern, inside| ExampleGroup.new(name: pattern&.name, examples: inside) }
 
-    private def in_order(grouped) = [*patterns, nil].filter_map { group(it, grouped[it]) }
+    private def in_order(grouped) = grouped.slice(*patterns, nil)
 
     private def by_pattern(examples) = examples.group_by { |example| patterns.find { it.match?(example.path) } }
-
-    private def group(pattern, examples) = examples&.then { ExampleGroup.new(name: pattern&.name, examples: it) }
   end
 end

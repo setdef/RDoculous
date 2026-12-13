@@ -19,19 +19,17 @@ module RDoculous
     def initialize: (patterns: Array[ExamplePattern]) -> void
 
     # The groups of +examples+: each example in the group of the first
-    # pattern that matches it; a pattern that matches none has no group.
+    # pattern that matches it; a pattern that matches none has no group, and
+    # a pattern the settings repeat has one.
     def groups: (Array[ExampleFolder] examples) -> Array[ExampleGroup]
 
     private
 
-    # The group of each pattern that +grouped+ holds examples for, in the
-    # order of the patterns, then the group of no pattern, if any.
-    def in_order: (Hash[ExamplePattern?, Array[ExampleFolder]] grouped) -> Array[ExampleGroup]
+    # The examples of each pattern that +grouped+ holds examples for, in the
+    # order of the patterns, then those of no pattern, if any.
+    def in_order: (Hash[ExamplePattern?, Array[ExampleFolder]] grouped) -> Hash[ExamplePattern?, Array[ExampleFolder]]
 
     # +examples+ by the first pattern that matches each, or nil for none.
     def by_pattern: (Array[ExampleFolder] examples) -> Hash[ExamplePattern?, Array[ExampleFolder]]
-
-    # The group of +examples+ under +pattern+, or nil when +examples+ is.
-    def group: (ExamplePattern? pattern, Array[ExampleFolder]? examples) -> ExampleGroup?
   end
 end

@@ -27,6 +27,8 @@ class ExampleSettingsTest < Minitest::Test
 
   def test_puts_an_example_under_the_first_group_that_matches_it = assert_equal [["App", %w[app_todo]]], groups(%(examples {\n  group "app_*"\n  group "app_t*"\n}\n), "app_todo")
 
+  def test_lists_a_group_whose_pattern_the_file_repeats_once = assert_equal [["App", %w[app_todo]]], groups(%(examples {\n  group "app_*"\n  group "app_*"\n}\n), "app_todo")
+
   def test_leaves_out_a_group_that_matches_no_example = assert_equal [[nil, %w[cart]]], groups(%(examples {\n  group "app_*"\n}\n), "cart")
 
   def test_groups_by_folder_without_a_group = assert_equal [["Apps", %w[apps/chat apps/todo]]], groups(%(examples trim-titles=#false\n), "apps/todo", "apps/chat")

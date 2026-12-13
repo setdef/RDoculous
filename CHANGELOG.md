@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A build reads each version's list of files from git once, where it read the list three times, so a build of a project with many versions makes fewer calls to git.
 - The `check-links` setting checks the links in your pages as RDoculous renders them, so a build that checks links takes less time. It no longer checks the links that RDoculous and RDoc write themselves, such as those of the sidebar, the version switcher, and a folder's index, or a link to an id that only the theme's templates give, such as the search field's.
 
+### Fixed
+
+- When you write a group pattern twice in the `examples` setting, as in `group "app_*"` given twice, the Examples section lists the group once, not once for each time.
+
 ## [0.3.1] - 2026-12-13
 
 ### Added
