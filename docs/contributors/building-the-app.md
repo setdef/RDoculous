@@ -1,6 +1,6 @@
 # How RDoculous builds its app
 
-This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. Fledge's, mise's, and Rust's documentation say what those tools do; this page says how RDoculous uses them, and why. The commands that build the app are the "Build the app" step of `.github/workflows/ci.yml`, run after `bin/setup`, and on Linux its "Build the app on glibc 2.28" step.
+This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. Fledge's, mise's, and Rust's documentation say what those tools do; this page says how RDoculous uses them, and why. The commands that build the app are the "Build the app" step of `.github/workflows/ci.yml`, run after `bin/setup`, and on Linux its "Build the app on glibc 2.28" step in place of that one.
 
 ## A separate bundle for Fledge
 
@@ -18,8 +18,9 @@ A file that RDoculous reads at run time has to be tracked by Git, for the app, a
 
 A project runs RDoculous on its maintainers' computers and in CI containers, many of which have a glibc older than an Ubuntu runner's, such as Debian 12's 2.36 or Ubuntu 22.04's 2.35. Fledge's Linux runtime runs on glibc 2.28 and later, but a gem that Fledge compiles from source, such as ferro-usage_lib or prism, needs the glibc of the computer it was compiled on or a newer one. Built on `ubuntu-24.04`, whose glibc is 2.39, the app needs 2.39 (Fledge 0.21.0's warnings for ferro-usage_lib 0.12.0, checked 2026-12-13).
 
-So on Linux, CI builds the app in PyPA's `manylinux_2_28` image, AlmaLinux 8 with a newer GCC, the image Fledge builds its glibc runtimes in, and runs the built app there too, so an app that needs a newer glibc fails CI. The gate still runs on the runner, since `bin/setup` compiles gems there only for the tests, and none of them ship. The container gets a separate home, because the runner's mise folder holds gems compiled against the runner's glibc. It runs mise's static musl build, which doesn't load glibc.
+So on Linux, CI builds the app in PyPA's `manylinux_2_28` image, AlmaLinux 8 with a newer GCC, the image Fledge builds its glibc runtimes in, and runs the built app there too, so an app that needs a newer glibc fails CI. The gate still runs on the runner, since `bin/setup` compiles gems there only for the tests, and none of them ship. The container gets a separate home, because the runner's mise folder holds gems compiled against the runner's glibc. In the container, CI runs mise's static musl build, which doesn't load glibc.
 
 ## Traps
 
+- **The manylinux image follows Fledge.** Each Linux row of `ci.yml`'s `app` job lists, by digest, the image in which Fledge, at the commit in `build/Gemfile`, builds its glibc runtimes (`runtime/sources.yml` in setdef/Fledge). Move the two together.
 - **The Ruby pin follows Fledge.** The Ruby in `mise.toml` is the one that Fledge, at the commit in `build/Gemfile`, builds its runtimes from. Move the two together. `mise.toml` lists that Ruby twice: as `ruby` for macOS and Linux, and as `http:ruby` for Windows, where mise's `ruby` installs only RubyInstaller's builds. The Windows pin is a URL into a release of [Outfit's rubies](https://github.com/outfit-rb/builds/releases), with the archive's SHA-256, so moving the Ruby means finding the release that has rubies of that version, and changing the URL and the SHA-256 together.

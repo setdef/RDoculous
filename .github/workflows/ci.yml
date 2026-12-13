@@ -73,7 +73,7 @@ jobs:
   # Cutter writes before it releases (.config/cutter.yml).
   #
   # On Linux the gate runs on the runner, and the app is built and run in
-  # image, PyPA's manylinux_2_28 (AlmaLinux 8, glibc 2.28) by its digest,
+  # the row's image, PyPA's manylinux_2_28 (AlmaLinux 8, glibc 2.28) by its digest,
   # with mise's static musl build, by its SHA-256, so that the gems Fledge
   # compiles need a glibc no newer than its runtime's.
   # docs/contributors/building-the-app.md says why.

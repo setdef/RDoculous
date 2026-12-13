@@ -41,5 +41,5 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 - **Don't rename a job, or a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed.
 - **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment's secrets include the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
 - **Never write a higher version into `version.rb` by hand.** Cutter would stop releasing until the changelog calls for a higher one.
-- **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml` and in `ci.yml`. Move them together.
+- **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml` and in `ci.yml`, and in `ci.yml`'s `app` job, the URL that the "Start manylinux" step downloads mise from and each Linux row's `mise` archive and its `mise-sha256`. Move them together.
 - **Each lockfile, `build/Gemfile.lock` included, lists every platform CI builds on,** since CI installs with `BUNDLE_FROZEN`.
