@@ -50,6 +50,13 @@ class SchemaTest < Minitest::Test
 
   def test_passes_groups_with_and_without_a_title_and_with_calls = assert_empty faults(%(section path="demos/**" {\n  group "Applications" path="demos/app_*"\n  group path="demos/widgets/**" {\n    call "demos/widgets/barchart" "Bar Charts"\n  }\n}\n))
 
+  def test_passes_with_files_on_a_section_with_and_without_a_path = assert_empty faults(%(section path="demos/**" with-files="rb,js"
+section "Learn More" with-files="rb"
+))
+
+  def test_finds_with_files_of_the_wrong_type = assert_equal ["1: with-files takes a string, not #true"], faults(%(section path="demos/**" with-files=#true
+))
+
   def test_finds_a_group_without_a_path = assert_equal ["2: group needs a property named path"], faults(%(section path="demos/**" {\n  group "Applications"\n}\n))
 
   def test_finds_a_group_with_two_titles = assert_equal ["2: group takes at most 1 argument"], faults(%(section {\n  group "Apps" "More" path="demos/app_*"\n}\n))

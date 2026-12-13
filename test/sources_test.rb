@@ -21,5 +21,11 @@ class SourcesTest < Minitest::Test
 
   EXCLUDING = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, excluded: %w[AGENTS.md docs/drafts].map { RDoculous::PathPattern.new(text: it) })
 
+  def test_builds_from_the_files_a_section_lists_by_their_types = assert_equal %w[demos/widgets/barchart.rb demos/app_todo/app.js], %w[demos/widgets/barchart.rb demos/app_todo/app.js demos/app_todo/app.ts test/cart_test.rb].select { LISTING.include?(it) }
+
+  def test_leaves_out_a_file_a_section_lists_when_a_pattern_covers_it = refute RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, excluded: [RDoculous::PathPattern.new(text: "demos/drafts")], sections: LISTING.sections).include?("demos/drafts/chart.rb")
+
+  LISTING = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.of("rb,js"))]))
+
   def test_takes_the_markdown_and_rdoc_files_in_doc_and_docs_as_guides = assert_equal %w[doc/guides/start.md docs/setup.rdoc], %w[doc/guides/start.md docs/setup.rdoc doc/logo.png README.md lib/doc/guide.md examples/doc/guide.md CHANGELOG.md].select { RDoculous::Sources.guide?(it) }
 end

@@ -26,6 +26,10 @@ module RDoculous
     # The node's path property, if it has one.
     def path: () -> String?
 
+    # The types of its with-files property, or none when it doesn't have
+    # one.
+    def file_types: () -> FileTypes
+
     # The groups inside the node, each with the calls that apply to the
     # section.
     def groups: () -> Holders

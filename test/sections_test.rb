@@ -30,6 +30,8 @@ class SectionsTest < Minitest::Test
 
   def test_lists_a_file_no_section_covers_by_the_types_of_the_catch_all_section = assert_equal [true, false], %w[test/cart_test.rb test/cart.js].map { listing.lists_file?(it) }
 
+  def test_lists_no_file_of_the_reference_whatever_the_types = assert_equal [false, false, true], %w[lib/shop/cart.rb sig/shop.rbs test/cart_test.rb].map { reference_listing.lists_file?(it) }
+
   def test_lists_no_file_without_sections = assert_equal false, RDoculous::Sections::DEFAULT.lists_file?("demos/cart.rb")
 
   private def listing
@@ -40,6 +42,8 @@ class SectionsTest < Minitest::Test
       RDoculous::CatchAllSection.new(title: "Learn More", file_types: ruby),
     ])
   end
+
+  private def reference_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))])
 
   private def sections(patterns, titles: []) = RDoculous::Sections.new(all: patterns.each_with_index.map { |pattern, index| RDoculous::Section.new(title: titles[index], pattern: RDoculous::PathPattern.new(text: pattern)) })
 

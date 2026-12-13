@@ -13,6 +13,14 @@ class FileTypesTest < Minitest::Test
 
   def test_tells_types_apart_by_case = assert_equal false, RUBY_AND_JAVASCRIPT.include?("demos/APP.JS")
 
+  def test_reads_the_extensions_of_a_setting_separated_by_commas = assert_equal RUBY_AND_JAVASCRIPT, RDoculous::FileTypes.of("rb,js")
+
+  def test_reads_an_extension_without_the_spaces_around_it = assert_equal RUBY_AND_JAVASCRIPT, RDoculous::FileTypes.of(" rb , js ")
+
+  def test_reads_no_type_from_an_empty_place_between_commas = assert_equal RUBY_AND_JAVASCRIPT, RDoculous::FileTypes.of("rb,,js,")
+
+  def test_reads_no_type_from_no_setting = assert_equal RDoculous::FileTypes::NONE, RDoculous::FileTypes.of(nil)
+
   def test_has_no_types_by_default = assert_empty RDoculous::FileTypes::NONE.extensions
 
   def test_s_ruby_includes_a_ruby_file_alone = assert_equal [true, false], %w[cart/app.rb cart/README.md].map { RDoculous::FileTypes::RUBY.include?(it) }

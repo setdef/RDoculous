@@ -6,6 +6,8 @@ module RDoculous
 
     RUBY = new(extensions: [".rb"])
 
+    def self.of(setting) = new(extensions: setting.to_s.scan(/[^,\s]+/).map { ".#{it}" })
+
     def include?(path) = extensions.include?(File.extname(path))
   end
 end

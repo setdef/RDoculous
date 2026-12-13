@@ -7,6 +7,12 @@ class SectionSettingTest < Minitest::Test
 
   def test_gives_a_catch_all_section_without_a_path = assert_equal RDoculous::CatchAllSection.new(title: "Learn More"), of(%(section "Learn More"\n))
 
+  def test_gives_a_section_the_file_types_of_its_with_files = assert_equal %w[.rb .js], of(%(section path="demos/**" with-files="rb,js"
+)).file_types.extensions
+
+  def test_gives_a_catch_all_section_the_file_types_of_its_with_files = assert_equal %w[.rb], of(%(section "Learn More" with-files="rb"
+)).file_types.extensions
+
   def test_is_titled_by_its_setting_s_first_argument = assert_equal "Guides", of(%(section "Guides" "More" path="docs/**"\n)).title
 
   def test_reads_its_groups_from_its_setting_in_order = assert_equal(

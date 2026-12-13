@@ -9,11 +9,13 @@ module RDoculous
       @calls = calls.inside(Call.calls_in(setting))
     end
 
-    def section = path&.then { Section.new(title:, pattern: PathPattern.new(text: it), calls: @calls, groups:) } || CatchAllSection.new(title:, calls: @calls, groups:)
+    def section = path&.then { Section.new(title:, pattern: PathPattern.new(text: it), calls: @calls, groups:, file_types:) } || CatchAllSection.new(title:, calls: @calls, groups:, file_types:)
 
     private def title = @setting.strings.first
 
     private def path = @setting.property("path")
+
+    private def file_types = FileTypes.of(@setting.property("with-files"))
 
     private def groups = Holders.new(all: SectionSetting.sections(@setting.children.fetch("group", []), @calls))
   end

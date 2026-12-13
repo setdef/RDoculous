@@ -8,6 +8,11 @@ module RDoculous
     # Ruby files, whose extension is .rb.
     RUBY: FileTypes
 
+    # The types in +setting+, the text of a with-files property, such as
+    # rb,js: each word between its commas and spaces, with a dot put before
+    # it. An empty place between commas, or no setting, gives no type.
+    def self.of: (String? setting) -> FileTypes
+
     # The extensions of the types, each with its leading dot, such as .rb.
     attr_reader extensions: Array[String]
 

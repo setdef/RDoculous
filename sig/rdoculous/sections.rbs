@@ -42,7 +42,8 @@ module RDoculous
     # Whether the file at +path+, from the repository's root, gets a page
     # that shows its source: whether its type is one of the file types of
     # the section that holds it, the first whose pattern covers it, else
-    # the catch-all section.
+    # the catch-all section. Never for a file of the reference, a Ruby file
+    # in lib/ or a signature in sig/, which keeps its classes' pages.
     def lists_file?: (String path) -> bool
 
     private

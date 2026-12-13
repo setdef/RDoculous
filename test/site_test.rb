@@ -264,6 +264,34 @@ class SiteTest < Minitest::Test
     repository&.delete
   end
 
+  def test_gives_the_files_of_a_section_s_types_pages_and_lists_them_in_it = in_folder do |public|
+    repository = Repository.new.write(
+      ".config/rdoculous/config.kdl" => %(section "Examples" path="demos/**" with-files="rb,js"
+),
+      "README.md" => "# Shop
+",
+      "demos/widgets/barchart.rb" => "# Draws a bar chart.
+puts 1
+",
+      "demos/app_todo/app.js" => "console.log(1)
+",
+      "demos/app_todo/app.ts" => "console.log(1)
+",
+      "test/cart_test.rb" => "puts 1
+"
+    ).commit
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+    trunk = File.join(public, "trunk")
+    sidebar = File.read(File.join(trunk, "index.html"))[%r{<nav id="sidebar-navigation".*?</nav>}m]
+
+    assert_includes File.read(File.join(trunk, "demos/widgets/barchart_rb.html")), "<p>Draws a bar chart.</p>"
+    assert_includes File.read(File.join(trunk, "demos/app_todo/app_js.html")), "console.log(1)"
+    assert_equal %w[./demos/app_todo/app_js.html ./demos/widgets/barchart_rb.html], sidebar.scan(/href="([^"]+_(?:rb|js|ts)\.html)"/).flatten
+    assert_empty Dir.glob("**/{app_ts,cart_test_rb}.html", base: trunk)
+  ensure
+    repository&.delete
+  end
+
   def test_refuses_a_folder_that_holds_others_files = in_folder do |public|
     FileUtils.mkdir_p(public)
     File.write(File.join(public, "keep.txt"), "mine")

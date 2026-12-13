@@ -35,7 +35,7 @@ module RDoculous
 
     private def committed(path) = path ? trunk.read([path]) : {}
 
-    private def sources = Sources.new(main_page:, excluded: @settings.excluded)
+    private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections)
 
     private def trunk = @trunk ||= Trunk.new(git: @git, sources:)
 

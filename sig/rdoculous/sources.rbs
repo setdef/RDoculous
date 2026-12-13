@@ -2,13 +2,18 @@ module RDoculous
   # Which of a version's files its docs are built from: the README, the
   # Markdown files at the root, the pages in doc/ and docs/, the Ruby files
   # in lib/, the signatures in sig/ except those of the examples, the Ruby
-  # and Markdown files in examples/, its examples, and the file that the
-  # main page names, but a file that one of the settings' exclude patterns
+  # and Markdown files in examples/, its examples, the file that the main
+  # page names, and the files that the sidebar's sections give pages by
+  # their types, but a file that one of the settings' exclude patterns
   # covers.
   class Sources < Data
     # The pattern of the guides' paths: the Markdown and RDoc files in doc/
     # and docs/, at any depth.
     GUIDES: String
+
+    # The pattern of the paths of the reference's files: the Ruby files in
+    # lib/ and the signatures in sig/, at any depth.
+    REFERENCE: String
 
     # The patterns of the paths the docs are built from, relative to the root
     # of the repository.
@@ -23,25 +28,36 @@ module RDoculous
     # the root or in examples/ is not.
     def self.guide?: (String path) -> bool
 
+    # Whether the file at +path+, relative to the root of the repository, is
+    # a file of the reference, which RDoc reads into the pages of the
+    # classes and modules it defines.
+    def self.reference?: (String path) -> bool
+
     # Which file is the version's main page.
     attr_reader main_page: MainPage
 
     # The patterns of the files that the site leaves out.
     attr_reader excluded: Array[PathPattern]
 
-    # The sources of a version whose main page is +main_page+, leaving out
-    # the files that +excluded+ cover, or none when it is empty.
-    def self.new: (main_page: MainPage, ?excluded: Array[PathPattern]) -> instance
+    # The sections of the sidebar, which give pages to the files of their
+    # types.
+    attr_reader sections: Sections
 
-    # The sources of a version whose main page is +main_page+, leaving out
-    # the files that +excluded+ cover, or none when it is empty.
-    def initialize: (main_page: MainPage, ?excluded: Array[PathPattern]) -> void
+    # The sources of a version whose main page is +main_page+, with the
+    # files that +sections+ give pages by their types, by default none,
+    # leaving out the files that +excluded+ cover, or none when it is empty.
+    def self.new: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections) -> instance
+
+    # The sources of a version whose main page is +main_page+, with the
+    # files that +sections+ give pages by their types, by default none,
+    # leaving out the files that +excluded+ cover, or none when it is empty.
+    def initialize: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections) -> void
 
     # Whether the docs are built from the file at +path+, relative to the
     # root of the repository, with / between folders: a file that matches
-    # one of the patterns and is no signature of an example, or the main
-    # page, which can be anywhere, unless one of the excluded patterns
-    # covers it.
+    # one of the patterns and is no signature of an example, the main page,
+    # which can be anywhere, or a file that a section gives a page by its
+    # type, unless one of the excluded patterns covers it.
     def include?: (String path) -> bool
 
     # Whether one of the excluded patterns covers the file at +path+, of any
@@ -50,6 +66,10 @@ module RDoculous
     def excludes?: (String path) -> bool
 
     private
+
+    # Whether something selects the file at +path+ for the docs: one of the
+    # patterns, the main page, or a section's file types.
+    def selected?: (String path) -> bool
 
     # Whether +path+ matches one of the patterns and is no signature of an
     # example.

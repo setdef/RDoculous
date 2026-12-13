@@ -1,20 +1,26 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Sources < Data.define(:main_page, :excluded)
+  class Sources < Data.define(:main_page, :excluded, :sections)
     GUIDES = "{doc,docs}/**/*.{md,rdoc}"
 
-    PATTERNS = ["{README,README.*}", "*.md", GUIDES, "lib/**/*.rb", "sig/**/*.rbs", Examples::PATTERN].freeze
+    REFERENCE = "{lib/**/*.rb,sig/**/*.rbs}"
 
-    def initialize(main_page:, excluded: []) = super
+    PATTERNS = ["{README,README.*}", "*.md", GUIDES, REFERENCE, Examples::PATTERN].freeze
+
+    def initialize(main_page:, excluded: [], sections: Sections::DEFAULT) = super
 
     DEFAULT = new(main_page: MainPage::DEFAULT)
 
     def self.guide?(path) = Glob.match?(GUIDES, path)
 
-    def include?(path) = (documented?(path) || main_page.selects?(path)) && !excludes?(path)
+    def self.reference?(path) = Glob.match?(REFERENCE, path)
+
+    def include?(path) = selected?(path) && !excludes?(path)
 
     def excludes?(path) = excluded.any? { it.covers?(path) }
+
+    private def selected?(path) = documented?(path) || main_page.selects?(path) || sections.lists_file?(path)
 
     private def documented?(path) = PATTERNS.any? { Glob.match?(it, path) } && !Examples.signature?(path)
   end
