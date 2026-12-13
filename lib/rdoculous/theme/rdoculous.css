@@ -283,11 +283,6 @@ main .hl-comment {
   font-style: italic;
 }
 
-main .hl-keyword.hl-operator,
-main .hl-punctuation {
+main .hl-keyword.hl-operator {
   color: var(--code-green);
-}
-
-main .hl-comment .hl-punctuation {
-  color: inherit;
 }
