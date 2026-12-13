@@ -38,5 +38,17 @@ module RDoculous
     # the first section without a pattern, else to a Pages section after
     # the others. A section given twice shows once.
     def folders: (Array[Page] pages) -> Array[Folder]
+
+    # Whether the file at +path+, from the repository's root, gets a page
+    # that shows its source: whether its type is one of the file types of
+    # the section that holds it, the first whose pattern covers it, else
+    # the catch-all section.
+    def lists_file?: (String path) -> bool
+
+    private
+
+    # The section that holds the file at +path+: the first whose pattern
+    # covers it, else the catch-all section.
+    def holder: (String path) -> _Section
   end
 end

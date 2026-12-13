@@ -20,17 +20,26 @@ module RDoculous
     # of their own.
     attr_reader groups: Holders
 
-    # The section titled +title+, to which +calls+ apply, with +groups+, by
-    # default none of either.
-    def self.new: (title: String?, ?calls: Calls, ?groups: Holders) -> instance
+    # The types of the files the section holds that get a page showing their
+    # source.
+    attr_reader file_types: FileTypes
 
-    # The section titled +title+, to which +calls+ apply, with +groups+, by
-    # default none of either.
-    def initialize: (title: String?, ?calls: Calls, ?groups: Holders) -> void
+    # The section titled +title+, to which +calls+ apply, with +groups+, and
+    # which gives a page showing its source to each file it holds of
+    # +file_types+, by default none of any.
+    def self.new: (title: String?, ?calls: Calls, ?groups: Holders, ?file_types: FileTypes) -> instance
+
+    # The section titled +title+, to which +calls+ apply, with +groups+, and
+    # which gives a page showing its source to each file it holds of
+    # +file_types+, by default none of any.
+    def initialize: (title: String?, ?calls: Calls, ?groups: Holders, ?file_types: FileTypes) -> void
 
     # False: the section lists only the pages that aren't in a section with
     # a path.
     def holds?: (Page _page) -> bool
+
+    # False: the section has no pattern.
+    def covers?: (String _path) -> bool
 
     # True.
     def catch_all?: () -> bool

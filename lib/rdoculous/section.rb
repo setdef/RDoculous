@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Section < Data.define(:title, :pattern, :calls, :groups)
-    def initialize(title:, pattern:, calls: Calls::NONE, groups: Holders::NONE) = super
+  class Section < Data.define(:title, :pattern, :calls, :groups, :file_types)
+    def initialize(title:, pattern:, calls: Calls::NONE, groups: Holders::NONE, file_types: FileTypes::NONE) = super
 
-    def holds?(page) = pattern.covers?(page.file)
+    def holds?(page) = covers?(page.file)
+
+    def covers?(path) = pattern.covers?(path)
 
     def catch_all? = false
 

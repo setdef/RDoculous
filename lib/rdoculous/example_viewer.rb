@@ -6,6 +6,8 @@ module RDoculous
 
     FOLDER = "examples"
 
+    SECTIONS = Sections.new(all: [], catch_all: CatchAllSection::PAGES.with(file_types: FileTypes::RUBY))
+
     def self.of(version, files, class_pages) = new(version:, files: inside(files), class_pages:)
 
     def self.inside(files) = files.select { |path, _| Examples.include?(path) }.transform_keys { it.delete_prefix("#{FOLDER}/") }
@@ -22,6 +24,6 @@ module RDoculous
 
     def root_index(pages) = [FolderIndex.new(pages, folders)]
 
-    def sections = Sections::DEFAULT
+    def sections = SECTIONS
   end
 end

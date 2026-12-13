@@ -8,6 +8,11 @@ module RDoculous
     # The classes and modules that a link to a source file leads to, or nil
     # when the run's own pages lead there.
     def class_pages: () -> ClassPages?
+
+    # Whether the file at +path+ in the version gets a page that shows its
+    # source, as Listing makes it, rather than what RDoc's parser of its
+    # type makes of it.
+    def listing?: (String path) -> bool
   end
 
   # The place of a run that nothing places: the root of the version's docs,
@@ -18,6 +23,9 @@ module RDoculous
 
     # Nil: a link to a source file leads to the run's own class pages.
     def self.class_pages: () -> nil
+
+    # False: RDoc's parsers read every file of a run that nothing places.
+    def self.listing?: (String _path) -> bool
   end
 
   # The part of a version that one run of RDoc renders, kept in RDoc's
@@ -42,6 +50,11 @@ module RDoculous
     # pages are at their paths from the root of the version, or nil when the
     # run's own lead there.
     def class_pages: () -> ClassPages?
+
+    # Whether the file at +path+, from the run's root, gets a page that
+    # shows its source, as Listing makes it, as the part the run renders
+    # says by the file's path in the version.
+    def listing?: (String path) -> bool
 
     private
 

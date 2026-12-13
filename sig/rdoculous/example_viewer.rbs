@@ -9,6 +9,10 @@ module RDoculous
     # is written into.
     FOLDER: String
 
+    # One Pages section, which gives each Ruby file a page that shows its
+    # source.
+    SECTIONS: Sections
+
     # The viewer of +version+, whose files are +files+, by their paths in the
     # version, and whose pages lead a link to a source file to a page of
     # +class_pages+.
@@ -55,8 +59,9 @@ module RDoculous
     # folder holds no README.
     def root_index: (Folder pages) -> Array[FolderIndex]
 
-    # No sections, whatever the settings give, so the viewer's sidebar lists
-    # every example in one Pages section.
+    # SECTIONS, whatever the settings give, so the viewer's sidebar lists
+    # every example in one Pages section, and each Ruby example's page shows
+    # its source.
     def sections: () -> Sections
   end
 end

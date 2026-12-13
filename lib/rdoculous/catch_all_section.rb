@@ -1,14 +1,16 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class CatchAllSection < Data.define(:title, :calls, :groups)
-    def initialize(title:, calls: Calls::NONE, groups: Holders::NONE) = super
+  class CatchAllSection < Data.define(:title, :calls, :groups, :file_types)
+    def initialize(title:, calls: Calls::NONE, groups: Holders::NONE, file_types: FileTypes::NONE) = super
 
     PAGES_TITLE = "Pages"
 
     PAGES = new(title: nil)
 
     def holds?(_page) = false
+
+    def covers?(_path) = false
 
     def catch_all? = true
 

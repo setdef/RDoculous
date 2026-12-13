@@ -24,6 +24,23 @@ class SectionsTest < Minitest::Test
 
   def test_lists_a_section_given_twice_once = assert_equal %w[How-to Pages], titles(sections(%w[docs/how-to/** docs/how-to/**]))
 
+  def test_lists_a_file_of_a_type_of_the_section_whose_pattern_covers_it = assert_equal [true, false], %w[demos/cart.rb demos/cart.js].map { listing.lists_file?(it) }
+
+  def test_lists_a_file_by_the_types_of_the_first_section_whose_pattern_covers_it = assert_equal false, listing.lists_file?("demos/drafts/cart.rb")
+
+  def test_lists_a_file_no_section_covers_by_the_types_of_the_catch_all_section = assert_equal [true, false], %w[test/cart_test.rb test/cart.js].map { listing.lists_file?(it) }
+
+  def test_lists_no_file_without_sections = assert_equal false, RDoculous::Sections::DEFAULT.lists_file?("demos/cart.rb")
+
+  private def listing
+    ruby = RDoculous::FileTypes.new(extensions: %w[.rb])
+    RDoculous::Sections.new(all: [
+      RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/drafts/**")),
+      RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: ruby),
+      RDoculous::CatchAllSection.new(title: "Learn More", file_types: ruby),
+    ])
+  end
+
   private def sections(patterns, titles: []) = RDoculous::Sections.new(all: patterns.each_with_index.map { |pattern, index| RDoculous::Section.new(title: titles[index], pattern: RDoculous::PathPattern.new(text: pattern)) })
 
   private def catch_all = RDoculous::CatchAllSection.new(title: "Learn More")

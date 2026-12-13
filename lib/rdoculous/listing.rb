@@ -8,8 +8,6 @@ module RDoculous
 
     def self.ruby?(path) = RUBY.match?(path)
 
-    def self.example?(path, options) = ruby?(path) && Examples.include?(options.in_version(path))
-
     def initialize(top_level, content, options, stats)
       super
       @page = ListingPage.new(file: top_level, source: content, path: options.in_version(top_level.relative_name))

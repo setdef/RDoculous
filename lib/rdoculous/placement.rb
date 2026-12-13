@@ -5,6 +5,8 @@ module RDoculous
     def self.folders = []
 
     def self.class_pages = nil
+
+    def self.listing?(_path) = false
   end
 
   module Placement
@@ -13,6 +15,8 @@ module RDoculous
     def in_version(path) = File.join(*part.folders, path)
 
     def class_pages = part.class_pages
+
+    def listing?(path) = part.listing?(in_version(path))
 
     private def part = @part || Unplaced
   end

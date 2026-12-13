@@ -4,16 +4,11 @@ module RDoculous
   class Listing < RDoc::Parser
     include RDoc::Parser::Text
 
-    # The extension of an example in Ruby.
+    # The extension of a Ruby file.
     RUBY: Regexp
 
-    # Whether the file at +path+ is an example in Ruby.
+    # Whether the file at +path+ is in Ruby, by its extension.
     def self.ruby?: (String path) -> bool
-
-    # Whether the file at +path+, from the root of a run whose options are
-    # +options+, is an example in Ruby: a Ruby file in examples/ of the
-    # version.
-    def self.example?: (String path, RDoc::Options options) -> bool
 
     @page: ListingPage
 

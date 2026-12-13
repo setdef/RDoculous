@@ -12,6 +12,10 @@ class SectionTest < Minitest::Test
 
   def test_holds_no_page_its_pattern_doesn_t_cover = refute section("docs/contributors/**").holds?(HOW_TO)
 
+  def test_covers_a_file_its_pattern_covers_by_its_path = assert_equal [true, false], %w[docs/contributors/tools/rake.rb docs/how-to/release.rb].map { section("docs/contributors/**").covers?(it) }
+
+  def test_has_no_file_types_by_default = assert_equal RDoculous::FileTypes::NONE, section("docs/**").file_types
+
   def test_doesn_t_catch_all = assert_equal false, section("docs/**").catch_all?
 
   def test_has_its_title_as_written_as_its_anchor_text = assert_equal "How-to guides", section("docs/how-to/**", title: "How-to guides").anchor_text
