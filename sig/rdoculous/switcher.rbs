@@ -37,19 +37,5 @@ module RDoculous
     # A link to each version, in order. Two versions are the same when they
     # have the same folder.
     def links: () -> Array[Link]
-
-    private
-
-    # The link to +version+.
-    def link: (_Version version) -> Link
-
-    # The name a reader sees for +version+.
-    def name: (_Version version) -> String
-
-    # Whether the page is part of +version+'s docs.
-    def current?: (_Version version) -> bool
-
-    # Whether +version+ is the latest release.
-    def latest?: (_Version version) -> bool
   end
 end
