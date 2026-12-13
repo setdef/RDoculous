@@ -8,7 +8,7 @@ module RDoculous
 
     def name = string("name")
 
-    def check_links = @document.get_arg("check-links")&.as_bool || false
+    def check_links = @document.get_arg("check-links")&.as_bool != false
 
     def style_sheet = string("style-sheet")
 

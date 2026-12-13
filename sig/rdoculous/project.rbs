@@ -52,8 +52,8 @@ module RDoculous
     # repository's folder.
     def name: () -> String
 
-    # Whether the project's settings opt in to failing a build on a link
-    # that leads nowhere.
+    # Whether a build fails on a link that leads nowhere: false when the
+    # project's settings file has check-links as false, and true otherwise.
     def check_links?: () -> bool
 
     # The main page that each version takes: the file that the project's

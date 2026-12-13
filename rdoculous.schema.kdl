@@ -18,7 +18,7 @@ document {
             type string
         }
     }
-    node check-links description="Whether a build fails when a link in the project's pages or comments, to a page of the site or to a heading on one, leads nowhere. RDoculous doesn't check the links of its sidebar, version switcher, and folder indexes. Without it, RDoculous doesn't check links." {
+    node check-links description="Whether a build fails when a link in the project's pages or comments, to a page of the site or to a heading on one, leads nowhere. RDoculous doesn't check the links of its sidebar, version switcher, and folder indexes. Without it, RDoculous checks links." {
         max 1
         value {
             min 1

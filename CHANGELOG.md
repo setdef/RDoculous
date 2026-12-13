@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   ERB doesn't escape what `<%=` writes, so write `ERB::Util.h(version.name)` for text in HTML. A build stops with the template's path and line when the template raises an error.
 
+### Changed
+
+- **Breaking:** A build checks links by default, so a link in your pages or comments that leads nowhere, in any version, fails the build and leaves the output folder as it was. To build such a site, fix the link, add what it leads to, or turn the check off with `check-links #false` in `.config/rdoculous/config.kdl`.
+
 ## [0.5.4] - 2026-12-13
 
 ### Changed

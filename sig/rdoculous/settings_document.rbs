@@ -13,8 +13,8 @@ module RDoculous
     # The project's name, or nil when the document doesn't give one.
     def name: () -> String?
 
-    # Whether the document has check-links as true, so that a build fails on
-    # a link that leads nowhere: false when it has no check-links.
+    # Whether a build fails on a link that leads nowhere: false when the
+    # document has check-links as false, and true otherwise.
     def check_links: () -> bool
 
     # The path of the project's style sheet, or nil when the document

@@ -34,7 +34,7 @@ rdoculous build --output public
 | Code | Meaning |
 | ---- | ------- |
 | `0` | The site is built, or RDoculous printed what you asked for. |
-| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, the front page's template raised an error, or the output folder holds files RDoculous didn't write. |
+| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere and the settings file doesn't have check-links #false, the front page's template raised an error, or the output folder holds files RDoculous didn't write. |
 | `2` | The command line has a mistake. |
 | `130` | Ctrl-C stopped the build, which left the old site or the new one in the output folder, whole. |
 
@@ -60,6 +60,6 @@ It builds the site in a new folder beside the output folder, then puts it in the
 | Code | Meaning |
 | ---- | ------- |
 | `0` | The site is built, or RDoculous printed what you asked for. |
-| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, the front page's template raised an error, or the output folder holds files RDoculous didn't write. |
+| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere and the settings file doesn't have check-links #false, the front page's template raised an error, or the output folder holds files RDoculous didn't write. |
 | `2` | The command line has a mistake. |
 | `130` | Ctrl-C stopped the build, which left the old site or the new one in the output folder, whole. |

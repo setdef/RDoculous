@@ -9,7 +9,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_gives_the_defaults_without_a_settings_file = assert_equal RDoculous::Settings::DEFAULT, settings
 
-  def test_s_defaults_name_nothing_and_leave_links_unchecked = assert_equal [nil, false], [RDoculous::Settings::DEFAULT.name, RDoculous::Settings::DEFAULT.check_links?]
+  def test_s_defaults_name_nothing_and_check_links = assert_equal [nil, true], [RDoculous::Settings::DEFAULT.name, RDoculous::Settings::DEFAULT.check_links?]
 
   def test_s_defaults_add_no_style_sheet = assert_nil RDoculous::Settings::DEFAULT.style_sheet
 
@@ -133,9 +133,11 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_is_named_for_its_folder_without_a_name_setting = in_repository("check-links #true\n") { assert_equal File.basename(it.root), it.name }
 
-  def test_s_project_checks_links_when_its_settings_opt_in = in_repository("check-links #true\n") { assert_predicate it, :check_links? }
+  def test_s_project_checks_links_when_its_settings_turn_the_check_on = in_repository("check-links #true\n") { assert_predicate it, :check_links? }
 
-  def test_s_project_leaves_links_unchecked_without_settings = in_repository(nil) { refute_predicate it, :check_links? }
+  def test_s_project_checks_links_without_settings = in_repository(nil) { assert_predicate it, :check_links? }
+
+  def test_s_project_leaves_links_unchecked_when_its_settings_turn_the_check_off = in_repository("check-links #false\n") { refute_predicate it, :check_links? }
 
   private def settings(text = nil)
     write(@root, text) if text
