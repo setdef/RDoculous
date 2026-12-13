@@ -9,8 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Gather some of a section's pages into a folder of the docs' sidebar with the `group` setting, inside a `section`. A group has an optional title and a pattern of paths, as `section` has, such as `group "Applications" path="demos/app_*"`, and lists the section's pages that the pattern covers, by folder. RDoculous shows a section's groups in the order you write them, before the section's other pages and folders, and lists each page in the first group whose pattern covers it. It titles a group that has no title from its pattern, as it titles a section, so `demos/widgets/**` gives Widgets. A `call` inside a `group` applies within that group. A group's title in the sidebar isn't a link.
 - Each version's docs, and its examples viewer, have an `aliki-license.txt` beside the `css/` and `js/` folders of Aliki, RDoc's theme. It holds the MIT license that Aliki's files come under, which asks that its notice accompany them.
+
+## [0.5.2] - 2026-12-13
+
+### Added
+
+- Gather some of a section's pages into a folder of the docs' sidebar with the `group` setting, inside a `section`. A group has an optional title and a pattern of paths, as `section` has, such as `group "Applications" path="demos/app_*"`, and lists the section's pages that the pattern covers, by folder. RDoculous shows a section's groups in the order you write them, before the section's other pages and folders, and lists each page in the first group whose pattern covers it. It titles a group that has no title from its pattern, as it titles a section, so `demos/widgets/**` gives Widgets. A `call` inside a `group` applies within that group. A group's title in the sidebar isn't a link.
 
 ## [0.5.1] - 2026-12-13
 
@@ -194,7 +199,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/setdef/RDoculous/releases/tag/v0.5.2
 [0.5.1]: https://github.com/setdef/RDoculous/releases/tag/v0.5.1
 [0.5.0]: https://github.com/setdef/RDoculous/releases/tag/v0.5.0
 [0.4.1]: https://github.com/setdef/RDoculous/releases/tag/v0.4.1
