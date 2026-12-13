@@ -49,13 +49,7 @@ module RDoculous
       added_pages.each { generate_page(it) }
     end
 
-    private def added_pages = MainPageCopy.of(text.files) + indexes
-
-    private def indexes = root_index + FolderIndex.of(pages, base: @part.folders)
-
-    private def root_index = store.options.main_page ? [] : @part.root_index(pages)
-
-    private def pages = @pages ||= text.pages
+    private def added_pages = AddedPages.of(text, @part).all
 
     private def listed = @listed ||= text.shown(@look.sidebar)
 

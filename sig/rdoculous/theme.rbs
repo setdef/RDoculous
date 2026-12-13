@@ -109,20 +109,8 @@ module RDoculous
 
     private
 
-    # The folder that holds each page of the part but the main page, made
-    # once, in the order RDoc sorts the files, which is by path.
-    def pages: () -> Folder
-
-    # The pages that RDoc doesn't render by itself: the main page's copy,
-    # the root's index, if the part has one, then each index of a folder.
+    # The pages that RDoc doesn't render by itself, as AddedPages gives them.
     def added_pages: () -> Array[MainPageCopy | FolderIndex]
-
-    # The index pages: the root's, if the part has one, then each folder's.
-    def indexes: () -> Array[FolderIndex]
-
-    # The index of the root as the main page, when the run has no main page
-    # and the part gives one, as an array of it, or an empty array.
-    def root_index: () -> Array[FolderIndex]
 
     # The folder that holds the pages the look's sidebar shows, but the main
     # page, made once.
