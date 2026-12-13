@@ -11,15 +11,9 @@ require_relative "rdoculous/source_file"
 require_relative "rdoculous/class_pages"
 require_relative "rdoculous/placement"
 require_relative "rdoculous/version_page"
-# FileLinks, prepended after SourceLinks, reads each URL before SourceLinks
-# sends it to a page of the reference, which is no file of the version.
 require_relative "rdoculous/source_links"
 require_relative "rdoculous/file_links"
-# RawLinks notes each URL through FileLinks' note.
 require_relative "rdoculous/raw_links"
-# LinkNotes notes, in the store, the links and anchors of each page RDoc
-# writes, for the link check. Where it stands in the order of the prepends
-# doesn't matter: it reads only what the others return.
 require_relative "rdoculous/page_notes"
 require_relative "rdoculous/class_page_anchors"
 require_relative "rdoculous/led_notes"
@@ -31,8 +25,6 @@ require_relative "rdoculous/member_anchors"
 require_relative "rdoculous/method_anchors"
 require_relative "rdoculous/section_anchors"
 require_relative "rdoculous/class_anchors"
-# RootLinks, prepended last, runs first: every other module reads a URL that
-# leads from the page, as a browser reads it.
 require_relative "rdoculous/root_url"
 require_relative "rdoculous/file_url"
 require_relative "rdoculous/page_url"
@@ -182,3 +174,33 @@ require_relative "rdoculous/site"
 require_relative "rdoculous/help"
 require_relative "rdoculous/request"
 require_relative "rdoculous/command_line"
+
+# Each change to an RDoc class is a module prepended to it. Of the modules
+# prepended to one class, the last runs first.
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::MainPageLinks)
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::VersionPage)
+# FileLinks, prepended after SourceLinks, reads each URL before SourceLinks
+# sends it to a page of the reference, which is no file of the version.
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::SourceLinks)
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::FileLinks)
+# RawLinks notes each URL through FileLinks' note.
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RawLinks)
+# LinkNotes notes, in the store, the links and anchors of each page RDoc
+# writes, for the link check. Where it stands in the order of the prepends
+# doesn't matter: it reads only what the others return.
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::LinkNotes)
+# RootLinks, prepended last, runs first: every other module reads a URL that
+# leads from the page, as a browser reads it.
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RootLinks)
+RDoc::Markup::PreProcess.prepend(RDoculous::IncludedFiles)
+RDoc::Markup::Heading.singleton_class.prepend(RDoculous::LinklessHtml::Heading)
+RDoc::TopLevel.prepend(RDoculous::PlacedFile)
+RDoc::Options.prepend(RDoculous::Placement)
+RDoc::Store.prepend(RDoculous::PlacedStore)
+RDoc::Store.prepend(RDoculous::NotedPages)
+RDoc::Store.prepend(RDoculous::LinkedFiles)
+RDoc::Store.prepend(RDoculous::LeftOutFiles)
+RDoc::Parser.singleton_class.prepend(RDoculous::GitHubMarkdown::Choice)
+RDoc::Parser.singleton_class.prepend(RDoculous::Listing::Choice)
+RDoc::Parser.singleton_class.prepend(RDoculous::UnparseableFiles)
+RDoc::Encoding.singleton_class.prepend(RDoculous::GitHubMarkdown::Reading)

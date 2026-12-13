@@ -12,5 +12,3 @@ module RDoculous
     private def reference_page(url) = @context.store.class_page(FileLink.new(url:, page: version_page))
   end
 end
-
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::SourceLinks)

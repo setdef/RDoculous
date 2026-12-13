@@ -7,5 +7,3 @@ module RDoculous
     end
   end
 end
-
-RDoc::Encoding.singleton_class.prepend(RDoculous::GitHubMarkdown::Reading)

@@ -17,5 +17,3 @@ module RDoculous
     def for(*) = super&.tap { it.extend(Scanning) }
   end
 end
-
-RDoc::Parser.singleton_class.prepend(RDoculous::UnparseableFiles)

@@ -7,5 +7,3 @@ module RDoculous
     def note_file(link) = link.file&.then { linked_files << it }
   end
 end
-
-RDoc::Store.prepend(RDoculous::LinkedFiles)

@@ -13,5 +13,3 @@ module RDoculous
     private def root(url) = PageUrl.new(text: url, path: @from_path, file: @context).from_page
   end
 end
-
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RootLinks)

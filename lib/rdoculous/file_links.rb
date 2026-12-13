@@ -15,5 +15,3 @@ module RDoculous
     private def note(url) = @context.store.note_file(FileLink.new(url:, page: version_page))
   end
 end
-
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::FileLinks)

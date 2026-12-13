@@ -13,5 +13,3 @@ module RDoculous
     end
   end
 end
-
-RDoc::Parser.singleton_class.prepend(RDoculous::GitHubMarkdown::Choice)

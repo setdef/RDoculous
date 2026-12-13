@@ -16,5 +16,3 @@ module RDoculous
     private def linked(file) = Pathname(File.dirname(@from_path)).join(file).cleanpath.to_s
   end
 end
-
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::MainPageLinks)

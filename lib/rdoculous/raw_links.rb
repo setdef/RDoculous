@@ -7,5 +7,3 @@ module RDoculous
     private def note_tags(html) = HtmlPage::Tag.urls(html).each { note(it) }
   end
 end
-
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RawLinks)

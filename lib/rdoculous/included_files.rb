@@ -11,5 +11,3 @@ module RDoculous
     private def root = @include_path.last
   end
 end
-
-RDoc::Markup::PreProcess.prepend(RDoculous::IncludedFiles)

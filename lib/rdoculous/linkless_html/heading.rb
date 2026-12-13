@@ -7,5 +7,3 @@ module RDoculous
     end
   end
 end
-
-RDoc::Markup::Heading.singleton_class.prepend(RDoculous::LinklessHtml::Heading)

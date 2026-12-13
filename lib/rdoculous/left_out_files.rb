@@ -10,5 +10,3 @@ module RDoculous
     end
   end
 end
-
-RDoc::Store.prepend(RDoculous::LeftOutFiles)

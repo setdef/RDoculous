@@ -5,5 +5,3 @@ module RDoculous
     def page_notes = @page_notes ||= PageNotes.new
   end
 end
-
-RDoc::Store.prepend(RDoculous::NotedPages)

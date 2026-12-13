@@ -13,5 +13,3 @@ module RDoculous
     private def page_notes = @context.store.page_notes
   end
 end
-
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::LinkNotes)

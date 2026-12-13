@@ -31,8 +31,3 @@ module RDoculous
     def in_version = store.options.in_version(full_name)
   end
 end
-
-RDoc::TopLevel.prepend(RDoculous::PlacedFile)
-
-RDoc::Options.prepend(RDoculous::Placement)
-RDoc::Store.prepend(RDoculous::PlacedStore)
