@@ -23,7 +23,7 @@ module RDoculous
     # the current version.
     def reference: (_Version version, Theme::Look look) -> Reference
 
-    # Writes every version, the latest folder, and the index page into +folder+, with the
+    # Writes every version, and then what sits beside them, into +folder+, with the
     # project's style sheets as written into the folder +sheets+, then checks
     # their links if the project opts in.
     def write: (String folder, String sheets) -> void
@@ -33,8 +33,13 @@ module RDoculous
     # the folder +sheets+.
     def look_with: (String sheets) -> Theme::Look
 
-    # Writes the latest folder into +folder+, when the project has a release.
-    def write_latest: (String folder) -> void
+    # What sits beside the versions' folders in a site, each of which writes
+    # itself into the site's folder: the latest folder when the project has a
+    # release, and the index page, which shows +look+'s switcher.
+    def beside_versions: (Theme::Look look) -> Array[LatestFolder | Index]
+
+    # The latest folder, or nothing when the project has no release.
+    def latest: () -> Array[LatestFolder]
 
     # Checks the links of the site in +folder+ when the project opts in,
     # by what +notes+, those of every run, say of the pages. Raises Error
