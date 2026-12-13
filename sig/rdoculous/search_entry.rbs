@@ -31,8 +31,7 @@ module RDoculous
     # Whether the search finds the file: whether it's an example or a guide.
     def listed?: () -> bool
 
-    # Whether the file is an example: whether its run renders a version's
-    # examples.
+    # Whether the file is an example, by its path in the version.
     def example?: () -> bool
 
     # Whether the file is a guide.

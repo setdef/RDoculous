@@ -20,8 +20,6 @@ module RDoculous
 
     def empty? = files.empty?
 
-    def examples? = true
-
     def root_index(pages) = [FolderIndex.new(pages, folders)]
 
     def sections = Sections::DEFAULT

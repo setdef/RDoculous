@@ -51,9 +51,6 @@ module RDoculous
     # Whether the version has no example files.
     def empty?: () -> bool
 
-    # True: every Ruby file of the viewer is an example.
-    def examples?: () -> bool
-
     # The index of +pages+, as the viewer's main page when the examples
     # folder holds no README.
     def root_index: (Folder pages) -> Array[FolderIndex]

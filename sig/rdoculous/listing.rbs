@@ -10,6 +10,11 @@ module RDoculous
     # Whether the file at +path+ is an example in Ruby.
     def self.ruby?: (String path) -> bool
 
+    # Whether the file at +path+, from the root of a run whose options are
+    # +options+, is an example in Ruby: a Ruby file in examples/ of the
+    # version.
+    def self.example?: (String path, RDoc::Options options) -> bool
+
     @page: ListingPage
 
     # The parser of +content+, the source of the example that +top_level+

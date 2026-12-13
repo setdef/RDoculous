@@ -12,7 +12,7 @@ module RDoculous
 
     def listed? = example? || guide?
 
-    def example? = file.store.options.examples?
+    def example? = Examples.include?(name)
 
     def guide? = Sources.guide?(name)
 

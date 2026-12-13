@@ -64,10 +64,6 @@ module RDoculous
     # when the run's own pages lead there.
     def class_pages: () -> ClassPages?
 
-    # Whether the part is a version's examples, so that each Ruby file of it
-    # is an example.
-    def examples?: () -> bool
-
     # The copy of the files in +folder+, a temporary folder, for RDoc to
     # read.
     def stage: (String folder) -> Stage

@@ -14,8 +14,6 @@ module RDoculous
 
     def class_pages = nil
 
-    def examples? = false
-
     def root_index(_pages) = []
   end
 end

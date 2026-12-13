@@ -45,9 +45,6 @@ module RDoculous
     # Nil: a link to a source file leads to the docs' own class pages.
     def class_pages: () -> ClassPages?
 
-    # False: the docs leave the examples out.
-    def examples?: () -> bool
-
     # An empty array: without a README, the docs keep Aliki's main page.
     def root_index: (Folder _pages) -> Array[FolderIndex]
   end
