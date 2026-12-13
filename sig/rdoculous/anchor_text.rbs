@@ -1,0 +1,59 @@
+module RDoculous
+  # The anchor text of a folder or page in the sidebar while the calls in
+  # scope apply to it: the path they match, the text RDoculous derives and
+  # they rewrite, and the text a path call gives, if any.
+  class AnchorText < Data
+    # The anchor text of the folder or page at +path+, from the repository's
+    # root, whose derived text is +derived+, before any call applies.
+    def self.at: (String path, String derived) -> AnchorText
+
+    # The anchor text of the folder at +path+, the folder names that lead to
+    # it from the repository's root, derived from its name. A +path+ without
+    # names raises IndexError.
+    def self.folder: (Array[String] path) -> AnchorText
+
+    # The path of the folder or page from the repository's root, such as
+    # docs/reference.
+    attr_reader path: String
+
+    # The derived text as the calls so far rewrote it: a folder's name, not
+    # yet humanized, or the text of a page's first heading.
+    attr_reader derived: String
+
+    # The derived text before any call rewrote it.
+    attr_reader from: String
+
+    # The anchor text a path call gives, as written, if one matched.
+    attr_reader written: String?
+
+    # The anchor text with these parts.
+    def self.new: (path: String, derived: String, from: String, written: String?) -> instance
+
+    # The anchor text with these parts.
+    def initialize: (path: String, derived: String, from: String, written: String?) -> void
+
+    # The anchor text with +text+ as written, unless a path call already
+    # gave it one.
+    def call: (String text) -> AnchorText
+
+    # The anchor text with each match of +pattern+ in its derived text
+    # replaced by +replacement+, in which \1 stands for the first capture.
+    # Text a path call gave stays as written.
+    def rewrite: (Regexp pattern, String replacement) -> AnchorText
+
+    # A folder's anchor text: the text a path call gave, as written, else
+    # the derived text humanized, with the first letter of each word
+    # capitalized.
+    def humanized: () -> String
+
+    # A page's anchor text, as HTML: +unchanged+, the title as RDoc wrote
+    # it, when no call changed the text; else the text the calls gave,
+    # escaped, without the title's formatting.
+    def html: (String unchanged) -> String
+
+    private
+
+    # Whether a call gave the text or changed the derived text.
+    def rewritten?: () -> boolish
+  end
+end

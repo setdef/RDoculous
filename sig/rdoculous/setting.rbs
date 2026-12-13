@@ -22,6 +22,10 @@ module RDoculous
     # The text of the node's first argument, which must be a string.
     def string: () -> String
 
+    # The type annotation of the node's first argument, such as regex for
+    # (regex)"^a", if any. A node without arguments raises IndexError.
+    def annotation: () -> String?
+
     # The text of each of the node's arguments, which must be strings.
     def strings: () -> Array[String]
 

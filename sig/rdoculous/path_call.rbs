@@ -1,0 +1,31 @@
+module RDoculous
+  # A call setting whose first argument is a path pattern, such as
+  # call "docs/reference" "Detailed Info": the folder or page whose path it
+  # matches has the second argument as its anchor text, as written.
+  class PathCall < Data
+    # The call that +strings+, a call node's pattern and anchor text, give,
+    # from +place+ in the settings file.
+    def self.from: (Array[String] strings, place: Integer) -> PathCall
+
+    # The pattern, matched as Glob matches, against the folder's or page's
+    # own path, not the folders around it.
+    attr_reader pattern: String
+
+    # The anchor text the call gives.
+    attr_reader text: String
+
+    # The call's place in the settings file, as a byte offset, which orders
+    # the calls in scope.
+    attr_reader place: Integer
+
+    # The call that gives +text+ to what +pattern+ matches.
+    def self.new: (pattern: String, text: String, place: Integer) -> instance
+
+    # The call that gives +text+ to what +pattern+ matches.
+    def initialize: (pattern: String, text: String, place: Integer) -> void
+
+    # +anchor+ with the call's text, when the pattern matches its path and
+    # no earlier path call gave it one; else +anchor+ as it is.
+    def apply: (AnchorText anchor) -> AnchorText
+  end
+end

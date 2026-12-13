@@ -18,6 +18,8 @@ module RDoculous
 
     def plain_title = Page.plain(title)
 
+    def anchor_text(calls) = calls.apply(AnchorText.at(file, plain_title)).html(title)
+
     def main? = path == MAIN
 
     def folders = file.split("/")[0...-1].to_a

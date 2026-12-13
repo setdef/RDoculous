@@ -7,17 +7,20 @@ module RDoculous
     PAGES_TITLE: String
 
     # The Pages section, which lists every page that isn't in a section of
-    # the settings.
+    # the settings, without calls.
     PAGES: CatchAllSection
 
     # The title the settings give, if any.
     attr_reader title: String?
 
-    # The section titled +title+.
-    def self.new: (title: String?) -> instance
+    # The calls that apply to the section's folders and pages.
+    attr_reader calls: Calls
 
-    # The section titled +title+.
-    def initialize: (title: String?) -> void
+    # The section titled +title+, to which +calls+ apply, by default none.
+    def self.new: (title: String?, ?calls: Calls) -> instance
+
+    # The section titled +title+, to which +calls+ apply, by default none.
+    def initialize: (title: String?, ?calls: Calls) -> void
 
     # False: the section lists only the pages that aren't in a section with
     # a path.
@@ -30,7 +33,8 @@ module RDoculous
     # Pages.
     def anchor_text: () -> String
 
-    # The root, holding +pages+, called by the section's anchor text.
+    # The root, holding +pages+, called by the section's anchor text, with
+    # the section's calls.
     def folder: (Array[Page] pages) -> Folder
   end
 end

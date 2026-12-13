@@ -19,7 +19,7 @@ class SidebarSectionsTest < Minitest::Test
 
   SECTIONS = RDoculous::Sections.new(all: [
     RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "docs/contributors/**")),
-    RDoculous::Section.new(title: "Ready Reference", pattern: RDoculous::PathPattern.new(text: "docs/{how-to,reference}/**")),
+    RDoculous::Section.new(title: "Ready Reference", pattern: RDoculous::PathPattern.new(text: "docs/{how-to,reference}/**"), calls: RDoculous::Calls.of(RDoculous::Setting.by_name(Ferro::Kdl::KdlDocument.parse(%(call "docs/reference" "Detailed Info"\ncall (regex)#"^The "# ""\n))).fetch("call"))),
   ])
 
   # Each test builds the docs, so a change to the code that renders them
@@ -38,6 +38,10 @@ class SidebarSectionsTest < Minitest::Test
   def test_lists_a_section_s_pages_without_the_folders_that_hold_them_all = assert_match %r{>Contributors</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><a href="\./docs/contributors/roles_md\.html">Roles</a></li></ul>}, sidebar("index.html")
 
   def test_links_a_folder_in_a_section_to_its_index = assert_includes sidebar("docs/how-to/release_md.html"), '<a href="../../docs/how-to/index.html">How-to</a>'
+
+  def test_gives_a_folder_in_a_section_the_anchor_text_a_call_gives = assert_includes sidebar("index.html"), '<a href="./docs/reference/index.html">Detailed Info</a>'
+
+  def test_rewrites_a_page_s_anchor_text_in_a_section_as_a_call_gives = assert_includes sidebar("index.html"), '<a href="./docs/reference/cli_md.html">command line</a>'
 
   def test_keeps_the_viewer_s_pages_in_one_section = assert_equal ["Pages", "Docs"], titles("examples/cart/README_md.html")
 

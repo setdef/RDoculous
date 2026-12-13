@@ -14,7 +14,7 @@ class SectionTest < Minitest::Test
 
   def test_doesn_t_catch_all = assert_equal false, section("docs/**").catch_all?
 
-  def test_is_titled_by_its_setting_s_first_argument = assert_equal "Guides", RDoculous::Section.of(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section "Guides" "More" path="docs/**"\n)).nodes.fetch(0))).title
+  def test_is_titled_by_its_setting_s_first_argument = assert_equal "Guides", RDoculous::Section.of(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section "Guides" "More" path="docs/**"\n)).nodes.fetch(0)), RDoculous::Calls::NONE).title
 
   def test_has_its_title_as_written_as_its_anchor_text = assert_equal "How-to guides", section("docs/how-to/**", title: "How-to guides").anchor_text
 

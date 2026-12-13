@@ -1,6 +1,6 @@
 <ul class="<%= kind %>">
 <%- folder.own_pages.each do |page| -%>
-<li><a href="<%= ERB::Util.h(contents.href(page)) %>"<%= ' aria-current="page"' if contents.current?(page) %>><%= page.title %></a></li>
+<li><a href="<%= ERB::Util.h(contents.href(page)) %>"<%= ' aria-current="page"' if contents.current?(page) %>><%= folder.anchor_text_of(page) %></a></li>
 <%- end -%>
 <%- folder.folders.each do |inner| -%>
 <li><details<%= " open" if contents.open?(inner) %>><summary><a href="<%= ERB::Util.h(contents.index_href(inner)) %>"><%= ERB::Util.h(inner.anchor_text) %></a></summary><%= contents.list(inner, "link-list") %></details></li>

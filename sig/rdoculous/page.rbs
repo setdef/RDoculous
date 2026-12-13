@@ -46,6 +46,11 @@ module RDoculous
     # The <code>guide</code>.
     def plain_title: () -> String
 
+    # The page's anchor text in a sidebar, as HTML: the one +calls+ give,
+    # matched against its file's path and rewriting the text of its title.
+    # A title that no call changes stays as RDoc wrote it.
+    def anchor_text: (Calls calls) -> String
+
     # Whether the page is the main page, which RDoc renders as the version's
     # index.html.
     def main?: () -> bool

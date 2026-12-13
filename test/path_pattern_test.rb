@@ -19,9 +19,9 @@ class PathPatternTest < Minitest::Test
 
   def test_covers_no_folder_above_the_one_it_names = refute covers?("docs/contributors/**", "docs/guide.md")
 
-  def test_is_named_for_the_last_name_before_its_first_wildcard = assert_equal %w[contributors docs app_ contributors], %w[docs/contributors/** docs/{how-to,reference}/** demos/app_* docs/contributors].map { RDoculous::PathPattern.new(text: it).name }
+  def test_s_base_is_the_names_before_its_first_wildcard = assert_equal [%w[docs contributors], %w[docs], %w[demos app_], %w[docs contributors]], %w[docs/contributors/** docs/{how-to,reference}/** demos/app_* docs/contributors].map { RDoculous::PathPattern.new(text: it).base }
 
-  def test_is_named_for_its_last_name_when_it_starts_with_a_wildcard = assert_equal "README.md", RDoculous::PathPattern.new(text: "**/README.md").name
+  def test_s_base_is_its_whole_text_when_it_starts_with_a_wildcard = assert_equal %w[** README.md], RDoculous::PathPattern.new(text: "**/README.md").base
 
   def test_names_the_whole_folders_before_its_first_wildcard = assert_equal [%w[docs contributors], %w[docs], %w[demos], %w[docs], []], %w[docs/contributors/** docs/{how-to,reference}/** demos/app_* docs/contributors **/README.md].map { RDoculous::PathPattern.new(text: it).folders }
 

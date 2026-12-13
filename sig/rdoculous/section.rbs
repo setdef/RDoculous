@@ -25,12 +25,14 @@ module RDoculous
   # its title, if any, and the pattern of the pages it lists.
   class Section < Data
     # The section that +setting+, a section node, gives, titled by its first
-    # argument: a CatchAllSection when it has no path.
-    def self.of: (Setting setting) -> (Section | CatchAllSection)
+    # argument: a CatchAllSection when it has no path. +calls+, from the top
+    # of the settings file, and the calls inside the node apply to it.
+    def self.of: (Setting setting, Calls calls) -> (Section | CatchAllSection)
 
     # The section titled +title+ that lists the pages that +path+, a
-    # pattern, covers: a CatchAllSection when +path+ is nil.
-    def self.at: (String? title, path: String?) -> (Section | CatchAllSection)
+    # pattern, covers, to which +calls+ apply: a CatchAllSection when +path+
+    # is nil.
+    def self.at: (String? title, path: String?, calls: Calls) -> (Section | CatchAllSection)
 
     # The title the settings give, if any.
     attr_reader title: String?
@@ -38,11 +40,17 @@ module RDoculous
     # The pattern of the pages the section lists.
     attr_reader pattern: PathPattern
 
-    # The section titled +title+ that lists the pages +pattern+ covers.
-    def self.new: (title: String?, pattern: PathPattern) -> instance
+    # The calls that apply to the section's anchor text, and to its folders
+    # and pages.
+    attr_reader calls: Calls
 
-    # The section titled +title+ that lists the pages +pattern+ covers.
-    def initialize: (title: String?, pattern: PathPattern) -> void
+    # The section titled +title+ that lists the pages +pattern+ covers, to
+    # which +calls+ apply, by default none.
+    def self.new: (title: String?, pattern: PathPattern, ?calls: Calls) -> instance
+
+    # The section titled +title+ that lists the pages +pattern+ covers, to
+    # which +calls+ apply, by default none.
+    def initialize: (title: String?, pattern: PathPattern, ?calls: Calls) -> void
 
     # Whether the section's pattern covers +page+, by its file's path from
     # the repository's root.
@@ -52,13 +60,14 @@ module RDoculous
     def catch_all?: () -> bool
 
     # The section's anchor text in the sidebar: its title, as written, else
-    # the last name in its pattern before the first wildcard, humanized, with
-    # the first letter of each word capitalized, such as Contributors for
+    # the anchor text its calls give the folder its pattern names before the
+    # first wildcard, by default the last name there humanized, with the
+    # first letter of each word capitalized, such as Contributors for
     # docs/contributors/**.
     def anchor_text: () -> String
 
     # The folder that the section shows +pages+ in, called by the section's
-    # anchor text: the folder that the whole folder names in the pattern
+    # anchor text, with the section's calls: the folder that the whole folder names in the pattern
     # before its first wildcard lead to, such as docs for
     # docs/{how-to,reference}/**, which holds every page the pattern covers.
     def folder: (Array[Page] pages) -> Folder

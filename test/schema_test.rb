@@ -17,6 +17,12 @@ class SchemaTest < Minitest::Test
 
   def test_finds_a_main_page_given_twice = assert_equal ["2: main-page is given 2 times, and RDoculous takes at most 1"], faults(%(main-page "a.md"\nmain-page "b.md"\n))
 
+  def test_passes_calls_at_the_top_and_inside_a_section = assert_empty faults(%(call "**/README.md" "Start Here"\ncall (regex)#"_$"# ""\nsection "Guides" path="docs/**" {\n  call "docs/reference" "Detailed Info"\n}\n))
+
+  def test_finds_a_call_without_its_anchor_text = assert_equal ["1: call takes at least 2 arguments"], faults(%(call "docs/reference"\n))
+
+  def test_finds_a_call_with_too_many_arguments = assert_equal ["1: call takes at most 2 arguments"], faults(%(call "a" "b" "c"\n))
+
   def test_passes_the_examples_settings = assert_empty faults(%(examples trim-titles=#false {\n  group "app_*"\n  group "widgets/*"\n}\n))
 
   def test_finds_a_hide_inside_the_examples_settings = assert_equal ["2: examples has no setting named hide"], faults(%(examples {\n  hide "verify_*"\n}\n))

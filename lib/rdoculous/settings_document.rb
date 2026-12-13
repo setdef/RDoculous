@@ -18,7 +18,7 @@ module RDoculous
 
     def excluded = patterns("exclude")
 
-    def sidebar = Sidebar.new(hidden: patterns("hide"), unsearched:, sections: Sections.of(all("section")))
+    def sidebar = Sidebar.new(hidden: patterns("hide"), unsearched:, sections: Sections.of(all("section"), Calls.of(all("call"))))
 
     def unsearched = PathPattern.all(all("hide").reject { it.flag?("searchable") })
 

@@ -14,6 +14,8 @@ module RDoculous
 
     def string = strings.fetch(0)
 
+    def annotation = arguments.fetch(0).ty&.value
+
     def strings = arguments.map { it.value.as_string.to_s }
 
     def short_of(min) = [takes("at least", min)].select { arguments.size < min }

@@ -5,8 +5,15 @@ module RDoculous
     # No sections, so the sidebar lists every page in one Pages section.
     DEFAULT: Sections
 
-    # The sections that +settings+, section nodes, give, in their order.
-    def self.of: (Array[Setting] settings) -> Sections
+    # The sections that +settings+, section nodes, give, in their order,
+    # each with +calls+, from the top of the settings file, and the calls
+    # inside it. The Pages section after them, when none lacks a pattern,
+    # has +calls+.
+    def self.of: (Array[Setting] settings, Calls calls) -> Sections
+
+    # The sections +all+, whose pages that no section with a pattern lists
+    # go to the first of them without a pattern, else to +pages+.
+    def self.with_pages: (Array[_Section] all, CatchAllSection pages) -> Sections
 
     # The sections, in the order the settings give them.
     attr_reader all: Array[_Section]

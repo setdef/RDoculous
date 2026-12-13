@@ -1,0 +1,39 @@
+module RDoculous
+  # A call setting whose first argument is a regular expression, written
+  # after (regex), such as call (regex)#"^verif(y|ies)_"# "": it rewrites
+  # the anchor text RDoculous derives.
+  class RegexCall < Data
+    # The call that +strings+, a call node's regular expression and
+    # replacement, give, from +place+ in the settings file. It raises
+    # RegexpError when the first string isn't a regular expression.
+    def self.from: (Array[String] strings, place: Integer) -> RegexCall
+
+    # The fault of +setting+, a call node, when its first string isn't a
+    # regular expression, else nil.
+    def self.fault: (Setting setting) -> Fault?
+
+    # Whether +source+ is a regular expression.
+    def self.compiles?: (String source) -> boolish
+
+    # What the call replaces.
+    attr_reader pattern: Regexp
+
+    # What the call replaces each match with, in which \1 stands for the
+    # first capture.
+    attr_reader replacement: String
+
+    # The call's place in the settings file, as a byte offset, which orders
+    # the calls in scope.
+    attr_reader place: Integer
+
+    # The call that replaces +pattern+ with +replacement+.
+    def self.new: (pattern: Regexp, replacement: String, place: Integer) -> instance
+
+    # The call that replaces +pattern+ with +replacement+.
+    def initialize: (pattern: Regexp, replacement: String, place: Integer) -> void
+
+    # +anchor+ with its derived text rewritten, unless a path call already
+    # gave it its text.
+    def apply: (AnchorText anchor) -> AnchorText
+  end
+end

@@ -16,22 +16,30 @@ module RDoculous
     # title.
     attr_reader called: String?
 
-    # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given.
-    def self.new: (path: Array[String], pages: Array[Page], ?called: String?) -> instance
+    # The calls that apply to the anchor text of the folder, of the folders
+    # in it, and of their pages.
+    attr_reader calls: Calls
 
     # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given.
-    def initialize: (path: Array[String], pages: Array[Page], ?called: String?) -> void
+    # +called+ when given, and to which +calls+ apply.
+    def self.new: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls) -> instance
+
+    # The folder at +path+, which holds +pages+, whose anchor text is
+    # +called+ when given, and to which +calls+ apply.
+    def initialize: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls) -> void
 
     # The folder's name. The root has none, so it raises IndexError.
     def name: () -> String
 
     # The folder's anchor text in the sidebar: the anchor text given, else
-    # its name humanized, such as For Contributors for docs/for_contributors.
-    # A root without a given anchor text has no name, so it raises
-    # IndexError.
+    # the one its calls give, by default its name humanized, such as For
+    # Contributors for docs/for_contributors. A root without a given anchor
+    # text has no name, so it raises IndexError.
     def anchor_text: () -> String
+
+    # The anchor text of +page+, a page in the folder, as HTML: the one the
+    # folder's calls give, by default its title.
+    def anchor_text_of: (Page page) -> String
 
     # The pages right in the folder, not in a folder below it.
     def own_pages: () -> Array[Page]

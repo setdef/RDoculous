@@ -28,10 +28,11 @@ module RDoculous
     # both cover docs/drafts/old/a.md.
     def covers?: (String path) -> bool
 
-    # The last name in the pattern before its first wildcard, such as
-    # contributors for docs/contributors/**, or app_ for demos/app_*; the
-    # pattern's last name when it starts with a wildcard.
-    def name: () -> String
+    # The names in the pattern before its first wildcard, outermost first,
+    # such as docs and contributors for docs/contributors/**, or demos and
+    # app_ for demos/app_*; each of the pattern's names when it starts with
+    # a wildcard.
+    def base: () -> Array[String]
 
     # The whole folder names in the pattern before its first wildcard,
     # outermost first, such as docs and contributors for

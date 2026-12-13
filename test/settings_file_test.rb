@@ -35,6 +35,20 @@ class SettingsFileTest < Minitest::Test
     settings(%(section "For Contributors" path="docs/contributors/**"\nsection path="docs/tutorials/**"\nsection "Learn More"\n)).sidebar.sections.all
   )
 
+  def test_gives_each_section_the_calls_inside_it_and_those_at_the_top = assert_equal(
+    ["Detailed Info", "Reference", "Reference"],
+    settings(%(call (regex)#"^Old "# ""\nsection "Guides" path="docs/**" {\n  call "docs/reference" "Detailed Info"\n}\nsection "Learn More"\nsection path="lib/**"\n)).sidebar.sections.all.map { it.calls.folder(%w[docs reference]) }
+  )
+
+  def test_gives_the_pages_section_the_calls_at_the_top = assert_equal "Start Here", settings(%(call "**/README.md" "Start Here"\n)).sidebar.sections.catch_all.calls.then { RDoculous::Page.new(path: "docs/README_md.html", title: "Docs", file: "docs/README.md").anchor_text(it) }
+
+  def test_stops_with_the_line_of_a_call_at_the_top_whose_regular_expression_doesn_t_compile = assert_equal ".config/rdoculous/config.kdl:2: call takes a regular expression after (regex), and [a isn't one", failure(%(name "Shop"\ncall (regex)#"[a"# ""\n))
+
+  def test_stops_with_the_line_of_a_call_whose_regular_expression_doesn_t_compile = assert_equal(
+    ".config/rdoculous/config.kdl:3: call takes a regular expression after (regex), and ( isn't one",
+    failure(%[call (regex)#"^a"# "b"\nsection "Guides" path="docs/**" {\n  call (regex)#"("# ""\n}\n])
+  )
+
   def test_s_defaults_hide_nothing = assert_equal RDoculous::Sidebar::DEFAULT, RDoculous::Settings::DEFAULT.sidebar
 
   def test_s_project_gives_the_sidebar_of_its_settings = in_repository(%(hide "AGENTS.md"\n)) { assert_equal [RDoculous::PathPattern.new(text: "AGENTS.md")], it.sidebar.hidden }

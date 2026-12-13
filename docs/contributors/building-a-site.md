@@ -109,7 +109,10 @@ Aliki renders the sidebar on every page, and a page's title takes a walk of its 
 The sidebar's sections are folders. Each section gives its pages to a `Folder` rooted at the whole folder names in its pattern before the first wildcard, called by the section's anchor text, so the folders inside a section keep their paths from the version's root and their links to their indexes stay right. Every file a pattern covers is inside those folders, since `File.fnmatch?` matches the text before the first wildcard as written.
 
 - **A section without a pattern is a different kind of section,** `CatchAllSection`, and so is the automatic Pages section, so no section asks whether it has a pattern. It takes the pages that no section with a pattern takes, wherever the settings list it.
-- **Only the docs get the settings' sections.** The viewer's pages are paths from `examples/`, and patterns are paths from the repository's root, so the viewer keeps one Pages section until a section of the examples can be a separate site (#69).
+- **Each folder carries the calls that apply to it,** and passes them to the folders it makes, so a `call` inside a section reaches every folder and page of that section and no other. A section's calls are the file's top-level calls and its own, ordered by their place in the file, so "the first path call wins" means the first in the file whichever scope it sits in.
+- **Rewriting stops at the first path call that matches.** Calls apply one by one, and once a path call has given the text as written, the regular expressions after it leave it whole; a path call's text is never humanized, so a project can write any anchor text.
+- **A regular expression reads a heading's text, not its HTML.** RDoc writes a heading's formatting, such as `<code>`, into a page's title, and a pattern written against the text a reader sees would miss it or break a tag. So a call rewrites the title's plain text, and the sidebar shows the result escaped, without formatting; a title that no call changes keeps its formatting.
+- **Only the docs get the settings' sections and calls.** The viewer's pages are paths from `examples/`, and patterns are paths from the repository's root, so the viewer keeps one Pages section until a section of the examples can be a separate site (#69).
 
 ### Traps
 

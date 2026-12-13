@@ -1,0 +1,38 @@
+module RDoculous
+  # The call settings of a project's settings file, which set the anchor
+  # text of the docs' sidebar.
+  module Call
+    # The type annotation, written before a call's first string, that makes
+    # it a regular expression.
+    REGEX: String
+
+    # The call that +setting+, a call node, gives: a RegexCall when its first
+    # string has the annotation (regex), else a PathCall.
+    def self.of: (Setting setting) -> (PathCall | RegexCall)
+
+    # The class of the call that +setting+ gives.
+    def self.kind: (Setting setting) -> (singleton(PathCall) | singleton(RegexCall))
+
+    # The fault of each call in +document+, at its top or inside a section,
+    # whose regular expression doesn't compile.
+    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+
+    # Every call node in +document+, at its top and inside each section.
+    def self.everywhere: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
+
+    # The call nodes inside +setting+, a section node.
+    def self.calls_in: (Setting setting) -> Array[Setting]
+
+    # Whether +setting+'s first string is a regular expression.
+    def self.regex?: (Setting setting) -> bool
+  end
+
+  # What a call must do for Calls to apply it.
+  interface _Call
+    # The call's place in the settings file, as a byte offset.
+    def place: () -> Integer
+
+    # +anchor+ as the call leaves it.
+    def apply: (AnchorText anchor) -> AnchorText
+  end
+end

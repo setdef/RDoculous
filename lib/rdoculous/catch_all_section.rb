@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class CatchAllSection < Data.define(:title)
+  class CatchAllSection < Data.define(:title, :calls)
+    def initialize(title:, calls: Calls::NONE) = super
+
     PAGES_TITLE = "Pages"
 
-    PAGES = new(title: PAGES_TITLE)
+    PAGES = new(title: nil)
 
     def holds?(_page) = false
 
@@ -12,6 +14,6 @@ module RDoculous
 
     def anchor_text = title || PAGES_TITLE
 
-    def folder(pages) = Folder.new(path: [], pages:, called: anchor_text)
+    def folder(pages) = Folder.new(path: [], pages:, called: anchor_text, calls:)
   end
 end

@@ -19,7 +19,7 @@ module RDoculous
       Settings.of(document)
     end
 
-    private def faults(document) = @schema.faults(document).then { it.empty? ? CommittedFile.faults(document, @root) : it }
+    private def faults(document) = @schema.faults(document).then { it.empty? ? [*CommittedFile.faults(document, @root), *Call.faults(document)] : it }
 
     private def parse(text)
       Ferro::Kdl::KdlDocument.parse(text)

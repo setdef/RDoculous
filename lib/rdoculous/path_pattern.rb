@@ -10,7 +10,7 @@ module RDoculous
 
     def covers?(path) = Pathname(path).ascend.any? { matches?(it) }
 
-    def name = File.basename(text[FIXED] || text)
+    def base = (text[FIXED] || text).split("/")
 
     def folders = text[FOLDERS].to_s.split("/")
 

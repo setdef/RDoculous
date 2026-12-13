@@ -1,0 +1,35 @@
+module RDoculous
+  # The calls that apply to the folders and pages of one section of the
+  # docs' sidebar, in the order of the settings file.
+  class Calls < Data
+    # No calls, so each folder's anchor text is its name humanized and each
+    # page's is its title.
+    NONE: Calls
+
+    # The calls that +settings+, call nodes, give.
+    def self.of: (Array[Setting] settings) -> Calls
+
+    # The calls, ordered by their places in the settings file.
+    attr_reader all: Array[_Call]
+
+    # The calls +all+.
+    def self.new: (all: Array[_Call]) -> instance
+
+    # The calls +all+.
+    def initialize: (all: Array[_Call]) -> void
+
+    # These calls and those that +settings+, call nodes inside a section,
+    # give, in the order of the settings file.
+    def inside: (Array[Setting] settings) -> Calls
+
+    # The anchor text of the folder at +path+, the folder names that lead to
+    # it from the repository's root: the text of the first path call that
+    # matches it, else its name, as the regular expressions before that
+    # rewrite it, humanized, with the first letter of each word capitalized.
+    # A +path+ without names raises IndexError.
+    def folder: (Array[String] path) -> String
+
+    # +anchor+ as the calls leave it, each applied in turn.
+    def apply: (AnchorText anchor) -> AnchorText
+  end
+end
