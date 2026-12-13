@@ -11,5 +11,5 @@ module Parts
 
   def self.viewer(class_pages: nil) = RDoculous::ExampleViewer.of(Version.new, {}, class_pages)
 
-  def self.docs = RDoculous::Docs.new(version: Version.new, files: {}, navigation: nil, sections: RDoculous::Sections::DEFAULT)
+  def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, navigation: nil, sections:)
 end

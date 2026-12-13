@@ -17,9 +17,16 @@ class ListingTest < Minitest::Test
     end
   RUBY
 
-  def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Listing, parser
+  SCRIPT = <<~SH
+    # Deploys the shop.
+    #
+    # Run it with <tt>sh demos/deploy.sh</tt>.
+    rsync -a public/ shop:/var/www/
+  SH
 
-  def test_takes_a_file_whose_name_ends_in_rb_as_an_example_in_ruby = assert_equal %w[cart/app.rb app.rb], %w[cart/app.rb app.rb cart/README.md app.rbs].select { RDoculous::Listing.ruby?(it) }
+  SCRIPTS = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.sh]))]))
+
+  def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Listing, parser
 
   def test_leaves_a_markdown_example_to_rdoc = refute_instance_of RDoculous::Listing, parser("# The cart\n", name: "cart/README.md")
 
@@ -44,6 +51,10 @@ class ListingTest < Minitest::Test
 
   def test_shows_the_whole_source_as_ruby = assert_equal [[:ruby, SOURCE]], verbatims.map { [it.format, it.text] }
 
+  def test_shows_a_file_that_is_not_ruby_by_its_type = assert_equal [[:sh, SCRIPT]], verbatims(SCRIPT, name: "demos/deploy.sh", part: SCRIPTS).map { [it.format, it.text] }
+
+  def test_shows_only_the_title_and_the_source_of_a_file_that_is_not_ruby = assert_equal [RDoc::Markup::Heading, RDoc::Markup::Heading, RDoc::Markup::Verbatim], document(SCRIPT, name: "demos/deploy.sh", part: SCRIPTS).parts.map(&:class)
+
   def test_shows_the_source_alone_without_a_leading_comment
     assert_equal ["<code>app.rb</code>", "Source"], headings("puts 1\n")
     assert_equal 1, verbatims("puts 1\n").size
@@ -61,13 +72,13 @@ class ListingTest < Minitest::Test
     RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))
   end
 
-  private def file(source = SOURCE) = parser(source).scan
+  private def file(source = SOURCE, **) = parser(source, **).scan
 
-  private def document(source = SOURCE) = file(source).then { it.parse(it.comment) }
+  private def document(source = SOURCE, **) = file(source, **).then { it.parse(it.comment) }
 
-  private def headings(source = SOURCE) = document(source).table_of_contents.map(&:plain_html)
+  private def headings(source = SOURCE, **) = document(source, **).table_of_contents.map(&:plain_html)
 
-  private def verbatims(source = SOURCE) = document(source).parts.grep(RDoc::Markup::Verbatim)
+  private def verbatims(source = SOURCE, **) = document(source, **).parts.grep(RDoc::Markup::Verbatim)
 
   private def html = file.description
 end

@@ -1,0 +1,25 @@
+module RDoculous
+  # The source of a Ruby file, whose page shows its LeadingComment and
+  # colors its source as Ruby.
+  class RubySource < Data
+    # The file's Ruby.
+    attr_reader text: String
+
+    # The file's path in the version, such as examples/cart/app.rb, which
+    # RDoc's warnings about the comment name.
+    attr_reader path: String
+
+    # The source +text+ of the Ruby file at +path+ in the version.
+    def self.new: (text: String, path: String) -> instance
+
+    # The source +text+ of the Ruby file at +path+ in the version.
+    def initialize: (text: String, path: String) -> void
+
+    # The text of the source's LeadingComment, or an empty string when it
+    # has none.
+    def leading_comment: () -> String
+
+    # :ruby, so RDoc colors the source as Ruby.
+    def format: () -> Symbol
+  end
+end
