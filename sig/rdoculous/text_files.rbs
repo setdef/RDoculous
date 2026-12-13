@@ -39,9 +39,6 @@ module RDoculous
     # The text files whose paths in the version the block accepts.
     def where: () { (String path) -> bool } -> Array[RDoc::TopLevel]
 
-    # The path of +file+ in the version, from the repository's root.
-    def in_version: (RDoc::TopLevel file) -> String
-
     # A page of each of +list+, but the main page.
     def pages_of: (Array[RDoc::TopLevel] list) -> Array[Page]
   end

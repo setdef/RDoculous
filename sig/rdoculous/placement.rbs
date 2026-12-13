@@ -43,4 +43,21 @@ module RDoculous
     # store's own.
     def class_pages: () -> ClassPages
   end
+
+  # What RDoc's file must have for PlacedFile to extend it.
+  interface _StoredFile
+    # The store of the run that parsed the file.
+    def store: () -> RDoc::Store
+
+    # The file's path, relative to the run's root.
+    def full_name: () -> String
+  end
+
+  # A file's place in the version, as a file of a run that Placement placed
+  # answers it.
+  module PlacedFile : _StoredFile
+    # The file's path in the version, such as examples/cart/app.rb for
+    # cart/app.rb in the run of the examples.
+    def in_version: () -> String
+  end
 end

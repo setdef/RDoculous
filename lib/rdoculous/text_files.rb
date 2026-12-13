@@ -10,9 +10,7 @@ module RDoculous
 
     def found = where { sidebar.finds?(it) }
 
-    private def where = files.select { yield in_version(it) }
-
-    private def in_version(file) = options.in_version(file.full_name)
+    private def where = files.select { yield it.in_version }
 
     private def pages_of(list) = list.map { Page.of(it) }.reject(&:main?)
   end
