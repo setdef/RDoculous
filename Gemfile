@@ -17,7 +17,7 @@ gem "selma", force_ruby_platform: true
 
 # ferro-usage_lib and ferro-kdl aren't on RubyGems.org. Bundler checks out each
 # release's tag and compiles the gem's Rust extension from source.
-gem "ferro-usage_lib", git: "https://github.com/setdef/Ferro", tag: "ferro-usage_lib/v0.10.4",
+gem "ferro-usage_lib", git: "https://github.com/setdef/Ferro", tag: "ferro-usage_lib/v0.12.0",
   glob: "gems/usage_lib/*.gemspec"
 gem "ferro-kdl", git: "https://github.com/setdef/Ferro", tag: "ferro-kdl/v0.6.0",
   glob: "gems/kdl/*.gemspec"

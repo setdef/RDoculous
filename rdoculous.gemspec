@@ -29,7 +29,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "ferro-kdl", "~> 0.6.0"
   # Reads RDoculous' command line, and writes its --help, from
   # rdoculous.usage.kdl at run time.
-  spec.add_dependency "ferro-usage_lib", "~> 0.10.3"
+  spec.add_dependency "ferro-usage_lib", "~> 0.12.0"
   # Renders each Markdown file of a version with comrak, the GitHub Flavored
   # Markdown converter that turns on GitHub's documented extensions.
   spec.add_dependency "commonmarker", "~> 3.0"
