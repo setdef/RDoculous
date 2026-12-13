@@ -11,16 +11,15 @@ module RDoculous
     # The setting that gives the file's path.
     attr_reader setting: Setting
 
-    # The root of the project's repository.
-    attr_reader root: String
+    # Trunk of the project's repository, which holds the files of the commit
+    # that HEAD points to.
+    attr_reader trunk: Trunk
 
-    # The file that +setting+ gives, in the project whose repository's root
-    # is +root+.
-    def self.new: (setting: Setting, root: String) -> instance
+    # The file that +setting+ gives, in +trunk+.
+    def self.new: (setting: Setting, trunk: Trunk) -> instance
 
-    # The file that +setting+ gives, in the project whose repository's root
-    # is +root+.
-    def initialize: (setting: Setting, root: String) -> void
+    # The file that +setting+ gives, in +trunk+.
+    def initialize: (setting: Setting, trunk: Trunk) -> void
 
     # The fault at the setting's line when the commit that HEAD points to has
     # no plain file at the path as written, or nil.
@@ -33,9 +32,5 @@ module RDoculous
 
     # The path the setting gives.
     def path: () -> String
-
-    # Trunk of the project's repository, which holds the files of the commit
-    # that HEAD points to.
-    def trunk: () -> Trunk
   end
 end
