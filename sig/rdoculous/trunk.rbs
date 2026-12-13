@@ -26,5 +26,11 @@ module RDoculous
     # The contents of each of +paths+ that is a plain file of that commit, as
     # the commit has it.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    # Always nil: trunk has no version number.
+    def semver: () -> nil
+
+    # Always nil: trunk has no version number.
+    def gem_version: () -> nil
   end
 end

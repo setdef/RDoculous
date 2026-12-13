@@ -7,6 +7,22 @@ module RDoculous
     # A tag that names a release, with no prerelease or build part.
     TAG: Regexp
 
+    # A numeric identifier of SemVer 2.0.0, such as 0 or 12, which has no
+    # leading zero.
+    NUMBER: Regexp
+
+    # An identifier of a SemVer 2.0.0 prerelease, such as beta or 1: a
+    # numeric identifier, or letters, digits, and hyphens with at least one
+    # letter or hyphen.
+    PRERELEASE: Regexp
+
+    # An identifier of a SemVer 2.0.0 build, such as 001 or exp-sha: letters,
+    # digits, and hyphens.
+    BUILD: Regexp
+
+    # A whole version as SemVer 2.0.0 writes it, such as 1.0.0-beta.1+exp.
+    SEMVER: Regexp
+
     @revision: Revision
 
     # The newest patch release of each minor version among the tags of the
@@ -36,5 +52,18 @@ module RDoculous
     # The contents of each of +paths+ that is a plain file of the tag, as the
     # tag has it.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    # The tag after its v, such as 1.2.3 for v1.2.3, when that is a version
+    # as SemVer 2.0.0 writes it, and nil when it isn't, as for v01.2.3.
+    def semver: () -> String?
+
+    # The tag after its v as RubyGems writes it (Gem::Version#to_s), such as
+    # 1.0.0.pre.beta.1 for v1.0.0-beta.1.
+    def gem_version: () -> String
+
+    private
+
+    # The tag after its v.
+    def number: () -> String
   end
 end

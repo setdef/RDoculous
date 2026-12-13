@@ -18,5 +18,9 @@ module RDoculous
     def listed = @revision.listed
 
     def read(paths) = @revision.read(paths)
+
+    def semver = nil
+
+    def gem_version = nil
   end
 end

@@ -5,6 +5,8 @@ require_relative "support/counting_git"
 require_relative "support/shop"
 
 class TrunkTest < Minitest::Test
+  def test_has_no_version_as_semver_or_rubygems_writes_one = assert_equal [nil, nil], [trunk.semver, trunk.gem_version]
+
   def test_reads_the_files_the_docs_are_built_from_as_the_commit_head_names_has_them = assert_equal(
     {
       "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n",

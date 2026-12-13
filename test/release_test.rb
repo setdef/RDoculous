@@ -14,6 +14,14 @@ class ReleaseTest < Minitest::Test
 
   def test_is_labeled_with_its_tag = assert_equal "v1.10.3", release("v1.10.3").label
 
+  def test_gives_its_version_as_semver_writes_it = assert_equal "1.10.3", release("v1.10.3").semver
+
+  def test_gives_a_prerelease_and_build_as_semver_writes_them = assert_equal %w[1.0.0-beta.1 1.0.0-0a.x-y 1.0.0+build.01 1.0.0-rc.1+b], %w[v1.0.0-beta.1 v1.0.0-0a.x-y v1.0.0+build.01 v1.0.0-rc.1+b].map { release(it).semver }
+
+  def test_gives_no_semver_of_a_version_semver_rejects = assert_equal [nil] * 8, %w[v01.2.3 v1.02.3 v1.2.03 v1.0.0-01 v1.0.0- v1.0.0+ v1.0.0.rc1 v1.0].map { release(it).semver }
+
+  def test_gives_its_version_as_rubygems_writes_it = assert_equal %w[1.2.4 1.0.0.pre.beta.1 1.0.0.rc1], %w[v1.2.4 v1.0.0-beta.1 v1.0.0.rc1].map { release(it).gem_version }
+
   def test_reads_the_plain_files_the_docs_are_built_from_as_the_tag_has_them = assert_equal(
     {
       "README.md" => "# Shop\n\nRelease 1.1.0.\n\nRead [the guide](doc/guide.md).\n",
