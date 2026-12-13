@@ -9,7 +9,8 @@ module RDoculous
     # when the run's own pages lead there.
     def class_pages: () -> ClassPages?
 
-    # Whether the part is a version's examples.
+    # Whether the part is a version's examples, so that each Ruby file of it
+    # is an example.
     def examples?: () -> bool
   end
 
@@ -39,7 +40,7 @@ module RDoculous
 
     # Places the run at +part+, the part of the version it renders, whose
     # folders its pages sit in.
-    def place: (_Staged part) -> _Staged
+    def place: (_Placing part) -> _Placing
 
     # The path in the version of +path+, a path from the run's root, such as
     # examples/cart/app_rb.html for cart/app_rb.html.
