@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-13
+
 ### Added
 
 - Divide the docs' sidebar into sections with the `section` setting. A section has an optional title and a pattern of paths, as `exclude` takes, such as `section "For Contributors" path="docs/contributors/**"`, and lists the pages the pattern covers, by folder, without the whole folder names before the pattern's first wildcard, so `section "Ready Reference" path="docs/{how-to,reference}/**"` shows How-to and Reference inside it. RDoculous shows the sections in the order you write them, in the Pages section's place, and lists each page in the first section whose pattern covers it. It titles a section that has no title from its pattern, so `docs/contributors/**` gives Contributors. A section without `path` lists every page that no other section lists; when every section has a path, a Pages section after them lists those pages. The examples viewer's sidebar still lists every example.
@@ -163,7 +165,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/setdef/RDoculous/releases/tag/v0.4.1
 [0.4.0]: https://github.com/setdef/RDoculous/releases/tag/v0.4.0
 [0.3.1]: https://github.com/setdef/RDoculous/releases/tag/v0.3.1
 [0.3.0]: https://github.com/setdef/RDoculous/releases/tag/v0.3.0
