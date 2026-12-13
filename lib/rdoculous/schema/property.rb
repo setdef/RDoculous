@@ -10,11 +10,12 @@ module RDoculous
       def initialize(rule)
         @key = rule.title
         @type = Type.new(name: rule.word("type"))
+        @choices = Choices.of(rule.optional("enum"))
       end
 
       def missing(_setting) = []
 
-      def faults(entry) = @type.faults(key, [entry])
+      def faults(entry) = @type.faults(key, [entry]).then { it.empty? ? @choices.faults(key, entry) : it }
     end
   end
 end

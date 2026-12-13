@@ -13,6 +13,10 @@ module RDoculous
       # node check-links. Raises IndexError when it has none.
       def title: () -> String
 
+      # The node's arguments, each as a String, such as pages and files for
+      # enum pages files.
+      def words: () -> Array[String]
+
       # The node's first argument, as an Integer, such as the 1 of max 1.
       # Raises IndexError when it has none.
       def integer: () -> Integer

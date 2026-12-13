@@ -1,10 +1,12 @@
 module RDoculous
   class Schema
     # The rule of a Schema for one property of a setting: KDL Schema's prop
-    # node, with its key and its value's type. A setting may leave the
-    # property out, unless the rule is a RequiredProperty.
+    # node, with its key, its value's type, and the values it allows. A
+    # setting may leave the property out, unless the rule is a
+    # RequiredProperty.
     class Property
       @type: Type
+      @choices: _Choices
 
       # The rule that +rule+, a prop node with a key, gives: a
       # RequiredProperty when its +required+ is #true. Raises IndexError when
@@ -22,7 +24,8 @@ module RDoculous
       def missing: (Setting _setting) -> Array[Fault]
 
       # A fault at +entry+, a property with the rule's key, when its value
-      # isn't of the rule's type.
+      # isn't of the rule's type, or else when the rule's enum doesn't list
+      # it.
       def faults: (Ferro::Kdl::KdlEntry entry) -> Array[Fault]
     end
   end

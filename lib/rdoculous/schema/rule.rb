@@ -10,6 +10,8 @@ module RDoculous
 
       def title = @node[0].as_string.to_s
 
+      def words = @node.entries.map { it.value.as_string.to_s }
+
       def integer = @node[0].as_integer.to_i
 
       def parts(name) = @parts.fetch(name, []).map { Rule.new(it) }

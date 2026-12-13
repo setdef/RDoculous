@@ -1,0 +1,10 @@
+module RDoculous
+  class Schema
+    # The values a Schema allows a property to have when its rule has no
+    # enum node: any value of the property's type.
+    module AnyChoice
+      # An empty array, since any value of the property's type is allowed.
+      def self.faults: (String _key, Ferro::Kdl::KdlEntry _entry) -> Array[Fault]
+    end
+  end
+end
