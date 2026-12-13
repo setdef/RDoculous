@@ -21,6 +21,10 @@ module RDoculous
       def number(name) = part(name).integer
 
       def word(name) = part(name).title
+
+      def flag(name) = optional(name)&.boolean || false
+
+      def boolean = @node[0].as_bool == true
     end
   end
 end

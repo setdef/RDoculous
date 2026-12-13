@@ -1,0 +1,16 @@
+module RDoculous
+  class Schema
+    # The rule of a Schema for one property that a setting must have: KDL
+    # Schema's prop node with required #true.
+    class RequiredProperty < Property
+      # A fault at +setting+ when it lacks the property, such as "group
+      # takes a property named path".
+      def missing: (Setting setting) -> Array[Fault]
+
+      private
+
+      # Whether +setting+ has the property.
+      def given?: (Setting setting) -> bool
+    end
+  end
+end

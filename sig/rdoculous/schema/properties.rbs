@@ -10,10 +10,12 @@ module RDoculous
       # setting named +node+.
       def initialize: (Array[Rule] rules, node: String) -> void
 
-      # Each fault of the properties of +setting+.
+      # Each fault of the properties of +setting+, a property it lacks that a
+      # rule requires included.
       def faults: (Setting setting) -> Array[Fault]
 
       private
+
 
       # Each fault of +entry+, the property of +setting+ whose key is +key+.
       def faults_of: (String key, Ferro::Kdl::KdlEntry entry) -> Array[Fault]

@@ -100,6 +100,14 @@ class SchemaTest < Minitest::Test
 
   def test_finds_a_property_the_node_doesn_t_name = assert_equal ["1: shelf has no property named colour"], faults(%(shelf colour=red\n), schema: SHELF)
 
+  def test_passes_a_node_with_a_property_it_requires = assert_empty faults(%(label text="Fiction"\n), schema: LABEL)
+
+  def test_finds_a_node_without_a_property_it_requires = assert_equal ["2: label takes a property named text"], faults(%(label text="Fiction"\nlabel\n), schema: LABEL)
+
+  def test_finds_a_missing_property_beside_one_it_has = assert_equal ["1: label takes a property named text"], faults(%(label color="red"\n), schema: LABEL)
+
+  def test_finds_a_missing_property_only_where_the_schema_requires_it = assert_empty faults(%(label text="Fiction"\n), schema: RDoculous::Schema.parse("document {\n    node label {\n        prop text {\n            required #false\n            type string\n        }\n        prop color {\n            required #false\n            type string\n        }\n    }\n}\n"))
+
   def test_finds_an_argument_of_a_node_that_takes_none = assert_equal ["1: shelf can't have an argument"], faults(%(shelf "top"\n), schema: SHELF)
 
   def test_finds_a_child_node_it_doesn_t_name_by_its_parent = assert_equal ["2: shelf has no setting named pen"], faults(%(shelf {\n  pen "a"\n}\n), schema: SHELF)
@@ -112,7 +120,7 @@ class SchemaTest < Minitest::Test
 
   # Schema reads these rules alone, so a rule of KDL Schema's that its
   # schema gives beyond them would check nothing.
-  READ = { "document" => %w[info node], "node" => %w[max value prop children], "value" => %w[min max type], "prop" => %w[type], "children" => %w[node] }.freeze
+  READ = { "document" => %w[info node], "node" => %w[max value prop children], "value" => %w[min max type], "prop" => %w[required type], "children" => %w[node] }.freeze
 
   def test_s_schema_gives_only_rules_that_schema_reads
     document = Ferro::Kdl::KdlDocument.parse(File.read(RDoculous::Schema::FILE))
@@ -181,6 +189,20 @@ class SchemaTest < Minitest::Test
                         type string
                     }
                 }
+            }
+        }
+    }
+  KDL
+
+  LABEL = RDoculous::Schema.parse(<<~KDL)
+    document {
+        node label {
+            prop text {
+                required #true
+                type string
+            }
+            prop color {
+                type string
             }
         }
     }

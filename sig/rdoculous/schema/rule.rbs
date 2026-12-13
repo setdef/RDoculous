@@ -35,6 +35,14 @@ module RDoculous
       # The string that the first child node named +name+ gives, such as the
       # boolean of type boolean. Raises IndexError when there is no such node.
       def word: (String name) -> String
+
+      # The boolean that the first child node named +name+ gives, such as the
+      # #true of required #true, or false when there is no such node.
+      def flag: (String name) -> bool
+
+      # The node's first argument, as a boolean: true only when it is #true.
+      # Raises IndexError when it has none.
+      def boolean: () -> bool
     end
   end
 end

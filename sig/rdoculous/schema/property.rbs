@@ -1,16 +1,25 @@
 module RDoculous
   class Schema
-    # The rule of a Schema for one property of a setting: KDL Schema's prop
-    # node, with its key and its value's type.
+    # The rule of a Schema for one property of a setting that the setting
+    # may leave out: KDL Schema's prop node, with its key and its value's
+    # type.
     class Property
       @type: Type
+
+      # The rule that +rule+, a prop node with a key, gives: a
+      # RequiredProperty when its +required+ is #true. Raises IndexError when
+      # it lacks a key or a +type+.
+      def self.of: (Rule rule) -> Property
 
       # The property's key, such as trim-titles.
       attr_reader key: String
 
-      # The rule that +rule+, a prop node with a key, gives. Raises
-      # IndexError when it lacks a key or a +type+.
+      # The rule that +rule+, a prop node with a key, gives, whatever its
+      # +required+. Raises IndexError when it lacks a key or a +type+.
       def initialize: (Rule rule) -> void
+
+      # None: a setting may leave the property out.
+      def missing: (Setting _setting) -> Array[Fault]
 
       # A fault at +entry+, a property with the rule's key, when its value
       # isn't of the rule's type.

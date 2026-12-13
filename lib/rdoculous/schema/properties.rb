@@ -4,11 +4,11 @@ module RDoculous
   class Schema
     class Properties
       def initialize(rules, node:)
-        @properties = rules.map { Property.new(it) }.to_h { [it.key, it] }
+        @properties = rules.map { Property.of(it) }.to_h { [it.key, it] }
         @node = node
       end
 
-      def faults(setting) = setting.properties.flat_map { |key, entry| faults_of(key, entry) }
+      def faults(setting) = [*@properties.each_value.flat_map { it.missing(setting) }, *setting.properties.flat_map { |key, entry| faults_of(key, entry) }]
 
       private def faults_of(key, entry) = @properties.fetch(key) { return [unknown(key, entry)] }.faults(entry)
 
