@@ -14,7 +14,7 @@ repository "https://github.com/setdef/RDoculous"
 
 about "Build a Ruby project's docs site with RDoc, for trunk and every release"
 long_about #"""
-RDoculous builds the docs site of the Ruby project whose git repository holds the folder you run it in. It reads each version's README and the other Markdown files at its root, its `doc/` and `docs/` folders, `lib/`, `sig/`, and `examples/`, trunk's from the commit that HEAD points to and each release's from its tag, without installing that version's bundle or running any of its code, and renders them with the RDoc it carries. It copies each other file of the version that a page shows or links to, such as an image, into the site at the path the page gives. It takes the project's settings, for every version, from .config/rdoculous/config.kdl in the checkout.
+RDoculous builds the docs site of the Ruby project whose git repository holds the folder you run it in. It reads each version's README and the other Markdown files at its root, its `doc/` and `docs/` folders, `lib/`, `sig/`, and `examples/`, trunk's from the commit that HEAD points to and each release's from its tag, without installing that version's bundle or running any of its code, and renders them with the RDoc it carries. It reads each Markdown file as UTF-8, and shows bytes that aren't UTF-8 as replacement characters (�). It copies each other file of the version that a page shows or links to, such as an image, into the site at the path the page gives. It takes the project's settings, for every version, from .config/rdoculous/config.kdl in the checkout.
 """#
 
 // https://usage.jdx.dev/spec/reference/cmd (`unknown_flags`): a word that starts

@@ -14,6 +14,8 @@ class GitHubMarkdownSiteTest < Minitest::Test
     "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n\n```ruby\ndef shop = 1\n```\n",
     "doc/tour.md" => "<div id=\"search-field\"></div>\n\n# Tour\n\n## Start\n\n## Table of contents\n\n[up](#table-of-contents)\n",
     "doc/images/chart.png" => "PNG",
+    "doc/menu.md" => "# Menu\n\nCaf\xE9 au lait.\n".b,
+    "doc/prices.md" => "# Prices\n\n#{'A price. ' * 120}\n\nCaf\xE9 au lait.\n".b,
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
   }.freeze
 
@@ -40,6 +42,10 @@ class GitHubMarkdownSiteTest < Minitest::Test
   def test_leads_a_link_to_a_heading_that_shares_aliki_s_id_to_the_heading = assert_includes read("doc/tour_md.html"), 'href="#user-content-table-of-contents">up</a>'
 
   def test_renders_the_main_page_as_github_does = assert_includes read("index.html"), 'href="doc/guide_md.html"'
+
+  def test_renders_a_guide_that_isn_t_utf_8_with_replacement_characters = assert_includes read("doc/menu_md.html"), "Caf� au lait."
+
+  def test_renders_a_guide_whose_first_byte_that_isn_t_utf_8_comes_after_its_first_kilobyte = assert_includes read("doc/prices_md.html"), "Caf� au lait."
 
   def test_holds_no_document_once_the_version_is_built = assert_empty RDoculous::GitHubMarkdown::Choice::MARKDOWN.documents
 

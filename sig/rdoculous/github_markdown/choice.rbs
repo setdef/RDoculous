@@ -1,8 +1,18 @@
 module RDoculous
   class GitHubMarkdown
+    # What RDoc's choice of a parser must have for Choice to wrap it.
+    interface _ChoosingParsers
+      # The parser of +content+, the file that +top_level+ stands for.
+      def for: (RDoc::TopLevel top_level, String content, RDoc::Options options, RDoc::Stats stats) -> RDoc::Parser?
+
+      # Whether RDoc takes +file+ for binary rather than text.
+      def binary?: (String file) -> bool
+    end
+
     # RDoc chooses a parser by the file's name, and parses a Markdown file
-    # with RDoc's Markdown. This chooses GitHub's Markdown for it.
-    module Choice : Example::_ChoosingParsers
+    # with RDoc's Markdown. This chooses GitHub's Markdown for it, whatever
+    # the file's bytes.
+    module Choice : _ChoosingParsers
       # The pattern of a Markdown file's name.
       FILE: Regexp
 
@@ -12,6 +22,10 @@ module RDoculous
       # Parser for a file whose name ends in .md, in any case; RDoc's parser
       # otherwise.
       def for: (RDoc::TopLevel top_level, String content, RDoc::Options options, RDoc::Stats stats) -> RDoc::Parser?
+
+      # False for a file whose name ends in .md, in any case, so that RDoc
+      # parses it whatever its bytes; RDoc's answer otherwise.
+      def binary?: (String file) -> bool
     end
   end
 end
