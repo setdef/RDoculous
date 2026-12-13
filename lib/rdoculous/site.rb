@@ -22,7 +22,7 @@ module RDoculous
       check(folder, notes)
     end
 
-    private def beside_versions(look) = [*latest, Index.of(look)]
+    private def beside_versions(look) = [*latest, Index.of(look), Libraries.new]
 
     private def latest = [@project.latest].compact.map { LatestFolder.new(it) }
 

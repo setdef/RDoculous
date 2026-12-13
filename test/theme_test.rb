@@ -154,10 +154,16 @@ class ThemeTest < Minitest::Test
   def test_writes_rdoculous_s_script = assert_equal File.read(RDoculous::Theme::SCRIPT), read("rdoculous.js")
 
   def test_links_rdoculous_s_script_from_every_page_to_a_file_the_run_wrote = PAGES.each do |page|
-    source = read(page)[%r{<script src="([^"?]+rdoculous\.js)\?v=#{Regexp.escape(RDoculous::VERSION)}" defer></script>}, 1]
+    source = read(page)[%r{<script src="([^"?]+rdoculous\.js)\?v=#{Regexp.escape(RDoculous::VERSION)}" data-libraries="[^"]+" defer></script>}, 1]
 
     assert_path_exists File.expand_path(source, File.join(@site, "v1.2", File.dirname(page))), page
   end
+
+  def test_leads_rdoculous_s_script_to_the_site_s_libraries_from_the_page = {
+    "index.html" => "../libraries",
+    "doc/tour/start_md.html" => "../../../libraries",
+    "examples/cart/app_rb.html" => "../../../libraries",
+  }.each { |page, libraries| assert_includes read(page), %(data-libraries="#{libraries}"), page }
 
   def test_links_rdoculous_s_script_after_the_switcher = PAGES.each { assert_match %r{</nav>\s*<script src="[^"]*rdoculous\.js}, read(it), it }
 
@@ -166,6 +172,8 @@ class ThemeTest < Minitest::Test
   def test_lays_out_the_front_page_without_aliki_s_grid = assert_match(/body\.rdoculous-front-page\s*\{\s*display:\s*block;/, read("rdoculous.css"))
 
   def test_colors_the_scopes_of_a_highlighted_block_with_aliki_s_colors = assert_match(/main \.hl-string\s*\{\s*color:\s*var\(--code-green\)/, read("rdoculous.css"))
+
+  def test_fits_a_diagram_to_the_width_of_the_page = assert_match(/\.rdoculous-diagram svg\s*\{[^}]*max-width:\s*100%/, read("rdoculous.css"))
 
   def test_leaves_the_punctuation_of_a_highlighted_block_in_the_text_s_color = refute_match(/\.hl-punctuation/, read("rdoculous.css"))
 

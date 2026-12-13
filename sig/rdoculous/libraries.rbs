@@ -1,0 +1,22 @@
+module RDoculous
+  # The JavaScript libraries that the pages of a site load to draw the math
+  # and the Mermaid diagrams of Markdown files, which a built site serves
+  # from its own folder so that reading a page needs no other server. Each
+  # is a copy, unchanged, of a package from npm.
+  class Libraries < Data
+    # The folder of the libraries in RDoculous.
+    FOLDER: String
+
+    # The folder that holds the libraries.
+    attr_reader folder: String
+
+    # The libraries in +folder+, by default those that RDoculous has.
+    def self.new: (?folder: String) -> instance
+
+    # The libraries in +folder+, by default those that RDoculous has.
+    def initialize: (?folder: String) -> void
+
+    # Copies the libraries into the folder +site+, as its libraries folder.
+    def write: (String site) -> void
+  end
+end

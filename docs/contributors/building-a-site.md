@@ -5,7 +5,7 @@ This page is for people who change how RDoculous builds a site. [The command-lin
 ## The shape of a build
 
 - **The command line** comes from one spec, `rdoculous.usage.kdl`, which ferro-usage_lib parses arguments by and writes `--help` from. The gate fails when the command-line reference isn't what `usage` generates from it, so no option is described twice.
-- **The domain** works out what a site contains: a `Project`'s versions, its `Settings`, and the `Site` that writes each version's docs, the `Switcher` between them, and the front page.
+- **The domain** works out what a site contains: a `Project`'s versions, its `Settings`, and the `Site` that writes each version's docs, the `Switcher` between them, the front page, and the libraries that pages load.
 - **The adapters** reach outside the process: `Git` reads each version's files, and each version's docs come from runs of RDoc with RDoculous's theme and parsers.
 
 Two rules hold everywhere RDoculous changes RDoc. Each change to an RDoc class is a module prepended to it, and the project pins RDoc at an exact release in `Gemfile`, so a move of that pin that changes a method a module overrides fails the tests. And RDoculous never edits HTML that RDoc wrote: a page is output, and a change that searches it for a marker breaks silently when RDoc moves the marker.
@@ -51,11 +51,28 @@ A reader who knows a project from GitHub expects its Markdown files to read the 
 
 ### Fenced blocks are colored before the page is sanitized
 
-`CodeBlock` replaces with colored HTML each fenced block that has a language in its info string, once, when the file is parsed, so the page's two renderings, one for its links and one for its ids, share it. GitHub colors a block by the first word of its info string, for the languages Linguist lists.
+`CodeBlock` replaces with colored HTML each fenced block that has a language in its info string, except a block of Mermaid, once, when the file is parsed, so the page's two renderings, one for its links and one for its ids, share it. GitHub colors a block by the first word of its info string, for the languages Linguist lists.
 
 - **Ruby comes from RDoc's colorizer.** A block of Ruby (`ruby`, or an alias Linguist lists, such as `rb`) is written with classes such as `ruby-keyword`, which Aliki's style sheet has colors for in both themes. The colorizer reads Ripper's tokens, so it follows the Ruby that RDoculous runs, where a grammar written for a text editor misreads syntax such as an endless `def`, and it colors Ruby that doesn't parse.
 - **Every other language comes from commonmarker's syntax highlighter,** which writes a span for each scope of a TextMate grammar. With `theme: ""` it writes the scopes as classes, not as styles that the sanitizer would remove. `CodeBlock` gives each class the prefix `hl-`, because scope names such as `source`, `meta`, and `class` are ordinary words that the theme's rules or a project's raw HTML could meet. `rdoculous.css` has Aliki's colors for a few scopes, so a scope with no color there has the color of the scope around it.
 - **A raw `<span class="hl-keyword">` is colored too.** The prefix keeps the vocabulary apart from the theme's, and nothing in it hides or moves an element.
+
+### Math and diagrams are drawn in the reader's browser
+
+GitHub draws math with MathJax and diagrams with Mermaid in the reader's browser (#58). commonmarker marks both, with `data-math-style` and `<pre lang="mermaid">`, and the sanitizer keeps the marks. `rdoculous.js` finds them, loads a library only on a page that has what it draws, and replaces each mark with its picture. A page that the browser can't draw still reads, since the marks hold the source. `CodeBlock` leaves a block of Mermaid alone, so its source isn't split into spans of a grammar's scopes.
+
+- **The libraries are files of the site, not a CDN's.** Reading a page needs no other server, and no CDN's move or outage breaks a site that was published. The cost is size: `lib/rdoculous/libraries/` is about 15 MB, of which 11.6 MB is the MathJax font's ranges (checked 2026-12-12). A site holds one copy, in `libraries/` beside the versions, because a copy in each version would multiply that. `data-libraries` on the script's tag holds the path from the page to that folder, and `latest/`, a copy of a version's folder, has the same path.
+- **The files are the npm packages' own,** copied unchanged, and `REUSE.toml` lists each one's copyright and licenses. A move to a newer release copies the packages' files again, so a diff against the package shows no change of ours.
+- **Mermaid's ELK layout is left out.** Mermaid's single-file build contains elkjs, whose licenses are EPL-2.0 or GPL-3.0-or-later, and `CONTRIBUTING.md` bars copying a copyleft file without the maintainer's permission. The build of an ES module and its chunks keeps elkjs in one chunk, which Mermaid imports only for a diagram that asks for the ELK layout. So RDoculous copies the module and every chunk but that one, and a diagram that asks for ELK stays as its source. Mermaid 12.4.1 uses ELK for flowcharts, class diagrams, and others unless told otherwise, so `rdoculous.js` sets its default layout to dagre.
+- **MathJax gets assistive MathML, and no speech.** MathJax's speech and braille start a worker that fetches speech rules from a CDN, so `rdoculous.js` turns off the enrichment they build on, and loads assistive MathML for screen readers. Setting only the speech options leaves the worker running; the menu's `enrich` setting is what the worker follows.
+- **A picture takes the place of Aliki's code box.** Aliki wraps each `pre` in a box with a copy button when the page loads, which can come before or after a library does, so the picture replaces the box when there is one.
+- **Mermaid draws in the page's theme.** Aliki's toggle sets `data-theme` on the root element, and `rdoculous.js` draws each diagram again when it changes. A diagram Mermaid can't parse stays as its source, and Mermaid's error goes to the console.
+
+#### Traps
+
+- Browsers load an ES module only from a web server, so a site opened from files shows its math and leaves its diagrams as source (checked 2026-12-12 in Chrome 143).
+- MathJax requests its font's ranges by file name, under `mathjax-newcm-font/`, and Mermaid imports its chunks by name from beside its module, so a library's folder moves whole.
+- No test runs `rdoculous.js`, since no browser is part of the gate. The tests read what RDoculous writes: the marks, the attribute, and the files the script names. Look at a built page with math and a diagram, in both themes, after a change to the script or a move of a library.
 
 ### Why the page is sanitized afterward
 
@@ -196,4 +213,5 @@ A link off the site is skipped, so the check never makes a network request. The 
 - It keeps nothing between builds, so every build rebuilds every version, and a new RDoculous reaches them all.
 - A broken link in a release's docs fails every build of a project that checks links.
 - The sidebar orders pages by their files' paths, not their titles.
+- It draws no diagram that asks for Mermaid's ELK layout, and no diagram on a site opened from files.
 - The viewer gives a page only to the Ruby and Markdown files of `examples/`, and a class's name in an example's comment isn't a link, since the viewer's store doesn't have the reference.

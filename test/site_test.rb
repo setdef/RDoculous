@@ -21,7 +21,9 @@ class SiteTest < Minitest::Test
     def examples = RDoculous::ExampleSettings::DEFAULT
   end
 
-  def test_has_trunk_the_newest_patch_of_each_minor_version_and_latest = assert_equal %w[.rdoculous-site index.html latest trunk v1.1 v1.2], Dir.children(output).sort
+  def test_has_trunk_the_newest_patch_of_each_minor_version_latest_and_the_libraries = assert_equal %w[.rdoculous-site index.html latest libraries trunk v1.1 v1.2], Dir.children(output).sort
+
+  def test_serves_the_libraries_that_the_pages_scripts_load = assert_path_exists File.join(output, "libraries", "mermaid", "mermaid.esm.min.mjs")
 
   def test_links_its_index_to_each_version_newest_first_marking_the_latest = assert_equal(
     [%w[trunk/index.html trunk], ["v1.2/index.html", "v1.2.1 (latest)"], %w[v1.1/index.html v1.1.0]],

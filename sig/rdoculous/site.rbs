@@ -35,8 +35,9 @@ module RDoculous
 
     # What sits beside the versions' folders in a site, each of which writes
     # itself into the site's folder: the latest folder when the project has a
-    # release, and the index page, which shows +look+'s switcher.
-    def beside_versions: (Theme::Look look) -> Array[LatestFolder | Index]
+    # release, the index page, which shows +look+'s switcher, and the libraries
+    # that the pages load.
+    def beside_versions: (Theme::Look look) -> Array[LatestFolder | Index | Libraries]
 
     # The latest folder, or nothing when the project has no release.
     def latest: () -> Array[LatestFolder]
