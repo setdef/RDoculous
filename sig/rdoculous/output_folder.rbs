@@ -34,8 +34,8 @@ module RDoculous
     # done.
     def swap: (String folder) -> void
 
-    # Moves this folder aside, puts +folder+ in its place, and deletes the old
-    # folder, so that this folder is never missing.
+    # Puts +folder+ in this folder's place, so that this folder is never
+    # missing.
     def put_in_place: (String folder) -> void
 
     # The folder that holds this one.
