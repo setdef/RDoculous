@@ -45,5 +45,17 @@ class ContentsTest < Minitest::Test
 
   def test_has_the_root_of_each_section = assert_equal [%w[doc], []], RDoculous::Contents.new([RDoculous::Folder.new(path: %w[doc], pages: [GUIDE]), RDoculous::Folder.root([NOTES])], prefix: Pathname("."), current: nil).roots.map(&:path)
 
+  def test_lists_each_group_before_the_folder_s_pages_titled_without_a_link = assert_equal(
+    '<ul class="nav-list"><li><details><summary>Walkthrough</summary><ul class="link-list"><li><a href="./doc/tour/start_md.html">Start here</a></li></ul></details></li>' \
+      '<li><a href="./README_ja_md.html">Notes</a></li></ul>',
+    grouped
+  )
+
+  def test_opens_a_group_that_holds_the_page_being_read = assert_includes grouped(current: "doc/tour/start_md.html"), "<li><details open><summary>Walkthrough</summary>"
+
+  def test_escapes_a_group_s_anchor_text = assert_includes grouped(called: "Tour & more"), "<summary>Tour &amp; more</summary>"
+
+  private def grouped(current: nil, called: "Walkthrough") = RDoculous::Folder.new(path: [], pages: [NOTES], groups: [RDoculous::Folder.new(path: %w[doc tour], pages: [START], called:)]).then { RDoculous::Contents.new([it], prefix: Pathname("."), current:).list(it, "nav-list") }.delete("\n")
+
   private def html(pages = [GUIDE, START, NOTES], prefix: Pathname("."), current: nil) = RDoculous::Folder.root(pages).then { RDoculous::Contents.new([it], prefix:, current:).list(it, "nav-list") }.delete("\n")
 end

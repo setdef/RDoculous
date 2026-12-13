@@ -9,5 +9,19 @@ class SectionSettingTest < Minitest::Test
 
   def test_is_titled_by_its_setting_s_first_argument = assert_equal "Guides", of(%(section "Guides" "More" path="docs/**"\n)).title
 
+  def test_reads_its_groups_from_its_setting_in_order = assert_equal(
+    [["Tools", "docs/contributors/tools/**"], [nil, "docs/contributors/roles.md"]],
+    of(%(section path="docs/contributors/**" {\n  group "Tools" path="docs/contributors/tools/**"\n  group path="docs/contributors/roles.md"\n}\n)).groups.all.map { [it.title, it.pattern.text] }
+  )
+
+  def test_gives_a_group_the_calls_inside_it_and_those_of_its_section = assert_equal(
+    ["Hammers", "Roles"],
+    of(%(section path="docs/**" {\n  call "docs/contributors" "Roles"\n  group path="docs/tools/**" {\n    call "docs/tools" "Hammers"\n  }\n}\n)).groups.all.fetch(0).calls.then { |calls| [calls.folder(%w[docs tools]), calls.folder(%w[docs contributors])] }
+  )
+
+  def test_keeps_a_group_s_calls_inside_it = assert_equal "Tools", of(%(section path="docs/**" {\n  group path="docs/a/**" {\n    call "docs/tools" "Hammers"\n  }\n}\n)).calls.folder(%w[docs tools])
+
+  def test_reads_the_groups_of_a_section_without_a_path = assert_equal ["docs/contributors/**"], of(%(section "Learn More" {\n  group path="docs/contributors/**"\n}\n)).groups.all.map { it.pattern.text }
+
   private def of(text) = RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(text).nodes.fetch(0)), RDoculous::Calls::NONE).section
 end

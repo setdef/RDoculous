@@ -13,14 +13,19 @@ module RDoculous
     # The class of the call that +setting+ gives.
     def self.kind: (Setting setting) -> (singleton(PathCall) | singleton(RegexCall))
 
-    # The fault of each call in +document+, at its top or inside a section,
-    # whose regular expression doesn't compile.
+    # The fault of each call in +document+, at its top or inside a section
+    # or a group, whose regular expression doesn't compile.
     def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-    # Every call node in +document+, at its top and inside each section.
+    # Every call node in +document+, at its top and inside each section and
+    # each group.
     def self.everywhere: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
 
-    # The call nodes inside +setting+, a section node.
+    # Every call node among +named+, settings by name, and among the child
+    # nodes of the others, at any depth.
+    def self.within: (Hash[String, Array[Setting]] named) -> Array[Setting]
+
+    # The call nodes inside +setting+, a section or group node.
     def self.calls_in: (Setting setting) -> Array[Setting]
 
     # Whether +setting+'s first string is a regular expression.

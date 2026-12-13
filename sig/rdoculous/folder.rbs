@@ -1,6 +1,7 @@
 module RDoculous
   # A folder of a version's pages, as the sidebar nests them: the pages in
-  # it, and the folders in it, each holding pages of its own.
+  # it, and the folders in it, each holding pages of its own. A section's
+  # folder also has the folders of its groups, which the sidebar lists first.
   class Folder < Data
     # The folder that holds +pages+, at the root of the version's docs.
     def self.root: (Array[Page] pages) -> Folder
@@ -20,13 +21,19 @@ module RDoculous
     # in it, and of their pages.
     attr_reader calls: Calls
 
-    # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given, and to which +calls+ apply.
-    def self.new: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls) -> instance
+    # The folders of the groups of a section, in their order, whose pages
+    # aren't among +pages+; none for any other folder.
+    attr_reader groups: Array[Folder]
 
     # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given, and to which +calls+ apply.
-    def initialize: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls) -> void
+    # +called+ when given, to which +calls+ apply, and which has the folders
+    # of +groups+, by default none.
+    def self.new: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls, ?groups: Array[Folder]) -> instance
+
+    # The folder at +path+, which holds +pages+, whose anchor text is
+    # +called+ when given, to which +calls+ apply, and which has the folders
+    # of +groups+, by default none.
+    def initialize: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls, ?groups: Array[Folder]) -> void
 
     # The folder's name. The root has none, so it raises IndexError.
     def name: () -> String

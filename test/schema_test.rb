@@ -48,6 +48,16 @@ class SchemaTest < Minitest::Test
 
   def test_passes_sections_with_and_without_a_title_or_a_path = assert_empty faults(%(section "For Contributors" path="docs/contributors/**"\nsection path="docs/tutorials/**"\nsection "Learn More"\nsection\n))
 
+  def test_passes_groups_with_and_without_a_title_and_with_calls = assert_empty faults(%(section path="demos/**" {\n  group "Applications" path="demos/app_*"\n  group path="demos/widgets/**" {\n    call "demos/widgets/barchart" "Bar Charts"\n  }\n}\n))
+
+  def test_finds_a_group_without_a_path = assert_equal ["2: group takes a property named path"], faults(%(section path="demos/**" {\n  group "Applications"\n}\n))
+
+  def test_finds_a_group_with_two_titles = assert_equal ["2: group takes at most 1 argument"], faults(%(section {\n  group "Apps" "More" path="demos/app_*"\n}\n))
+
+  def test_finds_a_group_inside_a_group = assert_equal ["3: group has no setting named group"], faults(%(section {\n  group path="demos/**" {\n    group path="demos/app_*"\n  }\n}\n))
+
+  def test_finds_a_group_at_the_top = assert_equal ["1: RDoculous has no setting named group"], faults(%(group path="demos/**"\n))
+
   def test_finds_a_section_with_two_titles = assert_equal ["1: section takes at most 1 argument"], faults(%(section "Guides" "More" path="docs/**"\n))
 
   def test_finds_a_section_path_of_the_wrong_type = assert_equal ["1: path takes a string, not #true"], faults(%(section "Guides" path=#true\n))

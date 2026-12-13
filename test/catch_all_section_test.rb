@@ -15,5 +15,7 @@ class CatchAllSectionTest < Minitest::Test
 
   def test_is_called_pages_without_a_title = assert_equal "Pages", RDoculous::CatchAllSection.new(title: nil).anchor_text
 
+  def test_gathers_the_pages_its_groups_list_into_them = assert_equal [["Roles", [ROLES]], []], RDoculous::CatchAllSection.new(title: nil, groups: RDoculous::Holders.new(all: [RDoculous::Section.new(title: "Roles", pattern: RDoculous::PathPattern.new(text: "docs/contributors/**"))])).folder([ROLES]).then { |folder| [folder.groups.map { [it.anchor_text, it.pages] }.fetch(0), folder.pages] }
+
   def test_shows_its_pages_from_the_root_called_by_its_anchor_text = assert_equal [[], "Learn More", [ROLES]], LEARN_MORE.folder([ROLES]).then { [it.path, it.anchor_text, it.pages] }
 end

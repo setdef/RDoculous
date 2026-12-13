@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Folder < Data.define(:path, :pages, :called, :calls)
-    def initialize(path:, pages:, called: nil, calls: Calls::NONE) = super
+  class Folder < Data.define(:path, :pages, :called, :calls, :groups)
+    def initialize(path:, pages:, called: nil, calls: Calls::NONE, groups: []) = super
 
     def self.root(pages) = new(path: [], pages:)
 

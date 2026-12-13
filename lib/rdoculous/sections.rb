@@ -6,14 +6,10 @@ module RDoculous
 
     DEFAULT = new(all: [])
 
-    def self.of(settings, calls) = with_pages(settings.map { SectionSetting.new(it, calls).section }, CatchAllSection::PAGES.with(calls:))
+    def self.of(settings, calls) = with_pages(SectionSetting.sections(settings, calls), CatchAllSection::PAGES.with(calls:))
 
     def self.with_pages(all, pages) = new(all:, catch_all: all.find(&:catch_all?) || pages)
 
-    def folders(pages) = held(pages).map { |section, inside| section.folder(inside) }
-
-    private def held(pages) = pages.group_by { holder(it) }.slice(*all, catch_all)
-
-    private def holder(page) = all.find { it.holds?(page) } || catch_all
+    def folders(pages) = Holders.new(all:).folders(pages, catch_all)
   end
 end

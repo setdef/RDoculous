@@ -15,11 +15,14 @@ class SidebarSectionsTest < Minitest::Test
     "docs/how-to/release.md" => "# Release\n",
     "docs/reference/cli.md" => "# The command line\n",
     "examples/cart/README.md" => "# The cart\n",
+    "demos/README.md" => "# Demos\n",
+    "demos/app_todo/README.md" => "# Todo\n",
   })
 
   SECTIONS = RDoculous::Sections.new(all: [
     RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "docs/contributors/**")),
     RDoculous::Section.new(title: "Ready Reference", pattern: RDoculous::PathPattern.new(text: "docs/{how-to,reference}/**"), calls: RDoculous::Calls.of(RDoculous::Setting.by_name(Ferro::Kdl::KdlDocument.parse(%(call "docs/reference" "Detailed Info"\ncall (regex)#"^The "# ""\n))).fetch("call"))),
+    RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section path="demos/**" {\n  group "Applications" path="demos/app_*" {\n    call "demos/app_todo" "To-do List"\n  }\n}\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
   ])
 
   # Each test builds the docs, so a change to the code that renders them
@@ -33,7 +36,7 @@ class SidebarSectionsTest < Minitest::Test
 
   def teardown = FileUtils.rm_rf(@site)
 
-  def test_shows_each_section_in_order_then_the_pages_no_section_holds = assert_equal ["Contributors", "Ready Reference", "Pages", "Examples"], titles("docs/how-to/release_md.html")
+  def test_shows_each_section_in_order_then_the_pages_no_section_holds = assert_equal ["Contributors", "Ready Reference", "Demos", "Pages", "Examples"], titles("docs/how-to/release_md.html")
 
   def test_lists_a_section_s_pages_without_the_folders_that_hold_them_all = assert_match %r{>Contributors</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><a href="\./docs/contributors/roles_md\.html">Roles</a></li></ul>}, sidebar("index.html")
 
@@ -42,6 +45,8 @@ class SidebarSectionsTest < Minitest::Test
   def test_gives_a_folder_in_a_section_the_anchor_text_a_call_gives = assert_includes sidebar("index.html"), '<a href="./docs/reference/index.html">Detailed Info</a>'
 
   def test_rewrites_a_page_s_anchor_text_in_a_section_as_a_call_gives = assert_includes sidebar("index.html"), '<a href="./docs/reference/cli_md.html">command line</a>'
+
+  def test_lists_a_section_s_groups_before_its_other_pages = assert_match %r{>Demos</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><details><summary>Applications</summary><ul class="link-list"><li><details><summary><a href="\./demos/app_todo/index\.html">To-do List</a></summary><ul class="link-list"><li><a href="\./demos/app_todo/README_md\.html">Todo</a></li></ul></details></li></ul></details></li><li><a href="\./demos/README_md\.html">Demos</a></li></ul>}, sidebar("index.html")
 
   def test_keeps_the_viewer_s_pages_in_one_section = assert_equal ["Pages", "Docs"], titles("examples/cart/README_md.html")
 

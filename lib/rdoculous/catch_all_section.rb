@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class CatchAllSection < Data.define(:title, :calls)
-    def initialize(title:, calls: Calls::NONE) = super
+  class CatchAllSection < Data.define(:title, :calls, :groups)
+    def initialize(title:, calls: Calls::NONE, groups: Holders::NONE) = super
 
     PAGES_TITLE = "Pages"
 
@@ -14,6 +14,6 @@ module RDoculous
 
     def anchor_text = title || PAGES_TITLE
 
-    def folder(pages) = Folder.new(path: [], pages:, called: anchor_text, calls:)
+    def folder(pages) = groups.gather(Folder.new(path: [], pages:, called: anchor_text, calls:))
   end
 end

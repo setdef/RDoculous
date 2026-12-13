@@ -34,13 +34,17 @@ module RDoculous
     # and pages.
     attr_reader calls: Calls
 
-    # The section titled +title+ that lists the pages +pattern+ covers, to
-    # which +calls+ apply, by default none.
-    def self.new: (title: String?, pattern: PathPattern, ?calls: Calls) -> instance
+    # The groups inside the section, which list some of its pages in folders
+    # of their own.
+    attr_reader groups: Holders
 
     # The section titled +title+ that lists the pages +pattern+ covers, to
-    # which +calls+ apply, by default none.
-    def initialize: (title: String?, pattern: PathPattern, ?calls: Calls) -> void
+    # which +calls+ apply, with +groups+, by default none of either.
+    def self.new: (title: String?, pattern: PathPattern, ?calls: Calls, ?groups: Holders) -> instance
+
+    # The section titled +title+ that lists the pages +pattern+ covers, to
+    # which +calls+ apply, with +groups+, by default none of either.
+    def initialize: (title: String?, pattern: PathPattern, ?calls: Calls, ?groups: Holders) -> void
 
     # Whether the section's pattern covers +page+, by its file's path from
     # the repository's root.
@@ -60,7 +64,8 @@ module RDoculous
     # anchor text, to which the section's calls apply: the folder that the
     # whole folder names in the pattern before its first wildcard lead to,
     # such as docs for docs/{how-to,reference}/**, which holds every page the
-    # pattern covers.
+    # pattern covers. The section's groups gather the pages they list into
+    # folders of their own, ahead of its other pages.
     def folder: (Array[Page] pages) -> Folder
   end
 end

@@ -16,11 +16,17 @@ module RDoculous
     # The calls that apply to the section's folders and pages.
     attr_reader calls: Calls
 
-    # The section titled +title+, to which +calls+ apply, by default none.
-    def self.new: (title: String?, ?calls: Calls) -> instance
+    # The groups inside the section, which list some of its pages in folders
+    # of their own.
+    attr_reader groups: Holders
 
-    # The section titled +title+, to which +calls+ apply, by default none.
-    def initialize: (title: String?, ?calls: Calls) -> void
+    # The section titled +title+, to which +calls+ apply, with +groups+, by
+    # default none of either.
+    def self.new: (title: String?, ?calls: Calls, ?groups: Holders) -> instance
+
+    # The section titled +title+, to which +calls+ apply, with +groups+, by
+    # default none of either.
+    def initialize: (title: String?, ?calls: Calls, ?groups: Holders) -> void
 
     # False: the section lists only the pages that aren't in a section with
     # a path.
@@ -34,7 +40,8 @@ module RDoculous
     def anchor_text: () -> String
 
     # The root, holding +pages+, called by the section's anchor text, with
-    # the section's calls.
+    # the section's calls. The section's groups gather the pages they list
+    # into folders of their own, ahead of its other pages.
     def folder: (Array[Page] pages) -> Folder
   end
 end

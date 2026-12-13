@@ -22,14 +22,5 @@ module RDoculous
     # pattern that matches it; a pattern that matches none has no group, and
     # a pattern the settings repeat has one.
     def groups: (Array[ExampleFolder] examples) -> Array[ExampleGroup]
-
-    private
-
-    # The examples of each pattern that +grouped+ holds examples for, in the
-    # order of the patterns, then those of no pattern, if any.
-    def in_order: (Hash[ExamplePattern?, Array[ExampleFolder]] grouped) -> Hash[ExamplePattern?, Array[ExampleFolder]]
-
-    # +examples+ by the first pattern that matches each, or nil for none.
-    def by_pattern: (Array[ExampleFolder] examples) -> Hash[ExamplePattern?, Array[ExampleFolder]]
   end
 end

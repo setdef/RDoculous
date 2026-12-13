@@ -1,13 +1,17 @@
 module RDoculous
-  # A section node of a project's settings file, such as section
+  # A section or group node of a project's settings file, such as section
   # "For Contributors" path="docs/contributors/**", read as the section of
   # the docs' sidebar that it gives.
   class SectionSetting
+    # The section that each of +settings+, section or group nodes, gives, in
+    # their order, to which +calls+ apply as well as the calls inside it.
+    def self.sections: (Array[Setting] settings, Calls calls) -> Array[Section | CatchAllSection]
+
     @setting: Setting
     @calls: Calls
 
-    # The reader of +setting+, a section node, to which +calls+ apply as
-    # well as the calls inside it.
+    # The reader of +setting+, a section or group node, to which +calls+
+    # apply as well as the calls inside it.
     def initialize: (Setting setting, Calls calls) -> void
 
     # The section the node gives: a Section when it has a path, else a
@@ -21,5 +25,9 @@ module RDoculous
 
     # The node's path property, if it has one.
     def path: () -> String?
+
+    # The groups inside the node, each with the calls that apply to the
+    # section.
+    def groups: () -> Holders
   end
 end

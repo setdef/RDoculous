@@ -6,6 +6,8 @@ module RDoculous
 
     def match?(path) = Glob.match?(text, path)
 
+    def holds?(example) = match?(example.path)
+
     def name = text[PathPattern::FIXED] || text
   end
 end

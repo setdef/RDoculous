@@ -1,0 +1,44 @@
+module RDoculous
+  # Things that each hold the items their patterns cover, in the order the
+  # settings give them, where an item goes to the first that holds it: the
+  # sections of the docs' sidebar, the groups inside a section, or the
+  # group patterns of the Examples section. A holder answers holds? for an
+  # item; a section or group also gives a folder of the pages it holds.
+  class Holders < Data
+    # No holders, so a section lists its pages by folder alone.
+    NONE: Holders
+
+    # The holders, in the order the settings give them, each a Section,
+    # a CatchAllSection, or an ExamplePattern.
+    attr_reader all: Array[untyped]
+
+    # The holders +all+.
+    def self.new: (all: Array[untyped]) -> instance
+
+    # The holders +all+.
+    def initialize: (all: Array[untyped]) -> void
+
+    # +folder+, a section's folder, with the folder of each group among the
+    # holders that holds any of its pages, in the order the settings give the
+    # groups, and only the pages that no group holds. A group given twice
+    # shows once.
+    def gather: (Folder folder) -> Folder
+
+    # The folder of each section or group among the holders that holds any
+    # of +pages+, in their order, then the folder of +rest+, a section, for
+    # the pages that none holds, if any. Each page goes to the first holder
+    # that holds it, and a holder given twice comes once.
+    def folders: (Array[Page] pages, untyped rest) -> Array[Folder]
+
+    # +items+ by the holder that holds each, in the order of the holders, then
+    # under +rest+ those that none holds. Each item goes to the first holder
+    # that holds it, a holder that holds none is left out, and a holder given
+    # twice comes once.
+    def held: [T] (Array[T] items, untyped rest) -> Hash[untyped, Array[T]]
+
+    private
+
+    # The first holder that holds +item+, if any.
+    def holder: (untyped item) -> untyped
+  end
+end

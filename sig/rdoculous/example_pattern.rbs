@@ -18,6 +18,9 @@ module RDoculous
     # Whether the pattern matches +path+, an example's path from examples/.
     def match?: (String path) -> bool
 
+    # Whether the pattern matches +example+'s path from examples/.
+    def holds?: (ExampleFolder example) -> bool
+
     # The name of the pattern's group, from which its title comes: the text
     # before its first wildcard, such as app_ for app_*, or the whole
     # pattern when it starts with a wildcard.

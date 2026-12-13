@@ -1,4 +1,7 @@
 <ul class="<%= kind %>">
+<%- folder.groups.each do |group| -%>
+<li><details<%= " open" if contents.open?(group) %>><summary><%= ERB::Util.h(group.anchor_text) %></summary><%= contents.list(group, "link-list") %></details></li>
+<%- end -%>
 <%- folder.own_pages.each do |page| -%>
 <li><a href="<%= ERB::Util.h(contents.href(page)) %>"<%= ' aria-current="page"' if contents.current?(page) %>><%= folder.anchor_text_of(page) %></a></li>
 <%- end -%>

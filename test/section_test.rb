@@ -28,5 +28,7 @@ class SectionTest < Minitest::Test
 
   def test_calls_its_folder_by_its_anchor_text = assert_equal "For Contributors", section("docs/contributors/**", title: "For Contributors").folder([ROLES]).anchor_text
 
-  private def section(pattern, title: nil) = RDoculous::Section.new(title:, pattern: RDoculous::PathPattern.new(text: pattern))
+  def test_gathers_the_pages_its_groups_list_into_them = assert_equal [[["Tools", [TOOLS]]], [ROLES]], section("docs/contributors/**", groups: [section("docs/contributors/tools/**")]).folder([ROLES, TOOLS]).then { |folder| [folder.groups.map { [it.anchor_text, it.pages] }, folder.pages] }
+
+  private def section(pattern, title: nil, groups: []) = RDoculous::Section.new(title:, pattern: RDoculous::PathPattern.new(text: pattern), groups: RDoculous::Holders.new(all: groups))
 end
