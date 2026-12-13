@@ -37,13 +37,5 @@ module RDoculous
     # A link to each version, in order. Two versions are the same when they
     # have the same folder.
     def links: () -> Array[Link]
-
-    # The path to the site's root, where the versions' folders and the
-    # libraries are, from a page whose path to the root of the current
-    # version's docs is +version_root+: +version_root+ itself for the version
-    # at the site's root, and for the site's index page, which has no current
-    # version and is at the root, and one folder up from it for any other
-    # version.
-    def site_root: (Pathname version_root) -> Pathname
   end
 end

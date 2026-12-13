@@ -4,8 +4,6 @@ require "tmpdir"
 
 module RDoculous
   class Site
-    ROOT = "."
-
     def initialize(project:, output:, err:)
       @project = project
       @output = OutputFolder.new(output)

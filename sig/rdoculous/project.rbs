@@ -1,8 +1,7 @@
 module RDoculous
   # A version of a project that the site has docs for.
   interface _Version
-    # The folder of the version's docs in the site, such as trunk or v1.2,
-    # or . for the version at the site's root.
+    # The folder of the version's docs in the site, such as trunk or v1.2.
     def folder: () -> String
 
     # The version's name, as each of its pages shows it, such as trunk or

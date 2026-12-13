@@ -29,10 +29,6 @@ module RDoc
 
     # Sets what RDoc makes the run's generator with.
     def generator=: (_GeneratorClass generator) -> _GeneratorClass
-
-    # Sets whether RDoc writes into an output folder that exists without the
-    # created.rid that RDoc writes into each folder it makes.
-    def force_output=: (bool force) -> bool
   end
 
   # RDoc's writers of docs.

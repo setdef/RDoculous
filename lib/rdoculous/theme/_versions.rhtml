@@ -4,7 +4,7 @@
     <summary><%= h switcher.current.label %></summary>
     <ul>
 <%- switcher.links.each do |link| -%>
-      <li><a href="<%= h link.href(switcher.site_root(version_root(rel_prefix))) %>" aria-current="<%= link.current %>"><%= h link.name %></a></li>
+      <li><a href="<%= h link.href(version_root(rel_prefix) + "..") %>" aria-current="<%= link.current %>"><%= h link.name %></a></li>
 <%- end -%>
     </ul>
   </details>
