@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-13
+
 ### Added
 
 - Give the site's front page, the list of versions at the site's root, your website's header, navigation, and footer with the `version-index` setting, the path of an ERB template in your project, such as `version-index "docs/.front-page.html.erb"`. RDoculous reads the template from the commit that HEAD points to, renders it with Ruby's ERB in its `-` trim mode, and runs its Ruby without loading any other file or gem of your project. The template has three locals:
@@ -15,7 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `versions`, each version as the version switcher lists them, trunk first and then each release, newest first. Each has `name`, such as `trunk` or `v1.2.3`, without the " (latest)" that the switcher adds; `href`, such as `v1.2/index.html`; `folder`, such as `v1.2`; `latest`, true for the one version whose docs `latest/` holds; `semver`, the release's version as SemVer 2.0.0 writes it, or `nil` for trunk and for a tag whose text after `v` isn't a SemVer version; and `gem_version`, the release's version as RubyGems writes it, or `nil` for trunk.
 
   ERB doesn't escape what `<%=` writes, so write `ERB::Util.h(version.name)` for text in HTML. A build stops with the template's path and line when the template raises an error.
-
 - Give a section's source files pages, and list them in the section, with `with-files`, the types of the files by their extensions, such as `section "Examples" path="demos/**" with-files="rb,js"`. Each file of those types that the section lists, such as `demos/widgets/barchart.rb` or `demos/app_todo/app.js`, gets a page with the file's name as its title and its source below, and the section lists the page by folder, beside its Markdown and RDoc pages. A Ruby file's page shows its leading comment before its source. A Ruby file in `lib/` and a signature in `sig/` keep their classes' pages, and a Markdown or RDoc file stays a page, whatever types you give.
 
 ### Changed
@@ -222,7 +223,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.5.4...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/setdef/RDoculous/releases/tag/v0.6.0
 [0.5.4]: https://github.com/setdef/RDoculous/releases/tag/v0.5.4
 [0.5.3]: https://github.com/setdef/RDoculous/releases/tag/v0.5.3
 [0.5.2]: https://github.com/setdef/RDoculous/releases/tag/v0.5.2
