@@ -2,19 +2,21 @@
 
 require "cgi/escape"
 require "erb"
+require "selma"
 
 module RDoculous
   class Page < Data.define(:path, :title, :file)
     MAIN = "index.html"
 
-    # RDoc escapes every < in a title's text, so a < in the title starts a tag.
-    TAG = /<[^>]*>/
+    # selma's default sanitizer allows no element, so the rewriter keeps only
+    # the text a browser shows.
+    TEXT = Selma::Rewriter.new
 
     def self.of(file) = new(path: file.path, title: title(file), file: file.full_name)
 
     def self.title(file) = PageText.of(file).title || ERB::Util.h(file.page_name)
 
-    def self.plain(html) = CGI.unescapeHTML(html.gsub(TAG, ""))
+    def self.plain(html) = CGI.unescapeHTML(TEXT.rewrite(html))
 
     def plain_title = Page.plain(title)
 

@@ -36,7 +36,7 @@ Gem::Specification.new do |spec|
   # Cleans each Markdown page of the HTML that GitHub strips: html-pipeline
   # gives the allowlist, and selma, a wrapper of lol-html, applies it. selma
   # also reads the tags of each page, for the link check and for copying the
-  # files that pages link to.
+  # files that pages link to, and the text of each page's title.
   spec.add_dependency "html-pipeline", "~> 3.2"
   spec.add_dependency "selma", "~> 0.5"
   # Parses each Ruby example, to find the comment that leads it. RDoc

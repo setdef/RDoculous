@@ -49,8 +49,9 @@ module Selma
   # each element its selector matches.
   class Rewriter
     # A rewriter that cleans HTML by +sanitizer+, or not at all when it's
-    # nil, and calls +handlers+.
-    def initialize: (sanitizer: Sanitizer?, handlers: Array[untyped]) -> void
+    # nil, and calls +handlers+. Without +sanitizer+, it cleans HTML by
+    # selma's default sanitizer, which allows no element.
+    def initialize: (?sanitizer: Sanitizer?, ?handlers: Array[untyped]) -> void
 
     # +html+, rewritten.
     def rewrite: (String html) -> String

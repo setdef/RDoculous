@@ -6,8 +6,10 @@ module RDoculous
     # index.html.
     MAIN: String
 
-    # The pattern of a tag in a title's HTML.
-    TAG: Regexp
+    # Rewrites HTML to the text a browser shows: without its tags, its
+    # comments, and the contents of elements such as script, and with its
+    # character references as written.
+    TEXT: Selma::Rewriter
 
     # The page made from +file+, which RDoc has parsed.
     def self.of: (RDoc::TopLevel file) -> Page
@@ -17,7 +19,8 @@ module RDoculous
     # escaped HTML, when the file has no heading.
     def self.title: (RDoc::TopLevel file) -> String
 
-    # +html+, a title, as text: without its tags, and with its character
+    # +html+, a title, as text, as a browser shows it: without its tags and
+    # comments, whatever their attributes hold, and with its character
     # references read.
     def self.plain: (String html) -> String
 
