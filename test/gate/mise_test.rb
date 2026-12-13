@@ -20,7 +20,12 @@ class MiseTest < Minitest::Test
 
   def test_mise_installs_clang_s_headers_on_windows_only = assert_match(/^\[tools\."http:ziglang"\]\nversion = "[\d.]+"\nos = \["windows"\]\nplatforms\.windows-x64 = #{WHEEL}$/, MISE)
 
-  def test_windows_compiles_with_rust_s_gnu_toolchain = assert_match(/^  \{ version = "[\d.]+-x86_64-pc-windows-gnu", os = \["windows"\] \},$/, MISE)
+  def test_windows_compiles_with_the_gnu_toolchain_of_the_same_rust
+    rust = MISE[/^rust = \[\n.*?^\]$/m]
+    version = rust[/\{ version = "([\d.]+)", os = \["unix"\] \}/, 1]
+
+    assert_includes rust, %({ version = "#{version}-x86_64-pc-windows-gnu", os = ["windows"] })
+  end
 
   def test_clang_reads_ruby_s_headers_on_windows_as_mingw_s = assert_includes MISE, '{% if tools["http:ziglang"] is defined %}--target=x86_64-pc-windows-gnu '
 
