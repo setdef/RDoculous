@@ -13,6 +13,8 @@ module RDoculous
 
     SCRIPT = "#{FOLDER}/rdoculous.js"
 
+    ALIKI_LICENSE = "#{FOLDER}/aliki-license.txt"
+
     def initialize(store, options, look, part)
       super(store, options)
       @look = look
@@ -22,7 +24,7 @@ module RDoculous
 
     def write_style_sheet
       super
-      FileUtils.cp(SCRIPT, ".", noop: dry_run)
+      FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
     end
 
     def render(file_name) = @partials.rendering(file_name).map { super(it) }.join

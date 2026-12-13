@@ -49,6 +49,11 @@ module RDoculous
     # header, on every page.
     SCRIPT: String
 
+    # The notice that Aliki's MIT license asks to accompany its files, which
+    # the theme copies beside the style sheet and scripts that RDoc copies
+    # from Aliki into each version's docs.
+    ALIKI_LICENSE: String
+
     @look: Look
     @part: _Part
     @partials: Partials
@@ -72,8 +77,8 @@ module RDoculous
     # the root of the run's pages is +prefix+.
     def version_root: (Pathname prefix) -> Pathname
 
-    # Writes Aliki's style sheets and scripts, then RDoculous' script, into the
-    # docs' folder.
+    # Writes Aliki's style sheets and scripts, then RDoculous' script and the
+    # notice of Aliki's license, into the docs' folder.
     def write_style_sheet: () -> void
 
     # Renders the partial named +file_name+, for the page being rendered, as

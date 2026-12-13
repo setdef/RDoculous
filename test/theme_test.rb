@@ -24,6 +24,8 @@ class ThemeTest < Minitest::Test
   NEWEST = Version.new("v1.2.1", "v1.2", FILES)
   OLDER = Version.new("v1.1.0", "v1.1", FILES)
 
+  MIT = File.expand_path("../LICENSES/MIT.txt", __dir__)
+
   PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html doc/index.html doc/tour/index.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
 
   # Each test builds the docs, and none shares a build made before it, so a
@@ -167,6 +169,23 @@ class ThemeTest < Minitest::Test
 
   def test_links_rdoculous_s_script_after_the_switcher = PAGES.each { assert_match %r{</nav>\s*<script src="[^"]*rdoculous\.js}, read(it), it }
 
+  def test_writes_the_license_notice_that_aliki_s_files_ask_for_beside_them
+    assert_path_exists File.join(@site, "v1.2", "css", "rdoc.css")
+    assert_equal squeeze(File.read(MIT)[/Permission is hereby.*/m]), squeeze(read("aliki-license.txt")[/Permission is hereby.*/m])
+  end
+
+  def test_writes_the_license_notice_into_the_examples_viewer_too_since_it_has_aliki_s_files_of_its_own
+    assert_path_exists File.join(@site, "v1.2", "examples", "css", "rdoc.css")
+    assert_equal read("aliki-license.txt"), read("examples/aliki-license.txt")
+  end
+
+  def test_says_in_the_notice_what_rdoc_says_of_aliki_s_license
+    sentence = "Aliki was written by Stan Lo and is included under the MIT license"
+
+    assert_includes File.read(File.join(Gem.loaded_specs.fetch("rdoc").full_gem_path, "LEGAL.rdoc")), sentence
+    assert_includes read("aliki-license.txt"), sentence
+  end
+
   def test_writes_rdoculous_s_stylesheet = assert_equal File.read(RDoculous::Theme::STYLESHEET), read("rdoculous.css")
 
   def test_lays_out_the_front_page_without_aliki_s_grid = assert_match(/body\.rdoculous-front-page\s*\{\s*display:\s*block;/, read("rdoculous.css"))
@@ -187,6 +206,8 @@ class ThemeTest < Minitest::Test
   end
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))
+
+  private def squeeze(text) = text.gsub(/\s+/, " ")
 
   private def search(folder = "") = JSON.parse(read("#{folder}js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
 end

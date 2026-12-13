@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Gather some of a section's pages into a folder of the docs' sidebar with the `group` setting, inside a `section`. A group has an optional title and a pattern of paths, as `section` has, such as `group "Applications" path="demos/app_*"`, and lists the section's pages that the pattern covers, by folder. RDoculous shows a section's groups in the order you write them, before the section's other pages and folders, and lists each page in the first group whose pattern covers it. It titles a group that has no title from its pattern, as it titles a section, so `demos/widgets/**` gives Widgets. A `call` inside a `group` applies within that group. A group's title in the sidebar isn't a link.
+- Each version's docs, and its examples viewer, have an `aliki-license.txt` beside the `css/` and `js/` folders of Aliki, RDoc's theme. It holds the MIT license that Aliki's files come under, which asks that its notice accompany them.
 
 ## [0.5.1] - 2026-12-13
 

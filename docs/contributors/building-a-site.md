@@ -111,6 +111,7 @@ RDoculous's theme, `Theme`, is RDoc's Aliki theme with RDoculous's partials rend
 - **A factory carries the switcher.** RDoc makes a run's generator with only its store and options, so `Theme::Factory` stands in for the generator's class and passes each version's switcher to the theme it makes.
 - **Partials, not copies of templates.** Aliki's templates stay Aliki's, so each move of the RDoc pin brings their fixes, and RDoculous copies none of RDoc, which is under the Ruby license or GPL-2.0.
 - **The style sheet and the script go in through RDoc's options and a partial,** since RDoc renders Aliki's page head without a hook. A project's `style-sheet` follows RDoculous's.
+- **Aliki's license notice goes beside Aliki's files.** RDoc says Aliki is under the MIT license (RDoc's `LEGAL.rdoc`), whose condition is that its notice accompany copies of the files, and RDoc copies the files into `css/` and `js/` of each run's folder with no notice. `Theme` writes `aliki-license.txt` into each such folder, the docs' and the viewer's, so a copy of a version's folder, such as `latest/`, keeps the notice, as a single copy in the site's root would not. The files carry no copyright line, so the notice quotes what `LEGAL.rdoc` says and gives the license's text without one. A test fails when a move of RDoc's pin changes that sentence.
 
 ### The switcher
 
