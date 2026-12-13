@@ -24,16 +24,6 @@ module RDoculous
   # path, such as section "For Contributors" path="docs/contributors/**":
   # its title, if any, and the pattern of the pages it lists.
   class Section < Data
-    # The section that +setting+, a section node, gives, titled by its first
-    # argument: a CatchAllSection when it has no path. +calls+, from the top
-    # of the settings file, and the calls inside the node apply to it.
-    def self.of: (Setting setting, Calls calls) -> (Section | CatchAllSection)
-
-    # The section titled +title+ that lists the pages that +path+, a
-    # pattern, covers, to which +calls+ apply: a CatchAllSection when +path+
-    # is nil.
-    def self.at: (String? title, path: String?, calls: Calls) -> (Section | CatchAllSection)
-
     # The title the settings give, if any.
     attr_reader title: String?
 

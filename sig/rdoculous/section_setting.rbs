@@ -1,0 +1,25 @@
+module RDoculous
+  # A section node of a project's settings file, such as section
+  # "For Contributors" path="docs/contributors/**", read as the section of
+  # the docs' sidebar that it gives.
+  class SectionSetting
+    @setting: Setting
+    @calls: Calls
+
+    # The reader of +setting+, a section node, to which +calls+ apply as
+    # well as the calls inside it.
+    def initialize: (Setting setting, Calls calls) -> void
+
+    # The section the node gives: a Section when it has a path, else a
+    # CatchAllSection.
+    def section: () -> (Section | CatchAllSection)
+
+    private
+
+    # The node's first argument, its title, if it has one.
+    def title: () -> String?
+
+    # The node's path property, if it has one.
+    def path: () -> String?
+  end
+end

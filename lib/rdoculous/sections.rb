@@ -6,7 +6,7 @@ module RDoculous
 
     DEFAULT = new(all: [])
 
-    def self.of(settings, calls) = with_pages(settings.map { Section.of(it, calls) }, CatchAllSection::PAGES.with(calls:))
+    def self.of(settings, calls) = with_pages(settings.map { SectionSetting.new(it, calls).section }, CatchAllSection::PAGES.with(calls:))
 
     def self.with_pages(all, pages) = new(all:, catch_all: all.find(&:catch_all?) || pages)
 
