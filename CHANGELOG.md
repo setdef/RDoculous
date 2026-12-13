@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Each version's docs, and its examples viewer, have an `aliki-license.txt` beside the `css/` and `js/` folders of Aliki, RDoc's theme. It holds the MIT license that Aliki's files come under, which asks that its notice accompany them.
 
+### Changed
+
+- The apps for Linux, `rdoculous-x86_64-linux.tar.gz` and `rdoculous-aarch64-linux.tar.gz`, run on Linux with glibc 2.28 or newer, such as Debian 10 and AlmaLinux 8. Before, they needed glibc 2.39 or newer.
+
 ## [0.5.2] - 2026-12-13
 
 ### Added

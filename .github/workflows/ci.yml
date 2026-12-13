@@ -71,6 +71,12 @@ jobs:
   # a release ships has a separate runner, which runs the gate before it
   # builds. The app states the version lib/rdoculous/version.rb gives, which
   # Cutter writes before it releases (.config/cutter.yml).
+  #
+  # On Linux the gate runs on the runner, and the app is built and run in
+  # image, PyPA's manylinux_2_28 (AlmaLinux 8, glibc 2.28) by its digest,
+  # with mise's static musl build, by its SHA-256, so that the gems Fledge
+  # compiles need a glibc no newer than its runtime's.
+  # docs/contributors/building-the-app.md says why.
   app:
     name: Gate and app (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
@@ -83,8 +89,14 @@ jobs:
             runner: macos-26
           - platform: x86_64-linux
             runner: ubuntu-24.04
+            image: quay.io/pypa/manylinux_2_28_x86_64:2026.12.09-1@sha256:0f9ea13290d1f6b5c77cffbade29e127b0b1905a240afa4d79a18f5276c1a08d
+            mise: mise-v2026.12.7-linux-x64-musl.tar.xz
+            mise-sha256: 7b09e2e1ab3aaf5d402117b7d1f4a405bf1e1d4513bda07786cf48e544ac712a
           - platform: aarch64-linux
             runner: ubuntu-24.04-arm
+            image: quay.io/pypa/manylinux_2_28_aarch64:2026.12.09-1@sha256:dfe4867a17a887bb249f5a293a001e063c4a2a28b063b1a3a6d72f479cada460
+            mise: mise-v2026.12.7-linux-arm64-musl.tar.xz
+            mise-sha256: 55498775a343d15e567c445acb14f252dad3abfb49f7ee05eebddff6e1b27e2a
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -107,28 +119,75 @@ jobs:
         run: mise x -- bundle exec rake
 
       - name: Build the app
+        if: ${{ !matrix.image }}
         run: |
           cd build
           mise x -- bundle install
           BUNDLE_WITHOUT=check mise x -- bundle exec fledge build ..
 
+      # The container's home holds what mise installs there and the gems of
+      # Fledge's bundle, apart from the runner's, which were compiled
+      # against the runner's newer glibc.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ matrix.image }}
+        with:
+          path: ${{ runner.temp }}/home
+          key: manylinux-${{ matrix.platform }}-${{ hashFiles('mise.toml', 'Gemfile.lock', 'build/Gemfile.lock') }}
+
+      # The container runs as the runner's user, so that what it writes into
+      # the checkout and the cached home stays the runner's, and git finds
+      # the checkout its user's.
+      - name: Start manylinux
+        if: ${{ matrix.image }}
+        env:
+          IMAGE: ${{ matrix.image }}
+          MISE: ${{ matrix.mise }}
+          MISE_SHA256: ${{ matrix.mise-sha256 }}
+        run: |
+          curl --fail --silent --show-error --location --max-time 300 --output "${RUNNER_TEMP}/mise.tar.xz" "https://github.com/jdx/mise/releases/download/v2026.12.7/${MISE}"
+          echo "${MISE_SHA256}  ${RUNNER_TEMP}/mise.tar.xz" | sha256sum --check
+          tar -xJf "${RUNNER_TEMP}/mise.tar.xz" -C "${RUNNER_TEMP}" mise/bin/mise
+          mkdir -p "${RUNNER_TEMP}/home"
+          docker run --detach --name manylinux --user "$(id -u):$(id -g)" \
+            --env HOME=/home/ci --env CI --env BUNDLE_FROZEN \
+            --env MISE_TRUSTED_CONFIG_PATHS="${GITHUB_WORKSPACE}" \
+            --volume "${RUNNER_TEMP}/home:/home/ci" \
+            --volume "${RUNNER_TEMP}/mise/bin/mise:/usr/local/bin/mise:ro" \
+            --volume "${RUNNER_TEMP}:${RUNNER_TEMP}" \
+            --volume "${GITHUB_WORKSPACE}:${GITHUB_WORKSPACE}" --workdir "${GITHUB_WORKSPACE}" \
+            "${IMAGE}" tail -f /dev/null
+
+      - name: Build the app on glibc 2.28
+        if: ${{ matrix.image }}
+        run: |
+          docker exec manylinux mise install ruby rust http:libclang
+          docker exec --workdir "${GITHUB_WORKSPACE}/build" manylinux mise x -- bundle install
+          docker exec --workdir "${GITHUB_WORKSPACE}/build" --env BUNDLE_WITHOUT=check manylinux mise x -- bundle exec fledge build ..
+
       # From the archive a release publishes, with no Ruby on PATH but the
       # system's, so that an app that reaches for a Ruby outside itself
-      # fails here.
+      # fails here; on Linux, in the container, so that an app that needs a
+      # glibc newer than 2.28 fails here too. The image's git, which a build
+      # reads the project with, is in /usr/local/bin, beside no Ruby.
       - name: Run the app from its archive
         env:
           PLATFORM: ${{ matrix.platform }}
+          IN_IMAGE: ${{ matrix.image && 'docker exec manylinux' || '' }}
         run: |
           mkdir "${RUNNER_TEMP}/app"
           tar -xzf "build/dist/rdoculous-${PLATFORM}.tar.gz" -C "${RUNNER_TEMP}/app"
           app="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}/rdoculous"
           expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
-          actual=$(env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" --version)
+          read -r -a in_image <<<"${IN_IMAGE}"
+          home=${IN_IMAGE:+/home/ci}
+          home=${home:-${HOME}}
+          path=${IN_IMAGE:+/usr/local/bin:}/usr/bin:/bin
+          actual=$("${in_image[@]}" env -i HOME="${home}" PATH="${path}" "${app}" --version)
           if [[ ${actual} != "${expected}" ]]; then
             echo "::error title=Wrong version::The app says '${actual}', not '${expected}'."
             exit 1
           fi
-          env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" build --output "${RUNNER_TEMP}/site"
+          "${in_image[@]}" env -i HOME="${home}" PATH="${path}" "${app}" build --output "${RUNNER_TEMP}/site"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
