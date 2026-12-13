@@ -6,10 +6,10 @@ module RDoculous
 
     def documenting(path) = by_key.values_at(*keys(path)).compact.first
 
+    def displayed = store.all_classes_and_modules.select(&:display?)
+
     private def keys(path) = SourceFile.new(path).names.map { ClassPages.key(it) }
 
     private def by_key = displayed.to_h { [ClassPages.key(it.full_name), it] }
-
-    private def displayed = store.all_classes_and_modules.select(&:display?)
   end
 end

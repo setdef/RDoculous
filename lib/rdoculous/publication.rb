@@ -5,7 +5,10 @@ module RDoculous
     def publish(store, site)
       report(store)
       copy(store, site)
+      notes(store)
     end
+
+    private def notes(store) = LedNotes.of(store, version.folder)
 
     private def copy(store, site) = folder(site).write(linked(store))
 

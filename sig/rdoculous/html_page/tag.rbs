@@ -1,5 +1,5 @@
 module RDoculous
-  class HtmlPage
+  module HtmlPage
     # A start tag on a page of a built site.
     class Tag < Data
       # A comment, a script, or a style sheet, in whose text a < never starts

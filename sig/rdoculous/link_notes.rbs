@@ -1,0 +1,43 @@
+module RDoculous
+  # What RDoc's cross-referencing HTML formatter must have for LinkNotes to
+  # wrap it.
+  interface _WritingLinks
+    # RDoc's link for +url+, with +text+ as its label.
+    def gen_url: (String url, String text) -> String
+
+    # RDoc's HTML for +raw+, a block of HTML that a page gives as it is.
+    def accept_raw: (RDoc::Markup::Raw raw) -> untyped
+
+    # The id that RDoc gives a heading, which RDoc makes unique on the page.
+    def deduplicate_heading_id: (String id) -> String
+  end
+
+  # RDoc's own markup writes each link of a page through gen_url, each block
+  # of raw HTML through accept_raw, and each heading's id through
+  # deduplicate_heading_id. This notes, in the store, the link, the links and
+  # anchors of the raw HTML, and the id, on the page in the version, for the
+  # link check, and leaves RDoc's HTML as it is. A link of a cross-reference
+  # isn't noted: RDoc writes it only to a page it has.
+  module LinkNotes : _WritingLinks, _InVersion
+    @context: RDoc::CodeObject
+
+    # RDoc's link for +url+, with +text+ as its label. Notes the link on the
+    # page.
+    def gen_url: (String url, String text) -> String
+
+    # RDoc's HTML for +raw+. Notes each link and anchor of the block.
+    def accept_raw: (RDoc::Markup::Raw raw) -> untyped
+
+    # The id that RDoc gives a heading. Notes it as an anchor of the page.
+    def deduplicate_heading_id: (String id) -> String
+
+    # Notes each link and anchor in +html+, the HTML of a page that RDoc
+    # didn't write, on the page being rendered. Returns +html+.
+    def note_page: (String html) -> String
+
+    private
+
+    # The notes of the run's pages.
+    def page_notes: () -> PageNotes
+  end
+end

@@ -10,7 +10,7 @@ module RDoculous
     end
 
     def write(site)
-      stores(site).each { @publication.publish(it, site) }
+      stores(site).map { @publication.publish(it, site) }
     ensure
       GitHubMarkdown::Choice::MARKDOWN.forget
     end

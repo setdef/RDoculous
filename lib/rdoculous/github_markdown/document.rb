@@ -16,7 +16,7 @@ module RDoculous
         @targets = TARGETS.flat_map { |type, kind| of(type, kind) }
       end
 
-      def accept(visitor) = visitor.is_a?(RDoc::Markup::ToHtmlCrossref) ? Rendering.of(self, visitor).html : super
+      def accept(visitor) = visitor.is_a?(RDoc::Markup::ToHtmlCrossref) ? Rendering.of(self, visitor).html.then { visitor.note_page(it) } : super
 
       def headings = nodes(:heading).map { Heading.of(it) }
 

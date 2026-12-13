@@ -164,11 +164,22 @@ A project's settings come from the checkout, before any version builds, so a wro
 
 ## The link check
 
-When a project opts in, the build reads every page of the finished site before it swaps the folder into place, so a broken link leaves the output folder as it was. It reads the built HTML, since that is what readers meet, and the anchors on a page come from several of Aliki's templates.
+When a project opts in, the build checks every link before it swaps the folder into place, so a broken link leaves the output folder as it was. It never reads a page it wrote. Each run of RDoc notes the links and anchors of the pages it writes in its store, as `PageNotes`, while it renders them, and the check reads those notes, led by each version's folder, once every version is written. Reading the finished pages costs time and finds little: building setdef/RatatuiRuby's 4,274 pages (checked 2026-12-12 at RDoculous 609e3fb, Linux) took about a minute, and reading and scanning the pages took 23 to 25 seconds more, then checking their links 16 to 17 seconds. The pages hold 1,399,803 links, most of them written by RDoculous's page list, Aliki's sidebar, and the version switcher, and each of the 267 broken ones was a link in a page's markup.
 
-Ruby's standard library has no HTML parser, and Nokogiri has no precompiled gem for Windows on Arm, a platform RDoculous's lockfile lists (checked 2026-12-10, nokogiri 1.19.7). RDoc escapes every `<` in a page's text, so the check reads tags with patterns. Raw HTML that breaks HTML's syntax can fool them.
+- **A link in markup is noted where RDoc writes it.** `LinkNotes` notes the link that `gen_url` returns, so a link is noted as it leads on the page, after the other modules have changed it. It notes the links and anchors of raw HTML through `accept_raw`, and each heading's id through `deduplicate_heading_id`, which has already numbered a repeated heading.
+- **A Markdown page is noted from its HTML in memory.** `Document#accept` has the page's cleaned HTML in hand when RDoc asks for it, so it has `LinkNotes` note the tags there, which gives the ids that the sanitizer prefixed, the ids of footnotes, and the links as they lead.
+- **A class page's ids come from the store.** RDoc writes them in Aliki's template, so `ClassAnchors` and the classes below it list what the template lists: the class's heading, each section's, constants', attributes', and methods', and a method's source when RDoc has it. A test compares the ids with the page that RDoc writes.
+- **What is left unchecked is what RDoculous and RDoc write.** A link in the sidebar, the switcher, or an index, and a cross-reference that RDoc writes only to a page it has, are not noted, and neither is an id that only Aliki's templates give, such as the search field's.
+
+Ruby's standard library has no HTML parser, and Nokogiri has no precompiled gem for Windows on Arm, a platform RDoculous's lockfile lists (checked 2026-12-10, nokogiri 1.19.7). RDoc escapes every `<` in a page's text, so the notes read tags with patterns. Raw HTML that breaks HTML's syntax can fool them.
 
 A link off the site is skipped, so the check never makes a network request. The check and the copy of linked files read a URL the same way, so they agree on where it leads.
+
+### Traps
+
+- **A new Aliki can change a class page's ids.** The test that compares `ClassAnchors` with a built page names the ids that only the templates give, so it fails on an id that `ClassAnchors` doesn't list.
+- **The notes hold a page's path in the version, and the build leads it from the folder of the version's docs.** A page at `index.html` in the docs of `v1.2` is `v1.2/index.html` to the check.
+- **A page with no notes has no anchors.** A link with a fragment to a page that no run noted, such as an index of RDoculous's, leads nowhere.
 
 ## What it doesn't do
 

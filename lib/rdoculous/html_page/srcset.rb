@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class HtmlPage
+  module HtmlPage
     class Srcset < Data.define(:text)
       # A width or density descriptor, which no URL has the form of.
       DESCRIPTOR = /\A\d+(?:\.\d+)?[wx],?\z/

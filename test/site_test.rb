@@ -102,7 +102,13 @@ class SiteTest < Minitest::Test
     assert_path_exists File.join(output, folder, "examples", "../doc/images/cart.png")
   end
 
-  def test_leads_every_link_of_every_page_of_every_version_somewhere = assert_empty RDoculous::Pages.new(output).broken_links
+  # Reads every finished page, the templates' too, which the build's own check doesn't.
+  def test_leads_every_link_of_every_page_of_every_version_somewhere
+    notes = RDoculous::PageNotes.new
+    Dir.glob("**/*.html", base: output).each { notes.html(it, File.read(File.join(output, it))) }
+
+    assert_empty RDoculous::Pages.new(output, [notes]).broken_links
+  end
 
   def test_leaves_out_a_file_no_page_shows = refute_path_exists File.join(output, "trunk/doc/images/unused.png")
 

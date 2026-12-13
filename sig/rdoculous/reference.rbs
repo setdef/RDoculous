@@ -17,8 +17,9 @@ module RDoculous
     # its examples into the examples folder there, with the project's name
     # and the version's label on each page, and RDoculous' theme, and the
     # version's files that the pages show or link to, at their paths. No
-    # page's parsed Markdown outlives the call.
-    def write: (String site) -> Array[RDoc::Store]
+    # page's parsed Markdown outlives the call. Returns what the pages of
+    # each run say about links, for the link check.
+    def write: (String site) -> Array[LedNotes]
 
     private
 

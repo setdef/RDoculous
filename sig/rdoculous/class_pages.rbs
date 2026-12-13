@@ -35,6 +35,9 @@ module RDoculous
     # has no page; nil when none does.
     def documenting: (String path) -> RDoc::ClassModule?
 
+    # Each class and module with a page.
+    def displayed: () -> Array[RDoc::ClassModule]
+
     private
 
     # The keys of the names that the file at +path+ gives, nearest first.
@@ -42,8 +45,5 @@ module RDoculous
 
     # Each class and module with a page, by its key.
     def by_key: () -> Hash[String, RDoc::ClassModule]
-
-    # Each class and module with a page.
-    def displayed: () -> Array[RDoc::ClassModule]
   end
 end

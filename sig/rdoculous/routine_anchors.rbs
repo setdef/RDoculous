@@ -1,0 +1,22 @@
+module RDoculous
+  # The ids that a class's page has for one method or attribute's method: its
+  # own, and its source's when the page shows it.
+  class RoutineAnchors < Data
+    # The method.
+    attr_reader routine: RDoc::AnyMethod
+
+    # The ids of +routine+.
+    def self.new: (RDoc::AnyMethod routine) -> instance
+                | (routine: RDoc::AnyMethod) -> instance
+
+    # The ids of +routine+.
+    def initialize: (RDoc::AnyMethod routine) -> void
+                  | (routine: RDoc::AnyMethod) -> void
+
+    # The ids of each of +routines+, in order.
+    def self.all: (Array[RDoc::AnyMethod] routines) -> Array[String]
+
+    # The ids, in the order of the page.
+    def to_a: () -> Array[String]
+  end
+end

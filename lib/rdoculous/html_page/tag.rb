@@ -3,7 +3,7 @@
 require "cgi/escape"
 
 module RDoculous
-  class HtmlPage
+  module HtmlPage
     class Tag < Data.define(:name, :attributes)
       # RDoc escapes every < in a page's text, so outside a comment, a
       # script, and a style sheet, a < starts a tag. Ruby's standard

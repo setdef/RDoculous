@@ -1,5 +1,5 @@
 module RDoculous
-  class HtmlPage
+  module HtmlPage
     # The value of a srcset attribute: the images a browser may choose from.
     class Srcset < Data
       # A width or density descriptor, which no URL has the form of.

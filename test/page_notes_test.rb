@@ -1,0 +1,30 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class PageNotesTest < Minitest::Test
+  def test_notes_the_href_of_each_link_with_its_page
+    notes = RDoculous::PageNotes.new.tap { it.html("doc/guide.html", %(<p><a href="a.html">A</a> <a class="x" href="b.html#c">B</a></p>)) }
+
+    assert_equal [["doc/guide.html", "a.html"], ["doc/guide.html", "b.html#c"]], notes.links.map { [it.page, it.href] }
+  end
+
+  def test_notes_no_link_for_a_tag_without_an_href = assert_empty RDoculous::PageNotes.new.tap { it.html("a.html", %(<a id="x">X</a><img src="x.png"><link href="style.css">)) }.links
+
+  def test_notes_the_id_of_each_tag_and_the_name_of_each_link_as_anchors_of_the_page
+    notes = RDoculous::PageNotes.new.tap { it.html("doc/guide.html", %(<h2 id="install">I</h2><a name="old"></a><input name="query">)) }
+
+    assert_equal({ "doc/guide.html" => Set["install", "old"] }, notes.anchors)
+  end
+
+  def test_notes_the_anchors_a_page_is_given = assert_equal Set["a", "b", "c"], RDoculous::PageNotes.new.tap { it.anchor("a.html", "a", "b"); it.anchor("a.html", "c") }.anchors["a.html"]
+
+  def test_notes_the_anchors_of_each_page_it_is_given
+    notes = RDoculous::PageNotes.new.anchor_all("a.html" => %w[x y], "b.html" => %w[z])
+
+    assert_equal({ "a.html" => Set["x", "y"], "b.html" => Set["z"] }, notes.anchors)
+    assert_equal notes, notes.anchor_all({})
+  end
+
+  def test_returns_the_text_it_reads = assert_equal %(<a href="a.html">A</a>), RDoculous::PageNotes.new.html("a.html", %(<a href="a.html">A</a>))
+end

@@ -14,6 +14,10 @@ module RDoculous
     # The link to +href+ on +page+.
     def initialize: (page: String, href: String) -> void
 
+    # +links+ in the order of their pages' paths, and in the order they were
+    # given within a page.
+    def self.ordered: (Array[Link] links) -> Array[Link]
+
     # Whether the link leads off the site's folder: with a scheme, or from the
     # root of the server.
     def elsewhere?: () -> bool
@@ -39,9 +43,10 @@ module RDoculous
 
     private
 
-    # Whether the link reaches its place on +found+, or else leads to a
-    # file of +pages+.
-    def lands?: (HtmlPage? found, Pages pages) -> bool
+    # Whether the link reaches its place on a page with +anchors+, or, when
+    # +anchors+ is nil because the target is no page, leads to a file of
+    # +pages+.
+    def lands?: (Set[String]? anchors, Pages pages) -> bool
 
     # The link's href, read relative to its page.
     def url: () -> Url

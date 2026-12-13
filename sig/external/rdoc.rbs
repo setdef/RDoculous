@@ -178,6 +178,7 @@ module RDoc
   # What RDoc knows of a project's code and pages.
   class Store
     prepend ::RDoculous::LinkedFiles
+    prepend ::RDoculous::NotedPages
     prepend ::RDoculous::LeftOutFiles
     prepend ::RDoculous::PlacedStore
 
@@ -213,6 +214,60 @@ module RDoc
 
     # The path of its page in the docs, such as Shop/Cart.html.
     def path: () -> String
+
+    # The id of its heading on its page, such as class-shop-cart.
+    def aref: () -> String
+
+    # The id its heading had before RDoc 6, such as class-Shop::Cart.
+    def legacy_aref: () -> String
+
+    # Yields each of its sections, with the constants and the attributes in
+    # it that its page shows, in the order of its page; without a block,
+    # an enumerator of them.
+    def each_section: () { (Section, Array[Constant], Array[Attr]) -> void } -> void
+                    | () -> Enumerator[[Section, Array[Constant], Array[Attr]], void]
+
+    # Its methods in +section+ by their type, class or instance, and then
+    # by their visibility.
+    def methods_by_type: (Section section) -> Hash[String, Hash[Symbol, Array[AnyMethod]]]
+  end
+
+  # A group of the members of a class or module under one title, set by a
+  # :section: directive.
+  class Section
+    # Its title, or nil for the section that holds what no directive titled.
+    def title: () -> String?
+
+    # The id of its heading, such as pricing.
+    def aref: () -> String
+
+    # The id its heading had before RDoc 6, such as 5Buntitled-5D.
+    def legacy_aref: () -> String
+  end
+
+  # A constant of a class or a module.
+  class Constant
+    # The constant's name.
+    def name: () -> String
+  end
+
+  # An attribute of a class or a module.
+  class Attr
+    # The id of the attribute on its class's page, such as attribute-i-items.
+    def aref: () -> String
+  end
+
+  # A method of a class or a module.
+  class AnyMethod
+    # The id of the method on its class's page, such as method-i-add.
+    def aref: () -> String
+
+    # The method's name as an id spells it, such as add.
+    def html_name: () -> String
+
+    # The method's source as RDoc read it, which its page shows when it
+    # has any.
+    def token_stream: () -> Array[untyped]?
   end
   # Methods that RDoc's classes share for the text they render.
   module Text
@@ -324,6 +379,10 @@ module RDoc
       # What the page is rendered for: the file of a page, or the class or
       # module of a comment.
       def context: () -> (TopLevel | ClassModule)
+
+      # Notes the links and anchors in +html+, a page's HTML, as RDoculous's
+      # LinkNotes does. Returns +html+.
+      def note_page: (String html) -> String
     end
   end
 end

@@ -17,6 +17,20 @@ require_relative "rdoculous/source_links"
 require_relative "rdoculous/file_links"
 # RawLinks notes each URL through FileLinks' note.
 require_relative "rdoculous/raw_links"
+# LinkNotes notes, in the store, the links and anchors of each page RDoc
+# writes, for the link check. Where it stands in the order of the prepends
+# doesn't matter: it reads only what the others return.
+require_relative "rdoculous/page_notes"
+require_relative "rdoculous/class_page_anchors"
+require_relative "rdoculous/led_notes"
+require_relative "rdoculous/noted_pages"
+require_relative "rdoculous/link_notes"
+require_relative "rdoculous/anchor_list"
+require_relative "rdoculous/routine_anchors"
+require_relative "rdoculous/member_anchors"
+require_relative "rdoculous/method_anchors"
+require_relative "rdoculous/section_anchors"
+require_relative "rdoculous/class_anchors"
 # RootLinks, prepended last, runs first: every other module reads a URL that
 # leads from the page, as a browser reads it.
 require_relative "rdoculous/root_url"
@@ -140,7 +154,6 @@ require_relative "rdoculous/publication"
 require_relative "rdoculous/reference"
 require_relative "rdoculous/output_folder"
 require_relative "rdoculous/index"
-require_relative "rdoculous/html_page"
 require_relative "rdoculous/html_page/srcset"
 require_relative "rdoculous/html_page/srcset/word"
 require_relative "rdoculous/html_page/tag"

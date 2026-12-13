@@ -44,13 +44,34 @@ class PagesTest < Minitest::Test
     assert_equal "b.html links to c.html#d, which leads nowhere\nindex.html links to a.html, which leads nowhere", error.message
   end
 
-  private def pages = RDoculous::Pages.new(@site)
+  # What a build notes of each page it writes, which the test notes from the page's HTML.
+  def test_keeps_the_links_of_a_page_in_the_order_the_build_noted_them = write("index.html" => %(<a href="z.html">Z</a><a href="a.html">A</a>)) do
+    assert_equal ["index.html links to z.html, which leads nowhere", "index.html links to a.html, which leads nowhere"], pages.broken_links
+  end
+
+  def test_finds_a_link_to_a_heading_on_a_page_of_another_run = write("v1/index.html" => %(<a href="../v2/guide.html#start">Guide</a>), "v2/guide.html" => "") do
+    assert_equal ["v1/index.html links to ../v2/guide.html#start, which leads nowhere"], pages.broken_links
+
+    @notes.anchor("v2/guide.html", "start")
+
+    assert_empty pages.broken_links
+  end
+
+  def test_reads_the_links_of_every_run = write("a.html" => %(<a href="missing.html">M</a>), "b.html" => "") do
+    other = RDoculous::PageNotes.new.tap { it.html("b.html", %(<a href="gone.html">G</a>)) }
+
+    assert_equal ["a.html links to missing.html, which leads nowhere", "b.html links to gone.html, which leads nowhere"], RDoculous::Pages.new(@site, [@notes, other]).broken_links
+  end
+
+  private def pages = RDoculous::Pages.new(@site, [@notes])
 
   private def write(files)
+    @notes = RDoculous::PageNotes.new
     files.each do |path, text|
       file = File.join(@site, path)
       FileUtils.mkdir_p(File.dirname(file))
       File.write(file, text)
+      @notes.html(path, text) if path.end_with?(".html")
     end
     yield if block_given?
   end

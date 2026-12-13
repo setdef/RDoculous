@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class HtmlPage
+  module HtmlPage
     class Srcset
       class Word < Data.define(:text)
         def url? = !DESCRIPTOR.match?(text)

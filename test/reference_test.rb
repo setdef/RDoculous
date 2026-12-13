@@ -2,6 +2,7 @@
 
 require "stringio"
 require_relative "test_helper"
+require_relative "support/cart_source"
 
 class ReferenceTest < Minitest::Test
   # A version whose docs are built from +files+, and which holds +others+
@@ -153,9 +154,9 @@ class ReferenceTest < Minitest::Test
   }.freeze
 
   def test_leads_every_link_between_the_docs_and_the_examples_to_a_page_or_file_that_exists = in_folder do |site, _folder|
-    write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
+    notes = write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
 
-    assert_empty RDoculous::Pages.new(site).broken_links
+    assert_empty RDoculous::Pages.new(site, notes).broken_links
   end
 
   def test_leads_a_link_from_an_example_to_a_source_file_to_its_class_s_page_in_the_docs = in_folder do |site, folder|
@@ -191,6 +192,40 @@ class ReferenceTest < Minitest::Test
     RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version:, err:).write(site)
 
     assert_match(%r{\Ardoculous: v1\.2\.3: leaving out sig/shop\.rbs}, err.string)
+  end
+
+  def test_notes_the_links_and_anchors_of_the_docs_pages_under_the_version_s_folder = in_folder do |site, _folder|
+    docs, = write({ "README.md" => "# Shop\n\nRead [the guide](doc/guide.md#start).\n", "doc/guide.md" => "# Guide\n\n## Start\n" }, site)
+
+    assert_includes docs.links.map { [it.page, it.href] }, ["v1.2/index.html", "doc/guide_md.html#user-content-start"]
+    assert_includes docs.anchors.fetch("v1.2/doc/guide_md.html"), "user-content-start"
+  end
+
+  def test_notes_the_pages_of_the_viewer_under_the_examples_folder_of_the_version = in_folder do |site, _folder|
+    _docs, viewer = write({ "README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\nSee [the shop](../../README.md).\n" }, site)
+
+    assert_includes viewer.links.map { [it.page, it.href] }, ["v1.2/examples/cart/README_md.html", "../../README_md.html"]
+  end
+
+  # The ids that Aliki's header, sidebar, icons, and table of contents give a page.
+  TEMPLATE_IDS = <<~IDS.split.freeze
+    toc-nav table-of-contents classindex-section fileindex-section parent-class-section includes-section extends-section sections-section home-section
+    sidebar-navigation sidebar-navigation-toggle
+    theme-toggle search-results search-field search-surface search-toggle
+    icon-list icon-extends icon-includes icon-ancestors icon-instance-methods icon-class-methods icon-layers icon-file icon-chevron
+  IDS
+
+  def test_notes_every_id_of_a_class_page_but_the_templates_own = in_folder do |site, folder|
+    docs, = write({ "lib/shop/cart.rb" => CartSource::RUBY }, site)
+    page = RDoculous::HtmlPage::Tag.all(File.read(File.join(folder, "Shop/Cart.html"))).flat_map(&:anchors)
+
+    assert_equal docs.anchors.fetch("v1.2/Shop/Cart.html").sort, (page - TEMPLATE_IDS).sort
+  end
+
+  def test_notes_the_headings_in_a_class_s_comment_with_its_ids = in_folder do |site, _folder|
+    docs, = write({ "lib/shop.rb" => "# The shop.\n#\n# = Prices\nmodule Shop\nend\n" }, site)
+
+    assert_includes docs.anchors.fetch("v1.2/Shop.html"), "module-shop-prices"
   end
 
   private def write(files, site, others: {}, style_sheets: [], main_page: nil)

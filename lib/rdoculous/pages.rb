@@ -2,9 +2,11 @@
 
 module RDoculous
   class Pages
-    def initialize(folder)
+    def initialize(folder, notes)
       @folder = folder
-      @pages = Dir.glob("**/*.html", base: folder).to_h { [it, HtmlPage.read(folder, it)] }
+      @pages = Dir.glob("**/*.html", base: folder).to_set
+      @links = notes.flat_map(&:links)
+      @anchors = notes.map(&:anchors).reduce({}, :merge)
     end
 
     def check_links
@@ -12,12 +14,12 @@ module RDoculous
       raise Error, broken.join("\n") unless broken.empty?
     end
 
-    def broken_links = links.reject { it.leads_within?(self) }.map(&:to_s)
+    def broken_links = Link.ordered(@links).reject { it.leads_within?(self) }.map(&:to_s)
 
-    def at(path) = @pages[path] || @pages[File.join(path, "index.html")]
+    def anchors_at(path) = anchors_of(path) || anchors_of(File.join(path, "index.html"))
 
     def file?(path) = !Url::OUTSIDE.match?(path) && File.file?(File.join(@folder, path))
 
-    private def links = @pages.values.flat_map(&:links)
+    private def anchors_of(path) = (@anchors.fetch(path) { Set.new } if @pages.include?(path))
   end
 end

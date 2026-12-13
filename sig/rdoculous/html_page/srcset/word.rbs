@@ -1,5 +1,5 @@
 module RDoculous
-  class HtmlPage
+  module HtmlPage
     class Srcset
       # A word of a srcset's value: the URL of an image, which may end with
       # the comma that separates it from the next image, or a descriptor.

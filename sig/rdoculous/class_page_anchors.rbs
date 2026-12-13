@@ -1,0 +1,24 @@
+module RDoculous
+  # The ids of the page of each class and module in a run of RDoc's store, as
+  # ClassAnchors lists them.
+  class ClassPageAnchors < Data
+    # What RDoc found in the version's files.
+    attr_reader store: RDoc::Store
+
+    # The ids of the class pages of +store+.
+    def self.new: (RDoc::Store store) -> instance
+                | (store: RDoc::Store) -> instance
+
+    # The ids of the class pages of +store+.
+    def initialize: (RDoc::Store store) -> void
+                  | (store: RDoc::Store) -> void
+
+    # The ids of each page, by its path in the docs.
+    def to_h: () -> Hash[String, Array[String]]
+
+    private
+
+    # The classes and modules with a page.
+    def classes: () -> Array[RDoc::ClassModule]
+  end
+end

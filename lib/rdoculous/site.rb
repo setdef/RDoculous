@@ -17,16 +17,16 @@ module RDoculous
 
     private def write(folder, sheets)
       look = look_with(sheets)
-      write_versions(folder, look)
+      notes = write_versions(folder, look)
       Index.of(look).write(folder)
-      check(folder)
+      check(folder, notes)
     end
 
     private def look_with(sheets) = Theme::Look.new(name: @project.name, switcher: Switcher.of(@project), style_sheets: @project.style_sheets(sheets), examples: @project.examples, sidebar: @project.sidebar)
 
-    private def check(folder) = (Pages.new(folder).check_links if @project.check_links?)
+    private def check(folder, notes) = (Pages.new(folder, notes).check_links if @project.check_links?)
 
-    private def write_versions(folder, look) = look.versions.each { write_version(folder, it, look) }
+    private def write_versions(folder, look) = look.versions.flat_map { write_version(folder, it, look) }
 
     private def write_version(folder, version, look)
       @err.puts "rdoculous: building #{version.label}"

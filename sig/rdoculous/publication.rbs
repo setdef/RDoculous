@@ -1,7 +1,8 @@
 module RDoculous
   # What a run of RDoc over a part of a version adds to the site once its
   # pages are written: the files of the version that its pages show or link
-  # to, and a line for each file it left out.
+  # to, and a line for each file it left out. It also says what the run's
+  # pages say about links, with the ids of the class pages.
   class Publication < Data
     # The version.
     attr_reader version: _Version
@@ -18,10 +19,17 @@ module RDoculous
     def initialize: (version: _Version, err: IO) -> void
 
     # Says what +store+, a run's, left out, then copies the files its pages
-    # show or link to into the version's folder in +site+.
-    def publish: (RDoc::Store store, String site) -> Array[String]
+    # show or link to into the version's folder in +site+. Returns what the
+    # run's pages say about links, with each page's path led by the version's
+    # folder.
+    def publish: (RDoc::Store store, String site) -> LedNotes
 
     private
+
+    # What the pages of +store+ say about links and anchors, with the ids of
+    # each class page added, and each page's path led by the version's
+    # folder.
+    def notes: (RDoc::Store store) -> LedNotes
 
     # Copies each file that the pages in +store+ show or link to from the
     # version into the version's folder in +site+, at its path in the

@@ -1,0 +1,34 @@
+module RDoculous
+  # The ids that a class's page has for the constants and the attributes of
+  # one of its sections: a heading for each group, and each member's.
+  class MemberAnchors < Data
+    # The id of the section's heading, such as pricing.
+    attr_reader aref: String
+
+    # The constants in the section that the page shows.
+    attr_reader constants: Array[RDoc::Constant]
+
+    # The attributes in the section that the page shows.
+    attr_reader attributes: Array[RDoc::Attr]
+
+    # The ids of +constants+ and +attributes+ of the section whose heading's id
+    # is +aref+.
+    def self.new: (aref: String, constants: Array[RDoc::Constant], attributes: Array[RDoc::Attr]) -> instance
+
+    # The ids of +constants+ and +attributes+ of the section whose heading's id
+    # is +aref+.
+    def initialize: (aref: String, constants: Array[RDoc::Constant], attributes: Array[RDoc::Attr]) -> void
+
+    # Each id, in the order of the page.
+    def to_a: () -> Array[String]
+
+    private
+
+    # The ids of the group of constants and the group of attributes.
+    def lists: () -> Array[AnchorList]
+
+    # The ids of the constants and of the attributes, by the name of what they
+    # are in the heading of their group.
+    def members: () -> Hash[String, Array[String]]
+  end
+end
