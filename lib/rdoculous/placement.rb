@@ -1,14 +1,24 @@
 # frozen_string_literal: true
 
 module RDoculous
+  module Unplaced
+    def self.folders = []
+
+    def self.class_pages = nil
+
+    def self.examples? = false
+  end
+
   module Placement
     def place(part) = @part = part
 
-    def in_version(path) = File.join(*@part&.folders.to_a, path)
+    def in_version(path) = File.join(*part.folders, path)
 
-    def class_pages = @part&.class_pages
+    def class_pages = part.class_pages
 
-    def examples? = @part&.examples? || false
+    def examples? = part.examples?
+
+    private def part = @part || Unplaced
   end
 
   module PlacedStore
