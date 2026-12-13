@@ -1,8 +1,8 @@
 module RDoculous
   # The viewer of a version's examples: a page of each of the version's
   # example files, in the examples folder of the version's docs, with a
-  # sidebar of its own, a search that finds nothing, since the viewer holds
-  # none of the reference, and a link back to the docs.
+  # sidebar of its own, a search that finds nothing, since the reference
+  # isn't in the viewer, and a link back to the docs.
   class ExampleViewer < Data
     include Part
 

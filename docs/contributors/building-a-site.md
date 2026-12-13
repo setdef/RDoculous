@@ -229,5 +229,5 @@ A link off the site is skipped, so the check never makes a network request. The 
 - The sidebar orders pages by their files' paths, not their titles.
 - It draws no diagram that asks for Mermaid's ELK layout, and no diagram on a site opened from files.
 - A listing colors only Ruby.
-- The search is Aliki's, which finds only a run's classes, modules, constants, and methods: a reader finds the guides, the examples, and a section's source files in the sidebar. So the viewer's search finds nothing, since its store holds none of the reference.
+- The search is Aliki's, which finds only a run's classes, modules, constants, and methods: a reader finds the guides, the examples, and a section's source files in the sidebar. So the viewer's search finds nothing, since its store has none of the reference.
 - The viewer gives a page only to the Ruby and Markdown files of `examples/`, and a class's name in an example's comment isn't a link, since the viewer's store doesn't have the reference.

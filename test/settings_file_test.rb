@@ -30,6 +30,8 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_the_patterns_of_every_hide_setting = assert_equal %w[AGENTS.md docs/archived/**], settings(%(hide "AGENTS.md"\nhide "docs/archived/**"\n)).sidebar.hidden.map(&:text)
 
+  def test_hides_the_patterns_of_a_hide_setting_with_searchable_true_too = assert_equal %w[docs/faq.md], settings(%(hide "docs/faq.md" searchable=#true\n)).sidebar.hidden.map(&:text)
+
   def test_reads_each_section_in_order = assert_equal(
     [RDoculous::Section.new(title: "For Contributors", pattern: RDoculous::PathPattern.new(text: "docs/contributors/**")), RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "docs/tutorials/**")), RDoculous::CatchAllSection.new(title: "Learn More")],
     settings(%(section "For Contributors" path="docs/contributors/**"\nsection path="docs/tutorials/**"\nsection "Learn More"\n)).sidebar.sections.all
