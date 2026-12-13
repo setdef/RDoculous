@@ -167,6 +167,8 @@ class ThemeTest < Minitest::Test
 
   def test_colors_the_scopes_of_a_highlighted_block_with_aliki_s_colors = assert_match(/main \.hl-string\s*\{\s*color:\s*var\(--code-green\)/, read("rdoculous.css"))
 
+  def test_keeps_a_comment_s_color_on_the_punctuation_inside_it = assert_match(/main \.hl-comment \.hl-punctuation\s*\{\s*color:\s*inherit/, read("rdoculous.css"))
+
   # rdoculous.css repeats Aliki's header height for the phone layout, which
   # adds a row under it, so a move of Aliki's height has to reach the repeat.
   def test_repeats_aliki_s_header_height_in_the_phone_layout
