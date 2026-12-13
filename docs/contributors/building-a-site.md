@@ -146,7 +146,7 @@ A project's examples are for trying the library before choosing it, so they sit 
 
 - **The viewer's root is `examples/`,** so each example's page lands where a project's Markdown link to it leads, and every module that reads a URL learns that root from RDoc's options, which exist before RDoc parses a file.
 - **The docs render first.** RDoc refuses to write into a folder that exists without its `created.rid`, and the viewer's links to source files need the docs' class pages.
-- **A Ruby example gets RDoculous's parser,** chosen by the part that the run renders, because RDoc's Ruby parser would add the example's classes to the reference. Only the viewer's run reads the example files, and no path says so: RDoc's documented way to add a parser matches the file's absolute path in the temporary folder, where `lib/shop/examples/cart.rb` looks like `examples/cart.rb`, and registers the pattern for every run.
+- **A Ruby example gets RDoculous's parser,** chosen by the file's path in the version, which the run's placement gives, because RDoc's Ruby parser would add the example's classes to the reference. RDoc's documented way to add a parser matches the file's absolute path in the temporary folder, where `lib/shop/examples/cart.rb` looks like `examples/cart.rb`, and registers the pattern for every run.
 - **Signatures in `sig/examples/` aren't sources,** so RDoc never parses them. A parser that gave them no classes would still warn of each one RBS can't read.
 - **The search finds examples by path and guides by title,** since Aliki's index lists only classes, modules, constants, and methods. An example's path contains the folder names a reader searches for, and a guide's first heading says more than its file name.
 
