@@ -33,9 +33,6 @@ module RDoculous
     # sidebar after the pages, which it lists in +sections+.
     def initialize: (version: _Version, files: Hash[String, String], navigation: ExamplesSection?, sections: Sections) -> void
 
-    # The version's label, such as v1.2.3.
-    def label: () -> String
-
     # Which of the files is the main page, as the version names it.
     def main_page: () -> MainPage
 

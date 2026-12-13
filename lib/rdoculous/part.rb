@@ -2,6 +2,8 @@
 
 module RDoculous
   module Part
+    def label = version.label
+
     def stage(folder) = Stage.new(folder:, files:, main_page:)
 
     def title(name) = [name, label, *subtitle].join(" ")

@@ -6,8 +6,6 @@ module RDoculous
 
     def self.of(version, files, look) = new(version:, files: Examples.outside(files), navigation: look.examples_section(files), sections: look.sidebar.sections)
 
-    def label = version.label
-
     def main_page = version.main_page
 
     def subtitle = nil

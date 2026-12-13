@@ -36,9 +36,6 @@ module RDoculous
     # a page of +class_pages+.
     def initialize: (version: _Version, files: Hash[String, String], class_pages: ClassPages) -> void
 
-    # The version's label, such as v1.2.3.
-    def label: () -> String
-
     # What the title adds after the version's label: examples.
     def subtitle: () -> String
 

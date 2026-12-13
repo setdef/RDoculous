@@ -10,8 +10,6 @@ module RDoculous
 
     def self.inside(files) = files.select { |path, _| Examples.include?(path) }.transform_keys { it.delete_prefix("#{FOLDER}/") }
 
-    def label = version.label
-
     def subtitle = FOLDER
 
     def folders = [FOLDER]

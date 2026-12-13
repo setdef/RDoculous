@@ -2,8 +2,8 @@ module RDoculous
   # What a part must have for Part to stage its files, title its pages, and
   # place its run.
   interface _Staged
-    # The version's label, such as v1.2.3.
-    def label: () -> String
+    # The version the part is of.
+    def version: () -> _Version
 
     # What the part's title adds after the version's label, if anything.
     def subtitle: () -> String?
@@ -96,6 +96,9 @@ module RDoculous
 
   # What every part of a version does alike.
   module Part : _Staged
+    # The version's label, such as v1.2.3.
+    def label: () -> String
+
     # The copy of the part's files in +folder+, a temporary folder, for RDoc
     # to read.
     def stage: (String folder) -> Stage
