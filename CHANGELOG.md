@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `exclude` setting leaves files out of the site. It takes one or more patterns of paths from the repository's root, such as `exclude "AGENTS.md" "docs/drafts/**"`, and RDoculous doesn't build a page of a file that a pattern covers or copy such a file into the site, even when a page links to it. A pattern matches as Ruby's `File.fnmatch?` matches with `File::FNM_PATHNAME` and `File::FNM_EXTGLOB`, and covers a file when it matches the file's path or the path of a folder the file is in, so `docs/drafts` and `docs/drafts/**` both cover every file below `docs/drafts/`.
 - A fenced code block of Ruby in a Markdown file, such as ` ```ruby `, shows highlighted on its page, in the colors RDoc gives Ruby in a comment.
 
+### Fixed
+
+- A `style-sheet` file comes from the commit that `HEAD` points to, as the other files of trunk do, so an edit of it that you haven't committed no longer reaches the site. The file must be a plain file in that commit.
+
 ## [0.3.0] - 2026-12-13
 
 ### Changed

@@ -37,8 +37,8 @@ module RDoculous
     # none.
     def self.examples: (Ferro::Kdl::KdlDocument document) -> ExampleSettings
 
-    # Whether +document+ opts in to failing a build on a link that leads
-    # nowhere: false when it doesn't say.
+    # Whether +document+ has check-links as true, so that a build fails on a
+    # link that leads nowhere: false when it has no check-links.
     def self.check_links: (Ferro::Kdl::KdlDocument document) -> bool
 
     # The text of the setting +name+ in +document+, or nil when it gives none.
