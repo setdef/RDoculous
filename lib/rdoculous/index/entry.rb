@@ -2,11 +2,10 @@
 
 module RDoculous
   class Index
-    class Entry < Data.define(:name, :href, :folder, :latest)
-      def self.of(version, latest:)
-        link = Switcher::Link.to(version, latest:, current: nil)
-        new(name: link.label, href: link.path, folder: link.folder, latest: link.latest)
-      end
+    class Entry < Data.define(:name, :href, :folder, :latest, :semver, :gem_version)
+      def self.of(version, latest:) = at(Switcher::Link.to(version, latest:, current: nil), version)
+
+      def self.at(link, version) = new(name: link.label, href: link.path, folder: link.folder, latest: link.latest, semver: version.semver, gem_version: version.gem_version)
     end
   end
 end

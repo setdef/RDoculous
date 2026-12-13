@@ -2,26 +2,24 @@ module RDoculous
   # The site's index page, at its root: a list of every version, with the
   # latest version marked, each linking to the main page of its docs.
   class Index
-    # The page's template.
-    TEMPLATE: ERB
-
     # The path of Aliki's style sheet in each version's folder.
     ALIKI_STYLE_SHEET: String
 
     @name: String
     @switcher: Switcher
     @style_sheets: Array[String]
+    @template: IndexTemplate
 
-    # The index page of the site whose pages have +look+: it lists the
-    # versions that the look's switcher does and links the look's style
-    # sheets.
-    def self.of: (Theme::Look look) -> Index
+    # The index page of the site whose pages have +look+, which +template+
+    # renders: it lists the versions that the look's switcher does and links
+    # the look's style sheets.
+    def self.of: (Theme::Look look, IndexTemplate template) -> Index
 
     # The index page of the site of the project named +name+, which lists
     # the versions that +switcher+ does and links the style sheets that a
     # page of +switcher+'s latest version links: Aliki's, RDoculous', and the
-    # files at +style_sheets+, in that order.
-    def initialize: (name: String, switcher: Switcher, style_sheets: Array[String]) -> void
+    # files at +style_sheets+, in that order, and which +template+ renders.
+    def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], template: IndexTemplate) -> void
 
     # Writes the page into the folder +site+, as index.html.
     def write: (String site) -> void

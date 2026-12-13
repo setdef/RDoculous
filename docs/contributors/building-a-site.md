@@ -178,7 +178,14 @@ The switcher and the front page leave `latest/` out, since it would repeat the l
 
 ## The front page
 
-The front page is HTML that RDoculous writes, outside RDoc's templates. It links the style sheets of the latest version's pages, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which browsers lay out as a block by the rules in `rdoculous.css`. A project's style sheet can rely on that class.
+The front page is HTML that RDoculous writes, outside RDoc's templates. It links the style sheets of the latest version's pages, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which browsers lay out as a block by the rules in `rdoculous.css`. A project's style sheet can rely on that class on a front page that RDoculous's own template renders.
+
+A project whose docs sit inside its website gives the front page that website's header and footer with the `version-index` setting, the path of an ERB template. With a style sheet, a project can restyle the page but can't add markup, such as the website's navigation.
+
+- **The template is read from the commit that `HEAD` points to,** as a style sheet is, and never from a release. The front page lists every version, so it has one template, and trunk's has the website's current header.
+- **The template's Ruby runs in RDoculous's process,** with RDoculous's Ruby and gems. RDoculous loads no other file of the project and installs none of its bundle, so the template is the one file of a project whose Ruby runs, and the maintainers commit it, as they commit their settings.
+- **The template has the locals that RDoculous's own template has,** `name`, `versions`, and `style_sheets`, so `lib/rdoculous/index.html.erb` is an example template. Each version also has its `semver` and `gem_version`, since a tag such as `v1.0.0-beta.1` is one version to SemVer and another, `1.0.0.pre.beta.1`, to RubyGems, and a website may show either.
+- **An error in the template stops the build** with the template's path and line, as a fault in the settings file does, so a broken front page never reaches the output folder.
 
 ## The output folder is replaced whole
 
@@ -190,7 +197,7 @@ A project's settings come from the checkout, before any version builds, so a wro
 
 `rdoculous.schema.kdl` is the one description of the settings file, and RDoculous checks the file against it at run time, so what a release publishes as its schema is what it enforces. Neither ferro-kdl nor kdl-rb reads KDL Schema, and none of the implementations that kdl-org/kdl's README lists is a Ruby one that does (checked 2026-12-12), so `Schema` reads the rules RDoculous's settings need, and fails loudly at load on any other. A test fails when the schema file uses a rule `Schema` doesn't read.
 
-- **A style sheet is checked against the commit that HEAD points to,** by the rules trunk reads every file by, which keeps the path inside the project, and each build writes it into a temporary folder from that commit, so a change that isn't committed never reaches the site. KDL Schema describes a file's shape, not the project it's read in, so this check sits outside the schema.
+- **A style sheet and the front page's template are checked against the commit that HEAD points to,** by the rules trunk reads every file by, which keeps the path inside the project, and each build reads it from that commit, so a change that isn't committed never reaches the site. KDL Schema describes a file's shape, not the project it's read in, so this check sits outside the schema.
 - **A main page is read from each version,** because each version takes its main page from its files, and a version without the file keeps its README. So a misspelled path builds every version with its README, silently.
 - **A pattern of paths covers a file as a `.gitignore` pattern does,** by the file's path or the path of any folder it is in. `File.fnmatch?` lets a trailing `**` match one level only (checked 2026-12-12 on Ruby 4.1.0-preview2, `docs/**` matches `docs/a.md` and not `docs/a/b.md`), so matching the path alone would keep files two or more folders down in the site.
 - **`exclude` leaves a file out of the copies too,** not only out of the pages, so a page that links to an excluded image doesn't publish it.

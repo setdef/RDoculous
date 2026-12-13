@@ -1,0 +1,31 @@
+module RDoculous
+  # The ERB template of the site's front page, which renders it from the
+  # project's name, its versions, and the style sheets of the latest
+  # version's pages.
+  class IndexTemplate < Data
+    # RDoculous' own template, which lists each version, linked to its docs.
+    DEFAULT: IndexTemplate
+
+    # The template whose text is +text+, a file of the project at +path+.
+    def self.of: (String path, String text) -> IndexTemplate
+
+    # The path of the project's template, or nil for RDoculous' own.
+    attr_reader path: String?
+
+    # The compiled template.
+    attr_reader erb: ERB
+
+    # The template at +path+ that +erb+ compiled.
+    def self.new: (String? path, ERB erb) -> instance
+                | (path: String?, erb: ERB) -> instance
+
+    # The template at +path+ that +erb+ compiled.
+    def initialize: (String? path, ERB erb) -> void
+                  | (path: String?, erb: ERB) -> void
+
+    # The page that the template renders with +locals+ as its local
+    # variables. Raises Error, which gives the template's path and line,
+    # when the template raises any error or isn't Ruby that parses.
+    def render: (Hash[Symbol, untyped] locals) -> String
+  end
+end

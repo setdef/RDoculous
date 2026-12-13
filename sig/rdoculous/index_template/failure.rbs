@@ -1,0 +1,41 @@
+module RDoculous
+  class IndexTemplate
+    # An error that a project's template of the front page raised, as a
+    # build reports it.
+    class Failure < Data
+      # The path of the template, or nil for RDoculous' own.
+      attr_reader path: String?
+
+      # The error the template raised.
+      attr_reader error: Exception
+
+      # The failure of the template at +path+, which raised +error+.
+      def self.new: (String? path, Exception error) -> instance
+                  | (path: String?, error: Exception) -> instance
+
+      # The failure of the template at +path+, which raised +error+.
+      def initialize: (String? path, Exception error) -> void
+                    | (path: String?, error: Exception) -> void
+
+      # The error's message, after the template's path and the line of the
+      # template that raised it, such as docs/.front-page.html.erb:2, when a
+      # line of the template raised it.
+      def message: () -> String
+
+      private
+
+      # The template's path and the innermost line of it that the error
+      # passed through, and a colon, or nil when the error passed through
+      # none.
+      def place: () -> String?
+
+      # The innermost frame of the error's backtrace that is a line of the
+      # template, or nil.
+      def frame: () -> Thread::Backtrace::Location?
+
+      # Each frame of the error's backtrace, innermost first, or none when
+      # nothing raised the error.
+      def frames: () -> Array[Thread::Backtrace::Location]
+    end
+  end
+end

@@ -22,7 +22,7 @@ module RDoculous
       check(folder, notes)
     end
 
-    private def beside_versions(look) = [LatestFolder.new(@project.latest), Index.of(look), Libraries.new]
+    private def beside_versions(look) = [LatestFolder.new(@project.latest), Index.of(look, @project.version_index), Libraries.new]
 
     private def check(folder, notes) = (Pages.new(folder, notes).check_links if @project.check_links?)
 

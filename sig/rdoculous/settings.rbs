@@ -16,6 +16,10 @@ module RDoculous
     # give one.
     attr_reader style_sheet: String?
 
+    # The path, relative to the project's root, of the ERB template of the
+    # site's front page, or nil when the settings don't give one.
+    attr_reader version_index: String?
+
     # The path, relative to the project's root, of the file that each version
     # takes as its main page when it has one, or nil when the settings don't
     # give one.
@@ -36,13 +40,13 @@ module RDoculous
     # default.
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
-    # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
-    # +examples+, +excluded+, and +sidebar+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> instance
+    # The settings with +name+, +check_links+, +style_sheet+,
+    # +version_index+, +main_page+, +examples+, +excluded+, and +sidebar+.
+    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> instance
 
-    # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
-    # +examples+, +excluded+, and +sidebar+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> void
+    # The settings with +name+, +check_links+, +style_sheet+,
+    # +version_index+, +main_page+, +examples+, +excluded+, and +sidebar+.
+    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool

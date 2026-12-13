@@ -4,13 +4,15 @@ module RDoculous
   class SettingsDocument
     def initialize(document) = @document = document
 
-    def settings = Settings.new(name:, check_links:, style_sheet:, main_page:, examples:, excluded:, sidebar:)
+    def settings = Settings.new(name:, check_links:, style_sheet:, version_index:, main_page:, examples:, excluded:, sidebar:)
 
     def name = string("name")
 
     def check_links = @document.get_arg("check-links")&.as_bool || false
 
     def style_sheet = string("style-sheet")
+
+    def version_index = string("version-index")
 
     def main_page = string("main-page")
 

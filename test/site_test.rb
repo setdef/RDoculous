@@ -130,6 +130,8 @@ class SiteTest < Minitest::Test
 
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT
+    def semver = nil
+    def gem_version = nil
     def copies(paths) = files.slice(*paths)
   end
 
@@ -139,6 +141,7 @@ class SiteTest < Minitest::Test
     def style_sheets(_folder) = []
     def examples = RDoculous::ExampleSettings::DEFAULT
     def sidebar = RDoculous::Sidebar::DEFAULT
+    def version_index = RDoculous::IndexTemplate::DEFAULT
   end
 
   # A version that notes what the output folder's parent holds while the
@@ -147,6 +150,8 @@ class SiteTest < Minitest::Test
     def label = "trunk"
     def folder = "trunk"
     def main_page = RDoculous::MainPage::DEFAULT
+    def semver = nil
+    def gem_version = nil
     def files = {}.tap { seen.concat(Dir.children(parent)) }
     def copies(_paths) = {}
   end
@@ -213,6 +218,22 @@ class SiteTest < Minitest::Test
       assert_match(/rdoculous\.css.*custom\.css/m, File.read(File.join(public, folder, "index.html")))
     end
     assert_equal %w[v1.0/css/rdoc.css v1.0/rdoculous.css v1.0/custom.css], stylesheets(File.read(File.join(public, "index.html")))
+  ensure
+    repository&.delete
+  end
+
+  def test_renders_the_committed_template_of_the_version_index_setting_as_its_index = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v1.0.0")
+    template = "<%= name %> <%= style_sheets.join(' ') %>\n<%- versions.each do |version| -%>\n<%= [version.name, version.href, version.folder, version.latest, version.semver, version.gem_version].inspect %>\n<%- end -%>\n"
+    repository.write(".config/rdoculous/config.kdl" => %(name "The Shop"\nversion-index "docs/.front-page.html.erb"\n), "docs/.front-page.html.erb" => template).commit
+    File.write(File.join(repository.root, "docs/.front-page.html.erb"), "Uncommitted\n")
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+
+    assert_equal <<~HTML, File.read(File.join(public, "index.html"))
+      The Shop v1.0/css/rdoc.css v1.0/rdoculous.css
+      ["trunk", "trunk/index.html", "trunk", false, nil, nil]
+      ["v1.0.0", "v1.0/index.html", "v1.0", true, "1.0.0", "1.0.0"]
+    HTML
   ensure
     repository&.delete
   end

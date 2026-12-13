@@ -13,6 +13,8 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_defaults_add_no_style_sheet = assert_nil RDoculous::Settings::DEFAULT.style_sheet
 
+  def test_s_defaults_give_no_version_index = assert_nil RDoculous::Settings::DEFAULT.version_index
+
   def test_s_defaults_name_no_main_page = assert_nil RDoculous::Settings::DEFAULT.main_page
 
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
@@ -111,6 +113,19 @@ class SettingsFileTest < Minitest::Test
   def test_s_project_gives_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.main_page }
 
   def test_s_project_names_no_main_page_without_a_setting = in_repository(nil) { assert_equal RDoculous::MainPage::DEFAULT, it.main_page }
+
+  def test_stops_with_the_line_of_a_version_index_that_no_file_of_the_project_is = assert_equal(
+    ".config/rdoculous/config.kdl:2: version-index takes the path of a plain file in the commit that HEAD points to, and docs/missing.html.erb isn't one",
+    stopped(%(name "Shop"\nversion-index "docs/missing.html.erb"\n))
+  )
+
+  def test_s_project_renders_the_committed_template_of_its_version_index = in_repository(%(version-index "docs/index.html.erb"\n), files: { "docs/index.html.erb" => "<%= name %> docs\n" }) do |project|
+    File.write(File.join(project.root, "docs/index.html.erb"), "Uncommitted\n")
+
+    assert_equal "Shop docs\n", project.version_index.render(name: "Shop", versions: [], style_sheets: [])
+  end
+
+  def test_s_project_renders_rdoculous_s_template_without_a_version_index = in_repository(nil) { assert_equal RDoculous::IndexTemplate::DEFAULT, it.version_index }
 
   def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style_sheets(@root) }
 

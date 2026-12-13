@@ -17,21 +17,35 @@ module RDoculous
       # whose docs latest/ holds.
       attr_reader latest: bool
 
+      # The release's version as SemVer 2.0.0 writes it, such as 1.2.3, or nil
+      # for trunk and for a release whose tag isn't a SemVer version after its
+      # v.
+      attr_reader semver: String?
+
+      # The release's version as RubyGems writes it, such as 1.2.3, or nil for
+      # trunk.
+      attr_reader gem_version: String?
+
       # The entry of +version+, which is the latest version when it has the
       # folder of +latest+.
       def self.of: (_Version version, latest: _Version) -> Entry
 
-      # The entry of the version labeled +name+, whose docs are in +folder+
-      # and whose main page is at +href+, which is the latest version when
-      # +latest+.
-      def self.new: (String name, String href, String folder, bool latest) -> instance
-                  | (name: String, href: String, folder: String, latest: bool) -> instance
+      # The entry of +version+, whose link in the version switcher is +link+.
+      def self.at: (Switcher::Link link, _Version version) -> Entry
 
       # The entry of the version labeled +name+, whose docs are in +folder+
       # and whose main page is at +href+, which is the latest version when
-      # +latest+.
-      def initialize: (String name, String href, String folder, bool latest) -> void
-                    | (name: String, href: String, folder: String, latest: bool) -> void
+      # +latest+, and whose version SemVer writes as +semver+ and RubyGems as
+      # +gem_version+.
+      def self.new: (String name, String href, String folder, bool latest, String? semver, String? gem_version) -> instance
+                  | (name: String, href: String, folder: String, latest: bool, semver: String?, gem_version: String?) -> instance
+
+      # The entry of the version labeled +name+, whose docs are in +folder+
+      # and whose main page is at +href+, which is the latest version when
+      # +latest+, and whose version SemVer writes as +semver+ and RubyGems as
+      # +gem_version+.
+      def initialize: (String name, String href, String folder, bool latest, String? semver, String? gem_version) -> void
+                    | (name: String, href: String, folder: String, latest: bool, semver: String?, gem_version: String?) -> void
     end
   end
 end

@@ -27,6 +27,8 @@ module RDoculous
 
     def style_sheets(folder) = Copy.new(folder).write(committed(@settings.style_sheet))
 
+    def version_index = committed(@settings.version_index).first&.then { |path, text| IndexTemplate.of(path, text) } || IndexTemplate::DEFAULT
+
     def versions = [trunk, *releases]
 
     def latest = releases.first || trunk

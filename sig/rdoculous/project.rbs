@@ -21,6 +21,13 @@ module RDoculous
     # settings don't exclude, by its path. A path of no such file is left
     # out.
     def copies: (Array[String] paths) -> Hash[String, String]
+
+    # The release's version as SemVer 2.0.0 writes it, or nil for trunk and
+    # for a release whose tag isn't a SemVer version after its v.
+    def semver: () -> String?
+
+    # The release's version as RubyGems writes it, or nil for trunk.
+    def gem_version: () -> String?
   end
 
   # A Ruby project in a git repository, whose docs the site holds.
@@ -66,6 +73,11 @@ module RDoculous
     # path from the root of the repository, and gives the full path of each.
     # None when the settings give none.
     def style_sheets: (String folder) -> Array[String]
+
+    # The template of the site's front page: the ERB file that the
+    # project's settings give, as the commit that HEAD points to holds it, or
+    # else RDoculous' own list of the versions.
+    def version_index: () -> IndexTemplate
 
     # Trunk, then each release, newest first.
     def versions: () -> Array[_Version]

@@ -4,7 +4,7 @@
 - **License:** MIT-0
 - **Repository:** https://github.com/setdef/RDoculous
 
-RDoculous builds the docs site of the Ruby project whose git repository holds the folder you run it in. It reads each version's README and the other Markdown files at its root, its `doc/` and `docs/` folders, `lib/`, `sig/`, and `examples/`, trunk's from the commit that HEAD points to and each release's from its tag, without installing that version's bundle or running any of its code, and renders them with the RDoc it carries. It reads each Markdown file as UTF-8, and shows bytes that aren't UTF-8 as replacement characters (�). It copies each other file of the version that a page shows or links to, such as an image, into the site at the path the page gives. It takes the project's settings, for every version, from .config/rdoculous/config.kdl in the checkout.
+RDoculous builds the docs site of the Ruby project whose git repository holds the folder you run it in. It reads each version's README and the other Markdown files at its root, its `doc/` and `docs/` folders, `lib/`, `sig/`, and `examples/`, trunk's from the commit that HEAD points to and each release's from its tag, without installing that version's bundle or running any of its code but the Ruby in the ERB template at the path of the version-index setting, and renders them with the RDoc it carries. It reads each Markdown file as UTF-8, and shows bytes that aren't UTF-8 as replacement characters (�). It copies each other file of the version that a page shows or links to, such as an image, into the site at the path the page gives. It takes the project's settings, for every version, from .config/rdoculous/config.kdl in the checkout.
 
 
 ## Examples
@@ -34,7 +34,7 @@ rdoculous build --output public
 | Code | Meaning |
 | ---- | ------- |
 | `0` | The site is built, or RDoculous printed what you asked for. |
-| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, or the output folder holds files RDoculous didn't write. |
+| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, the front page's template raised an error, or the output folder holds files RDoculous didn't write. |
 | `2` | The command line has a mistake. |
 | `130` | Ctrl-C stopped the build, which left the old site or the new one in the output folder, whole. |
 
@@ -42,7 +42,7 @@ rdoculous build --output public
 
 - **Usage:** `rdoculous build [-o --output <dir>]`
 
-Builds the docs of trunk, from the files of the commit that HEAD points to, so that a file git doesn't track and a change you haven't committed stay out of the site, and of each released minor version, from the newest patch release's tag, and writes them into the output folder: trunk/, one vMAJOR.MINOR/ for each minor version, and an index.html that links to each. The output folder also has latest/, a copy of the folder of the release with the highest version number, or of trunk/ when the project has no release, so you never edit a link into latest/ when a release comes out. A release is a tag named vMAJOR.MINOR.PATCH, such as v1.2.3. The output folder also has libraries/, which holds the scripts that draw the math and the Mermaid diagrams of Markdown files in the reader's browser, as GitHub.com does, so a page needs no other server. A browser draws the diagrams only of a site that a web server serves, not of one it opens from files. Each version's folder, and the examples/ folder inside it, has the css/ and js/ folders of RDoc's Aliki theme and, beside them, aliki-license.txt, the notice that Aliki's MIT license asks to accompany them.
+Builds the docs of trunk, from the files of the commit that HEAD points to, so that a file git doesn't track and a change you haven't committed stay out of the site, and of each released minor version, from the newest patch release's tag, and writes them into the output folder: trunk/, one vMAJOR.MINOR/ for each minor version, and an index.html that links to each, or that RDoculous renders from the ERB template at the path of the version-index setting. The output folder also has latest/, a copy of the folder of the release with the highest version number, or of trunk/ when the project has no release, so you never edit a link into latest/ when a release comes out. A release is a tag named vMAJOR.MINOR.PATCH, such as v1.2.3. The output folder also has libraries/, which holds the scripts that draw the math and the Mermaid diagrams of Markdown files in the reader's browser, as GitHub.com does, so a page needs no other server. A browser draws the diagrams only of a site that a web server serves, not of one it opens from files. Each version's folder, and the examples/ folder inside it, has the css/ and js/ folders of RDoc's Aliki theme and, beside them, aliki-license.txt, the notice that Aliki's MIT license asks to accompany them.
 
 The Pages section of each version's sidebar lists its guides by folder, unless the settings file has section settings, and then RDoculous lists the guides in those sections instead. The examples viewer's sidebar lists its pages by folder. Both sidebars show each folder by its name humanized, with the first letter of each word capitalized: docs/for_contributors shows as For Contributors, and docs/how-to as How-to. In the docs' sidebar, RDoculous shows a folder or page that a call setting's path pattern matches by the call's text as written, and applies a call setting's regular expression to the folder's name or the page's first heading before it shows it.
 
@@ -60,6 +60,6 @@ It builds the site in a new folder beside the output folder, then puts it in the
 | Code | Meaning |
 | ---- | ------- |
 | `0` | The site is built, or RDoculous printed what you asked for. |
-| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, or the output folder holds files RDoculous didn't write. |
+| `1` | The build failed: the settings file isn't KDL or doesn't match its schema, git couldn't read a version, RDoc failed, a page or a comment includes a file outside the version's files, a link leads nowhere in a project that checks links, the front page's template raised an error, or the output folder holds files RDoculous didn't write. |
 | `2` | The command line has a mistake. |
 | `130` | Ctrl-C stopped the build, which left the old site or the new one in the output folder, whole. |

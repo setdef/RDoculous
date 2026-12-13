@@ -2,11 +2,17 @@ module RDoculous
   # A file of the project whose path a setting gives, such as a style sheet,
   # and what makes it unfit.
   class CommittedFile < Data
-    # The faults of the style sheets that +document+, a settings file that
+    # The settings that each give the path of a file of the project.
+    NAMES: Array[String]
+
+    # The faults of the files that +document+, a settings file that
     # matches Schema::SETTINGS, gives, as the line of each setting, in the
     # project whose repository's root is +root+. None when it gives none, or
     # when each is fit.
     def self.faults: (Ferro::Kdl::KdlDocument document, String root) -> Array[Fault]
+
+    # Each setting of +document+ whose name is one of NAMES.
+    def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
 
     # The setting that gives the file's path.
     attr_reader setting: Setting

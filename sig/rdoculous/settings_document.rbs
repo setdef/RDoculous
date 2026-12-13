@@ -21,6 +21,10 @@ module RDoculous
     # doesn't give one.
     def style_sheet: () -> String?
 
+    # The path of the ERB template of the site's front page, or nil when the
+    # document doesn't give one.
+    def version_index: () -> String?
+
     # The path of the file each version takes as its main page, or nil when
     # the document doesn't give one.
     def main_page: () -> String?
