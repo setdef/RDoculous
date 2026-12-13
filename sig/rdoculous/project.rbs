@@ -76,9 +76,9 @@ module RDoculous
 
     private
 
-    # The contents of each CSS file that the project's settings give, as the
-    # commit that HEAD points to holds it, by its path.
-    def style_sheet_files: () -> Hash[String, String]
+    # The contents of the file at +path+, as the commit that HEAD points to
+    # holds it, by its path, or none when +path+ is nil.
+    def committed: (String? path) -> Hash[String, String]
 
     # Which of the repository's files each version's docs are built from, as
     # the project's settings say.

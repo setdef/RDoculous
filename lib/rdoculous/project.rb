@@ -25,16 +25,13 @@ module RDoculous
 
     def sidebar = @settings.sidebar
 
-    def style_sheets(folder) = Copy.new(folder).write(style_sheet_files)
+    def style_sheets(folder) = Copy.new(folder).write(committed(@settings.style_sheet))
 
     def versions = [trunk, *releases]
 
     def latest = releases.first || trunk
 
-    private def style_sheet_files
-      path = @settings.style_sheet
-      path ? Trunk.new(git: @git).read([path]) : {}
-    end
+    private def committed(path) = path ? trunk.read([path]) : {}
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded)
 
