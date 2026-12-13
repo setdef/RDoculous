@@ -84,4 +84,4 @@ The workflow installs the release whose tag points at the commit you pinned. Whe
 
 - It doesn't publish a preview of a pull request. Pages has one site for each repository, and every run deploys to it, so leave `pull_request` out of your calling workflow's `on`.
 - It doesn't set up a custom domain. Set one in your repository's Pages settings, as for any Pages site.
-- It doesn't install your project's gems, or run its code but the Ruby in the ERB template at the path of a `version-index` setting. RDoculous reads each version's files from git, as `rdoculous build` does on your computer ([the command-line reference](../reference/cli.md)).
+- It doesn't install your project's gems. The only code of your project that RDoculous runs is the Ruby in the ERB template at the path of a `version-index` setting. RDoculous reads each version's files from git, as `rdoculous build` does on your computer ([the command-line reference](../reference/cli.md)).
