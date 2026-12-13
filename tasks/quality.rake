@@ -116,7 +116,7 @@ namespace :usage do
     sh "usage", "lint", "--warnings-as-errors", "rdoculous.usage.kdl"
   end
 
-  # usage 7.5.0 has no check mode, so this generates the reference again and
+  # usage 7.6.0 has no check mode, so this generates the reference again and
   # compares it with the file, byte for byte.
   desc "Fail when docs/reference/cli.md differs from what rdoculous.usage.kdl generates"
   task :reference do

@@ -76,7 +76,7 @@ GitHub keeps some raw HTML, such as `<details>` and `<picture>`, and removes the
 
 ## A file RDoc can't parse is left out
 
-A project's old releases hold files that today's parsers can't read, such as a signature that RBS 4.2 can't parse, and a release can't change. RDoc stops at the first file whose parser raises, so such a project could never build its site. RDoculous leaves the file out of that version's docs, prints a line that names it, and builds the rest.
+A project's old releases hold files that today's parsers can't read, such as a signature that RBS can't parse, and a release can't change. RDoc stops at the first file whose parser raises, so such a project could never build its site. RDoculous leaves the file out of that version's docs, prints a line that names it, and builds the rest.
 
 - **The rescue wraps the parser's scan,** so RDoc doesn't print its note about the file's syntax.
 - **The report leaves RDoc through its store,** which holds one run, because RDoc's options can't carry the stream and the version's label.

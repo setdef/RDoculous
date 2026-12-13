@@ -3,7 +3,7 @@
 require "prism"
 require "rbs"
 
-# Code that Steep 2.1.0 passes without checking it, and reports nothing for.
+# Code that Steep 2.2.0 passes without checking it, and reports nothing for.
 # Each kind is made from a file's path and source, and lists the places
 # in the file that are of its kind, as "path:line".
 module SteepBlindSpots

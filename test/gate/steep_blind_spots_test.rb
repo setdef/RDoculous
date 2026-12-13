@@ -3,7 +3,7 @@
 require_relative "../test_helper"
 require_relative "../support/steep_blind_spots"
 
-# Fails on code that Steep 2.1.0 passes without checking it and reports
+# Fails on code that Steep 2.2.0 passes without checking it and reports
 # nothing for, not even as a hint, so that no setting in the Steepfile can
 # make steep check fail on it.
 class SteepBlindSpotsTest < Minitest::Test
