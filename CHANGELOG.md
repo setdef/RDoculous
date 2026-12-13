@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The sidebar's Pages section shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to.
+- The sidebar shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to. This holds for the Pages section and for the examples viewer's sidebar.
 
 ### Fixed
 
