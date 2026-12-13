@@ -10,6 +10,8 @@ This page is for people who change how RDoculous builds a site. [The command-lin
 
 Two rules hold everywhere RDoculous changes RDoc. Each change to an RDoc class is a module prepended to it, and the project pins RDoc at an exact release in `Gemfile`, so a move of that pin that changes a method a module overrides fails the tests. And RDoculous never edits HTML that RDoc wrote: a page is output, and a change that searches it for a marker breaks silently when RDoc moves the marker.
 
+Zeitwerk loads each file of `lib/` by the constant it defines, so no file prepends its module as it loads, which would make the order of the prepends the order in which Zeitwerk happens to load files. `lib/rdoculous.rb` prepends every module, in one list, once every file is loaded.
+
 ## RDoc runs in the same process
 
 RDoculous runs the RDoc it pins, with its changes, on every version. Running the RDoc that a version's bundle locks would break on any version whose bundle no longer installs, and would render each version with different fixes. RDoc changes the current folder while it writes, so versions build one after another, never in threads.

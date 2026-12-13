@@ -45,4 +45,8 @@ Gem::Specification.new do |spec|
   # Humanizes, pluralizes, and singularizes the titles of the groups in the
   # docs' Examples section. It has no dependencies of its own.
   spec.add_dependency "dry-inflector", "~> 1.3"
+  # Loads each file of lib/ by the constant it defines, so no list of
+  # requires keeps the order in which they load. html-pipeline depends on
+  # it too, so the app gains no gem.
+  spec.add_dependency "zeitwerk", "~> 2.8"
 end

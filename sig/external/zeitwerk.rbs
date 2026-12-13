@@ -1,0 +1,29 @@
+# The part of Zeitwerk, which loads a gem's files by the constants they
+# define, that RDoculous calls.
+module Zeitwerk
+  # Loads the files of one folder of code.
+  class Loader
+    # The loader of the gem whose main file, such as lib/rdoculous.rb, calls
+    # it, for that file's folder.
+    def self.for_gem: () -> Loader
+
+    # What turns the name of a file or folder into the name of a constant.
+    def inflector: () -> Inflector
+
+    # Makes each constant of the folder load its file when code first names
+    # it.
+    def setup: () -> void
+
+    # Loads every file of the folder, and raises when a file doesn't define
+    # the constant that its path stands for.
+    def eager_load: () -> void
+  end
+
+  # Turns the name of a file or folder into the name of a constant.
+  class Inflector
+    # Gives each file or folder name of +inflections+, such as rdoculous,
+    # the constant name it maps to, such as RDoculous, in place of the one
+    # that camel case gives.
+    def inflect: (Hash[String, String] inflections) -> void
+  end
+end

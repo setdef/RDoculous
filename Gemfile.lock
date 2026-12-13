@@ -28,6 +28,7 @@ PATH
       prism (~> 2.3)
       rdoc (= 8.1.0)
       selma (~> 0.5)
+      zeitwerk (~> 2.8)
 
 GEM
   remote: https://rubygems.org/
