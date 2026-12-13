@@ -27,11 +27,9 @@ precedence = "closest"
 # only one REUSE uses for it, so these tables leave setdef's copyright and
 # MIT-0 off them, as the table for .rubocop_baseline.yml does.
 #
-# MathJax 4.1.3 (npm package mathjax): its tex-svg.js, which bundles
+# MathJax 4.1.3 (npm package mathjax): its tex-svg-nofont.js, which bundles
 # @xmldom/xmldom (MIT), mhchemparser, speech-rule-engine, and
-# mj-context-menu (all Apache-2.0), and the dynamic ranges of the
-# MathJax Newcm font, from @mathjax/mathjax-newcm-font 4.1.3, which npm
-# gives as Apache-2.0.
+# mj-context-menu (all Apache-2.0), and assistive-mml.js.
 [[annotations]]
 path = "lib/rdoculous/libraries/mathjax/**"
 precedence = "closest"
@@ -42,6 +40,19 @@ SPDX-FileCopyrightText = [
   "2012-2017 @jindw <jindw@xidea.org> and other contributors",
 ]
 SPDX-License-Identifier = "Apache-2.0 AND MIT"
+
+# The MathJax TeX font's svg.js, from @mathjax/mathjax-tex-font 4.1.3, which
+# npm gives as Apache-2.0. Its glyphs come from MathJax's TeX fonts, whose
+# copyright and license, in the fonts' metadata, are Design Science's and
+# OFL-1.1.
+[[annotations]]
+path = "lib/rdoculous/libraries/mathjax/mathjax-tex-font/**"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2009-2010 Design Science, Inc. (<www.mathjax.org>)",
+  "2018-2026 The MathJax Consortium",
+]
+SPDX-License-Identifier = "Apache-2.0 AND OFL-1.1"
 
 # Mermaid 12.4.1 (npm package mermaid): mermaid.esm.min.mjs and the chunks it
 # imports, except elk-*.mjs, which holds elkjs, licensed EPL-2.0 OR

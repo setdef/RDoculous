@@ -25,9 +25,11 @@ class LibrariesTest < Minitest::Test
     assert_equal ["one.js"], Dir.children(File.join(@site, "libraries"))
   end
 
-  def test_has_the_files_that_rdoculous_s_script_loads = %w[mathjax/tex-svg.js mathjax/a11y/assistive-mml.js mathjax/mathjax-newcm-font/svg/dynamic/greek.js mermaid/mermaid.esm.min.mjs].each { assert_includes files, it }
+  def test_has_the_files_that_rdoculous_s_script_loads = %w[mathjax/tex-svg-nofont.js mathjax/a11y/assistive-mml.js mathjax/mathjax-tex-font/svg.js mermaid/mermaid.esm.min.mjs].each { assert_includes files, it }
 
   def test_leaves_out_the_elk_layout_of_mermaid_whose_license_is_not_permissive = assert_empty files.grep(/elk/i)
+
+  def test_leaves_out_mathjax_s_new_computer_modern_font_whose_licenses_are_not_permissive = assert_empty(files.select { File.read(File.join(RDoculous::Libraries::FOLDER, it)).include?("MathJaxNewcm") })
 
   private def files = Dir.glob("**/*", base: RDoculous::Libraries::FOLDER).select { File.file?(File.join(RDoculous::Libraries::FOLDER, it)) }
 end
