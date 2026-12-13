@@ -33,6 +33,16 @@ class FileLinkTest < Minitest::Test
 
   def test_leads_to_no_source_elsewhere = %w[app.rb ../examples/app.rb ../lib/shop/data.json ../sig/shop/cart.rb ../lib/cart.rbs https://example.com/lib/shop.rb ../../lib/shop.rb].each { assert_nil source(it), it }
 
+  def test_leads_into_the_version_to_any_file = assert_equal %w[demos/app.js doc/guide.md lib/shop/cart.rb], %w[../demos/app.js?plain=1#top guide.md ../lib/shop/cart.rb].map { link(it).in_version }
+
+  def test_leads_into_the_version_nowhere_off_it = %w[https://example.com/demos/app.js /demos/app.js #top ../../app.js].each { assert_nil link(it).in_version, it }
+
+  def test_leads_to_a_path_in_the_version_from_the_page_keeping_the_query_and_fragment = assert_equal "../demos/app_js.html?plain=1#top", link("../demos/app.js?plain=1#top").with_rest("demos/app_js.html")
+
+  def test_leads_to_a_path_from_a_page_in_another_folder = assert_equal "../../demos/app_js.html", link("../../demos/app.js", page: "doc/guides/start_md.html").with_rest("demos/app_js.html")
+
+  private def link(url, page: "doc/guide_md.html") = RDoculous::FileLink.new(url:, page:)
+
   private def file(url, page: "doc/guide_md.html") = RDoculous::FileLink.new(url:, page:).file
 
   private def source(url) = RDoculous::FileLink.new(url:, page: "doc/guide_md.html").source

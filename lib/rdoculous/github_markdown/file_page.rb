@@ -9,7 +9,7 @@ module RDoculous
 
       private def main_file = options.main_page&.then { in_version(it) }
 
-      private def page_file? = FileLink::PAGE.match?(file) && !Url::OUTSIDE.match?(file)
+      private def page_file? = FileLink::PAGE.match?(file)
 
       private def in_version(path) = options.in_version(path)
     end

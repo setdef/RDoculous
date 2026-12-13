@@ -18,8 +18,7 @@ module RDoculous
 
       # The page's path in the version, such as index.html, or
       # doc/v1_0/guide_md.html, which names a folder's dots as RDoc names
-      # its pages' folders; nil for a file that has no page of its own, or
-      # one out of the version.
+      # its pages' folders; nil for a file that has no page of its own.
       def path: () -> String?
 
       private
@@ -33,7 +32,7 @@ module RDoculous
       # The path in the version of +path+, a path from the run's root.
       def in_version: (String path) -> String
 
-      # Whether the file is a Ruby, RDoc, or Markdown file of the version.
+      # Whether the file is a Ruby, RDoc, or Markdown file.
       def page_file?: () -> bool
     end
   end
