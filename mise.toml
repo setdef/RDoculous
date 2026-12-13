@@ -6,8 +6,10 @@
 # The Ruby in every Fledge runtime, which the app ships with. Fledge, at the
 # commit in build/Gemfile, builds its runtimes from this preview and moves to
 # 4.1.0 once Ruby releases it (runtime/sources.yml in setdef/Fledge). Keep this
-# pin on the Ruby that build/Gemfile's Fledge commit ships.
-ruby = "4.1.0-preview2"
+# pin on the Ruby that build/Gemfile's Fledge commit ships. On Windows, mise's
+# ruby installs only RubyInstaller's builds, which have no preview, so Windows
+# takes this Ruby from http:ruby, below.
+ruby = { version = "4.1.0-preview2", os = ["unix"] }
 
 # Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
 # ferro-kdl needs Rust 1.95 or newer, and ferro-usage_lib needs 1.91 or newer.
@@ -22,6 +24,14 @@ shellcheck = "0.12.0"
 # usage lints rdoculous.usage.kdl and generates docs/reference/cli.md from it
 # (rake usage:lint, rake usage:reference).
 "aqua:jdx/usage" = "7.6.0"
+
+# On x64 Windows, the same Ruby, from release v0.2.2 of Outfit's rubies, by the
+# URL and SHA-256 that the release lists. mise puts the archive's bin folder on
+# PATH.
+[tools."http:ruby"]
+version = "4.1.0-preview2"
+os = ["windows"]
+platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.2.2/ruby-4.1.0-preview2.x86_64_windows.tar.gz", checksum = "sha256:4703d585cd8418bf7cefd2815fc944feca27c60112230f40e7e218909708c2e8" }
 
 # On Linux, libclang, which bindgen loads to read Ruby's headers when rb-sys
 # compiles ferro-kdl and ferro-usage_lib. Xcode's command line tools have one
