@@ -319,8 +319,8 @@ module RDoc
     # its method handle_regexp_ and +name+, such as handle_regexp_RDOCLINK.
     def add_regexp_handling: (Regexp pattern, Symbol name) -> void
 
-    # Reads the inline markup of RDoc's markup, such as *bold* and
-    # {a link}[url], in a paragraph's text.
+    # Reads the inline markup of RDoc's markup, such as a link or bold text,
+    # in a paragraph's text.
     class InlineParser
       # The characters that a backslash before them makes plain text.
       ESCAPING_CHARS: String
