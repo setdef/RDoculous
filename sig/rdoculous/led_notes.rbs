@@ -5,7 +5,8 @@ module RDoculous
     # What the run noted, with the paths of its pages in the version.
     attr_reader notes: PageNotes
 
-    # The folder of the version in the site, such as v1.2.
+    # The folder of the version in the site, such as v1.2, or . for the
+    # version at the site's root.
     attr_reader folder: String
 
     # The notes of +store+'s run, with the ids of its class pages added, led by

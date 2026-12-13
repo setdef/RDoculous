@@ -47,5 +47,10 @@ module RDoculous
 
     # An empty array: without a README, the docs keep Aliki's main page.
     def root_index: (Folder _pages) -> Array[FolderIndex]
+
+    # +options+, the run's, placed at the docs, and set to write into the
+    # version's folder even when it exists already, as the site's own folder
+    # does for the version at the site's root.
+    def place: (RDoc::Options options) -> RDoc::Options
   end
 end

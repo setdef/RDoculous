@@ -2,6 +2,9 @@ module RDoculous
   # A project's docs site: a folder of each version's docs, and an index
   # page that links to each.
   class Site
+    # The folder of the version whose docs are at the site's root.
+    ROOT: String
+
     @project: Project
     @output: OutputFolder
     @err: IO

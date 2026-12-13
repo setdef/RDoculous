@@ -227,3 +227,35 @@ class ThemeOfOneVersionTest < Minitest::Test
 
   private def read(path) = File.read(File.join(@site, "trunk", path))
 end
+
+class ThemeAtTheRootTest < Minitest::Test
+  AT_ROOT = ThemeTest::Version.new("trunk", ".", ThemeTest::FILES.merge("doc/tour/start.md" => "# Start here\n\n![The cart](cart.png)\n", "doc/tour/cart.png" => "A picture of the cart.\n"))
+
+  # The site's folder exists before the version's docs are written into it,
+  # as the folder that a build writes the site into does.
+  def setup
+    @site = Dir.mktmpdir("rdoculous-theme-test-")
+    switcher = RDoculous::Switcher.new(versions: [AT_ROOT, ThemeTest::NEWEST], latest: ThemeTest::NEWEST, current: AT_ROOT)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: AT_ROOT).write(@site)
+  end
+
+  def teardown = FileUtils.rm_rf(@site)
+
+  def test_writes_the_version_s_docs_into_the_site_s_folder = assert_includes read("index.html"), "The shop&#39;s README."
+
+  def test_publishes_the_image_a_page_shows_at_the_path_the_page_gives = assert_equal "A picture of the cart.\n", read("doc/tour/cart.png")
+
+  def test_leads_the_switcher_to_each_version_from_the_page = {
+    "index.html" => %w[index.html v1.2/index.html],
+    "doc/tour/start_md.html" => %w[../../index.html ../../v1.2/index.html],
+    "examples/cart/app_rb.html" => %w[../../index.html ../../v1.2/index.html],
+  }.each { |page, hrefs| assert_equal hrefs, read(page)[%r{<nav class="rdoculous-versions".*?</nav>}m].scan(/<a href="([^"]+)"/).flatten, page }
+
+  def test_leads_rdoculous_s_script_to_the_site_s_libraries_from_the_page = {
+    "index.html" => "libraries",
+    "doc/tour/start_md.html" => "../../libraries",
+    "examples/cart/app_rb.html" => "../../libraries",
+  }.each { |page, libraries| assert_includes read(page), %(data-libraries="#{libraries}"), page }
+
+  private def read(path) = File.read(File.join(@site, path))
+end

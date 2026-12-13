@@ -19,10 +19,10 @@ module RDoculous
     def initialize: (version: _Version, err: IO) -> void
 
     # Says what +store+, a run's, left out, then copies the files its pages
-    # show or link to into the version's folder in +site+. Returns what the
-    # run's pages say about links, with each page's path led by the version's
-    # folder.
-    def publish: (RDoc::Store store, String site) -> LedNotes
+    # show or link to into +folder+, the version's folder in the site.
+    # Returns what the run's pages say about links, with each page's path
+    # led by the version's folder.
+    def publish: (RDoc::Store store, Pathname folder) -> LedNotes
 
     private
 
@@ -32,13 +32,10 @@ module RDoculous
     def notes: (RDoc::Store store) -> LedNotes
 
     # Copies each file that the pages in +store+ show or link to from the
-    # version into the version's folder in +site+, at its path in the
-    # version, but a file whose path RDoc already wrote, such as the main
+    # version into +folder+, the version's folder in the site, at its path in
+    # the version, but a file whose path RDoc already wrote, such as the main
     # page's index.html.
-    def copy: (RDoc::Store store, String site) -> Array[String]
-
-    # The copy into the version's folder in +site+.
-    def folder: (String site) -> Copy
+    def copy: (RDoc::Store store, Pathname folder) -> Array[String]
 
     # The contents of each file of the version that the pages in +store+
     # show or link to, by its path in the version.

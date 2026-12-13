@@ -15,5 +15,10 @@ module RDoculous
     def class_pages = nil
 
     def root_index(_pages) = []
+
+    # The docs of the version at the site's root go into the site's folder,
+    # which exists before RDoc runs, and RDoc refuses a folder it didn't make
+    # unless forced. Every other version's folder is new.
+    def place(options) = super.tap { it.force_output = true }
   end
 end
