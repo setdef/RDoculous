@@ -209,7 +209,7 @@ class ReferenceTest < Minitest::Test
 
   # The ids that Aliki's header, sidebar, icons, and table of contents give a page.
   TEMPLATE_IDS = <<~IDS.split.freeze
-    toc-nav table-of-contents classindex-section fileindex-section parent-class-section includes-section extends-section sections-section home-section
+    toc-nav table-of-contents classindex-section parent-class-section includes-section extends-section sections-section home-section
     sidebar-navigation sidebar-navigation-toggle
     theme-toggle search-results search-field search-surface search-toggle
     icon-list icon-extends icon-includes icon-ancestors icon-instance-methods icon-class-methods icon-layers icon-file icon-chevron
