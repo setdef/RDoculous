@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- RDoculous reads the text inside a raw `<textarea>` or `<title>` as text, as a browser does. Before, `check-links` failed a build on a link written as text there that led nowhere, and RDoculous copied into the site the file such a link named.
+
 ## [0.4.1] - 2026-12-13
 
 ### Added

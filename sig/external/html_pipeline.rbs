@@ -45,12 +45,27 @@ module Selma
     end
   end
 
+  # Rewrites HTML in one pass, calling each handler's handle_element for
+  # each element its selector matches.
+  class Rewriter
+    # A rewriter that cleans HTML by +sanitizer+, or not at all when it's
+    # nil, and calls +handlers+.
+    def initialize: (sanitizer: Sanitizer?, handlers: Array[untyped]) -> void
+
+    # +html+, rewritten.
+    def rewrite: (String html) -> String
+  end
+
   # HTML as selma rewrites it.
   module HTML
     # An element that a filter rewrites.
     class Element
       # The element's name, in lowercase.
       def tag_name: () -> String
+
+      # The value of each of the element's attributes, as the HTML writes it,
+      # by the attribute's name in lowercase.
+      def attributes: () -> Hash[String, String]
 
       # The value of the attribute +name+, or nil when it has none.
       def []: (String name) -> String?

@@ -2,40 +2,19 @@ module RDoculous
   module HtmlPage
     # A start tag in a page's HTML, or in a part of it.
     class Tag < Data
-      # A comment, a script, or a style sheet, in whose text a < never starts
-      # a tag.
-      HIDDEN: Regexp
-
-      # A start tag, with its name and its attributes.
-      PATTERN: Regexp
-
-      # An attribute of a tag, with its name and its value in double quotes,
-      # in single quotes, or in neither.
-      ATTRIBUTE: Regexp
-
-      # Each start tag in +html+, outside comments, scripts, and style
-      # sheets, in order.
+      # Each start tag in +html+ that has a URL or a place for a fragment to
+      # lead to, in order, outside comments, scripts, style sheets, and other
+      # elements whose text is never HTML, as a browser reads them.
       def self.all: (String html) -> Array[Tag]
 
       # The URLs that the tags in +html+ show or link to, in order, outside
-      # comments, scripts, and style sheets.
+      # comments, scripts, style sheets, and other elements whose text is
+      # never HTML.
       def self.urls: (String html) -> Array[String]
 
-      # Each start tag in +text+, which holds no comment, script, or style
-      # sheet, in order.
-      def self.in_text: (String text) -> Array[Tag]
-
-      # The tag named +name+ whose attributes +text+ gives, as HTML writes
-      # them, such as href="guide.html" class=x.
-      def self.of: (String name, String text) -> Tag
-
-      # The value of each attribute in +text+, by its name in lowercase.
-      def self.attributes: (String text) -> Hash[String, String]
-
-      # The value that +values+ gives, the one of the forms an attribute's
-      # value takes that is there, with HTML's escapes read; an empty one when
-      # none is.
-      def self.value: (Array[String?] values) -> String
+      # The tag that +element+ starts, with its attributes' values as a
+      # browser reads them.
+      def self.of: (Selma::HTML::Element element) -> Tag
 
       # The tag's name in lowercase, such as a.
       attr_reader name: String

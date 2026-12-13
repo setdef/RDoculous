@@ -19,6 +19,8 @@ class TagTest < Minitest::Test
     <STYLE>a::after { content: '<a href="y.html">' }</STYLE>
   HTML
 
+  def test_leaves_out_links_in_the_text_of_a_text_area_and_a_title = assert_empty hrefs(%(<textarea><a href="x.html"></textarea><title><a href="y.html"></title>))
+
   def test_reads_the_end_of_a_script_that_has_a_space_before_its_closing_bracket = assert_equal %w[a.html], hrefs(%(<script>'<a href="x.html">'</script ><a href="a.html">A</a>))
 
   def test_reads_attributes_that_have_more_than_one_space_between_them = assert_equal %w[a.html], hrefs(%(<a  class="x"  href="a.html">A</a>))
@@ -27,7 +29,7 @@ class TagTest < Minitest::Test
 
   def test_reads_spaces_around_an_equals_sign_and_before_the_closing_bracket = assert_equal %w[a.html b.html], hrefs(%(<a href = "a.html" >A</a><a href="b.html" />))
 
-  def test_reads_an_attribute_with_no_value_as_empty = assert_equal({ "download" => "", "href" => "a.html" }, RDoculous::HtmlPage::Tag.of("A", %( download href="a.html")).attributes)
+  def test_reads_an_attribute_with_no_value_as_empty = assert_equal({ "download" => "", "href" => "a.html" }, RDoculous::HtmlPage::Tag.all(%(<A download HREF="a.html">A</A>)).fetch(0).attributes)
 
   def test_lists_the_urls_a_tag_shows_or_links_to = assert_equal %w[a.html logo.png data.csv], urls(%(<a href="a.html">A</a><img src="logo.png" alt="Logo"><a href="data.csv">D</a>))
 
