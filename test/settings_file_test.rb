@@ -42,20 +42,6 @@ class SettingsFileTest < Minitest::Test
     settings(%(call (regex)#"^Old "# ""\nsection "Guides" path="docs/**" {\n  call "docs/reference" "Detailed Info"\n}\nsection "Learn More"\nsection path="lib/**"\n)).sidebar.sections.all.map { it.calls.folder(%w[docs reference]) }
   )
 
-  def test_reads_a_section_with_standalone_true_as_a_separate_site = assert_equal RDoculous::Standalone.new(folders: %w[examples], title: "Examples"), settings(%(section "Examples" path="examples/**" standalone=#true\n)).sidebar.sections.sites.all.fetch(0)
-
-  def test_reads_a_section_without_standalone_as_pages_of_the_docs = assert_empty settings(%(section "Examples" path="examples/**"\n)).sidebar.sections.sites.all
-
-  def test_stops_with_the_line_of_a_standalone_section_whose_path_starts_with_a_wildcard = assert_equal(
-    ".config/rdoculous/config.kdl:2: a section with standalone=#true takes a path that starts with a folder, such as examples/**",
-    failure(%(name "Shop"\nsection "Guides" path="**/*.md" standalone=#true\n))
-  )
-
-  def test_stops_with_the_line_of_a_standalone_section_without_a_path = assert_equal(
-    ".config/rdoculous/config.kdl:1: a section with standalone=#true takes a path that starts with a folder, such as examples/**",
-    failure(%(section "Guides" standalone=#true\n))
-  )
-
   def test_gives_the_pages_section_the_calls_at_the_top = assert_equal "Start Here", settings(%(call "**/README.md" "Start Here"\n)).sidebar.sections.catch_all.calls.then { RDoculous::Page.new(path: "docs/README_md.html", title: "Docs", file: "docs/README.md").anchor_text(it) }
 
   def test_stops_with_the_line_of_a_call_at_the_top_whose_regular_expression_doesn_t_compile = assert_equal ".config/rdoculous/config.kdl:2: call takes a regular expression after (regex), and [a isn't one", failure(%(name "Shop"\ncall (regex)#"[a"# ""\n))

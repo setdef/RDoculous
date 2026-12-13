@@ -14,8 +14,6 @@ module RDoculous
 
     def catch_all? = true
 
-    def site = nil
-
     def anchor_text = title || PAGES_TITLE
 
     def folder(pages) = groups.gather(Folder.new(path: [], pages:, called: anchor_text, calls:))

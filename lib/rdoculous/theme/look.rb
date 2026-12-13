@@ -9,14 +9,6 @@ module RDoculous
 
       def examples_section(files) = ExamplesSection.shown(sidebar.shown(files), examples)
 
-      def sections = sidebar.sections
-
-      def sites = sections.sites
-
-      def documented(files) = sites.outside(Examples.outside(files))
-
-      def elsewhere(files) = sites.elsewhere(sidebar.shown(Examples.outside(files)))
-
       def versions = switcher.versions
 
       def showing(version) = with(switcher: switcher.showing(version))

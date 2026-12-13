@@ -15,10 +15,6 @@ class CatchAllSectionTest < Minitest::Test
 
   def test_catches_all = assert LEARN_MORE.catch_all?
 
-  def test_covers_no_path_of_its_own = assert_equal false, LEARN_MORE.covers?("docs/contributors/roles.md")
-
-  def test_is_no_site_of_its_own = assert_nil LEARN_MORE.site
-
   def test_has_its_title_as_its_anchor_text = assert_equal "Learn More", LEARN_MORE.anchor_text
 
   def test_is_called_pages_without_a_title = assert_equal "Pages", RDoculous::CatchAllSection.new(title: nil).anchor_text

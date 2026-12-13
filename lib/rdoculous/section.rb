@@ -10,10 +10,6 @@ module RDoculous
 
     def catch_all? = false
 
-    def site = nil
-
-    def standing_alone = StandaloneSection.new(title:, pattern:, calls:, groups:, file_types:)
-
     def anchor_text = title || calls.folder(pattern.base)
 
     def folder(pages) = groups.gather(Folder.new(path: pattern.folders, pages:, called: anchor_text, calls:))

@@ -14,8 +14,6 @@ module RDoculous
 
     def lists_file?(path) = !Sources.paged_by_type?(path) && holder(path).file_types.include?(path)
 
-    def sites = Sites.new(sections: all)
-
     private def holder(path) = all.find { it.covers?(path) } || catch_all
   end
 end

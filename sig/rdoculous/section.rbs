@@ -20,10 +20,6 @@ module RDoculous
     # lists.
     def catch_all?: () -> bool
 
-    # The separate site RDoculous builds the section as, or nil when the
-    # section's pages are pages of the docs.
-    def site: () -> Standalone?
-
     # The section's anchor text in the sidebar.
     def anchor_text: () -> String
 
@@ -74,12 +70,6 @@ module RDoculous
 
     # False: the section lists only the pages its pattern covers.
     def catch_all?: () -> bool
-
-    # Nil: the section's pages are pages of the docs.
-    def site: () -> Standalone?
-
-    # The same section, built as a separate site inside each version.
-    def standing_alone: () -> StandaloneSection
 
     # The section's anchor text in the sidebar: its title, as written, else
     # the anchor text its calls give the folder its pattern names before the

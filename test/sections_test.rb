@@ -10,8 +10,6 @@ class SectionsTest < Minitest::Test
 
   PAGES = [README, HOW_TO, ROLES, NOTES].freeze
 
-  FILES = { "demos/app_todo/README.md" => "# Todo\n", "docs/contributors/roles.md" => "# Roles\n", "docs/how-to/release.md" => "# Release\n", "NOTES.md" => "# Notes\n" }.freeze
-
   def test_lists_every_page_in_one_pages_section_without_sections = assert_equal [["Pages", [], PAGES]], listed(RDoculous::Sections::DEFAULT)
 
   def test_lists_the_sections_in_the_order_given = assert_equal %w[Contributors How-to Pages], titles(sections(%w[docs/contributors/** docs/how-to/**]))
@@ -50,22 +48,6 @@ class SectionsTest < Minitest::Test
   private def reference_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))])
 
   private def page_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.md .rdoc .rb]))])
-
-  def test_has_the_site_of_each_standalone_section_in_order = assert_equal [%w[demos], %w[docs]], standalone.sites.all.map(&:folders)
-
-  def test_takes_the_files_of_a_standalone_section_s_site_out_of_the_docs = refute_includes standalone.sites.outside(FILES).keys, "docs/how-to/release.md"
-
-  def test_keeps_a_file_in_the_docs_when_the_first_section_that_covers_it_isn_t_standalone = assert_equal %w[docs/contributors/roles.md NOTES.md], standalone.sites.outside(FILES).keys
-
-  def test_gives_a_site_the_files_its_section_covers_before_any_other_section_does = assert_equal %w[docs/how-to/release.md], standalone.sites.then { it.inside(it.all.fetch(1), FILES) }.keys
-
-  def test_gives_the_docs_sidebar_the_pages_of_each_site = assert_equal %w[demos/app_todo/README_md.html docs/how-to/release_md.html], standalone.sites.elsewhere(FILES).map(&:path)
-
-  private def standalone = RDoculous::Sections.new(all: [
-    RDoculous::Section.new(title: "Applications", pattern: RDoculous::PathPattern.new(text: "demos/**")).standing_alone,
-    RDoculous::Section.new(title: "Contributors", pattern: RDoculous::PathPattern.new(text: "docs/contributors/**")),
-    RDoculous::Section.new(title: "Guides", pattern: RDoculous::PathPattern.new(text: "docs/**")).standing_alone,
-  ])
 
   private def sections(patterns, titles: []) = RDoculous::Sections.new(all: patterns.each_with_index.map { |pattern, index| RDoculous::Section.new(title: titles[index], pattern: RDoculous::PathPattern.new(text: pattern)) })
 

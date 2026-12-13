@@ -6,11 +6,9 @@ module RDoculous
     include Part
 
     # The docs of +version+, built from +files+, the version's, but its
-    # examples and the pages of its standalone sections' sites, with a
-    # section that lists the examples as +look+ says, but those whose
-    # README.md its sidebar hides, if it lists any, and the pages in the
-    # sections of +look+'s sidebar, those of the standalone sections
-    # included.
+    # examples, with a section that lists the examples as +look+ says, but
+    # those whose README.md its sidebar hides, if it lists any, and the
+    # pages in the sections of +look+'s sidebar.
     def self.of: (_Version version, Hash[String, String] files, Theme::Look look) -> Docs
 
     # The version whose docs these are.
@@ -27,19 +25,13 @@ module RDoculous
     # The sections that the docs' sidebar lists the pages in.
     attr_reader sections: Sections
 
-    # The pages that the sidebar lists in the standalone sections, which lie
-    # in those sections' own sites.
-    attr_reader elsewhere: Array[Page]
+    # The docs of +version+, built from +files+, with +navigation+ in the
+    # sidebar after the pages, which it lists in +sections+.
+    def self.new: (version: _Version, files: Hash[String, String], navigation: ExamplesSection?, sections: Sections) -> instance
 
     # The docs of +version+, built from +files+, with +navigation+ in the
-    # sidebar after the pages, which it lists in +sections+, with
-    # +elsewhere+, the pages of the standalone sections' sites, among them.
-    def self.new: (version: _Version, files: Hash[String, String], navigation: ExamplesSection?, sections: Sections, elsewhere: Array[Page]) -> instance
-
-    # The docs of +version+, built from +files+, with +navigation+ in the
-    # sidebar after the pages, which it lists in +sections+, with
-    # +elsewhere+, the pages of the standalone sections' sites, among them.
-    def initialize: (version: _Version, files: Hash[String, String], navigation: ExamplesSection?, sections: Sections, elsewhere: Array[Page]) -> void
+    # sidebar after the pages, which it lists in +sections+.
+    def initialize: (version: _Version, files: Hash[String, String], navigation: ExamplesSection?, sections: Sections) -> void
 
     # The version's main page.
     def main_page: () -> MainPage
@@ -55,10 +47,5 @@ module RDoculous
 
     # An empty array: without a README, the docs keep Aliki's main page.
     def root_index: (Folder _pages) -> Array[FolderIndex]
-
-    # The folder of each section of the sidebar that lists any of +pages+,
-    # the docs', or any page of a standalone section's site, in the order
-    # the settings give the sections.
-    def listed: (Array[Page] pages) -> Array[Folder]
   end
 end

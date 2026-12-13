@@ -2,8 +2,8 @@ module RDoculous
   # The docs of one version, which the RDoc that RDoculous carries renders
   # from the version's files.
   class Reference
+    @look: Theme::Look
     @run: Run
-    @parts: Parts
     @version: _Version
     @publication: Publication
 
@@ -13,9 +13,9 @@ module RDoculous
     # can't parse and so leaves out.
     def initialize: (look: Theme::Look, version: _Version, ?err: IO) -> void
 
-    # Writes the docs into the version's folder in +site+, and each separate
-    # site inside them into its own folder there, with the project's name and
-    # the version's label on each page, and RDoculous' theme, and the
+    # Writes the docs into the version's folder in +site+, and the viewer of
+    # its examples into the examples folder there, with the project's name
+    # and the version's label on each page, and RDoculous' theme, and the
     # version's files that the pages show or link to, at their paths. No
     # page's parsed Markdown outlives the call. Returns what the pages of
     # each run say about links, for the link check.
@@ -24,11 +24,26 @@ module RDoculous
     private
 
     # The store of each run that writes the version's docs into +site+: the
-    # docs', then that of each separate site beside them.
+    # docs', then the viewer's, if the version has examples.
     def stores: (String site) -> Array[RDoc::Store]
+
+    # The docs of the version, built from +files+, with the Examples section
+    # that the look says.
+    def docs: (Hash[String, String] files) -> Docs
+
+    # The viewer of the examples among +files+, with links to the class
+    # pages of +docs+, the docs' store.
+    def viewer: (Hash[String, String] files, RDoc::Store docs) -> ExampleViewer
+
+    # +viewer+ rendered into +site+, as an array of its store, or an empty
+    # array when the version has no example.
+    def examples: (ExampleViewer viewer, String site) -> Array[RDoc::Store]
 
     # The run of +part+, written into the version's folder in +site+.
     # Returns what RDoc knew of the part's files.
     def render: (_Part part, String site) -> RDoc::Store
+
+
+
   end
 end
