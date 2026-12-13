@@ -1,7 +1,6 @@
 # The tools RDoculous needs on a Mac with Apple silicon, pinned exactly.
 # Run each command through mise, as `mise x -- bundle exec rake`, and mise
-# installs what this file pins first. On Linux with musl, mise.musl.toml
-# changes some of them.
+# installs what this file pins first.
 
 [tools]
 # The Ruby in every Fledge runtime, which the app ships with. Fledge, at the

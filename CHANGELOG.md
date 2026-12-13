@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** Releases have no app for Linux with musl, such as Alpine, so there is no `rdoculous-x86_64-linux-musl.tar.gz` or `rdoculous-aarch64-linux-musl.tar.gz`. Earlier releases keep theirs.
+
 ### Fixed
 
 - RDoculous reads the text inside a raw `<textarea>` or `<title>` as text, as a browser does. Before, `check-links` failed a build on a link written as text there that led nowhere, and RDoculous copied into the site the file such a link named.

@@ -4,14 +4,11 @@ require "open3"
 require "tmpdir"
 require_relative "../test_helper"
 
-# On a computer whose C library is musl, mise reads mise.musl.toml only when
-# MISE_ENV lists musl, and without it would compile a Ruby that the app doesn't
-# ship with, so bin/setup stops first. Each test runs bin/setup with an ldd and
-# a mise of its own first on PATH.
+# Each test runs bin/setup with a mise of its own first on PATH, which records
+# its arguments, so the tests neither install a tool nor change the checkout's
+# git hooks.
 class SetupTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
-  MUSL_LDD = "echo 'musl libc (x86_64)' >&2\nexit 1\n"
-  GLIBC_LDD = "echo 'ldd (GNU libc) 2.39'\n"
 
   def setup
     @bin = Dir.mktmpdir("rdoculous-setup-test-")
@@ -20,34 +17,20 @@ class SetupTest < Minitest::Test
 
   def teardown = FileUtils.rm_rf(@bin)
 
-  def test_stops_on_musl_when_mise_env_lacks_musl
-    output, status = setup_with(MUSL_LDD, "MISE_ENV" => nil)
-
-    refute_predicate status, :success?
-    assert_includes output, "set MISE_ENV=musl"
-    refute_path_exists File.join(@bin, "mise.log")
-  end
-
-  def test_installs_on_musl_when_mise_env_lists_musl
-    _, status = setup_with(MUSL_LDD, "MISE_ENV" => "ci,musl")
+  def test_installs_what_mise_toml_pins
+    _, status = setup_with
 
     assert_predicate status, :success?
-    assert_includes File.readlines(File.join(@bin, "mise.log"), chomp: true), "install"
-  end
-
-  def test_installs_on_glibc_with_no_mise_env
-    _, status = setup_with(GLIBC_LDD, "MISE_ENV" => nil)
-
-    assert_predicate status, :success?
+    assert_includes mise_calls, "install"
   end
 
   def test_installs_pre_commit_with_pip
-    setup_with(GLIBC_LDD, "MISE_ENV" => nil)
+    setup_with
 
-    pip_install = File.readlines(File.join(@bin, "mise.log"), chomp: true).grep(/\Ax -- pip install /)
-
-    assert_match(/pre-commit==\d+\.\d+\.\d+/, pip_install.join(" "))
+    assert_match(/pre-commit==\d+\.\d+\.\d+/, mise_calls.grep(/\Ax -- pip install /).join(" "))
   end
+
+  private def mise_calls = File.readlines(File.join(@bin, "mise.log"), chomp: true)
 
   private def stub(name, script)
     path = File.join(@bin, name)
@@ -55,9 +38,8 @@ class SetupTest < Minitest::Test
     File.chmod(0o755, path)
   end
 
-  private def setup_with(ldd, env)
-    stub("ldd", ldd)
-    environment = env.merge("PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}")
+  private def setup_with
+    environment = { "PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}" }
     Open3.capture2e(environment, File.join(ROOT, "bin/setup"), chdir: ROOT)
   end
 end

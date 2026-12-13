@@ -20,10 +20,8 @@ if [[ ${platform} == *-darwin-* ]]; then
 fi
 
 case "${platform}" in
-  aarch64-linux-musl) sha256=16d442d04dcc9417ae46593c520558cc2e83f39ac2b1964e49a4d4ebdd6030a3 ;;
   aarch64-linux) sha256=0faea143367bc3ddb00ebb6dd375632ff6fd07dfd6fab00231e3fecbecacb665 ;;
   arm64-darwin) sha256=c6d706d4c875d520f235f364b7f7966d355ad672c88c4830cfa3648413528064 ;;
-  x86_64-linux-musl) sha256=a9547f8786b46b29a479c5cdc55472119e2dc4d6ad6442516ce0cdd9a8da11d3 ;;
   x86_64-linux) sha256=5e2166c987dc33bd0d924889c92e60b3695b318e10be7a1cf2044aa2151ed77f ;;
   *)
     echo "Poka-Yoke Mutation ${version} has no gem for the platform ${platform}." >&2

@@ -14,22 +14,6 @@ RDoculous keeps `fledge.kdl` empty but for the app's name, so the app's archive 
 
 A file that RDoculous reads at run time has to be tracked by Git, for the app, and listed in `rdoculous.gemspec`'s `spec.files`, for the gem.
 
-## The Ruby on musl
-
-On musl, the tests, the gate, and the build run on the Ruby of the Fledge runtime whose version `build/Gemfile.lock` has, which mise installs from `mise.musl.toml`, so they run on the Ruby that users get rather than one mise would compile.
-
-Nothing in the project can make mise read `mise.musl.toml` for you, so a contributor on musl sets `MISE_ENV=musl`, and `bin/setup` stops on musl without it rather than let mise compile a Ruby. `bin/setup` never installs anything as root, so the Alpine packages that need root are a list, `.config/alpine-packages`, that a person or CI installs first.
-
-## The gems' unwinder on musl
-
-On musl, ferro-kdl's and ferro-usage_lib's Rust libraries link musl dynamically, and so need GCC's `libgcc_s.so.1`, which a stock Alpine lacks and which Fledge won't let an app rely on there. So the linker finds `.config/musl/libgcc_s.so` first, a linker script that makes the linker use GCC's static unwinder in its place. Each gem has its unwinder, and the app needs nothing on Alpine but git.
-
-Two other ways failed:
-
-- **Listing `libgcc_s.so.1` in `fledge.kdl`'s system libraries** would make every user on Alpine install libgcc, and Fledge refuses that list on glibc Linux.
-- **`-C link-arg=-static-libgcc`** left the gems needing `libgcc_s.so.1`.
-
 ## Traps
 
-- **The Ruby pin follows Fledge.** mise pins, in `mise.toml`, the Ruby that Fledge, at the commit in `build/Gemfile`, builds its runtimes from. Move the two together.
-- **A new Fledge needs its runtimes in `mise.musl.toml`.** A test fails while the version there differs from the one `build/Gemfile.lock` has.
+- **The Ruby pin follows Fledge.** The Ruby in `mise.toml` is the one that Fledge, at the commit in `build/Gemfile`, builds its runtimes from. Move the two together.

@@ -20,9 +20,7 @@ RDoculous releases only `0.X.Y` versions. CI's job **Version is 0.X.Y** fails an
 
 ## Which platforms ship
 
-A release ships an app only for a platform on which CI runs the gate, so every app passed its tests on the system it ships for. Each platform is a row of CI's `app` job, or, for Linux with musl, of its `app-musl` job, because Fledge builds an app only for the computer it runs on. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row.
-
-`app-musl` runs the project's commands in an Alpine container, pinned by digest, so the tests run on the C library, packages, and Ruby that a user on Alpine has. The job starts that container itself and runs each step in it with `docker exec`, rather than declaring a `container:`, because GitHub's runner can't run JavaScript actions inside an Alpine container on arm64. The app then runs in a second, stock container with only git added, so an app that needs a package a stock Alpine lacks fails there.
+A release ships an app only for a platform on which CI runs the gate, so every app passed its tests on the system it ships for. Each platform is a row of CI's `app` job, because Fledge builds an app only for the computer it runs on. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row.
 
 ## The workflow that projects call
 
@@ -43,6 +41,5 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 - **Don't rename a job, or a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed.
 - **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment's secrets include the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
 - **Never write a higher version into `version.rb` by hand.** Cutter would stop releasing until the changelog calls for a higher one.
-- **A moved Alpine package breaks `app-musl` on every commit.** Alpine keeps only each package's newest version, so move the pin in `.config/alpine-packages`; reverting the commit that failed first changes nothing.
-- **mise's version is in several places:** `version` in each mise-action step, the asset names and SHA-256s of `app-musl`'s rows, and the URL that `app-musl`'s "Start Alpine" step downloads mise from. Move them together.
+- **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml` and in `ci.yml`. Move them together.
 - **Each lockfile, `build/Gemfile.lock` included, lists every platform CI builds on,** since CI installs with `BUNDLE_FROZEN`.
