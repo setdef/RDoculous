@@ -16,9 +16,7 @@ module RDoculous
 
       def root(url) = RootUrl.new(text: url, page:).relative
 
-      def note(url) = linked(url)&.then { store.linked_files << it }
-
-      private def linked(url) = FileLink.new(url:, page:).file
+      def note(url) = store.note_file(FileLink.new(url:, page:))
 
       private def page = store.options.in_version(path)
 

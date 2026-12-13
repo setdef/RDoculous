@@ -13,6 +13,8 @@ module RDoculous
 
   module PlacedStore
     def class_pages = options.class_pages || ClassPages.new(self)
+
+    def class_page(link) = link.class_page(class_pages)
   end
 
   module PlacedFile

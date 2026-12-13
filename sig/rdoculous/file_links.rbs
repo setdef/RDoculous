@@ -34,11 +34,5 @@ module RDoculous
     # Adds the file that +url+, from the page being rendered, leads to, if
     # any, to the store's linked files.
     def note: (String url) -> Set[String]?
-
-    # The file that +url+, from the page being rendered, leads to, if any.
-    def file: (String url) -> String?
-
-    # The files that the pages of this run of RDoc show or link to.
-    def linked_files: () -> Set[String]
   end
 end

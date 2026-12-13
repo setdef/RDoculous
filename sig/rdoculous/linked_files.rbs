@@ -7,5 +7,9 @@ module RDoculous
     # The path of each file that a page shows or links to, from the root of
     # the version, as FileLinks notes it.
     def linked_files: () -> Set[String]
+
+    # Adds to the linked files the file that +link+ leads to, if it leads to
+    # one RDoculous copies, and returns them, or nil when it doesn't.
+    def note_file: (FileLink link) -> Set[String]?
   end
 end

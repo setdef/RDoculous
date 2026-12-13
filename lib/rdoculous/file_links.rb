@@ -12,11 +12,7 @@ module RDoculous
 
     def handle_RDOCLINK(url) = super.tap { url[IMAGE, 1]&.then { note(it) } }
 
-    private def note(url) = file(url)&.then { linked_files << it }
-
-    private def file(url) = FileLink.new(url:, page: version_page).file
-
-    private def linked_files = @context.store.linked_files
+    private def note(url) = @context.store.note_file(FileLink.new(url:, page: version_page))
   end
 end
 

@@ -9,7 +9,7 @@ module RDoculous
       page ? super(page, text) : super
     end
 
-    private def reference_page(url) = FileLink.new(url:, page: version_page).class_page(@context.store.class_pages)
+    private def reference_page(url) = @context.store.class_page(FileLink.new(url:, page: version_page))
   end
 end
 

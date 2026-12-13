@@ -42,6 +42,11 @@ module RDoculous
     # The classes and modules that the run's placement gives, or else the
     # store's own.
     def class_pages: () -> ClassPages
+
+    # The URL, from the link's page, of the page of the class or module that
+    # documents the Ruby file in lib/ or the RBS file in sig/ that +link+
+    # leads to; nil for any other file.
+    def class_page: (FileLink link) -> String?
   end
 
   # What RDoc's file must have for PlacedFile to extend it.
