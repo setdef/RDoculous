@@ -162,7 +162,7 @@ module RDoc
     module Text
     end
 
-    # RDoc's colorizer of Ruby, which reads tokens with Ripper.
+    # RDoc's colorizer of Ruby, which reads tokens with Prism.
     module RubyColorizer
       # The tokens of +text+, Ruby code, with their colors, which a TokenStream
       # writes as HTML.
