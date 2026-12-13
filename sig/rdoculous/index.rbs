@@ -28,6 +28,9 @@ module RDoculous
 
     private
 
+    # The entry of each version, in the switcher's order.
+    def versions: () -> Array[Entry]
+
     # The path of each style sheet from the site's root.
     def style_sheets: () -> Array[String]
 

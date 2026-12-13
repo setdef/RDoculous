@@ -14,7 +14,9 @@ module RDoculous
       @style_sheets = style_sheets
     end
 
-    def write(site) = File.write(File.join(site, "index.html"), TEMPLATE.result_with_hash(name: @name, switcher: @switcher, style_sheets:))
+    def write(site) = File.write(File.join(site, "index.html"), TEMPLATE.result_with_hash(name: @name, versions:, style_sheets:))
+
+    private def versions = @switcher.versions.map { Entry.of(it, latest: @switcher.latest) }
 
     private def style_sheets = names.map { File.join(folder, it) }
 

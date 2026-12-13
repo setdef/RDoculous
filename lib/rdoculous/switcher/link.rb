@@ -12,7 +12,9 @@ module RDoculous
 
       def name = "#{label}#{LATEST if latest}"
 
-      def href(root) = root.join(folder, "index.html").to_s
+      def href(root) = root.join(path).to_s
+
+      def path = File.join(folder, "index.html")
     end
   end
 end

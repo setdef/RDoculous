@@ -43,6 +43,10 @@ module RDoculous
       # itself, and ../../v1.2/index.html from a page one folder deep in a
       # version's docs.
       def href: (Pathname root) -> String
+
+      # The path to the main page of the version's docs from the site's root,
+      # such as v1.2/index.html.
+      def path: () -> String
     end
   end
 end

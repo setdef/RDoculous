@@ -1,0 +1,37 @@
+module RDoculous
+  class Index
+    # One version as the index page's template sees it.
+    class Entry < Data
+      # The version's label: trunk, or the release's tag, such as v1.2.3,
+      # without the mark that the switcher gives the latest version.
+      attr_reader name: String
+
+      # The path from the site's root to the main page of the version's docs,
+      # such as v1.2/index.html.
+      attr_reader href: String
+
+      # The version's folder in the site, such as trunk or v1.2.
+      attr_reader folder: String
+
+      # Whether the version is the latest one, which the switcher marks and
+      # whose docs latest/ holds.
+      attr_reader latest: bool
+
+      # The entry of +version+, which is the latest version when it has the
+      # folder of +latest+.
+      def self.of: (_Version version, latest: _Version) -> Entry
+
+      # The entry of the version labeled +name+, whose docs are in +folder+
+      # and whose main page is at +href+, which is the latest version when
+      # +latest+.
+      def self.new: (String name, String href, String folder, bool latest) -> instance
+                  | (name: String, href: String, folder: String, latest: bool) -> instance
+
+      # The entry of the version labeled +name+, whose docs are in +folder+
+      # and whose main page is at +href+, which is the latest version when
+      # +latest+.
+      def initialize: (String name, String href, String folder, bool latest) -> void
+                    | (name: String, href: String, folder: String, latest: bool) -> void
+    end
+  end
+end
