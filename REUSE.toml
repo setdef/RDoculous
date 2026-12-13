@@ -100,5 +100,9 @@ SPDX-FileCopyrightText = [
   "2015 Mike Bostock",
   "2021 Mike Bostock",
   "Wilson Page",
+  "2013-2014 Ralf S. Engelschall (http://engelschall.com)",
+  "Gaetan Renaudeau",
+  "Koen Bok",
+  "2014-present, Facebook, Inc.",
 ]
 SPDX-License-Identifier = "MIT AND ISC AND BSD-3-Clause AND Apache-2.0"

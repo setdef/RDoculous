@@ -27,6 +27,8 @@ class LibrariesTest < Minitest::Test
 
   def test_has_the_files_that_rdoculous_s_script_loads = %w[mathjax/tex-svg-nofont.js mathjax/a11y/assistive-mml.js mathjax/mathjax-tex-font/svg.js mermaid/mermaid.esm.min.mjs].each { assert_includes files, it }
 
+  def test_holds_beside_each_library_the_licenses_of_the_packages_it_bundles = %w[mathjax/licenses/mathjax/LICENSE mathjax/licenses/mathjax-tex-font/LICENSE mermaid/licenses/mermaid/LICENSE mermaid/licenses/dompurify/LICENSE].each { assert_includes files, it }
+
   def test_leaves_out_the_elk_layout_of_mermaid_whose_license_is_not_permissive = assert_empty files.grep(/elk/i)
 
   def test_leaves_out_mathjax_s_new_computer_modern_font_whose_licenses_are_not_permissive = assert_empty(files.select { File.read(File.join(RDoculous::Libraries::FOLDER, it)).include?("MathJaxNewcm") })
