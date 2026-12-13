@@ -12,7 +12,7 @@ ruby = "4.1.0-preview2"
 
 # Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
 # ferro-kdl needs Rust 1.95 or newer, and ferro-usage_lib needs 1.91 or newer.
-rust = "1.95.0"
+rust = "1.100.1"
 
 # reuse and pre-commit run on Python (bin/setup installs them with pip).
 python = "3.14.11"
