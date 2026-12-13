@@ -46,7 +46,7 @@ module RDoculous
 
     private def added_pages = AddedPages.of(text, @part).all
 
-    private def listed = @listed ||= @part.sections.folders(text.shown)
+    private def listed = @listed ||= @part.listed(text.shown)
 
     private def text = TextFiles.of(files, store.options, @look.sidebar)
   end

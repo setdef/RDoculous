@@ -1,0 +1,51 @@
+module RDoculous
+  # What one version's build renders: its docs, and each separate site inside
+  # them.
+  class Parts < Data
+    # The parts of +version+, whose pages look as +look+ says.
+    def self.of: (_Version version, Theme::Look look) -> Parts
+
+    # The version the parts are of.
+    attr_reader version: _Version
+
+    # How the version's pages look.
+    attr_reader look: Theme::Look
+
+    # The contents of each file of the version that the parts are built from,
+    # by its path in the version.
+    attr_reader files: Hash[String, String]
+
+    # The parts of +version+, built from +files+, looking as +look+ says.
+    def self.new: (version: _Version, look: Theme::Look, files: Hash[String, String]) -> instance
+
+    # The parts of +version+, built from +files+, looking as +look+ says.
+    def initialize: (version: _Version, look: Theme::Look, files: Hash[String, String]) -> void
+
+    # The version's docs.
+    def docs: () -> Docs
+
+    # Each separate site inside the version that holds any of its files: the
+    # viewer of its examples, and the site of each standalone section, whose
+    # links to a source file lead to the class pages of +store+, the docs'
+    # store.
+    def beside_docs: (RDoc::Store store) -> Array[(_Part & _Separate)]
+
+    private
+
+    # The viewer of the version's examples, with links to the class pages of
+    # +store+, the docs' store.
+    def viewer: (RDoc::Store store) -> ExampleViewer
+
+    # The site of each standalone section, with links to the class pages of
+    # +store+, the docs' store.
+    def sites: (RDoc::Store store) -> Array[StandaloneSite]
+
+    # The site +standalone+, with links to the class pages of +store+, the
+    # docs' store.
+    def site: (Standalone standalone, RDoc::Store store) -> StandaloneSite
+
+    # The contents of each file of the version that isn't an example, by its
+    # path in the version.
+    def documented: () -> Hash[String, String]
+  end
+end

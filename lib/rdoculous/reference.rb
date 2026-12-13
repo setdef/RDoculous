@@ -3,8 +3,8 @@
 module RDoculous
   class Reference
     def initialize(look:, version:, err: $stderr)
-      @look = look
       @run = Run.new(look:)
+      @parts = Parts.of(version, look)
       @version = version
       @publication = Publication.new(version:, err:)
     end
@@ -16,16 +16,9 @@ module RDoculous
     end
 
     private def stores(site)
-      files = @version.files
-      docs = render(docs(files), site)
-      [docs] + examples(viewer(files, docs), site)
+      store = render(@parts.docs, site)
+      [store, *@parts.beside_docs(store).map { render(it, site) }]
     end
-
-    private def docs(files) = Docs.of(@version, files, @look)
-
-    private def viewer(files, docs) = ExampleViewer.of(@version, files, ClassPages.new(docs))
-
-    private def examples(viewer, site) = viewer.empty? ? [] : [render(viewer, site)]
 
     private def render(part, site) = @run.render(part, Pathname(site).join(@version.folder))
   end

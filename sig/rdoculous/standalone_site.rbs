@@ -1,0 +1,45 @@
+module RDoculous
+  # The site of a standalone section inside a version: a page of each of the
+  # section's files, in the folders its pattern names before its first
+  # wildcard, with a search and a sidebar of its own, and a link back to the
+  # docs.
+  class StandaloneSite < Data
+    include Part
+    include Separate
+
+    # The version whose section the site shows.
+    attr_reader version: _Version
+
+    # The contents of each of the section's files, by its path from the root
+    # of the site.
+    attr_reader files: Hash[String, String]
+
+    # The classes and modules of the docs, to whose pages a link to a source
+    # file leads.
+    attr_reader class_pages: ClassPages
+
+    # The standalone section the site shows.
+    attr_reader standalone: Standalone
+
+    # The site of +standalone+ in +version+, of +files+, by their paths from
+    # the site's root, leading a link to a source file to a page of
+    # +class_pages+.
+    def self.new: (version: _Version, files: Hash[String, String], class_pages: ClassPages, standalone: Standalone) -> instance
+
+    # The site of +standalone+ in +version+, of +files+, by their paths from
+    # the site's root, leading a link to a source file to a page of
+    # +class_pages+.
+    def initialize: (version: _Version, files: Hash[String, String], class_pages: ClassPages, standalone: Standalone) -> void
+
+    # No sections, whatever the settings give, so the site's sidebar lists
+    # every page in one Pages section.
+    def sections: () -> Sections
+
+    # What the title adds after the version's label: the section's title,
+    # such as Examples.
+    def subtitle: () -> String
+
+    # The folders of the version's docs that the site is written into.
+    def folders: () -> Array[String]
+  end
+end

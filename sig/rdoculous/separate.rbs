@@ -1,0 +1,40 @@
+module RDoculous
+  # What a part that is a separate site inside a version needs for Separate
+  # to give it a main page, a sidebar, and a search of its own.
+  interface _Separate
+    # The contents of each file the run reads, by its path from the run's
+    # root.
+    def files: () -> Hash[String, String]
+
+    # The folders, outermost first, from the root of the version's docs to
+    # where the run writes.
+    def folders: () -> Array[String]
+  end
+
+  # What every part that is a separate site inside a version does alike: the
+  # viewer of the examples, and the site of each standalone section. Such a
+  # part has a sidebar, a search, and a main page of its own, and leads back
+  # to the docs.
+  module Separate : _Separate
+    # The README at the root of the site's files, if there is one.
+    def main_page: () -> MainPage
+
+    # A link back to the docs.
+    def navigation: () -> singleton(BackLink)
+
+    # Whether the version has no file for the site.
+    def empty?: () -> bool
+
+    # The index of +pages+, as the site's main page when its root holds no
+    # README.
+    def root_index: (Folder pages) -> Array[FolderIndex]
+
+    # No sections, whatever the settings give, so the site's sidebar lists
+    # every page in one Pages section.
+    def sections: () -> Sections
+
+    # The folder of each section that lists any of +pages+: one Pages
+    # section holding them all.
+    def listed: (Array[Page] pages) -> Array[Folder]
+  end
+end

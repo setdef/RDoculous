@@ -30,6 +30,13 @@ module RDoculous
     # one.
     def file_types: () -> FileTypes
 
+    # Whether the node makes the section standalone.
+    def standalone?: () -> bool
+
+    # The section the node gives for the path +path+, standing alone when
+    # the node says so.
+    def with_path: (String path) -> Section
+
     # The groups inside the node, each with the calls that apply to the
     # section.
     def groups: () -> Holders

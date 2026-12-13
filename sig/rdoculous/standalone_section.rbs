@@ -1,0 +1,11 @@
+module RDoculous
+  # A section of the docs' sidebar that a project's settings make standalone,
+  # which RDoculous builds as a separate site inside each version: a section
+  # in every other way, and the docs' sidebar lists it as it lists any other.
+  class StandaloneSection < Section
+    # The site in the whole folder names of the section's pattern before its
+    # first wildcard, such as docs for docs/{how-to,reference}/**, titled by
+    # the section's anchor text.
+    def site: () -> Standalone
+  end
+end

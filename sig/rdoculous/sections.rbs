@@ -47,6 +47,10 @@ module RDoculous
     # a Markdown or RDoc file, which stays a page.
     def lists_file?: (String path) -> bool
 
+    # The separate sites that the standalone sections among them are built
+    # as.
+    def sites: () -> Sites
+
     private
 
     # The section that holds the file at +path+: the first whose pattern

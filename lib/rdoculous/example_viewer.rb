@@ -3,6 +3,7 @@
 module RDoculous
   class ExampleViewer < Data.define(:version, :files, :class_pages)
     include Part
+    include Separate
 
     FOLDER = "examples"
 
@@ -15,14 +16,6 @@ module RDoculous
     def subtitle = FOLDER
 
     def folders = [FOLDER]
-
-    def main_page = MainPage::DEFAULT
-
-    def navigation = BackLink
-
-    def empty? = files.empty?
-
-    def root_index(pages) = [FolderIndex.new(pages, folders)]
 
     def sections = SECTIONS
   end

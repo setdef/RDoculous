@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Build a section of the docs' sidebar as a separate site inside each version with `standalone=#true`, such as `section "Examples" path="examples/**" standalone=#true`. RDoculous writes the section's pages into the folder its path names before its first wildcard, with a sidebar and a search of those pages alone, and leaves them out of the docs' own pages and search. The docs' sidebar lists the section in its place, as it lists any other section, each of its links leads into that site, and the site's sidebar leads back to the docs. The section's path has to start with a folder, such as `examples/**`.
+
 - Give the site's front page, the list of versions at the site's root, your website's header, navigation, and footer with the `version-index` setting, the path of an ERB template in your project, such as `version-index "docs/.front-page.html.erb"`. RDoculous reads the template from the commit that HEAD points to, renders it with Ruby's ERB in its `-` trim mode, and runs its Ruby without loading any other file or gem of your project. The template has three locals:
   - `name`, the project's name;
   - `style_sheets`, the path from the site's root of each style sheet that the latest version's pages link, such as `v1.2/css/rdoc.css`, in their order;

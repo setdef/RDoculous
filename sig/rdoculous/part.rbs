@@ -81,6 +81,10 @@ module RDoculous
 
     # The sections the sidebar lists the run's pages in.
     def sections: () -> Sections
+
+    # The folder of each section of the sidebar that lists any of +pages+,
+    # the run's, in the order the settings give the sections.
+    def listed: (Array[Page] pages) -> Array[Folder]
   end
 
   # What every part of a version does alike.

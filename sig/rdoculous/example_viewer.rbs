@@ -4,6 +4,7 @@ module RDoculous
   # search and a sidebar of its own, and a link back to the docs.
   class ExampleViewer < Data
     include Part
+    include Separate
 
     # The folder of the version, and of its docs, that the viewer reads and
     # is written into.
@@ -45,19 +46,6 @@ module RDoculous
 
     # The examples folder of the version's docs, as a list of folders.
     def folders: () -> Array[String]
-
-    # The README in the examples folder, if there is one.
-    def main_page: () -> MainPage
-
-    # A link back to the docs.
-    def navigation: () -> singleton(BackLink)
-
-    # Whether the version has no example files.
-    def empty?: () -> bool
-
-    # The index of +pages+, as the viewer's main page when the examples
-    # folder holds no README.
-    def root_index: (Folder pages) -> Array[FolderIndex]
 
     # SECTIONS, whatever the settings give, so the viewer's sidebar lists
     # every example in one Pages section, and each Ruby example's page shows

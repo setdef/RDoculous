@@ -44,6 +44,9 @@ module RDoculous
     # True.
     def catch_all?: () -> bool
 
+    # Nil: the pages of a section without a path are pages of the docs.
+    def site: () -> Standalone?
+
     # The section's anchor text in the sidebar: its title, as written, else
     # Pages.
     def anchor_text: () -> String

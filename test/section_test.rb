@@ -16,6 +16,10 @@ class SectionTest < Minitest::Test
 
   def test_has_no_file_types_by_default = assert_equal RDoculous::FileTypes::NONE, section("docs/**").file_types
 
+  def test_is_no_site_of_its_own_unless_the_settings_make_it_standalone = assert_nil section("docs/**").site
+
+  def test_is_a_site_in_the_folders_before_its_pattern_s_first_wildcard_when_standalone = assert_equal RDoculous::Standalone.new(folders: %w[docs], title: "Guides"), RDoculous::Section.new(title: "Guides", pattern: RDoculous::PathPattern.new(text: "docs/{how-to,reference}/**")).standing_alone.site
+
   def test_doesn_t_catch_all = assert_equal false, section("docs/**").catch_all?
 
   def test_has_its_title_as_written_as_its_anchor_text = assert_equal "How-to guides", section("docs/how-to/**", title: "How-to guides").anchor_text

@@ -15,6 +15,21 @@ module RDoculous
       # The switcher that each page shows.
       attr_reader switcher: Switcher
 
+      # The sections that the docs' sidebar lists the pages in.
+      def sections: () -> Sections
+
+      # The separate sites inside each version.
+      def sites: () -> Sites
+
+      # Those of +files+, a version's by their paths in it, that are pages of
+      # the docs: neither an example nor a page of a separate site.
+      def documented: (Hash[String, String] files) -> Hash[String, String]
+
+      # The pages of the separate sites among +files+, a version's by their
+      # paths in it, as the docs' sidebar lists them, without the pages the
+      # sidebar hides.
+      def elsewhere: (Hash[String, String] files) -> Array[Page]
+
       # The CSS files that each page links after RDoculous' style sheet.
       attr_reader style_sheets: Array[String]
 
