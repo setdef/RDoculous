@@ -41,6 +41,14 @@ class SetupTest < Minitest::Test
     assert_predicate status, :success?
   end
 
+  def test_installs_pre_commit_with_pip_so_that_no_mise_backend_must_find_uv_first
+    setup_with(GLIBC_LDD, "MISE_ENV" => nil)
+
+    pip_install = File.readlines(File.join(@bin, "mise.log"), chomp: true).grep(/\Ax -- pip install /)
+
+    assert_match(/pre-commit==\d+\.\d+\.\d+/, pip_install.join(" "))
+  end
+
   private def stub(name, script)
     path = File.join(@bin, name)
     File.write(path, "#!/bin/sh\n#{script}")

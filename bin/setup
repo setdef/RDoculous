@@ -26,13 +26,16 @@ if [[ ${ldd_version} == *musl* && ,${MISE_ENV:-}, != *,musl,* ]]; then
   exit 1
 fi
 
+# pre-commit installs with pip too, since mise's pypi backend needs uv installed
+# before it starts, and mise 2026.11.10 once asked for pipx instead (#85).
+#
 # reuse detects the encoding of each file with libmagic, and falls back to
 # charset-normalizer when libmagic isn't there, as on Windows. The extra
 # installs the fallback on every system. The version is exact, as the pins in
 # mise.toml are, so the gate doesn't move under a push.
 if command -v mise >/dev/null 2>&1; then
   mise install
-  mise x -- pip install 'reuse[charset-normalizer]==6.3.0'
+  mise x -- pip install 'reuse[charset-normalizer]==6.3.0' 'pre-commit==4.7.0'
   mise x -- bundle install
   mise x -- reuse download --all
   mise x -- bin/install-pym

@@ -9,6 +9,8 @@ class MiseTest < Minitest::Test
   MISE = File.read(File.join(ROOT, "mise.toml"))
   SHA256 = /checksum = "sha256:\h{64}"/
 
+  def test_mise_pins_no_tool_that_a_backend_installs_with_uv_or_pipx = refute_match(/^"(pypi|pipx):/, MISE)
+
   def test_mise_installs_libclang_on_linux_only = assert_match(/^\[tools\."http:libclang"\]\nversion = "[\d.]+"\nos = \["linux"\]$/, MISE)
 
   def test_each_linux_architecture_has_a_checked_libclang_wheel = %w[linux-x64 linux-arm64].each do |platform|

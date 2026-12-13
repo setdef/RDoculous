@@ -14,12 +14,8 @@ ruby = "4.1.0-preview2"
 # ferro-kdl needs Rust 1.95 or newer, and ferro-usage_lib needs 1.91 or newer.
 rust = "1.95.0"
 
-# reuse runs on Python (bin/setup installs it with pip).
+# reuse and pre-commit run on Python (bin/setup installs them with pip).
 python = "3.14.11"
-
-# pre-commit installs from PyPI with uv.
-uv = "0.13.13"
-"pypi:pre-commit" = "4.7.0"
 
 # ShellCheck lints the shell scripts under bin/ (rake shellcheck).
 shellcheck = "0.12.0"
