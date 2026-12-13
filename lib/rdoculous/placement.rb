@@ -16,7 +16,9 @@ module RDoculous
 
     def class_pages = part.class_pages
 
-    def listing?(path) = part.listing?(in_version(path))
+    def listing?(path) = part.listing?(path)
+
+    def listing_for?(file) = listing?(in_version(file.relative_name))
 
     private def part = @part || Unplaced
   end
