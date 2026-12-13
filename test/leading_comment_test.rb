@@ -67,6 +67,10 @@ class LeadingCommentTest < Minitest::Test
 
   def test_passes_over_comments_with_no_text = assert_equal "A cart.", text("#{HEADER}require \"shop\"\n# A cart.\nclass Cart\nend\n")
 
+  def test_leaves_out_a_line_of_a_heredoc_that_starts_with_a_hash = assert_equal "", text("require \"shop\"\nputs <<~TEXT\n# Shop\n\nTEXT\n")
+
+  def test_leaves_out_an_embedded_document = assert_equal "", text("=begin\n# Notes.\n=end\nputs 1\n")
+
   def test_is_the_whole_comment_of_a_file_with_no_code = assert_equal "Notes.", text("# Notes.\n")
 
   def test_is_empty_without_a_comment = assert_equal "", text("puts 1\n")

@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- RDoculous reads a Ruby example's leading comment as Ruby reads the file, and leaves out a line of a heredoc that starts with `#`, which Ruby reads as part of a string. Before, the example's page could show such a line as its comment.
 - An image in a Markdown page that is wider than the page's column shrinks to the column, as on GitHub.com. Before, it ran past the column and made the page scroll sideways.
 - A Markdown file that isn't valid UTF-8 gets a page, which shows the bytes that aren't UTF-8 as replacement characters (�). Before, the build left the file out, either without a message or with a warning from RDoc that gave the path of a temporary copy, and a link to its page led nowhere.
 - RDoculous reads the text inside a raw `<textarea>` or `<title>` as text, as a browser does. Before, `check-links` failed a build on a link written as text there that led nowhere, and RDoculous copied into the site the file such a link named.

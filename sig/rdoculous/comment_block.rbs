@@ -1,34 +1,27 @@
 module RDoculous
   # Lines that each hold only a comment, one after another, in the source of
-  # a Ruby example, with what comes before and after them.
+  # a Ruby example.
   class CommentBlock < Data
     # What a comment's :include: directive includes: nothing, though RDoc
     # would read the file given in it.
     INCLUDED: ^(String file, String indent) -> String
 
-    # The block that +match+, a match of RubyLine::COMMENTS in the source of
-    # the example at +path+, found.
-    def self.of: (MatchData match, String path) -> CommentBlock
+    # The lines of the example's source, each with its line break.
+    attr_reader lines: Array[String]
 
-    # The block's lines, as the source has them.
-    attr_reader comment: String
-
-    # The source before the block.
-    attr_reader before: String
-
-    # The source after the block.
-    attr_reader after: String
+    # The numbers of the block's lines, one after another, counting from 1.
+    attr_reader run: Array[Integer]
 
     # The path of the example, relative to the root of the version's files.
     attr_reader path: String
 
-    # The block of the lines +comment+, between +before+ and +after+, in the
+    # The block of the lines numbered +run+ among +lines+, the source of the
     # example at +path+.
-    def self.new: (comment: String, before: String, after: String, path: String) -> instance
+    def self.new: (lines: Array[String], run: Array[Integer], path: String) -> instance
 
-    # The block of the lines +comment+, between +before+ and +after+, in the
+    # The block of the lines numbered +run+ among +lines+, the source of the
     # example at +path+.
-    def initialize: (comment: String, before: String, after: String, path: String) -> void
+    def initialize: (lines: Array[String], run: Array[Integer], path: String) -> void
 
     # Whether the block can lead the example: it comes before the code; or
     # each of its lines starts at the margin, and a blank line or the end of
@@ -52,7 +45,16 @@ module RDoculous
     # The block's lines, without the spaces and tabs before each.
     def unindented: () -> String
 
-    # The line of the source where the block starts, counting from 1.
+    # The block's lines, as the source has them.
+    def comment: () -> String
+
+    # The source's lines from its start to the end of the block.
+    def head: () -> Array[String]
+
+    # The source after the block.
+    def after: () -> String
+
+    # The number of the line where the block starts, counting from 1.
     def line: () -> Integer
   end
 end

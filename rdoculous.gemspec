@@ -39,6 +39,9 @@ Gem::Specification.new do |spec|
   # files that pages link to.
   spec.add_dependency "html-pipeline", "~> 3.2"
   spec.add_dependency "selma", "~> 0.5"
+  # Parses each Ruby example, to find the comment that leads it. RDoc
+  # depends on it too, so the app gains no gem.
+  spec.add_dependency "prism", "~> 2.3"
   # Humanizes, pluralizes, and singularizes the titles of the groups in the
   # docs' Examples section. It has no dependencies of its own.
   spec.add_dependency "dry-inflector", "~> 1.3"

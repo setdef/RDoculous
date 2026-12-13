@@ -1,10 +1,7 @@
 module RDoculous
-  # Patterns of the lines of an example's Ruby, which LeadingComment and
-  # CommentBlock read around each comment.
+  # Patterns of the lines of an example's Ruby, which CommentBlock reads
+  # around each comment.
   module RubyLine
-    # Matches lines that each hold only a comment, one line after another.
-    COMMENTS: Regexp
-
     # Matches what may come before the code: comments and blank lines.
     BEFORE_CODE: Regexp
 

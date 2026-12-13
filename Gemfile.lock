@@ -25,6 +25,7 @@ PATH
       ferro-kdl (~> 0.6.0)
       ferro-usage_lib (~> 0.12.0)
       html-pipeline (~> 3.2)
+      prism (~> 2.3)
       rdoc (= 8.1.0)
       selma (~> 0.5)
 

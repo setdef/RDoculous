@@ -3,16 +3,12 @@
 module RDoculous
   class LeadingComment
     def initialize(source, path)
-      @source = RDoc::Encoding.remove_magic_comment(source)
+      @comments = RubyComments.new(source: RDoc::Encoding.remove_magic_comment(source))
       @path = path
     end
 
     def text = texts.grep(/\S/).first.to_s
 
-    private def texts = blocks.select(&:leads?).map(&:text)
-
-    private def blocks = matches.map { CommentBlock.of(it, @path) }
-
-    private def matches = @source.enum_for(:scan, RubyLine::COMMENTS).filter_map { Regexp.last_match }
+    private def texts = @comments.blocks(@path).select(&:leads?).map(&:text)
   end
 end
