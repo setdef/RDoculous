@@ -50,28 +50,24 @@ class CheckLinksTest < Minitest::Test
 
   def test_finds_a_link_to_an_id_a_class_page_doesn_t_have
     @repository.write("README.md" => "# Shop\n\nSee [the price](Shop/Cart.html#method-i-price) and [the cost](Shop/Cart.html#method-i-cost).\n", "lib/shop/cart.rb" => CartSource::RUBY).commit
-    settings("check-links #true\n")
 
     assert_equal %w[README_md index].map { "rdoculous: trunk/#{it}.html links to Shop/Cart.html#method-i-cost, which leads nowhere" }, broken_links
   end
 
   def test_finds_a_link_to_a_heading_of_an_rdoc_page_that_isn_t_there
     @repository.write("README.md" => "# Shop\n\nSee [setup](doc/notes.rdoc#label-Setup) and [usage](doc/notes.rdoc#label-Usage).\n", "doc/notes.rdoc" => "= Setup\n\nText.\n").commit
-    settings("check-links #true\n")
 
     assert_equal %w[README_md index].map { "rdoculous: trunk/#{it}.html links to doc/notes_rdoc.html#label-Usage, which leads nowhere" }, broken_links
   end
 
   def test_finds_a_link_in_raw_html_and_reaches_an_id_in_it
     @repository.write("README.md" => %(# Shop\n\n<a name="here"></a> [here](#here) <a href="gone.html">gone</a>\n)).commit
-    settings("check-links #true\n")
 
     assert_equal %w[README_md index].map { "rdoculous: trunk/#{it}.html links to ./gone.html, which leads nowhere" }, broken_links
   end
 
   def test_finds_a_link_in_a_page_of_the_examples_viewer
     @repository.write("README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\n[gone](gone.md)\n", "examples/cart/app.rb" => "puts 1\n").commit
-    settings("check-links #true\n")
 
     assert_equal ["rdoculous: trunk/examples/cart/README_md.html links to ./gone_md.html, which leads nowhere"], broken_links
   end

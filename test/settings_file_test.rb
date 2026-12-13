@@ -64,9 +64,9 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_the_project_s_name = assert_equal "The Shop", settings(%(name "The Shop"\n)).name
 
-  def test_reads_the_opt_in_to_checking_links = assert settings("check-links #true\n").check_links?
+  def test_reads_check_links_turned_on = assert settings("check-links #true\n").check_links?
 
-  def test_reads_an_opt_out_of_checking_links = refute settings("check-links #false\n").check_links?
+  def test_reads_check_links_turned_off = refute settings("check-links #false\n").check_links?
 
   def test_leaves_what_a_file_doesn_t_set_at_its_default = assert_equal RDoculous::Settings::DEFAULT, settings("// Nothing yet.\n")
 
