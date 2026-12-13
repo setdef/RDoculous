@@ -7,13 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- A Markdown file's math and Mermaid diagrams are drawn in the reader's browser, as on GitHub.com: `$x^2$`, `$$` blocks, and fenced `math` blocks by MathJax, and fenced `mermaid` blocks by Mermaid, in the page's light or dark theme. The site holds the scripts, with their licenses, in a `libraries/` folder beside the versions, so a page loads nothing from another server, and a site is about 6 MB larger. A diagram is drawn only when a web server serves the site, not when a browser opens it from files, and a diagram that asks for the ELK layout stays as its source.
-
 ### Changed
 
 - A site of a project with no release has a `latest/` folder, a copy of `trunk/`, so a link to `latest/` works from the project's first build. The front page shows trunk as `trunk (latest)`. Once the project has a release, `latest/` is a copy of the folder of the release with the highest version number.
+
+## [0.5.0] - 2026-12-13
+
+### Added
+
+- A Markdown file's math and Mermaid diagrams are drawn in the reader's browser, as on GitHub.com: `$x^2$`, `$$` blocks, and fenced `math` blocks by MathJax, and fenced `mermaid` blocks by Mermaid, in the page's light or dark theme. The site holds the scripts, with their licenses, in a `libraries/` folder beside the versions, so a page loads nothing from another server, and a site is about 6 MB larger. A diagram is drawn only when a web server serves the site, not when a browser opens it from files, and a diagram that asks for the ELK layout stays as its source.
 
 ### Removed
 
@@ -185,7 +187,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/setdef/RDoculous/releases/tag/v0.5.0
 [0.4.1]: https://github.com/setdef/RDoculous/releases/tag/v0.4.1
 [0.4.0]: https://github.com/setdef/RDoculous/releases/tag/v0.4.0
 [0.3.1]: https://github.com/setdef/RDoculous/releases/tag/v0.3.1
