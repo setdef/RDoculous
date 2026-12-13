@@ -14,15 +14,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The sidebar's Pages section no longer has the id `fileindex-section`, which Aliki's template gave it, so a style sheet or script that selects `#fileindex-section` matches nothing. Each section of the sidebar, the Pages section included, is a `div` with the class `nav-section`.
+
+### Fixed
+
+- When you write a group pattern twice in the `examples` setting, as in `group "app_*"` given twice, the Examples section lists the group once, not once for each time.
+
+## [0.4.0] - 2026-12-13
+
+### Changed
+
 - **Breaking:** The `examples` setting no longer takes a `hide` child node. Use the `hide` setting with a path from the repository's root, such as `hide "examples/verify_*"` in place of `examples { hide "verify_*" }`.
 - **Breaking:** The `hide` setting leaves the pages its patterns cover out of the site's search too, as well as out of the sidebar: the search of the docs and the search of the examples viewer. To keep such pages in the search, give the setting `searchable=#true`, as in `hide "docs/faq.md" searchable=#true`.
 - The sidebar shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to. This holds for the Pages section and for the examples viewer's sidebar.
 - A build reads each version's list of files from git once, where it read the list three times, so a build of a project with many versions makes fewer calls to git.
 - The `check-links` setting checks the links in your pages as RDoculous renders them, so a build that checks links takes less time. It no longer checks the links that RDoculous and RDoc write themselves, such as those of the sidebar, the version switcher, and a folder's index, or a link to an id that only the theme's templates give, such as the search field's.
-
-### Fixed
-
-- When you write a group pattern twice in the `examples` setting, as in `group "app_*"` given twice, the Examples section lists the group once, not once for each time.
 
 ## [0.3.1] - 2026-12-13
 
@@ -156,7 +161,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/setdef/RDoculous/releases/tag/v0.4.0
 [0.3.1]: https://github.com/setdef/RDoculous/releases/tag/v0.3.1
 [0.3.0]: https://github.com/setdef/RDoculous/releases/tag/v0.3.0
 [0.2.0]: https://github.com/setdef/RDoculous/releases/tag/v0.2.0
