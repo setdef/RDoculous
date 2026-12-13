@@ -4,4 +4,4 @@ source "https://rubygems.org"
 
 # Fledge builds RDoculous from here, so Fledge and its gems stay out of the
 # app. The commit Fledge is pinned at decides which runtime the build downloads.
-gem "fledge", github: "setdef/Fledge", ref: "48e2599a9959808664f04388e6dda3f787c21f15"
+gem "fledge", github: "setdef/Fledge", ref: "01cd709fd4fdc3acc4b8b712a4ac59ad7dd81509"

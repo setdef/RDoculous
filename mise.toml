@@ -3,12 +3,13 @@
 # installs what this file pins first.
 
 [tools]
-# The Ruby in every Fledge runtime, which the app ships with. Fledge, at the
-# commit in build/Gemfile, builds its runtimes from this preview and moves to
-# 4.1.0 once Ruby releases it (runtime/sources.yml in setdef/Fledge). Keep this
-# pin on the Ruby that build/Gemfile's Fledge commit ships. On Windows, mise's
-# ruby installs only RubyInstaller's builds, which have no preview, so on
-# Windows mise installs this Ruby from http:ruby, below.
+# The Ruby that Fledge's ruby pin lists (runtime/sources.yml in setdef/Fledge)
+# at the commit in build/Gemfile. Fledge builds its Windows runtimes from it,
+# and its macOS and Linux runtimes hold Outfit's build of Ruby's master in its
+# place, so the apps for those systems ship another Ruby 4.1 than the gate
+# runs on (docs/contributors/building-the-app.md). On Windows, mise's ruby
+# installs only RubyInstaller's builds, which have no preview, so on Windows
+# mise installs this Ruby from http:ruby, below.
 ruby = { version = "4.1.0-preview2", os = ["unix"] }
 
 # Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
