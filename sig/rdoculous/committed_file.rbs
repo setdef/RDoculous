@@ -1,29 +1,25 @@
 module RDoculous
-  # The CSS file that a project's settings give for every page to link, and
-  # what makes it unfit.
-  class StyleSheet < Data
-    # The faults of the style sheet that +document+, a settings file that
-    # matches Schema::SETTINGS, gives, as the line of the setting, in the
+  # A file of the project whose path a setting gives, such as a style sheet,
+  # and what makes it unfit.
+  class CommittedFile < Data
+    # The faults of the style sheets that +document+, a settings file that
+    # matches Schema::SETTINGS, gives, as the line of each setting, in the
     # project whose repository's root is +root+. None when it gives none, or
-    # when the style sheet is fit.
+    # when each is fit.
     def self.faults: (Ferro::Kdl::KdlDocument document, String root) -> Array[Fault]
 
-    # The fault of the style sheet that +setting+ gives, in the project whose
-    # repository's root is +root+, or nil when the style sheet is fit.
-    def self.of: (Setting setting, String root) -> Fault?
-
-    # The style-sheet setting.
+    # The setting that gives the file's path.
     attr_reader setting: Setting
 
     # The root of the project's repository.
     attr_reader root: String
 
-    # The style sheet that +setting+ gives, in the project whose repository's
-    # root is +root+.
+    # The file that +setting+ gives, in the project whose repository's root
+    # is +root+.
     def self.new: (setting: Setting, root: String) -> instance
 
-    # The style sheet that +setting+ gives, in the project whose repository's
-    # root is +root+.
+    # The file that +setting+ gives, in the project whose repository's root
+    # is +root+.
     def initialize: (setting: Setting, root: String) -> void
 
     # The fault at the setting's line when the commit that HEAD points to has
@@ -31,6 +27,9 @@ module RDoculous
     def fault: () -> Fault?
 
     private
+
+    # What the fault says: what the setting takes, and which path isn't it.
+    def complaint: () -> String
 
     # The path the setting gives.
     def path: () -> String
