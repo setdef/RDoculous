@@ -23,11 +23,16 @@ module RDoculous
 
     def examples = @settings.examples
 
-    def style_sheets = [@settings.style_sheet].compact.map { File.join(root, it) }
+    def style_sheets(folder) = Copy.new(folder).write(style_sheet_files)
 
     def versions = [Trunk.new(git: @git, sources:), *releases]
 
     def latest = releases.first
+
+    private def style_sheet_files
+      path = @settings.style_sheet
+      path ? Trunk.new(git: @git).read([path]) : {}
+    end
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded)
 

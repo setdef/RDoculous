@@ -17,7 +17,7 @@ class SiteTest < Minitest::Test
     def name = "Broken"
     def versions = raise(RDoculous::Error, "git ls-tree failed")
     def latest = nil
-    def style_sheets = []
+    def style_sheets(_folder) = []
     def examples = RDoculous::ExampleSettings::DEFAULT
   end
 
@@ -116,7 +116,7 @@ class SiteTest < Minitest::Test
   Project = Data.define(:name, :versions) do
     def latest = nil
     def check_links? = false
-    def style_sheets = []
+    def style_sheets(_folder) = []
     def examples = RDoculous::ExampleSettings::DEFAULT
   end
 
@@ -181,9 +181,10 @@ class SiteTest < Minitest::Test
     assert_path_exists File.join(public, "trunk", "index.html")
   end
 
-  def test_links_the_style_sheet_of_the_checkout_from_every_page_of_every_version = in_folder do |public|
+  def test_links_the_committed_style_sheet_from_every_page_of_every_version = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v1.0.0")
     repository.write(".config/rdoculous/config.kdl" => %(style-sheet "doc/custom.css"\n), "doc/custom.css" => "body { color: red; }\n").commit
+    File.write(File.join(repository.root, "doc/custom.css"), ".UNCOMMITTED {}\n")
     SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
 
     %w[trunk v1.0].each do |folder|

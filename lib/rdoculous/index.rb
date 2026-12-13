@@ -6,6 +6,8 @@ module RDoculous
 
     ALIKI_STYLE_SHEET = "css/rdoc.css"
 
+    def self.of(look) = new(name: look.name, switcher: look.switcher, style_sheets: look.style_sheets)
+
     def initialize(name:, switcher:, style_sheets:)
       @name = name
       @switcher = switcher

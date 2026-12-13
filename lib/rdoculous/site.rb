@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "tmpdir"
+
 module RDoculous
   class Site
     def initialize(project:, output:, err:)
@@ -9,30 +11,28 @@ module RDoculous
     end
 
     def build
-      @output.replace { write(it) }
+      Dir.mktmpdir { |sheets| @output.replace { write(it, sheets) } }
       @err.puts "rdoculous: wrote the site to #{@output}"
     end
 
-    private def write(folder)
-      switcher = Switcher.of(@project)
-      write_versions(folder, switcher)
-      index(switcher).write(folder)
+    private def write(folder, sheets)
+      look = look_with(sheets)
+      write_versions(folder, look)
+      Index.of(look).write(folder)
       check(folder)
     end
 
-    private def index(switcher) = Index.new(name: @project.name, switcher:, style_sheets: @project.style_sheets)
+    private def look_with(sheets) = Theme::Look.new(name: @project.name, switcher: Switcher.of(@project), style_sheets: @project.style_sheets(sheets), examples: @project.examples)
 
     private def check(folder) = (Pages.new(folder).check_links if @project.check_links?)
 
-    private def write_versions(folder, switcher) = switcher.versions.each { write_version(folder, it, switcher) }
+    private def write_versions(folder, look) = look.versions.each { write_version(folder, it, look) }
 
-    private def write_version(folder, version, switcher)
+    private def write_version(folder, version, look)
       @err.puts "rdoculous: building #{version.label}"
-      reference(version, switcher).write(folder)
+      reference(version, look).write(folder)
     end
 
-    private def reference(version, switcher) = Reference.new(look: look(switcher.showing(version)), version:, err: @err)
-
-    private def look(switcher) = Theme::Look.new(name: @project.name, switcher:, style_sheets: @project.style_sheets, examples: @project.examples)
+    private def reference(version, look) = Reference.new(look: look.showing(version), version:, err: @err)
   end
 end

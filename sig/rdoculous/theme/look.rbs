@@ -26,6 +26,13 @@ module RDoculous
       # ExampleSettings::DEFAULT does.
       def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], ?examples: ExampleSettings) -> void
 
+      # The versions that the look's switcher lists.
+      def versions: () -> Array[_Version]
+
+      # The look of the pages of +version+, whose switcher shows it as the
+      # current version.
+      def showing: (_Version version) -> Look
+
       # RDoc's arguments for the title of +part+'s pages, and for the style
       # sheets that each page links after Aliki's: RDoculous', then the
       # look's, in that order, since RDoc links them in the order given.

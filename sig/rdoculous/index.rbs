@@ -12,6 +12,11 @@ module RDoculous
     @switcher: Switcher
     @style_sheets: Array[String]
 
+    # The index page of the site whose pages have +look+: it lists the
+    # versions that the look's switcher does and links the look's style
+    # sheets.
+    def self.of: (Theme::Look look) -> Index
+
     # The index page of the site of the project named +name+, which lists
     # the versions that +switcher+ does and links the style sheets that a
     # page of the latest release links, or of trunk when there is no

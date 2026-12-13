@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** The docs of trunk come from the commit that `HEAD` names, as each release's come from its tag, and no longer from the files in your checkout. A file that git doesn't track, such as a draft in `doc/`, and a change you haven't committed no longer reach the site, so commit a change before you build to see it. The settings file and a `style-sheet` file are still read from the checkout, and a `style-sheet` file must be one that `HEAD` holds.
+- **Breaking:** The docs of trunk come from the commit that `HEAD` names, as each release's come from its tag, and no longer from the files in your checkout. A file that git doesn't track, such as a draft in `doc/`, and a change you haven't committed no longer reach the site, so commit a change before you build to see it. A `style-sheet` file comes from that commit too, and must be a plain file in it. The settings file is still read from the checkout.
 
 ### Fixed
 

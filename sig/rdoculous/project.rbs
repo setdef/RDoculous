@@ -56,9 +56,11 @@ module RDoculous
     # project's settings say.
     def examples: () -> ExampleSettings
 
-    # The full path of each CSS file in the checkout that the project's
-    # settings give for every page to link, or none when they give none.
-    def style_sheets: () -> Array[String]
+    # Writes each CSS file that the project's settings give for every page to
+    # link, as the commit that HEAD points to holds it, into +folder+, at its
+    # path from the root of the repository, and gives the full path of each.
+    # None when the settings give none.
+    def style_sheets: (String folder) -> Array[String]
 
     # Trunk, then each release, newest first.
     def versions: () -> Array[_Version]
@@ -68,6 +70,10 @@ module RDoculous
     def latest: () -> Release?
 
     private
+
+    # The contents of each CSS file that the project's settings give, as the
+    # commit that HEAD points to holds it, by its path.
+    def style_sheet_files: () -> Hash[String, String]
 
     # Which of the repository's files each version's docs are built from, as
     # the project's settings say.

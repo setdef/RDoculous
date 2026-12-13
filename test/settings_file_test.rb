@@ -51,7 +51,7 @@ class SettingsFileTest < Minitest::Test
   def test_counts_lines_by_bytes = assert_equal ".config/rdoculous/config.kdl:2: name takes a string, not 1", failure(%(// Café \u{1F38A}\nname 1\n))
 
   def test_stops_with_the_line_of_a_style_sheet_that_no_file_of_the_project_is = assert_equal(
-    ".config/rdoculous/config.kdl:2: style-sheet takes the path of a file that the commit HEAD names holds, and doc/missing.css isn't one",
+    ".config/rdoculous/config.kdl:2: style-sheet takes the path of a plain file in the commit that HEAD points to, and doc/missing.css isn't one",
     stopped(%(name "Shop"\nstyle-sheet "doc/missing.css"\n))
   )
 
@@ -65,13 +65,22 @@ class SettingsFileTest < Minitest::Test
 
   def test_stops_on_a_style_sheet_that_is_a_folder = assert_match(/:1: style-sheet takes .*doc isn't one\z/, stopped(%(style-sheet "doc"\n), files: { "doc/custom.css" => "body {}\n" }))
 
-  def test_s_project_names_the_checkout_s_file_of_its_style_sheet = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) { assert_equal [File.join(it.root, "doc/custom.css")], it.style_sheets }
+  def test_s_project_writes_the_committed_file_of_its_style_sheet_into_a_folder = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) do |project|
+    Dir.mktmpdir { |folder| assert_equal [File.join(File.realpath(folder), "doc/custom.css")], project.style_sheets(File.realpath(folder)).each { |path| assert_equal "body {}\n", File.read(path) } }
+  end
+
+  def test_s_project_leaves_an_uncommitted_edit_of_its_style_sheet_out_of_the_folder = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) do |project|
+    File.write(File.join(project.root, "doc/custom.css"), ".UNCOMMITTED {}\n")
+    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style_sheets(folder).map { File.read(it) } }
+  end
+
+  def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(File.join(@root, "missing")).style_sheets(@root)
 
   def test_s_project_gives_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.main_page }
 
   def test_s_project_names_no_main_page_without_a_setting = in_repository(nil) { assert_equal RDoculous::MainPage::DEFAULT, it.main_page }
 
-  def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style_sheets }
+  def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style_sheets(@root) }
 
   def test_s_project_takes_its_name_from_the_settings_file = in_repository(%(name "The Shop"\n)) { assert_equal "The Shop", it.name }
 
