@@ -67,9 +67,10 @@ module RDoculous
     def anchor_text: () -> String
 
     # The folder that the section shows +pages+ in, called by the section's
-    # anchor text, with the section's calls: the folder that the whole folder names in the pattern
-    # before its first wildcard lead to, such as docs for
-    # docs/{how-to,reference}/**, which holds every page the pattern covers.
+    # anchor text, to which the section's calls apply: the folder that the
+    # whole folder names in the pattern before its first wildcard lead to,
+    # such as docs for docs/{how-to,reference}/**, which holds every page the
+    # pattern covers.
     def folder: (Array[Page] pages) -> Folder
   end
 end
