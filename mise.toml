@@ -1,4 +1,4 @@
-# The tools RDoculous needs on a Mac with Apple silicon, pinned exactly.
+# The tools RDoculous needs, pinned exactly.
 # Run each command through mise, as `mise x -- bundle exec rake`, and mise
 # installs what this file pins first.
 
@@ -7,8 +7,8 @@
 # commit in build/Gemfile, builds its runtimes from this preview and moves to
 # 4.1.0 once Ruby releases it (runtime/sources.yml in setdef/Fledge). Keep this
 # pin on the Ruby that build/Gemfile's Fledge commit ships. On Windows, mise's
-# ruby installs only RubyInstaller's builds, which have no preview, so Windows
-# takes this Ruby from http:ruby, below.
+# ruby installs only RubyInstaller's builds, which have no preview, so on
+# Windows mise installs this Ruby from http:ruby, below.
 ruby = { version = "4.1.0-preview2", os = ["unix"] }
 
 # Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
@@ -38,8 +38,8 @@ platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/do
 # on macOS, and a stock Linux computer has none. This is the libclang 18.1.1
 # wheel of PyPI's libclang package, LLVM's own build, by the URLs and SHA-256s
 # that PyPI records. A wheel is a zip, which mise unpacks as it is, so the
-# library is in libclang-18.1.1.data/platlib/clang/native, which
-# RDOCULOUS_LIBCLANG, below, names.
+# library is in libclang-18.1.1.data/platlib/clang/native, and
+# RDOCULOUS_LIBCLANG, below, is that folder's path.
 [tools."http:libclang"]
 version = "18.1.1"
 os = ["linux"]
