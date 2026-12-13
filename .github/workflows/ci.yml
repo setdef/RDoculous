@@ -95,7 +95,7 @@ jobs:
         env:
           LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
         with:
-          version: 2026.12.2
+          version: 2026.12.7
           install: false
           cache_save_post: true
           cache_key: "{{default}}-{{env.LOCKS}}"
@@ -156,12 +156,12 @@ jobs:
         include:
           - platform: x86_64-linux-musl
             runner: ubuntu-24.04
-            mise: mise-v2026.12.2-linux-x64-musl.tar.xz
-            mise-sha256: 1089a41e173e10bb15bc3462e72c1c79a80c63eca489e8d77b5e1293b01a86a7
+            mise: mise-v2026.12.7-linux-x64-musl.tar.xz
+            mise-sha256: 7b09e2e1ab3aaf5d402117b7d1f4a405bf1e1d4513bda07786cf48e544ac712a
           - platform: aarch64-linux-musl
             runner: ubuntu-24.04-arm
-            mise: mise-v2026.12.2-linux-arm64-musl.tar.xz
-            mise-sha256: 1b5c3a520b3208fcd22d8d59d3c066ddf68229d58e1cd2bb51ba941587d540f0
+            mise: mise-v2026.12.7-linux-arm64-musl.tar.xz
+            mise-sha256: 55498775a343d15e567c445acb14f252dad3abfb49f7ee05eebddff6e1b27e2a
     env:
       ALPINE: docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
     steps:
@@ -185,7 +185,7 @@ jobs:
           MISE: ${{ matrix.mise }}
           MISE_SHA256: ${{ matrix.mise-sha256 }}
         run: |
-          curl --fail --silent --show-error --location --max-time 300 --output "${RUNNER_TEMP}/mise.tar.xz" "https://github.com/jdx/mise/releases/download/v2026.12.2/${MISE}"
+          curl --fail --silent --show-error --location --max-time 300 --output "${RUNNER_TEMP}/mise.tar.xz" "https://github.com/jdx/mise/releases/download/v2026.12.7/${MISE}"
           echo "${MISE_SHA256}  ${RUNNER_TEMP}/mise.tar.xz" | sha256sum --check
           tar -xJf "${RUNNER_TEMP}/mise.tar.xz" -C "${RUNNER_TEMP}" mise/bin/mise
           mkdir -p "${RUNNER_TEMP}/home"
@@ -259,7 +259,7 @@ jobs:
         env:
           LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
         with:
-          version: 2026.12.2
+          version: 2026.12.7
           install: false
           cache_save_post: true
           cache_key: "{{default}}-{{env.LOCKS}}"

@@ -51,7 +51,7 @@ jobs:
         env:
           LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
         with:
-          version: 2026.12.2
+          version: 2026.12.7
           install: false
           cache_save_post: true
           cache_key: "{{default}}-{{env.LOCKS}}"
