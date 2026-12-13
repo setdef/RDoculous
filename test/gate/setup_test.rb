@@ -40,6 +40,6 @@ class SetupTest < Minitest::Test
 
   private def setup_with
     environment = { "PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}" }
-    Open3.capture2e(environment, File.join(ROOT, "bin/setup"), chdir: ROOT)
+    Open3.capture2e(environment, "bash", File.join(ROOT, "bin/setup"), chdir: ROOT)
   end
 end

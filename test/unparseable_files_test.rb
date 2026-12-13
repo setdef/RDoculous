@@ -63,8 +63,12 @@ class UnparseableFilesTest < Minitest::Test
     refute_includes @err.string, Dir.tmpdir
   end
 
+  # RDoc reads the version's files from a temporary folder beside this test's,
+  # so ../../ leaves it, and the name after that reaches this test's.
   def test_stops_the_build_at_an_include_outside_the_version
-    error = assert_raises(RDoculous::Error) { capture_io { build("lib/shop.rb" => "# :include: ../../../../../../etc/hosts\nmodule Shop\nend\n") } }
+    File.write(File.join(@site, "secret.txt"), "A secret.\n")
+    outside = "../../#{File.basename(@site)}/secret.txt"
+    error = assert_raises(RDoculous::Error) { capture_io { build("lib/shop.rb" => "# :include: #{outside}\nmodule Shop\nend\n") } }
 
     assert_includes error.message, "which is outside the version's files"
   end

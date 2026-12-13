@@ -121,7 +121,7 @@ class GitHubPagesInstallTest < Minitest::Test
     FileUtils.mkdir_p(app)
     write_executable(File.join(app, "rdoculous"), %(#!/bin/sh\necho "$@" >>"$ARGS"\n))
     archive = File.join(@fixtures, ARCHIVE)
-    system("tar", "-czf", archive, "-C", @folder, "rdoculous-x86_64-linux", exception: true)
+    system("tar", "-czf", ARCHIVE, "-C", @folder, "rdoculous-x86_64-linux", chdir: @fixtures, exception: true)
     File.write(File.join(@fixtures, "SHA256SUMS"), "#{'2' * 64}  #{OTHER_ARCHIVE}\n#{listed || Digest::SHA256.file(archive).hexdigest}  #{ARCHIVE}\n")
   end
 
