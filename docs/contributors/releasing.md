@@ -8,7 +8,7 @@ This page is for people who change RDoculous's GitHub Actions workflows or its r
 - **CI** (`ci.yml`) runs the gate on every platform a release ships an app for, builds and runs the app on each, runs Poka-Yoke Mutation, and ends with Cutter's release. Pushes that arrive while a run goes are tested together in the next run.
 - **Build cop** (`build-cop.yml`) runs Cutter's build cop after Gate and CI.
 
-Gate is separate from CI so that each push gets its own verdict within minutes, since GitHub ends a run only when its slowest job ends, and CI's app builds take minutes after the gate. That per-push verdict is also why `.config/cutter.yml` makes Gate the build cop's per-push workflow.
+Gate is separate from CI so that each push gets its own verdict within minutes, since GitHub ends a run only when its slowest job ends, and CI's app builds take minutes after the gate. That per-push verdict is also why Gate is the build cop's per-push workflow in `.config/cutter.yml`.
 
 Poka-Yoke Mutation takes far longer than the gate, so it runs only in CI, and the release waits for it.
 

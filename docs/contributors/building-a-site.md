@@ -31,13 +31,13 @@ The folder doesn't keep RDoc's `:include:` directive in, since RDoc follows a pa
 
 A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps each page in its file's folder, so the URL leads to the same path on the site as in git. RDoculous copies each file a page links to or shows to that path, rather than to a separate folder with each URL changed to match.
 
-- **Only the files pages use, and only the version's files.** Copying folders by name would publish unused images and drafts, and miss files such as the `LICENSES/*.txt` a README links to. RDoc's `--copy-files` takes its list before any page renders, so it can't follow the pages' links. A URL that leaves the version, by a scheme, by `//`, or out of the root with `..`, copies nothing.
+- **Only the files pages use, and only the version's files.** Copying folders by name would publish unused images and drafts, and miss files such as the `LICENSES/*.txt` a README links to. RDoc's `--copy-files` takes its list before any page renders, so it can't follow the pages' links. RDoculous copies nothing for a URL that leaves the version, by a scheme, by `//`, or out of the root with `..`.
 - **A path from the root leads from the page.** GitHub leads `/doc/images/chart.png` from the root of the repository, and a browser would lead it from the root of the server. `RootLinks` gives RDoc the URL as a browser reads it from the page, before RDoc writes the link.
 - **A link to a source file leads to its class's page.** RDoc doesn't write a page for a file in `lib/` or `sig/`, so a guide's link to `../lib/shop/cart.rb` leads to the page of the class whose name matches the path by Ruby's naming convention, or else of the nearest module that matches its folders. RDoc's record of the classes a file defines can't tell the file's class from the modules around it.
 
 ### Traps
 
-- **The order of the prepends matters.** `FileLinks` must read a URL before `SourceLinks` sends it to a class's page, or it would copy the class's page as a file; `RootLinks`, prepended last, runs first, so the others read an ordinary relative URL. `lib/rdoculous.rb` holds that order.
+- **The order of the prepends matters.** `FileLinks` must read a URL before `SourceLinks` sends it to a class's page, or it would copy the class's page as a file; `RootLinks`, prepended last, runs first, so the others read an ordinary relative URL. `lib/rdoculous.rb` has that order.
 - In a page that RDoc renders, such as a Ruby file's comments, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the site, not of the repository.
 - A relative URL in a comment in `lib/` leads from the folder of its class's page, such as `Shop/`, as a browser reads it.
 
@@ -53,8 +53,8 @@ A reader who knows a project from GitHub expects its Markdown files to read the 
 
 `CodeBlock` replaces with colored HTML each fenced block that has a language in its info string, once, when the file is parsed, so the page's two renderings, one for its links and one for its ids, share it. GitHub colors a block by the first word of its info string, for the languages Linguist lists.
 
-- **Ruby comes from RDoc's colorizer.** A block of Ruby (`ruby`, or an alias Linguist lists, such as `rb`) is written with classes such as `ruby-keyword`, which Aliki's style sheet colors in both themes. The colorizer reads Ripper's tokens, so it follows the Ruby that RDoculous runs, where a grammar written for a text editor misreads syntax such as an endless `def`, and it colors Ruby that doesn't parse.
-- **Every other language comes from commonmarker's syntax highlighter,** which writes a span for each scope of a TextMate grammar. With `theme: ""` it writes the scopes as classes, not as styles that the sanitizer would remove. `CodeBlock` gives each class the prefix `hl-`, because scope names such as `source`, `meta`, and `class` are ordinary words that the theme's rules or a project's raw HTML could meet. `rdoculous.css` colors a few scopes with Aliki's colors, so a scope the style sheet doesn't color has the color of the scope around it.
+- **Ruby comes from RDoc's colorizer.** A block of Ruby (`ruby`, or an alias Linguist lists, such as `rb`) is written with classes such as `ruby-keyword`, which Aliki's style sheet has colors for in both themes. The colorizer reads Ripper's tokens, so it follows the Ruby that RDoculous runs, where a grammar written for a text editor misreads syntax such as an endless `def`, and it colors Ruby that doesn't parse.
+- **Every other language comes from commonmarker's syntax highlighter,** which writes a span for each scope of a TextMate grammar. With `theme: ""` it writes the scopes as classes, not as styles that the sanitizer would remove. `CodeBlock` gives each class the prefix `hl-`, because scope names such as `source`, `meta`, and `class` are ordinary words that the theme's rules or a project's raw HTML could meet. `rdoculous.css` has Aliki's colors for a few scopes, so a scope with no color there has the color of the scope around it.
 - **A raw `<span class="hl-keyword">` is colored too.** The prefix keeps the vocabulary apart from the theme's, and nothing in it hides or moves an element.
 
 ### Why the page is sanitized afterward
@@ -132,7 +132,7 @@ RDoc keeps a comment only with the code below it, never with the file, so RDocul
 
 ### The Examples section
 
-The titles of the Examples section's groups come from dry-inflector, which carries English plurals so RDoculous doesn't carry them. Checked 2026-12-12 with dry-inflector 1.3.1 on Ruby 4.1.0-preview2 (macOS, arm64): `require "dry/inflector"` loads 6 files, all its own, with no dependencies or C extensions. ActiveSupport's inflector loads 31 files from three gems, and its gem would add 11 gems to the app, two of which compile C extensions on each platform.
+The titles of the Examples section's groups come from dry-inflector, which pluralizes English words so RDoculous doesn't have to. Checked 2026-12-12 with dry-inflector 1.3.1 on Ruby 4.1.0-preview2 (macOS, arm64): `require "dry/inflector"` loads 6 files, with no dependencies or C extensions. ActiveSupport's inflector loads 31 files from three gems, and its gem would add 11 gems to the app, two of which compile C extensions on each platform.
 
 ## Pages RDoc doesn't write
 
@@ -148,7 +148,7 @@ A main page in a folder, such as `profile/README.md`, renders at two paths, `ind
 
 ## The front page
 
-The front page is HTML that RDoculous writes, outside RDoc's templates. It links the style sheets of the latest release's pages, or trunk's, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which `rdoculous.css` lays out as a block. A project's style sheet can rely on that class.
+The front page is HTML that RDoculous writes, outside RDoc's templates. It links the style sheets of the latest release's pages, or trunk's, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which browsers lay out as a block by the rules in `rdoculous.css`. A project's style sheet can rely on that class.
 
 ## The output folder is replaced whole
 
@@ -182,7 +182,7 @@ A link off the site is skipped, so the check never makes a network request. The 
 ### Traps
 
 - **A new Aliki can change a class page's ids.** The test that compares `ClassAnchors` with a built page lists the ids that only the templates give, so it fails on an id that `ClassAnchors` doesn't list.
-- **The notes hold each page's path in its version, and the check puts the version's folder in front of it.** A page at `index.html` in the docs of `v1.2` is `v1.2/index.html` to the check.
+- **The notes list each page's path in its version, and the check puts the version's folder in front of it.** A page at `index.html` in the docs of `v1.2` is `v1.2/index.html` to the check.
 - **A page that no run noted has no anchors.** A link to it with a fragment other than an empty one or `top`, such as a link to an id on a folder's index, leads nowhere.
 
 ## What it doesn't do
@@ -190,4 +190,4 @@ A link off the site is skipped, so the check never makes a network request. The 
 - It keeps nothing between builds, so every build rebuilds every version, and a new RDoculous reaches them all.
 - A broken link in a release's docs fails every build of a project that checks links.
 - The sidebar orders pages by their files' paths, not their titles.
-- The viewer gives a page only to the Ruby and Markdown files of `examples/`, and a class's name in an example's comment isn't a link, since the viewer's store doesn't hold the reference.
+- The viewer gives a page only to the Ruby and Markdown files of `examples/`, and a class's name in an example's comment isn't a link, since the viewer's store doesn't have the reference.
