@@ -1,19 +1,19 @@
 module RDoculous
-  # The folder of a site whose path always leads to the docs of the newest
-  # release, so that a link to it needs no edit when a release comes out.
+  # The folder of a site whose path always leads to the docs of the latest
+  # version, so that nobody has to edit a link to it when a release comes out.
   class LatestFolder
     # The name of the folder, which a link to the site can lead to.
     NAME: String
 
-    @release: _Version
+    @version: _Version
 
-    # The folder of +release+, the newest release of a project.
-    def initialize: (_Version release) -> void
+    # The folder of +version+, the latest version of a project.
+    def initialize: (_Version version) -> void
 
     # Writes the folder into the site in +site+, as a copy of the folder of
-    # +release+'s docs, which the site holds already. A page in the copy
-    # shows +release+ as its version, and leads each link as the page in
-    # +release+'s folder does.
+    # +version+'s docs, which the site holds already. A page in the copy
+    # shows +version+ as its version, and leads each link as the page in
+    # +version+'s folder does.
     def write: (String site) -> void
   end
 end

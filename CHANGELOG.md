@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A Markdown file's math and Mermaid diagrams are drawn in the reader's browser, as on GitHub.com: `$x^2$`, `$$` blocks, and fenced `math` blocks by MathJax, and fenced `mermaid` blocks by Mermaid, in the page's light or dark theme. The site holds the scripts, with their licenses, in a `libraries/` folder beside the versions, so a page loads nothing from another server, and a site is about 6 MB larger. A diagram is drawn only when a web server serves the site, not when a browser opens it from files, and a diagram that asks for the ELK layout stays as its source.
 
+### Changed
+
+- A site of a project with no release has a `latest/` folder, a copy of `trunk/`, so a link to `latest/` leads to the docs from the project's first build. The front page shows trunk as `trunk (latest)`. Once the project has a release, `latest/` is a copy of the folder of the release with the highest version number.
+
 ### Removed
 
 - **Breaking:** Releases have no app for Linux with musl, such as Alpine, so there is no `rdoculous-x86_64-linux-musl.tar.gz` or `rdoculous-aarch64-linux-musl.tar.gz`. Earlier releases keep theirs.

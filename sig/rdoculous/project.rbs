@@ -27,6 +27,7 @@ module RDoculous
   class Project
     @git: Git
     @releases: Array[Release]?
+    @trunk: Trunk?
     @settings: Settings
 
     # The project whose repository holds +folder+, with the settings of its
@@ -69,9 +70,9 @@ module RDoculous
     # Trunk, then each release, newest first.
     def versions: () -> Array[_Version]
 
-    # The newest release, which is one of #versions, or nil when the project
-    # has no release.
-    def latest: () -> Release?
+    # The latest version, which is one of #versions: the release with the
+    # highest version number, or trunk when the project has no release.
+    def latest: () -> (Release | Trunk)
 
     private
 
@@ -82,6 +83,9 @@ module RDoculous
     # Which of the repository's files each version's docs are built from, as
     # the project's settings say.
     def sources: () -> Sources
+
+    # Trunk, made once.
+    def trunk: () -> Trunk
 
     # Each release, newest first, read from git once.
     def releases: () -> Array[Release]

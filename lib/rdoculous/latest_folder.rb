@@ -6,8 +6,8 @@ module RDoculous
   class LatestFolder
     NAME = "latest"
 
-    def initialize(release) = @release = release
+    def initialize(version) = @version = version
 
-    def write(site) = FileUtils.cp_r(File.join(site, @release.folder), File.join(site, NAME))
+    def write(site) = FileUtils.cp_r(File.join(site, @version.folder), File.join(site, NAME))
   end
 end

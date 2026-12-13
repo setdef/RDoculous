@@ -10,7 +10,7 @@ class ProjectTest < Minitest::Test
 
   def test_has_trunk_then_each_release_newest_first = assert_equal %w[trunk v1.2.1 v1.1.0], project.versions.map(&:label)
 
-  def test_s_latest_release_is_its_newest = assert_equal "v1.2.1", project.latest&.label
+  def test_s_latest_release_is_its_newest = assert_equal "v1.2.1", project.latest.label
 
   def test_s_latest_release_is_one_of_its_versions
     project = self.project
@@ -18,10 +18,12 @@ class ProjectTest < Minitest::Test
     assert_includes project.versions, project.latest
   end
 
-  def test_has_no_latest_release_before_its_first
+  def test_s_latest_version_is_trunk_before_its_first_release
     repository = Repository.new.commit
+    project = RDoculous::Project.new(repository.root)
 
-    assert_nil RDoculous::Project.new(repository.root).latest
+    assert_equal "trunk", project.latest.label
+    assert_includes project.versions, project.latest
   ensure
     repository&.delete
   end

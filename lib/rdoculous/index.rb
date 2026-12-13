@@ -20,6 +20,6 @@ module RDoculous
 
     private def names = [ALIKI_STYLE_SHEET, *[Theme::STYLESHEET, *@style_sheets].map { File.basename(it) }]
 
-    private def folder = (@switcher.latest || @switcher.versions.first).folder
+    private def folder = @switcher.latest.folder
   end
 end

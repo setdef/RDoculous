@@ -7,7 +7,7 @@ module RDoculous
 
       def self.to(version, latest:, current:)
         folder = version.folder
-        new(label: version.label, folder:, latest: folder == latest&.folder, current: folder == current&.folder)
+        new(label: version.label, folder:, latest: folder == latest.folder, current: folder == current&.folder)
       end
 
       def name = "#{label}#{LATEST if latest}"

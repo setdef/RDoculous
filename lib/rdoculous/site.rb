@@ -22,9 +22,7 @@ module RDoculous
       check(folder, notes)
     end
 
-    private def beside_versions(look) = [*latest, Index.of(look), Libraries.new]
-
-    private def latest = [@project.latest].compact.map { LatestFolder.new(it) }
+    private def beside_versions(look) = [LatestFolder.new(@project.latest), Index.of(look), Libraries.new]
 
     private def look_with(sheets) = Theme::Look.new(name: @project.name, switcher: Switcher.of(@project), style_sheets: @project.style_sheets(sheets), examples: @project.examples, sidebar: @project.sidebar)
 

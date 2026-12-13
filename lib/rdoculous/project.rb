@@ -27,9 +27,9 @@ module RDoculous
 
     def style_sheets(folder) = Copy.new(folder).write(style_sheet_files)
 
-    def versions = [Trunk.new(git: @git, sources:), *releases]
+    def versions = [trunk, *releases]
 
-    def latest = releases.first
+    def latest = releases.first || trunk
 
     private def style_sheet_files
       path = @settings.style_sheet
@@ -37,6 +37,8 @@ module RDoculous
     end
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded)
+
+    private def trunk = @trunk ||= Trunk.new(git: @git, sources:)
 
     private def releases = @releases ||= Release.all(@git, sources:)
   end

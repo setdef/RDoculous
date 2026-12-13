@@ -1,6 +1,6 @@
 module RDoculous
   # The site's index page, at its root: a list of every version, with the
-  # latest release marked, each linking to the main page of its docs.
+  # latest version marked, each linking to the main page of its docs.
   class Index
     # The page's template.
     TEMPLATE: ERB
@@ -19,9 +19,8 @@ module RDoculous
 
     # The index page of the site of the project named +name+, which lists
     # the versions that +switcher+ does and links the style sheets that a
-    # page of the latest release links, or of trunk when there is no
-    # release: Aliki's, RDoculous', and the files at +style_sheets+, in that
-    # order.
+    # page of +switcher+'s latest version links: Aliki's, RDoculous', and the
+    # files at +style_sheets+, in that order.
     def initialize: (name: String, switcher: Switcher, style_sheets: Array[String]) -> void
 
     # Writes the page into the folder +site+, as index.html.

@@ -53,13 +53,6 @@ class SiteTest < Minitest::Test
     stylesheets(read("index.html")).each { assert_path_exists File.join(output, it) }
   end
 
-  def test_links_the_style_sheets_of_trunk_from_its_index_when_there_is_no_release = in_folder do |public|
-    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" }), Version.new("v0.1.0-rc.1", "v0.1", {})]
-    output, = SiteTest.build_into(public, project: Project.new("Cart", versions))
-
-    assert_equal %w[trunk/css/rdoc.css trunk/rdoculous.css], stylesheets(File.read(File.join(output, "index.html")))
-  end
-
   def test_leads_latest_to_the_docs_of_the_newest_release = %w[index.html doc/guide_md.html examples/cart/app_rb.html].each do |page|
     assert_equal read("v1.2/#{page}").sub(%r{<nav class="rdoculous-versions".*?</nav>}m, ""), read("latest/#{page}").sub(%r{<nav class="rdoculous-versions".*?</nav>}m, ""), page
     assert_includes read("latest/#{page}"), "Release 1.2.1." if page == "index.html"
@@ -67,11 +60,16 @@ class SiteTest < Minitest::Test
 
   def test_shows_the_newest_release_as_the_current_version_on_the_pages_of_latest = assert_includes read("latest/doc/guide_md.html"), "<summary>v1.2.1</summary>"
 
-  def test_builds_no_latest_before_the_first_release = in_folder do |public|
-    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" })]
-    output, = SiteTest.build_into(public, project: Project.new("Cart", versions))
+  def test_treats_trunk_as_the_latest_version_before_the_first_release = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Cart\n\nOn trunk.\n").commit
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+    index = File.read(File.join(public, "index.html"))
 
-    refute_path_exists File.join(output, "latest")
+    assert_equal File.read(File.join(public, "trunk", "index.html")), File.read(File.join(public, "latest", "index.html"))
+    assert_equal [["trunk/index.html", "trunk (latest)"]], index.scan(%r{<a href="([^"]+)">([^<]+)</a>})
+    assert_equal %w[trunk/css/rdoc.css trunk/rdoculous.css], stylesheets(index)
+  ensure
+    repository&.delete
   end
 
   def test_marks_the_body_of_its_index_so_that_a_style_sheet_can_single_it_out = assert_includes read("index.html"), '<body class="rdoculous-front-page">'
@@ -136,7 +134,7 @@ class SiteTest < Minitest::Test
   end
 
   Project = Data.define(:name, :versions) do
-    def latest = nil
+    def latest = versions.first
     def check_links? = false
     def style_sheets(_folder) = []
     def examples = RDoculous::ExampleSettings::DEFAULT

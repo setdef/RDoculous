@@ -18,8 +18,6 @@ class SwitcherTest < Minitest::Test
     switcher.links
   )
 
-  def test_marks_no_version_as_the_latest_when_there_is_no_release = assert_equal %w[trunk v1.2.1 v1.1.0], switcher(latest: nil).links.map(&:name)
-
   def test_marks_no_version_as_current_on_the_site_s_index = assert_equal [false, false, false], switcher(current: nil).links.map(&:current)
 
   def test_tells_versions_apart_by_their_folders = assert_equal [false, true, false], switcher(current: Version.new("v1.2.0", "v1.2")).links.map(&:current)
@@ -33,7 +31,7 @@ class SwitcherTest < Minitest::Test
 
   def test_offers_a_choice_when_there_are_several_versions = assert_predicate switcher, :offers_choice?
 
-  def test_offers_no_choice_when_there_is_one_version = refute_predicate RDoculous::Switcher.new(versions: [TRUNK], latest: nil, current: TRUNK), :offers_choice?
+  def test_offers_no_choice_when_there_is_one_version = refute_predicate RDoculous::Switcher.new(versions: [TRUNK], latest: TRUNK, current: TRUNK), :offers_choice?
 
   def test_links_to_a_version_s_main_page_from_the_site_s_root = assert_equal "v1.1/index.html", Link.new("v1.1.0", "v1.1", false, false).href(Pathname("."))
 

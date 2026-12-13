@@ -168,13 +168,13 @@ A main page in a folder, such as `profile/README.md`, renders at two paths, `ind
 
 ## The latest folder
 
-A site's `latest/` folder is a copy of the newest minor version's folder, made after every version is written. A second build of that release would repeat its RDoc runs, and the copy is the same pages: each page leads its links from the place it is in, as a browser reads them, so they lead the same from either folder. The pages in `latest/` keep the newest release's label in their switcher, so a reader sees which release they read.
+A site's `latest/` folder is a copy of the latest version's folder, made after every version is written. The latest version is the newest release, or trunk when the project has no release, so a link to `latest/` leads somewhere from a project's first build. `Project#latest` is the one place RDoculous makes that choice, and RDoculous copies `latest/`, marks the switcher, and picks the front page's style sheets by it, so the three never disagree. A second build of that version would repeat its RDoc runs, and the copy is the same pages: each page leads its links from the place it is in, as a browser reads them, so they lead the same from either folder. The pages in `latest/` keep the latest version's label in their switcher, so a reader sees which version they read.
 
-The switcher and the front page leave `latest/` out, since it would repeat the newest release. The link check reads the notes of the pages RDoc wrote, which the copy repeats, so it doesn't read the copy.
+The switcher and the front page leave `latest/` out, since it would repeat the latest version. The link check reads the notes of the pages RDoc wrote, which the copy repeats, so it doesn't read the copy.
 
 ## The front page
 
-The front page is HTML that RDoculous writes, outside RDoc's templates. It links the style sheets of the latest release's pages, or trunk's, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which browsers lay out as a block by the rules in `rdoculous.css`. A project's style sheet can rely on that class.
+The front page is HTML that RDoculous writes, outside RDoc's templates. It links the style sheets of the latest version's pages, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which browsers lay out as a block by the rules in `rdoculous.css`. A project's style sheet can rely on that class.
 
 ## The output folder is replaced whole
 

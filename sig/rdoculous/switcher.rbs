@@ -7,25 +7,25 @@ module RDoculous
     # them.
     attr_reader versions: Array[_Version]
 
-    # The newest release, or nil when there is no release.
-    attr_reader latest: _Version?
+    # The latest version, which the switcher marks.
+    attr_reader latest: _Version
 
     # The version whose docs the page is part of, or nil on the site's index
     # page.
     attr_reader current: _Version?
 
-    # The switcher of +project+'s versions, which marks its latest release,
+    # The switcher of +project+'s versions, which marks its latest version,
     # as the site's index page shows it.
     def self.of: (Project project) -> Switcher
 
     # The switcher of +versions+, which marks +latest+ and +current+.
-    def self.new: (versions: Array[_Version], latest: _Version?, current: _Version?) -> instance
+    def self.new: (versions: Array[_Version], latest: _Version, current: _Version?) -> instance
 
     # The switcher of +versions+, which marks +latest+ and +current+.
-    def initialize: (versions: Array[_Version], latest: _Version?, current: _Version?) -> void
+    def initialize: (versions: Array[_Version], latest: _Version, current: _Version?) -> void
 
     # A copy of the switcher with other values.
-    def with: (?versions: Array[_Version], ?latest: _Version?, ?current: _Version?) -> instance
+    def with: (?versions: Array[_Version], ?latest: _Version, ?current: _Version?) -> instance
 
     # The switcher as the pages of +version+ show it.
     def showing: (_Version version) -> Switcher

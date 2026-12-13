@@ -196,7 +196,7 @@ class ThemeOfOneVersionTest < Minitest::Test
 
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
-    switcher = RDoculous::Switcher.new(versions: [VERSION], latest: nil, current: VERSION)
+    switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
     RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: VERSION).write(@site)
   end
 
