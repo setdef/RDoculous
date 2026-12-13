@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class ThemePartialsTest < Minitest::Test
+  Store = Struct.new(:all_classes_and_modules)
+
+  def test_renders_a_partial_that_rdoculous_doesn_t_change_as_aliki_has_it = assert_equal ["_footer.rhtml"], partials(%w[Shop]).rendering("_footer.rhtml")
+
+  def test_renders_rdoculous_s_switcher_and_script_after_aliki_s_header = assert_equal ["_header.rhtml", "#{RDoculous::Theme::FOLDER}/_versions.rhtml", "#{RDoculous::Theme::FOLDER}/_user_content.rhtml"], partials(%w[Shop]).rendering("_header.rhtml")
+
+  def test_renders_rdoculous_s_lists_of_pages_in_place_of_aliki_s = assert_equal ["#{RDoculous::Theme::FOLDER}/_sidebar_pages.rhtml", "#{RDoculous::Theme::FOLDER}/_sidebar_navigation.rhtml"], partials(%w[Shop]).rendering("_sidebar_pages.rhtml")
+
+  def test_renders_aliki_s_list_of_classes_when_the_store_has_any = assert_equal ["_sidebar_classes.rhtml"], partials(%w[Shop]).rendering("_sidebar_classes.rhtml")
+
+  def test_renders_nothing_for_aliki_s_list_of_classes_when_the_store_has_none = assert_empty partials([]).rendering("_sidebar_classes.rhtml")
+
+  def test_changes_the_same_partials_whether_or_not_the_store_has_classes = assert_equal partials(%w[Shop]).rendering("_header.rhtml"), partials([]).rendering("_header.rhtml")
+
+  private def partials(classes) = RDoculous::Theme::Partials.of(Store.new(classes))
+end

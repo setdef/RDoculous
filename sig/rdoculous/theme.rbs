@@ -49,17 +49,9 @@ module RDoculous
     # header, on every page.
     SCRIPT: String
 
-    # The partials that RDoculous renders for each of Aliki's that it changes,
-    # in order: Aliki's own by its name, and RDoculous' by its full path.
-    PARTIALS: Hash[String, Array[String]]
-
-    # PARTIALS for a run whose store holds no classes or modules, such as an
-    # examples viewer's: Aliki's list of them renders as nothing.
-    CLASSLESS_PARTIALS: Hash[String, Array[String]]
-
     @look: Look
     @part: _Part
-    @partials: Hash[String, Array[String]]
+    @partials: Partials
     @pages: Folder?
     @listed: Array[Folder]?
 
@@ -85,7 +77,7 @@ module RDoculous
     def write_style_sheet: () -> void
 
     # Renders the partial named +file_name+, for the page being rendered, as
-    # PARTIALS say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' lists of
+    # +Partials+ say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' lists of
     # pages in place of Aliki's, then the part's navigation; any other partial
     # as Aliki has it. A run whose store holds no classes or modules renders
     # nothing for Aliki's list of them.

@@ -13,17 +13,10 @@ module RDoculous
 
     SCRIPT = "#{FOLDER}/rdoculous.js"
 
-    PARTIALS = {
-      "_header.rhtml" => ["_header.rhtml", "#{FOLDER}/_versions.rhtml", "#{FOLDER}/_user_content.rhtml"],
-      "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml", "#{FOLDER}/_sidebar_navigation.rhtml"],
-    }.freeze
-
-    CLASSLESS_PARTIALS = PARTIALS.merge("_sidebar_classes.rhtml" => Array.new).freeze
-
     def initialize(store, options, look, part)
       super(store, options)
       @look = look
-      @partials = store.all_classes_and_modules.empty? ? CLASSLESS_PARTIALS : PARTIALS
+      @partials = Partials.of(store)
       @part = part
     end
 
@@ -32,7 +25,7 @@ module RDoculous
       FileUtils.cp(SCRIPT, ".", noop: dry_run)
     end
 
-    def render(file_name) = @partials.fetch(file_name, [file_name]).map { super(it) }.join
+    def render(file_name) = @partials.rendering(file_name).map { super(it) }.join
 
     def switcher = @look.switcher
 
