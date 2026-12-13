@@ -83,14 +83,14 @@ GEM
     erubi (1.13.1)
     ffi (1.17.4)
     fileutils (1.8.1)
-    flay (2.13.3)
+    flay (2.14.5)
       erubi (~> 1.10)
-      path_expander (~> 1.0)
-      ruby_parser (~> 3.0)
+      path_expander (~> 2.0)
+      prism (>= 1.9, < 3)
       sexp_processor (~> 4.0)
-    flog (4.8.0)
-      path_expander (~> 1.0)
-      ruby_parser (~> 3.1, > 3.1.0)
+    flog (4.10.0)
+      path_expander (~> 2.0)
+      prism (>= 1.9, < 3)
       sexp_processor (~> 4.8)
     html-pipeline (3.2.4)
       selma (~> 0.4)
@@ -116,7 +116,7 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    path_expander (1.1.3)
+    path_expander (2.0.2)
     prism (2.3.0)
     public_suffix (7.1.0)
     racc (1.8.1)
@@ -230,7 +230,7 @@ DEPENDENCIES
   ferro-kdl!
   ferro-usage_lib!
   flay (~> 2.13)
-  flog (= 4.8.0)
+  flog (= 4.10.0)
   minitest (~> 6.0)
   ostruct (~> 0.6.3)
   rake (~> 13.0)
@@ -269,8 +269,8 @@ CHECKSUMS
   ferro-usage_lib (0.12.0)
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   fileutils (1.8.1) sha256=2d541a1ee34a9ed5c4f054be8fb819a26b5d654488a31dc8806917cf448b9cc3
-  flay (2.13.3) sha256=664cea795a61a8bff71b9a3e4d5fca50f70308c99f6be93b522fc75ff25dd289
-  flog (4.8.0) sha256=e04d0fc334175d00d765ddfb7b631ae3df39ed7f80f28aad8f72b996927fa2e4
+  flay (2.14.5) sha256=2f6c97ade18eacc87dabdc8a1a2fa5cbd80b84eb0e290cea7af257ac0801a206
+  flog (4.10.0) sha256=2343b36f8cbd7bf0c1236a5669eb9a38e2ea8f92f5a02bfd79585be5c55a1a40
   html-pipeline (3.2.4) sha256=b6029ddc1e6f8e67e8d0d1b0100f0965a3d807807eab1e1d2b7c5e2d34afb72e
   ice_nine (0.11.2) sha256=5d506a7d2723d5592dc121b9928e4931742730131f22a1a37649df1c1e2e63db
   json (3.3.0) sha256=94cf56d788d6c3f7728e8e8d8d1a33f6423f8497a65239c0710dd6a3320f4a0a
@@ -283,7 +283,7 @@ CHECKSUMS
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
-  path_expander (1.1.3) sha256=bea16440dea5a770b9765312c8037931cc576f4f2872d71133a3e480028f9f67
+  path_expander (2.0.2) sha256=e1558e0b025b1db79cd2a5625ca6b22ef869c1e4b64d2e824007d593208ed5ab
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
