@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** The site's search finds only the reference, the classes, modules, constants, and methods of `lib/` and `sig/`, as the search of a site that RDoc builds alone does. It no longer finds a guide by its title or an example by its path, and the examples viewer's search finds nothing; the sidebar lists those pages. `searchable=#true` on a `hide` setting has no effect.
+
 ## [0.6.0] - 2026-12-13
 
 ### Added

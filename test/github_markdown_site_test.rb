@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "json"
 require_relative "test_helper"
 
 class GitHubMarkdownSiteTest < Minitest::Test
@@ -53,12 +52,5 @@ class GitHubMarkdownSiteTest < Minitest::Test
 
   def test_titles_a_guide_in_the_sidebar_with_its_first_heading = assert_includes read("doc/tour_md.html"), ">The guide</a>"
 
-  def test_finds_a_guide_in_the_search_by_its_first_heading_and_paragraph = assert_equal(
-    { "name" => "The guide", "snippet" => "Read this first." },
-    search.find { it["path"] == "doc/guide_md.html" }.slice("name", "snippet")
-  )
-
   private def read(path) = File.read(File.join(@site, "trunk", path))
-
-  private def search = JSON.parse(read("js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
 end

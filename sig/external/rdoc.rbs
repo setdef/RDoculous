@@ -61,10 +61,6 @@ module RDoc
 
     # RDoc's default theme, Aliki.
     class Aliki < Darkfish
-      # The entries of the search, one for each class, module, constant, and
-      # method, each with its name, full name, type, and path.
-      def build_search_index: () -> Array[Hash[Symbol, String]]
-
       # Copies Aliki's style sheets and scripts into the docs' folder.
       def write_style_sheet: () -> void
     end

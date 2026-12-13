@@ -36,8 +36,6 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_keeps_a_link_to_a_file_whose_name_is_a_class_s_but_is_no_source = assert_includes html("[the cart](../lib/shop/cart)"), 'href="../lib/shop/cart"'
 
-  def test_gives_the_search_rdoc_s_snippet_of_a_page_it_renders = assert_equal "<p>Read this first.\n", RDoculous::PageText.of(file("doc/guide.rdoc", "Read this first.\n")).snippet
-
   def test_leaves_a_fragment_of_a_page_rdoc_renders_as_it_is = assert_equal "label-Start", RDoculous::PageText.of(file("doc/faq.rdoc", "== Start\n")).anchor("label-Start")
 
   def test_sends_a_link_to_the_main_page_to_the_index = assert_includes html("[the README](../README.md#install)"), 'href="../index.html#install"'
@@ -140,8 +138,6 @@ class GitHubMarkdownPageTest < Minitest::Test
   def test_titles_the_page_with_its_first_heading = assert_equal "The guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n\n## The `guide`\n")).title
 
   def test_titles_a_page_without_a_heading_with_its_name = assert_equal "guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n")).title
-
-  def test_gives_the_search_the_first_paragraph = assert_equal "Read this first.", RDoculous::SearchEntry.new(file("doc/guide.md", "# Guide\n\nRead this first.\n")).to_index[:snippet]
 
   private def parser(name)
     options = RDoc::Options.new

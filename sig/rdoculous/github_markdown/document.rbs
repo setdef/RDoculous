@@ -14,8 +14,8 @@ module RDoculous
     end
 
     # A Markdown page, parsed once, as RDoc holds a page's document. What the
-    # site needs of the page (its headings, its title, its snippet, and the
-    # URLs it holds) comes from one walk of the parsed document.
+    # site needs of the page (its headings, its title, and the URLs it
+    # holds) comes from one walk of the parsed document.
     class Document < RDoc::Markup::Document
       @nodes: Hash[Symbol, Array[Commonmarker::Node]]
       @page_ids: PageIds?
@@ -48,9 +48,6 @@ module RDoculous
       # The text of the page's first heading, of any level, as HTML; nil when
       # it has none.
       def title: () -> String?
-
-      # The text of the page's first paragraph, as Snippet cuts it.
-      def snippet: () -> String
 
       # The page's cleaned HTML, with each link and image as it stands, and
       # each URL in raw HTML that starts with one slash led from the root of

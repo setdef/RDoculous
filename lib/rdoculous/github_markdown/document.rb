@@ -22,8 +22,6 @@ module RDoculous
 
       def title = headings.first&.html
 
-      def snippet = Snippet.of(nodes(:paragraph).first)
-
       def html(page:) = markdown.html(root, page:)
 
       def anchor(fragment) = page_ids.anchor(fragment)

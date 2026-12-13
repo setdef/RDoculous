@@ -40,8 +40,8 @@ document {
             type string
         }
     }
-    node hide description="Patterns of paths, as exclude takes, of pages that RDoculous leaves out of the sidebar: the Pages section, the examples viewer's sidebar, and the Examples section, which leaves out an example whose README.md a pattern covers. RDoculous still builds each such page, so a link to it still works, and so does its URL, and leaves it out of the site's search too, unless the setting has searchable=#true. The setting can be given more than once, and RDoculous leaves out a page that any of its patterns covers. Without it, the sidebar and the search list every page." {
-        prop searchable description="Whether the site's search still finds the pages that the setting's patterns cover. Without it, the search leaves them out." {
+    node hide description="Patterns of paths, as exclude takes, of pages that RDoculous leaves out of the sidebar: the Pages section, the examples viewer's sidebar, and the Examples section, which leaves out an example whose README.md a pattern covers. RDoculous still builds each such page, so a link to it still works, and so does its URL. The setting can be given more than once, and RDoculous leaves out a page that any of its patterns covers. Without it, the sidebar lists every page." {
+        prop searchable description="Has no effect: the site's search finds only the classes, modules, constants, and methods of lib/ and sig/." {
             type boolean
         }
         value {

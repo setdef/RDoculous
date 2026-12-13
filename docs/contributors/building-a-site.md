@@ -143,13 +143,12 @@ The sidebar's sections are folders. A section's folder is rooted at the whole fo
 
 ## Examples have a separate viewer
 
-A project's examples are for trying the library before choosing it, so they sit beside the docs, not among the guides and the reference. Each version's examples get a second run of RDoc, over the example files alone, with the same theme, into the version's `examples/` folder. Each run has a store, so the viewer's sidebar and search list only the examples, and the docs' list none.
+A project's examples are for trying the library before choosing it, so they sit beside the docs, not among the guides and the reference. Each version's examples get a second run of RDoc, over the example files alone, with the same theme, into the version's `examples/` folder. Each run has a store, so the viewer's sidebar lists only the examples, and the docs' sidebar lists none.
 
 - **The viewer's root is `examples/`,** so each example's page lands where a project's Markdown link to it leads, and every module that reads a URL learns that root from RDoc's options, which exist before RDoc parses a file.
 - **The docs render first.** RDoc refuses to write into a folder that exists without its `created.rid`, and the viewer's links to source files need the docs' class pages.
 - **A Ruby example gets RDoculous's parser, `Listing`,** because RDoc's Ruby parser would add the example's classes to the reference. The part a run renders chooses it by the file types of the section that holds the file, by its path in the version, which the run's placement gives. The viewer has one Pages section, whose one type is Ruby. RDoc's documented way to add a parser matches the file's absolute path in the temporary folder, where `lib/shop/examples/cart.rb` looks like `examples/cart.rb`, and registers the pattern for every run.
 - **Signatures in `sig/examples/` aren't sources,** so RDoc never parses them. A parser that gave them no classes would still warn of each one RBS can't read.
-- **The search finds examples by path and guides by title,** since Aliki's index lists only classes, modules, constants, and methods. An example's path contains the folder names a reader searches for, and a guide's first heading says more than its file name.
 
 ### Which comment leads
 
@@ -229,5 +228,6 @@ A link off the site is skipped, so the check never makes a network request. The 
 - A broken link in a release's docs fails every build of a project that checks links.
 - The sidebar orders pages by their files' paths, not their titles.
 - It draws no diagram that asks for Mermaid's ELK layout, and no diagram on a site opened from files.
-- A listing colors only Ruby, and the site's search doesn't find the listings of a section's source files.
+- A listing colors only Ruby.
+- The search is Aliki's, which finds only a run's classes, modules, constants, and methods: a reader finds the guides, the examples, and a section's source files in the sidebar. So the viewer's search finds nothing, since its store holds none of the reference.
 - The viewer gives a page only to the Ruby and Markdown files of `examples/`, and a class's name in an example's comment isn't a link, since the viewer's store doesn't have the reference.

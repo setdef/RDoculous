@@ -3,7 +3,7 @@ module RDoculous
   # and RDoc files, and the examples RDoc parsed.
   class TextFiles < Data
     # The text files among +files+, a run's, placed in the version as
-    # +options+ say, and listed and found as +sidebar+ says.
+    # +options+ say, and listed as +sidebar+ says.
     def self.of: (Array[RDoc::TopLevel] files, RDoc::Options options, Sidebar sidebar) -> TextFiles
 
     # The text files, in the order RDoc sorts them, which is by path.
@@ -12,15 +12,15 @@ module RDoculous
     # The run's options, which place its pages in the version.
     attr_reader options: RDoc::Options
 
-    # Which of the files the sidebar lists and the search finds.
+    # Which of the files the sidebar lists.
     attr_reader sidebar: Sidebar
 
-    # The text files +files+ of the run with +options+, listed and found as
-    # +sidebar+ says.
+    # The text files +files+ of the run with +options+, listed as +sidebar+
+    # says.
     def self.new: (files: Array[RDoc::TopLevel], options: RDoc::Options, sidebar: Sidebar) -> instance
 
-    # The text files +files+ of the run with +options+, listed and found as
-    # +sidebar+ says.
+    # The text files +files+ of the run with +options+, listed as +sidebar+
+    # says.
     def initialize: (files: Array[RDoc::TopLevel], options: RDoc::Options, sidebar: Sidebar) -> void
 
     # The folder that holds a page of each file but the main page.
@@ -30,14 +30,7 @@ module RDoculous
     # but the main page.
     def shown: () -> Array[Page]
 
-    # The text files whose pages the search finds, by their paths in the
-    # version.
-    def found: () -> Array[RDoc::TopLevel]
-
     private
-
-    # The text files whose paths in the version the block accepts.
-    def where: () { (String path) -> bool } -> Array[RDoc::TopLevel]
 
     # A page of each of +list+, but the main page.
     def pages_of: (Array[RDoc::TopLevel] list) -> Array[Page]

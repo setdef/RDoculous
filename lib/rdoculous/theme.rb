@@ -37,8 +37,6 @@ module RDoculous
 
     def version_root(prefix) = prefix.join(*@part.folders.map { ".." })
 
-    def build_search_index = super + SearchEntry.listed(text.found)
-
     def generate_file_files
       super
       added_pages.each { generate_page(it) }

@@ -27,11 +27,6 @@ module RDoculous
     # nothing.
     DEFAULT: Sources
 
-    # Whether the file at +path+, relative to the root of the repository, is
-    # a guide, a Markdown or RDoc file in doc/ or docs/. A Markdown file at
-    # the root or in examples/ is not.
-    def self.guide?: (String path) -> bool
-
     # Whether the file at +path+, relative to the root of the repository,
     # gets its pages by its type: a file of the reference, which RDoc reads
     # into the pages of the classes and modules it defines, or a Markdown or

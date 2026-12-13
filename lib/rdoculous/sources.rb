@@ -14,8 +14,6 @@ module RDoculous
 
     DEFAULT = new(main_page: MainPage::DEFAULT)
 
-    def self.guide?(path) = Glob.match?(GUIDES, path)
-
     def self.paged_by_type?(path) = [REFERENCE, PAGES].any? { Glob.match?(it, path) }
 
     def include?(path) = selected?(path) && !excludes?(path)

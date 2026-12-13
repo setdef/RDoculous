@@ -10,7 +10,5 @@ module RDoculous
     def title = document.table_of_contents.first&.plain_html
 
     def anchor(fragment) = fragment
-
-    def snippet = file.search_snippet
   end
 end

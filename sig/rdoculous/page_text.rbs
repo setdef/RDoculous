@@ -1,18 +1,15 @@
 module RDoculous
-  # What the sidebar and the search take from a page that RDoc renders:
-  # its title and its snippet. A page in GitHub's Markdown answers them
-  # from its Document.
+  # What RDoculous takes from a page that RDoc renders: its title, which the
+  # sidebar shows, and the anchor that a link to a place on it leads to. A
+  # page in GitHub's Markdown answers them from its Document.
   class PageText < Data
-    # What a page answers for its title and its snippet.
+    # What a page answers for its title and its anchors.
     interface _Text
       include _Anchors
 
       # The text of the page's first heading, as HTML, or nil when it has
       # none.
       def title: () -> String?
-
-      # A snippet of the page's text, as HTML, for the search.
-      def snippet: () -> String
     end
 
     # What a link to a place on a page asks of the page.
@@ -41,9 +38,6 @@ module RDoculous
     # The first heading's text, of any level, as HTML, such as
     # The <code>guide</code>, or nil when the page has none.
     def title: () -> String?
-
-    # RDoc's snippet of the page.
-    def snippet: () -> String
 
     # +fragment+ as it is: RDoc gives each heading of its own pages the id
     # that a link to it names.

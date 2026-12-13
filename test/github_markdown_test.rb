@@ -118,18 +118,6 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_collects_each_heading_s_level_and_text = assert_equal [[1, "One"], [3, "Three"]], document("# One\n\n### Three\n").headings.map { [it.level, it.text] }
 
-  def test_snips_the_first_paragraph = assert_equal "First line second line", document("# Title\n\nFirst line\nsecond line\n\nLater.\n").snippet
-
-  def test_snips_across_a_hard_break = assert_equal "A b", document("A\\\nb\n").snippet
-
-  def test_escapes_the_snippet = assert_equal "A &lt;tag&gt;", document("A `<tag>`\n").snippet
-
-  def test_snips_a_page_without_a_paragraph_as_nothing = assert_equal "", document("# Title\n").snippet
-
-  def test_keeps_a_snippet_of_the_limit_whole = assert_equal "a" * 100, document("#{'a' * 100}\n").snippet
-
-  def test_cuts_a_longer_snippet_at_the_limit = assert_equal "#{'a' * 100}…", document("#{'a' * 101}\n").snippet
-
   def test_parses_a_shared_text_once = markdown.then { assert_same it.shared("# A\n"), it.shared("# A\n") }
 
   def test_parses_another_shared_text_apart = markdown.then { refute_same it.shared("# A\n"), it.shared("# B\n") }

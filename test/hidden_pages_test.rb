@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
-require "json"
 
 class HiddenPagesTest < Minitest::Test
   Version = Data.define(:label, :folder, :files) do
@@ -14,22 +13,19 @@ class HiddenPagesTest < Minitest::Test
     "AGENTS.md" => "# Agents\n",
     "docs/guide.md" => "# Guide\n",
     "docs/archived/notes.md" => "# Archived notes\n",
-    "docs/faq.md" => "# Questions\n",
     "examples/cart/README.md" => "# The cart\n",
     "examples/cart/app.rb" => "# Prints the cart.\nputs 1\n",
     "examples/verify_cart/README.md" => "# Verify the cart\n",
   })
 
-  UNSEARCHED = %w[AGENTS.md docs/archived examples/verify_*].map { RDoculous::PathPattern.new(text: it) }
-
-  HIDDEN = [*UNSEARCHED, RDoculous::PathPattern.new(text: "docs/faq.md")]
+  HIDDEN = %w[AGENTS.md docs/archived examples/verify_*].map { RDoculous::PathPattern.new(text: it) }
 
   # Each test builds the docs, so a change to the code that renders them
   # changes what each test reads.
   def setup
     @site = Dir.mktmpdir("rdoculous-hidden-pages-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: [], sidebar: RDoculous::Sidebar.new(hidden: HIDDEN, unsearched: UNSEARCHED))
+    look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: [], sidebar: RDoculous::Sidebar.new(hidden: HIDDEN))
     RDoculous::Reference.new(look:, version: VERSION).write(@site)
   end
 
@@ -50,18 +46,6 @@ class HiddenPagesTest < Minitest::Test
   def test_leaves_a_page_a_pattern_covers_out_of_the_viewer_s_sidebar = refute_includes sidebar("examples/cart/app_rb.html"), "Verify the cart"
 
   def test_still_builds_the_viewer_s_page_of_an_example_a_pattern_covers = assert_path_exists File.join(@site, "v1.2", "examples/verify_cart/README_md.html")
-
-  def test_finds_a_page_no_pattern_covers_in_the_search = assert_includes search.map { it["name"] }, "Guide"
-
-  def test_leaves_a_page_a_pattern_covers_out_of_the_search = refute_includes search.map { it["name"] }, "Archived notes"
-
-  def test_keeps_a_page_a_searchable_pattern_covers_in_the_search = assert_includes search.map { it["name"] }, "Questions"
-
-  def test_leaves_a_searchable_pattern_s_page_out_of_the_sidebar = refute_includes sidebar("index.html"), ">Questions<"
-
-  def test_leaves_an_example_a_pattern_covers_out_of_the_viewer_s_search = assert_equal %w[examples/cart/README.md examples/cart/app.rb], search("examples/").map { it["name"] }.sort
-
-  private def search(folder = "") = JSON.parse(read("#{folder}js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))
 
