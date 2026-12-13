@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- A site of a project with no release has a `latest/` folder, a copy of `trunk/`, so a link to `latest/` leads to the docs from the project's first build. The front page shows trunk as `trunk (latest)`. Once the project has a release, `latest/` is a copy of the folder of the release with the highest version number.
+- A site of a project with no release has a `latest/` folder, a copy of `trunk/`, so a link to `latest/` works from the project's first build. The front page shows trunk as `trunk (latest)`. Once the project has a release, `latest/` is a copy of the folder of the release with the highest version number.
 
 ### Removed
 
