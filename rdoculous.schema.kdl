@@ -73,7 +73,7 @@ document {
                 type string
             }
         }
-        node group description="A folder in a section of the docs' sidebar, such as group \"Applications\" path=\"demos/app_*\", which lists the section's pages that its path pattern covers, by folder. RDoculous shows a section's groups in the order the file lists them, before the section's other pages and folders, and lists each page in the first group whose pattern covers it; the pages that no group lists stay in the section, outside the groups. It titles a group that has no title from its pattern, as it titles a section, so demos/widgets/** gives Widgets, and leaves out of a group the whole folder names in its pattern before the first wildcard, as it does for a section. A group's anchor text isn't a link, since a group has no index page." {
+        node group description="A folder in a section of the docs' sidebar, such as group \"Applications\" path=\"demos/app_*\", which lists the section's pages that its path pattern covers, by folder. RDoculous shows a section's groups in the order the file lists them, before the section's other pages and folders, and lists each page in the first group whose pattern covers it; the pages that no group lists stay in the section, outside the groups. It titles a group that has no title from its pattern, as it titles a section, so demos/widgets/** gives Widgets, and leaves out of a group the whole folder names in its pattern before the first wildcard, as it does for a section. A group's title isn't a link, since a group has no index page." {
             prop path description="A pattern of paths, as exclude takes, of the section's pages that the group lists, such as demos/app_*." {
                 required #true
                 type string

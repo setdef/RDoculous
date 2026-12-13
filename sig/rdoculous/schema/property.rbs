@@ -1,8 +1,8 @@
 module RDoculous
   class Schema
-    # The rule of a Schema for one property of a setting that the setting
-    # may leave out: KDL Schema's prop node, with its key and its value's
-    # type.
+    # The rule of a Schema for one property of a setting: KDL Schema's prop
+    # node, with its key and its value's type. A setting may leave the
+    # property out, unless the rule is a RequiredProperty.
     class Property
       @type: Type
 
@@ -18,7 +18,7 @@ module RDoculous
       # +required+. Raises IndexError when it lacks a key or a +type+.
       def initialize: (Rule rule) -> void
 
-      # None: a setting may leave the property out.
+      # An empty array, since a setting may leave the property out.
       def missing: (Setting _setting) -> Array[Fault]
 
       # A fault at +entry+, a property with the rule's key, when its value
