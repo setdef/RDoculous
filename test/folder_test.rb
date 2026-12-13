@@ -3,11 +3,11 @@
 require_relative "test_helper"
 
 class FolderTest < Minitest::Test
-  GUIDE = RDoculous::Page.new(path: "doc/guide_md.html", title: "Guide", folders: %w[doc])
-  START = RDoculous::Page.new(path: "doc/tour/start_md.html", title: "Start here", folders: %w[doc tour])
-  STOP = RDoculous::Page.new(path: "doc/tour/stop_md.html", title: "Stop", folders: %w[doc tour])
-  FAQ = RDoculous::Page.new(path: "docs/faq_md.html", title: "FAQ", folders: %w[docs])
-  NOTES = RDoculous::Page.new(path: "README_ja_md.html", title: "Notes", folders: [])
+  GUIDE = RDoculous::Page.new(path: "doc/guide_md.html", title: "Guide", file: "doc/guide.md")
+  START = RDoculous::Page.new(path: "doc/tour/start_md.html", title: "Start here", file: "doc/tour/start.md")
+  STOP = RDoculous::Page.new(path: "doc/tour/stop_md.html", title: "Stop", file: "doc/tour/stop.md")
+  FAQ = RDoculous::Page.new(path: "docs/faq_md.html", title: "FAQ", file: "docs/faq.md")
+  NOTES = RDoculous::Page.new(path: "README_ja_md.html", title: "Notes", file: "README_ja.md")
 
   ROOT = RDoculous::Folder.root([GUIDE, START, NOTES, FAQ, STOP])
 

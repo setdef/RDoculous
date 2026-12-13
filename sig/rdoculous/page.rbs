@@ -17,9 +17,6 @@ module RDoculous
     # escaped HTML, when the file has no heading.
     def self.title: (RDoc::TopLevel file) -> String
 
-    # The folders that hold +file+, outermost first.
-    def self.folders: (RDoc::TopLevel file) -> Array[String]
-
     # +html+, a title, as text: without its tags, and with its character
     # references read.
     def self.plain: (String html) -> String
@@ -30,15 +27,19 @@ module RDoculous
     # The page's title, as HTML.
     attr_reader title: String
 
+    # The path of the page's file from the root of its run of RDoc, such as
+    # doc/tour/start.md.
+    attr_reader file: String
+
+    # The page at +path+, with +title+, made from +file+.
+    def self.new: (path: String, title: String, file: String) -> instance
+
+    # The page at +path+, with +title+, made from +file+.
+    def initialize: (path: String, title: String, file: String) -> void
+
     # The folders that hold the page's file, outermost first, such as doc and
     # tour for doc/tour/start.md; none for a file at the root.
-    attr_reader folders: Array[String]
-
-    # The page at +path+, with +title+, in +folders+.
-    def self.new: (path: String, title: String, folders: Array[String]) -> instance
-
-    # The page at +path+, with +title+, in +folders+.
-    def initialize: (path: String, title: String, folders: Array[String]) -> void
+    def folders: () -> Array[String]
 
     # The page's title as text, without the tags of its formatting and with
     # each character as the title's HTML escapes it, such as The guide for

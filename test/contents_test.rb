@@ -3,9 +3,9 @@
 require_relative "test_helper"
 
 class ContentsTest < Minitest::Test
-  GUIDE = RDoculous::Page.new(path: "doc/guide_md.html", title: "The <code>guide</code>", folders: %w[doc])
-  START = RDoculous::Page.new(path: "doc/tour/start_md.html", title: "Start here", folders: %w[doc tour])
-  NOTES = RDoculous::Page.new(path: "README_ja_md.html", title: "Notes", folders: [])
+  GUIDE = RDoculous::Page.new(path: "doc/guide_md.html", title: "The <code>guide</code>", file: "doc/guide.md")
+  START = RDoculous::Page.new(path: "doc/tour/start_md.html", title: "Start here", file: "doc/tour/start.md")
+  NOTES = RDoculous::Page.new(path: "README_ja_md.html", title: "Notes", file: "README_ja.md")
 
   def test_lists_a_page_by_its_title = assert_includes html, %(<a href="./doc/guide_md.html">The <code>guide</code></a>)
 
@@ -23,7 +23,7 @@ class ContentsTest < Minitest::Test
 
   def test_links_a_folder_s_name_to_its_index_from_a_page_in_a_folder = assert_includes html(prefix: Pathname("../..")), %(<a href="../../doc/tour/index.html">tour</a>)
 
-  def test_links_a_folder_s_name_to_the_index_rdoc_writes_for_a_dotted_name = assert_includes html([RDoculous::Page.new(path: "examples/v1_0/app_rb.html", title: "App", folders: %w[examples v1.0])]), %(<a href="./examples/v1_0/index.html">v1.0</a>)
+  def test_links_a_folder_s_name_to_the_index_rdoc_writes_for_a_dotted_name = assert_includes html([RDoculous::Page.new(path: "examples/v1_0/app_rb.html", title: "App", file: "examples/v1.0/app.rb")]), %(<a href="./examples/v1_0/index.html">v1.0</a>)
 
   def test_marks_the_page_being_read = assert_includes html(current: "doc/tour/start_md.html"), %(<a href="./doc/tour/start_md.html" aria-current="page">Start here</a>)
 
@@ -35,9 +35,9 @@ class ContentsTest < Minitest::Test
 
   def test_opens_no_folder_for_a_page_it_doesn_t_list = refute_includes html(current: "Shop.html"), "open"
 
-  def test_escapes_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "a_b/x_md.html", title: "X", folders: ["a&b"])]), %(<summary><a href="./a&amp;b/index.html">a&amp;b</a></summary>)
+  def test_escapes_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "a_b/x_md.html", title: "X", file: "a&b/x.md")]), %(<summary><a href="./a&amp;b/index.html">a&amp;b</a></summary>)
 
-  def test_escapes_a_page_s_path = assert_includes html([RDoculous::Page.new(path: "a&b_md.html", title: "X", folders: [])]), %(href="./a&amp;b_md.html")
+  def test_escapes_a_page_s_path = assert_includes html([RDoculous::Page.new(path: "a&b_md.html", title: "X", file: "a&b.md")]), %(href="./a&amp;b_md.html")
 
   def test_is_empty_without_pages = assert_empty contents([])
 

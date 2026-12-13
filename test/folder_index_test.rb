@@ -3,12 +3,12 @@
 require_relative "test_helper"
 
 class FolderIndexTest < Minitest::Test
-  APP = RDoculous::Page.new(path: "examples/v1_0/app_rb.html", title: "<code>app.rb</code>", folders: %w[examples v1.0])
-  README = RDoculous::Page.new(path: "examples/v1_0/README_md.html", title: "Version &amp; 1.0", folders: %w[examples v1.0])
-  LOGO = RDoculous::Page.new(path: "examples/v1_0/logo/draw_rb.html", title: "Draw", folders: %w[examples v1.0 logo])
-  GUIDE = RDoculous::Page.new(path: "doc/guide_md.html", title: "Guide", folders: %w[doc])
+  APP = RDoculous::Page.new(path: "examples/v1_0/app_rb.html", title: "<code>app.rb</code>", file: "examples/v1.0/app.rb")
+  README = RDoculous::Page.new(path: "examples/v1_0/README_md.html", title: "Version &amp; 1.0", file: "examples/v1.0/README.md")
+  LOGO = RDoculous::Page.new(path: "examples/v1_0/logo/draw_rb.html", title: "Draw", file: "examples/v1.0/logo/draw.rb")
+  GUIDE = RDoculous::Page.new(path: "doc/guide_md.html", title: "Guide", file: "doc/guide.md")
 
-  README_AT_ROOT = RDoculous::Page.new(path: "CHANGELOG_md.html", title: "Changelog", folders: [])
+  README_AT_ROOT = RDoculous::Page.new(path: "CHANGELOG_md.html", title: "Changelog", file: "CHANGELOG.md")
 
   ROOT = RDoculous::Folder.root([GUIDE, APP, README, LOGO])
 
