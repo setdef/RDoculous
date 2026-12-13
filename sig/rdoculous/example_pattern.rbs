@@ -6,7 +6,7 @@ module RDoculous
     # The text before a pattern's first wildcard.
     FIXED: Regexp
 
-    # The pattern that +setting+, a group or hide node, gives.
+    # The pattern that +setting+, a group node, gives.
     def self.of: (Setting setting) -> ExamplePattern
 
     # The pattern, as the settings give it.

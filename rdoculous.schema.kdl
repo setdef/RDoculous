@@ -49,7 +49,7 @@ document {
             type string
         }
     }
-    node examples description="How the docs' Examples section lists each example, a folder under examples/, at any depth, that holds a README.md. Without it, the folder that holds an example is its group, and an example directly in examples/ has none. The hide setting leaves an example out of the section." {
+    node examples description="How the docs' Examples section lists each example, a folder under examples/, at any depth, that holds a README.md. Without it, the folder that holds an example is its group, and an example directly in examples/ has none. To leave an example out of the section, cover its README.md with a hide pattern." {
         max 1
         prop trim-titles description="Whether the section leaves out the words at either end of an example's title, its README's first heading, that repeat its group's title or Examples, whatever their case and whether singular or plural, so that Login Form Example lists as Login Form. A title made only of those words stays whole. Without it, the section trims titles." {
             type boolean
