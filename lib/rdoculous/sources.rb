@@ -6,6 +6,8 @@ module RDoculous
 
     REFERENCE = "{lib/**/*.rb,sig/**/*.rbs}"
 
+    PAGES = "**/*.{md,rdoc}"
+
     PATTERNS = ["{README,README.*}", "*.md", GUIDES, REFERENCE, Examples::PATTERN].freeze
 
     def initialize(main_page:, excluded: [], sections: Sections::DEFAULT) = super
@@ -14,7 +16,7 @@ module RDoculous
 
     def self.guide?(path) = Glob.match?(GUIDES, path)
 
-    def self.reference?(path) = Glob.match?(REFERENCE, path)
+    def self.paged_by_type?(path) = [REFERENCE, PAGES].any? { Glob.match?(it, path) }
 
     def include?(path) = selected?(path) && !excludes?(path)
 

@@ -15,6 +15,10 @@ module RDoculous
     # lib/ and the signatures in sig/, at any depth.
     REFERENCE: String
 
+    # The pattern of the paths of pages by their type: the Markdown and RDoc
+    # files, anywhere.
+    PAGES: String
+
     # The patterns of the paths the docs are built from, relative to the root
     # of the repository.
     PATTERNS: Array[String]
@@ -28,10 +32,11 @@ module RDoculous
     # the root or in examples/ is not.
     def self.guide?: (String path) -> bool
 
-    # Whether the file at +path+, relative to the root of the repository, is
-    # a file of the reference, which RDoc reads into the pages of the
-    # classes and modules it defines.
-    def self.reference?: (String path) -> bool
+    # Whether the file at +path+, relative to the root of the repository,
+    # gets its pages by its type: a file of the reference, which RDoc reads
+    # into the pages of the classes and modules it defines, or a Markdown or
+    # RDoc file, which is a page.
+    def self.paged_by_type?: (String path) -> bool
 
     # Which file is the version's main page.
     attr_reader main_page: MainPage

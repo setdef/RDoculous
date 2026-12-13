@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   ERB doesn't escape what `<%=` writes, so write `ERB::Util.h(version.name)` for text in HTML. A build stops with the template's path and line when the template raises an error.
 
-- Give a section's source files pages, and list them in the section, with `with-files`, the types of the files by their extensions, such as `section "Examples" path="demos/**" with-files="rb,js"`. Each file of those types that the section lists, such as `demos/widgets/barchart.rb` or `demos/app_todo/app.js`, gets a page with the file's name as its title and its source below, and the section lists the page by folder, beside its Markdown and RDoc pages. A Ruby file's page shows its leading comment before its source. A Ruby file in `lib/` and a signature in `sig/` keep their classes' pages.
+- Give a section's source files pages, and list them in the section, with `with-files`, the types of the files by their extensions, such as `section "Examples" path="demos/**" with-files="rb,js"`. Each file of those types that the section lists, such as `demos/widgets/barchart.rb` or `demos/app_todo/app.js`, gets a page with the file's name as its title and its source below, and the section lists the page by folder, beside its Markdown and RDoc pages. A Ruby file's page shows its leading comment before its source. A Ruby file in `lib/` and a signature in `sig/` keep their classes' pages, and a Markdown or RDoc file stays a page, whatever types you give.
 
 ### Changed
 
