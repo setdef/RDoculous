@@ -14,7 +14,7 @@ Poka-Yoke Mutation takes far longer than the gate, so it runs only in CI, and th
 
 ## Releases
 
-Nobody tags or publishes by hand. Cutter releases a passing CI run on trunk when `CHANGELOG.md` lists something new under `## [Unreleased]`, so an entry there is a request to release. To land a change that shouldn't release yet, land it without its entry, or behind a flag. `.config/cutter.yml` lists the files that hold RDoculous's version, so that each app's `rdoculous --version` states the release.
+Nobody tags or publishes by hand. Cutter releases a passing CI run on trunk when `CHANGELOG.md` lists something new under `## [Unreleased]`, so an entry there is a request to release. To land a change that shouldn't release yet, land it without its entry, or behind a flag. `.config/cutter.yml` lists the files that contain RDoculous's version, so that each app's `rdoculous --version` states the release.
 
 RDoculous releases only `0.X.Y` versions. CI's job **Version is 0.X.Y** fails any run whose version isn't, such as a run for a `v1.0.0` tag that a person pushed, and so stops its release.
 
@@ -28,7 +28,7 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 
 `github-pages.yml` is a reusable workflow for projects that build their docs with RDoculous; no workflow of this repository calls it. [The how-to guide](../how-to/publish-to-github-pages.md) is for those projects' maintainers.
 
-- **The caller's pin chooses the release.** The workflow installs the release whose tag points at the commit the caller pinned, since that commit is what tag, branch, and SHA pins share. A version file at that commit would hold the last release's version on any commit between releases, and building from source would run code no release shipped.
+- **The caller's pin chooses the release.** The workflow installs the release whose tag points at the commit the caller pinned, since that commit is what tag, branch, and SHA pins share. A version file at that commit would contain the last release's version on any commit between releases, and building from source would run code no release shipped.
 - **The app comes from the release's assets,** checked against `SHA256SUMS`, so the workflow needs nothing installed from the caller's project.
 - **The build starts from the caller's default branch** whatever event started the run, because RDoculous labels the checkout `trunk`.
 
@@ -41,8 +41,8 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 ## Traps
 
 - **Don't rename a job, or a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed.
-- **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment holds the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
+- **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment's secrets include the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
 - **Never write a higher version into `version.rb` by hand.** Cutter would stop releasing until the changelog calls for a higher one.
 - **A moved Alpine package breaks `app-musl` on every commit.** Alpine keeps only each package's newest version, so move the pin in `.config/alpine-packages`; reverting the commit that failed first changes nothing.
-- **mise's version is in three places:** `version` in each mise-action step, and the asset names and SHA-256s of `app-musl`'s rows. Move them together.
+- **mise's version is in several places:** `version` in each mise-action step, the asset names and SHA-256s of `app-musl`'s rows, and the URL that `app-musl`'s "Start Alpine" step downloads mise from. Move them together.
 - **Each lockfile, `build/Gemfile.lock` included, lists every platform CI builds on,** since CI installs with `BUNDLE_FROZEN`.

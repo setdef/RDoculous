@@ -10,7 +10,7 @@ The build sets `BUNDLE_WITHOUT=check`, so the gems that only the checks use stay
 
 ## What ships
 
-RDoculous keeps `fledge.kdl` empty but for the app's name, so the app holds the tracked checkout, `test/`, `tasks/`, and `docs/` included. Those files are public in the repository, so shipping them costs only their size, 146 KB in an archive of 57.7 MB.
+RDoculous keeps `fledge.kdl` empty but for the app's name, so the app's archive contains the tracked checkout, `test/`, `tasks/`, and `docs/` included. Those files are public in the repository, so shipping them costs only their size: in v0.4.0's `x86_64-linux` archive of 65.6 MB, they take about 83 KB compressed (checked 2026-12-12).
 
 A file that RDoculous reads at run time has to be tracked by Git, for the app, and listed in `rdoculous.gemspec`'s `spec.files`, for the gem.
 
