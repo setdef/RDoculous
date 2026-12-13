@@ -9,17 +9,17 @@ module RDoculous
     # is written into.
     FOLDER: String
 
-    # The viewer of the version labeled +label+, whose files are +files+, by
-    # their paths in the version, and whose pages lead a link to a source
-    # file to a page of +class_pages+.
-    def self.of: (String label, Hash[String, String] files, ClassPages class_pages) -> ExampleViewer
+    # The viewer of +version+, whose files are +files+, by their paths in the
+    # version, and whose pages lead a link to a source file to a page of
+    # +class_pages+.
+    def self.of: (_Version version, Hash[String, String] files, ClassPages class_pages) -> ExampleViewer
 
     # The examples among +files+, by their paths in the version, by their
     # paths from FOLDER.
     def self.inside: (Hash[String, String] files) -> Hash[String, String]
 
-    # The version's label, such as v1.2.3.
-    attr_reader label: String
+    # The version whose examples the viewer shows.
+    attr_reader version: _Version
 
     # The contents of each example file, by its path from FOLDER.
     attr_reader files: Hash[String, String]
@@ -28,13 +28,16 @@ module RDoculous
     # file leads.
     attr_reader class_pages: ClassPages
 
-    # The viewer of the version labeled +label+, of +files+, leading a link
-    # to a source file to a page of +class_pages+.
-    def self.new: (label: String, files: Hash[String, String], class_pages: ClassPages) -> instance
+    # The viewer of +version+, of +files+, leading a link to a source file to
+    # a page of +class_pages+.
+    def self.new: (version: _Version, files: Hash[String, String], class_pages: ClassPages) -> instance
 
-    # The viewer of the version labeled +label+, of +files+, leading a link
-    # to a source file to a page of +class_pages+.
-    def initialize: (label: String, files: Hash[String, String], class_pages: ClassPages) -> void
+    # The viewer of +version+, of +files+, leading a link to a source file to
+    # a page of +class_pages+.
+    def initialize: (version: _Version, files: Hash[String, String], class_pages: ClassPages) -> void
+
+    # The version's label, such as v1.2.3.
+    def label: () -> String
 
     # What the title adds after the version's label: examples.
     def subtitle: () -> String

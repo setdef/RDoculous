@@ -11,15 +11,12 @@ module RDoculous
     # pages in the sections of +look+'s sidebar.
     def self.of: (_Version version, Hash[String, String] files, Theme::Look look) -> Docs
 
-    # The version's label, such as v1.2.3.
-    attr_reader label: String
+    # The version whose docs these are.
+    attr_reader version: _Version
 
     # The contents of each file the docs are built from, by its path from the
     # root of the version.
     attr_reader files: Hash[String, String]
-
-    # Which of the files is the main page.
-    attr_reader main_page: MainPage
 
     # The section of the sidebar that lists the version's examples, or nil
     # when the version has none.
@@ -28,15 +25,19 @@ module RDoculous
     # The sections that the docs' sidebar lists the pages in.
     attr_reader sections: Sections
 
-    # The docs of the version labeled +label+, built from +files+, whose
-    # main page +main_page+ names, with +navigation+ in the sidebar after the
-    # pages, which it lists in +sections+.
-    def self.new: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?, sections: Sections) -> instance
+    # The docs of +version+, built from +files+, with +navigation+ in the
+    # sidebar after the pages, which it lists in +sections+.
+    def self.new: (version: _Version, files: Hash[String, String], navigation: ExamplesSection?, sections: Sections) -> instance
 
-    # The docs of the version labeled +label+, built from +files+, whose
-    # main page +main_page+ names, with +navigation+ in the sidebar after the
-    # pages, which it lists in +sections+.
-    def initialize: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?, sections: Sections) -> void
+    # The docs of +version+, built from +files+, with +navigation+ in the
+    # sidebar after the pages, which it lists in +sections+.
+    def initialize: (version: _Version, files: Hash[String, String], navigation: ExamplesSection?, sections: Sections) -> void
+
+    # The version's label, such as v1.2.3.
+    def label: () -> String
+
+    # Which of the files is the main page, as the version names it.
+    def main_page: () -> MainPage
 
     # Nothing: the docs' title is the project's name and the version's label.
     def subtitle: () -> nil

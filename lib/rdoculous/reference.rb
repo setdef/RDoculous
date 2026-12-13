@@ -23,7 +23,7 @@ module RDoculous
 
     private def docs(files) = Docs.of(@version, files, @look)
 
-    private def viewer(files, docs) = ExampleViewer.of(@version.label, files, ClassPages.new(docs))
+    private def viewer(files, docs) = ExampleViewer.of(@version, files, ClassPages.new(docs))
 
     private def examples(viewer, site) = viewer.empty? ? [] : [render(viewer, site)]
 

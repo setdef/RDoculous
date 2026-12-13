@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Docs < Data.define(:label, :files, :main_page, :navigation, :sections)
+  class Docs < Data.define(:version, :files, :navigation, :sections)
     include Part
 
-    def self.of(version, files, look) = new(label: version.label, files: Examples.outside(files), main_page: version.main_page, navigation: look.examples_section(files), sections: look.sidebar.sections)
+    def self.of(version, files, look) = new(version:, files: Examples.outside(files), navigation: look.examples_section(files), sections: look.sidebar.sections)
+
+    def label = version.label
+
+    def main_page = version.main_page
 
     def subtitle = nil
 

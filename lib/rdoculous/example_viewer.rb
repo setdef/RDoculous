@@ -1,14 +1,16 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class ExampleViewer < Data.define(:label, :files, :class_pages)
+  class ExampleViewer < Data.define(:version, :files, :class_pages)
     include Part
 
     FOLDER = "examples"
 
-    def self.of(label, files, class_pages) = new(label:, files: inside(files), class_pages:)
+    def self.of(version, files, class_pages) = new(version:, files: inside(files), class_pages:)
 
     def self.inside(files) = files.select { |path, _| Examples.include?(path) }.transform_keys { it.delete_prefix("#{FOLDER}/") }
+
+    def label = version.label
 
     def subtitle = FOLDER
 

@@ -3,5 +3,13 @@
 # The parts of a version that one run of RDoc renders, for a test that places
 # a run at one.
 module Parts
-  def self.viewer(class_pages: nil) = RDoculous::ExampleViewer.of("v1.0", {}, class_pages)
+  # A version labeled v1.0.
+  Version = Data.define do
+    def label = "v1.0"
+    def main_page = RDoculous::MainPage::DEFAULT
+  end
+
+  def self.viewer(class_pages: nil) = RDoculous::ExampleViewer.of(Version.new, {}, class_pages)
+
+  def self.docs = RDoculous::Docs.new(version: Version.new, files: {}, navigation: nil, sections: RDoculous::Sections::DEFAULT)
 end
