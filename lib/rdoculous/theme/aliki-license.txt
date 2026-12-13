@@ -1,4 +1,4 @@
-Aliki's style sheet, css/rdoc.css, and its scripts, js/*.js, are RDoc's copies of files from RDoc's Aliki theme. RDoc's LEGAL.rdoc says: "Aliki was written by Stan Lo and is included under the MIT license."
+Aliki's style sheet, css/rdoc.css, and the scripts in js/ except search_data.js, which RDoc writes for each run, are RDoc's copies of files from RDoc's Aliki theme. RDoc's LEGAL.rdoc says: "Aliki was written by Stan Lo and is included under the MIT license."
 
 The MIT license:
 
