@@ -153,7 +153,7 @@ The front page is HTML that RDoculous writes, outside RDoc's templates. It links
 
 ## The output folder is replaced whole
 
-A build writes the site into a new folder beside the output folder, then renames it into place, so a reader never sees half a build, and a failed build, Ctrl-C's included, changes nothing. A marker file, `.rdoculous-site`, tells a folder RDoculous built from one that holds a person's files; without it, `--output .` would delete the project. The new folder gets the mode the user's umask gives, so a web server that runs as another user can read it.
+A build writes the site into a new folder beside the output folder, then renames it into place, so a reader never sees half a build, and a failed build, or one that Ctrl-C stops before the swap, changes nothing. The swap renames the old output folder aside, renames the new folder into its place, and deletes the old one, with `Thread.handle_interrupt` holding back a signal (SIGINT and SIGTERM on Ruby, and so Ctrl-C) until the deletion ends. Deleting the old folder first would leave the output folder missing for the length of the deletion, and a signal during a large site's deletion would leave it partly deleted. The cost is that Ctrl-C waits for that deletion, and SIGKILL can still leave a folder named `.rdoculous-*` beside the output folder. A marker file, `.rdoculous-site`, tells a folder RDoculous built from one that holds a person's files; without it, `--output .` would delete the project. The new folder gets the mode the user's umask gives, so a web server that runs as another user can read it.
 
 ## Settings
 

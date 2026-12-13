@@ -1,6 +1,7 @@
 module RDoculous
   # The folder a site is built into, which a build replaces whole, and only
-  # when it's missing, empty, or one RDoculous built.
+  # when it's missing, empty, or one RDoculous built. When Ctrl-C or SIGTERM stops
+  # a build, this folder holds the old site or the new one, whole.
   class OutputFolder
     # The file that marks a folder as one RDoculous built.
     MARKER: String
@@ -29,7 +30,13 @@ module RDoculous
     def build: (String folder) { (String folder) -> void } -> void
 
     # Marks +folder+, lets others read it, and puts it in this folder's place.
+    # A signal, Ctrl-C included, that arrives meanwhile waits until the swap is
+    # done.
     def swap: (String folder) -> void
+
+    # Moves this folder aside, puts +folder+ in its place, and deletes the old
+    # folder, so that this folder is never missing.
+    def put_in_place: (String folder) -> void
 
     # The folder that holds this one.
     def parent: () -> String

@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Ctrl-C or SIGTERM at any point of `rdoculous build` leaves either the old site or the new one in the output folder, whole. Before, a signal that arrived while the build deleted the old site, or just after, could leave the output folder missing or partly deleted.
 - When you write a group pattern twice in the `examples` setting, as in `group "app_*"` given twice, the Examples section lists the group once, not once for each time.
 
 ## [0.4.0] - 2026-12-13

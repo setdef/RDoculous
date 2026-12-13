@@ -33,8 +33,18 @@ module RDoculous
     private def swap(folder)
       File.write(File.join(folder, MARKER), "RDoculous wrote this folder, and replaces all of it on its next build.\n")
       File.chmod(READABLE, folder)
-      FileUtils.rm_rf(@path)
+      Thread.handle_interrupt(SignalException => :never) { put_in_place(folder) }
+    end
+
+    # A signal between deleting the old site and renaming the new one into its
+    # place would leave the output folder missing, so the swap runs to its end
+    # first. The old site is renamed aside, not deleted first, so that the
+    # output folder is never missing, and its deletion is the last step.
+    private def put_in_place(folder)
+      retired = "#{folder}.retired"
+      File.rename(@path, retired) if File.exist?(@path)
       File.rename(folder, @path)
+      FileUtils.rm_rf(retired)
     end
 
     private def parent = File.dirname(@path)
