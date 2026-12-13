@@ -22,10 +22,10 @@ class SectionSettingTest < Minitest::Test
 
   def test_gives_a_group_the_calls_inside_it_and_those_of_its_section = assert_equal(
     ["Hammers", "Roles"],
-    of(%(section path="docs/**" {\n  call "docs/contributors" "Roles"\n  group path="docs/tools/**" {\n    call "docs/tools" "Hammers"\n  }\n}\n)).groups.all.fetch(0).calls.then { |calls| [calls.folder(%w[docs tools]), calls.folder(%w[docs contributors])] }
+    of(%(section path="docs/**" {\n  call "docs/contributors" "Roles"\n  group path="docs/tools/**" {\n    call "docs/tools" "Hammers"\n  }\n}\n)).groups.all.fetch(0).naming.calls.then { |calls| [calls.folder(%w[docs tools]), calls.folder(%w[docs contributors])] }
   )
 
-  def test_keeps_a_group_s_calls_inside_it = assert_equal "Tools", of(%(section path="docs/**" {\n  group path="docs/a/**" {\n    call "docs/tools" "Hammers"\n  }\n}\n)).calls.folder(%w[docs tools])
+  def test_keeps_a_group_s_calls_inside_it = assert_equal "Tools", of(%(section path="docs/**" {\n  group path="docs/a/**" {\n    call "docs/tools" "Hammers"\n  }\n}\n)).naming.calls.folder(%w[docs tools])
 
   def test_reads_the_groups_of_a_section_without_a_path = assert_equal ["docs/contributors/**"], of(%(section "Learn More" {\n  group path="docs/contributors/**"\n}\n)).groups.all.map { it.pattern.text }
 

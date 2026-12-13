@@ -1,0 +1,21 @@
+module RDoculous
+  # How a section of the docs' sidebar names its folders and pages: by the
+  # section's mode, with the calls that apply in the section.
+  module Naming
+    # What a naming must have for a folder of the sidebar to name the
+    # folders in it and its pages by it.
+    interface _Naming
+      # The anchor text of the folder at +path+, the folder names that lead
+      # to it from the repository's root. A +path+ without names raises
+      # IndexError.
+      def folder: (Array[String] path) -> String
+
+      # The anchor text of +page+, as HTML.
+      def page: (Page page) -> String
+    end
+
+    # The naming of a section without calls that lists its pages as a
+    # website does.
+    PAGES: Pages
+  end
+end

@@ -11,6 +11,14 @@ class FolderTest < Minitest::Test
 
   ROOT = RDoculous::Folder.root([GUIDE, START, NOTES, FAQ, STOP])
 
+  # A naming that names each folder and page by its path, so a test can tell
+  # which naming named it.
+  module ByPath
+    def self.folder(path) = path.join("/")
+
+    def self.page(page) = page.file
+  end
+
   def test_holds_every_page_at_its_root = assert_equal [GUIDE, START, NOTES, FAQ, STOP], ROOT.pages
 
   def test_has_the_pages_of_its_own_at_the_root = assert_equal [NOTES], ROOT.own_pages
@@ -28,6 +36,10 @@ class FolderTest < Minitest::Test
   def test_is_named_for_its_last_folder = assert_equal "tour", ROOT.folders.first.folders.first.name
 
   def test_comes_before_every_folder_below_it_outermost_first = assert_equal [%w[doc], %w[doc tour]], ROOT.folders.first.with_folders_below.map(&:path)
+
+  def test_names_a_folder_in_it_by_its_naming = assert_equal "doc/tour", ROOT.with(naming: ByPath).folders.first.folders.first.anchor_text
+
+  def test_names_its_pages_by_its_naming = assert_equal "doc/guide.md", RDoculous::Folder.new(path: %w[doc], pages: [GUIDE], naming: ByPath).then { it.anchor_text_of(it.own_pages.first) }
 
   def test_holds_no_page_of_another_folder = assert_equal [FAQ], ROOT.folders.last.pages
 end

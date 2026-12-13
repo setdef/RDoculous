@@ -9,7 +9,9 @@ module RDoculous
       @calls = calls.inside(Call.calls_in(setting))
     end
 
-    def section = path&.then { Section.new(title:, pattern: PathPattern.new(text: it), calls: @calls, groups:, file_types:) } || CatchAllSection.new(title:, calls: @calls, groups:, file_types:)
+    def section = path&.then { Section.new(title:, pattern: PathPattern.new(text: it), naming:, groups:, file_types:) } || CatchAllSection.new(title:, naming:, groups:, file_types:)
+
+    private def naming = Naming::Pages.new(calls: @calls)
 
     private def title = @setting.strings.first
 

@@ -1,20 +1,20 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Folder < Data.define(:path, :pages, :called, :calls, :groups)
-    def initialize(path:, pages:, called: nil, calls: Calls::NONE, groups: []) = super
+  class Folder < Data.define(:path, :pages, :called, :naming, :groups)
+    def initialize(path:, pages:, called: nil, naming: Naming::PAGES, groups: []) = super
 
     def self.root(pages) = new(path: [], pages:)
 
     def name = path.fetch(-1)
 
-    def anchor_text = called || calls.folder(path)
+    def anchor_text = called || naming.folder(path)
 
-    def anchor_text_of(page) = page.anchor_text(calls)
+    def anchor_text_of(page) = naming.page(page)
 
     def own_pages = by_folder.fetch(nil, [])
 
-    def folders = by_folder.filter_map { |name, inside| Folder.new(path: [*path, name], pages: inside, calls:) if name }
+    def folders = by_folder.filter_map { |name, inside| Folder.new(path: [*path, name], pages: inside, naming:) if name }
 
     def with_folders_below = [self, *folders.flat_map(&:with_folders_below)]
 

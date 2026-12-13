@@ -34,5 +34,7 @@ class SectionTest < Minitest::Test
 
   def test_gathers_the_pages_its_groups_list_into_them = assert_equal [[["Tools", [TOOLS]]], [ROLES]], section("docs/contributors/**", groups: [section("docs/contributors/tools/**")]).folder([ROLES, TOOLS]).then { |folder| [folder.groups.map { [it.anchor_text, it.pages] }, folder.pages] }
 
+  def test_names_its_folders_by_its_naming = assert_equal ["docs/how-to"], RDoculous::Section.new(title: "Docs", pattern: RDoculous::PathPattern.new(text: "docs/**"), naming: FolderTest::ByPath).folder([HOW_TO]).folders.map(&:anchor_text)
+
   private def section(pattern, title: nil, groups: []) = RDoculous::Section.new(title:, pattern: RDoculous::PathPattern.new(text: pattern), groups: RDoculous::Holders.new(all: groups))
 end

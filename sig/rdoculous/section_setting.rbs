@@ -20,6 +20,10 @@ module RDoculous
 
     private
 
+    # How the section names its folders and pages: by their pages, with the
+    # calls that apply to it.
+    def naming: () -> Naming::Pages
+
     # The node's first argument, its title, if it has one.
     def title: () -> String?
 

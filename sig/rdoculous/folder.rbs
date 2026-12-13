@@ -17,41 +17,44 @@ module RDoculous
     # title.
     attr_reader called: String?
 
-    # The calls that apply to the anchor text of the folder, of the folders
-    # in it, and of their pages.
-    attr_reader calls: Calls
+    # How the folder names the folders in it and its pages, and itself
+    # without a given anchor text.
+    attr_reader naming: Naming::_Naming
 
     # The folders of the groups of a section, in their order, whose pages
     # aren't among +pages+; none for any other folder.
     attr_reader groups: Array[Folder]
 
     # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given, to which +calls+ apply, and which has the folders
-    # of +groups+, by default none.
-    def self.new: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls, ?groups: Array[Folder]) -> instance
+    # +called+ when given, which names the folders in it and its pages by
+    # +naming+, by default Naming::PAGES, and which has the folders of
+    # +groups+, by default none.
+    def self.new: (path: Array[String], pages: Array[Page], ?called: String?, ?naming: Naming::_Naming, ?groups: Array[Folder]) -> instance
 
     # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given, to which +calls+ apply, and which has the folders
-    # of +groups+, by default none.
-    def initialize: (path: Array[String], pages: Array[Page], ?called: String?, ?calls: Calls, ?groups: Array[Folder]) -> void
+    # +called+ when given, which names the folders in it and its pages by
+    # +naming+, by default Naming::PAGES, and which has the folders of
+    # +groups+, by default none.
+    def initialize: (path: Array[String], pages: Array[Page], ?called: String?, ?naming: Naming::_Naming, ?groups: Array[Folder]) -> void
 
     # The folder's name. The root has none, so it raises IndexError.
     def name: () -> String
 
     # The folder's anchor text in the sidebar: the anchor text given, else
-    # the one its calls give, by default its name humanized, such as For
+    # the one its naming gives, by default its name humanized, such as For
     # Contributors for docs/for_contributors. A root without a given anchor
     # text has no name, so it raises IndexError.
     def anchor_text: () -> String
 
     # The anchor text of +page+, a page in the folder, as HTML: the one the
-    # folder's calls give, by default its title.
+    # folder's naming gives, by default its title.
     def anchor_text_of: (Page page) -> String
 
     # The pages right in the folder, not in a folder below it.
     def own_pages: () -> Array[Page]
 
-    # The folders right in the folder, in the order their first pages come.
+    # The folders right in the folder, in the order their first pages come,
+    # each with the folder's naming.
     def folders: () -> Array[Folder]
 
     # The folder, then each folder below it, each before the folders in it.
