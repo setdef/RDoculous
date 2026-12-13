@@ -4,6 +4,11 @@ module RDoculous
     # title, the version switcher, the project's style sheets, how the docs'
     # Examples section lists the examples, and which pages the sidebars list.
     class Look < Data
+      # How the pages of every version of +project+ look: with the project's
+      # name, its switcher, its examples and sidebar settings, and its style
+      # sheets as written into the folder +sheets+.
+      def self.of: (Project project, String sheets) -> Look
+
       # The project's name.
       attr_reader name: String
 

@@ -28,11 +28,6 @@ module RDoculous
     # their links if the project opts in.
     def write: (String folder, String sheets) -> void
 
-    # How the pages of every version look: with the project's name,
-    # switcher, and examples settings, and its style sheets as written into
-    # the folder +sheets+.
-    def look_with: (String sheets) -> Theme::Look
-
     # What sits beside the versions' folders in a site, each of which writes
     # itself into the site's folder: the latest folder, the index page, which
     # shows +look+'s switcher, and the libraries that the pages load.
