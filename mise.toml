@@ -14,8 +14,8 @@ ruby = { version = "4.1.0-preview2", os = ["unix"] }
 # Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
 # ferro-kdl needs Rust 1.95 or newer, and ferro-usage_lib needs 1.91 or newer.
 # The Windows Ruby is a MinGW build, so on Windows Bundler compiles them with
-# Rust's GNU toolchain, which needs no Visual Studio, as the default MSVC
-# toolchain does for its link.exe.
+# Rust's GNU toolchain, since the default MSVC toolchain links with Visual
+# Studio's link.exe. Move the two versions together.
 rust = [
   { version = "1.100.1", os = ["unix"] },
   { version = "1.100.1-x86_64-pc-windows-gnu", os = ["windows"] },
@@ -70,10 +70,10 @@ RDOCULOUS_LIBCLANG = { value = '{% if tools["http:libclang"] is defined %}{{ too
 # The wheel carries libclang without clang's headers (stddef.h, stdbool.h),
 # which bindgen's parse of Ruby's headers needs. On Windows, clang searches
 # Zig's copies of them first, and reads Ruby's headers as MinGW's, since the
-# wheel's libclang reads them as MSVC's by default and bindgen names the target
-# only for a cross-compile. bindgen splits the variable as a shell does, where
-# a backslash escapes, so the path has forward slashes, and quotes keep a space
-# in it. On Linux, clang searches the C compiler's folder of those headers
+# wheel's libclang reads them as MSVC's by default and bindgen passes clang a
+# target only for a cross-compile. bindgen splits the variable as a shell does,
+# where a backslash escapes, so the path has forward slashes, and quotes keep a
+# space in it. On Linux, clang searches the C compiler's folder of those headers
 # after every other. Elsewhere the variable keeps the environment's value.
 BINDGEN_EXTRA_CLANG_ARGS = { value = '{% if tools["http:ziglang"] is defined %}--target=x86_64-pc-windows-gnu -isystem "{{ tools["http:ziglang"].path | replace(from="\\", to="/") }}/ziglang/lib/include" {% elif tools["http:libclang"] is defined %}{% set include = exec(command="cc -print-file-name=include 2>/dev/null || true") %}{% if include %}-idirafter {{ include }} {% endif %}{% endif %}{{ get_env(name="BINDGEN_EXTRA_CLANG_ARGS", default="") }}', tools = true }
 # clang-sys, which bindgen loads libclang with, looks in LIBCLANG_PATH alone
