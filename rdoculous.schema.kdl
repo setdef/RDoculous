@@ -46,20 +46,13 @@ document {
             type string
         }
     }
-    node examples description="How the docs' Examples section lists each example, a folder under examples/, at any depth, that holds a README.md. Without it, the folder that holds an example is its group, an example directly in examples/ has none, and the section lists every example." {
+    node examples description="How the docs' Examples section lists each example, a folder under examples/, at any depth, that holds a README.md. Without it, the folder that holds an example is its group, and an example directly in examples/ has none. The hide setting leaves an example out of the section." {
         max 1
         prop trim-titles description="Whether the section leaves out the words at either end of an example's title, its README's first heading, that repeat its group's title or Examples, whatever their case and whether singular or plural, so that Login Form Example lists as Login Form. A title made only of those words stays whole. Without it, the section trims titles." {
             type boolean
         }
         children {
             node group description="A pattern, such as app_* or widgets/*, that matches an example's path from examples/, as Ruby's File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so * never crosses a /. The section lists the groups in the order they have in the file, and an example is listed under the first group whose pattern matches it, or after the groups when none does. A group's title is the pattern's text before its first wildcard, without a trailing _, -, /, or ., humanized, and pluralized when the group holds more than one example: app_* gives Apps." {
-                value {
-                    min 1
-                    max 1
-                    type string
-                }
-            }
-            node hide description="A pattern, as group takes, that leaves the examples it matches out of the Examples section. The viewer still has their pages, so every link to them works." {
                 value {
                     min 1
                     max 1

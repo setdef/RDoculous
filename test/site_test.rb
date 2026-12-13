@@ -210,7 +210,7 @@ class SiteTest < Minitest::Test
 
   def test_lists_the_examples_as_the_settings_of_the_checkout_say_in_every_version = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n", "examples/app_todo/README.md" => "# Todo App\n", "examples/verify_readme/README.md" => "# Verify\n").commit(tag: "v1.0.0")
-    repository.write(".config/rdoculous/config.kdl" => %(examples {\n  group "app_*"\n  hide "verify_*"\n}\n))
+    repository.write(".config/rdoculous/config.kdl" => %(examples {\n  group "app_*"\n}\nhide "examples/verify_*"\n))
     SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
 
     %w[trunk v1.0].each do |folder|

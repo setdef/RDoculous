@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** The `examples` setting no longer takes a `hide` child node. Use the `hide` setting with a path from the repository's root, such as `hide "examples/verify_*"` in place of `examples { hide "verify_*" }`.
 - The sidebar shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to. This holds for the Pages section and for the examples viewer's sidebar.
 
 ## [0.3.1] - 2026-12-13

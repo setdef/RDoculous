@@ -31,8 +31,6 @@ class ExampleSettingsTest < Minitest::Test
 
   def test_groups_by_folder_without_a_group = assert_equal [["Apps", %w[apps/chat apps/todo]]], groups(%(examples trim-titles=#false\n), "apps/todo", "apps/chat")
 
-  def test_leaves_a_hidden_example_out_of_the_section = assert_equal [[nil, %w[cart]]], groups(%(examples {\n  hide "verify_*"\n}\n), "cart", "verify_readme_usage")
-
   def test_trims_titles_by_default = assert_equal ["Login Form"], titles("", "apps/login" => "Login Form Example")
 
   def test_keeps_titles_whole_when_the_settings_turn_trimming_off = assert_equal ["Login Form Example"], titles(%(examples trim-titles=#false\n), "apps/login" => "Login Form Example")

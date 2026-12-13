@@ -17,7 +17,9 @@ class SchemaTest < Minitest::Test
 
   def test_finds_a_main_page_given_twice = assert_equal ["2: main-page is given 2 times, and RDoculous takes at most 1"], faults(%(main-page "a.md"\nmain-page "b.md"\n))
 
-  def test_passes_the_examples_settings = assert_empty faults(%(examples trim-titles=#false {\n  group "app_*"\n  group "widgets/*"\n  hide "verify_*"\n}\n))
+  def test_passes_the_examples_settings = assert_empty faults(%(examples trim-titles=#false {\n  group "app_*"\n  group "widgets/*"\n}\n))
+
+  def test_finds_a_hide_inside_the_examples_settings = assert_equal ["2: examples has no setting named hide"], faults(%(examples {\n  hide "verify_*"\n}\n))
 
   def test_finds_the_faults_of_the_examples_settings = assert_equal(
     ['1: trim-titles takes a boolean, not "no"', "2: group takes a string, not 7", "3: examples has no setting named show"],

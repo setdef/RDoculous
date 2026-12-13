@@ -9,7 +9,7 @@ module RDoculous
   # setting gives it.
   class ExampleSettings < Data
     # The settings of a project that gives no examples setting: groups by
-    # folder, every example listed, and titles trimmed.
+    # folder, and titles trimmed.
     DEFAULT: ExampleSettings
 
     # The settings that +node+, the examples node of a settings file that
@@ -25,27 +25,20 @@ module RDoculous
     # The patterns of the groups, in the order the file gives them.
     attr_reader groups: Array[ExamplePattern]
 
-    # The patterns of the examples the section leaves out.
-    attr_reader hidden: Array[ExamplePattern]
-
     # Whether the section trims the examples' titles.
     attr_reader trim_titles: bool
 
-    # The settings of +groups+, +hidden+, and +trim_titles+.
-    def self.new: (groups: Array[ExamplePattern], hidden: Array[ExamplePattern], trim_titles: bool) -> instance
+    # The settings of +groups+ and +trim_titles+.
+    def self.new: (groups: Array[ExamplePattern], trim_titles: bool) -> instance
 
-    # The settings of +groups+, +hidden+, and +trim_titles+.
-    def initialize: (groups: Array[ExamplePattern], hidden: Array[ExamplePattern], trim_titles: bool) -> void
+    # The settings of +groups+ and +trim_titles+.
+    def initialize: (groups: Array[ExamplePattern], trim_titles: bool) -> void
 
-    # The groups of +examples+ but the hidden ones, as the grouping makes
-    # them.
+    # The groups of +examples+, as the grouping makes them.
     def grouped: (Array[ExampleFolder] examples) -> Array[ExampleGroup]
 
     # What groups the examples: by the patterns, or by folder without any.
     def grouping: () -> _Grouping
-
-    # Whether the section lists +example+: whether no hide pattern matches it.
-    def shown?: (ExampleFolder example) -> bool
 
     # What trims the titles: TitleTrim, or TitleTrim::NONE when the settings
     # turn trimming off.
