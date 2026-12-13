@@ -1,0 +1,36 @@
+module RDoculous
+  # The files of a run of RDoc that get pages a reader browses: its Markdown
+  # and RDoc files, and the examples RDoc parsed.
+  class TextFiles < Data
+    # The text files among +files+, a run's, placed in the version as
+    # +options+ say.
+    def self.of: (Array[RDoc::TopLevel] files, RDoc::Options options) -> TextFiles
+
+    # The text files, in the order RDoc sorts them, which is by path.
+    attr_reader files: Array[RDoc::TopLevel]
+
+    # The run's options, which place its pages in the version.
+    attr_reader options: RDoc::Options
+
+    # The text files +files+ of the run with +options+.
+    def self.new: (files: Array[RDoc::TopLevel], options: RDoc::Options) -> instance
+
+    # The text files +files+ of the run with +options+.
+    def initialize: (files: Array[RDoc::TopLevel], options: RDoc::Options) -> void
+
+    # The folder that holds a page of each file but the main page.
+    def pages: () -> Folder
+
+    # The folder that holds a page of each file that +sidebar+ shows, by
+    # its path in the version, but the main page.
+    def shown: (Sidebar sidebar) -> Folder
+
+    private
+
+    # Whether +sidebar+ shows +file+, by its path in the version.
+    def listed?: (RDoc::TopLevel file, Sidebar sidebar) -> bool
+
+    # A page of each of +list+, but the main page.
+    def pages_of: (Array[RDoc::TopLevel] list) -> Array[Page]
+  end
+end

@@ -2,8 +2,10 @@
 
 module RDoculous
   class Theme
-    class Look < Data.define(:name, :switcher, :style_sheets, :examples)
-      def initialize(name:, switcher:, style_sheets:, examples: ExampleSettings::DEFAULT) = super
+    class Look < Data.define(:name, :switcher, :style_sheets, :examples, :sidebar)
+      def initialize(name:, switcher:, style_sheets:, examples: ExampleSettings::DEFAULT, sidebar: Sidebar::DEFAULT) = super
+
+      def examples_section(files) = ExamplesSection.shown(sidebar.shown(files), examples)
 
       def versions = switcher.versions
 

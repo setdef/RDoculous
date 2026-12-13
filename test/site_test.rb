@@ -118,6 +118,7 @@ class SiteTest < Minitest::Test
     def check_links? = false
     def style_sheets(_folder) = []
     def examples = RDoculous::ExampleSettings::DEFAULT
+    def sidebar = RDoculous::Sidebar::DEFAULT
   end
 
   # A version that notes what the output folder's parent holds while the

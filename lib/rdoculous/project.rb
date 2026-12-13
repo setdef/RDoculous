@@ -23,6 +23,8 @@ module RDoculous
 
     def examples = @settings.examples
 
+    def sidebar = @settings.sidebar
+
     def style_sheets(folder) = Copy.new(folder).write(style_sheet_files)
 
     def versions = [Trunk.new(git: @git, sources:), *releases]

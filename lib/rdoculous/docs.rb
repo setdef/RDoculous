@@ -4,7 +4,7 @@ module RDoculous
   class Docs < Data.define(:label, :files, :main_page, :navigation)
     include Part
 
-    def self.of(version, files, examples) = new(label: version.label, files: Examples.outside(files), main_page: version.main_page, navigation: ExamplesSection.shown(files, examples))
+    def self.of(version, files, look) = new(label: version.label, files: Examples.outside(files), main_page: version.main_page, navigation: look.examples_section(files))
 
     def subtitle = nil
 

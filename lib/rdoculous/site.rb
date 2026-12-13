@@ -22,7 +22,7 @@ module RDoculous
       check(folder)
     end
 
-    private def look_with(sheets) = Theme::Look.new(name: @project.name, switcher: Switcher.of(@project), style_sheets: @project.style_sheets(sheets), examples: @project.examples)
+    private def look_with(sheets) = Theme::Look.new(name: @project.name, switcher: Switcher.of(@project), style_sheets: @project.style_sheets(sheets), examples: @project.examples, sidebar: @project.sidebar)
 
     private def check(folder) = (Pages.new(folder).check_links if @project.check_links?)
 

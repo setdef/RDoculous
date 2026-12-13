@@ -1,0 +1,26 @@
+module RDoculous
+  # Which pages a version's sidebars list, as a project's settings say: every
+  # page but those that a hide pattern covers. RDoculous still builds a page
+  # it leaves out of the sidebars.
+  class Sidebar < Data
+    # The sidebar of a project whose settings hide nothing.
+    DEFAULT: Sidebar
+
+    # The patterns of the pages that the sidebars leave out.
+    attr_reader hidden: Array[PathPattern]
+
+    # The sidebar that leaves out the pages that +hidden+ cover.
+    def self.new: (hidden: Array[PathPattern]) -> instance
+
+    # The sidebar that leaves out the pages that +hidden+ cover.
+    def initialize: (hidden: Array[PathPattern]) -> void
+
+    # Whether the sidebars list the page of the file at +path+, from the
+    # repository's root: whether no hidden pattern covers it.
+    def shows?: (String path) -> bool
+
+    # Those of +files+, by their paths from the repository's root, whose
+    # pages the sidebars list.
+    def shown: (Hash[String, String] files) -> Hash[String, String]
+  end
+end

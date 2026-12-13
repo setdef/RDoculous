@@ -56,6 +56,10 @@ module RDoculous
     # project's settings say.
     def examples: () -> ExampleSettings
 
+    # Which pages each version's sidebars list, as the project's settings
+    # say.
+    def sidebar: () -> Sidebar
+
     # Writes each CSS file that the project's settings give for every page to
     # link, as the commit that HEAD points to holds it, into +folder+, at its
     # path from the root of the repository, and gives the full path of each.

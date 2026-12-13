@@ -1,0 +1,27 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class SettingsDocument
+    def initialize(document) = @document = document
+
+    def settings = Settings.new(name:, check_links:, style_sheet:, main_page:, examples:, excluded:, sidebar:)
+
+    def name = string("name")
+
+    def check_links = @document.get_arg("check-links")&.as_bool || false
+
+    def style_sheet = string("style-sheet")
+
+    def main_page = string("main-page")
+
+    def examples = @document.get("examples")&.then { ExampleSettings.of(it) } || ExampleSettings::DEFAULT
+
+    def excluded = patterns("exclude")
+
+    def sidebar = Sidebar.new(hidden: patterns("hide"))
+
+    private def string(name) = @document.get_arg(name)&.as_string
+
+    private def patterns(name) = Setting.by_name(@document).fetch(name, []).flat_map { PathPattern.all(it) }
+  end
+end

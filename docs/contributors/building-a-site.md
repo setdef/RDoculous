@@ -102,7 +102,7 @@ On a phone, 479 pixels wide or narrower, the header gets a second row for the sw
 
 ### The sidebar
 
-Aliki renders the sidebar on every page, and a page's title takes a walk of its document, so the theme builds the tree of a version's pages once. A title sits inside the link to its page, and HTML doesn't allow a link inside a link, so headings render their links as plain labels there.
+Aliki renders the sidebar on every page, and a page's title takes a walk of its document, so the theme builds the tree of a version's pages once. It builds two trees: the sidebar's leaves out the pages that `hide` covers, and the folders' indexes are built from every page, so a link to the index of a hidden folder still leads somewhere. A title sits inside the link to its page, and HTML doesn't allow a link inside a link, so headings render their links as plain labels there.
 
 ### Traps
 

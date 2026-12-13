@@ -28,33 +28,21 @@ module RDoculous
     # setting, in their order.
     attr_reader excluded: Array[PathPattern]
 
+    # Which pages the sidebars list.
+    attr_reader sidebar: Sidebar
+
     # The settings that +document+, a settings file that matches
     # Schema::SETTINGS, gives, with each setting it leaves out at its
     # default.
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
-    # The examples settings of +document+, or the defaults when it gives
-    # none.
-    def self.examples: (Ferro::Kdl::KdlDocument document) -> ExampleSettings
-
-    # Whether +document+ has check-links as true, so that a build fails on a
-    # link that leads nowhere: false when it has no check-links.
-    def self.check_links: (Ferro::Kdl::KdlDocument document) -> bool
-
-    # The text of the setting +name+ in +document+, or nil when it gives none.
-    def self.string: (Ferro::Kdl::KdlDocument document, String name) -> String?
-
-    # The patterns that every setting +name+ in +document+ gives, in their
-    # order: none when it gives no such setting.
-    def self.patterns: (Ferro::Kdl::KdlDocument document, String name) -> Array[PathPattern]
+    # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
+    # +examples+, +excluded+, and +sidebar+.
+    def self.new: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> instance
 
     # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
-    # +examples+, and +excluded+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern]) -> instance
-
-    # The settings with +name+, +check_links+, +style_sheet+, +main_page+,
-    # +examples+, and +excluded+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern]) -> void
+    # +examples+, +excluded+, and +sidebar+.
+    def initialize: (name: String?, check_links: bool, style_sheet: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool

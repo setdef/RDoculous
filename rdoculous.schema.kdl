@@ -40,6 +40,12 @@ document {
             type string
         }
     }
+    node hide description="Patterns of paths, as exclude takes, of pages that RDoculous leaves out of the sidebar: the Pages section, the examples viewer's sidebar, and the Examples section, which leaves out an example whose README.md a pattern covers. RDoculous still builds each such page, so a link to it still works, and so does its URL. The setting can be given more than once, and RDoculous leaves out a page that any of its patterns covers. Without it, the sidebar lists every page." {
+        value {
+            min 1
+            type string
+        }
+    }
     node examples description="How the docs' Examples section lists each example, a folder under examples/, at any depth, that holds a README.md. Without it, the folder that holds an example is its group, an example directly in examples/ has none, and the section lists every example." {
         max 1
         prop trim-titles description="Whether the section leaves out the words at either end of an example's title, its README's first heading, that repeat its group's title or Examples, whatever their case and whether singular or plural, so that Login Form Example lists as Login Form. A title made only of those words stays whole. Without it, the section trims titles." {

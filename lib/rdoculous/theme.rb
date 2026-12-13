@@ -20,11 +20,9 @@ module RDoculous
 
     CLASSLESS_PARTIALS = PARTIALS.merge("_sidebar_classes.rhtml" => Array.new).freeze
 
-    attr_reader :switcher
-
-    def initialize(store, options, switcher, part)
+    def initialize(store, options, look, part)
       super(store, options)
-      @switcher = switcher
+      @look = look
       @partials = store.all_classes_and_modules.empty? ? CLASSLESS_PARTIALS : PARTIALS
       @part = part
     end
@@ -36,29 +34,31 @@ module RDoculous
 
     def render(file_name) = @partials.fetch(file_name, [file_name]).map { super(it) }.join
 
-    def contents(prefix, current) = Contents.new(pages, prefix:, current: current&.path)
+    def switcher = @look.switcher
+
+    def contents(prefix, current) = Contents.new(listed, prefix:, current: current&.path)
 
     def navigation = @part.navigation
 
     def version_root(prefix) = prefix.join(*@part.folders.map { ".." })
 
-    def build_search_index = super + SearchEntry.listed(text_files)
+    def build_search_index = super + SearchEntry.listed(text.files)
 
     def generate_file_files
       super
       added_pages.each { generate_page(it) }
     end
 
-    private def added_pages = MainPageCopy.of(text_files) + indexes
+    private def added_pages = MainPageCopy.of(text.files) + indexes
 
     private def indexes = root_index + FolderIndex.of(pages, base: @part.folders)
 
     private def root_index = store.options.main_page ? [] : @part.root_index(pages)
 
-    private def pages = @pages ||= Folder.root(text_pages.reject(&:main?))
+    private def pages = @pages ||= text.pages
 
-    private def text_pages = text_files.map { Page.of(it) }
+    private def listed = @listed ||= text.shown(@look.sidebar)
 
-    private def text_files = files.select(&:text?)
+    private def text = TextFiles.of(files, store.options)
   end
 end
