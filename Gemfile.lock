@@ -1,10 +1,10 @@
 GIT
   remote: https://github.com/setdef/Ferro
-  revision: 305afe404aaa4b9d3990d97fa23198bd97711674
-  tag: ferro-kdl/v0.4.0
+  revision: ff42b83db21c89fd219e81e2f134c39b045447ff
+  tag: ferro-kdl/v0.6.0
   glob: gems/kdl/*.gemspec
   specs:
-    ferro-kdl (0.3.0)
+    ferro-kdl (0.6.0)
       rb_sys (~> 0.9.129)
 
 GIT
@@ -22,7 +22,7 @@ PATH
     rdoculous (0.4.0)
       commonmarker (~> 3.0)
       dry-inflector (~> 1.3)
-      ferro-kdl (~> 0.3.0)
+      ferro-kdl (~> 0.6.0)
       ferro-usage_lib (~> 0.10.3)
       html-pipeline (~> 3.2)
       rdoc (= 8.1.0)
@@ -265,7 +265,7 @@ CHECKSUMS
   dry-types (1.9.2) sha256=c52d3d6bdb0269fc299c44a7d9d5fcd736a63b393e2459b38728d9736b7df164
   erb (6.0.7) sha256=c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
-  ferro-kdl (0.3.0)
+  ferro-kdl (0.6.0)
   ferro-usage_lib (0.10.3)
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   fileutils (1.8.1) sha256=2d541a1ee34a9ed5c4f054be8fb819a26b5d654488a31dc8806917cf448b9cc3

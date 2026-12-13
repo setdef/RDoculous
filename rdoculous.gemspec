@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
   # RubyGems.org, so the Gemfile names each release's tag on GitHub. Before
   # 1.0.0 a minor release can break their APIs, so each requirement stops
   # before the next minor release.
-  spec.add_dependency "ferro-kdl", "~> 0.3.0"
+  spec.add_dependency "ferro-kdl", "~> 0.6.0"
   # Reads RDoculous' command line, and writes its --help, from
   # rdoculous.usage.kdl at run time.
   spec.add_dependency "ferro-usage_lib", "~> 0.10.3"
