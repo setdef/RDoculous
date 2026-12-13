@@ -2,20 +2,27 @@
 
 require_relative "../test_helper"
 
-# bin/setup compiles ferro-kdl and ferro-usage_lib, whose build loads libclang,
-# and a stock Linux computer has none, so mise.toml installs one there.
+# bin/setup compiles the gems written in Rust, whose build loads libclang, and a
+# stock Linux or Windows computer has none, so mise.toml installs one there.
 class MiseTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
   MISE = File.read(File.join(ROOT, "mise.toml"))
   SHA256 = /checksum = "sha256:\h{64}"/
+  WHEEL = %r{\{ url = "https://files\.pythonhosted\.org/[^"]+\.whl", #{SHA256}, format = "zip" \}}
 
   def test_mise_pins_no_tool_that_a_backend_installs_with_uv_or_pipx = refute_match(/^"(pypi|pipx):/, MISE)
 
-  def test_mise_installs_libclang_on_linux_only = assert_match(/^\[tools\."http:libclang"\]\nversion = "[\d.]+"\nos = \["linux"\]$/, MISE)
+  def test_mise_installs_libclang_on_linux_and_windows = assert_match(/^\[tools\."http:libclang"\]\nversion = "[\d.]+"\nos = \["linux", "windows"\]$/, MISE)
 
-  def test_each_linux_architecture_has_a_checked_libclang_wheel = %w[linux-x64 linux-arm64].each do |platform|
-    assert_match(%r{^platforms\.#{platform} = \{ url = "https://files\.pythonhosted\.org/[^"]+\.whl", #{SHA256}, format = "zip" \}$}, MISE)
+  def test_each_platform_of_libclang_has_a_checked_wheel = %w[linux-x64 linux-arm64 windows-x64].each do |platform|
+    assert_match(/^platforms\.#{platform} = #{WHEEL}$/, MISE)
   end
+
+  def test_mise_installs_clang_s_headers_on_windows_only = assert_match(/^\[tools\."http:ziglang"\]\nversion = "[\d.]+"\nos = \["windows"\]\nplatforms\.windows-x64 = #{WHEEL}$/, MISE)
+
+  def test_windows_compiles_with_rust_s_gnu_toolchain = assert_match(/^  \{ version = "[\d.]+-x86_64-pc-windows-gnu", os = \["windows"\] \},$/, MISE)
+
+  def test_clang_reads_ruby_s_headers_on_windows_as_mingw_s = assert_includes MISE, '{% if tools["http:ziglang"] is defined %}--target=x86_64-pc-windows-gnu '
 
   def test_clang_sys_is_pointed_at_the_wheel_only_where_it_is_installed
     env = File.read(File.join(ROOT, ".config/mise/libclang.env"))
