@@ -51,11 +51,6 @@ module RDoculous
     # run's own lead there.
     def class_pages: () -> ClassPages?
 
-    # Whether the file at +path+ in the version, such as
-    # examples/cart/app.rb, gets a page that shows its source, as Listing
-    # makes it, as the part the run renders says.
-    def listing?: (String path) -> bool
-
     # Whether +file+, a file of the run, gets a page that shows its source,
     # as Listing makes it, as the part the run renders says by the file's
     # path in the version.
