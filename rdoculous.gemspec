@@ -34,7 +34,9 @@ Gem::Specification.new do |spec|
   # Markdown converter that turns on GitHub's documented extensions.
   spec.add_dependency "commonmarker", "~> 3.0"
   # Cleans each Markdown page of the HTML that GitHub strips: html-pipeline
-  # gives the allowlist, and selma, a wrapper of lol-html, applies it.
+  # gives the allowlist, and selma, a wrapper of lol-html, applies it. selma
+  # also reads the tags of each page, for the link check and for copying the
+  # files that pages link to.
   spec.add_dependency "html-pipeline", "~> 3.2"
   spec.add_dependency "selma", "~> 0.5"
   # Humanizes, pluralizes, and singularizes the titles of the groups in the
