@@ -1,5 +1,5 @@
 module RDoculous
-  # What RDoculous reads of the HTML of a page of a built site: its tags, and
+  # What RDoculous reads of a page's HTML, or of a part of it: its tags, and
   # a srcset.
   module HtmlPage
   end

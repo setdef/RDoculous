@@ -31,8 +31,5 @@ module RDoculous
 
     # The ids of the constants and attributes, and of the methods.
     def lists: () -> Array[MemberAnchors | MethodAnchors]
-
-
-
   end
 end

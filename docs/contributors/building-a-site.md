@@ -169,22 +169,22 @@ A project's settings come from the checkout, before any version builds, so a wro
 
 ## The link check
 
-When a project opts in, the build checks every link before it swaps the folder into place, so a broken link leaves the output folder as it was. It never reads a page it wrote. Each run of RDoc notes the links and anchors of the pages it writes in its store, as `PageNotes`, while it renders them, and the check reads those notes, led by each version's folder, once every version is written. Reading the finished pages costs time and finds little: building setdef/RatatuiRuby's 4,274 pages (checked 2026-12-12 at RDoculous 609e3fb, Linux) took about a minute, and reading and scanning the pages took 23 to 25 seconds more, then checking their links 16 to 17 seconds. The pages hold 1,399,803 links, most of them written by RDoculous's page list, Aliki's sidebar, and the version switcher, and each of the 267 broken ones was a link in a page's markup.
+When a project opts in, the build checks the links in the project's pages and comments before it swaps the folder into place, so a broken link leaves the output folder as it was. Each run of RDoc notes, in its store, the links and anchors of the pages it writes while it writes them, and the check reads those notes once every version is written. Reading the finished pages again costs more than it finds: for setdef/RatatuiRuby's 4,274 pages (checked 2026-12-12 at RDoculous 609e3fb, Linux), the build took about a minute, reading and scanning the pages 23 to 25 seconds more, and checking their 1,399,803 links 16 to 17 seconds. RDoculous's page list, Aliki's sidebar, and the version switcher wrote most of those links, and each of the 267 broken ones was a link in a page's markup.
 
-- **A link in markup is noted where RDoc writes it.** `LinkNotes` notes the link that `gen_url` returns, so a link is noted as it leads on the page, after the other modules have changed it. It notes the links and anchors of raw HTML through `accept_raw`, and each heading's id through `deduplicate_heading_id`, which has already numbered a repeated heading.
-- **A Markdown page is noted from its HTML in memory.** `Document#accept` has the page's cleaned HTML in hand when RDoc asks for it, so it has `LinkNotes` note the tags there, which gives the ids that the sanitizer prefixed, the ids of footnotes, and the links as they lead.
-- **A class page's ids come from the store.** RDoc writes them in Aliki's template, so `ClassAnchors` and the classes below it list what the template lists: the class's heading, each section's, constants', attributes', and methods', and a method's source when RDoc has it. A test compares the ids with the page that RDoc writes.
-- **What is left unchecked is what RDoculous and RDoc write.** A link in the sidebar, the switcher, or an index, and a cross-reference that RDoc writes only to a page it has, are not noted, and neither is an id that only Aliki's templates give, such as the search field's.
+- **A link in RDoc's markup is noted as RDoc writes it.** RDoc writes each link through `gen_url`, after RDoculous's other prepends have led its URL from the page, so the note holds the URL the page has. RDoculous notes raw HTML through `accept_raw`, and a heading's id through `deduplicate_heading_id`, which has numbered a repeated heading by then.
+- **A Markdown page is noted from the HTML RDoculous renders for it,** after the sanitizer, so the notes hold the ids the sanitizer prefixed, the ids of footnotes, and each link as it leads.
+- **A class page's ids come from the store.** RDoc writes them in Aliki's class template, which has no hook, so `ClassAnchors` lists what the template writes: the class's heading, each section's, its constants', attributes', and methods', and a method's source when RDoc has it. A test compares the list with the page RDoc writes.
+- **The templates' links go unchecked,** such as the sidebar's, the switcher's, and a folder index's, and so do RDoc's cross-references, which RDoc writes only to a page it has, and the ids that appear only in Aliki's templates, such as the search field's. A test reads every page of a built site, so a broken link in a template fails RDoculous's tests, never a project's build.
 
-Ruby's standard library has no HTML parser, and Nokogiri has no precompiled gem for Windows on Arm, a platform RDoculous's lockfile lists (checked 2026-12-10, nokogiri 1.19.7). RDoc escapes every `<` in a page's text, so the notes read tags with patterns. Raw HTML that breaks HTML's syntax can fool them.
+Ruby's standard library has no HTML parser, and Nokogiri has no precompiled gem for Windows on Arm, a platform RDoculous's lockfile lists (checked 2026-12-10, nokogiri 1.19.7). RDoc and commonmarker escape every `<` in a page's text, so `HtmlPage::Tag` reads tags with patterns. Raw HTML that breaks HTML's syntax can fool them.
 
 A link off the site is skipped, so the check never makes a network request. The check and the copy of linked files read a URL the same way, so they agree on where it leads.
 
 ### Traps
 
-- **A new Aliki can change a class page's ids.** The test that compares `ClassAnchors` with a built page names the ids that only the templates give, so it fails on an id that `ClassAnchors` doesn't list.
-- **The notes hold a page's path in the version, and the build leads it from the folder of the version's docs.** A page at `index.html` in the docs of `v1.2` is `v1.2/index.html` to the check.
-- **A page with no notes has no anchors.** A link with a fragment to a page that no run noted, such as an index of RDoculous's, leads nowhere.
+- **A new Aliki can change a class page's ids.** The test that compares `ClassAnchors` with a built page lists the ids that only the templates give, so it fails on an id that `ClassAnchors` doesn't list.
+- **The notes hold each page's path in its version, and the check puts the version's folder in front of it.** A page at `index.html` in the docs of `v1.2` is `v1.2/index.html` to the check.
+- **A page that no run noted has no anchors.** A link to it with a fragment other than an empty one or `top`, such as a link to an id on a folder's index, leads nowhere.
 
 ## What it doesn't do
 
