@@ -12,6 +12,11 @@ IFS=$'\n\t'
 
 version=0.1.1
 
+# RubyGems, in the Ruby on PATH, as its gem command runs it. Outfit's Windows
+# Ruby has a gem.cmd, which bash doesn't run, and no gem script, so a bare gem
+# would run another Ruby's, or none.
+gem=(ruby -r rubygems/gem_runner -e 'Gem::GemRunner.new.run(ARGV)' --)
+
 # The platform of the project's Ruby, which can differ from the computer's. A
 # macOS gem's name ends with darwin, with no number, and fits every number.
 platform=$(ruby -e 'puts Gem::Platform.local')
@@ -22,6 +27,7 @@ fi
 case "${platform}" in
   aarch64-linux) sha256=0faea143367bc3ddb00ebb6dd375632ff6fd07dfd6fab00231e3fecbecacb665 ;;
   arm64-darwin) sha256=c6d706d4c875d520f235f364b7f7966d355ad672c88c4830cfa3648413528064 ;;
+  x64-mingw-ucrt) sha256=c07d5a01d148a152fcf8e7ec07074a8e1572b72f60d0bf55ecc302c46ee52c93 ;;
   x86_64-linux) sha256=5e2166c987dc33bd0d924889c92e60b3695b318e10be7a1cf2044aa2151ed77f ;;
   *)
     echo "Poka-Yoke Mutation ${version} has no gem for the platform ${platform}." >&2
@@ -29,7 +35,7 @@ case "${platform}" in
     ;;
 esac
 
-if gem list --installed --exact --version "${version}" pym >/dev/null 2>&1; then
+if "${gem[@]}" list --installed --exact --version "${version}" pym >/dev/null 2>&1; then
   exit 0
 fi
 
@@ -51,4 +57,4 @@ if [[ ${actual%% *} != "${sha256}" ]]; then
   exit 1
 fi
 
-gem install --local --no-document "${folder}/${gem_file}"
+"${gem[@]}" install --local --no-document "${folder}/${gem_file}"

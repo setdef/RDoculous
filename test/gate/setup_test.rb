@@ -30,6 +30,12 @@ class SetupTest < Minitest::Test
     assert_match(/pre-commit==\d+\.\d+\.\d+/, mise_calls.grep(/\Ax -- pip install /).join(" "))
   end
 
+  def test_runs_the_installer_of_poka_yoke_mutation_with_bash
+    setup_with
+
+    assert_includes mise_calls, "x -- bash bin/install-pym"
+  end
+
   private def mise_calls = File.readlines(File.join(@bin, "mise.log"), chomp: true)
 
   private def stub(name, script)

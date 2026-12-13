@@ -27,7 +27,9 @@ if command -v mise >/dev/null 2>&1; then
   mise x -- pip install 'reuse[charset-normalizer]==6.3.0' 'pre-commit==4.7.0'
   mise x -- bundle install
   mise x -- reuse download --all
-  mise x -- bin/install-pym
+  # mise starts each command through the system, and Windows starts no script
+  # by its shebang.
+  mise x -- bash bin/install-pym
   install_git_hook
 else
   echo "mise isn't installed. Please install it to continue." >&2
