@@ -20,3 +20,74 @@ SPDX-License-Identifier = "CC0-1.0"
 [[annotations]]
 path = ".rubocop_baseline.yml"
 precedence = "closest"
+
+# lib/rdoculous/libraries holds the scripts that a built site serves to render
+# math and diagrams, copied unchanged from the npm packages named below, and
+# under their authors' licenses. The last table that matches a file is the
+# only one REUSE uses for it, so these tables leave setdef's copyright and
+# MIT-0 off them, as the table for .rubocop_baseline.yml does.
+#
+# MathJax 4.1.3 (npm package mathjax): its tex-svg.js, which bundles
+# @xmldom/xmldom (MIT), mhchemparser, speech-rule-engine, and
+# mj-context-menu (all Apache-2.0), and the dynamic ranges of the
+# MathJax Newcm font, from @mathjax/mathjax-newcm-font 4.1.3, which npm
+# gives as Apache-2.0.
+[[annotations]]
+path = "lib/rdoculous/libraries/mathjax/**"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2018-2026 The MathJax Consortium",
+  "2024 MathJax, Inc. (www.mathjax.org)",
+  "2019-present Christopher J. Brody and other contributors, as listed in https://github.com/xmldom/xmldom/graphs/contributors",
+  "2012-2017 @jindw <jindw@xidea.org> and other contributors",
+]
+SPDX-License-Identifier = "Apache-2.0 AND MIT"
+
+# Mermaid 12.4.1 (npm package mermaid): mermaid.esm.min.mjs and the chunks it
+# imports, except elk-*.mjs, which holds elkjs, licensed EPL-2.0 OR
+# GPL-3.0-or-later. Mermaid loads that file only for a diagram that asks for
+# the ELK layout. The chunks bundle the packages that the copyright lines
+# below belong to, each under MIT, ISC, or BSD-3-Clause, and chevrotain and
+# DOMPurify under Apache-2.0 (DOMPurify's license is MPL-2.0 OR Apache-2.0).
+[[annotations]]
+path = "lib/rdoculous/libraries/mermaid/**"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2014-2022 Knut Sveidqvist",
+  "2026 kepano",
+  "Microsoft Corporation",
+  "TypeFox, Microsoft and others",
+  "Cure53 and other contributors",
+  "Shahar Soel",
+  "2011-2015 Vitaly Puzrin",
+  "2011-2018 Christopher Jeffrey (https://github.com/chjj/)",
+  "2018+ MarkedJS (https://github.com/markedjs/)",
+  "2004 John Gruber",
+  "2012-2014 Chris Pettitt",
+  "2013 Chris Pettitt",
+  "2022-2024 Thibaut Lassalle, David Newell, Alois Klink, Sidharth Vinod and dagre-es contributors",
+  "2013 Ben Frederickson",
+  "2021 Samuel Gratzl",
+  "2013-2020 Khan Academy and other contributors",
+  "2016-2026 The Cytoscape Consortium",
+  "2016-2018 The Cytoscape Consortium",
+  "2016-present Sultan Tarimo",
+  "2017 Braintree",
+  "2018-present iVis-at-Bilkent",
+  "2019-present iVis@Bilkent",
+  "2018 Tamino Martinius",
+  "2018-present iamkun",
+  "2019 Preet Shihn",
+  "2019-present Fabio Spampinato, Andrew Maney",
+  "2021-present Vjacheslav Trushkin",
+  "2024 Viva Republica, Inc",
+  "OpenJS Foundation and other contributors",
+  "2001 Robert Penner",
+  "2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University",
+  "2010-2024 Mike Bostock",
+  "2015-2016 Mike Bostock",
+  "2015 Mike Bostock",
+  "2021 Mike Bostock",
+  "Wilson Page",
+]
+SPDX-License-Identifier = "MIT AND ISC AND BSD-3-Clause AND Apache-2.0"
