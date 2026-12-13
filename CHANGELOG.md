@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** A build checks links by default, so a link in your pages or comments that leads nowhere, in any version, fails the build and leaves the output folder as it was. To build such a site, fix the link, add what it leads to, or turn the check off with `check-links #false` in `.config/rdoculous/config.kdl`.
+- **Breaking:** A build checks links by default. When a link in your pages or comments, in any version, leads nowhere, the build fails and leaves the output folder as it was. To build such a site, fix the link, add what it leads to, or turn the check off with `check-links #false` in `.config/rdoculous/config.kdl`.
 
 ## [0.5.4] - 2026-12-13
 
