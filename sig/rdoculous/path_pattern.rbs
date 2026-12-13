@@ -4,8 +4,8 @@ module RDoculous
   # File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so *
   # never crosses a /.
   class PathPattern < Data
-    # The patterns that +setting+'s arguments give, in their order.
-    def self.all: (Setting setting) -> Array[PathPattern]
+    # The patterns that the arguments of +settings+ give, in their order.
+    def self.all: (Array[Setting] settings) -> Array[PathPattern]
 
     # The pattern, as the settings give it.
     attr_reader text: String

@@ -35,6 +35,10 @@ module RDoculous
     # The sidebar that the hide settings give.
     def sidebar: () -> Sidebar
 
+    # The patterns of every hide setting without searchable=#true, in their
+    # order, whose pages the searches leave out.
+    def unsearched: () -> Array[PathPattern]
+
     private
 
     # The text of the setting +name+, or nil when the document doesn't give
@@ -44,5 +48,9 @@ module RDoculous
     # The patterns that every setting +name+ gives, in their order: none
     # when the document gives no such setting.
     def patterns: (String name) -> Array[PathPattern]
+
+    # Every setting +name+, in its order: none when the document gives no
+    # such setting.
+    def all: (String name) -> Array[Setting]
   end
 end

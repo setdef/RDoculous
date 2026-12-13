@@ -2,7 +2,7 @@
 
 module RDoculous
   class PathPattern < Data.define(:text)
-    def self.all(setting) = setting.strings.map { new(text: it) }
+    def self.all(settings) = settings.flat_map(&:strings).map { new(text: it) }
 
     def covers?(path) = Pathname(path).ascend.any? { matches?(it) }
 

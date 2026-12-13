@@ -36,6 +36,9 @@ module RDoculous
     # The node's properties, its entries with a name, each with its key.
     def properties: () -> Array[[String, Ferro::Kdl::KdlEntry]]
 
+    # Whether the node has the property +key+ set to #true.
+    def flag?: (String key) -> bool
+
     # Whether the node has child nodes.
     def children?: () -> bool
 

@@ -22,6 +22,8 @@ module RDoculous
 
     def properties = @node.entries.filter_map { |entry| entry.name&.then { [it.value, entry] } }
 
+    def flag?(key) = @node.get(key)&.as_bool == true
+
     def children? = @node.iter_children.any?
 
     def children = @node.children&.then { Setting.by_name(it) } || {}

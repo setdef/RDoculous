@@ -42,7 +42,7 @@ module RDoculous
 
     def version_root(prefix) = prefix.join(*@part.folders.map { ".." })
 
-    def build_search_index = super + SearchEntry.listed(text.files)
+    def build_search_index = super + SearchEntry.listed(text.found)
 
     def generate_file_files
       super
@@ -51,8 +51,8 @@ module RDoculous
 
     private def added_pages = AddedPages.of(text, @part).all
 
-    private def listed = @listed ||= text.shown(@look.sidebar)
+    private def listed = @listed ||= text.shown
 
-    private def text = TextFiles.of(files, store.options)
+    private def text = TextFiles.of(files, store.options, @look.sidebar)
   end
 end

@@ -18,10 +18,14 @@ module RDoculous
 
     def excluded = patterns("exclude")
 
-    def sidebar = Sidebar.new(hidden: patterns("hide"))
+    def sidebar = Sidebar.new(hidden: patterns("hide"), unsearched:)
+
+    def unsearched = PathPattern.all(all("hide").reject { it.flag?("searchable") })
 
     private def string(name) = @document.get_arg(name)&.as_string
 
-    private def patterns(name) = Setting.by_name(@document).fetch(name, []).flat_map { PathPattern.all(it) }
+    private def patterns(name) = PathPattern.all(all(name))
+
+    private def all(name) = Setting.by_name(@document).fetch(name, [])
   end
 end

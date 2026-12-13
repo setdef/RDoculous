@@ -3,8 +3,8 @@ module RDoculous
   # and RDoc files, and the examples RDoc parsed.
   class TextFiles < Data
     # The text files among +files+, a run's, placed in the version as
-    # +options+ say.
-    def self.of: (Array[RDoc::TopLevel] files, RDoc::Options options) -> TextFiles
+    # +options+ say, and listed and found as +sidebar+ says.
+    def self.of: (Array[RDoc::TopLevel] files, RDoc::Options options, Sidebar sidebar) -> TextFiles
 
     # The text files, in the order RDoc sorts them, which is by path.
     attr_reader files: Array[RDoc::TopLevel]
@@ -12,23 +12,35 @@ module RDoculous
     # The run's options, which place its pages in the version.
     attr_reader options: RDoc::Options
 
-    # The text files +files+ of the run with +options+.
-    def self.new: (files: Array[RDoc::TopLevel], options: RDoc::Options) -> instance
+    # Which of the files the sidebar lists and the search finds.
+    attr_reader sidebar: Sidebar
 
-    # The text files +files+ of the run with +options+.
-    def initialize: (files: Array[RDoc::TopLevel], options: RDoc::Options) -> void
+    # The text files +files+ of the run with +options+, listed and found as
+    # +sidebar+ says.
+    def self.new: (files: Array[RDoc::TopLevel], options: RDoc::Options, sidebar: Sidebar) -> instance
+
+    # The text files +files+ of the run with +options+, listed and found as
+    # +sidebar+ says.
+    def initialize: (files: Array[RDoc::TopLevel], options: RDoc::Options, sidebar: Sidebar) -> void
 
     # The folder that holds a page of each file but the main page.
     def pages: () -> Folder
 
-    # The folder that holds a page of each file that +sidebar+ shows, by
+    # The folder that holds a page of each file that the sidebar shows, by
     # its path in the version, but the main page.
-    def shown: (Sidebar sidebar) -> Folder
+    def shown: () -> Folder
+
+    # The text files whose pages the search finds, by their paths in the
+    # version.
+    def found: () -> Array[RDoc::TopLevel]
 
     private
 
-    # Whether +sidebar+ shows +file+, by its path in the version.
-    def listed?: (RDoc::TopLevel file, Sidebar sidebar) -> bool
+    # The text files whose paths in the version the block accepts.
+    def where: () { (String path) -> bool } -> Array[RDoc::TopLevel]
+
+    # The path of +file+ in the version, from the repository's root.
+    def in_version: (RDoc::TopLevel file) -> String
 
     # A page of each of +list+, but the main page.
     def pages_of: (Array[RDoc::TopLevel] list) -> Array[Page]

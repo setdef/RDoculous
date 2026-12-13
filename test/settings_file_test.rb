@@ -28,6 +28,8 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_the_patterns_of_every_hide_setting = assert_equal %w[AGENTS.md docs/archived/**], settings(%(hide "AGENTS.md"\nhide "docs/archived/**"\n)).sidebar.hidden.map(&:text)
 
+  def test_reads_the_patterns_of_each_hide_setting_without_searchable_true_as_left_out_of_the_search = assert_equal %w[AGENTS.md CLAUDE.md], settings(%(hide "AGENTS.md"\nhide "docs/faq.md" searchable=#true\nhide "CLAUDE.md" searchable=#false\n)).sidebar.unsearched.map(&:text)
+
   def test_s_defaults_hide_nothing = assert_equal RDoculous::Sidebar::DEFAULT, RDoculous::Settings::DEFAULT.sidebar
 
   def test_s_project_gives_the_sidebar_of_its_settings = in_repository(%(hide "AGENTS.md"\n)) { assert_equal [RDoculous::PathPattern.new(text: "AGENTS.md")], it.sidebar.hidden }
