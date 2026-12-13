@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- An image in a Markdown page that is wider than the page's column shrinks to the column, as on GitHub.com. Before, it ran past the column and made the page scroll sideways.
 - RDoculous reads the text inside a raw `<textarea>` or `<title>` as text, as a browser does. Before, `check-links` failed a build on a link written as text there that led nowhere, and RDoculous copied into the site the file such a link named.
 
 ## [0.4.1] - 2026-12-13

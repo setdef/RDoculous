@@ -287,6 +287,12 @@ main .hl-keyword.hl-operator {
   color: var(--code-green);
 }
 
+/* An image wider than the column shrinks to it, as on GitHub.com. */
+main img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* rdoculous.js draws each Mermaid diagram as an SVG as wide as its content. */
 .rdoculous-diagram {
   margin: 1em 0;
