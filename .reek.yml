@@ -20,10 +20,10 @@ detectors:
       - RDoculous::RootLinks#handle_RDOCLINK
 
   # RDoc chooses the parser of each file with Parser.for(top_level, content,
-  # options, stats), and RDoculous::Example::Choice and
+  # options, stats), and RDoculous::Listing::Choice and
   # RDoculous::GitHubMarkdown::Choice wrap that method, so each takes the
   # same four parameters.
   LongParameterList:
     exclude:
-      - RDoculous::Example::Choice#for
+      - RDoculous::Listing::Choice#for
       - RDoculous::GitHubMarkdown::Choice#for

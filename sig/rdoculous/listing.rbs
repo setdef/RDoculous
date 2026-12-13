@@ -1,7 +1,7 @@
 module RDoculous
   # RDoc's parser of a Ruby file in examples/, which makes the file a page of
   # the docs, as a Markdown file is, and adds nothing to the reference.
-  class Example < RDoc::Parser
+  class Listing < RDoc::Parser
     include RDoc::Parser::Text
 
     # The extension of an example in Ruby.
@@ -10,7 +10,7 @@ module RDoculous
     # Whether the file at +path+ is an example in Ruby.
     def self.ruby?: (String path) -> bool
 
-    @page: ExamplePage
+    @page: ListingPage
 
     # The parser of +content+, the source of the example that +top_level+
     # stands for, as RDoc makes each parser.

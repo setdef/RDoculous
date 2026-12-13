@@ -1,7 +1,7 @@
 module RDoculous
   # The page of a Ruby example: the file's name as its title, then its
   # leading comment, then a Source heading and the whole source, as Ruby.
-  class ExamplePage < Data
+  class ListingPage < Data
     # The heading of the source.
     SOURCE: String
 

@@ -3,7 +3,7 @@
 require_relative "test_helper"
 require_relative "support/parts"
 
-class ExampleTest < Minitest::Test
+class ListingTest < Minitest::Test
   SOURCE = <<~RUBY
     # frozen_string_literal: true
 
@@ -17,15 +17,15 @@ class ExampleTest < Minitest::Test
     end
   RUBY
 
-  def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Example, parser
+  def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Listing, parser
 
-  def test_takes_a_file_whose_name_ends_in_rb_as_an_example_in_ruby = assert_equal %w[cart/app.rb app.rb], %w[cart/app.rb app.rb cart/README.md app.rbs].select { RDoculous::Example.ruby?(it) }
+  def test_takes_a_file_whose_name_ends_in_rb_as_an_example_in_ruby = assert_equal %w[cart/app.rb app.rb], %w[cart/app.rb app.rb cart/README.md app.rbs].select { RDoculous::Listing.ruby?(it) }
 
   def test_leaves_a_ruby_file_of_a_run_that_renders_no_examples_to_rdoc
     options = RDoc::Options.new
     top_level = RDoc::Store.new(options).add_file("/version/lib/shop.rb", relative_name: "lib/shop.rb")
 
-    refute_instance_of RDoculous::Example, RDoc::Parser.for(top_level, "module Shop\nend\n", options, RDoc::Stats.new(top_level.store, 1, 0))
+    refute_instance_of RDoculous::Listing, RDoc::Parser.for(top_level, "module Shop\nend\n", options, RDoc::Stats.new(top_level.store, 1, 0))
   end
 
   def test_makes_a_page = assert_predicate file, :text?
