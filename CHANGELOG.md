@@ -7,15 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The sidebar shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to. This holds for the Pages section and for the examples viewer's sidebar.
+
+## [0.3.1] - 2026-12-13
+
 ### Added
 
 - The `exclude` setting leaves files out of the site. It takes one or more patterns of paths from the repository's root, such as `exclude "AGENTS.md" "docs/drafts/**"`, and RDoculous doesn't build a page of a file that a pattern covers or copy such a file into the site, even when a page links to it. A pattern matches as Ruby's `File.fnmatch?` matches with `File::FNM_PATHNAME` and `File::FNM_EXTGLOB`, and covers a file when it matches the file's path or the path of a folder the file is in, so `docs/drafts` and `docs/drafts/**` both cover every file below `docs/drafts/`.
 - A fenced code block with a language in a Markdown file, such as ` ```ruby ` or ` ```json `, shows highlighted on its page, as it does on GitHub.com. A block of Ruby has the colors RDoc gives Ruby in a comment. The first word of the info string names the language, in any case.
 - The `hide` setting leaves pages out of the sidebar. It takes one or more patterns, as `exclude` does, such as `hide "CONTRIBUTING.md" "docs/archived/**"`. RDoculous still builds each page that a pattern covers, so a link to it and its URL still work, and leaves it out of the Pages section, the examples viewer's sidebar, and the Examples section, which leaves out an example whose `README.md` a pattern covers.
-
-### Changed
-
-- The sidebar shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to. This holds for the Pages section and for the examples viewer's sidebar.
 
 ### Fixed
 
@@ -141,7 +143,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/setdef/RDoculous/releases/tag/v0.3.1
 [0.3.0]: https://github.com/setdef/RDoculous/releases/tag/v0.3.0
 [0.2.0]: https://github.com/setdef/RDoculous/releases/tag/v0.2.0
 [0.1.9]: https://github.com/setdef/RDoculous/releases/tag/v0.1.9
