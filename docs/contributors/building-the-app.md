@@ -33,4 +33,3 @@ Two other ways failed:
 
 - **The Ruby pin follows Fledge.** `mise.toml` pins the Ruby that Fledge, at the commit in `build/Gemfile`, builds its runtimes from. Move the two together.
 - **A new Fledge needs its runtimes in `mise.musl.toml`.** A test fails while the version there differs from the one `build/Gemfile.lock` locks.
-- **Don't remove `CARGO_PROFILE_RELEASE_STRIP=none` from `mise.toml` before the Rust pin reaches 1.98.** The gate fails on macOS 27 without it, as the comment there says.

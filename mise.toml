@@ -38,12 +38,6 @@ platforms.linux-x64 = { url = "https://files.pythonhosted.org/packages/1d/fc/716
 platforms.linux-arm64 = { url = "https://files.pythonhosted.org/packages/3c/3d/f0ac1150280d8d20d059608cf2d5ff61b7c3b7f7bcf9c0f425ab92df769a/libclang-18.1.1-py2.py3-none-manylinux2014_aarch64.whl", checksum = "sha256:54dda940a4a0491a9d1532bf071ea3ef26e6dbaf03b5000ed94dd7174e8f9592", format = "zip" }
 
 [env]
-# Cargo's release profile strips debug info from the libraries that Bundler
-# compiles, and macOS 27's loader rejects a stripped library whose string
-# table that leaves misaligned, as selma's was (rust-lang/rust#157750). Rust
-# 1.98 has the fix (rust-lang/rust#158410); until the Rust pin above reaches
-# it, nothing is stripped, on every system, so each builds alike.
-CARGO_PROFILE_RELEASE_STRIP = "none"
 # The folder of the wheel's libclang, for .config/mise/libclang.env.
 RDOCULOUS_LIBCLANG = { value = '{% if tools["http:libclang"] is defined %}{{ tools["http:libclang"].path }}/libclang-18.1.1.data/platlib/clang/native{% endif %}', tools = true }
 # The wheel carries libclang without clang's headers (stddef.h, stdbool.h),

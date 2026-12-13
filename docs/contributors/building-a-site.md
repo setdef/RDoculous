@@ -72,7 +72,6 @@ GitHub keeps some raw HTML, such as `<details>` and `<picture>`, and removes the
 - html-pipeline caps the sanitizer's memory at 5 MB for a page (#62).
 - selma 0.5.4 removes a relative URL without a slash, such as `chart.png` (#56), so RDoculous writes `./` before it first. A URL that is only a query, such as `?plain=1`, loses its URL.
 - html-pipeline 3.2.4 warns as it loads, which fails the tests, so `allowlist.rb` loads it with warnings off.
-- selma's library loads on macOS 27 only with its debug info, which `mise.toml` keeps.
 
 ## A file RDoc can't parse is left out
 
