@@ -4,7 +4,9 @@ module RDoculous
   class Folder < Data.define(:path, :pages)
     def self.root(pages) = new(path: [], pages:)
 
-    def name = path.last
+    def name = path.fetch(-1)
+
+    def anchor_text = Inflection.anchor_text(name)
 
     def own_pages = by_folder.fetch(nil, [])
 

@@ -16,5 +16,7 @@ class InflectionTest < Minitest::Test
 
   def test_keeps_a_name_already_in_the_plural = assert_equal "Command lines", RDoculous::Inflection.title("command_lines", 2)
 
+  def test_names_a_folder_by_its_name_humanized_with_each_word_capitalized = assert_equal "Notes For Contributors", RDoculous::Inflection.anchor_text("notes_for_contributors")
+
   def test_gives_a_phrase_s_singular_and_plural_forms = assert_equal ["Command line", "Command lines"], RDoculous::Inflection.forms("Command lines")
 end

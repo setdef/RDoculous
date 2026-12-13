@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A fenced code block with a language in a Markdown file, such as ` ```ruby ` or ` ```json `, shows highlighted on its page, as it does on GitHub.com. A block of Ruby has the colors RDoc gives Ruby in a comment. The first word of the info string names the language, in any case.
 - The `hide` setting leaves pages out of the sidebar. It takes one or more patterns, as `exclude` does, such as `hide "CONTRIBUTING.md" "docs/archived/**"`. RDoculous still builds each page that a pattern covers, so a link to it and its URL still work, and leaves it out of the Pages section, the examples viewer's sidebar, and the Examples section, which leaves out an example whose `README.md` a pattern covers.
 
+### Changed
+
+- The sidebar's Pages section shows each folder by its name humanized, with the first letter of each word capitalized, so `docs/for_contributors` shows as For Contributors, and `docs/how-to` as How-to.
+
 ### Fixed
 
 - A `style-sheet` file comes from the commit that `HEAD` points to, as the other files of trunk do, so an edit of it that you haven't committed no longer reaches the site. The file must be a plain file in that commit.

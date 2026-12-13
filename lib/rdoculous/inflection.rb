@@ -10,7 +10,11 @@ module RDoculous
 
     INFLECTOR = Dry::Inflector.new
 
+    WORD_START = /(?<!\S)\p{Ll}/
+
     def self.title(name, count) = humanized(name).then { (count > 1) ? INFLECTOR.pluralize(it) : it }
+
+    def self.anchor_text(name) = humanized(name).gsub(WORD_START, &:upcase)
 
     def self.forms(phrase) = [INFLECTOR.singularize(phrase), INFLECTOR.pluralize(phrase)]
 

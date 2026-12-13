@@ -71,7 +71,7 @@ class ThemeTest < Minitest::Test
 
   def test_lists_a_page_with_no_heading_by_its_name = assert_includes read("index.html"), %(<a href="./doc/tour/plain_md.html">plain</a>)
 
-  def test_nests_pages_by_folder = assert_includes read("index.html").delete("\n"), '<li><details><summary><a href="./doc/tour/index.html">tour</a></summary><ul class="link-list"><li><a href="./doc/tour/plain_md.html">plain</a></li>'
+  def test_nests_pages_by_folder = assert_includes read("index.html").delete("\n"), '<li><details><summary><a href="./doc/tour/index.html">Tour</a></summary><ul class="link-list"><li><a href="./doc/tour/plain_md.html">plain</a></li>'
 
   def test_leads_each_folder_s_link_in_the_sidebar_to_a_page_that_exists = { "doc/tour/start_md.html" => %w[../../doc/index.html ../../doc/tour/index.html], "examples/cart/app_rb.html" => %w[../cart/index.html] }.each do |from, links|
     assert_equal links, read(from).scan(/<summary><a href="([^"]+)">/).flatten
@@ -128,7 +128,7 @@ class ThemeTest < Minitest::Test
   def test_leaves_the_classes_of_an_example_out_of_the_reference = refute_path_exists File.join(@site, "v1.2", "CartApp.html")
 
   def test_lists_the_examples_by_folder_in_the_viewer_marking_the_one_being_read = assert_includes read("examples/cart/app_rb.html").delete("\n"),
-    '<li><details open><summary><a href="../cart/index.html">cart</a></summary><ul class="link-list">' \
+    '<li><details open><summary><a href="../cart/index.html">Cart</a></summary><ul class="link-list">' \
       '<li><a href="../cart/README_md.html">The cart</a></li><li><a href="../cart/app_rb.html" aria-current="page"><code>app.rb</code></a></li>'
 
   def test_finds_each_example_in_the_viewer_s_search_by_its_path_in_the_version = assert_equal(
