@@ -14,6 +14,8 @@ module RDoculous
 
     def humanized = written || Inflection.anchor_text(derived)
 
+    def verbatim = written || derived
+
     def html(unchanged) = rewritten? ? ERB::Util.h(written || derived) : unchanged
 
     private def rewritten? = written || derived != from

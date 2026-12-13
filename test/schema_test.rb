@@ -57,6 +57,12 @@ section "Learn More" with-files="rb"
   def test_finds_with_files_of_the_wrong_type = assert_equal ["1: with-files takes a string, not #true"], faults(%(section path="demos/**" with-files=#true
 ))
 
+  def test_passes_a_section_s_mode = assert_empty faults(%(section path="examples/**" mode="files"\nsection path="docs/**" mode="pages"\nsection "Learn More" mode="files"\n))
+
+  def test_finds_a_mode_it_doesn_t_list = assert_equal ['1: mode takes pages or files, not "file"'], faults(%(section path="examples/**" mode="file"\n))
+
+  def test_finds_a_mode_on_a_group = assert_equal ["2: group has no property named mode"], faults(%(section path="examples/**" {\n  group path="examples/app_*" mode="files"\n}\n))
+
   def test_finds_a_group_without_a_path = assert_equal ["2: group needs a property named path"], faults(%(section path="demos/**" {\n  group "Applications"\n}\n))
 
   def test_finds_a_group_with_two_titles = assert_equal ["2: group takes at most 1 argument"], faults(%(section {\n  group "Apps" "More" path="demos/app_*"\n}\n))

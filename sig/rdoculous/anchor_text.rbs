@@ -46,6 +46,11 @@ module RDoculous
     # capitalized.
     def humanized: () -> String
 
+    # The anchor text of a folder or page in a section with mode="files":
+    # the text a path call gave, else the derived text as the regular
+    # expressions rewrote it, not humanized.
+    def verbatim: () -> String
+
     # A page's anchor text, as HTML: +unchanged+, the title as RDoc wrote
     # it, when no call changed the text; else the text the calls gave,
     # escaped, without the title's formatting.

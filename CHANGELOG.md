@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- List a section of the sidebar as a tree of its folders and files, as an editor shows a project, with `mode="files"`, such as `section "Examples" path="demos/**" mode="files"`. The section shows each folder and page by its name as written, such as `app_todo` and `README.md`, and each group as a folder by its title. A folder or page that a path `call` matches shows the call's text, as in any section, and RDoculous applies a `(regex)` `call` to the folder's or page's name and doesn't humanize the result. Every page keeps its path. Without `mode`, or with `mode="pages"`, a section lists each folder by its name humanized and each page by its first heading.
+
 ### Changed
 
 - **Breaking:** The site's search finds only the reference, the classes, modules, constants, and methods of `lib/` and `sig/`, as the search of a site that RDoc builds alone does. It no longer finds a guide by its title or an example by its path, and the examples viewer's search finds nothing; the sidebar lists those pages. `searchable=#true` on a `hide` setting has no effect.

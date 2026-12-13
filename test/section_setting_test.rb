@@ -29,5 +29,13 @@ class SectionSettingTest < Minitest::Test
 
   def test_reads_the_groups_of_a_section_without_a_path = assert_equal ["docs/contributors/**"], of(%(section "Learn More" {\n  group path="docs/contributors/**"\n}\n)).groups.all.map { it.pattern.text }
 
+  def test_names_a_section_by_its_pages_without_a_mode = assert_equal RDoculous::Naming::PAGES, of(%(section path="docs/**"\n)).naming
+
+  def test_names_a_section_by_its_files_with_mode_files = assert_equal RDoculous::Naming::Files.new(calls: RDoculous::Calls::NONE), of(%(section path="examples/**" mode="files"\n)).naming
+
+  def test_names_a_catch_all_section_by_its_files_with_mode_files = assert_equal RDoculous::Naming::Files.new(calls: RDoculous::Calls::NONE), of(%(section "Learn More" mode="files"\n)).naming
+
+  def test_names_a_group_as_its_section_names = assert_equal RDoculous::Naming::Files, of(%(section path="examples/**" mode="files" {\n  group "Apps" path="examples/app_*"\n}\n)).groups.all.fetch(0).naming.class
+
   private def of(text) = RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(text).nodes.fetch(0)), RDoculous::Calls::NONE).section
 end

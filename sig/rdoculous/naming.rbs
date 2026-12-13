@@ -5,6 +5,9 @@ module RDoculous
     # What a naming must have for a folder of the sidebar to name the
     # folders in it and its pages by it.
     interface _Naming
+      # The calls that apply in the section.
+      def calls: () -> Calls
+
       # The anchor text of the folder at +path+, the folder names that lead
       # to it from the repository's root. A +path+ without names raises
       # IndexError.
@@ -17,5 +20,13 @@ module RDoculous
     # The naming of a section without calls that lists its pages as a
     # website does.
     PAGES: Pages
+
+    # The namings of the modes a section setting can give, other than
+    # pages, by the mode's word, such as files.
+    MODES: Hash[String, singleton(Files)]
+
+    # The naming of a section whose mode is +mode+, such as files, to which
+    # +calls+ apply: Naming::Pages for pages or no mode.
+    def self.of: (String? mode, Calls calls) -> (Pages | Files)
   end
 end

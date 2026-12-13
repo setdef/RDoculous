@@ -40,7 +40,7 @@ module RDoculous
 
     # How the section names its folders and pages, with the calls that
     # apply to them and to the section's anchor text.
-    attr_reader naming: Naming::Pages
+    attr_reader naming: Naming::_Naming
 
     # The groups inside the section, which list some of its pages in folders
     # of their own.
@@ -54,13 +54,13 @@ module RDoculous
     # names them by +naming+, by default Naming::PAGES, with +groups+, and
     # which gives a page showing its source to each file it holds of
     # +file_types+, by default none of any.
-    def self.new: (title: String?, pattern: PathPattern, ?naming: Naming::Pages, ?groups: Holders, ?file_types: FileTypes) -> instance
+    def self.new: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> instance
 
     # The section titled +title+ that lists the pages +pattern+ covers, which
     # names them by +naming+, by default Naming::PAGES, with +groups+, and
     # which gives a page showing its source to each file it holds of
     # +file_types+, by default none of any.
-    def initialize: (title: String?, pattern: PathPattern, ?naming: Naming::Pages, ?groups: Holders, ?file_types: FileTypes) -> void
+    def initialize: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> void
 
     # Whether the section's pattern covers +page+, by its file's path from
     # the repository's root.

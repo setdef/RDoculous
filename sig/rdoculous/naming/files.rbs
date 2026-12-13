@@ -1,0 +1,31 @@
+module RDoculous
+  module Naming
+    # The naming of a section with mode="files", which lists its pages as an
+    # editor shows a project: each folder and page by its name as written,
+    # such as app_all_events or README.md, as the section's calls change it.
+    class Files < Data
+      # The calls that apply in the section.
+      attr_reader calls: Calls
+
+      # The naming to which +calls+ apply.
+      def self.new: (calls: Calls) -> instance
+
+      # The naming to which +calls+ apply.
+      def initialize: (calls: Calls) -> void
+
+      # The anchor text the calls give the folder at +path+, by default its
+      # name as written, such as app_all_events. A regular expression's
+      # rewrite isn't humanized. A +path+ without names raises IndexError.
+      def folder: (Array[String] path) -> String
+
+      # The anchor text the calls give +page+, as escaped HTML, by default
+      # its file's name as written, such as README.md, whatever its title.
+      def page: (Page page) -> String
+
+      private
+
+      # The text the calls give +anchor+, not humanized.
+      def called: (AnchorText anchor) -> String
+    end
+  end
+end

@@ -4,15 +4,18 @@ module RDoculous
   # the docs' sidebar that it gives.
   class SectionSetting
     # The section that each of +settings+, section or group nodes, gives, in
-    # their order, to which +calls+ apply as well as the calls inside it.
-    def self.sections: (Array[Setting] settings, Calls calls) -> Array[Section | CatchAllSection]
+    # their order, to which +calls+ apply as well as the calls inside it, in
+    # its mode, else in +mode+, the mode of the section around a group.
+    def self.sections: (Array[Setting] settings, Calls calls, ?String? mode) -> Array[Section | CatchAllSection]
 
     @setting: Setting
     @calls: Calls
+    @mode: String?
 
     # The reader of +setting+, a section or group node, to which +calls+
-    # apply as well as the calls inside it.
-    def initialize: (Setting setting, Calls calls) -> void
+    # apply as well as the calls inside it, in the mode its mode property
+    # gives, else in +mode+, the mode of the section around a group.
+    def initialize: (Setting setting, Calls calls, ?String? mode) -> void
 
     # The section the node gives: a Section when it has a path, else a
     # CatchAllSection.
@@ -20,9 +23,9 @@ module RDoculous
 
     private
 
-    # How the section names its folders and pages: by their pages, with the
+    # How the section names its folders and pages: by its mode, with the
     # calls that apply to it.
-    def naming: () -> Naming::Pages
+    def naming: () -> (Naming::Pages | Naming::Files)
 
     # The node's first argument, its title, if it has one.
     def title: () -> String?
@@ -34,7 +37,7 @@ module RDoculous
     # one.
     def file_types: () -> FileTypes
 
-    # The groups inside the node, each with the calls that apply to the
+    # The groups inside the node, each with the calls and the mode of the
     # section.
     def groups: () -> Holders
   end

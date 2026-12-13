@@ -24,6 +24,10 @@ module RDoculous
 
     def main? = path == MAIN
 
+    def name = File.basename(file)
+
+    def named = AnchorText.at(file, name)
+
     def folders = file.split("/")[0...-1].to_a
 
     def folder_at(depth) = folders[depth]
