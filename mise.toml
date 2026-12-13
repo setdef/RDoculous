@@ -23,7 +23,7 @@ rust = [
 ]
 
 # reuse and pre-commit run on Python (bin/setup installs them with pip).
-python = "3.14.11"
+python = "3.15.3"
 
 # ShellCheck lints the shell scripts under bin/ (rake shellcheck).
 shellcheck = "0.12.0"
