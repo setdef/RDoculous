@@ -5,13 +5,17 @@ module RDoculous
     class CodeBlock < Data.define(:node)
       RUBY = %w[ruby jruby macruby rake rb rbx].freeze
 
+      DRAWN = %w[mermaid].freeze
+
       def self.highlight(root) = all(root).each(&:highlight)
 
       def self.all(root) = blocks(root).map { new(node: it) }
 
       def self.blocks(root) = root.walk.select { it.type == :code_block }
 
-      def highlight = (node.replace(highlighted) if language)
+      def highlight = (node.replace(highlighted) if language && !drawn?)
+
+      private def drawn? = DRAWN.include?(language)
 
       private def ruby? = RUBY.include?(language)
 

@@ -5,11 +5,16 @@ module RDoculous
     # span of class ruby-keyword, ruby-string, and so on around each token
     # that has a color, so that Aliki's style sheet colors it. A block of any
     # other language is written with a span for each scope of its language's
-    # grammar, whose classes the theme colors. A block of no language stays as
-    # commonmarker writes it.
+    # grammar, whose classes the theme colors. A block of no language, and a
+    # block of a language that the reader's browser draws, stay as
+    # commonmarker writes them.
     class CodeBlock < Data
       # The names that Linguist, which GitHub highlights by, gives Ruby.
       RUBY: Array[String]
+
+      # The names of the languages whose blocks the reader's browser draws
+      # as pictures, which GitHub does for Mermaid.
+      DRAWN: Array[String]
 
       # The block's node in its document.
       attr_reader node: Commonmarker::Node
@@ -31,10 +36,13 @@ module RDoculous
       def initialize: (node: Commonmarker::Node) -> void
 
       # Replaces the block's node with its highlighted HTML when the block
-      # names a language.
+      # names a language that RDoculous colors, which a drawn language isn't.
       def highlight: () -> void
 
       private
+
+      # Whether the block's language is one that the reader's browser draws.
+      def drawn?: () -> bool
 
       # Whether the block's info string names Ruby.
       def ruby?: () -> bool

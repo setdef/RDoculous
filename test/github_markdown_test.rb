@@ -67,6 +67,10 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_highlights_ruby_that_does_not_parse = assert_includes html("```ruby\nputs(\n```\n"), %(<span class="ruby-identifier">puts</span>)
 
+  def test_leaves_a_mermaid_block_as_its_source_for_the_page_to_draw = assert_includes html("```mermaid\ngraph TD; A-->B\n```\n"), %(<pre lang="mermaid"><code>graph TD; A--&gt;B\n</code></pre>)
+
+  def test_leaves_a_mermaid_block_whose_language_is_in_capitals_as_its_source = assert_includes html("```Mermaid\ngraph TD; A-->B\n```\n"), %(<pre lang="Mermaid"><code>graph TD; A--&gt;B\n</code></pre>)
+
   def test_leaves_a_block_without_a_language_as_it_is = assert_includes html("```\nputs 1\n```\n"), "<pre><code>puts 1\n</code></pre>"
 
   def test_leaves_a_block_whose_info_string_is_blank_as_it_is = assert_includes html("```   \nputs 1\n```\n"), "<pre><code>puts 1\n</code></pre>"
