@@ -40,6 +40,12 @@ class SchemaTest < Minitest::Test
 
   def test_finds_a_hide_without_a_pattern = assert_equal ["1: hide takes at least 1 argument"], faults("hide\n")
 
+  def test_passes_sections_with_and_without_a_title_or_a_path = assert_empty faults(%(section "For Contributors" path="docs/contributors/**"\nsection path="docs/tutorials/**"\nsection "Learn More"\nsection\n))
+
+  def test_finds_a_section_with_two_titles = assert_equal ["1: section takes at most 1 argument"], faults(%(section "Guides" "More" path="docs/**"\n))
+
+  def test_finds_a_section_path_of_the_wrong_type = assert_equal ["1: path takes a string, not #true"], faults(%(section "Guides" path=#true\n))
+
   def test_passes_no_settings = assert_empty faults("")
 
   def test_finds_a_setting_it_doesn_t_name = assert_equal ["2: RDoculous has no setting named colour"], faults(%(name "Shop"\ncolour red\n))

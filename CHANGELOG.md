@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Divide the docs' sidebar into sections with the `section` setting. A section has an optional title and a pattern of paths, as `exclude` takes, such as `section "For Contributors" path="docs/contributors/**"`, and lists the pages the pattern covers, by folder, without the whole folder names before the pattern's first wildcard, so `section "Ready Reference" path="docs/{how-to,reference}/**"` shows How-to and Reference inside it. RDoculous shows the sections in the order you write them, in the Pages section's place, and lists each page in the first section whose pattern covers it. It titles a section that has no title from its pattern, so `docs/contributors/**` gives Contributors. A section without `path` lists every page that no other section lists; when every section has a path, a Pages section after them lists those pages. The examples viewer's sidebar still lists every example.
+
 ### Changed
 
 - **Breaking:** The `examples` setting no longer takes a `hide` child node. Use the `hide` setting with a path from the repository's root, such as `hide "examples/verify_*"` in place of `examples { hide "verify_*" }`.

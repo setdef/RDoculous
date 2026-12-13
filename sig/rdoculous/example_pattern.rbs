@@ -3,9 +3,6 @@ module RDoculous
   # matches an example's path from examples/ as File.fnmatch? matches with
   # File::FNM_PATHNAME and File::FNM_EXTGLOB, so * never crosses a /.
   class ExamplePattern < Data
-    # The text before a pattern's first wildcard.
-    FIXED: Regexp
-
     # The pattern that +setting+, a group node, gives.
     def self.of: (Setting setting) -> ExamplePattern
 
@@ -25,10 +22,5 @@ module RDoculous
     # before its first wildcard, such as app_ for app_*, or the whole
     # pattern when it starts with a wildcard.
     def name: () -> String
-
-    private
-
-    # The text before the pattern's first wildcard, such as app_ for app_*.
-    def fixed: () -> String
   end
 end

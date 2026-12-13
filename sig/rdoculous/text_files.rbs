@@ -26,9 +26,9 @@ module RDoculous
     # The folder that holds a page of each file but the main page.
     def pages: () -> Folder
 
-    # The folder that holds a page of each file that the sidebar shows, by
-    # its path in the version, but the main page.
-    def shown: () -> Folder
+    # A page of each file that the sidebar shows, by its path in the version,
+    # but the main page.
+    def shown: () -> Array[Page]
 
     # The text files whose pages the search finds, by their paths in the
     # version.

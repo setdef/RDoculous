@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Sidebar < Data.define(:hidden, :unsearched)
+  class Sidebar < Data.define(:hidden, :unsearched, :sections)
+    def initialize(hidden:, unsearched:, sections: Sections::DEFAULT) = super
+
     DEFAULT = new(hidden: [], unsearched: [])
 
     def shows?(path) = hidden.none? { it.covers?(path) }

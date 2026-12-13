@@ -57,5 +57,9 @@ module RDoculous
     # The index of +pages+, as the viewer's main page when the examples
     # folder holds no README.
     def root_index: (Folder pages) -> Array[FolderIndex]
+
+    # No sections, whatever the settings give, so the viewer's sidebar lists
+    # every example in one Pages section.
+    def sections: () -> Sections
   end
 end

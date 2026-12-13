@@ -4,15 +4,13 @@ module RDoculous
   class Contents
     LIST = Template.read("theme/list.html.erb")
 
-    def initialize(root, prefix:, current:)
-      @root = root
+    attr_reader :roots
+
+    def initialize(roots, prefix:, current:)
+      @roots = roots
       @prefix = prefix
       @current = current
     end
-
-    def empty? = @root.pages.empty?
-
-    def to_s = list(@root, "nav-list")
 
     def list(folder, kind) = LIST.result_with_hash(contents: self, folder:, kind:)
 

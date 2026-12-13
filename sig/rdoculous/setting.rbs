@@ -36,6 +36,10 @@ module RDoculous
     # The node's properties, its entries with a name, each with its key.
     def properties: () -> Array[[String, Ferro::Kdl::KdlEntry]]
 
+    # The text of the node's property +key+, which must be a string, or nil
+    # when the node doesn't have it.
+    def property: (String key) -> String?
+
     # Whether the node has the property +key+ set to #true.
     def flag?: (String key) -> bool
 

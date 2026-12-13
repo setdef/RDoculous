@@ -4,6 +4,12 @@ module RDoculous
   # File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so *
   # never crosses a /.
   class PathPattern < Data
+    # The text before a pattern's first wildcard, if any.
+    FIXED: Regexp
+
+    # The text before a pattern's first wildcard, up to its last /.
+    FOLDERS: Regexp
+
     # The patterns that the arguments of +settings+ give, in their order.
     def self.all: (Array[Setting] settings) -> Array[PathPattern]
 
@@ -21,6 +27,17 @@ module RDoculous
     # path of a folder the file is in, so docs/drafts and docs/drafts/**
     # both cover docs/drafts/old/a.md.
     def covers?: (String path) -> bool
+
+    # The last name in the pattern before its first wildcard, such as
+    # contributors for docs/contributors/**, or app_ for demos/app_*; the
+    # pattern's last name when it starts with a wildcard.
+    def name: () -> String
+
+    # The whole folder names in the pattern before its first wildcard,
+    # outermost first, such as docs and contributors for
+    # docs/contributors/**, and demos for demos/app_*. Every file the
+    # pattern covers is in them.
+    def folders: () -> Array[String]
 
     private
 

@@ -12,17 +12,25 @@ module RDoculous
     # Every page in the folder or in a folder below it, in the order given.
     attr_reader pages: Array[Page]
 
-    # The folder at +path+, which holds +pages+.
-    def self.new: (path: Array[String], pages: Array[Page]) -> instance
+    # The anchor text given for the folder, if any, such as a section's
+    # title.
+    attr_reader called: String?
 
-    # The folder at +path+, which holds +pages+.
-    def initialize: (path: Array[String], pages: Array[Page]) -> void
+    # The folder at +path+, which holds +pages+, whose anchor text is
+    # +called+ when given.
+    def self.new: (path: Array[String], pages: Array[Page], ?called: String?) -> instance
+
+    # The folder at +path+, which holds +pages+, whose anchor text is
+    # +called+ when given.
+    def initialize: (path: Array[String], pages: Array[Page], ?called: String?) -> void
 
     # The folder's name. The root has none, so it raises IndexError.
     def name: () -> String
 
-    # The folder's anchor text in the sidebar, such as For Contributors for
-    # docs/for_contributors. The root has none, so it raises IndexError.
+    # The folder's anchor text in the sidebar: the anchor text given, else
+    # its name humanized, such as For Contributors for docs/for_contributors.
+    # A root without a given anchor text has no name, so it raises
+    # IndexError.
     def anchor_text: () -> String
 
     # The pages right in the folder, not in a folder below it.

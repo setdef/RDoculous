@@ -3,7 +3,7 @@
 require_relative "test_helper"
 
 class DocsTest < Minitest::Test
-  DOCS = RDoculous::Docs.new(label: "v1.0.0", files: {}, main_page: RDoculous::MainPage::DEFAULT, navigation: nil)
+  DOCS = RDoculous::Docs.new(label: "v1.0.0", files: {}, main_page: RDoculous::MainPage::DEFAULT, navigation: nil, sections: RDoculous::Sections::DEFAULT)
 
   def test_renders_no_examples = assert_same false, DOCS.examples?
 

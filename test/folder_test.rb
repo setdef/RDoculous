@@ -23,6 +23,8 @@ class FolderTest < Minitest::Test
 
   def test_has_a_folder_in_a_folder = assert_equal [%w[doc tour]], ROOT.folders.first.folders.map(&:path)
 
+  def test_has_the_anchor_text_it_is_called = assert_equal "Learn More", RDoculous::Folder.new(path: %w[doc], pages: [GUIDE], called: "Learn More").anchor_text
+
   def test_is_named_for_its_last_folder = assert_equal "tour", ROOT.folders.first.folders.first.name
 
   def test_comes_before_every_folder_below_it_outermost_first = assert_equal [%w[doc], %w[doc tour]], ROOT.folders.first.with_folders_below.map(&:path)

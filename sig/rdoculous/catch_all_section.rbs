@@ -1,0 +1,36 @@
+module RDoculous
+  # A section of the docs' sidebar that lists every page that isn't in a
+  # section with a path: one that a project's settings give without a path, such as
+  # section "Learn More", or the Pages section after the others.
+  class CatchAllSection < Data
+    # The anchor text of a section without a title.
+    PAGES_TITLE: String
+
+    # The Pages section, which lists every page that isn't in a section of
+    # the settings.
+    PAGES: CatchAllSection
+
+    # The title the settings give, if any.
+    attr_reader title: String?
+
+    # The section titled +title+.
+    def self.new: (title: String?) -> instance
+
+    # The section titled +title+.
+    def initialize: (title: String?) -> void
+
+    # False: the section lists only the pages that aren't in a section with
+    # a path.
+    def holds?: (Page _page) -> bool
+
+    # True.
+    def catch_all?: () -> bool
+
+    # The section's anchor text in the sidebar: its title, as written, else
+    # Pages.
+    def anchor_text: () -> String
+
+    # The root, holding +pages+, called by the section's anchor text.
+    def folder: (Array[Page] pages) -> Folder
+  end
+end

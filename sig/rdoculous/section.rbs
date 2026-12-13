@@ -1,0 +1,66 @@
+module RDoculous
+  # What a section of the docs' sidebar must have for Sections to give it
+  # pages: equality by value too, so a section given twice shows once.
+  interface _Section
+    include ::Hash::_Key
+
+    # Whether the section lists +page+ before any section without a pattern
+    # does.
+    def holds?: (Page page) -> bool
+
+    # Whether the section lists every page that no section with a pattern
+    # lists.
+    def catch_all?: () -> bool
+
+    # The section's anchor text in the sidebar.
+    def anchor_text: () -> String
+
+    # The folder that the section shows +pages+ in, called by its anchor
+    # text.
+    def folder: (Array[Page] pages) -> Folder
+  end
+
+  # A section of the docs' sidebar that a project's settings give with a
+  # path, such as section "For Contributors" path="docs/contributors/**":
+  # its title, if any, and the pattern of the pages it lists.
+  class Section < Data
+    # The section that +setting+, a section node, gives, titled by its first
+    # argument: a CatchAllSection when it has no path.
+    def self.of: (Setting setting) -> (Section | CatchAllSection)
+
+    # The section titled +title+ that lists the pages that +path+, a
+    # pattern, covers: a CatchAllSection when +path+ is nil.
+    def self.at: (String? title, path: String?) -> (Section | CatchAllSection)
+
+    # The title the settings give, if any.
+    attr_reader title: String?
+
+    # The pattern of the pages the section lists.
+    attr_reader pattern: PathPattern
+
+    # The section titled +title+ that lists the pages +pattern+ covers.
+    def self.new: (title: String?, pattern: PathPattern) -> instance
+
+    # The section titled +title+ that lists the pages +pattern+ covers.
+    def initialize: (title: String?, pattern: PathPattern) -> void
+
+    # Whether the section's pattern covers +page+, by its file's path from
+    # the repository's root.
+    def holds?: (Page page) -> bool
+
+    # False: the section lists only the pages its pattern covers.
+    def catch_all?: () -> bool
+
+    # The section's anchor text in the sidebar: its title, as written, else
+    # the last name in its pattern before the first wildcard, humanized, with
+    # the first letter of each word capitalized, such as Contributors for
+    # docs/contributors/**.
+    def anchor_text: () -> String
+
+    # The folder that the section shows +pages+ in, called by the section's
+    # anchor text: the folder that the whole folder names in the pattern
+    # before its first wildcard lead to, such as docs for
+    # docs/{how-to,reference}/**, which holds every page the pattern covers.
+    def folder: (Array[Page] pages) -> Folder
+  end
+end

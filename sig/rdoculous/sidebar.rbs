@@ -3,6 +3,7 @@ module RDoculous
   # project's settings say: every page but those that a hide pattern covers,
   # and for the searches, but those that a hide pattern covers without
   # searchable=#true. RDoculous still builds a page it leaves out of both.
+  # The settings' sections, too, which the docs' sidebar lists the pages in.
   class Sidebar < Data
     # The sidebar of a project whose settings hide nothing.
     DEFAULT: Sidebar
@@ -13,13 +14,18 @@ module RDoculous
     # The patterns of the pages that the searches leave out.
     attr_reader unsearched: Array[PathPattern]
 
-    # The sidebar that leaves out the pages that +hidden+ cover, whose
-    # searches leave out the pages that +unsearched+ cover.
-    def self.new: (hidden: Array[PathPattern], unsearched: Array[PathPattern]) -> instance
+    # The sections that the docs' sidebar lists the pages in.
+    attr_reader sections: Sections
 
     # The sidebar that leaves out the pages that +hidden+ cover, whose
-    # searches leave out the pages that +unsearched+ cover.
-    def initialize: (hidden: Array[PathPattern], unsearched: Array[PathPattern]) -> void
+    # searches leave out the pages that +unsearched+ cover, and whose docs
+    # list the pages in +sections+, by default none.
+    def self.new: (hidden: Array[PathPattern], unsearched: Array[PathPattern], ?sections: Sections) -> instance
+
+    # The sidebar that leaves out the pages that +hidden+ cover, whose
+    # searches leave out the pages that +unsearched+ cover, and whose docs
+    # list the pages in +sections+, by default none.
+    def initialize: (hidden: Array[PathPattern], unsearched: Array[PathPattern], ?sections: Sections) -> void
 
     # Whether the sidebars list the page of the file at +path+, from the
     # repository's root: whether no hidden pattern covers it.

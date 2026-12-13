@@ -6,7 +6,7 @@ module RDoculous
 
     def pages = Folder.root(pages_of(files))
 
-    def shown = Folder.root(pages_of(where { sidebar.shows?(it) }))
+    def shown = pages_of(where { sidebar.shows?(it) })
 
     def found = where { sidebar.finds?(it) }
 

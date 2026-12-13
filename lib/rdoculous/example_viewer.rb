@@ -23,5 +23,7 @@ module RDoculous
     def examples? = true
 
     def root_index(pages) = [FolderIndex.new(pages, folders)]
+
+    def sections = Sections::DEFAULT
   end
 end

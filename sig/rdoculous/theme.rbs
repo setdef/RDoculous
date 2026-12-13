@@ -25,8 +25,9 @@ module RDoculous
 
   # RDoc's Aliki theme, with RDoculous' changes to the pages it renders: a
   # version switcher right after Aliki's header, and a sidebar that lists
-  # each page by its title, nested by folder, but the pages the project's
-  # settings hide, in place of Aliki's, which lists each by its file's name. Each change renders a partial of RDoculous' own
+  # each page by its title, nested by folder, in the sections
+  # the part takes from the project's settings, but the pages the settings
+  # hide, in place of Aliki's, which lists each by its file's name. Each change renders a partial of RDoculous' own
   # through RDoc's partials, in the order Aliki's templates render theirs, so
   # RDoculous never changes a page that RDoc wrote. The sidebar shows the
   # part's navigation after the list of pages. A part whose run holds no
@@ -60,7 +61,7 @@ module RDoculous
     @part: _Part
     @partials: Hash[String, Array[String]]
     @pages: Folder?
-    @listed: Folder?
+    @listed: Array[Folder]?
 
     # The theme that renders +part+, whose files +store+ holds, as +options+
     # say, with +look+'s switcher on each page and the pages +look+'s sidebar
@@ -84,15 +85,16 @@ module RDoculous
     def write_style_sheet: () -> void
 
     # Renders the partial named +file_name+, for the page being rendered, as
-    # PARTIALS say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' list of
+    # PARTIALS say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' lists of
     # pages in place of Aliki's, then the part's navigation; any other partial
     # as Aliki has it. A run whose store holds no classes or modules renders
     # nothing for Aliki's list of them.
     def render: (String file_name) -> String
 
-    # The sidebar's list of the pages the look's sidebar shows, on the page
-    # whose path to the root of the version's docs is +prefix+, which marks
-    # +current+ when it is one of them.
+    # The sidebar's lists of the pages the look's sidebar shows, one for each
+    # of the part's sections that lists any, on the page whose path to the
+    # root of the version's docs is +prefix+, which mark +current+ when it is
+    # one of them.
     def contents: (Pathname prefix, _Linked? current) -> Contents
 
     # The entries of the part's search: Aliki's, for each class, module,
@@ -112,9 +114,9 @@ module RDoculous
     # The pages that RDoc doesn't render by itself, as AddedPages gives them.
     def added_pages: () -> Array[MainPageCopy | FolderIndex]
 
-    # The folder that holds the pages the look's sidebar shows, but the main
-    # page, made once.
-    def listed: () -> Folder
+    # The folder of each of the part's sections that lists any of the pages
+    # the look's sidebar shows, but the main page, made once.
+    def listed: () -> Array[Folder]
 
     # The run's Markdown and RDoc files and the examples RDoc parsed.
     def text: () -> TextFiles

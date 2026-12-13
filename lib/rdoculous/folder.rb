@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Folder < Data.define(:path, :pages)
+  class Folder < Data.define(:path, :pages, :called)
+    def initialize(path:, pages:, called: nil) = super
+
     def self.root(pages) = new(path: [], pages:)
 
     def name = path.fetch(-1)
 
-    def anchor_text = Inflection.anchor_text(name)
+    def anchor_text = called || Inflection.anchor_text(name)
 
     def own_pages = by_folder.fetch(nil, [])
 

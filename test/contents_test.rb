@@ -43,11 +43,7 @@ class ContentsTest < Minitest::Test
 
   def test_escapes_a_page_s_path = assert_includes html([RDoculous::Page.new(path: "a&b_md.html", title: "X", file: "a&b.md")]), %(href="./a&amp;b_md.html")
 
-  def test_is_empty_without_pages = assert_empty contents([])
+  def test_has_the_root_of_each_section = assert_equal [%w[doc], []], RDoculous::Contents.new([RDoculous::Folder.new(path: %w[doc], pages: [GUIDE]), RDoculous::Folder.root([NOTES])], prefix: Pathname("."), current: nil).roots.map(&:path)
 
-  def test_is_not_empty_with_a_page = refute_empty contents
-
-  private def html(...) = contents(...).to_s.delete("\n")
-
-  private def contents(pages = [GUIDE, START, NOTES], prefix: Pathname("."), current: nil) = RDoculous::Contents.new(RDoculous::Folder.root(pages), prefix:, current:)
+  private def html(pages = [GUIDE, START, NOTES], prefix: Pathname("."), current: nil) = RDoculous::Folder.root(pages).then { RDoculous::Contents.new([it], prefix:, current:).list(it, "nav-list") }.delete("\n")
 end

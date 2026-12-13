@@ -49,6 +49,16 @@ document {
             type string
         }
     }
+    node section description="A section of the docs' sidebar, such as section \"For Contributors\" path=\"docs/contributors/**\", which lists the pages its path pattern covers, by folder. RDoculous shows the sections in the order the file lists them, in the Pages section's place, and lists each page in the first section whose pattern covers it. It titles a section that has no title from its pattern: the last name in the pattern before its first wildcard, humanized, with the first letter of each word capitalized, so docs/contributors/** gives Contributors. It leaves out of a section the whole folder names in its pattern before the first wildcard, so a section of docs/{how-to,reference}/** shows how-to and reference as folders inside it, not docs, and one of docs/contributors/** shows the pages in docs/contributors/ right inside it. A section without path lists every page that no other section lists. When every section has a path, RDoculous lists the pages that no section lists in a Pages section after them, so every page stays in the sidebar. RDoculous gives only the docs' sidebar these sections, and the examples viewer's sidebar still lists every example. Without the setting, the sidebar lists every page in one Pages section." {
+        prop path description="A pattern of paths, as exclude takes, of the pages the section lists, such as docs/contributors/**." {
+            type string
+        }
+        value {
+            min 0
+            max 1
+            type string
+        }
+    }
     node examples description="How the docs' Examples section lists each example, a folder under examples/, at any depth, that holds a README.md. Without it, the folder that holds an example is its group, and an example directly in examples/ has none. To leave an example out of the section, cover its README.md with a hide pattern." {
         max 1
         prop trim-titles description="Whether the section leaves out the words at either end of an example's title, its README's first heading, that repeat its group's title or Examples, whatever their case and whether singular or plural, so that Login Form Example lists as Login Form. A title made only of those words stays whole. Without it, the section trims titles." {

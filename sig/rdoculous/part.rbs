@@ -89,6 +89,9 @@ module RDoculous
     # main page when it has none, as an array of it, or an empty array when
     # the run keeps Aliki's.
     def root_index: (Folder pages) -> Array[FolderIndex]
+
+    # The sections the sidebar lists the run's pages in.
+    def sections: () -> Sections
   end
 
   # What every part of a version does alike.

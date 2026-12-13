@@ -106,6 +106,11 @@ On a phone, 479 pixels wide or narrower, the header gets a second row for the sw
 
 Aliki renders the sidebar on every page, and a page's title takes a walk of its document, so the theme builds the tree of a version's pages once. It builds two trees: the sidebar's leaves out the pages that `hide` covers, and the folders' indexes are built from every page, so a link to the index of a hidden folder still leads somewhere. A title sits inside the link to its page, and HTML doesn't allow a link inside a link, so headings render their links as plain labels there.
 
+The sidebar's sections are folders. Each section gives its pages to a `Folder` rooted at the whole folder names in its pattern before the first wildcard, called by the section's anchor text, so the folders inside a section keep their paths from the version's root and their links to their indexes stay right. Every file a pattern covers is inside those folders, since `File.fnmatch?` matches the text before the first wildcard as written.
+
+- **A section without a pattern is a different kind of section,** `CatchAllSection`, and so is the automatic Pages section, so no section asks whether it has a pattern. It takes the pages that no section with a pattern takes, wherever the settings list it.
+- **Only the docs get the settings' sections.** The viewer's pages are paths from `examples/`, and patterns are paths from the repository's root, so the viewer keeps one Pages section until a section of the examples can be a separate site (#69).
+
 ### Traps
 
 - Aliki's partials share one binding per page, so a local set in one partial is visible in the next; RDoculous's partials use names Aliki's don't.

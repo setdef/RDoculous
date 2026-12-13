@@ -1,0 +1,44 @@
+module RDoculous
+  # The sections of the docs' sidebar that a project's settings give, in
+  # the order the settings give them.
+  class Sections < Data
+    # No sections, so the sidebar lists every page in one Pages section.
+    DEFAULT: Sections
+
+    # The sections that +settings+, section nodes, give, in their order.
+    def self.of: (Array[Setting] settings) -> Sections
+
+    # The sections, in the order the settings give them.
+    attr_reader all: Array[_Section]
+
+    # The section that lists the pages no section with a pattern lists: the
+    # first section without one, else the Pages section after the others.
+    attr_reader catch_all: _Section
+
+    # The sections +all+, whose pages that no section with a pattern lists
+    # go to +catch_all+, by default the first of +all+ without a pattern,
+    # else the Pages section.
+    def self.new: (all: Array[_Section], ?catch_all: _Section) -> instance
+
+    # The sections +all+, whose pages that no section with a pattern lists
+    # go to +catch_all+, by default the first of +all+ without a pattern,
+    # else the Pages section.
+    def initialize: (all: Array[_Section], ?catch_all: _Section) -> void
+
+    # The folder of each section that lists any of +pages+, in the order the
+    # settings give the sections, each called by its section's anchor text.
+    # Each page goes to the first section whose pattern covers it, else to
+    # the first section without a pattern, else to a Pages section after
+    # the others. A section given twice shows once.
+    def folders: (Array[Page] pages) -> Array[Folder]
+
+    private
+
+    # +pages+ by the section that lists each, in the order of the sections.
+    def held: (Array[Page] pages) -> Hash[_Section, Array[Page]]
+
+    # The section that lists +page+: the first whose pattern covers it,
+    # else the catch-all section.
+    def holder: (Page page) -> _Section
+  end
+end

@@ -7,7 +7,8 @@ module RDoculous
 
     # The docs of +version+, built from +files+, the version's, but its
     # examples, with a section that lists the examples as +look+ says, but
-    # those whose README.md its sidebar hides, if it lists any.
+    # those whose README.md its sidebar hides, if it lists any, and the
+    # pages in the sections of +look+'s sidebar.
     def self.of: (_Version version, Hash[String, String] files, Theme::Look look) -> Docs
 
     # The version's label, such as v1.2.3.
@@ -24,13 +25,18 @@ module RDoculous
     # when the version has none.
     attr_reader navigation: ExamplesSection?
 
-    # The docs of the version labeled +label+, built from +files+, whose
-    # main page +main_page+ names, with +navigation+ in the sidebar.
-    def self.new: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?) -> instance
+    # The sections that the docs' sidebar lists the pages in.
+    attr_reader sections: Sections
 
     # The docs of the version labeled +label+, built from +files+, whose
-    # main page +main_page+ names, with +navigation+ in the sidebar.
-    def initialize: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?) -> void
+    # main page +main_page+ names, with +navigation+ in the sidebar after the
+    # pages, which it lists in +sections+.
+    def self.new: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?, sections: Sections) -> instance
+
+    # The docs of the version labeled +label+, built from +files+, whose
+    # main page +main_page+ names, with +navigation+ in the sidebar after the
+    # pages, which it lists in +sections+.
+    def initialize: (label: String, files: Hash[String, String], main_page: MainPage, navigation: ExamplesSection?, sections: Sections) -> void
 
     # Nothing: the docs' title is the project's name and the version's label.
     def subtitle: () -> nil
