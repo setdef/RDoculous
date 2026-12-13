@@ -3,7 +3,7 @@
 module RDoculous
   class Schema
     class RequiredProperty < Property
-      def missing(setting) = given?(setting) ? [] : [Fault.at(setting, "#{setting.name} takes a property named #{key}")]
+      def missing(setting) = given?(setting) ? [] : [Fault.at(setting, "#{setting.name} needs a property named #{key}")]
 
       private def given?(setting) = setting.properties.any? { |given, _| given == key }
     end

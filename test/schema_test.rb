@@ -50,7 +50,7 @@ class SchemaTest < Minitest::Test
 
   def test_passes_groups_with_and_without_a_title_and_with_calls = assert_empty faults(%(section path="demos/**" {\n  group "Applications" path="demos/app_*"\n  group path="demos/widgets/**" {\n    call "demos/widgets/barchart" "Bar Charts"\n  }\n}\n))
 
-  def test_finds_a_group_without_a_path = assert_equal ["2: group takes a property named path"], faults(%(section path="demos/**" {\n  group "Applications"\n}\n))
+  def test_finds_a_group_without_a_path = assert_equal ["2: group needs a property named path"], faults(%(section path="demos/**" {\n  group "Applications"\n}\n))
 
   def test_finds_a_group_with_two_titles = assert_equal ["2: group takes at most 1 argument"], faults(%(section {\n  group "Apps" "More" path="demos/app_*"\n}\n))
 
@@ -112,9 +112,9 @@ class SchemaTest < Minitest::Test
 
   def test_passes_a_node_with_a_property_it_requires = assert_empty faults(%(label text="Fiction"\n), schema: LABEL)
 
-  def test_finds_a_node_without_a_property_it_requires = assert_equal ["2: label takes a property named text"], faults(%(label text="Fiction"\nlabel\n), schema: LABEL)
+  def test_finds_a_node_without_a_property_it_requires = assert_equal ["2: label needs a property named text"], faults(%(label text="Fiction"\nlabel\n), schema: LABEL)
 
-  def test_finds_a_missing_property_beside_one_it_has = assert_equal ["1: label takes a property named text"], faults(%(label color="red"\n), schema: LABEL)
+  def test_finds_a_missing_property_beside_one_it_has = assert_equal ["1: label needs a property named text"], faults(%(label color="red"\n), schema: LABEL)
 
   def test_finds_a_missing_property_only_where_the_schema_requires_it = assert_empty faults(%(label text="Fiction"\n), schema: RDoculous::Schema.parse("document {\n    node label {\n        prop text {\n            required #false\n            type string\n        }\n        prop color {\n            required #false\n            type string\n        }\n    }\n}\n"))
 
