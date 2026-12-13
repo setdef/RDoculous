@@ -16,9 +16,9 @@ module RDoculous
     def replace(&)
       refuse_foreign_folder
       FileUtils.mkdir_p(parent)
-      # Not Dir.mktmpdir's block form: it raises when its folder is gone at the
-      # end of the block, as it is once swap has moved it into place, on Ruby
-      # 4.0.10.
+      # Not Dir.mktmpdir's block form, which raised on Ruby 4.0.10 when its
+      # folder was gone at the end of the block, as it is once swap has moved
+      # it into place. Ruby 4.1.0-preview2 doesn't raise (checked 2026-12-13).
       build(Dir.mktmpdir(".rdoculous-", parent), &)
     end
 
@@ -34,8 +34,9 @@ module RDoculous
       # Dir.mktmpdir makes a folder that only its owner can read, and a web
       # server that serves the site may run as another user.
       File.chmod(READABLE, folder)
-      # A signal between deleting the old site and renaming the new one into
-      # its place would leave the output folder missing.
+      # A signal between renaming the old site aside and renaming the new one
+      # into its place would leave the output folder missing, and one during
+      # the old site's deletion would leave half of it beside the output folder.
       Thread.handle_interrupt(SignalException => :never) { put_in_place(folder) }
     end
 
