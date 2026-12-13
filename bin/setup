@@ -26,8 +26,8 @@ if [[ ${ldd_version} == *musl* && ,${MISE_ENV:-}, != *,musl,* ]]; then
   exit 1
 fi
 
-# pre-commit installs with pip too, since mise's pypi backend needs uv installed
-# before it starts, and mise 2026.11.10 once asked for pipx instead (#85).
+# reuse and pre-commit install with pip into the Python that mise.toml pins, so
+# that no other tool has to be installed first.
 #
 # reuse detects the encoding of each file with libmagic, and falls back to
 # charset-normalizer when libmagic isn't there, as on Windows. The extra
