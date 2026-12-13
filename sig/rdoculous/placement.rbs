@@ -51,6 +51,11 @@ module RDoculous
     # run's own lead there.
     def class_pages: () -> ClassPages?
 
+    # Whether the file at +path+ in the version, such as
+    # examples/cart/app.rb, gets a page that shows its source, as Listing
+    # makes it, as the part the run renders says.
+    def listing?: (String path) -> bool
+
     # Whether +file+, a file of the run, gets a page that shows its source,
     # as Listing makes it, as the part the run renders says by the file's
     # path in the version.
@@ -84,7 +89,7 @@ module RDoculous
     # the link's query and fragment, such as ../Shop/Cart.html for
     # ../lib/shop/cart.rb#L3; for any other file, the page FilePage gives it,
     # with them, such as ../index.html#install for ../README.md#install.
-    # Nil when the file has no page of its own, and when the link leads off
+    # Nil when the file has no page, and when the link leads off
     # the version or out of its root.
     def linked_page: (FileLink link) -> String?
 

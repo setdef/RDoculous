@@ -18,6 +18,8 @@ class FileLinksTest < Minitest::Test
 
   def test_leaves_out_a_link_that_rdoc_sends_to_a_page = assert_empty linked("[the app](../examples/app.rb) and [the tour](tour.md)\n")
 
+  def test_leaves_out_a_file_with_a_listing = assert_empty linked("[the app](../demos/app.js)\n", part: Parts.scripts)
+
   def test_leaves_out_a_link_off_the_version = assert_empty linked("[the web](https://example.com/a.png) and ![a secret](../../secret.png)\n")
 
   def test_leaves_out_a_label_in_rdoc_s_markup = assert_empty linked("See rdoc-label:install.\n", markup: :rdoc)

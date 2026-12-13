@@ -1,7 +1,8 @@
 module RDoculous
   # The page that RDoc makes of a file of the version that a link leads
   # to: index.html for the main page's file, and the page named after the
-  # file for a Ruby, RDoc, or Markdown file.
+  # file for a Ruby, RDoc, or Markdown file, and for a file that has a
+  # listing in the run, as Listing makes it.
   class FilePage < Data
     # The file's path in the version, such as doc/v1.0/guide.md.
     attr_reader file: String
@@ -31,7 +32,8 @@ module RDoculous
     # The path in the version of +path+, a path from the run's root.
     def in_version: (String path) -> String
 
-    # Whether the file is a Ruby, RDoc, or Markdown file.
-    def page_file?: () -> bool
+    # Whether the file is a Ruby, RDoc, or Markdown file, or has a listing
+    # in the run.
+    def paged?: () -> bool
   end
 end

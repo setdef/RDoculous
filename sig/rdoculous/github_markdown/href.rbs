@@ -3,8 +3,9 @@ module RDoculous
     # Where a link on a Markdown page leads on the site, by the rules RDoc's
     # pages follow too, as PlacedStore#linked_page gives them: a link to a
     # Ruby file in lib/ or an RBS file in sig/ leads to the page of the class
-    # it defines, a link to the main page to index.html, and a link to a
-    # Ruby, RDoc, or Markdown file to the page RDoc makes of it.
+    # it defines, a link to the main page to index.html, a link to a file
+    # that has a listing to the listing, and a link to a Ruby, RDoc, or
+    # Markdown file to the page RDoc makes of it.
     class Href < Data
       # The URL, led from the page, such as ../README.md#install.
       attr_reader url: String

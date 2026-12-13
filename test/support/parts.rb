@@ -12,4 +12,8 @@ module Parts
   def self.viewer(class_pages: nil) = RDoculous::ExampleViewer.of(Version.new, {}, class_pages)
 
   def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, navigation: nil, sections:)
+
+  # The docs of a version whose one section, over demos/, gives its
+  # JavaScript files listings.
+  def self.scripts = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.js]))]))
 end

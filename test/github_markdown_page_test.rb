@@ -34,6 +34,10 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_sends_a_link_to_a_ruby_file_in_lib_to_its_class_s_page = assert_includes html("[the cart](../lib/shop/cart.rb#L3)"), 'href="../Shop/Cart.html"'
 
+  def test_sends_a_link_to_a_file_with_a_listing_to_its_page = assert_includes file("doc/guide.md", "[the app](../demos/app.js?plain=1#top)", part: Parts.scripts).description, 'href="../demos/app_js.html?plain=1#top"'
+
+  def test_notes_no_file_to_copy_for_a_link_to_a_file_with_a_listing = assert_empty file("doc/guide.md", "[the app](../demos/app.js)", part: Parts.scripts).tap(&:description).store.linked_files
+
   def test_keeps_a_link_to_a_file_whose_name_is_a_class_s_but_is_no_source = assert_includes html("[the cart](../lib/shop/cart)"), 'href="../lib/shop/cart"'
 
   def test_leaves_a_fragment_of_a_page_rdoc_renders_as_it_is = assert_equal "label-Start", RDoculous::PageText.of(file("doc/faq.rdoc", "== Start\n")).anchor("label-Start")

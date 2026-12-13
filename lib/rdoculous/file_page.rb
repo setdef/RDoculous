@@ -2,13 +2,13 @@
 
 module RDoculous
   class FilePage < Data.define(:file, :options)
-    def path = main? ? in_version(Page::MAIN) : (RDoc::TopLevel.new(file).http_url if page_file?)
+    def path = main? ? in_version(Page::MAIN) : (RDoc::TopLevel.new(file).http_url if paged?)
 
     private def main? = main_file == file
 
     private def main_file = options.main_page&.then { in_version(it) }
 
-    private def page_file? = FileLink::PAGE.match?(file)
+    private def paged? = FileLink::PAGE.match?(file) || options.listing?(file)
 
     private def in_version(path) = options.in_version(path)
   end

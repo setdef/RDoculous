@@ -24,6 +24,10 @@ class PageLinksTest < Minitest::Test
 
   def test_sends_a_link_to_a_ruby_file_outside_lib_to_its_page = assert_includes link("../examples/cart.rb"), 'href="../examples/cart_rb.html"'
 
+  def test_sends_a_link_to_a_file_with_a_listing_to_its_page_with_its_fragment = assert_includes link("../demos/app.js#top", part: Parts.scripts), 'href="../demos/app_js.html#top"'
+
+  def test_leaves_a_link_to_a_file_of_a_type_no_section_lists_as_it_is = assert_includes link("../demos/app.css", part: Parts.scripts), 'href="../demos/app.css"'
+
   def test_notes_no_file_to_copy_for_a_link_to_a_signature = assert_empty linked_files("../sig/shop/cart.rbs")
 
   def test_sends_a_link_from_a_run_in_a_folder_of_the_version_to_the_class_page_of_another_run
@@ -49,12 +53,13 @@ class PageLinksTest < Minitest::Test
 
   def test_keeps_the_label_of_a_link_to_the_main_page = assert_includes main_page_link("doc/guide_md.html", "../README.md"), ">the README</a>"
 
-  private def link(url, from: "doc/guide_md.html") = render(url, from).first
+  private def link(url, from: "doc/guide_md.html", part: nil) = render(url, from, part).first
 
-  private def linked_files(url) = render(url, "doc/guide_md.html").last.to_a
+  private def linked_files(url) = render(url, "doc/guide_md.html", nil).last.to_a
 
-  private def render(url, from)
+  private def render(url, from, part)
     store = shop
+    store.options.place(part) if part
     page = store.add_file("doc/guide.md")
     [RDoc::Markup::ToHtmlCrossref.new(from, page).convert(RDoc::Markdown.parse("[the cart](#{url})")), store.linked_files]
   end

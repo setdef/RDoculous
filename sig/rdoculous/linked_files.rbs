@@ -1,7 +1,13 @@
 module RDoculous
+  # What RDoc's store must have for LinkedFiles to extend it.
+  interface _PlacedOptions
+    # The settings of the run that made the store.
+    def options: () -> RDoc::Options
+  end
+
   # The files that a run of RDoc's pages show or link to, kept in RDoc's
   # store, which RDoc makes anew for each run.
-  module LinkedFiles
+  module LinkedFiles : _PlacedOptions
     @linked_files: Set[String]?
 
     # The path of each file that a page shows or links to, from the root of
@@ -9,7 +15,9 @@ module RDoculous
     def linked_files: () -> Set[String]
 
     # Adds to the linked files the file that +link+ leads to, if it leads to
-    # one RDoculous copies, and returns them, or nil when it doesn't.
+    # one RDoculous copies, and returns them, or nil when it doesn't. A file
+    # that the run gives a listing isn't copied, since a link to it leads to
+    # the listing.
     def note_file: (FileLink link) -> Set[String]?
   end
 end

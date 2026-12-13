@@ -8,6 +8,8 @@ require_relative "support/repository"
 class CheckLinksTest < Minitest::Test
   BROKEN = { "README.md" => "# Shop\n\nRead [the guide](doc/gide.md) and [the install](doc/guide.md#instal).\n", "doc/guide.md" => "# Guide\n\n## Install\n" }.freeze
 
+  TEST_LINK = { "README.md" => "# Shop\n", "doc/contributors/e2e.md" => "# End to end\n\nSee [the test](../../test/cli/new_test.rb).\n", "test/cli/new_test.rb" => "puts 1\n" }.freeze
+
   def setup = @repository = Repository.new.write(BROKEN).commit
 
   def teardown = @repository.delete
@@ -70,6 +72,21 @@ class CheckLinksTest < Minitest::Test
     @repository.write("README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\n[gone](gone.md)\n", "examples/cart/app.rb" => "puts 1\n").commit
 
     assert_equal ["rdoculous: trunk/examples/cart/README_md.html links to ./gone_md.html, which leads nowhere"], broken_links
+  end
+
+  def test_stops_a_build_at_a_link_to_a_source_file_that_no_section_gives_a_page
+    @repository.write(TEST_LINK).commit
+
+    assert_equal ["rdoculous: trunk/doc/contributors/e2e_md.html links to ../../test/cli/new_test_rb.html, which leads nowhere"], broken_links
+  end
+
+  def test_leads_a_link_to_a_source_file_to_the_page_its_section_gives_it
+    settings(%(section "Tests" path="test/**" with-files="rb,sh"\n))
+    @repository.write(TEST_LINK.merge("doc/contributors/e2e.md" => "# End to end\n\nSee [the test](../../test/cli/new_test.rb) and [its script](../../test/cli/run.sh).\n", "test/cli/run.sh" => "echo\n")).commit
+
+    assert_equal 0, build.first
+    assert_equal '<p>See <a href="../../test/cli/new_test_rb.html">the test</a> and <a href="../../test/cli/run_sh.html">its script</a>.</p>', File.read(File.join(output, "trunk", "doc/contributors/e2e_md.html"))[%r{<p>See .*?</p>}]
+    refute_path_exists File.join(output, "trunk", "test/cli/run.sh")
   end
 
   def test_names_every_page_with_the_name_in_the_settings

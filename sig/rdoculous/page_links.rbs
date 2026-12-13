@@ -7,9 +7,10 @@ module RDoculous
   end
 
   # RDoc sends a link to a Ruby, RDoc, or Markdown file to the page named
-  # after it, though it writes no page of a Ruby file in lib/ and renders the
-  # main page, such as README.md, as index.html, and leaves a link to a
-  # signature in sig/ as written. This sends a link to a file of the version
+  # after it, though it doesn't write a page of a Ruby file in lib/ and
+  # renders the main page, such as README.md, as index.html, and leaves a
+  # link to a signature in sig/, or to a file that has a listing, such as
+  # demos/app.js, as written. This sends a link to a file of the version
   # to the page that PlacedStore#linked_page gives, by the rules a link on a
   # Markdown page follows.
   module PageLinks : _LinkingFiles, _InVersion
@@ -18,9 +19,10 @@ module RDoculous
 
     # The link for +url+, with +text+ as its label: to the page of the file
     # +url+ leads to, as PlacedStore#linked_page gives it, such as
-    # ../Shop/Cart.html for ../lib/shop/cart.rb#L3 or ../index.html#install
-    # for ../README.md#install from doc/guide_md.html; RDoc's link when the
-    # file has no page of its own.
+    # ../Shop/Cart.html for ../lib/shop/cart.rb#L3, ../index.html#install
+    # for ../README.md#install, or ../demos/app_js.html#top for
+    # ../demos/app.js#top from doc/guide_md.html; RDoc's link when the
+    # file has no page.
     def gen_url: (String url, String text) -> String
 
     private
