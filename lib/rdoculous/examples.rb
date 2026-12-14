@@ -2,11 +2,7 @@
 
 module RDoculous
   module Examples
-    FOLDER = "examples"
-
-    PATTERN = "#{FOLDER}/**/*.md".freeze
-
-    SIGNATURES = "sig/#{FOLDER}/**/*.rbs".freeze
+    SIGNATURES = "sig/examples/**/*.rbs"
 
     def self.signature?(path) = Glob.match?(SIGNATURES, path)
   end

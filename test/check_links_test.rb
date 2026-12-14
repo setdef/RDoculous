@@ -69,7 +69,7 @@ class CheckLinksTest < Minitest::Test
   end
 
   def test_finds_a_link_in_the_page_of_an_example
-    @repository.write("README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\n[gone](gone.md)\n", "examples/cart/app.rb" => "puts 1\n").commit
+    @repository.write("README.md" => "# Shop\n", RDoculous::SettingsFile::PATH => %(section path="examples/**"\n), "examples/cart/README.md" => "# Cart\n\n[gone](gone.md)\n", "examples/cart/app.rb" => "puts 1\n").commit
 
     assert_equal ["rdoculous: trunk/examples/cart/README_md.html links to ./gone.md, which leads nowhere"], broken_links
   end

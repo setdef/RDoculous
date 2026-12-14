@@ -1,12 +1,12 @@
 module RDoculous
   # Which of a version's files its docs are built from: the README, the
-  # Markdown and RDoc files at the root, the pages in doc/ and docs/, the Ruby files
-  # in lib/, the signatures in sig/ except those of the examples, the
-  # Markdown files in examples/, the main page's file, the Markdown and RDoc
-  # files that the pattern of a section of the sidebar covers, wherever they
-  # are, and the files that the sidebar's sections give pages by their
-  # types, such as the examples' Ruby files, but a file that one of the
-  # settings' exclude patterns covers.
+  # Markdown and RDoc files at the root, the pages in doc/ and docs/, the
+  # Ruby files in lib/, the signatures in sig/ except those of the examples,
+  # the main page's file, the Markdown and RDoc files that the pattern of a
+  # section of the sidebar covers, wherever they are, such as those in
+  # examples/ for a section of examples/**, and the files that the sidebar's
+  # sections give pages by their types, such as the examples' Ruby files,
+  # but a file that one of the settings' exclude patterns covers.
   class Sources < Data
     # The pattern of the guides' paths: the Markdown and RDoc files in doc/
     # and docs/, at any depth.

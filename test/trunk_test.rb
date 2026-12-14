@@ -12,7 +12,6 @@ class TrunkTest < Minitest::Test
       "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n",
       "doc/guide.md" => "# Guide\n\nBack to [the README](../README.md#shop).\n\n![cart](images/cart.png)\n",
       "doc/old.md" => "# Old\n",
-      "examples/README.md" => "# Examples\n\n[![The cart](../doc/images/cart.png)](cart/app.rb)\n",
       "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
     },
     trunk.files
