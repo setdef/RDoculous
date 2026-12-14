@@ -145,6 +145,14 @@ precedence = "override"
 SPDX-FileCopyrightText = "2025 Jeff Dickey"
 SPDX-License-Identifier = "MIT"
 
+# caseless 0.2.2, regex-syntax 0.8.11 and 0.8.12, unicode-normalization
+# 0.1.25, and unicode-width 0.1.14 and 0.2.3 compile in tables that they
+# built from Unicode's data files, of Unicode 15.1.0 to 18.0.0, which
+# Unicode's Terms of Use (https://www.unicode.org/copyright.html) put under
+# the Unicode License v3. LICENSE-UNICODE in each one's folder of
+# build/notices/ is that license as https://www.unicode.org/license.txt gave
+# it on 2026-12-14.
+
 # syntect 5.3.0 compiles in its default syntaxes and themes, which it built
 # from the repositories its tag v5.3.0 has as submodules of testdata/, at
 # these commits: sublimehq/Packages at fa6b8629c95041bf262d4c1dab95c456a0530122,
