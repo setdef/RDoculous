@@ -1,12 +1,12 @@
 module RDoculous
   # Which of a version's files its docs are built from: the README, the
   # Markdown and RDoc files at the root, the pages in doc/ and docs/, the
-  # Ruby files in lib/, the signatures in sig/ except those of the examples,
-  # the main page's file, the Markdown and RDoc files that the pattern of a
-  # section of the sidebar covers, wherever they are, such as those in
-  # examples/ for a section of examples/**, and the files that the sidebar's
-  # sections give pages by their types, such as the examples' Ruby files,
-  # but a file that one of the settings' exclude patterns covers.
+  # Ruby files in lib/, the signatures in sig/, the main page's file, the
+  # Markdown and RDoc files that the pattern of a section of the sidebar
+  # covers, wherever they are, such as those in examples/ for a section of
+  # examples/**, and the files that the sidebar's sections give pages by
+  # their types, such as the examples' Ruby files, but a file that one of
+  # the settings' exclude patterns covers.
   class Sources < Data
     # The pattern of the guides' paths: the Markdown and RDoc files in doc/
     # and docs/, at any depth.
@@ -35,14 +35,9 @@ module RDoculous
 
     # Whether the file at +path+, relative to the root of the repository, is
     # a file of the reference, which RDoc reads into the pages of the classes
-    # and modules it defines: a Ruby file in lib/, or a signature in sig/
-    # that isn't an example's.
+    # and modules it defines: a Ruby file in lib/, or a signature in sig/,
+    # in any of its folders.
     def self.reference?: (String path) -> bool
-
-    # Whether the docs are built from the file at +path+, relative to the
-    # root of the repository, whatever the settings say: a file that the
-    # documented pattern matches and that is no signature of an example.
-    def self.documented?: (String path) -> bool
 
     # Which file is the version's main page.
     attr_reader main_page: MainPage
@@ -66,10 +61,10 @@ module RDoculous
 
     # Whether the docs are built from the file at +path+, relative to the
     # root of the repository, with / between folders: a file that matches
-    # the documented pattern and is no signature of an example, the main page,
-    # which can be anywhere, a Markdown or RDoc file that the pattern of a
-    # section covers, wherever it is, or a file that a section gives a page
-    # by its type, unless one of the excluded patterns covers it.
+    # the documented pattern, the main page, which can be anywhere, a Markdown
+    # or RDoc file that the pattern of a section covers, wherever it is, or
+    # a file that a section gives a page by its type, unless one of the
+    # excluded patterns covers it.
     def include?: (String path) -> bool
 
     # Whether one of the excluded patterns covers the file at +path+, of any
@@ -82,6 +77,5 @@ module RDoculous
     # Whether something selects the file at +path+ for the docs: the
     # documented pattern, the main page, or the sidebar's sections.
     def selected?: (String path) -> bool
-
   end
 end

@@ -98,10 +98,9 @@ class SiteTest < Minitest::Test
     assert_includes read("#{folder}/examples/cart/app_rb.html"), "<p>Prints the cart.</p>"
   end
 
-  def test_leaves_the_classes_of_the_examples_signatures_out_of_the_reference = %w[trunk v1.2 v1.1].each do |folder|
-    assert_path_exists File.join(output, folder, "Shop.html")
-    refute_path_exists File.join(output, folder, "CartApp.html")
-    refute_includes read("#{folder}/index.html"), "CartApp"
+  def test_reads_the_signatures_in_sig_examples_into_the_reference = %w[trunk v1.2 v1.1].each do |folder|
+    assert_path_exists File.join(output, folder, "CartApp.html")
+    assert_includes read("#{folder}/index.html"), '<a href="./CartApp.html">CartApp</a>'
   end
 
   def test_publishes_the_image_a_guide_shows_in_each_version = %w[trunk v1.2 v1.1].each do |folder|

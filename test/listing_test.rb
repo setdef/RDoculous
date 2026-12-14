@@ -53,7 +53,7 @@ class ListingTest < Minitest::Test
 
   def test_makes_a_page_of_a_signature_of_the_reference_with_a_listing_and_adds_its_classes = assert_equal [true, %w[Shop Shop::Cart]], page_and_classes(CART_TYPES, "sig/shop/cart.rbs")
 
-  def test_makes_a_page_of_an_example_s_signature_with_a_listing_and_adds_no_class = assert_equal [true, []], page_and_classes(CART_TYPES, "sig/examples/cart.rbs")
+  def test_makes_a_page_of_a_signature_in_sig_examples_with_a_listing_and_adds_its_classes = assert_equal [true, %w[Shop Shop::Cart]], page_and_classes(CART_TYPES, "sig/examples/cart.rbs")
 
   def test_shows_the_source_of_a_ruby_file_of_the_reference_with_a_listing = assert_equal [[:ruby, CART]], verbatims(CART, name: "lib/shop/cart.rb", part: CODE).map { [it.format, it.text] }
 

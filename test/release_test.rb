@@ -28,6 +28,7 @@ class ReleaseTest < Minitest::Test
       "doc/guide.md" => "# Guide\n\nBack to [the README](../README.md#shop).\n\n![cart](images/cart.png)\n",
       "doc/old.md" => "# Old\n",
       "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
+      "sig/examples/cart/app.rbs" => "# The cart example.\nclass CartApp\nend\n",
     },
     release("v1.1.0").files
   )

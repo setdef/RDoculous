@@ -16,14 +16,12 @@ module RDoculous
 
     def self.page?(path) = Glob.match?(PAGES, path)
 
-    def self.reference?(path) = Glob.match?(REFERENCE, path) && !Examples.signature?(path)
-
-    def self.documented?(path) = Glob.match?(DOCUMENTED, path) && !Examples.signature?(path)
+    def self.reference?(path) = Glob.match?(REFERENCE, path)
 
     def include?(path) = selected?(path) && !excludes?(path)
 
     def excludes?(path) = excluded.any? { it.covers?(path) }
 
-    private def selected?(path) = Sources.documented?(path) || main_page.selects?(path) || sections.selects?(path)
+    private def selected?(path) = Glob.match?(DOCUMENTED, path) || main_page.selects?(path) || sections.selects?(path)
   end
 end
