@@ -3,7 +3,7 @@
 require "commonmarker"
 
 module RDoculous
-  class GitHubMarkdown < Data.define(:sanitizer, :documents)
+  class GitHubMarkdown < Data.define(:sanitizer)
     # The features GitHub documents for a repository's Markdown files
     # (github/docs, content/get-started/writing-on-github/). Raw HTML passes
     # through unsafe, so that <details> and <picture> render, and the
@@ -31,15 +31,7 @@ module RDoculous
 
     CONVERTER = Commonmarker.new(options: OPTIONS)
 
-    def initialize(sanitizer:, documents: {}) = super
-
-    def document(text) = known(GitHubMarkdown.unicode(text))
-
-    def shared(text) = GitHubMarkdown.unicode(text).then { documents[it] ||= parsed(it) }
-
-    def forget = documents.clear
-
-    private def known(text) = documents.fetch(text) { parsed(text) }
+    def document(text) = parsed(GitHubMarkdown.unicode(text))
 
     private def parsed(text) = Document.new(CONVERTER.parse(text).tap { CodeBlock.highlight(it) }, self)
 

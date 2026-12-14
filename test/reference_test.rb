@@ -47,18 +47,6 @@ class ReferenceTest < Minitest::Test
     assert_path_exists File.join(folder, "Shop.html")
   end
 
-  def test_lets_go_of_the_documents_it_shared_when_it_has_written_the_version = in_folder do |site, _folder|
-    write({ "README.md" => "# Shop\n" }, site)
-
-    assert_empty RDoculous::GitHubMarkdown::Choice::MARKDOWN.documents
-  end
-
-  def test_lets_go_of_the_documents_it_shared_when_it_refuses_a_path = in_folder do |site, _folder|
-    assert_raises(RDoculous::Error) { write({ "README.md" => "# Shop\n", "../outside.md" => "# Outside\n" }, site) }
-
-    assert_empty RDoculous::GitHubMarkdown::Choice::MARKDOWN.documents
-  end
-
   def test_runs_rdoc_quietly = in_folder do |site, _folder|
     assert_silent { write({ "README.md" => "# Shop\n", "lib/shop.rb" => "module Shop\nend\n" }, site) }
   end

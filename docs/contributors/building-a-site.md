@@ -52,7 +52,6 @@ A reader who knows a project from GitHub expects its Markdown files to read the 
 
 - **RDoculous reads a Markdown file's bytes, not RDoc.** RDoc skips a file that isn't text in its encoding, so it would leave out a Markdown file that isn't UTF-8. So `Choice` answers that no Markdown file is binary, and `Reading` gives RDoc each one's bytes as UTF-8, with replacement characters where they aren't. Stopping the build at such a file would leave a release that holds one without a site, and a release can't change.
 - **Each file is parsed once, and its links are led on each rendering.** RDoc renders the main page twice, at two paths, and a link to a source file needs class pages that exist only once RDoc has parsed every file.
-- **Only an example's README is shared,** since the docs' Examples section reads its heading and the run renders its page, and it is forgotten when the version's build ends, so a build holds one version's Markdown at a time.
 - **Headings keep GitHub's ids, with GitHub's `user-content-` prefix,** so no heading can take an id that RDoc's theme uses, today or after it adds one. A link to a heading leads to its prefixed id. A heading's id comes from a render of its page, because commonmarker's nodes don't expose ids and a repeated heading's number follows render order; that render is kept for every later link to the page. `rdoculous.js` scrolls to the prefixed place for a URL copied from GitHub, whose fragment is a heading's id without the prefix.
 
 ### Fenced blocks are colored before the page is sanitized

@@ -12,8 +12,6 @@ module RDoculous
     def write(site)
       folder = Pathname(site).join(@version.folder)
       @publication.publish(@run.render(docs, folder), folder)
-    ensure
-      GitHubMarkdown::Choice::MARKDOWN.forget
     end
 
     private def docs = Docs.of(@version, @version.files, @look)
