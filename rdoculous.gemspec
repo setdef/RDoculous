@@ -42,8 +42,8 @@ Gem::Specification.new do |spec|
   # Parses each Ruby example, to find the comment that leads it. RDoc
   # depends on it too, so the app gains no gem.
   spec.add_dependency "prism", "~> 2.3"
-  # Humanizes, pluralizes, and singularizes the titles of the groups in the
-  # docs' Examples section. It has no dependencies of its own.
+  # Humanizes a folder's name for its anchor text in the sidebar, and a
+  # section's or group's pattern for its title. It has no dependencies.
   spec.add_dependency "dry-inflector", "~> 1.3"
   # Loads each file of lib/ by the constant it defines, so no list of
   # requires keeps the order in which they load. html-pipeline depends on
