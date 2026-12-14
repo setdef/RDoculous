@@ -10,13 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Put the latest version's docs at your site's root with `root latest` in `.config/rdoculous/config.kdl`. Each page that would be in `latest/`, such as `latest/docs/how-to/install-with-mise_md.html`, is at the root instead, such as `docs/how-to/install-with-mise_md.html`, and the site has no `latest/` folder and no front page. `trunk/` and each release's folder, such as `v1.0/`, stay where they are, and before your project's first release, the root holds trunk's docs. A build with `root latest` stops when the latest version's docs have a file or folder at `trunk`, `libraries`, or a release's folder, where the site puts its own.
-- The app's `app/NOTICES.txt` holds the license texts and notices of the Rust crates that its gems compile into their extensions, and the URL of each crate's source on crates.io.
+- The app holds the license texts and notices of the Rust crates that its gems compile into their extensions, and the URL of each crate's source on crates.io, in `app/LICENSE-crates.txt`.
 - The app holds the source of the Rust crates under MPL-2.0 that its gems compile in, the files crates.io serves, in `app/build/sources/`, which `app/LICENSE-crates.txt` lists with each file's SHA-256.
 
 ### Changed
 
 - In the sidebar, a folder's name isn't a link to the folder's index: a reader opens or closes the folder's list by clicking its name, as with a group's title. RDoculous writes each folder's index at the same path as before, such as `docs/contributors/index.html`, so a link to it from another page or site keeps working.
-- The app holds the license texts and notices of the Rust crates that its gems compile in at `app/LICENSE-crates.txt`. Before, it held them at `app/NOTICES.txt`.
 
 ### Fixed
 
