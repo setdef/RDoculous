@@ -116,6 +116,10 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_keeps_an_image_s_alt_text_in_a_heading = assert_equal "The logo", document("# The ![logo](logo.png)\n").title
 
+  def test_joins_the_lines_of_a_title_with_a_space = assert_equal "Two lines", document("Two\nlines\n===\n").title
+
+  def test_joins_the_lines_of_a_title_after_a_hard_break_with_a_space = assert_equal "Hard break", document("Hard\\\nbreak\n===\n").title
+
   def test_collects_each_heading_s_level_and_text = assert_equal [[1, "One"], [3, "Three"]], document("# One\n\n### Three\n").headings.map { [it.level, it.text] }
 
   def test_reads_a_file_s_bytes_as_utf_8 = assert_equal "Café", document("# Café\n".b).title
