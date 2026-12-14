@@ -35,17 +35,17 @@ module RDoculous
     def beside_versions: (Theme::Look look) -> Array[LatestFolder | Index | Libraries]
 
     # Checks the links of the site in +folder+, by what +notes+, those of
-    # every run, say of the pages, unless the project's settings file has
+    # every version, say of the pages, unless the project's settings file has
     # check-links as false. Raises Error when a link leads nowhere.
     def check: (String folder, Array[LedNotes] notes) -> void
 
     # Writes the docs of each version that +look+'s switcher lists into
-    # +folder+, and returns what the pages of every run say about links.
+    # +folder+, and returns what the pages of each version say about links.
     def write_versions: (String folder, Theme::Look look) -> Array[LedNotes]
 
     # Writes the docs of +version+ into +folder+, with +look+'s switcher on
-    # each page, showing +version+, and returns what the pages of each run say
-    # about links.
-    def write_version: (String folder, _Version version, Theme::Look look) -> Array[LedNotes]
+    # each page, showing +version+, and returns what its pages say about
+    # links.
+    def write_version: (String folder, _Version version, Theme::Look look) -> LedNotes
   end
 end

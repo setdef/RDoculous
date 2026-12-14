@@ -156,7 +156,7 @@ class ReferenceTest < Minitest::Test
   def test_leads_every_link_between_the_docs_and_the_examples_to_a_page_or_file_that_exists = in_folder do |site, _folder|
     notes = write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
 
-    assert_empty RDoculous::Pages.new(site, notes).broken_links
+    assert_empty RDoculous::Pages.new(site, [notes]).broken_links
   end
 
   def test_leads_a_link_from_an_example_to_a_source_file_to_its_class_s_page_in_the_docs = in_folder do |site, folder|
@@ -201,7 +201,7 @@ class ReferenceTest < Minitest::Test
   end
 
   def test_notes_the_links_and_anchors_of_the_docs_pages_under_the_version_s_folder = in_folder do |site, _folder|
-    docs, = write({ "README.md" => "# Shop\n\nRead [the guide](doc/guide.md#start).\n", "doc/guide.md" => "# Guide\n\n## Start\n" }, site)
+    docs = write({ "README.md" => "# Shop\n\nRead [the guide](doc/guide.md#start).\n", "doc/guide.md" => "# Guide\n\n## Start\n" }, site)
 
     assert_includes docs.links.map { [it.page, it.href] }, ["v1.2/index.html", "doc/guide_md.html#user-content-start"]
     assert_includes docs.anchors.fetch("v1.2/doc/guide_md.html"), "user-content-start"
@@ -210,7 +210,7 @@ class ReferenceTest < Minitest::Test
   def test_notes_the_links_of_an_example_s_page_with_the_docs = in_folder do |site, _folder|
     notes = write({ "README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\nSee [the shop](../../README.md).\n" }, site)
 
-    assert_includes notes.flat_map(&:links).map { [it.page, it.href] }, ["v1.2/examples/cart/README_md.html", "../../index.html"]
+    assert_includes notes.links.map { [it.page, it.href] }, ["v1.2/examples/cart/README_md.html", "../../index.html"]
   end
 
   # The ids that Aliki's header, sidebar, icons, and table of contents give a page.
@@ -222,14 +222,14 @@ class ReferenceTest < Minitest::Test
   IDS
 
   def test_notes_every_id_of_a_class_page_but_the_templates_own = in_folder do |site, folder|
-    docs, = write({ "lib/shop/cart.rb" => CartSource::RUBY }, site)
+    docs = write({ "lib/shop/cart.rb" => CartSource::RUBY }, site)
     page = RDoculous::HtmlPage::Tag.all(File.read(File.join(folder, "Shop/Cart.html"))).flat_map(&:anchors)
 
     assert_equal docs.anchors.fetch("v1.2/Shop/Cart.html").sort, (page - TEMPLATE_IDS).sort
   end
 
   def test_notes_the_headings_in_a_class_s_comment_with_its_ids = in_folder do |site, _folder|
-    docs, = write({ "lib/shop.rb" => "# The shop.\n#\n# = Prices\nmodule Shop\nend\n" }, site)
+    docs = write({ "lib/shop.rb" => "# The shop.\n#\n# = Prices\nmodule Shop\nend\n" }, site)
 
     assert_includes docs.anchors.fetch("v1.2/Shop.html"), "module-shop-prices"
   end
