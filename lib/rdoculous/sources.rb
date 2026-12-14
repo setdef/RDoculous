@@ -8,7 +8,7 @@ module RDoculous
 
     PAGES = "**/*.{md,rdoc}"
 
-    PATTERNS = ["{README,README.*}", "*.md", GUIDES, REFERENCE, Examples::PATTERN].freeze
+    PATTERNS = ["{README,README.*}", "*.{md,rdoc}", GUIDES, REFERENCE, Examples::PATTERN].freeze
 
     def initialize(main_page:, excluded: [], sections: Sections::DEFAULT) = super
 

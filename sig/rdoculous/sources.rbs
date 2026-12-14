@@ -1,6 +1,6 @@
 module RDoculous
   # Which of a version's files its docs are built from: the README, the
-  # Markdown files at the root, the pages in doc/ and docs/, the Ruby files
+  # Markdown and RDoc files at the root, the pages in doc/ and docs/, the Ruby files
   # in lib/, the signatures in sig/ except those of the examples, the
   # Markdown files in examples/, the main page's file, the Markdown and RDoc
   # files that the pattern of a section of the sidebar covers, wherever they
