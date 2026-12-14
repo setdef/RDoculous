@@ -35,9 +35,7 @@ class SchemaTest < Minitest::Test
 
   def test_passes_hide_settings_with_any_number_of_patterns = assert_empty faults(%(hide "AGENTS.md" "CLAUDE.md" "docs/archived/**"\nhide "examples/verify_*"\n))
 
-  def test_passes_a_hide_with_searchable = assert_empty faults(%(hide "docs/faq.md" searchable=#true\n))
-
-  def test_finds_a_hide_searchable_of_the_wrong_type = assert_equal ["1: searchable takes a boolean, not \"yes\""], faults(%(hide "docs/faq.md" searchable="yes"\n))
+  def test_finds_a_hide_with_searchable = assert_equal ["1: hide can't have a property"], faults(%(hide "examples/verify_*" searchable=#true\n))
 
   def test_finds_a_hide_without_a_pattern = assert_equal ["1: hide takes at least 1 argument"], faults("hide\n")
 

@@ -41,9 +41,6 @@ document {
         }
     }
     node hide description="Patterns of paths, as exclude takes, of pages that RDoculous leaves out of the sidebar's sections. RDoculous still builds each such page, so a link to it still works, and so does its URL. The setting can be given more than once, and RDoculous leaves out a page that any of its patterns covers. Without it, the sidebar lists every page." {
-        prop searchable description="Has no effect: the site's search finds only the classes, modules, constants, and methods of lib/ and sig/." {
-            type boolean
-        }
         value {
             min 1
             type string
