@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
+require_relative "support/by_path"
 
 class FolderTest < Minitest::Test
   GUIDE = RDoculous::Page.new(path: "doc/guide_md.html", title: "Guide", file: "doc/guide.md")
@@ -12,14 +13,6 @@ class FolderTest < Minitest::Test
   ROOT = RDoculous::Folder.root([GUIDE, START, NOTES, FAQ, STOP])
 
   GROUPED = RDoculous::Folder.new(path: [], pages: [NOTES], groups: [RDoculous::Folder.new(path: %w[doc tour], pages: [START])])
-
-  # A naming that names each folder and page by its path, so a test can tell
-  # which naming named it.
-  module ByPath
-    def self.folder(path) = path.join("/")
-
-    def self.page(page) = page.file
-  end
 
   def test_holds_every_page_at_its_root = assert_equal [GUIDE, START, NOTES, FAQ, STOP], ROOT.pages
 
