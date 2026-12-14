@@ -73,9 +73,10 @@ module RDoculous
 
     # Renders the partial named +file_name+, for the page being rendered, as
     # +Partials+ say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' lists of
-    # pages in place of Aliki's; any other partial
-    # as Aliki has it. A run whose store holds no classes or modules renders
-    # nothing for Aliki's list of them.
+    # pages in place of Aliki's; RDoculous' list of classes and modules, in
+    # Aliki's markup, in place of Aliki's; any other partial as Aliki has
+    # it. A run whose store holds no classes or modules renders nothing for
+    # the list of them.
     def render: (String file_name) -> String
 
     # The sidebar's lists of the pages the look's sidebar shows, one for each

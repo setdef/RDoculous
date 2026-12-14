@@ -6,6 +6,7 @@ module RDoculous
       ALL = {
         "_header.rhtml" => ["_header.rhtml", "#{FOLDER}/_versions.rhtml", "#{FOLDER}/_user_content.rhtml"],
         "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml"],
+        "_sidebar_classes.rhtml" => ["#{FOLDER}/_sidebar_classes.rhtml"],
       }.freeze
 
       CLASSLESS = ALL.merge("_sidebar_classes.rhtml" => Array.new).freeze
