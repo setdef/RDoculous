@@ -48,7 +48,7 @@ class SchemaTest < Minitest::Test
 
   def test_passes_sections_with_and_without_a_title_or_a_path = assert_empty faults(%(section "For Contributors" path="docs/contributors/**"\nsection path="docs/tutorials/**"\nsection "Learn More"\nsection\n))
 
-  def test_passes_groups_with_and_without_a_title_and_with_calls = assert_empty faults(%(section path="demos/**" {\n  group "Applications" path="demos/app_*"\n  group path="demos/widgets/**" {\n    call "demos/widgets/barchart" "Bar Charts"\n  }\n}\n))
+  def test_passes_groups_with_and_without_a_title_and_with_calls = assert_empty faults(%(section path="demos/**" {\n  group "Applications" path="app_*"\n  group path="widgets/**" {\n    call "demos/widgets/barchart" "Bar Charts"\n  }\n}\n))
 
   def test_passes_with_files_on_a_section_with_and_without_a_path = assert_empty faults(%(section path="demos/**" with-files="rb,js"
 section "Learn More" with-files="rb"
@@ -61,7 +61,7 @@ section "Learn More" with-files="rb"
 
   def test_finds_a_mode_it_doesn_t_list = assert_equal ['1: mode takes pages or files, not "file"'], faults(%(section path="examples/**" mode="file"\n))
 
-  def test_finds_a_mode_on_a_group = assert_equal ["2: group has no property named mode"], faults(%(section path="examples/**" {\n  group path="examples/app_*" mode="files"\n}\n))
+  def test_finds_a_mode_on_a_group = assert_equal ["2: group has no property named mode"], faults(%(section path="examples/**" {\n  group path="app_*" mode="files"\n}\n))
 
   def test_finds_a_group_without_a_path = assert_equal ["2: group needs a property named path"], faults(%(section path="demos/**" {\n  group "Applications"\n}\n))
 

@@ -53,7 +53,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_stops_with_the_line_of_a_call_in_a_group_whose_regular_expression_doesn_t_compile = assert_equal(
     ".config/rdoculous/config.kdl:3: call takes a regular expression after (regex), and ( isn't one",
-    failure(%[section path="demos/**" {\n  group path="demos/app_*" {\n    call (regex)#"("# ""\n  }\n}\n])
+    failure(%[section path="demos/**" {\n  group path="app_*" {\n    call (regex)#"("# ""\n  }\n}\n])
   )
 
   def test_s_defaults_hide_nothing = assert_equal RDoculous::Sidebar::DEFAULT, RDoculous::Settings::DEFAULT.sidebar
