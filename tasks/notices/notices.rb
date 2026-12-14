@@ -2,17 +2,29 @@
 
 require "bundler"
 require "digest"
+require "fileutils"
 require "json"
+require "net/http"
 require "open3"
 
 # The notices of what the app's gems compile into their extensions: crates
 # from crates.io, whose licenses the gems' folders don't hold. `rake notices`
-# writes them into LICENSE-crates.txt, and docs/contributors/building-the-app.md says
-# why the file has this shape.
+# writes them into LICENSE-crates.txt, and `rake sources` downloads the
+# source that the file says the app holds. docs/contributors/building-the-app.md
+# says why the file has this shape.
 module Notices
   # `rake notices` can't write the notices: a crate has no license text, or a
-  # folder of build/notices/ is for a crate that no gem compiles.
+  # folder of build/notices/ is for a crate that no gem compiles. Or `rake
+  # sources` got a crate whose SHA-256 isn't the one its gem locks.
   class Error < StandardError; end
+
+  # The file that `rake notices` writes, at the project's top, which the app
+  # ships in its app/ folder.
+  FILE = "LICENSE-crates.txt"
+
+  # The licenses under which a crate compiled into the app must also be
+  # available as source: MPL-2.0's section 3.2(a).
+  SOURCE_LICENSES = %w[MPL-2.0].freeze
 
   # The platforms that a release ships an app for, the rows of ci.yml's app
   # job, by the target that Rust compiles each one's extensions for.
@@ -32,6 +44,11 @@ module Notices
     end
 
     def heading = "#{name} #{version}, whose Cargo.lock has the SHA-256 #{Digest::SHA256.hexdigest(lockfile)}"
+
+    # The SHA-256 of each crate from crates.io that the gem locks, by its name
+    # and version. Cargo writes a package's name, version, source, and
+    # checksum in that order.
+    def checksums = lockfile.scan(/^name = "(.+)"\nversion = "(.+)"\nsource = ".+"\nchecksum = "(\h{64})"$/).to_h { |name, version, checksum| ["#{name} #{version}", checksum] }
 
     # Every target's crates, since a dependency can be for one platform alone.
     def crates = TARGETS.values.flat_map { Linked.new(Cargo.metadata(File.join(folder, "Cargo.toml"), it)).crates }.uniq.sort_by(&:to_s)
@@ -66,6 +83,40 @@ module Notices
     def license_text? = license_files.any? { File.dirname(it) == folder && File.basename(it).match?(LICENSE_TEXT) }
 
     def label(file) = "#{self}: #{file.delete_prefix("#{folder}/")}"
+
+    # Whether every choice the license gives includes one of SOURCE_LICENSES,
+    # so the app holds the crate's source.
+    def source? = license.split(/\s+AND\s+/).any? { SOURCE_LICENSES.include?(it.delete("()")) }
+  end
+
+  # The folder of the app that holds the sources, from the project's top.
+  SOURCES = "build/sources"
+
+  # A line of LICENSE-crates.txt that lists a source, whose file stays in
+  # SOURCES, since `rake sources` writes where the line says.
+  SOURCE_LINE = %r{\A  (#{SOURCES}/[\w.-]+\.crate), from (https://static\.crates\.io/\S+), SHA-256 (\h{64})\z}
+
+  # The source of a crate that the app holds in build/sources/, as crates.io
+  # serves it, with the SHA-256 that the crate's gem locks. LICENSE-crates.txt
+  # lists each one on a line of its own, which `rake sources` reads back.
+  Source = Data.define(:file, :url, :sha256) do
+    def self.of(crate, sha256) = new(file: "#{SOURCES}/#{crate.name}-#{crate.version}.crate", url: crate.url, sha256:)
+
+    def self.in(document) = document.lines(chomp: true).filter_map { SOURCE_LINE.match(it) }.map { new(file: it[1], url: it[2], sha256: it[3]) }
+
+    def to_s = "  #{file}, from #{url}, SHA-256 #{sha256}"
+
+    # Writes the crate that fetch gives for its URL under root, and nothing
+    # when its SHA-256 isn't the one its gem locks.
+    def write(root, fetch)
+      bytes = fetch.call(url)
+      actual = Digest::SHA256.hexdigest(bytes)
+      raise Error, "#{url} has the SHA-256 #{actual}, not the #{sha256} that its gem's Cargo.lock has" unless actual == sha256
+
+      path = File.join(root, file)
+      FileUtils.mkdir_p(File.dirname(path))
+      File.binwrite(path, bytes)
+    end
   end
 
   # The crates that a workspace's members link, from cargo metadata's output
@@ -147,17 +198,24 @@ module Notices
       holds those crates' license texts and notices.
 
       Each crate is compiled unchanged from the source that crates.io serves
-      at the URL beside it. That is also where to get the source of the crates
-      under the Mozilla Public License 2.0 (MPL-2.0), as its section 3.2(a)
-      asks.
+      at the URL beside it.
     TEXT
 
-    def initialize(crates_of_gems, texts)
+    SOURCES_INTRODUCTION = <<~TEXT
+      The app holds the source of each crate under the Mozilla Public License
+      2.0 (MPL-2.0), the file that crates.io serves, at the path below in the
+      app's app/ folder. Each file has the SHA-256 beside it.
+    TEXT
+
+    def initialize(crates_of_gems, texts, sources)
       @crates_of_gems = crates_of_gems
       @texts = texts
+      @sources = sources
     end
 
-    def to_s = [INTRODUCTION, *@crates_of_gems.map { |rust_gem, crates| listing(rust_gem, crates) }, "License texts and notices\n", *@texts.to_h.map { texts_section(*it) }].join("\n")
+    def to_s = [INTRODUCTION, *sources_section, *@crates_of_gems.map { |rust_gem, crates| listing(rust_gem, crates) }, "License texts and notices\n", *@texts.to_h.map { texts_section(*it) }].join("\n")
+
+    private def sources_section = @sources.empty? ? [] : [[SOURCES_INTRODUCTION, *@sources.map(&:to_s)].join("\n") << "\n"]
 
     private def listing(rust_gem, crates) = [rust_gem.heading, *crates.map { "  #{it} (#{it.license}): #{it.url}" }].join("\n") << "\n"
 
@@ -167,7 +225,23 @@ module Notices
   # LICENSE-crates.txt as the app's gems and build/notices/ give it.
   def self.document(extra_folder)
     crates_of_gems = RustGem.app.to_h { [it, it.crates] }
-    Document.new(crates_of_gems, Texts.new(crates_of_gems.values.flatten.uniq, extra_folder)).to_s
+    sources = crates_of_gems.flat_map { |rust_gem, crates| crates.select(&:source?).map { Source.of(it, rust_gem.checksums.fetch(it.to_s)) } }
+    Document.new(crates_of_gems, Texts.new(crates_of_gems.values.flatten.uniq, extra_folder), sources.uniq.sort_by(&:file)).to_s
+  end
+
+  # Gets a crate from crates.io for `rake sources`.
+  module Download
+    # Seconds to wait on crates.io to connect, and then for each read.
+    TIMEOUT = 30
+
+    def self.call(url)
+      warn "rake sources: downloads #{url}"
+      uri = URI(url)
+      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: TIMEOUT, read_timeout: TIMEOUT) { it.get(uri.request_uri) }
+      raise Error, "#{url} answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+      response.body
+    end
   end
 
   # The cargo that mise.toml pins, which reads a gem's workspace as the gem's

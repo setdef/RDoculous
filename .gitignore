@@ -10,3 +10,6 @@ reports/
 /doc/
 # Fledge writes the app here.
 /build/dist/
+# `rake sources` downloads the source of the crates under MPL-2.0 here, and
+# fledge.kdl ships it.
+/build/sources/

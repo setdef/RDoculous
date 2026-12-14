@@ -9,9 +9,16 @@ crates.io into their extensions when the app is built, and this file
 holds those crates' license texts and notices.
 
 Each crate is compiled unchanged from the source that crates.io serves
-at the URL beside it. That is also where to get the source of the crates
-under the Mozilla Public License 2.0 (MPL-2.0), as its section 3.2(a)
-asks.
+at the URL beside it.
+
+The app holds the source of each crate under the Mozilla Public License
+2.0 (MPL-2.0), the file that crates.io serves, at the path below in the
+app's app/ folder. Each file has the SHA-256 beside it.
+
+  build/sources/cssparser-0.36.0.crate, from https://static.crates.io/crates/cssparser/cssparser-0.36.0.crate, SHA-256 dae61cf9c0abb83bd659dab65b7e4e38d8236824c85f0f804f173567bda257d2
+  build/sources/cssparser-macros-0.6.1.crate, from https://static.crates.io/crates/cssparser-macros/cssparser-macros-0.6.1.crate, SHA-256 13b588ba4ac1a99f7f2964d24b3d896ddc6bf847ee3855dbd4366f058cfcd331
+  build/sources/dtoa-short-0.3.5.crate, from https://static.crates.io/crates/dtoa-short/dtoa-short-0.3.5.crate, SHA-256 cd1511a7b6a56299bd043a9c167a6d2bfb37bf84a6dfceaba651168adfb43c87
+  build/sources/selectors-0.37.0.crate, from https://static.crates.io/crates/selectors/selectors-0.37.0.crate, SHA-256 2cfaaa6035167f0e604e42723c7650d59ee269ef220d7bbe0565602c8a0173b9
 
 commonmarker 3.0.1, whose Cargo.lock has the SHA-256 3f99cc351142dddf2c9d8bc8ae9d28efa4befada0c0ee94ba4149e85e33f2b48
   adler2 2.0.1 (0BSD OR MIT OR Apache-2.0): https://static.crates.io/crates/adler2/adler2-2.0.1.crate

@@ -5,9 +5,11 @@ require "tmpdir"
 require_relative "../test_helper"
 require_relative "../../tasks/notices/notices"
 
-# LICENSE-crates.txt holds the licenses of the crates that the app's gems compile into
-# their extensions, which `rake notices` writes from what cargo metadata says
-# each gem's extension links.
+# LICENSE-crates.txt holds the licenses of the crates that the app's gems
+# compile into their extensions, which `rake notices` writes from what cargo
+# metadata says each gem's extension depends on, and says where the app holds
+# the source of each crate whose license asks for it, which `rake sources`
+# downloads.
 class NoticesTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 
@@ -17,7 +19,7 @@ class NoticesTest < Minitest::Test
 
   def test_notices_follow_the_cargo_lock_of_each_gem_that_compiles_crates
     expected = Notices::RustGem.app.map(&:heading)
-    notices = File.read(File.join(ROOT, "LICENSE-crates.txt"))
+    notices = File.read(File.join(ROOT, Notices::FILE))
 
     assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write LICENSE-crates.txt again"
   end
@@ -122,10 +124,63 @@ class NoticesTest < Minitest::Test
     write(File.join(@folder, "selma", "Cargo.lock"), "")
     rust_gem = Notices::RustGem.new(name: "selma", version: "0.5.4", folder: File.join(@folder, "selma"))
 
-    document = Notices::Document.new({ rust_gem => [crate] }, Notices::Texts.new([crate], extra_folder)).to_s
+    document = Notices::Document.new({ rust_gem => [crate] }, Notices::Texts.new([crate], extra_folder), []).to_s
 
     assert_includes document, "\n#{rust_gem.heading}\n  serde 1.0.0 (MIT): https://static.crates.io/crates/serde/serde-1.0.0.crate\n"
     assert document.end_with?("\n---- serde 1.0.0: LICENSE\n\nThe MIT text\n")
+  end
+
+  def test_a_crate_under_mpl_2_0_ships_its_source_and_one_with_another_choice_doesn_t
+    licenses = ["MPL-2.0", "(MIT OR Apache-2.0) AND MPL-2.0", "MIT OR MPL-2.0", "(MIT OR MPL-2.0) AND Unicode-3.0", "MIT"]
+
+    assert_equal [true, true, false, false, false], licenses.map { Notices::Crate.new(name: "c", version: "1.0.0", license: it, folder: @folder).source? }
+  end
+
+  def test_a_gem_s_cargo_lock_gives_each_crate_s_sha_256
+    write(File.join(@folder, "selma", "Cargo.lock"), <<~TOML)
+      version = 4
+
+      [[package]]
+      name = "cssparser"
+      version = "0.36.0"
+      source = "registry+https://github.com/rust-lang/crates.io-index"
+      checksum = "#{'a' * 64}"
+
+      [[package]]
+      name = "selma"
+      version = "0.5.4"
+    TOML
+    rust_gem = Notices::RustGem.new(name: "selma", version: "0.5.4", folder: File.join(@folder, "selma"))
+
+    assert_equal({ "cssparser 0.36.0" => "a" * 64 }, rust_gem.checksums)
+  end
+
+  def test_the_document_says_where_the_app_holds_a_crate_s_source_and_rake_sources_reads_it_back
+    crate = crate_with({ "LICENSE" => "The MPL text\n" }, "cssparser")
+    source = Notices::Source.of(crate, "b" * 64)
+
+    document = Notices::Document.new({}, Notices::Texts.new([crate], extra_folder), [source]).to_s
+
+    assert_includes document, "\n  build/sources/cssparser-1.0.0.crate, from https://static.crates.io/crates/cssparser/cssparser-1.0.0.crate, SHA-256 #{'b' * 64}\n"
+    assert_equal [source], Notices::Source.in(document)
+  end
+
+  def test_a_source_is_written_into_its_folder_when_its_sha_256_matches
+    bytes = "a crate"
+    source = Notices::Source.new(file: "build/sources/cssparser-1.0.0.crate", url: "https://static.crates.io/crates/cssparser/cssparser-1.0.0.crate", sha256: Digest::SHA256.hexdigest(bytes))
+
+    source.write(@folder, { source.url => bytes }.method(:fetch))
+
+    assert_equal bytes, File.binread(File.join(@folder, "build/sources/cssparser-1.0.0.crate"))
+  end
+
+  def test_a_source_whose_sha_256_differs_stops_and_writes_nothing
+    source = Notices::Source.new(file: "build/sources/cssparser-1.0.0.crate", url: "https://static.crates.io/crates/cssparser/cssparser-1.0.0.crate", sha256: "c" * 64)
+
+    error = assert_raises(Notices::Error) { source.write(@folder, { source.url => "another crate" }.method(:fetch)) }
+
+    assert_includes error.message, source.url
+    refute_path_exists File.join(@folder, "build")
   end
 
   private def extra_folder = File.join(@folder, "extras")

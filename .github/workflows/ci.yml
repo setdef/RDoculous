@@ -118,6 +118,10 @@ jobs:
       - name: Run the gate
         run: mise x -- bundle exec rake
 
+      # On the runner for every row, since the container mounts the checkout.
+      - name: Download the source of the crates under MPL-2.0
+        run: mise x -- bundle exec rake sources
+
       - name: Build the app
         if: ${{ !matrix.image }}
         run: |

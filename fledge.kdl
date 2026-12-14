@@ -1,1 +1,3 @@
 name "rdoculous"
+// The source of the crates under MPL-2.0, which `rake sources` downloads.
+ship-ignored "build/sources"
