@@ -106,3 +106,92 @@ SPDX-FileCopyrightText = [
   "2014-present, Facebook, Inc.",
 ]
 SPDX-License-Identifier = "MIT AND ISC AND BSD-3-Clause AND Apache-2.0"
+
+# NOTICES.txt quotes the license texts and notices of the crates that the
+# app's gems compile in, which `rake notices` gathers from the crates and
+# build/notices/ (docs/contributors/building-the-app.md). It is documentation,
+# and each text it quotes stays under its own terms. The table overrides what
+# REUSE would read from the file, since the texts it quotes name their own
+# copyright holders.
+[[annotations]]
+path = ["NOTICES.txt", "build/notices/selectors-0.37.0/NOTE"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "CC0-1.0"
+
+# The license files of crates that ship none, as their repositories give them:
+# rb-allocator 0.9.6's from oxidize-rb/rb-sys at d76a298d0841c8e15bf9ff0ec167a1dc576e3b68,
+# the commit that released it, and escapist 0.0.2's from gjtorikian/escapist at
+# its tag v0.0.2, 236cf4a2d1dcd1d8ec67a6834184ad068bd552e6.
+[[annotations]]
+path = "build/notices/rb-allocator-0.9.6/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2021-2022 Ian Ker-Seymer"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "build/notices/escapist-0.0.2/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2022 Garen J. Torikian"
+SPDX-License-Identifier = "MIT"
+
+# Oniguruma's license, oniguruma/COPYING in onig_sys 69.9.3, which compiles
+# Oniguruma's C source into commonmarker's extension.
+[[annotations]]
+path = "build/notices/onig_sys-69.9.3/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2002-2021 K.Kosako <kkosako0@gmail.com>"
+SPDX-License-Identifier = "BSD-2-Clause"
+
+# syntect 5.3.0 compiles in its default syntaxes and themes, which it built
+# from the repositories its tag v5.3.0 has as submodules of testdata/, at
+# these commits: sublimehq/Packages at fa6b8629c95041bf262d4c1dab95c456a0530122,
+# whose LICENSE covers every syntax but those that give a license of their
+# own (Rust/LICENSE.txt, and the headers of C#/C#.sublime-syntax and
+# YAML/YAML.sublime-syntax); sethlopezme/InspiredGitHub.tmtheme at
+# 18ddb271179e118cfc2dd83abf88b915b7328a25; braver/Solarized at
+# bcd6234b4f5f96d3fd27db079268b5757053072a; and kkga/spacegray, which holds
+# the base16 themes, at 2703e93f559e212ef3895edd10d861a4383ce93d. Each file
+# here is that repository's license file, or the lines of the syntax's header
+# that give its license.
+[[annotations]]
+path = "build/notices/syntect-5.3.0/default-syntaxes-sublimehq-Packages-LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "Sublime HQ Pty Ltd"
+SPDX-License-Identifier = "LicenseRef-sublimehq-Packages"
+
+[[annotations]]
+path = "build/notices/syntect-5.3.0/default-syntaxes-sublimehq-Packages-Rust-LICENSE.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Sublime HQ Pty Ltd"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "build/notices/syntect-5.3.0/default-syntaxes-sublimehq-Packages-C#-header"
+precedence = "override"
+SPDX-FileCopyrightText = "2016 Sublime Text HQ Pty, @gwenzek, Matthew Winter @wintermi, Adam Lickel @lickel"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "build/notices/syntect-5.3.0/default-syntaxes-sublimehq-Packages-YAML-header"
+precedence = "override"
+SPDX-FileCopyrightText = "2015 FichteFoll <fichtefoll2@googlemail.com>"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "build/notices/syntect-5.3.0/default-themes-InspiredGitHub-LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "2015 Seth Lopez"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "build/notices/syntect-5.3.0/default-themes-Solarized-LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "2016 Koen Lageveen"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "build/notices/syntect-5.3.0/default-themes-spacegray-LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "2013 Gadzhi Kharkharov"
+SPDX-License-Identifier = "MIT"

@@ -1,0 +1,136 @@
+# frozen_string_literal: true
+
+require "fileutils"
+require "tmpdir"
+require_relative "../test_helper"
+require_relative "../../tasks/notices/notices"
+
+# NOTICES.txt holds the licenses of the crates that the app's gems compile into
+# their extensions, which `rake notices` writes from what cargo metadata says
+# each gem's extension links.
+class NoticesTest < Minitest::Test
+  ROOT = File.expand_path("../..", __dir__)
+
+  def setup = @folder = Dir.mktmpdir("rdoculous-notices-test-")
+
+  def teardown = FileUtils.rm_rf(@folder)
+
+  def test_notices_follow_the_cargo_lock_of_each_gem_that_compiles_crates
+    expected = Notices::RustGem.app.map(&:heading)
+    notices = File.read(File.join(ROOT, "NOTICES.txt"))
+
+    assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write NOTICES.txt again"
+  end
+
+  def test_the_app_s_gems_that_compile_crates_are_found_by_their_cargo_lock
+    names = Notices::RustGem.app.map(&:name)
+
+    assert_equal %w[commonmarker ferro-kdl ferro-usage_lib selma], names.sort
+  end
+
+  def test_a_gem_s_cargo_lock_has_one_sha_256_whatever_its_line_endings
+    write(File.join(@folder, "lf", "Cargo.lock"), "version = 4\n")
+    write(File.join(@folder, "crlf", "Cargo.lock"), "version = 4\r\n")
+    headings = %w[lf crlf].map { Notices::RustGem.new(name: "selma", version: "0.5.4", folder: File.join(@folder, it)).heading }
+
+    assert_equal headings.first, headings.last
+  end
+
+  def test_a_gem_links_what_its_extension_depends_on_normally_and_only_from_crates_io
+    metadata = metadata_of(
+      root: { deps: [normal("serde"), build("cc"), development("minitest"), normal("magnus")] },
+      serde: { deps: [normal("serde_core")] },
+      serde_core: {}, cc: {}, minitest: {},
+      magnus: { source: nil, deps: [normal("magnus-macros")] },
+      "magnus-macros": {},
+    )
+
+    assert_equal %w[magnus-macros serde serde_core], Notices::Linked.new(metadata).crates.map(&:name).sort
+  end
+
+  def test_a_crate_s_license_files_are_those_named_for_a_license_or_a_notice
+    crate = crate_with("LICENSE-MIT" => "MIT", "COPYING" => "Unlicense", "NOTICE" => "notice", "README.md" => "read me", "src/lib.rs" => "")
+
+    assert_equal %w[COPYING LICENSE-MIT NOTICE], crate.license_files.map { File.basename(it) }
+  end
+
+  def test_a_folder_named_like_a_license_isn_t_a_license_file
+    crate = crate_with("LICENSES/MIT.txt" => "MIT", "LICENSE" => "MIT")
+
+    assert_equal %w[LICENSE], crate.license_files.map { File.basename(it) }
+  end
+
+  def test_crates_with_the_same_text_share_it
+    texts = Notices::Texts.new([crate_with({ "LICENSE" => "same" }, "a"), crate_with({ "LICENSE" => "same" }, "b")], extra_folder)
+
+    assert_equal({ "same\n" => ["a 1.0.0: LICENSE", "b 1.0.0: LICENSE"] }, texts.to_h)
+  end
+
+  def test_texts_that_differ_in_their_line_endings_alone_are_one_text_with_lf
+    texts = Notices::Texts.new([crate_with({ "LICENSE" => "same\r\ntext" }, "a"), crate_with({ "LICENSE" => "same\ntext\n" }, "b")], extra_folder)
+
+    assert_equal({ "same\ntext\n" => ["a 1.0.0: LICENSE", "b 1.0.0: LICENSE"] }, texts.to_h)
+  end
+
+  def test_an_extra_folder_adds_its_files_to_its_crate_s
+    crate = crate_with({ "LICENSE" => "MIT" }, "onig_sys")
+    write(File.join(extra_folder, "onig_sys-1.0.0", "oniguruma-COPYING"), "BSD")
+
+    assert_equal({ "MIT\n" => ["onig_sys 1.0.0: LICENSE"], "BSD\n" => ["onig_sys 1.0.0: oniguruma-COPYING"] }, Notices::Texts.new([crate], extra_folder).to_h)
+  end
+
+  def test_a_crate_without_a_text_stops_the_notices
+    error = assert_raises(Notices::Error) { Notices::Texts.new([crate_with({}, "rb-allocator")], extra_folder).to_h }
+
+    assert_includes error.message, "rb-allocator 1.0.0"
+  end
+
+  def test_an_extra_folder_for_no_crate_stops_the_notices
+    FileUtils.mkdir_p(File.join(extra_folder, "syntect-0.9.0"))
+
+    error = assert_raises(Notices::Error) { Notices::Texts.new([crate_with({ "LICENSE" => "MIT" }, "syntect")], extra_folder).to_h }
+
+    assert_includes error.message, "syntect-0.9.0"
+  end
+
+  def test_the_document_lists_each_gem_s_crates_by_their_source_then_the_texts
+    crate = crate_with({ "LICENSE" => "The MIT text\n" }, "serde")
+    write(File.join(@folder, "selma", "Cargo.lock"), "")
+    rust_gem = Notices::RustGem.new(name: "selma", version: "0.5.4", folder: File.join(@folder, "selma"))
+
+    document = Notices::Document.new({ rust_gem => [crate] }, Notices::Texts.new([crate], extra_folder)).to_s
+
+    assert_includes document, "\n#{rust_gem.heading}\n  serde 1.0.0 (MIT): https://static.crates.io/crates/serde/serde-1.0.0.crate\n"
+    assert document.end_with?("\n---- serde 1.0.0: LICENSE\n\nThe MIT text\n")
+  end
+
+  private def extra_folder = File.join(@folder, "extras")
+
+  private def crate_with(files, name = "crate")
+    folder = File.join(@folder, "registry", "#{name}-1.0.0")
+    FileUtils.mkdir_p(folder)
+    files.each { |path, text| write(File.join(folder, path), text) }
+    Notices::Crate.new(name:, version: "1.0.0", license: "MIT", folder:)
+  end
+
+  private def write(path, text)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, text)
+  end
+
+  private def normal(name) = { "pkg" => name.to_s, "dep_kinds" => [{ "kind" => nil }] }
+
+  private def build(name) = { "pkg" => name.to_s, "dep_kinds" => [{ "kind" => "build" }] }
+
+  private def development(name) = { "pkg" => name.to_s, "dep_kinds" => [{ "kind" => "dev" }] }
+
+  private def metadata_of(**crates)
+    registry = "registry+https://github.com/rust-lang/crates.io-index"
+    packages = crates.map do |name, crate|
+      source = crate.fetch(:source, (registry unless name == :root))
+      { "id" => name.to_s, "name" => name.to_s, "version" => "1.0.0", "license" => "MIT", "manifest_path" => File.join(@folder, name.to_s, "Cargo.toml"), "source" => source }
+    end
+    nodes = crates.map { |name, crate| { "id" => name.to_s, "deps" => crate.fetch(:deps, []) } }
+    { "packages" => packages, "workspace_members" => ["root"], "resolve" => { "nodes" => nodes } }
+  end
+end

@@ -1,0 +1,176 @@
+# frozen_string_literal: true
+
+require "bundler"
+require "digest"
+require "json"
+require "open3"
+
+# The notices of what the app's gems compile into their extensions: crates
+# from crates.io, whose licenses the gems' folders don't hold. `rake notices`
+# writes them into NOTICES.txt, and docs/contributors/building-the-app.md says
+# why the file has this shape.
+module Notices
+  # `rake notices` can't write the notices: a crate has no license text, or a
+  # folder of build/notices/ is for a crate that no gem compiles.
+  class Error < StandardError; end
+
+  # The platforms that a release ships an app for, the rows of ci.yml's app
+  # job, by the target that Rust compiles each one's extensions for.
+  TARGETS = {
+    "arm64-darwin" => "aarch64-apple-darwin",
+    "x86_64-linux" => "x86_64-unknown-linux-gnu",
+    "aarch64-linux" => "aarch64-unknown-linux-gnu",
+  }.freeze
+
+  # A gem of the app whose extension cargo builds from the Cargo.lock that the
+  # gem ships.
+  RustGem = Data.define(:name, :version, :folder) do
+    def self.app = Bundler.definition.specs_for([:default]).filter_map { from(it) }.sort_by(&:name)
+
+    def self.from(spec)
+      new(name: spec.name, version: spec.version.to_s, folder: spec.full_gem_path) if File.exist?(File.join(spec.full_gem_path, "Cargo.lock"))
+    end
+
+    def heading = "#{name} #{version}, whose Cargo.lock has the SHA-256 #{Digest::SHA256.hexdigest(lockfile)}"
+
+    # Every target's crates, since a dependency can be for one platform alone.
+    def crates = TARGETS.values.flat_map { Linked.new(Cargo.metadata(File.join(folder, "Cargo.toml"), it)).crates }.uniq.sort_by(&:to_s)
+
+    # Bundler checks a gem of a git source out with git, which can give
+    # Cargo.lock CRLF line endings on Windows.
+    private def lockfile = File.read(File.join(folder, "Cargo.lock")).gsub("\r\n", "\n")
+  end
+
+  # The names that crates' authors give the files of their licenses and notices.
+  LICENSE_FILE = /\A(licen[cs]e|copying|copyright|notice|unlicense)/i
+
+  # A crate at one version, in the folder where cargo unpacked it.
+  Crate = Data.define(:name, :version, :license, :folder) do
+    def self.from(package) = new(name: package["name"], version: package["version"], license: package["license"], folder: File.dirname(package["manifest_path"]))
+
+    def to_s = "#{name} #{version}"
+
+    def url = "https://static.crates.io/crates/#{name}/#{name}-#{version}.crate"
+
+    def license_files = Dir.children(folder).grep(LICENSE_FILE).sort.map { File.join(folder, it) }.select { File.file?(it) }
+  end
+
+  # The crates that a workspace's members link, from cargo metadata's output
+  # for one target: what they depend on, and what that depends on, except
+  # through build and dev dependencies, which only build or test them. A crate
+  # of a path, such as the extension's crate or a copy the gem vendors, ships in
+  # the gem's folder with its license, so only crates.io's are listed.
+  class Linked
+    def initialize(metadata) = @metadata = metadata
+
+    def crates
+      packages = @metadata["packages"].to_h { [it["id"], it] }
+      ids.map { packages.fetch(it) }.select { it["source"] }.map { Crate.from(it) }
+    end
+
+    private def ids
+      nodes = @metadata.dig("resolve", "nodes").to_h { [it["id"], it] }
+      found = []
+      pending = @metadata["workspace_members"].dup
+      until pending.empty?
+        id = pending.shift
+        next if found.include?(id)
+
+        found << id
+        pending.concat(nodes.fetch(id)["deps"].select { linked?(it) }.map { it["pkg"] })
+      end
+      found
+    end
+
+    private def linked?(dependency) = dependency["dep_kinds"].any? { it["kind"].nil? }
+  end
+
+  # The license texts and notices of a set of crates, each text once, with
+  # every crate's file that holds it. A folder of build/notices/ named for a
+  # crate and its version, such as onig_sys-69.9.3, adds its files to that
+  # crate's: notices of what the crate compiles in from other projects, or
+  # the license its repository gives where the crate ships none.
+  class Texts
+    def initialize(crates, extra_folder)
+      @crates = crates
+      @extra_folder = extra_folder
+    end
+
+    def to_h
+      check_extras
+      @crates.flat_map { files_of(it) }.group_by { text_of(it.last) }.transform_values { |files| files.map { "#{it.first}: #{File.basename(it.last)}" } }
+    end
+
+    # Git checks NOTICES.txt out with LF line endings (.gitattributes), so a
+    # text with CR in it would differ from the file that `rake notices` writes.
+    private def text_of(file) = "#{File.read(file).gsub(/\r\n?/, "\n").chomp}\n"
+
+    private def files_of(crate)
+      extras = Dir.glob(File.join(@extra_folder, "#{crate.name}-#{crate.version}", "*"))
+      files = crate.license_files + extras
+      raise Error, "#{crate} has no license file. Add one from its repository to #{@extra_folder}/#{crate.name}-#{crate.version}/." if files.empty?
+
+      files.map { [crate.to_s, it] }
+    end
+
+    private def check_extras
+      folders = @crates.map { "#{it.name}-#{it.version}" }
+      stale = Dir.children(@extra_folder).reject { folders.include?(it) } if File.directory?(@extra_folder)
+      raise Error, "No gem compiles the crate at the version of #{@extra_folder}/#{stale.first}. Read what the version they compile holds, then rename the folder for it or remove it." if stale&.any?
+    end
+  end
+
+  # NOTICES.txt: each gem's crates, with where to get each one's source, then
+  # every license text and notice.
+  class Document
+    INTRODUCTION = <<~TEXT
+      Notices of the crates that the gems of RDoculous's app compile in
+
+      This file is for RDoculous's app, the archive that RDoculous publishes
+      for each platform with each release. The app's notices/ folder holds the
+      notices of Ruby and of what Fledge, which builds the app, compiles into
+      it, and each gem holds its own license files in its folder under
+      lib/ruby/gems/. The gems that this file lists compile crates from
+      crates.io into their extensions when the app is built, and this file
+      holds those crates' license texts and notices.
+
+      Each crate is compiled unchanged from the source that crates.io serves
+      at the URL beside it. That is also where to get the source of the crates
+      under the Mozilla Public License 2.0 (MPL-2.0), as its section 3.2(a)
+      asks.
+    TEXT
+
+    def initialize(crates_of_gems, texts)
+      @crates_of_gems = crates_of_gems
+      @texts = texts
+    end
+
+    def to_s = [INTRODUCTION, *@crates_of_gems.map { |rust_gem, crates| listing(rust_gem, crates) }, "License texts and notices\n", *@texts.to_h.map { texts_section(*it) }].join("\n")
+
+    private def listing(rust_gem, crates) = [rust_gem.heading, *crates.map { "  #{it} (#{it.license}): #{it.url}" }].join("\n") << "\n"
+
+    private def texts_section(text, files) = [*files.map { "---- #{it}" }, "", text].join("\n")
+  end
+
+  # NOTICES.txt as the app's gems and build/notices/ give it.
+  def self.document(extra_folder)
+    crates_of_gems = RustGem.app.to_h { [it, it.crates] }
+    Document.new(crates_of_gems, Texts.new(crates_of_gems.values.flatten.uniq, extra_folder)).to_s
+  end
+
+  # The cargo that mise.toml pins, which reads a gem's workspace as the gem's
+  # build does.
+  module Cargo
+    # Seconds cargo waits on crates.io for each request before it gives up.
+    TIMEOUT = "30"
+
+    def self.metadata(manifest, target)
+      warn "rake notices: cargo reads #{manifest} for #{target}, and downloads from crates.io each crate it hasn't unpacked"
+      command = ["cargo", "metadata", "--format-version", "1", "--locked", "--manifest-path", manifest, "--filter-platform", target]
+      output, status = Open3.capture2({ "CARGO_HTTP_TIMEOUT" => TIMEOUT }, *command)
+      raise Error, "cargo metadata failed for #{manifest}" unless status.success?
+
+      JSON.parse(output)
+    end
+  end
+end
