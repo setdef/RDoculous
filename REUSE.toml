@@ -153,9 +153,13 @@ SPDX-License-Identifier = "MIT"
 # YAML/YAML.sublime-syntax); sethlopezme/InspiredGitHub.tmtheme at
 # 18ddb271179e118cfc2dd83abf88b915b7328a25; braver/Solarized at
 # bcd6234b4f5f96d3fd27db079268b5757053072a; and kkga/spacegray, which holds
-# the base16 themes, at 2703e93f559e212ef3895edd10d861a4383ce93d. Each
-# LICENSE-default-* file in build/notices/syntect-5.3.0/ is one of those
-# repositories' license files, named as REUSE names a license file, and
+# the base16 themes, at 2703e93f559e212ef3895edd10d861a4383ce93d. Each of
+# those themes has "Chris Kempson (http://chriskempson.com)" as its author,
+# and spacegray's README describes them as Base16 color schemes, linked to
+# chriskempson/base16, whose LICENSE.md at
+# 39fb23df970d4d6190d000271dec260250986012 is LICENSE-default-themes-base16.
+# Each other LICENSE-default-* file in build/notices/syntect-5.3.0/ is one of
+# those repositories' license files, named as REUSE names a license file, and
 # each file that ends in -header is the lines of a syntax's header that give
 # its license.
 [[annotations]]
