@@ -27,7 +27,8 @@ module RDoculous
     def self.forms: (String phrase) -> [String, String]
 
     # +name+ without its trailing separators, split into words at each _ and
-    # -, humanized, such as App for app_, and How to for how-to.
+    # -, humanized, such as App for app_, How to for how-to, and Order id for
+    # order_id.
     def self.humanized: (String name) -> String
 
     # +name+ without the separators at its end, such as widgets for

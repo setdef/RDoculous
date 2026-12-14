@@ -18,7 +18,9 @@ module RDoculous
 
     def self.forms(phrase) = [INFLECTOR.singularize(phrase), INFLECTOR.pluralize(phrase)]
 
-    def self.humanized(name) = INFLECTOR.humanize(trimmed(name).tr("-", " "))
+    # Dry::Inflector drops a trailing "_id" as a foreign key's, which would
+    # show order_id as Order, so no underscore reaches it.
+    def self.humanized(name) = INFLECTOR.humanize(trimmed(name).tr("_-", " "))
 
     def self.trimmed(name) = name.end_with?(*SEPARATORS) ? trimmed(name.chop) : name
   end

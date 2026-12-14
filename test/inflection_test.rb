@@ -27,5 +27,7 @@ class InflectionTest < Minitest::Test
 
   def test_keeps_a_last_word_id_after_a_hyphen = assert_equal "Order Id", RDoculous::Inflection.anchor_text("order-id")
 
+  def test_keeps_a_last_word_id_after_an_underscore = assert_equal "Order Id", RDoculous::Inflection.anchor_text("order_id")
+
   def test_gives_a_phrase_s_singular_and_plural_forms = assert_equal ["Command line", "Command lines"], RDoculous::Inflection.forms("Command lines")
 end
