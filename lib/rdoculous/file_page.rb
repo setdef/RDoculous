@@ -6,6 +6,6 @@ module RDoculous
 
     private def main? = options.main_page == file
 
-    private def paged? = FileLink::PAGE.match?(file) || options.listing?(file)
+    private def paged? = Glob.match?(Sources::PAGES, file) || options.listing?(file)
   end
 end

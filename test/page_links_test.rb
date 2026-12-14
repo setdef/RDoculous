@@ -4,33 +4,27 @@ require_relative "test_helper"
 require_relative "support/parts"
 
 class PageLinksTest < Minitest::Test
-  def test_sends_a_link_to_a_ruby_file_in_lib_to_the_page_of_the_class_its_path_names = assert_includes link("../lib/shop/cart.rb"), 'href="../Shop/Cart.html"'
+  def test_leads_a_link_to_a_ruby_file_in_lib_without_a_listing_to_the_file = assert_includes link("../lib/shop/cart.rb#L3-L5"), 'href="../lib/shop/cart.rb#L3-L5"'
 
-  def test_sends_a_link_to_a_signature_in_sig_to_the_page_of_the_class_its_path_names = assert_includes link("../sig/shop/cart.rbs"), 'href="../Shop/Cart.html"'
+  def test_leads_a_link_to_a_signature_in_sig_to_the_file = assert_includes link("../sig/shop/cart.rbs"), 'href="../sig/shop/cart.rbs"'
 
-  def test_sends_a_link_to_a_file_whose_path_names_no_class_to_the_module_of_its_folder = assert_includes link("../lib/shop/version.rb"), 'href="../Shop.html"'
+  def test_leads_a_link_to_a_ruby_file_without_a_listing_to_the_file = assert_includes link("../examples/cart.rb"), 'href="../examples/cart.rb"'
 
-  def test_finds_a_class_whose_name_has_an_acronym = assert_includes link("../lib/shop/html_receipt.rb"), 'href="../Shop/HTMLReceipt.html"'
+  def test_leads_a_link_to_a_ruby_file_without_a_listing_from_a_page_in_another_folder = assert_includes link("../../test/cli/new_test.rb", from: "doc/guides/start_md.html"), 'href="../../test/cli/new_test.rb"'
 
-  def test_passes_over_a_class_with_no_page = assert_includes link("../lib/shop/hidden.rb"), 'href="../Shop.html"'
+  def test_escapes_the_url_of_a_file_for_html = assert_includes link(%(cart"s.rb)), 'href="cart&quot;s.rb"'
 
-  def test_leaves_out_the_fragment_which_names_lines_of_the_file = assert_includes link("../lib/shop/cart.rb#L3-L5"), 'href="../Shop/Cart.html"'
+  def test_keeps_the_query_of_a_link_to_a_file = assert_includes link("../lib/shop/cart.rb?plain=1#L3"), 'href="../lib/shop/cart.rb?plain=1#L3"'
 
-  def test_keeps_the_label = assert_includes link("../lib/shop/cart.rb"), ">the cart</a>"
+  def test_keeps_the_label_of_a_link_to_a_file = assert_includes link("../lib/shop/cart.rb"), ">the cart</a>"
 
-  def test_leads_to_the_page_from_a_page_in_another_folder = assert_includes link("../../lib/shop/cart.rb", from: "doc/guides/start_md.html"), 'href="../../Shop/Cart.html"'
-
-  def test_sends_a_link_to_a_ruby_file_whose_folders_name_no_class_to_its_page = assert_includes link("../lib/tasks/release.rb"), 'href="../lib/tasks/release_rb.html"'
-
-  def test_sends_a_link_to_a_ruby_file_outside_lib_to_its_page = assert_includes link("../examples/cart.rb"), 'href="../examples/cart_rb.html"'
+  def test_notes_a_ruby_file_without_a_listing_to_copy = assert_equal [%w[lib/shop/cart.rb], %w[sig/shop/cart.rbs], %w[examples/cart.rb]], %w[../lib/shop/cart.rb ../sig/shop/cart.rbs ../examples/cart.rb].map { linked_files(it) }
 
   def test_sends_a_link_to_a_file_with_a_listing_to_its_page_with_its_fragment = assert_includes link("../demos/app.js#top", part: Parts.scripts), 'href="../demos/app_js.html#top"'
 
   def test_escapes_the_page_s_url_for_html = assert_includes link(%(other%22.md#a"b)), 'href="other&quot;_md.html#a&quot;b"'
 
   def test_leaves_a_link_to_a_file_of_a_type_no_section_lists_as_it_is = assert_includes link("../demos/app.css", part: Parts.scripts), 'href="../demos/app.css"'
-
-  def test_notes_no_file_to_copy_for_a_link_to_a_signature = assert_empty linked_files("../sig/shop/cart.rbs")
 
   def test_sends_a_link_to_the_main_page_to_the_index = assert_includes main_page_link("doc/guide_md.html", "../README.md"), 'href="../index.html"'
 
@@ -64,11 +58,11 @@ class PageLinksTest < Minitest::Test
     RDoc::Markup::ToHtmlCrossref.new(from_path, page).convert(RDoc::Markdown.parse("[the README](#{url})"))
   end
 
+  # A store whose reference has Shop::Cart, the class whose name the path
+  # lib/shop/cart.rb matches.
   private def shop
     store = RDoc::Store.new(RDoc::Options.new)
-    shop = store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop")
-    %w[Cart HTMLReceipt].each { shop.add_class(RDoc::NormalClass, it) }
-    shop.add_class(RDoc::NormalClass, "Hidden").document_self = false
+    store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop").add_class(RDoc::NormalClass, "Cart")
     store
   end
 end

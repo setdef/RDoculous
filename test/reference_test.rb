@@ -124,12 +124,22 @@ class ReferenceTest < Minitest::Test
     assert_path_exists File.join(folder, "doc/images/cart.png")
   end
 
-  def test_leads_a_link_to_a_source_file_to_the_page_of_its_class = in_folder do |site, folder|
-    write({ "doc/guide.md" => "[the cart](../lib/shop/cart.rb) [its types](../sig/shop/cart.rbs)\n", "lib/shop/cart.rb" => "module Shop\n  # A cart.\n  class Cart\n  end\nend\n", "sig/shop/cart.rbs" => "module Shop\n  class Cart\n  end\nend\n" }, site)
+  CART = "module Shop\n  # A cart.\n  class Cart\n  end\nend\n"
 
-    assert_includes File.read(File.join(folder, "doc/guide_md.html")), %(<a href="../Shop/Cart.html">the cart</a> <a href="../Shop/Cart.html">its types</a>)
+  def test_leads_a_link_to_a_source_file_of_the_reference_to_a_copy_of_the_file_beside_its_class_s_page = in_folder do |site, folder|
+    write({ "doc/guide.md" => "[the cart](../lib/shop/cart.rb) [its types](../sig/shop/cart.rbs)\n", "lib/shop/cart.rb" => CART, "sig/shop/cart.rbs" => "module Shop\n  class Cart\n  end\nend\n" }, site)
+
+    assert_includes File.read(File.join(folder, "doc/guide_md.html")), %(<a href="../lib/shop/cart.rb">the cart</a> <a href="../sig/shop/cart.rbs">its types</a>)
+    assert_equal CART, File.read(File.join(folder, "lib/shop/cart.rb"))
+    assert_path_exists File.join(folder, "sig/shop/cart.rbs")
     assert_path_exists File.join(folder, "Shop/Cart.html")
-    refute_path_exists File.join(folder, "sig/shop/cart.rbs")
+  end
+
+  def test_leads_a_link_in_a_comment_to_a_ruby_file_without_a_listing_to_a_copy_of_it = in_folder do |site, folder|
+    write({ "lib/shop.rb" => "# A shop. Try {the cart}[test/cart_test.rb].\nmodule Shop\nend\n" }, site, others: { "test/cart_test.rb" => "puts 1\n" })
+
+    assert_includes File.read(File.join(folder, "Shop.html")), %(<a href="test/cart_test.rb">the cart</a>)
+    assert_path_exists File.join(folder, "test/cart_test.rb")
   end
 
   CROSSING = {
@@ -147,10 +157,11 @@ class ReferenceTest < Minitest::Test
     assert_empty RDoculous::Pages.new(site, [notes]).broken_links
   end
 
-  def test_leads_a_link_from_an_example_to_a_source_file_to_its_class_s_page_in_the_docs = in_folder do |site, folder|
+  def test_leads_a_link_from_an_example_to_a_source_file_to_a_copy_of_it = in_folder do |site, folder|
     write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
 
-    assert_includes File.read(File.join(folder, "examples/cart/README_md.html")), '<a href="../../Shop/Cart.html">the class</a>'
+    assert_includes File.read(File.join(folder, "examples/cart/README_md.html")), '<a href="../../lib/shop/cart.rb">the class</a>'
+    assert_path_exists File.join(folder, "lib/shop/cart.rb")
   end
 
   def test_links_a_class_s_name_in_an_example_s_comment_to_its_page = in_folder do |site, folder|

@@ -14,7 +14,11 @@ module RDoculous
 
     def target = path.empty? ? page : resolved
 
-    private def path = URI.decode_uri_component(text.partition(/[?#]/).first)
+    def from_root = "#{folder.join(written).cleanpath}#{text.delete_prefix(written)}"
+
+    private def path = URI.decode_uri_component(written)
+
+    private def written = text.partition(/[?#]/).first
 
     private def resolved = folder.join(path).cleanpath.to_s
 

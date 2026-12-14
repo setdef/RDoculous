@@ -7,12 +7,12 @@ module RDoculous
   end
 
   # RDoc sends a link to a Ruby, RDoc, or Markdown file to the page named
-  # after it, though it doesn't write a page of a Ruby file in lib/ and
-  # renders the main page, such as README.md, as index.html, and leaves a
-  # link to a signature in sig/, or to a file that has a listing, such as
-  # demos/app.js, as written. This sends a link to a file of the version
-  # to the page that PlacedStore#linked_page gives, by the rules a link on a
-  # Markdown page follows.
+  # after it, though a run writes no page of a Ruby file without a listing
+  # and renders the main page, such as README.md, as index.html, and leaves
+  # a link to a file that has a listing, such as demos/app.js, as written.
+  # This sends a link to a file of the version to the page that
+  # PlacedStore#linked_page gives, and a link to a file without a page to
+  # the file, by the rules a link on a Markdown page follows.
   module PageLinks : _LinkingFiles
     @from_path: String
     @context: RDoc::CodeObject
@@ -20,16 +20,21 @@ module RDoculous
     # The link for +url+, a URL escaped for HTML as RDoc gives it, with
     # +text+ as its label: to the page of the file +url+ leads to, escaped
     # for HTML, as PlacedStore#linked_page gives it, such as
-    # ../Shop/Cart.html for ../lib/shop/cart.rb#L3, ../index.html#install
-    # for ../README.md#install, or ../demos/app_js.html#top for
-    # ../demos/app.js#top from doc/guide_md.html; RDoc's link when the
-    # file has no page.
+    # ../index.html#install for ../README.md#install, or
+    # ../demos/app_js.html#top for ../demos/app.js#top from
+    # doc/guide_md.html; to the file itself when it has no page, such as
+    # ../lib/shop/cart.rb#L3; and RDoc's link for a URL that leads off the
+    # version.
     def gen_url: (String url, String text) -> String
 
     private
 
-    # The URL, from the page, of the page of the file +url+ leads to, as
-    # PlacedStore#linked_page gives it, if any.
-    def linked_page: (String url) -> String?
+    # The URL, escaped for HTML, that RDoc gets for +link+: the page
+    # PlacedStore#linked_page gives, or else the link in RDoc's link:
+    # notation that FileLink#unpaged gives; nil for a link that leads off
+    # the version, and for a link to a file without a page whose type RDoc
+    # doesn't send to a page, such as demos/app.css, which RDoc writes as
+    # given.
+    def led: (FileLink link) -> String?
   end
 end

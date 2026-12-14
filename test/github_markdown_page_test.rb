@@ -32,7 +32,9 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leads_a_link_from_the_root_from_the_page = assert_includes html("[prices](/data/prices.csv)"), 'href="../data/prices.csv"'
 
-  def test_sends_a_link_to_a_ruby_file_in_lib_to_its_class_s_page = assert_includes html("[the cart](../lib/shop/cart.rb#L3)"), 'href="../Shop/Cart.html"'
+  def test_leads_a_link_to_a_ruby_file_in_lib_without_a_listing_to_the_file = assert_includes html("[the cart](../lib/shop/cart.rb#L3)"), 'href="../lib/shop/cart.rb#L3"'
+
+  def test_notes_a_ruby_file_in_lib_without_a_listing_to_copy = assert_equal %w[lib/shop/cart.rb], noted("[the cart](../lib/shop/cart.rb#L3)")
 
   def test_sends_a_link_to_a_file_with_a_listing_to_its_page = assert_includes file("doc/guide.md", "[the app](../demos/app.js?plain=1#top)", part: Parts.scripts).description, 'href="../demos/app_js.html?plain=1#top"'
 
@@ -46,7 +48,7 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_sends_a_link_to_the_readme_to_its_page_when_another_file_is_the_main_page = assert_includes file("doc/guide.md", "[the README](../README.md)", main_page: nil).description, 'href="../README_md.html"'
 
-  def test_leads_a_link_from_the_root_on_a_page_two_folders_down = assert_includes file("examples/cart/README.md", "[the guide](/doc/guide.md) [the cart](/lib/shop/cart.rb)").description, 'href="../../doc/guide_md.html">the guide</a> <a href="../../Shop/Cart.html"'
+  def test_leads_a_link_from_the_root_on_a_page_two_folders_down = assert_includes file("examples/cart/README.md", "[the guide](/doc/guide.md) [the cart](/lib/shop/cart.rb)").description, 'href="../../doc/guide_md.html">the guide</a> <a href="../../lib/shop/cart.rb"'
 
   def test_notes_the_file_a_page_shows_by_its_path_in_the_version = assert_equal %w[examples/cart/screen.png], file("examples/cart/README.md", "![The cart](screen.png)").tap(&:description).store.linked_files.to_a
 

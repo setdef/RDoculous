@@ -5,7 +5,7 @@ require_relative "test_helper"
 class LinkNotesTest < Minitest::Test
   def test_notes_the_href_a_link_in_markup_has_on_the_page = assert_equal [["doc/guide_md.html", "tour_md.html#start"]], links("[the tour](tour.md#start)")
 
-  def test_notes_the_href_a_link_has_once_rdoc_has_sent_it_to_a_class_page = assert_equal ["../Shop/Cart.html"], links("[the cart](../lib/shop/cart.rb)").map(&:last)
+  def test_notes_the_href_a_link_to_a_source_file_without_a_listing_has_on_the_page = assert_equal ["../lib/shop/cart.rb"], links("[the cart](../lib/shop/cart.rb)").map(&:last)
 
   def test_notes_each_link_of_a_page = assert_equal %w[a.html b.html], links("[a](a.html) and [b](b.html)").map(&:last)
 

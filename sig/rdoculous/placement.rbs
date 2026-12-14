@@ -41,31 +41,28 @@ module RDoculous
   end
 
   # What RDoc's store must have for PlacedStore to extend it.
-  interface _OptionsAndClasses
+  interface _PlacedStoreOptions
     # The settings of the run that made the store.
     def options: () -> RDoc::Options
-
-    # Each class and module RDoc found in the project.
-    def all_classes_and_modules: () -> Array[RDoc::ClassModule]
   end
 
   # The pages that a link to a file of the version leads to, as the store
-  # of a run that Placement placed answers them.
-  module PlacedStore : _OptionsAndClasses
+  # of a run that Placement placed answers them. A link leads to the page
+  # of its file whatever the file's type and folder, lib/ and sig/
+  # included, and never to the page of a class the file defines.
+  module PlacedStore : _PlacedStoreOptions
     # The URL, from the link's page, of the page that +link+ leads to in
-    # place of its file: for a Ruby file in lib/ or an RBS file in sig/, the
-    # page of the store's class or module that documents it, without
-    # the link's query and fragment, such as ../Shop/Cart.html for
-    # ../lib/shop/cart.rb#L3; for any other file, the page FilePage gives it,
-    # with them, such as ../index.html#install for ../README.md#install.
-    # Nil when the file has no page, and when the link leads off
-    # the version or out of its root.
+    # place of its file, the page FilePage gives it, with the link's query
+    # and fragment, such as ../index.html#install for ../README.md#install,
+    # or ../test/cart_test_rb.html#L3 for ../test/cart_test.rb#L3 when the
+    # run gives that file a listing. Nil when the file has no page, as a
+    # Ruby file without a listing has none, and when the link leads off the
+    # version or out of its root.
     def linked_page: (FileLink link) -> String?
 
-    private
-
-    # The path in the version of the page FilePage gives the file +link+
-    # leads to, if any.
-    def page_path: (FileLink link) -> String?
+    # The path in the version of the page FilePage gives +file+, a path in
+    # the version, such as test/cart_test_rb.html; nil when the run gives
+    # it no page.
+    def page_path: (String file) -> String?
   end
 end

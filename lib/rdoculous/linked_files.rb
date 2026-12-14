@@ -4,6 +4,6 @@ module RDoculous
   module LinkedFiles
     def linked_files = @linked_files ||= Set.new
 
-    def note_file(link) = link.file&.then { linked_files << it unless options.listing?(it) }
+    def note_file(link) = link.in_version&.then { linked_files << it unless page_path(it) }
   end
 end

@@ -8,7 +8,7 @@ class FileLinksTest < Minitest::Test
 
   def test_notes_a_file_a_page_links_to = assert_equal %w[doc/data.csv], linked("[the prices](data.csv)\n")
 
-  def test_notes_an_image_inside_a_link = assert_equal %w[examples/chart.png], linked("[![A chart](../examples/chart.png)](app.rb)\n")
+  def test_notes_an_image_inside_a_link = assert_equal %w[examples/chart.png], linked("[![A chart](../examples/chart.png)](tour.md)\n")
 
   def test_notes_a_file_whose_name_rdoc_escapes = assert_equal ["doc/a&b's.png"], linked("[the chart](a&b's.png)\n")
 
@@ -16,7 +16,11 @@ class FileLinksTest < Minitest::Test
 
   def test_notes_each_file_once = assert_equal %w[doc/chart.png], linked("![A chart](chart.png) and ![the same chart](./chart.png)\n")
 
-  def test_leaves_out_a_link_that_rdoc_sends_to_a_page = assert_empty linked("[the app](../examples/app.rb) and [the tour](tour.md)\n")
+  def test_notes_a_ruby_file_or_a_signature_without_a_listing = assert_equal %w[examples/app.rb lib/shop.rb sig/shop.rbs], linked("[the app](../examples/app.rb), [the shop](../lib/shop.rb), and [its types](../sig/shop.rbs)\n").sort
+
+  def test_leaves_out_a_file_with_a_page_of_its_type = assert_empty linked("[the tour](tour.md) and [the FAQ](faq.rdoc)\n")
+
+  def test_notes_a_file_whose_extension_names_a_page_type_in_capitals = assert_equal %w[doc/tour.MD], linked("[the tour](tour.MD)\n")
 
   def test_leaves_out_a_file_with_a_listing = assert_empty linked("[the app](../demos/app.js)\n", part: Parts.scripts)
 

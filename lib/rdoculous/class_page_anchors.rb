@@ -4,6 +4,6 @@ module RDoculous
   class ClassPageAnchors < Data.define(:store)
     def to_h = classes.to_h { [it.path, ClassAnchors.new(it).to_a] }
 
-    private def classes = ClassPages.new(store).displayed
+    private def classes = store.all_classes_and_modules.select(&:display?)
   end
 end

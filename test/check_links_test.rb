@@ -74,10 +74,18 @@ class CheckLinksTest < Minitest::Test
     assert_equal ["rdoculous: trunk/examples/cart/README_md.html links to ./gone_md.html, which leads nowhere"], broken_links
   end
 
-  def test_stops_a_build_at_a_link_to_a_source_file_that_no_section_gives_a_page
+  def test_leads_a_link_to_a_source_file_that_no_section_gives_a_page_to_a_copy_of_it
     @repository.write(TEST_LINK).commit
 
-    assert_equal ["rdoculous: trunk/doc/contributors/e2e_md.html links to ../../test/cli/new_test_rb.html, which leads nowhere"], broken_links
+    assert_equal 0, build.first
+    assert_equal '<p>See <a href="../../test/cli/new_test.rb">the test</a>.</p>', File.read(File.join(output, "trunk", "doc/contributors/e2e_md.html"))[%r{<p>See .*?</p>}]
+    assert_equal "puts 1\n", File.read(File.join(output, "trunk", "test/cli/new_test.rb"))
+  end
+
+  def test_stops_a_build_at_a_link_to_a_source_file_the_version_doesn_t_have
+    @repository.write(TEST_LINK.except("test/cli/new_test.rb")).commit
+
+    assert_equal ["rdoculous: trunk/doc/contributors/e2e_md.html links to ../../test/cli/new_test.rb, which leads nowhere"], broken_links
   end
 
   def test_leads_a_link_to_a_source_file_to_the_page_its_section_gives_it
