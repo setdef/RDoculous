@@ -54,7 +54,7 @@ class SidebarSectionsTest < Minitest::Test
 
   def test_lists_a_section_in_files_mode_as_a_tree_of_its_folders_and_pages_by_their_names = assert_match %r{>Samples</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><details><summary>Apps</summary><ul class="link-list"><li><details><summary><a href="\./samples/app_chat/index\.html">Chat App</a></summary><ul class="link-list"><li><a href="\./samples/app_chat/README_md\.html">README\.md</a></li></ul></details></li><li><details><summary><a href="\./samples/app_paint/index\.html">app_paint</a></summary><ul class="link-list"><li><a href="\./samples/app_paint/README_md\.html">README\.md</a></li></ul></details></li></ul></details></li><li><details><summary><a href="\./samples/hello/index\.html">hello</a></summary><ul class="link-list"><li><a href="\./samples/hello/README_md\.html">README\.md</a></li></ul></details></li></ul>}, sidebar("index.html")
 
-  def test_keeps_the_viewer_s_pages_in_one_section = assert_equal ["Pages", "Docs"], titles("examples/cart/README_md.html")
+  def test_gives_an_example_s_page_the_sections_every_page_has = assert_equal titles("index.html"), titles("examples/cart/README_md.html")
 
   private def titles(path) = sidebar(path).scan(%r{<span class="nav-section-title">([^<]+)</span>}).flatten
 

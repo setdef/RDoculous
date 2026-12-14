@@ -7,8 +7,9 @@ module RDoculous
       # The partials of the run whose store holds classes or modules.
       ALL: Hash[String, Array[String]]
 
-      # ALL for a run whose store holds no classes or modules, such as an
-      # examples viewer's: Aliki's list of them renders as nothing.
+      # ALL for a run whose store holds no classes or modules, such as the
+      # docs of a project without lib/ and sig/: Aliki's list of them
+      # renders as nothing.
       CLASSLESS: Hash[String, Array[String]]
 
       # The partials, by the name of the partial of Aliki's that each

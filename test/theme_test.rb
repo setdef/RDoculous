@@ -59,7 +59,7 @@ class ThemeTest < Minitest::Test
 
   def test_writes_an_index_of_the_examples_that_links_each_folder_s_index = assert_includes read("examples/index.html"), '<li><a href="cart/index.html">cart/</a></li>'
 
-  def test_titles_an_index_by_its_folder_s_path = assert_includes read("examples/cart/index.html"), "<title>examples/cart - Shop v1.2.1 examples</title>"
+  def test_titles_an_index_by_its_folder_s_path = assert_includes read("examples/cart/index.html"), "<title>examples/cart - Shop v1.2.1</title>"
 
   def test_lists_the_pages_of_a_folder_of_examples_on_its_index = assert_includes read("examples/cart/index.html").delete("\n"), '<li><a href="README_md.html">The cart</a></li><li><a href="app_rb.html"><code>app.rb</code></a></li>'
 
@@ -75,18 +75,19 @@ class ThemeTest < Minitest::Test
 
   def test_nests_pages_by_folder = assert_includes read("index.html").delete("\n"), '<li><details><summary><a href="./doc/tour/index.html">Tour</a></summary><ul class="link-list"><li><a href="./doc/tour/plain_md.html">plain</a></li>'
 
-  def test_leads_each_folder_s_link_in_the_sidebar_to_a_page_that_exists = { "doc/tour/start_md.html" => %w[../../doc/index.html ../../doc/tour/index.html], "examples/cart/app_rb.html" => %w[../cart/index.html] }.each do |from, links|
+  def test_leads_each_folder_s_link_in_the_sidebar_to_a_page_that_exists = %w[doc/tour/start_md.html examples/cart/app_rb.html].each do |from|
+    links = %w[../../doc/index.html ../../doc/tour/index.html ../../examples/index.html ../../examples/cart/index.html]
     assert_equal links, read(from).scan(/<summary><a href="([^"]+)">/).flatten
     links.each { assert_path_exists File.expand_path(it, File.dirname(File.join(@site, "v1.2", from))), it }
   end
 
-  def test_leaves_the_examples_out_of_the_docs_pages_and_search
-    refute_includes read("index.html"), "app_rb.html"
+  def test_lists_the_examples_in_the_docs_sidebar_but_not_in_the_search
+    assert_includes read("index.html"), %(<a href="./examples/cart/app_rb.html"><code>app.rb</code></a>)
     refute_path_exists File.join(@site, "v1.2", "examples", "cart", "README.md")
     assert_empty search.select { it["path"].include?("examples") }
   end
 
-  def test_lists_each_example_in_the_docs_examples_section_linked_to_its_readme_in_the_viewer
+  def test_lists_each_example_in_the_docs_examples_section_linked_to_its_readme_s_page
     section = read("doc/tour/start_md.html")[%r{<div id="examples-section".*?</div>}m].to_s.delete("\n")
 
     assert_includes section, '<span class="nav-section-title">Examples</span>'
@@ -94,26 +95,21 @@ class ThemeTest < Minitest::Test
     assert_path_exists File.join(@site, "v1.2", "examples/cart/README_md.html")
   end
 
-  def test_titles_each_page_of_the_viewer_as_the_examples = assert_includes read("examples/cart/README_md.html"), "<title>README - Shop v1.2.1 examples</title>"
+  def test_titles_each_page_of_an_example_as_any_other_page = assert_includes read("examples/cart/README_md.html"), "<title>README - Shop v1.2.1</title>"
 
-  def test_links_each_page_of_the_viewer_back_to_the_docs = { "examples/cart/app_rb.html" => "../../index.html", "examples/index.html" => "../index.html" }.each do |from, href|
-    assert_includes read(from), %(<a href="#{href}">Back to the docs</a>)
-    assert_path_exists File.expand_path(href, File.dirname(File.join(@site, "v1.2", from)))
+  def test_gives_an_example_s_page_the_sidebar_every_page_has = assert_equal sidebar("index.html"), sidebar("examples/cart/app_rb.html").gsub("../../", "./")
+
+  def test_leads_an_example_s_search_to_the_version_s_index_of_the_reference
+    source = read("examples/cart/app_rb.html")[/src="([^"?]+search_data\.js)/, 1]
+
+    assert_equal File.join(@site, "v1.2", "js", "search_data.js"), File.expand_path(source, File.join(@site, "v1.2", "examples", "cart"))
   end
 
-  def test_indexes_the_examples_on_the_viewer_s_main_page_without_a_readme_in_examples = assert_includes read("examples/index.html").delete("\n"), '<h1>examples</h1><ul><li><a href="cart/index.html">cart/</a></li></ul>'
+  def test_writes_no_link_back_to_the_docs = PAGES.each { refute_includes read(it), "docs-section", it }
 
-  def test_heads_the_viewer_s_link_back_as_the_docs = assert_match(
-    %r{<div id="docs-section" class="nav-section">.*?<span class="nav-section-title">Docs</span>}m, read("examples/cart/app_rb.html")
-  )
-
-  def test_leaves_the_empty_classes_and_modules_section_out_of_the_viewer = refute_includes read("examples/cart/app_rb.html"), "classindex-section"
+  def test_indexes_the_examples_folder_as_any_folder_of_pages = assert_includes read("examples/index.html").delete("\n"), '<h1>examples</h1><ul><li><a href="cart/index.html">cart/</a></li></ul>'
 
   def test_lists_the_classes_and_modules_in_the_docs = assert_includes read("doc/guide_md.html"), "classindex-section"
-
-  def test_keeps_the_examples_section_out_of_the_viewer = refute_includes read("examples/cart/app_rb.html"), "examples-section"
-
-  def test_keeps_the_back_link_out_of_the_docs = refute_includes read("doc/guide_md.html"), "docs-section"
 
   def test_leaves_the_main_page_out_of_the_pages = refute_includes read("doc/guide_md.html"), '<li><a href="../index.html">'
 
@@ -129,13 +125,11 @@ class ThemeTest < Minitest::Test
 
   def test_leaves_the_classes_of_an_example_out_of_the_reference = refute_path_exists File.join(@site, "v1.2", "CartApp.html")
 
-  def test_lists_the_examples_by_folder_in_the_viewer_marking_the_one_being_read = assert_includes read("examples/cart/app_rb.html").delete("\n"),
-    '<li><details open><summary><a href="../cart/index.html">Cart</a></summary><ul class="link-list">' \
-      '<li><a href="../cart/README_md.html">The cart</a></li><li><a href="../cart/app_rb.html" aria-current="page"><code>app.rb</code></a></li>'
+  def test_lists_the_examples_by_folder_in_the_docs_sidebar_marking_the_one_being_read = assert_includes read("examples/cart/app_rb.html").delete("\n"),
+    '<li><details open><summary><a href="../../examples/cart/index.html">Cart</a></summary><ul class="link-list">' \
+      '<li><a href="../../examples/cart/README_md.html">The cart</a></li><li><a href="../../examples/cart/app_rb.html" aria-current="page"><code>app.rb</code></a></li>'
 
   def test_finds_only_the_reference_in_the_search = assert_equal [%w[Shop module]], search.map { it.values_at("name", "type") }
-
-  def test_finds_neither_examples_nor_guides_in_the_viewer_s_search = assert_empty search("examples/")
 
   def test_styles_every_page_with_rdoculous_s_stylesheet = PAGES.each { assert_includes read(it), "rdoculous.css", it }
 
@@ -160,10 +154,7 @@ class ThemeTest < Minitest::Test
     assert_equal squeeze(File.read(MIT)[/Permission is hereby.*/m]), squeeze(read("aliki-license.txt")[/Permission is hereby.*/m])
   end
 
-  def test_writes_the_license_notice_into_the_examples_viewer_too_since_it_has_aliki_s_files_of_its_own
-    assert_path_exists File.join(@site, "v1.2", "examples", "css", "rdoc.css")
-    assert_equal read("aliki-license.txt"), read("examples/aliki-license.txt")
-  end
+  def test_writes_aliki_s_files_once_for_the_version_examples_and_all = refute_path_exists File.join(@site, "v1.2", "examples", "css")
 
   def test_says_in_the_notice_what_rdoc_says_of_aliki_s_license
     sentence = "Aliki was written by Stan Lo and is included under the MIT license"
@@ -195,7 +186,11 @@ class ThemeTest < Minitest::Test
 
   private def squeeze(text) = text.gsub(/\s+/, " ")
 
-  private def search(folder = "") = JSON.parse(read("#{folder}js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
+  # The sidebar of the page at +path+, with no folder open and no page marked
+  # as the one being read.
+  private def sidebar(path) = read(path)[%r{<nav id="sidebar-navigation".*?</nav>}m].sub(' aria-current="page"', "").gsub("<details open>", "<details>")
+
+  private def search = JSON.parse(read("js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
 end
 
 class ThemeOfOneVersionTest < Minitest::Test

@@ -41,11 +41,11 @@ class HiddenPagesTest < Minitest::Test
 
   def test_still_builds_the_index_of_a_folder_a_pattern_covers = assert_includes read("docs/archived/index.html"), ">Archived notes</a>"
 
-  def test_leaves_an_example_whose_readme_a_pattern_covers_out_of_the_examples_section = assert_equal ["The cart"], sidebar("index.html").scan(%r{examples/[^"]+">([^<]+)</a>}).flatten
+  def test_leaves_an_example_whose_readme_a_pattern_covers_out_of_the_examples_section = assert_equal ["The cart"], sidebar("index.html")[%r{<div id="examples-section".*?</div>}m].scan(%r{examples/[^"]+">([^<]+)</a>}).flatten
 
-  def test_leaves_a_page_a_pattern_covers_out_of_the_viewer_s_sidebar = refute_includes sidebar("examples/cart/app_rb.html"), "Verify the cart"
+  def test_leaves_an_example_a_pattern_covers_out_of_the_sidebar_of_an_example_s_page = refute_includes sidebar("examples/cart/app_rb.html"), "Verify the cart"
 
-  def test_still_builds_the_viewer_s_page_of_an_example_a_pattern_covers = assert_path_exists File.join(@site, "v1.2", "examples/verify_cart/README_md.html")
+  def test_still_builds_the_page_of_an_example_a_pattern_covers = assert_path_exists File.join(@site, "v1.2", "examples/verify_cart/README_md.html")
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))
 

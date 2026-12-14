@@ -66,7 +66,7 @@ class ListingTest < Minitest::Test
     assert_equal "examples/cart/app.rb:2 Multiline directive :call-seq: should end with a blank line.\n", warning.message
   end
 
-  private def parser(source = SOURCE, name: "cart/app.rb", part: Parts.viewer)
+  private def parser(source = SOURCE, name: "cart/app.rb", part: Parts.placed)
     options = RDoc::Options.new.tap { it.place(part) }
     top_level = RDoc::Store.new(options).add_file("/run/#{name}", relative_name: name)
     RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))

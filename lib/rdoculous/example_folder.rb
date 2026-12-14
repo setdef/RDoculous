@@ -2,11 +2,11 @@
 
 module RDoculous
   class ExampleFolder < Data.define(:path, :heading)
-    README = "examples/*/**/README.md"
+    README = "#{Examples::FOLDER}/*/**/README.md".freeze
 
     def self.all(files) = files.filter_map { |file, text| of(file, text) }
 
-    def self.of(file, text) = (new(path: File.dirname(file).delete_prefix("#{ExampleViewer::FOLDER}/"), heading: heading(text)) if Glob.match?(README, file))
+    def self.of(file, text) = (new(path: File.dirname(file).delete_prefix("#{Examples::FOLDER}/"), heading: heading(text)) if Glob.match?(README, file))
 
     def self.heading(text) = GitHubMarkdown::Choice::MARKDOWN.shared(text).title&.then { Page.plain(it) }
 
@@ -14,6 +14,6 @@ module RDoculous
 
     def group = File.dirname(path)
 
-    def page = RDoc::TopLevel.new("#{path}/README.md").http_url
+    def page = RDoc::TopLevel.new("#{Examples::FOLDER}/#{path}/README.md").http_url
   end
 end

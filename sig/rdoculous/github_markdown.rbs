@@ -40,9 +40,9 @@ module RDoculous
     def document: (String text) -> Document
 
     # The document that +text+ parses to, which every caller that gives the
-    # same text gets, until #forget. Only what two runs of one version both
-    # read is worth sharing: the README of an example, whose title the docs'
-    # Examples section reads and whose page the viewer renders.
+    # same text gets, until #forget. Only what a version's build reads twice
+    # is worth sharing: the README of an example, whose title the docs'
+    # Examples section reads and whose page the docs' run renders.
     def shared: (String text) -> Document
 
     # Lets go of every shared document, as a version's build ends.

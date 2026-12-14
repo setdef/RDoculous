@@ -35,8 +35,7 @@ module RDoculous
   # finds only the run's classes, modules, constants, and methods.
   # It renders two kinds of page that RDoc doesn't: the main
   # page again at the path of its file's page, and an index page of each
-  # folder of pages. A theme renders one part of a version: its docs, or its
-  # examples' viewer.
+  # folder of pages. A theme renders one part of a version: its docs.
   class Theme < RDoc::Generator::Aliki
     # The folder of RDoculous' partials and style sheet.
     FOLDER: String
@@ -70,8 +69,7 @@ module RDoculous
     def switcher: () -> Switcher
 
     # What the sidebar shows after the list of pages: the docs' Examples
-    # section, if the version has examples, or the viewer's link back to the
-    # docs.
+    # section, if the version has examples.
     def navigation: () -> _Navigation?
 
     # The path to the root of the version's docs from a page whose path to

@@ -68,7 +68,7 @@ class CheckLinksTest < Minitest::Test
     assert_equal %w[README_md index].map { "rdoculous: trunk/#{it}.html links to ./gone.html, which leads nowhere" }, broken_links
   end
 
-  def test_finds_a_link_in_a_page_of_the_examples_viewer
+  def test_finds_a_link_in_the_page_of_an_example
     @repository.write("README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\n[gone](gone.md)\n", "examples/cart/app.rb" => "puts 1\n").commit
 
     assert_equal ["rdoculous: trunk/examples/cart/README_md.html links to ./gone_md.html, which leads nowhere"], broken_links

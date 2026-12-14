@@ -1,12 +1,12 @@
 module RDoculous
-  # The docs of a version: its guides, its reference, and its README, at the
-  # root of the version's docs, without its examples, which have a viewer of
-  # their own. Their sidebar lists the examples in a section of its own.
+  # The docs of a version: its guides, its examples, its reference, and its
+  # README, at the root of the version's docs. Their sidebar lists the
+  # examples in a section of its own too.
   class Docs < Data
     include Part
 
-    # The docs of +version+, built from +files+, the version's, but its
-    # examples, with a section that lists the examples as +look+ says, but
+    # The docs of +version+, built from +files+, the version's, with a
+    # section that lists the examples as +look+ says, but
     # those whose README.md its sidebar hides, if it lists any, and the
     # pages in the sections of +look+'s sidebar.
     def self.of: (_Version version, Hash[String, String] files, Theme::Look look) -> Docs
@@ -47,5 +47,10 @@ module RDoculous
 
     # An empty array: without a README, the docs keep Aliki's main page.
     def root_index: (Folder _pages) -> Array[FolderIndex]
+
+    # Whether the file at +path+ in the version gets a page that shows its
+    # source: a file whose type the section that holds it lists, and an
+    # example's Ruby file, whatever its section lists.
+    def listing?: (String path) -> bool
   end
 end

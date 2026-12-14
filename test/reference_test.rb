@@ -165,20 +165,26 @@ class ReferenceTest < Minitest::Test
     assert_includes File.read(File.join(folder, "examples/cart/README_md.html")), '<a href="../../Shop/Cart.html">the class</a>'
   end
 
+  def test_links_a_class_s_name_in_an_example_s_comment_to_its_page = in_folder do |site, folder|
+    write({ "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n", "examples/cart/app.rb" => "# Prints the cart of Shop.\nputs 1\n" }, site)
+
+    assert_includes File.read(File.join(folder, "examples/cart/app_rb.html")), '<a href="../../Shop.html"><code>Shop</code></a>'
+  end
+
   def test_publishes_the_files_an_example_shows_at_their_paths_in_the_version = in_folder do |site, folder|
     write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
 
     assert_equal %w[cart icon], %w[doc/images/cart.png examples/cart/icon.png].map { File.read(File.join(folder, it)) }
   end
 
-  def test_makes_the_readme_in_examples_the_viewer_s_main_page = in_folder do |site, folder|
+  def test_gives_the_readme_in_examples_a_page_and_lists_it_on_the_folder_s_index = in_folder do |site, folder|
     write(CROSSING, site)
 
-    assert_includes File.read(File.join(folder, "examples/index.html")), "Start with"
+    assert_includes File.read(File.join(folder, "examples/index.html")), '<li><a href="README_md.html">Examples</a></li>'
     assert_includes File.read(File.join(folder, "examples/README_md.html")), "Start with"
   end
 
-  def test_writes_no_viewer_and_no_examples_section_for_a_version_without_examples = in_folder do |site, folder|
+  def test_writes_no_examples_and_no_examples_section_for_a_version_without_examples = in_folder do |site, folder|
     write({ "README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n" }, site)
 
     refute_path_exists File.join(folder, "examples")
@@ -201,10 +207,10 @@ class ReferenceTest < Minitest::Test
     assert_includes docs.anchors.fetch("v1.2/doc/guide_md.html"), "user-content-start"
   end
 
-  def test_notes_the_pages_of_the_viewer_under_the_examples_folder_of_the_version = in_folder do |site, _folder|
-    _docs, viewer = write({ "README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\nSee [the shop](../../README.md).\n" }, site)
+  def test_notes_the_links_of_an_example_s_page_with_the_docs = in_folder do |site, _folder|
+    notes = write({ "README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\nSee [the shop](../../README.md).\n" }, site)
 
-    assert_includes viewer.links.map { [it.page, it.href] }, ["v1.2/examples/cart/README_md.html", "../../README_md.html"]
+    assert_includes notes.flat_map(&:links).map { [it.page, it.href] }, ["v1.2/examples/cart/README_md.html", "../../index.html"]
   end
 
   # The ids that Aliki's header, sidebar, icons, and table of contents give a page.

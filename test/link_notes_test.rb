@@ -12,7 +12,7 @@ class LinkNotesTest < Minitest::Test
 
   def test_notes_no_link_for_an_image = assert_empty links("![A chart](chart.png)")
 
-  def test_notes_the_page_in_the_version_of_a_run_in_a_folder_of_it = assert_equal [["examples/cart/app_rb.html", "../b.html"]], links("[b](../b.html)", from: "cart/app_rb.html", part: Parts.viewer)
+  def test_notes_the_page_in_the_version_of_a_run_in_a_folder_of_it = assert_equal [["examples/cart/app_rb.html", "../b.html"]], links("[b](../b.html)", from: "cart/app_rb.html", part: Parts.placed)
 
   def test_notes_the_links_and_anchors_of_raw_html
     notes = notes_of(RDoc::Markup::Document.new(RDoc::Markup::Raw.new(%(<a href="a.html" id="start">A</a>), %(<a name="old"></a>))))
@@ -38,7 +38,7 @@ class LinkNotesTest < Minitest::Test
 
   def test_notes_the_id_of_each_heading_with_the_ids_rdoc_gives_a_repeated_one = assert_equal Set["intro", "label-Intro", "intro-1", "label-Intro-1", "usage", "label-Usage"], notes_of(RDoc::Markup.parse("= Intro\n\n= Intro\n\n== Usage\n")).anchors["doc/guide_md.html"]
 
-  def test_notes_the_ids_of_a_heading_on_the_page_in_the_version = assert_equal ["examples/cart/app_rb.html"], notes_of(RDoc::Markup.parse("= Intro\n"), from: "cart/app_rb.html", part: Parts.viewer).anchors.keys
+  def test_notes_the_ids_of_a_heading_on_the_page_in_the_version = assert_equal ["examples/cart/app_rb.html"], notes_of(RDoc::Markup.parse("= Intro\n"), from: "cart/app_rb.html", part: Parts.placed).anchors.keys
 
   private def links(text, from: "doc/guide_md.html", part: nil) = notes_of(RDoc::Markdown.parse(text), from:, part:).links.map { [it.page, it.href] }
 

@@ -9,7 +9,14 @@ module Parts
     def main_page = RDoculous::MainPage::DEFAULT
   end
 
-  def self.viewer(class_pages: nil) = RDoculous::ExampleViewer.of(Version.new, {}, class_pages)
+  # A part whose run writes into the examples folder of the version's docs,
+  # and gives each Ruby example a listing.
+  Placed = Data.define(:class_pages) do
+    def folders = ["examples"]
+    def listing?(path) = RDoculous::Examples.source?(path)
+  end
+
+  def self.placed(class_pages: nil) = Placed.new(class_pages:)
 
   def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, navigation: nil, sections:)
 

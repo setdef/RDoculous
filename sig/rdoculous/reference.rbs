@@ -13,35 +13,18 @@ module RDoculous
     # can't parse and so leaves out.
     def initialize: (look: Theme::Look, version: _Version, ?err: IO) -> void
 
-    # Writes the docs into the version's folder in +site+, and the viewer of
-    # its examples into the examples folder there, with the project's name
-    # and the version's label on each page, and RDoculous' theme, and the
-    # version's files that the pages show or link to, at their paths. No
-    # page's parsed Markdown outlives the call. Returns what the pages of
-    # each run say about links, for the link check.
+    # Writes the docs, examples and all, into the version's folder in
+    # +site+, with the project's name and the version's label on each page,
+    # and RDoculous' theme, and the version's files that the pages show or
+    # link to, at their paths. No page's parsed Markdown outlives the call.
+    # Returns what the pages say about links, for the link check, as an
+    # array of it.
     def write: (String site) -> Array[LedNotes]
 
     private
 
-    # The store of each run that writes the version's docs into +folder+,
-    # the version's folder in the site: the docs', then the viewer's, if the
-    # version has examples.
-    def stores: (Pathname folder) -> Array[RDoc::Store]
-
-    # The docs of the version, built from +files+, with the Examples section
-    # that the look says.
-    def docs: (Hash[String, String] files) -> Docs
-
-    # The viewer of the examples among +files+, with links to the class
-    # pages of +docs+, the docs' store.
-    def viewer: (Hash[String, String] files, RDoc::Store docs) -> ExampleViewer
-
-    # +viewer+ rendered into +folder+, the version's folder in the site, as
-    # an array of its store, or an empty array when the version has no
-    # example.
-    def examples: (ExampleViewer viewer, Pathname folder) -> Array[RDoc::Store]
-
-
-
+    # The docs of the version, built from its files, with the Examples
+    # section that the look says.
+    def docs: () -> Docs
   end
 end

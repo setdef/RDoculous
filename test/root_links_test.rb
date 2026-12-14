@@ -41,7 +41,7 @@ class RootLinksTest < Minitest::Test
   def test_leaves_a_link_to_another_host_to_the_server = assert_includes render("doc/guide_md.html", "[the web](//example.com/a)"), 'href="//example.com/a"'
 
   def test_leads_a_link_from_the_root_of_the_version_on_a_page_of_a_run_in_a_folder_of_it = assert_includes(
-    render("cart/app_rb.html", "![A chart](/doc/images/chart.png)", file: "cart/app.rb", part: Parts.viewer), 'src="../../doc/images/chart.png"'
+    render("cart/app_rb.html", "![A chart](/doc/images/chart.png)", file: "cart/app.rb", part: Parts.placed), 'src="../../doc/images/chart.png"'
   )
 
   def test_leaves_a_link_relative_to_its_page_as_it_was = assert_includes render("doc/guide_md.html", "[the data](data.csv)"), 'href="data.csv"'

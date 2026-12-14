@@ -43,7 +43,7 @@ class ExamplesSectionTest < Minitest::Test
     section("examples/apps/z/README.md" => "# Alpha App\n", "examples/apps/a/README.md" => "# Gamma\n", "examples/apps/m/README.md" => "# beta\n").groups.map { it.listed(RDoculous::TitleTrim).map(&:title) }
   )
 
-  def test_links_each_example_to_its_readme_s_page_in_the_viewer = assert_equal(
+  def test_links_each_example_to_its_readme_s_page = assert_equal(
     ["./examples/apps/v1_0/README_md.html"],
     section(readmes("apps/v1.0")).groups.flat_map { it.listed(RDoculous::TitleTrim).map { it.href(Pathname(".")) } }
   )

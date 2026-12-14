@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** The site's search finds only the reference, the classes, modules, constants, and methods of `lib/` and `sig/`, as the search of a site that RDoc builds alone does. It no longer finds a guide by its title or an example by its path, and the examples viewer's search finds nothing; the sidebar lists those pages. `searchable=#true` on a `hide` setting has no effect.
+- **Breaking:** The site's search finds only the reference, the classes, modules, constants, and methods of `lib/` and `sig/`, as the search of a site that RDoc builds alone does. It no longer finds a guide by its title or an example by its path; the sidebar lists those pages. `searchable=#true` on a `hide` setting has no effect.
+- A project's examples are pages of their version like any other, each at the path it had, such as `examples/cart/app_rb.html`, with the sidebar and the search that every page of the version has, in place of a separate viewer with a sidebar, a search, and a "Back to the docs" link of its own. The sidebar lists the examples' pages by folder, as it lists the guides, and the Examples section still lists each example by its README's first heading. A class's name in an example's comment links to the class's page. `examples/index.html` is the index of the `examples/` folder, as for any folder of pages, and the page of `examples/README.md` stays at `examples/README_md.html`.
 
 ### Fixed
 

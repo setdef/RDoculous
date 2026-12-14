@@ -1,6 +1,6 @@
 module RDoculous
   # The section of the docs' sidebar that lists a version's examples, under
-  # their groups, each linked to the page of its README in the viewer.
+  # their groups, each linked to the page of its README.
   class ExamplesSection < Data
     # The template of the section's list.
     TEMPLATE: ERB

@@ -2,13 +2,15 @@
 
 module RDoculous
   module Examples
-    PATTERN = "examples/**/*.{rb,md}"
+    FOLDER = "examples"
 
-    SIGNATURES = "sig/examples/**/*.rbs"
+    PATTERN = "#{FOLDER}/**/*.{rb,md}".freeze
 
-    def self.include?(path) = Glob.match?(PATTERN, path)
+    SOURCES = "#{FOLDER}/**/*.rb".freeze
 
-    def self.outside(files) = files.slice(*files.keys.reject { include?(it) })
+    SIGNATURES = "sig/#{FOLDER}/**/*.rbs".freeze
+
+    def self.source?(path) = Glob.match?(SOURCES, path)
 
     def self.signature?(path) = Glob.match?(SIGNATURES, path)
   end

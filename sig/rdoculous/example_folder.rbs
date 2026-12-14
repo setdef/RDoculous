@@ -16,8 +16,8 @@ module RDoculous
 
     # The text of the first heading of +text+, a README in Markdown, as the
     # README's page has it in GitHub's Markdown, or nil when it has no
-    # heading. The README's document is shared with the viewer's run, until
-    # the version's build ends.
+    # heading. The README's document is shared with the run that renders the
+    # README's page, until the version's build ends.
     def self.heading: (String text) -> String?
 
     # The example's path from examples/, such as apps/todo.
@@ -39,7 +39,8 @@ module RDoculous
     # when examples/ does.
     def group: () -> String
 
-    # The path of the README's page from the viewer's root.
+    # The path of the README's page in the version's docs, such as
+    # examples/apps/todo/README_md.html.
     def page: () -> String
   end
 end

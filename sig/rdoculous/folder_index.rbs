@@ -22,8 +22,7 @@ module RDoculous
     attr_reader folder: Folder
 
     # The folders, outermost first, of the version that the root of the
-    # folder's tree is, such as ["examples"] for the viewer: empty for the
-    # docs.
+    # folder's tree is: empty for the docs, whose tree is the version's.
     attr_reader base: Array[String]
 
     # The index of +folder+, in a tree whose root is the folder of the
