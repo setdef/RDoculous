@@ -12,13 +12,13 @@ class LibrariesTest < Minitest::Test
     RDoculous::Libraries.new.write(@site)
 
     refute_empty files
-    files.each { assert FileUtils.compare_file(File.join(RDoculous::Libraries::FOLDER, it), File.join(@site, "libraries", it)), it }
+    files.each { assert FileUtils.compare_file(File.join(RDoculous::Libraries::SOURCE, it), File.join(@site, "libraries", it)), it }
   end
 
   def test_names_the_folder_libraries_whatever_the_folder_it_copies_is_named
     Dir.mktmpdir("rdoculous-scripts-test-") do |scripts|
       File.write(File.join(scripts, "one.js"), "1")
-      RDoculous::Libraries.new(folder: scripts).write(@site)
+      RDoculous::Libraries.new(source: scripts).write(@site)
     end
 
     assert_equal ["libraries"], Dir.children(@site)
@@ -31,7 +31,7 @@ class LibrariesTest < Minitest::Test
 
   def test_leaves_out_the_elk_layout_of_mermaid_whose_license_is_not_permissive = assert_empty files.grep(/elk/i)
 
-  def test_leaves_out_mathjax_s_new_computer_modern_font_whose_licenses_are_not_permissive = assert_empty(files.select { File.read(File.join(RDoculous::Libraries::FOLDER, it)).include?("MathJaxNewcm") })
+  def test_leaves_out_mathjax_s_new_computer_modern_font_whose_licenses_are_not_permissive = assert_empty(files.select { File.read(File.join(RDoculous::Libraries::SOURCE, it)).include?("MathJaxNewcm") })
 
-  private def files = Dir.glob("**/*", base: RDoculous::Libraries::FOLDER).select { File.file?(File.join(RDoculous::Libraries::FOLDER, it)) }
+  private def files = Dir.glob("**/*", base: RDoculous::Libraries::SOURCE).select { File.file?(File.join(RDoculous::Libraries::SOURCE, it)) }
 end

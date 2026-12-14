@@ -8,16 +8,16 @@ module RDoculous
     NAME: String
 
     # The folder of the libraries in RDoculous.
-    FOLDER: String
+    SOURCE: String
 
     # The folder that holds the libraries.
-    attr_reader folder: String
+    attr_reader source: String
 
-    # The libraries in +folder+, by default those that RDoculous has.
-    def self.new: (?folder: String) -> instance
+    # The libraries in +source+, by default those that RDoculous has.
+    def self.new: (?source: String) -> instance
 
-    # The libraries in +folder+, by default those that RDoculous has.
-    def initialize: (?folder: String) -> void
+    # The libraries in +source+, by default those that RDoculous has.
+    def initialize: (?source: String) -> void
 
     # Copies the libraries into the folder +site+, as its libraries folder.
     def write: (String site) -> void
