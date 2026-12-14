@@ -8,10 +8,10 @@ task :notices do
   File.write(Notices::FILE, Notices.document("build/notices"))
 end
 
-# The app holds the source of each crate that LICENSE-crates.txt lists under
+# The app contains the source of each crate that LICENSE-crates.txt lists under
 # MPL-2.0, so this task runs before each build of the app, and fledge build
 # fails without the folder it writes.
-desc "Download into build/sources/ the source of each crate that LICENSE-crates.txt says the app holds"
+desc "Download into build/sources/ the source of each crate that LICENSE-crates.txt says the app contains"
 task :sources do
   require_relative "notices/notices"
   Notices::Source.in(File.read(Notices::FILE)).each { it.write(".", Notices::Download) }

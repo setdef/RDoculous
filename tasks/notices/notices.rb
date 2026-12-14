@@ -96,7 +96,7 @@ module Notices
   # SOURCES, since `rake sources` writes where the line says.
   SOURCE_LINE = %r{\A  (#{SOURCES}/[\w.-]+\.crate), from (https://static\.crates\.io/\S+), SHA-256 (\h{64})\z}
 
-  # The source of a crate that the app holds in build/sources/, as crates.io
+  # The source of a crate that the app contains in build/sources/, as crates.io
   # serves it, with the SHA-256 that the crate's gem locks. LICENSE-crates.txt
   # lists each one on a line of its own, which `rake sources` reads back.
   Source = Data.define(:file, :url, :sha256) do
@@ -204,9 +204,9 @@ module Notices
     TEXT
 
     SOURCES_INTRODUCTION = <<~TEXT
-      The app holds the source of each crate under the Mozilla Public License
-      2.0 (MPL-2.0), the file that crates.io serves, at the path below in the
-      app's app/ folder. Each file has the SHA-256 beside it.
+      The app contains the source of each crate under the Mozilla Public
+      License 2.0 (MPL-2.0), the file that crates.io serves, at the path
+      below in the app's app/ folder. Each file has the SHA-256 beside it.
     TEXT
 
     def initialize(crates_of_gems, texts, sources)
