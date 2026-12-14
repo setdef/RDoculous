@@ -10,7 +10,7 @@ module RDoculous
       @around = around
     end
 
-    def section = path&.then { Section.new(title:, pattern: PathPattern.new(text: it), naming:, groups:, file_types:) } || CatchAllSection.new(title:, naming:, groups:, file_types:)
+    def section = pattern&.then { Section.new(title:, pattern: it, naming:, groups:, file_types:) } || CatchAllSection.new(title:, naming:, groups:, file_types:)
 
     private def naming = Naming.of(mode, @calls)
 
@@ -18,10 +18,12 @@ module RDoculous
 
     private def title = @setting.strings.first
 
-    private def path = @setting.property("path")
+    private def pattern = @setting.property("path")&.then { @around.pattern(it) }
 
     private def file_types = FileTypes.of(@setting.property("with-files"))
 
-    private def groups = Holders.new(all: SectionSetting.sections(@setting.children.fetch("group", []), @calls, Around.new(mode:)))
+    private def groups = Holders.new(all: SectionSetting.sections(@setting.children.fetch("group", []), @calls, around_groups))
+
+    private def around_groups = Around.new(mode:, folders: pattern&.folders || [])
   end
 end

@@ -25,8 +25,8 @@ class SidebarSectionsTest < Minitest::Test
   SECTIONS = RDoculous::Sections.new(all: [
     RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "docs/contributors/**")),
     RDoculous::Section.new(title: "Ready Reference", pattern: RDoculous::PathPattern.new(text: "docs/{how-to,reference}/**"), naming: RDoculous::Naming::Pages.new(calls: RDoculous::Calls.of(RDoculous::Setting.by_name(Ferro::Kdl::KdlDocument.parse(%(call "docs/reference" "Detailed Info"\ncall (regex)#"^The "# ""\n))).fetch("call")))),
-    RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section path="demos/**" {\n  group "Applications" path="demos/app_*" {\n    call "demos/app_todo" "To-do List"\n  }\n}\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
-    RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section "Samples" path="samples/**" mode="files" {\n  group "Apps" path="samples/app_*"\n  call "samples/app_chat" "Chat App"\n}\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
+    RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section path="demos/**" {\n  group "Applications" path="app_*" {\n    call "demos/app_todo" "To-do List"\n  }\n}\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
+    RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section "Samples" path="samples/**" mode="files" {\n  group "Apps" path="app_*"\n  call "samples/app_chat" "Chat App"\n}\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
   ])
 
   # Each test builds the docs, so a change to the code that renders them

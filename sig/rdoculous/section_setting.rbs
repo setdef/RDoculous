@@ -32,8 +32,9 @@ module RDoculous
     # The node's first argument, its title, if it has one.
     def title: () -> String?
 
-    # The node's path property, if it has one.
-    def path: () -> String?
+    # The pattern of the node's path property, if it has one, as a path
+    # from the folder of the section around it.
+    def pattern: () -> PathPattern?
 
     # The types of its with-files property, or none when it doesn't have
     # one.
@@ -43,7 +44,12 @@ module RDoculous
     def mode: () -> String?
 
     # The groups inside the node, each with the calls and the mode of the
-    # section.
+    # section, and its pattern read from the section's folder.
     def groups: () -> Holders
+
+    # What the node gives the groups inside it: its mode, and its folder,
+    # the whole folder names in its pattern before the first wildcard, or
+    # the repository's root when it has no pattern.
+    def around_groups: () -> Around
   end
 end
