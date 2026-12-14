@@ -4,10 +4,10 @@
 
 [tools]
 # The Ruby that Fledge's ruby pin lists (runtime/sources.yml in setdef/Fledge)
-# at the commit in build/Gemfile. Fledge builds its Windows runtimes from it,
-# and its macOS and Linux runtimes contain Outfit's build of Ruby's master in
-# its place, so the apps for those systems ship another Ruby 4.1 than the gate
-# runs on (docs/contributors/building-the-app.md). On Windows, mise's ruby
+# at the commit in build/Gemfile. Fledge's runtimes for macOS, glibc Linux, and
+# Windows contain Outfit's build of Ruby's master in its place, so every app
+# ships another Ruby 4.1 than the gate runs on
+# (docs/contributors/building-the-app.md). On Windows, mise's ruby
 # installs only RubyInstaller's builds, which have no preview, so on Windows
 # mise installs this Ruby from http:ruby, below.
 ruby = { version = "4.1.0-preview2", os = ["unix"] }
