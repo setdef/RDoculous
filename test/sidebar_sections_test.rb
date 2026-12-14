@@ -44,7 +44,7 @@ class SidebarSectionsTest < Minitest::Test
 
   def test_lists_a_section_s_pages_without_the_folders_that_hold_them_all = assert_match %r{>Contributors</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><a href="\./docs/contributors/roles_md\.html">Roles</a></li></ul>}, sidebar("index.html")
 
-  def test_links_a_folder_in_a_section_to_its_index = assert_includes sidebar("docs/how-to/release_md.html"), '<a href="../../docs/how-to/index.html">How-to</a>'
+  def test_links_a_folder_in_a_section_to_its_index = assert_includes sidebar("docs/how-to/release_md.html"), '<a href="../../docs/how-to/index.html">How To</a>'
 
   def test_gives_a_folder_in_a_section_the_anchor_text_a_call_gives = assert_includes sidebar("index.html"), '<a href="./docs/reference/index.html">Detailed Info</a>'
 

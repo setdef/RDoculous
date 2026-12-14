@@ -10,25 +10,24 @@ module RDoculous
     INFLECTOR: Dry::Inflector
 
     # The title of a group named +name+ that holds +count+ examples: the name
-    # without its trailing separators, humanized, and pluralized when +count+
-    # is over 1, such as Apps for app_ and 7.
+    # humanized, and pluralized when +count+ is over 1, such as Apps for app_
+    # and 7, and Big apps for big-app_ and 2.
     def self.title: (String name, Integer count) -> String
 
     # The first letter of each word, a letter after a space or at the start.
     WORD_START: Regexp
 
     # The anchor text of a folder named +name+ in the sidebar: the name
-    # without its trailing separators, humanized, with the first letter of
-    # each word capitalized, such as For Contributors for for_contributors,
-    # and How-to for how-to.
+    # humanized, with the first letter of each word capitalized, such as For
+    # Contributors for for_contributors, and How To for how-to.
     def self.anchor_text: (String name) -> String
 
     # The singular and the plural of +phrase+, in that order, such as
     # Command line and Command lines.
     def self.forms: (String phrase) -> [String, String]
 
-    # +name+ without its trailing separators, humanized, such as App for
-    # app_.
+    # +name+ without its trailing separators, split into words at each _ and
+    # -, humanized, such as App for app_, and How to for how-to.
     def self.humanized: (String name) -> String
 
     # +name+ without the separators at its end, such as widgets for

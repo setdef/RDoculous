@@ -18,7 +18,7 @@ module RDoculous
 
     def self.forms(phrase) = [INFLECTOR.singularize(phrase), INFLECTOR.pluralize(phrase)]
 
-    def self.humanized(name) = INFLECTOR.humanize(trimmed(name))
+    def self.humanized(name) = INFLECTOR.humanize(trimmed(name).tr("-", " "))
 
     def self.trimmed(name) = name.end_with?(*SEPARATORS) ? trimmed(name.chop) : name
   end

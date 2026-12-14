@@ -7,7 +7,7 @@ class CallsTest < Minitest::Test
   WIDGET = RDoculous::Page.new(path: "examples/bar/README_md.html", title: "BarChart Widget", file: "examples/bar/README.md")
   FORMATTED = RDoculous::Page.new(path: "docs/api_rdoc.html", title: "The <code>Cart</code> &amp; you", file: "docs/api.rdoc")
 
-  def test_humanizes_a_folder_s_name_without_calls = assert_equal "How-to", RDoculous::Calls::NONE.folder(%w[docs how-to])
+  def test_humanizes_a_folder_s_name_without_calls = assert_equal "How To", RDoculous::Calls::NONE.folder(%w[docs how-to])
 
   def test_gives_a_page_its_title_without_calls = assert_equal "How-to guides", GUIDE.anchor_text(RDoculous::Calls::NONE)
 
@@ -21,7 +21,7 @@ class CallsTest < Minitest::Test
 
   def test_escapes_a_path_call_s_anchor_text_for_a_page = assert_equal "Q&amp;A", calls(%(call "**/README.md" "Q&A")).then { GUIDE.anchor_text(it) }
 
-  def test_rewrites_a_folder_s_name_before_humanizing_it = assert_equal "How-to", calls(%(call (regex)#"^verif(y|ies)_"# "")).folder(%w[examples verify_how-to])
+  def test_rewrites_a_folder_s_name_before_humanizing_it = assert_equal "How To", calls(%(call (regex)#"^verif(y|ies)_"# "")).folder(%w[examples verify_how-to])
 
   def test_applies_every_regex_call_in_order = assert_equal "Everything Else", calls(%(call (regex)#"^verifies_"# ""\ncall (regex)#"everything"# "everything_else")).folder(%w[examples verifies_everything])
 

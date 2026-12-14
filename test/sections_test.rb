@@ -12,17 +12,17 @@ class SectionsTest < Minitest::Test
 
   def test_lists_every_page_in_one_pages_section_without_sections = assert_equal [["Pages", [], PAGES]], listed(RDoculous::Sections::DEFAULT)
 
-  def test_lists_the_sections_in_the_order_given = assert_equal %w[Contributors How-to Pages], titles(sections(%w[docs/contributors/** docs/how-to/**]))
+  def test_lists_the_sections_in_the_order_given = assert_equal ["Contributors", "How To", "Pages"], titles(sections(%w[docs/contributors/** docs/how-to/**]))
 
   def test_lists_a_page_in_the_first_section_whose_pattern_covers_it = assert_equal [["Contributors", [ROLES]], ["Guides", [README, HOW_TO]], ["Pages", [NOTES]]], held(sections(["docs/contributors/**", "docs/**"], titles: [nil, "Guides"]))
 
-  def test_lists_the_pages_no_section_holds_in_a_pages_section_after_them = assert_equal [["How-to", [HOW_TO]], ["Pages", [README, ROLES, NOTES]]], held(sections(%w[docs/how-to/**]))
+  def test_lists_the_pages_no_section_holds_in_a_pages_section_after_them = assert_equal [["How To", [HOW_TO]], ["Pages", [README, ROLES, NOTES]]], held(sections(%w[docs/how-to/**]))
 
-  def test_lists_the_pages_no_other_section_holds_in_the_section_without_a_pattern = assert_equal [["Learn More", [README, ROLES, NOTES]], ["How-to", [HOW_TO]]], held(RDoculous::Sections.new(all: [catch_all, *sections(%w[docs/how-to/**]).all]))
+  def test_lists_the_pages_no_other_section_holds_in_the_section_without_a_pattern = assert_equal [["Learn More", [README, ROLES, NOTES]], ["How To", [HOW_TO]]], held(RDoculous::Sections.new(all: [catch_all, *sections(%w[docs/how-to/**]).all]))
 
-  def test_leaves_out_a_section_that_holds_no_page = assert_equal %w[How-to Pages], titles(sections(%w[docs/tutorials/** docs/how-to/**]))
+  def test_leaves_out_a_section_that_holds_no_page = assert_equal ["How To", "Pages"], titles(sections(%w[docs/tutorials/** docs/how-to/**]))
 
-  def test_lists_a_section_given_twice_once = assert_equal %w[How-to Pages], titles(sections(%w[docs/how-to/** docs/how-to/**]))
+  def test_lists_a_section_given_twice_once = assert_equal ["How To", "Pages"], titles(sections(%w[docs/how-to/** docs/how-to/**]))
 
   def test_lists_a_file_of_a_type_of_the_section_whose_pattern_covers_it = assert_equal [true, false], %w[demos/cart.rb demos/cart.js].map { listing.lists_file?(it) }
 

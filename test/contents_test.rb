@@ -27,7 +27,7 @@ class ContentsTest < Minitest::Test
 
   def test_humanizes_and_title_cases_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "docs/for_contributors/x_md.html", title: "X", file: "docs/for_contributors/x.md")]), ">For Contributors</a>"
 
-  def test_capitalizes_only_the_first_letter_of_a_hyphenated_word = assert_includes html([RDoculous::Page.new(path: "how-to/x_md.html", title: "X", file: "how-to/x.md")]), ">How-to</a>"
+  def test_splits_a_folder_s_name_into_words_at_each_hyphen = assert_includes html([RDoculous::Page.new(path: "how-to/x_md.html", title: "X", file: "how-to/x.md")]), ">How To</a>"
 
   def test_marks_the_page_being_read = assert_includes html(current: "doc/tour/start_md.html"), %(<a href="./doc/tour/start_md.html" aria-current="page">Start here</a>)
 
