@@ -38,7 +38,8 @@ module RDoculous
 
     private
 
-    # The first holder whose pattern covers the file of +page+, if any.
-    def holder: (Page page) -> untyped
+    # The first holder whose pattern covers the file at +path+, from the
+    # repository's root, if any.
+    def holder: (String path) -> untyped
   end
 end
