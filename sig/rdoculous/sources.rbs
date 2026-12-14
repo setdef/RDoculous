@@ -44,18 +44,18 @@ module RDoculous
     # The patterns of the files that the site leaves out.
     attr_reader excluded: Array[PathPattern]
 
-    # The sections of the sidebar, which give pages to the files of their
-    # types.
+    # The sections of the sidebar, which bring into the docs the Markdown
+    # and RDoc files that their patterns cover and the files of their types.
     attr_reader sections: Sections
 
     # The sources of a version whose main page is +main_page+, with the
-    # files that +sections+ give pages by their types, by default none,
-    # leaving out the files that +excluded+ cover, or none when it is empty.
+    # files that +sections+ bring into the docs, by default none, leaving
+    # out the files that +excluded+ cover, or none when it is empty.
     def self.new: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections) -> instance
 
     # The sources of a version whose main page is +main_page+, with the
-    # files that +sections+ give pages by their types, by default none,
-    # leaving out the files that +excluded+ cover, or none when it is empty.
+    # files that +sections+ bring into the docs, by default none, leaving
+    # out the files that +excluded+ cover, or none when it is empty.
     def initialize: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections) -> void
 
     # Whether the docs are built from the file at +path+, relative to the
