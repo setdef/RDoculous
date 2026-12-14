@@ -32,6 +32,12 @@ class ThemePartialsTest < Minitest::Test
   # RDoculous's list keeps up with it.
   def test_renders_the_list_of_classes_as_aliki_does = assert_equal rendered(ALIKI_CLASSES), rendered("#{RDoculous::Theme::FOLDER}/_sidebar_classes.rhtml")
 
+  def test_declares_the_license_and_copyright_of_aliki_s_list_of_classes_that_it_copies
+    header = File.read(File.join(RDoculous::Theme::FOLDER, "_sidebar_classes.rhtml"))[/\A<%#.*?%>/m]
+
+    assert_equal({ "SPDX-FileCopyrightText" => "Stan Lo", "SPDX-License-Identifier" => "MIT" }, header.scan(/^ *(SPDX-[\w-]+): (.+)$/).to_h)
+  end
+
   def test_renders_nothing_for_aliki_s_list_of_classes_when_the_store_has_none = assert_empty partials([]).rendering("_sidebar_classes.rhtml")
 
   def test_changes_the_same_partials_whether_or_not_the_store_has_classes = assert_equal partials(%w[Shop]).rendering("_header.rhtml"), partials([]).rendering("_header.rhtml")
