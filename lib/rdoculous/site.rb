@@ -27,7 +27,10 @@ module RDoculous
     private def beside_versions(look) = [LatestFolder.new(@project.latest, look:), *@project.front_pages(look), Libraries.new]
 
     # Copying into a folder that exists would nest the copy inside it.
-    private def refuse_taken(folder) = BESIDE_VERSIONS.find { File.exist?(File.join(folder, it)) }&.then { raise Error, "the docs at the site's root have #{it}, the path of the site's #{it}/ folder" }
+    private def refuse_taken(folder)
+      taken = BESIDE_VERSIONS.find { File.exist?(File.join(folder, it)) }
+      raise Error, "the docs at the site's root have #{taken}, the path of the site's #{taken}/ folder" if taken
+    end
 
     private def check(folder, notes) = (Pages.new(folder, notes).check_links if @project.check_links?)
 
