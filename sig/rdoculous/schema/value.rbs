@@ -1,10 +1,10 @@
 module RDoculous
   class Schema
     # The rule of a Schema for the arguments of a setting: how many it takes,
-    # and of which type.
+    # of which type, and which values, when its enum lists them.
     class Value
       @count: Count
-      @type: Type
+      @validation: Validation
 
       # The rule that +rule+, the value node of the node node of the setting
       # named +name+, gives, or the rule that allows no argument when +rule+

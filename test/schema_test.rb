@@ -138,11 +138,17 @@ section "Learn More" with-files="rb"
 
   def test_finds_a_property_of_the_wrong_type_once_whatever_its_enum = assert_equal ["1: order takes a string, not 7"], faults(%(shelf order=7\n), schema: SORTED)
 
+  def test_passes_an_argument_its_enum_lists = assert_empty faults(%(order author\n), schema: ORDER)
+
+  def test_finds_an_argument_its_enum_doesn_t_list = assert_equal ['1: order takes title or author, not "color"'], faults(%(order "color"\n), schema: ORDER)
+
+  def test_finds_an_argument_of_the_wrong_type_once_whatever_its_enum = assert_equal ["1: order takes a string, not 7"], faults(%(order 7\n), schema: ORDER)
+
   def test_counts_a_node_in_a_child_block = assert_equal ["3: cover is given 2 times, and RDoculous takes at most 1"], faults(%(shelf {\n  cover "a"\n  cover "b"\n}\n), schema: SHELF)
 
   # Schema reads these rules alone, so a rule of KDL Schema's that its
   # schema gives beyond them would check nothing.
-  READ = { "document" => %w[info node], "node" => %w[max value prop children], "value" => %w[min max type], "prop" => %w[required type enum], "children" => %w[node] }.freeze
+  READ = { "document" => %w[info node], "node" => %w[max value prop children], "value" => %w[min max type enum], "prop" => %w[required type enum], "children" => %w[node] }.freeze
 
   def test_s_schema_gives_only_rules_that_schema_reads
     document = Ferro::Kdl::KdlDocument.parse(File.read(RDoculous::Schema::FILE))
@@ -236,6 +242,19 @@ section "Learn More" with-files="rb"
             prop order {
                 type string
                 enum title author year
+            }
+        }
+    }
+  KDL
+
+  ORDER = RDoculous::Schema.parse(<<~KDL)
+    document {
+        node order {
+            value {
+                min 1
+                max 1
+                type string
+                enum title author
             }
         }
     }

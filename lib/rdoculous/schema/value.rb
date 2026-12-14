@@ -7,10 +7,10 @@ module RDoculous
 
       def initialize(rule)
         @count = Count.of(rule)
-        @type = Type.new(name: rule.word("type"))
+        @validation = Validation.of(rule)
       end
 
-      def faults(setting) = [*@count.faults(setting), *setting.arguments.flat_map { @type.faults(setting.name, it) }]
+      def faults(setting) = [*@count.faults(setting), *setting.arguments.flat_map { @validation.faults(setting.name, it) }]
     end
   end
 end
