@@ -44,7 +44,8 @@ module RDoculous
     # whose pattern covers it, else the catch-all section, selects it. A
     # section with a pattern selects each Markdown or RDoc file it covers,
     # wherever the file is, and each file of its types; the catch-all
-    # section selects only the files of its types.
+    # section selects the files of its types and the Markdown or RDoc files
+    # that its groups cover.
     def selects?: (String path) -> bool
 
     # Whether the file at +path+, from the repository's root, gets a page

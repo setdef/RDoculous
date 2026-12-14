@@ -31,6 +31,10 @@ class SourcesTest < Minitest::Test
 
   def test_builds_from_every_markdown_or_rdoc_file_a_section_covers_wherever_it_is = assert_equal %w[proofs/README.md proofs/induction/lemma-1.md proofs/induction/lemma-2.rdoc demos/widgets/README.md], %w[proofs/README.md proofs/induction/lemma-1.md proofs/induction/lemma-2.rdoc proofs/notes.txt demos/widgets/README.md test/README.md].select { COVERING.include?(it) }
 
+  def test_builds_from_every_markdown_or_rdoc_file_a_group_covers_in_a_section_without_a_path = assert_equal %w[proofs/README.md proofs/induction/lemma-1.rdoc], %w[proofs/README.md proofs/induction/lemma-1.rdoc proofs/notes.txt test/README.md].select { GROUPED.include?(it) }
+
+  GROUPED = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, sections: RDoculous::Settings.of(Ferro::Kdl::KdlDocument.parse(%(section "Learn More" {\n  group "Proofs" path="proofs/**"\n}\n))).sidebar.sections)
+
   COVERING = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, sections: RDoculous::Sections.new(all: %w[proofs/** demos/**].map { RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: it)) }))
 
   LISTING = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.of("rb,js"))]))

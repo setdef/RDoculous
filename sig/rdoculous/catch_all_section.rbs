@@ -42,9 +42,10 @@ module RDoculous
 
     # Whether RDoculous builds a page of the file at +path+, from the
     # repository's root, which the section holds: true for a file whose type
-    # is one of the section's file types, but never for a Markdown or RDoc
-    # file, since the section holds every file that no section with a
-    # pattern covers.
+    # is one of the section's file types, and for a Markdown or RDoc file
+    # that one of its groups covers, such as proofs/README.md in a group of
+    # proofs/**, but for no other Markdown or RDoc file, since the section
+    # holds every file that no section with a pattern covers.
     def selects?: (String path) -> bool
 
     # True.

@@ -10,7 +10,7 @@ module RDoculous
 
     def covers?(_path) = false
 
-    def selects?(path) = file_types.include?(path)
+    def selects?(path) = file_types.include?(path) || groups.selects?(path)
 
     def catch_all? = true
 

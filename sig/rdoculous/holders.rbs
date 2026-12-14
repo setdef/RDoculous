@@ -2,8 +2,8 @@ module RDoculous
   # Things that each hold the pages their patterns cover, in the order the
   # settings give them, where a page goes to the first whose pattern covers
   # its file: the sections of the docs' sidebar, or the groups inside a
-  # section. A holder answers covers? for a file's path and gives a folder
-  # of the pages it holds.
+  # section. A holder answers covers? and selects? for a file's path and
+  # gives a folder of the pages it holds.
   class Holders < Data
     # No holders, so a section lists its pages by folder alone.
     NONE: Holders
@@ -35,6 +35,11 @@ module RDoculous
     # holder whose pattern covers its file, a holder that holds none is left
     # out, and a holder given twice comes once.
     def held: (Array[Page] pages, untyped rest) -> Hash[untyped, Array[Page]]
+
+    # Whether the first holder whose pattern covers the file at +path+, from
+    # the repository's root, selects it: false when none covers it. A group
+    # selects each Markdown or RDoc file it covers.
+    def selects?: (String path) -> bool
 
     # The first holder whose pattern covers the file at +path+, from the
     # repository's root, if any.

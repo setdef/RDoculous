@@ -4,9 +4,10 @@ module RDoculous
   # Ruby files in lib/, the signatures in sig/, the main page's file, the
   # Markdown and RDoc files that the pattern of a section of the sidebar
   # covers, wherever they are, such as those in examples/ for a section of
-  # examples/**, and the files that the sidebar's sections give pages by
-  # their types, such as the examples' Ruby files, but a file that one of
-  # the settings' exclude patterns covers.
+  # examples/**, or that the pattern of a group in a section without one
+  # covers, and the files that the sidebar's sections give pages by their
+  # types, such as the examples' Ruby files, but a file that one of the
+  # settings' exclude patterns covers.
   class Sources < Data
     # The pattern of the guides' paths: the Markdown and RDoc files in doc/
     # and docs/, at any depth.
@@ -46,7 +47,8 @@ module RDoculous
     attr_reader excluded: Array[PathPattern]
 
     # The sections of the sidebar, which bring into the docs the Markdown
-    # and RDoc files that their patterns cover and the files of their types.
+    # and RDoc files that their patterns cover, or, in a section without a
+    # pattern, its groups' patterns, and the files of their types.
     attr_reader sections: Sections
 
     # The sources of a version whose main page is +main_page+, with the
@@ -62,9 +64,9 @@ module RDoculous
     # Whether the docs are built from the file at +path+, relative to the
     # root of the repository, with / between folders: a file that matches
     # the documented pattern, the main page, which can be anywhere, a Markdown
-    # or RDoc file that the pattern of a section covers, wherever it is, or
-    # a file that a section gives a page by its type, unless one of the
-    # excluded patterns covers it.
+    # or RDoc file that the pattern of a section, or of a group in a section
+    # without one, covers, wherever it is, or a file that a section gives a
+    # page by its type, unless one of the excluded patterns covers it.
     def include?: (String path) -> bool
 
     # Whether one of the excluded patterns covers the file at +path+, of any

@@ -32,7 +32,13 @@ class HoldersTest < Minitest::Test
 
   def test_finds_the_first_holder_whose_pattern_covers_a_path = assert_equal ["demos/app_*", nil], %w[demos/app_todo/README.md docs/README.md].map { RDoculous::Holders.new(all: [group("demos/app_*"), group("demos/**")]).holder(it)&.pattern&.text }
 
+  def test_selects_a_file_as_the_first_holder_whose_pattern_covers_it_does = assert_equal [true, false, false, true], %w[demos/app_todo/README.md demos/app_todo/notes.txt demos/app_todo/app.rb demos/widgets/barchart.rb].map { RDoculous::Holders.new(all: [group("demos/app_*"), group("demos/**", file_types: RUBY)]).selects?(it) }
+
+  def test_selects_no_file_that_no_holder_covers = assert_same false, RDoculous::Holders.new(all: [group("demos/app_*")]).selects?("docs/README.md")
+
+  RUBY = RDoculous::FileTypes.new(extensions: %w[.rb])
+
   private def gather(*groups) = RDoculous::Holders.new(all: groups).gather(SECTION)
 
-  private def group(pattern, title: nil) = RDoculous::Section.new(title:, pattern: RDoculous::PathPattern.new(text: pattern))
+  private def group(pattern, title: nil, file_types: RDoculous::FileTypes::NONE) = RDoculous::Section.new(title:, pattern: RDoculous::PathPattern.new(text: pattern), file_types:)
 end

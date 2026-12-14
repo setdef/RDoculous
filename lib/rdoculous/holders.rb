@@ -13,6 +13,8 @@ module RDoculous
 
     def held(pages, rest) = pages.group_by { holder(it.file) || rest }.slice(*all, rest)
 
+    def selects?(path) = holder(path)&.selects?(path) || false
+
     def holder(path) = all.find { it.covers?(path) }
   end
 end
