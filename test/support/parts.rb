@@ -9,7 +9,7 @@ module Parts
     def main_page = RDoculous::MainPage::DEFAULT
   end
 
-  def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, navigation: nil, sections:)
+  def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, sections:)
 
   # The docs of a version whose one section, over demos/, gives its
   # JavaScript files listings.

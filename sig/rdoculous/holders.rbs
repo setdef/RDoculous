@@ -1,15 +1,14 @@
 module RDoculous
   # Things that each hold the items their patterns cover, in the order the
   # settings give them, where an item goes to the first that holds it: the
-  # sections of the docs' sidebar, the groups inside a section, or the
-  # group patterns of the Examples section. A holder answers holds? for an
-  # item; a section or group also gives a folder of the pages it holds.
+  # sections of the docs' sidebar, or the groups inside a section. A holder
+  # answers holds? for an item and gives a folder of the pages it holds.
   class Holders < Data
     # No holders, so a section lists its pages by folder alone.
     NONE: Holders
 
-    # The holders, in the order the settings give them, each a Section,
-    # a CatchAllSection, or an ExamplePattern.
+    # The holders, in the order the settings give them, each a Section
+    # or a CatchAllSection.
     attr_reader all: Array[untyped]
 
     # The holders +all+.

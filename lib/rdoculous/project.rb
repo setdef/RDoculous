@@ -21,8 +21,6 @@ module RDoculous
 
     def main_page = MainPage.new(named: @settings.main_page)
 
-    def examples = @settings.examples
-
     def sidebar = @settings.sidebar
 
     def style_sheets(folder) = Copy.new(folder).write(committed(@settings.style_sheet))

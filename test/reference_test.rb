@@ -184,11 +184,10 @@ class ReferenceTest < Minitest::Test
     assert_includes File.read(File.join(folder, "examples/README_md.html")), "Start with"
   end
 
-  def test_writes_no_examples_and_no_examples_section_for_a_version_without_examples = in_folder do |site, folder|
+  def test_writes_no_examples_for_a_version_without_examples = in_folder do |site, folder|
     write({ "README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n" }, site)
 
     refute_path_exists File.join(folder, "examples")
-    refute_includes File.read(File.join(folder, "doc/guide_md.html")), "examples-section"
   end
 
   def test_says_which_example_rdoc_can_t_parse_after_the_docs = in_folder do |site, _folder|

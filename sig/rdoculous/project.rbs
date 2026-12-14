@@ -60,10 +60,6 @@ module RDoculous
     # settings name, when the version has it, or else its README.
     def main_page: () -> MainPage
 
-    # How the docs' Examples section lists each version's examples, as the
-    # project's settings say.
-    def examples: () -> ExampleSettings
-
     # Which pages each version's sidebars list, as the project's settings
     # say.
     def sidebar: () -> Sidebar

@@ -29,8 +29,7 @@ module RDoculous
   # the part takes from the project's settings, but the pages the settings
   # hide, in place of Aliki's, which lists each by its file's name. Each change renders a partial of RDoculous' own
   # through RDoc's partials, in the order Aliki's templates render theirs, so
-  # RDoculous never changes a page that RDoc wrote. The sidebar shows the
-  # part's navigation after the list of pages. A part whose run holds no
+  # RDoculous never changes a page that RDoc wrote. A part whose run holds no
   # classes or modules shows no list of them. Its search is Aliki's, which
   # finds only the run's classes, modules, constants, and methods.
   # It renders two kinds of page that RDoc doesn't: the main
@@ -68,17 +67,13 @@ module RDoculous
     # The switcher that each page shows.
     def switcher: () -> Switcher
 
-    # What the sidebar shows after the list of pages: the docs' Examples
-    # section, if the version has examples.
-    def navigation: () -> _Navigation?
-
     # Writes Aliki's style sheets and scripts, then RDoculous' script and the
     # notice of Aliki's license, into the docs' folder.
     def write_style_sheet: () -> void
 
     # Renders the partial named +file_name+, for the page being rendered, as
     # +Partials+ say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' lists of
-    # pages in place of Aliki's, then the part's navigation; any other partial
+    # pages in place of Aliki's; any other partial
     # as Aliki has it. A run whose store holds no classes or modules renders
     # nothing for Aliki's list of them.
     def render: (String file_name) -> String

@@ -1,12 +1,12 @@
 module RDoculous
   class Theme
     # How each page of a version's docs looks: the project's name in its
-    # title, the version switcher, the project's style sheets, how the docs'
-    # Examples section lists the examples, and which pages the sidebars list.
+    # title, the version switcher, the project's style sheets, and which
+    # pages the sidebars list.
     class Look < Data
       # How the pages of every version of +project+ look: with the project's
-      # name, its switcher, its examples and sidebar settings, and its style
-      # sheets as written into the folder +sheets+.
+      # name, its switcher, its sidebar settings, and its style sheets as
+      # written into the folder +sheets+.
       def self.of: (Project project, String sheets) -> Look
 
       # The project's name.
@@ -18,28 +18,18 @@ module RDoculous
       # The CSS files that each page links after RDoculous' style sheet.
       attr_reader style_sheets: Array[String]
 
-      # How the docs' Examples section lists the examples.
-      attr_reader examples: ExampleSettings
-
       # Which pages the sidebars list.
       attr_reader sidebar: Sidebar
 
       # The look of pages titled with +name+, showing +switcher+, linking
-      # +style_sheets+, listing the examples as +examples+ says, or as
-      # ExampleSettings::DEFAULT does, and listing the pages +sidebar+
-      # shows, or every page.
-      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String], ?examples: ExampleSettings, ?sidebar: Sidebar) -> instance
+      # +style_sheets+, and listing the pages +sidebar+ shows, or every
+      # page.
+      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar) -> instance
 
       # The look of pages titled with +name+, showing +switcher+, linking
-      # +style_sheets+, listing the examples as +examples+ says, or as
-      # ExampleSettings::DEFAULT does, and listing the pages +sidebar+
-      # shows, or every page.
-      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], ?examples: ExampleSettings, ?sidebar: Sidebar) -> void
-
-      # The docs' Examples section of a version whose files are +files+: its
-      # examples, but those whose README.md the sidebar hides, listed as the
-      # examples settings say, or nil when it lists none.
-      def examples_section: (Hash[String, String] files) -> ExamplesSection?
+      # +style_sheets+, and listing the pages +sidebar+ shows, or every
+      # page.
+      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar) -> void
 
       # The versions that the look's switcher lists.
       def versions: () -> Array[_Version]

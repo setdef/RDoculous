@@ -4,7 +4,7 @@ module RDoculous
   class SettingsDocument
     def initialize(document) = @document = document
 
-    def settings = Settings.new(name:, check_links:, style_sheet:, version_index:, main_page:, examples:, excluded:, sidebar:)
+    def settings = Settings.new(name:, check_links:, style_sheet:, version_index:, main_page:, excluded:, sidebar:)
 
     def name = string("name")
 
@@ -15,8 +15,6 @@ module RDoculous
     def version_index = string("version-index")
 
     def main_page = string("main-page")
-
-    def examples = @document.get("examples")&.then { ExampleSettings.of(it) } || ExampleSettings::DEFAULT
 
     def excluded = patterns("exclude")
 

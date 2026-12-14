@@ -87,13 +87,7 @@ class ThemeTest < Minitest::Test
     assert_empty search.select { it["path"].include?("examples") }
   end
 
-  def test_lists_each_example_in_the_docs_examples_section_linked_to_its_readme_s_page
-    section = read("doc/tour/start_md.html")[%r{<div id="examples-section".*?</div>}m].to_s.delete("\n")
-
-    assert_includes section, '<span class="nav-section-title">Examples</span>'
-    assert_includes section, '<ul class="nav-list"><li><a href="../../examples/cart/README_md.html">The cart</a></li></ul>'
-    assert_path_exists File.join(@site, "v1.2", "examples/cart/README_md.html")
-  end
+  def test_lists_the_examples_in_the_pages_section_without_a_section_of_their_own = assert_equal ["Pages", "Classes and Modules"], read("doc/tour/start_md.html")[%r{<nav id="sidebar-navigation".*?</nav>}m].scan(%r{<span class="nav-section-title">([^<]+)</span>}).flatten
 
   def test_titles_each_page_of_an_example_as_any_other_page = assert_includes read("examples/cart/README_md.html"), "<title>README - Shop v1.2.1</title>"
 

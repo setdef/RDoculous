@@ -25,9 +25,6 @@ module RDoculous
     # give one.
     attr_reader main_page: String?
 
-    # How the docs' Examples section lists the examples.
-    attr_reader examples: ExampleSettings
-
     # The patterns of the files the site leaves out, from every exclude
     # setting, in their order.
     attr_reader excluded: Array[PathPattern]
@@ -41,12 +38,12 @@ module RDoculous
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
     # The settings with +name+, +check_links+, +style_sheet+,
-    # +version_index+, +main_page+, +examples+, +excluded+, and +sidebar+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> instance
+    # +version_index+, +main_page+, +excluded+, and +sidebar+.
+    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar) -> instance
 
     # The settings with +name+, +check_links+, +style_sheet+,
-    # +version_index+, +main_page+, +examples+, +excluded+, and +sidebar+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, examples: ExampleSettings, excluded: Array[PathPattern], sidebar: Sidebar) -> void
+    # +version_index+, +main_page+, +excluded+, and +sidebar+.
+    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool

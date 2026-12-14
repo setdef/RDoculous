@@ -12,11 +12,7 @@ module RDoculous
 
     WORD_START = /(?<!\S)\p{Ll}/
 
-    def self.title(name, count) = humanized(name).then { (count > 1) ? INFLECTOR.pluralize(it) : it }
-
     def self.anchor_text(name) = humanized(name).gsub(WORD_START, &:upcase)
-
-    def self.forms(phrase) = [INFLECTOR.singularize(phrase), INFLECTOR.pluralize(phrase)]
 
     # Dry::Inflector drops a trailing "_id" as a foreign key's, which would
     # show order_id as Order, so no underscore reaches it.

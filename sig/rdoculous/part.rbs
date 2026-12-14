@@ -18,23 +18,9 @@ module RDoculous
     def sections: () -> Sections
   end
 
-  # What a section of the sidebar must have for the theme to render it
-  # after the list of pages.
-  interface _Navigation
-    # The id of the section's element.
-    def id: () -> String
-
-    # The section's title.
-    def title: () -> String
-
-    # The section's list, as HTML, on a page whose path to the root of the
-    # version's docs is +prefix+.
-    def html: (Pathname prefix) -> String
-  end
-
   # What one run of RDoc renders of a version, at the root of the version's
-  # docs: its title, its files, its main page, and what the sidebar adds
-  # after the list of pages.
+  # docs: its title, its files, its main page, and the sections its
+  # sidebar lists the pages in.
   interface _Part
     # The title of each page, after the page's name, for the project named
     # +name+.
@@ -53,9 +39,6 @@ module RDoculous
     # The copy of the files in +folder+, a temporary folder, for RDoc to
     # read.
     def stage: (String folder) -> Stage
-
-    # What the sidebar shows after the list of pages, or nil for nothing.
-    def navigation: () -> _Navigation?
 
     # The sections the sidebar lists the run's pages in.
     def sections: () -> Sections

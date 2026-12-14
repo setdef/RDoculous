@@ -33,8 +33,6 @@ module RDoculous
 
     def contents(prefix, current) = Contents.new(listed, prefix:, current: current&.path)
 
-    def navigation = @part.navigation
-
     def generate_file_files
       super
       added_pages.each { generate_page(it) }

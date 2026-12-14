@@ -23,14 +23,9 @@ class SchemaTest < Minitest::Test
 
   def test_finds_a_call_with_too_many_arguments = assert_equal ["1: call takes at most 2 arguments"], faults(%(call "a" "b" "c"\n))
 
-  def test_passes_the_examples_settings = assert_empty faults(%(examples trim-titles=#false {\n  group "app_*"\n  group "widgets/*"\n}\n))
+  def test_passes_a_files_mode_section_of_examples_with_groups = assert_empty faults(%(section "Guides" path="doc/**"\nsection "Examples" path="examples/**" mode="files" with-files="rb" {\n  group "Apps" path="app_*"\n  group "Widgets" path="widget_*"\n}\nhide "examples/verify_*"\n))
 
-  def test_finds_a_hide_inside_the_examples_settings = assert_equal ["2: examples has no setting named hide"], faults(%(examples {\n  hide "verify_*"\n}\n))
-
-  def test_finds_the_faults_of_the_examples_settings = assert_equal(
-    ['1: trim-titles takes a boolean, not "no"', "2: group takes a string, not 7", "3: examples has no setting named show"],
-    faults(%(examples trim-titles="no" {\n  group 7\n  show "x"\n}\n))
-  )
+  def test_finds_an_examples_setting = assert_equal ["1: RDoculous has no setting named examples"], faults(%(examples {\n  group "app_*"\n}\n))
 
   def test_passes_exclude_settings_with_any_number_of_patterns = assert_empty faults(%(exclude "AGENTS.md"\nexclude "CLAUDE.md" "docs/drafts/**" "SECURITY.md"\n))
 

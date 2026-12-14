@@ -13,7 +13,7 @@ module RDoculous
       # it lacks a key or a +type+.
       def self.of: (Rule rule) -> Property
 
-      # The property's key, such as trim-titles.
+      # The property's key, such as with-files.
       attr_reader key: String
 
       # The rule that +rule+, a prop node with a key, gives, whatever its

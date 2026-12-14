@@ -19,12 +19,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
-  def test_reads_the_examples_settings = assert_equal(
-    RDoculous::ExampleSettings.new(groups: [RDoculous::ExamplePattern.new(text: "app_*")], trim_titles: false),
-    settings(%(examples trim-titles=#false {\n  group "app_*"\n}\n)).examples
-  )
-
-  def test_s_project_gives_the_examples_settings = in_repository(%(examples {\n  group "app_*"\n}\n)) { assert_equal [RDoculous::ExamplePattern.new(text: "app_*")], it.examples.groups }
+  def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))
 
   def test_reads_the_patterns_of_every_exclude_setting = assert_equal %w[AGENTS.md CLAUDE.md docs/drafts/**], settings(%(exclude "AGENTS.md" "CLAUDE.md"\nexclude "docs/drafts/**"\n)).excluded.map(&:text)
 

@@ -29,10 +29,6 @@ module RDoculous
     # the document doesn't give one.
     def main_page: () -> String?
 
-    # How the docs' Examples section lists the examples, or the defaults
-    # when the document doesn't say.
-    def examples: () -> ExampleSettings
-
     # The patterns of every exclude setting, in their order.
     def excluded: () -> Array[PathPattern]
 

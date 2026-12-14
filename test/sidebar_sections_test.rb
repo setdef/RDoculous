@@ -44,7 +44,7 @@ class SidebarSectionsTest < Minitest::Test
 
   def teardown = FileUtils.rm_rf(@site)
 
-  def test_shows_each_section_in_order_then_the_pages_no_section_holds = assert_equal ["Contributors", "Ready Reference", "Demos", "Samples", "Apps", "Pages", "Examples"], titles("docs/how-to/release_md.html")
+  def test_shows_each_section_in_order_then_the_pages_no_section_holds = assert_equal ["Contributors", "Ready Reference", "Demos", "Samples", "Apps", "Pages"], titles("docs/how-to/release_md.html")
 
   def test_lists_a_section_s_pages_without_the_folders_that_hold_them_all = assert_match %r{>Contributors</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><a href="\./docs/contributors/roles_md\.html">Roles</a></li></ul>}, sidebar("index.html")
 

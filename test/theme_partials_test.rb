@@ -9,7 +9,7 @@ class ThemePartialsTest < Minitest::Test
 
   def test_renders_rdoculous_s_switcher_and_script_after_aliki_s_header = assert_equal ["_header.rhtml", "#{RDoculous::Theme::FOLDER}/_versions.rhtml", "#{RDoculous::Theme::FOLDER}/_user_content.rhtml"], partials(%w[Shop]).rendering("_header.rhtml")
 
-  def test_renders_rdoculous_s_lists_of_pages_in_place_of_aliki_s = assert_equal ["#{RDoculous::Theme::FOLDER}/_sidebar_pages.rhtml", "#{RDoculous::Theme::FOLDER}/_sidebar_navigation.rhtml"], partials(%w[Shop]).rendering("_sidebar_pages.rhtml")
+  def test_renders_rdoculous_s_lists_of_pages_in_place_of_aliki_s = assert_equal ["#{RDoculous::Theme::FOLDER}/_sidebar_pages.rhtml"], partials(%w[Shop]).rendering("_sidebar_pages.rhtml")
 
   def test_renders_aliki_s_list_of_classes_when_the_store_has_any = assert_equal ["_sidebar_classes.rhtml"], partials(%w[Shop]).rendering("_sidebar_classes.rhtml")
 
