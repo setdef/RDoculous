@@ -18,16 +18,15 @@ module RDoculous
     # The text files +files+ of a run, listed as +sidebar+ says.
     def initialize: (files: Array[RDoc::TopLevel], sidebar: Sidebar) -> void
 
-    # The folder that holds a page of each file but the main page.
+    # The folder that holds a page of each file.
     def pages: () -> Folder
 
-    # A page of each file that the sidebar shows, by its path in the version,
-    # but the main page.
+    # A page of each file that the sidebar shows, by its path in the version.
     def shown: () -> Array[Page]
 
     private
 
-    # A page of each file, but the main page.
+    # A page of each file.
     def all: () -> Array[Page]
 
     # The page of +file+: a SourcePage when the file's type is in the

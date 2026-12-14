@@ -4,20 +4,25 @@ require_relative "test_helper"
 
 class TextFilesTest < Minitest::Test
   # A file as RDoc parsed it, with only what a page reads of it.
-  Parsed = Data.define(:path, :full_name, :page_name, :comment) do
+  Parsed = Data.define(:path, :http_url, :full_name, :page_name, :comment) do
     def text? = true
 
     def parse(comment) = RDoc::Markdown.parse(comment)
   end
 
   FILES = [
-    Parsed.new(path: "docs/guide_md.html", full_name: "docs/guide.md", page_name: "guide", comment: "# The guide\n"),
-    Parsed.new(path: "examples/cart/app_rb.html", full_name: "examples/cart/app.rb", page_name: "app", comment: "# `app.rb`\n"),
-    Parsed.new(path: "test/cart_test_rb.html", full_name: "test/cart_test.rb", page_name: "cart_test", comment: "# `cart_test.rb`\n"),
+    Parsed.new(path: "index.html", http_url: "README_md.html", full_name: "README.md", page_name: "README", comment: "# Shop\n"),
+    Parsed.new(path: "docs/guide_md.html", http_url: "docs/guide_md.html", full_name: "docs/guide.md", page_name: "guide", comment: "# The guide\n"),
+    Parsed.new(path: "examples/cart/app_rb.html", http_url: "examples/cart/app_rb.html", full_name: "examples/cart/app.rb", page_name: "app", comment: "# `app.rb`\n"),
+    Parsed.new(path: "test/cart_test_rb.html", http_url: "test/cart_test_rb.html", full_name: "test/cart_test.rb", page_name: "cart_test", comment: "# `cart_test.rb`\n"),
   ].freeze
 
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: "Tests", pattern: RDoculous::PathPattern.new(text: "test/**"), file_types: RDoculous::FileTypes::RUBY)]))
 
   def test_names_a_section_s_source_file_by_its_name_and_any_other_page_by_its_title =
-    assert_equal ["The guide", "<code>app.rb</code>", "Cart Test"], RDoculous::TextFiles.of(FILES, SIDEBAR).shown.map { it.anchor_text(RDoculous::Calls::NONE) }
+    assert_equal ["Shop", "The guide", "<code>app.rb</code>", "Cart Test"], RDoculous::TextFiles.of(FILES, SIDEBAR).shown.map { it.anchor_text(RDoculous::Calls::NONE) }
+
+  def test_lists_the_main_page_at_its_file_s_page = assert_equal "README_md.html", RDoculous::TextFiles.of(FILES, SIDEBAR).shown.first.path
+
+  def test_indexes_the_main_page_at_its_file_s_page_with_the_other_pages = assert_includes RDoculous::TextFiles.of(FILES, SIDEBAR).pages.pages.map(&:path), "README_md.html"
 end

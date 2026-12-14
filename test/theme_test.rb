@@ -110,7 +110,7 @@ class ThemeTest < Minitest::Test
 
   def test_lists_the_classes_and_modules_in_the_docs = assert_includes read("doc/guide_md.html"), "classindex-section"
 
-  def test_leaves_the_main_page_out_of_the_pages = refute_includes read("doc/guide_md.html"), '<li><a href="../index.html">'
+  def test_lists_the_main_page_at_its_file_s_page = assert_includes read("doc/guide_md.html"), %(<li><a href="../README_md.html">Shop</a></li>)
 
   def test_marks_the_page_being_read_in_the_sidebar = assert_includes read("doc/tour/start_md.html"), %(<a href="../../doc/tour/start_md.html" aria-current="page">Start here</a>)
 

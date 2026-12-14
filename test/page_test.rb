@@ -4,7 +4,7 @@ require_relative "test_helper"
 
 class PageTest < Minitest::Test
   # A file as RDoc parsed it, with only what a page reads of it.
-  Parsed = Data.define(:path, :full_name, :page_name, :comment) do
+  Parsed = Data.define(:path, :http_url, :full_name, :page_name, :comment) do
     def parse(comment) = RDoc::Markdown.parse(comment)
   end
 
@@ -30,10 +30,8 @@ class PageTest < Minitest::Test
 
   def test_names_no_folder_below_its_own = assert_nil page.folder_at(2)
 
-  def test_is_the_main_page_at_the_version_s_index = assert page(path: "index.html").main?
+  def test_keeps_the_path_of_its_file_s_page_for_the_main_page = assert_equal "README_md.html", page(path: "index.html", http_url: "README_md.html", full_name: "README.md").path
 
-  def test_is_another_page_elsewhere = refute page.main?
-
-  private def page(markdown = "# Start here\n", path: "doc/tour/start_md.html", full_name: "doc/tour/start.md", page_name: "start") =
-    RDoculous::Page.of(Parsed.new(path:, full_name:, page_name:, comment: markdown))
+  private def page(markdown = "# Start here\n", path: "doc/tour/start_md.html", http_url: path, full_name: "doc/tour/start.md", page_name: "start") =
+    RDoculous::Page.of(Parsed.new(path:, http_url:, full_name:, page_name:, comment: markdown))
 end

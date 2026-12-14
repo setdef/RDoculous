@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- RDoculous lists the main page's file, such as `README.md`, in the sidebar's section that holds it, by its first heading, linked to the page at the file's path, such as `README_md.html`, as it lists any other page. It lists that page in the index of the folder that holds the file too, such as `profile/index.html` with `main-page "profile/README.md"`. Before, it listed the page in neither.
 - A build with `root trunk` stops when trunk's docs have a file or folder at a release's folder, such as an image at `v1.0/logo.png`, where RDoculous puts that release's docs. Before, the build mixed trunk's file into the release's docs.
 
 ## [0.7.0] - 2026-12-14

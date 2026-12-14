@@ -11,7 +11,9 @@ module RDoculous
     # character references as written.
     TEXT: Selma::Rewriter
 
-    # The page made from +file+, which RDoc has parsed.
+    # The page made from +file+, which RDoc has parsed, at the path of the
+    # file's page, such as README_md.html for README.md, even when the file
+    # is the main page, which RDoc renders as the version's index.html too.
     def self.of: (RDoc::TopLevel file) -> Page
 
     # The text of +file+'s first heading, of any level, as HTML, such as
@@ -57,10 +59,6 @@ module RDoculous
     # matched against its file's path and rewriting the text of its title.
     # A title that no call changes stays as RDoc wrote it.
     def anchor_text: (Calls calls) -> String
-
-    # Whether the page is the main page, which RDoc renders as the version's
-    # index.html.
-    def main?: () -> bool
 
     # The name of the folder at +depth+ among those that hold the page,
     # counting from 0 at the outermost, or nil when the page is less deep.

@@ -101,7 +101,7 @@ module RDoculous
     def added_pages: () -> Array[MainPageCopy | FolderIndex]
 
     # The folder of each of the part's sections that lists any of the pages
-    # the look's sidebar shows, but the main page, made once.
+    # the look's sidebar shows, made once.
     def listed: () -> Array[Folder]
 
     # The run's Markdown and RDoc files, and the source files whose types are

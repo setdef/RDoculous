@@ -12,7 +12,7 @@ module RDoculous
     # the text a browser shows.
     TEXT = Selma::Rewriter.new
 
-    def self.of(file) = new(path: file.path, title: title(file), file: file.full_name)
+    def self.of(file) = new(path: file.http_url, title: title(file), file: file.full_name)
 
     def self.title(file) = PageText.of(file).title || ERB::Util.h(file.page_name)
 
@@ -21,8 +21,6 @@ module RDoculous
     def plain_title = Page.plain(title)
 
     def anchor_text(calls) = calls.apply(AnchorText.at(file, plain_title)).html(title)
-
-    def main? = path == MAIN
 
     def named = AnchorText.at(file, File.basename(file))
 

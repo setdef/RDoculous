@@ -8,7 +8,7 @@ module RDoculous
 
     def shown = all.select { sidebar.shows?(it.file) }
 
-    private def all = files.map { page_of(it) }.reject(&:main?)
+    private def all = files.map { page_of(it) }
 
     private def page_of(file) = (sidebar.sections.lists_file?(file.full_name) ? SourcePage : Page).of(file)
   end
