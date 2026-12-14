@@ -8,8 +8,6 @@ module RDoculous
 
     def href(page) = link(page.path)
 
-    def index_href(folder) = link(FolderIndex.path(folder))
-
     def current?(page) = page.path == current
 
     def open?(folder) = folder.listed_pages.any? { current?(it) }

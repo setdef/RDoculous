@@ -13,21 +13,19 @@ class ContentsTest < Minitest::Test
 
   def test_nests_each_folder_in_its_parent_after_its_pages = assert_equal(
     '<ul class="nav-list"><li><a href="./README_ja_md.html">Notes</a></li>' \
-      '<li><details><summary><a href="./doc/index.html">Doc</a></summary><ul class="link-list"><li><a href="./doc/guide_md.html">The <code>guide</code></a></li>' \
-      '<li><details><summary><a href="./doc/tour/index.html">Tour</a></summary><ul class="link-list"><li><a href="./doc/tour/start_md.html">Start here</a></li></ul></details></li>' \
+      '<li><details><summary>Doc</summary><ul class="link-list"><li><a href="./doc/guide_md.html">The <code>guide</code></a></li>' \
+      '<li><details><summary>Tour</summary><ul class="link-list"><li><a href="./doc/tour/start_md.html">Start here</a></li></ul></details></li>' \
       "</ul></details></li></ul>",
     html
   )
 
   def test_links_from_a_page_in_a_folder = assert_includes html(prefix: Pathname("../..")), %(href="../../doc/tour/start_md.html")
 
-  def test_links_a_folder_s_name_to_its_index_from_a_page_in_a_folder = assert_includes html(prefix: Pathname("../..")), %(<a href="../../doc/tour/index.html">Tour</a>)
+  def test_opens_and_closes_a_folder_by_its_name_without_a_link = assert_includes html(prefix: Pathname("../..")), "<summary>Tour</summary>"
 
-  def test_links_a_folder_s_name_to_the_index_rdoc_writes_for_a_dotted_name = assert_includes html([RDoculous::Page.new(path: "examples/v1_0/app_rb.html", title: "App", file: "examples/v1.0/app.rb")]), %(<a href="./examples/v1_0/index.html">V1.0</a>)
+  def test_humanizes_and_title_cases_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "docs/for_contributors/x_md.html", title: "X", file: "docs/for_contributors/x.md")]), ">For Contributors</summary>"
 
-  def test_humanizes_and_title_cases_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "docs/for_contributors/x_md.html", title: "X", file: "docs/for_contributors/x.md")]), ">For Contributors</a>"
-
-  def test_splits_a_folder_s_name_into_words_at_each_hyphen = assert_includes html([RDoculous::Page.new(path: "how-to/x_md.html", title: "X", file: "how-to/x.md")]), ">How To</a>"
+  def test_splits_a_folder_s_name_into_words_at_each_hyphen = assert_includes html([RDoculous::Page.new(path: "how-to/x_md.html", title: "X", file: "how-to/x.md")]), ">How To</summary>"
 
   def test_marks_the_page_being_read = assert_includes html(current: "doc/tour/start_md.html"), %(<a href="./doc/tour/start_md.html" aria-current="page">Start here</a>)
 
@@ -39,7 +37,7 @@ class ContentsTest < Minitest::Test
 
   def test_opens_no_folder_for_a_page_it_doesn_t_list = refute_includes html(current: "Shop.html"), "open"
 
-  def test_escapes_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "a_b/x_md.html", title: "X", file: "a&b/x.md")]), %(<summary><a href="./a&amp;b/index.html">A&amp;b</a></summary>)
+  def test_escapes_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "a_b/x_md.html", title: "X", file: "a&b/x.md")]), "<summary>A&amp;b</summary>"
 
   def test_escapes_a_page_s_path = assert_includes html([RDoculous::Page.new(path: "a&b_md.html", title: "X", file: "a&b.md")]), %(href="./a&amp;b_md.html")
 
