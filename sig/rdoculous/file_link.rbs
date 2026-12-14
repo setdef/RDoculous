@@ -39,7 +39,8 @@ module RDoculous
     # The link in RDoc's link: notation, which RDoc leads from the page and
     # writes without sending it to a page, for a link to a Ruby, RDoc, or
     # Markdown file of the version, such as
-    # link:test/cart_test.rb?plain=1#L3 for ../test/cart_test.rb?plain=1#L3
+    # <tt>link:test/cart_test.rb?plain=1#L3</tt> for
+    # ../test/cart_test.rb?plain=1#L3
     # from doc/guide_md.html, with the URL's escapes as written; nil for a
     # link to a file of any other type, and for one that leads off the
     # version.
