@@ -7,7 +7,7 @@ require "open3"
 
 # The notices of what the app's gems compile into their extensions: crates
 # from crates.io, whose licenses the gems' folders don't hold. `rake notices`
-# writes them into NOTICES.txt, and docs/contributors/building-the-app.md says
+# writes them into LICENSE-crates.txt, and docs/contributors/building-the-app.md says
 # why the file has this shape.
 module Notices
   # `rake notices` can't write the notices: a crate has no license text, or a
@@ -114,7 +114,7 @@ module Notices
       @crates.flat_map { files_of(it) }.group_by { text_of(it.last) }.transform_values { |files| files.map(&:first) }
     end
 
-    # Git checks NOTICES.txt out with LF line endings (.gitattributes), so a
+    # Git checks LICENSE-crates.txt out with LF line endings (.gitattributes), so a
     # text with CR in it would differ from the file that `rake notices` writes.
     private def text_of(file) = "#{File.read(file).gsub(/\r\n?/, "\n").chomp}\n"
 
@@ -132,7 +132,7 @@ module Notices
     end
   end
 
-  # NOTICES.txt: each gem's crates, with where to get each one's source, then
+  # LICENSE-crates.txt: each gem's crates, with where to get each one's source, then
   # every license text and notice.
   class Document
     INTRODUCTION = <<~TEXT
@@ -164,7 +164,7 @@ module Notices
     private def texts_section(text, files) = [*files.map { "---- #{it}" }, "", text].join("\n")
   end
 
-  # NOTICES.txt as the app's gems and build/notices/ give it.
+  # LICENSE-crates.txt as the app's gems and build/notices/ give it.
   def self.document(extra_folder)
     crates_of_gems = RustGem.app.to_h { [it, it.crates] }
     Document.new(crates_of_gems, Texts.new(crates_of_gems.values.flatten.uniq, extra_folder)).to_s

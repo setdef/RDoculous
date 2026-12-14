@@ -5,7 +5,7 @@ require "tmpdir"
 require_relative "../test_helper"
 require_relative "../../tasks/notices/notices"
 
-# NOTICES.txt holds the licenses of the crates that the app's gems compile into
+# LICENSE-crates.txt holds the licenses of the crates that the app's gems compile into
 # their extensions, which `rake notices` writes from what cargo metadata says
 # each gem's extension links.
 class NoticesTest < Minitest::Test
@@ -17,9 +17,9 @@ class NoticesTest < Minitest::Test
 
   def test_notices_follow_the_cargo_lock_of_each_gem_that_compiles_crates
     expected = Notices::RustGem.app.map(&:heading)
-    notices = File.read(File.join(ROOT, "NOTICES.txt"))
+    notices = File.read(File.join(ROOT, "LICENSE-crates.txt"))
 
-    assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write NOTICES.txt again"
+    assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write LICENSE-crates.txt again"
   end
 
   def test_the_app_s_gems_that_compile_crates_are_found_by_their_cargo_lock

@@ -107,14 +107,15 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "MIT AND ISC AND BSD-3-Clause AND Apache-2.0"
 
-# NOTICES.txt quotes the license texts and notices of the crates that the
-# app's gems compile in, which `rake notices` gathers from the crates and
-# build/notices/ (docs/contributors/building-the-app.md). It is documentation,
-# and each text it quotes stays under its own terms. The table overrides what
-# REUSE would read from the file, since the texts it quotes name their own
-# copyright holders.
+# LICENSE-crates.txt quotes the license texts and notices of the crates that
+# the app's gems compile in, which `rake notices` gathers from the crates and
+# build/notices/ (docs/contributors/building-the-app.md). Its name is that of
+# a license file, which the REUSE Specification lets hold "anything else",
+# and leaves out of the files it covers, so REUSE reads neither the copyright
+# lines nor the licenses it quotes as the file's own. build/notices/selectors-0.37.0/NOTE
+# is setdef's.
 [[annotations]]
-path = ["NOTICES.txt", "build/notices/selectors-0.37.0/NOTE"]
+path = "build/notices/selectors-0.37.0/NOTE"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 setdef"
 SPDX-License-Identifier = "CC0-1.0"

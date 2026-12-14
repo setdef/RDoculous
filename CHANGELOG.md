@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - In the sidebar, a folder's name isn't a link to the folder's index: a reader opens or closes the folder's list by clicking its name, as with a group's title. RDoculous writes each folder's index at the same path as before, such as `docs/contributors/index.html`, so a link to it from another page or site keeps working.
+- The app holds the license texts and notices of the Rust crates that its gems compile in at `app/LICENSE-crates.txt`. Before, it held them at `app/NOTICES.txt`.
 
 ### Fixed
 
