@@ -24,9 +24,5 @@ module RDoculous
     # Whether the sidebars list the page of the file at +path+, from the
     # repository's root: whether no hidden pattern covers it.
     def shows?: (String path) -> bool
-
-    # Those of +files+, by their paths from the repository's root, whose
-    # pages the sidebars list.
-    def shown: (Hash[String, String] files) -> Hash[String, String]
   end
 end

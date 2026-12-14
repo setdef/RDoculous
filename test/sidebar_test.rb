@@ -10,6 +10,4 @@ class SidebarTest < Minitest::Test
   def test_leaves_out_a_page_a_hide_pattern_covers = assert_equal [false, false], %w[AGENTS.md docs/archived/2025/notes.md].map { HIDING.shows?(it) }
 
   def test_shows_every_page_by_default = assert RDoculous::Sidebar::DEFAULT.shows?("AGENTS.md")
-
-  def test_keeps_the_files_whose_pages_it_shows = assert_equal({ "README.md" => "# Shop\n" }, HIDING.shown("README.md" => "# Shop\n", "docs/archived/old.md" => "# Old\n"))
 end
