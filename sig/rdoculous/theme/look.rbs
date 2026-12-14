@@ -21,21 +21,25 @@ module RDoculous
       # Which pages the sidebars list.
       attr_reader sidebar: Sidebar
 
-      # The look of pages titled with +name+, showing +switcher+, linking
-      # +style_sheets+, and listing the pages +sidebar+ shows, or every
-      # page.
-      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar) -> instance
+      # The folder of the site that holds the pages, from which each page
+      # leads its links to the site's root.
+      attr_reader folder: SiteFolder
 
-      # The look of pages titled with +name+, showing +switcher+, linking
-      # +style_sheets+, and listing the pages +sidebar+ shows, or every
-      # page.
-      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar) -> void
+      # The look of pages in +folder+ of the site, or at its root, titled
+      # with +name+, showing +switcher+, linking +style_sheets+, and listing
+      # the pages +sidebar+ shows, or every page.
+      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar, ?folder: SiteFolder) -> instance
+
+      # The look of pages in +folder+ of the site, or at its root, titled
+      # with +name+, showing +switcher+, linking +style_sheets+, and listing
+      # the pages +sidebar+ shows, or every page.
+      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar, ?folder: SiteFolder) -> void
 
       # The versions that the look's switcher lists.
       def versions: () -> Array[_Version]
 
       # The look of the pages of +version+, whose switcher shows it as the
-      # current version.
+      # current version, in the version's folder of the site.
       def showing: (_Version version) -> Look
 
       # RDoc's arguments for the title of +part+'s pages, and for the style

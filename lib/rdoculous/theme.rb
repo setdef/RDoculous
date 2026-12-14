@@ -31,6 +31,8 @@ module RDoculous
 
     def switcher = @look.switcher
 
+    def site_root(prefix) = @look.folder.root_from(prefix)
+
     def contents(prefix, current) = Contents.new(roots: listed, prefix:, current: current&.path)
 
     def generate_file_files

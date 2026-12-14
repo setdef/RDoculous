@@ -20,9 +20,9 @@ class ThemeTest < Minitest::Test
     "examples/cart/app.rb" => "require \"shop\"\n\n# Prints the cart.\nclass CartApp\n  def run = puts(Shop.cart)\nend\n",
   }.freeze
 
-  TRUNK = Version.new("trunk", "trunk", FILES)
-  NEWEST = Version.new("v1.2.1", "v1.2", FILES)
-  OLDER = Version.new("v1.1.0", "v1.1", FILES)
+  TRUNK = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES)
+  NEWEST = Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES)
+  OLDER = Version.new("v1.1.0", RDoculous::SiteFolder.new(["v1.1"]), FILES)
 
   MIT = File.expand_path("../LICENSES/MIT.txt", __dir__)
 
@@ -193,7 +193,7 @@ class ThemeTest < Minitest::Test
 end
 
 class ThemeOfOneVersionTest < Minitest::Test
-  VERSION = ThemeTest::Version.new("trunk", "trunk", ThemeTest::FILES)
+  VERSION = ThemeTest::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemeTest::FILES)
 
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")

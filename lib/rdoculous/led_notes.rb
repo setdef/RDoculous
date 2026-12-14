@@ -8,6 +8,6 @@ module RDoculous
 
     def anchors = notes.anchors.transform_keys { led(it) }
 
-    private def led(page) = File.join(folder, page)
+    private def led(page) = folder.join(page)
   end
 end

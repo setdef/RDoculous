@@ -23,7 +23,7 @@ module RDoculous
       @revision = Revision.new(git:, name: "refs/tags/#{label}")
     end
 
-    def folder = label.rpartition(".").first
+    def folder = SiteFolder.new([label.rpartition(".").first])
 
     def listed = @revision.listed
 

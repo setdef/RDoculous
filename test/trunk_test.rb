@@ -37,7 +37,7 @@ class TrunkTest < Minitest::Test
 
   def test_builds_no_page_of_a_file_that_a_pattern_of_the_settings_covers = assert_equal %w[README.md doc/old.md lib/shop.rb], trunk(excluded: %w[doc/guide.md examples]).files.keys.sort
 
-  def test_is_in_the_trunk_folder = assert_equal "trunk", trunk.folder
+  def test_is_in_the_trunk_folder = assert_equal RDoculous::SiteFolder.new(["trunk"]), trunk.folder
 
   def test_is_labeled_trunk = assert_equal "trunk", trunk.label
 

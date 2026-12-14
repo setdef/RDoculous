@@ -8,6 +8,6 @@ module RDoculous
 
     def initialize(version) = @version = version
 
-    def write(site) = FileUtils.cp_r(File.join(site, @version.folder), File.join(site, NAME))
+    def write(site) = FileUtils.cp_r(@version.folder.in(site), File.join(site, NAME))
   end
 end

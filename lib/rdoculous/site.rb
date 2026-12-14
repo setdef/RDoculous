@@ -33,6 +33,6 @@ module RDoculous
       reference(version, look).write(folder)
     end
 
-    private def reference(version, look) = Reference.new(look: look.showing(version), version:, err: @err)
+    private def reference(version, look) = Reference.new(look:, version:, err: @err)
   end
 end

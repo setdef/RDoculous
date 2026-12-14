@@ -17,7 +17,7 @@ module RDoculous
 
     private def versions = @switcher.versions.map { Entry.of(it, latest: @switcher.latest) }
 
-    private def style_sheets = names.map { File.join(folder, it) }
+    private def style_sheets = names.map { folder.join(it) }
 
     private def names = [ALIKI_STYLE_SHEET, *[Theme::STYLESHEET, *@style_sheets].map { File.basename(it) }]
 

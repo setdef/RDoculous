@@ -8,7 +8,7 @@ class ReferenceTest < Minitest::Test
   # A version whose docs are built from +files+, and which holds +others+
   # too, such as images.
   Version = Data.define(:files, :others, :main_page) do
-    def folder = "v1.2"
+    def folder = RDoculous::SiteFolder.new(["v1.2"])
     def label = "v1.2.3"
     def copies(paths) = files.merge(others).slice(*paths)
   end

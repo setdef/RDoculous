@@ -10,7 +10,7 @@ class ReleaseTest < Minitest::Test
 
   def test_leaves_out_tags_that_name_no_release = assert_equal %w[v2.0.0], labels(%w[v2.0.0 v2.1.0-rc.1 v2.2 2.3.0 nightly v2.4.0.pre v2.5.0.1 release-v2.6.0])
 
-  def test_names_its_folder_for_its_minor_version = assert_equal "v1.10", release("v1.10.3").folder
+  def test_names_its_folder_for_its_minor_version = assert_equal RDoculous::SiteFolder.new(["v1.10"]), release("v1.10.3").folder
 
   def test_is_labeled_with_its_tag = assert_equal "v1.10.3", release("v1.10.3").label
 

@@ -21,7 +21,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
   # as Sources selects no image.
   IMAGES = { "doc/images/chart.png" => "PNG" }.freeze
 
-  VERSION = Version.new("trunk", "trunk", FILES)
+  VERSION = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES)
 
   def setup
     @site = Dir.mktmpdir("rdoculous-github-markdown-test-")

@@ -14,7 +14,7 @@ module RDoculous
 
       def href(root) = root.join(path).to_s
 
-      def path = File.join(folder, "index.html")
+      def path = folder.join("index.html")
     end
   end
 end

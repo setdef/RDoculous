@@ -36,6 +36,6 @@ module RDoculous
     def names: () -> Array[String]
 
     # The folder of the version whose style sheets the page links.
-    def folder: () -> String
+    def folder: () -> SiteFolder
   end
 end

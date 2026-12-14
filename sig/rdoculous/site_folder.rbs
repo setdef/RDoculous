@@ -1,0 +1,36 @@
+module RDoculous
+  # A folder of the site that holds a version's docs, such as trunk, v1.2, or
+  # latest, or the site's root itself.
+  class SiteFolder < Data
+    # The site's root.
+    ROOT: SiteFolder
+
+    # The name of each folder on the way from the site's root to the folder,
+    # none for the root itself.
+    attr_reader names: Array[String]
+
+    # The folder that +names+ lead to from the site's root.
+    def self.new: (names: Array[String]) -> instance
+                | (Array[String] names) -> instance
+
+    # The folder that +names+ lead to from the site's root.
+    def initialize: (names: Array[String]) -> void
+                  | (Array[String] names) -> void
+
+    # The folder's path from the site's root, such as v1.2, or an empty
+    # string for the root itself.
+    def path: () -> String
+
+    # The folder in the site in the folder +site+.
+    def in: (String | Pathname site) -> Pathname
+
+    # The path from the site's root of +page+, a path in the folder:
+    # v1.2/doc/guide_md.html for doc/guide_md.html in v1.2, and
+    # doc/guide_md.html in the root.
+    def join: (String page) -> String
+
+    # The path to the site's root from a page in the folder whose path to
+    # the folder is +prefix+: ../.. for .. in v1.2, and .. for .. in the root.
+    def root_from: (Pathname | String prefix) -> Pathname
+  end
+end

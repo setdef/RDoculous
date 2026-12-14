@@ -44,7 +44,7 @@ module RDoculous
     def initialize: (git: Git, tag: String, ?sources: Sources) -> void
 
     # vMAJOR.MINOR, such as v1.2 for v1.2.3.
-    def folder: () -> String
+    def folder: () -> SiteFolder
 
     # The path of each plain file of the tag.
     def listed: () -> Array[String]

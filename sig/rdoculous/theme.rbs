@@ -67,6 +67,10 @@ module RDoculous
     # The switcher that each page shows.
     def switcher: () -> Switcher
 
+    # The path to the site's root from a page whose path to the root of the
+    # docs is +prefix+.
+    def site_root: (Pathname prefix) -> Pathname
+
     # Writes Aliki's style sheets and scripts, then RDoculous' script and the
     # notice of Aliki's license, into the docs' folder.
     def write_style_sheet: () -> void

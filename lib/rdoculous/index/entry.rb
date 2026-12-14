@@ -6,6 +6,8 @@ module RDoculous
       def self.of(version, latest:) = at(Switcher::Link.to(version, latest:, current: nil), version)
 
       def self.at(link, version) = new(name: link.label, href: link.path, folder: link.folder, latest: link.latest, semver: version.semver, gem_version: version.gem_version)
+
+      def folder = super.path
     end
   end
 end

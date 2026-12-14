@@ -8,7 +8,7 @@ class SidebarSectionsTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
   end
 
-  VERSION = Version.new("v1.2.1", "v1.2", {
+  VERSION = Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), {
     "README.md" => "# Shop\n",
     "CONTRIBUTING.md" => "# Contributing\n",
     "docs/contributors/roles.md" => "# Roles\n",

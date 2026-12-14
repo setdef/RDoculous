@@ -6,7 +6,7 @@ require_relative "test_helper"
 class UnparseableFilesTest < Minitest::Test
   # A version whose docs are built from +files+.
   Version = Data.define(:files) do
-    def folder = "v0.9"
+    def folder = RDoculous::SiteFolder.new(["v0.9"])
     def label = "v0.9.1"
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.slice(*paths)

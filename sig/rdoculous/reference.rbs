@@ -8,8 +8,8 @@ module RDoculous
     @publication: Publication
 
     # The docs of +version+, whose pages look as +look+ says: with the
-    # project's name, the switcher, the project's style sheets, and the
-    # sidebar's sections. It says on +err+ each file of the version that RDoc
+    # project's name, the switcher, which shows +version+ as the current
+    # version, the project's style sheets, and the sidebar's sections. It says on +err+ each file of the version that RDoc
     # can't parse and so leaves out.
     def initialize: (look: Theme::Look, version: _Version, ?err: IO) -> void
 

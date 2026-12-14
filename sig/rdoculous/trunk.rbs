@@ -5,6 +5,9 @@ module RDoculous
   class Trunk
     include Documented
 
+    # The folder of trunk's docs in the site.
+    FOLDER: SiteFolder
+
     @revision: Revision
 
     # Which of the repository's files the docs are built from.
@@ -15,7 +18,7 @@ module RDoculous
     def initialize: (git: Git, ?sources: Sources) -> void
 
     # Always trunk.
-    def folder: () -> String
+    def folder: () -> SiteFolder
 
     # Always trunk.
     def label: () -> String

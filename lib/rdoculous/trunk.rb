@@ -4,6 +4,8 @@ module RDoculous
   class Trunk
     include Documented
 
+    FOLDER = SiteFolder.new(["trunk"])
+
     attr_reader :sources
 
     def initialize(git:, sources: Sources::DEFAULT)
@@ -11,7 +13,7 @@ module RDoculous
       @revision = Revision.new(git:, name: "HEAD")
     end
 
-    def folder = "trunk"
+    def folder = FOLDER
 
     def label = "trunk"
 

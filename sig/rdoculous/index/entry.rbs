@@ -10,8 +10,9 @@ module RDoculous
       # such as v1.2/index.html.
       attr_reader href: String
 
-      # The version's folder in the site, such as trunk or v1.2.
-      attr_reader folder: String
+      # The path of the version's folder from the site's root, such as trunk
+      # or v1.2.
+      def folder: () -> String
 
       # Whether the version is the latest one, which the switcher marks and
       # whose docs latest/ holds.
@@ -37,15 +38,15 @@ module RDoculous
       # and whose main page is at +href+, which is the latest version when
       # +latest+, and whose version SemVer writes as +semver+ and RubyGems as
       # +gem_version+.
-      def self.new: (String name, String href, String folder, bool latest, String? semver, String? gem_version) -> instance
-                  | (name: String, href: String, folder: String, latest: bool, semver: String?, gem_version: String?) -> instance
+      def self.new: (String name, String href, SiteFolder folder, bool latest, String? semver, String? gem_version) -> instance
+                  | (name: String, href: String, folder: SiteFolder, latest: bool, semver: String?, gem_version: String?) -> instance
 
       # The entry of the version labeled +name+, whose docs are in +folder+
       # and whose main page is at +href+, which is the latest version when
       # +latest+, and whose version SemVer writes as +semver+ and RubyGems as
       # +gem_version+.
-      def initialize: (String name, String href, String folder, bool latest, String? semver, String? gem_version) -> void
-                    | (name: String, href: String, folder: String, latest: bool, semver: String?, gem_version: String?) -> void
+      def initialize: (String name, String href, SiteFolder folder, bool latest, String? semver, String? gem_version) -> void
+                    | (name: String, href: String, folder: SiteFolder, latest: bool, semver: String?, gem_version: String?) -> void
     end
   end
 end

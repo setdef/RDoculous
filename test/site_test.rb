@@ -146,7 +146,7 @@ class SiteTest < Minitest::Test
   # site builds.
   Peeking = Data.define(:parent, :seen) do
     def label = "trunk"
-    def folder = "trunk"
+    def folder = RDoculous::SiteFolder.new(["trunk"])
     def main_page = RDoculous::MainPage::DEFAULT
     def semver = nil
     def gem_version = nil
@@ -155,14 +155,14 @@ class SiteTest < Minitest::Test
   end
 
   def test_says_what_it_builds = in_folder do |public|
-    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" }), Version.new("v0.1.0", "v0.1", {})]
+    versions = [Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n" }), Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), {})]
     _, err = SiteTest.build_into(public, project: Project.new("Cart", versions))
 
     assert_equal "rdoculous: building trunk\nrdoculous: building v0.1.0\nrdoculous: wrote the site to #{public}\n", err
   end
 
   def test_says_on_the_same_stream_which_file_of_which_version_it_leaves_out = in_folder do |public|
-    versions = [Version.new("trunk", "trunk", { "README.md" => "# Cart\n", "sig/cart.rbs" => "class Cart\n  def total: (\nend\n" }), Version.new("v0.1.0", "v0.1", {})]
+    versions = [Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n", "sig/cart.rbs" => "class Cart\n  def total: (\nend\n" }), Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), {})]
     output, err = SiteTest.build_into(public, project: Project.new("Cart", versions))
 
     assert_match(%r{\Ardoculous: building trunk\nrdoculous: trunk: leaving out sig/cart\.rbs, which RDoc can't parse: .*\nrdoculous: building v0\.1\.0\n}, err)
@@ -326,7 +326,7 @@ puts 1
     assert_equal %w[public], Dir.children(File.dirname(public))
   end
 
-  private def cart = Project.new("Cart", [Version.new("trunk", "trunk", { "README.md" => "# Cart\n" })])
+  private def cart = Project.new("Cart", [Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n" })])
 
   private def in_folder = Dir.mktmpdir { yield File.join(it, "public") }
 
