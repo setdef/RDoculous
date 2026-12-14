@@ -1,6 +1,6 @@
 module RDoculous
-  # A page of a version's docs, made from a Markdown or RDoc file, as the
-  # sidebar lists it.
+  # A page of a version's docs, made from a Markdown or RDoc file or from an
+  # example's source, as the sidebar lists it.
   class Page < Data
     # The path of the main page, which RDoc renders as the version's
     # index.html.

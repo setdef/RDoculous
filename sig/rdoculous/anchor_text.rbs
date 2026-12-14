@@ -12,6 +12,11 @@ module RDoculous
     # names raises IndexError.
     def self.folder: (Array[String] path) -> AnchorText
 
+    # The anchor text of the source file at +file+, its path from the
+    # repository's root, derived from its name without its extension, such
+    # as cart_test for test/cart_test.rb.
+    def self.source: (String file) -> AnchorText
+
     # The path of the folder or page from the repository's root, such as
     # docs/reference.
     attr_reader path: String

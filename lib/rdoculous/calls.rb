@@ -10,6 +10,8 @@ module RDoculous
 
     def folder(path) = apply(AnchorText.folder(path)).humanized
 
+    def source(file) = apply(AnchorText.source(file)).humanized
+
     def apply(anchor) = all.reduce(anchor) { |text, call| call.apply(text) }
   end
 end

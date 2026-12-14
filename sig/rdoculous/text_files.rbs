@@ -1,6 +1,7 @@
 module RDoculous
   # The files of a run of RDoc that get pages a reader browses: its Markdown
-  # and RDoc files, and the examples RDoc parsed.
+  # and RDoc files, and the source files it gives a page that shows their
+  # source, such as its examples.
   class TextFiles < Data
     # The text files among +files+, a run's, listed as +sidebar+ says.
     def self.of: (Array[RDoc::TopLevel] files, Sidebar sidebar) -> TextFiles
@@ -28,5 +29,9 @@ module RDoculous
 
     # A page of each of +list+, but the main page.
     def pages_of: (Array[RDoc::TopLevel] list) -> Array[Page]
+
+    # The page of +file+: a SourcePage when the file's type is in the
+    # with-files of the section of the sidebar that holds it, else a Page.
+    def page_of: (RDoc::TopLevel file) -> Page
   end
 end

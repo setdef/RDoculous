@@ -8,6 +8,8 @@ module RDoculous
 
     def self.folder(path) = at(path.join("/"), path.fetch(-1))
 
+    def self.source(file) = at(file, File.basename(file, ".*"))
+
     def call(text) = written ? self : with(written: text)
 
     def rewrite(pattern, replacement) = with(derived: derived.gsub(pattern, replacement))

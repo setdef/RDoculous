@@ -287,6 +287,7 @@ puts 1
     assert_includes File.read(File.join(trunk, "demos/widgets/barchart_rb.html")), "<p>Draws a bar chart.</p>"
     assert_includes File.read(File.join(trunk, "demos/app_todo/app_js.html")), "console.log(1)"
     assert_equal %w[./demos/app_todo/app_js.html ./demos/widgets/barchart_rb.html], sidebar.scan(/href="([^"]+_(?:rb|js|ts)\.html)"/).flatten
+    assert_includes sidebar, '<a href="./demos/widgets/barchart_rb.html">Barchart</a>'
     assert_empty Dir.glob("**/{app_ts,cart_test_rb}.html", base: trunk)
   ensure
     repository&.delete

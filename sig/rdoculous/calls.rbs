@@ -29,6 +29,13 @@ module RDoculous
     # A +path+ without names raises IndexError.
     def folder: (Array[String] path) -> String
 
+    # The anchor text of the page of the source file at +file+, its path
+    # from the repository's root: the text of the first path call that
+    # matches it, else its name without its extension, as the regular
+    # expressions before that rewrite it, humanized as a folder's name is,
+    # such as Cart Test for test/cart_test.rb.
+    def source: (String file) -> String
+
     # +anchor+ as the calls leave it, each applied in turn.
     def apply: (AnchorText anchor) -> AnchorText
   end
