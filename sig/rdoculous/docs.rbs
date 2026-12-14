@@ -28,10 +28,5 @@ module RDoculous
 
     # The version's main page.
     def main_page: () -> MainPage
-
-    # Whether the file at +path+ in the version gets a page that shows its
-    # source: a file whose type the section that holds it lists, and an
-    # example's Ruby file, whatever its section lists.
-    def listing?: (String path) -> bool
   end
 end

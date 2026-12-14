@@ -20,12 +20,16 @@ class HiddenPagesTest < Minitest::Test
 
   HIDDEN = %w[AGENTS.md docs/archived examples/verify_*].map { RDoculous::PathPattern.new(text: it) }
 
+  # The sections of section "Pages" with-files="rb", so that the example's
+  # Ruby file gets a page.
+  EXAMPLES = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)])
+
   # Each test builds the docs, so a change to the code that renders them
   # changes what each test reads.
   def setup
     @site = Dir.mktmpdir("rdoculous-hidden-pages-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: [], sidebar: RDoculous::Sidebar.new(hidden: HIDDEN))
+    look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: [], sidebar: RDoculous::Sidebar.new(hidden: HIDDEN, sections: EXAMPLES))
     RDoculous::Reference.new(look:, version: VERSION).write(@site)
   end
 

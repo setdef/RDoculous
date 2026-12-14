@@ -3,8 +3,9 @@
 require_relative "repository"
 
 # A project with three minor versions, a prerelease, and changes in its
-# checkout, whose guide and examples show an image, made once for the tests
-# that read it, and deleted when they end.
+# checkout, whose guide and examples show an image, and whose settings give
+# its examples' Ruby files pages, made once for the tests that read it, and
+# deleted when they end.
 module Shop
   def self.repository = @repository ||= build
 
@@ -12,6 +13,7 @@ module Shop
     repository = Repository.new
     repository.write(
       ".gitignore" => "doc/ignored.md\n",
+      ".config/rdoculous/config.kdl" => %(section "Examples" path="examples/**" with-files="rb"\n),
       "README.md" => "# Shop\n\nRelease 1.1.0.\n\nRead [the guide](doc/guide.md).\n",
       "doc/guide.md" => "# Guide\n\nBack to [the README](../README.md#shop).\n\n![cart](images/cart.png)\n",
       "doc/images/cart.png" => "A picture of the cart.\n",

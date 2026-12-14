@@ -1,7 +1,8 @@
 module RDoculous
-  # RDoc's parser of a file that gets a page showing its source, such as a
-  # Ruby file in examples/, which makes the file a page of the docs, as a
-  # Markdown file is, and adds nothing to the reference.
+  # RDoc's parser of a file that gets a page showing its source, a file
+  # whose type is in the with-files of the section that holds it, which
+  # makes the file a page of the docs, as a Markdown file is, and adds
+  # nothing to the reference.
   class Listing < RDoc::Parser
     include RDoc::Parser::Text
 

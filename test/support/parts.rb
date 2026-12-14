@@ -11,6 +11,10 @@ module Parts
 
   def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, sections:)
 
+  # The docs of a version whose one section, over examples/, gives its Ruby
+  # files listings.
+  def self.examples = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]))
+
   # The docs of a version whose one section, over demos/, gives its
   # JavaScript files listings.
   def self.scripts = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.js]))]))

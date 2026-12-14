@@ -7,7 +7,5 @@ module RDoculous
     def self.of(version, files, look) = new(version:, files:, sections: look.sidebar.sections)
 
     def main_page = version.main_page
-
-    def listing?(path) = super || Examples.source?(path)
   end
 end

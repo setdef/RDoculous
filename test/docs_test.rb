@@ -12,7 +12,9 @@ class DocsTest < Minitest::Test
 
   def test_gives_no_file_a_listing_without_file_types_in_its_sections = assert_equal false, DOCS.listing?("demos/cart.rb")
 
-  def test_gives_a_ruby_example_a_listing_whatever_its_sections_say = assert DOCS.listing?("examples/cart/app.rb")
+  def test_gives_a_ruby_example_no_listing_without_its_type_in_its_section = assert_equal false, DOCS.listing?("examples/cart/app.rb")
+
+  def test_gives_a_ruby_example_a_listing_with_its_type_in_its_section = assert Parts.examples.listing?("examples/cart/app.rb")
 
   def test_leaves_a_markdown_example_to_rdoc = assert_equal false, DOCS.listing?("examples/cart/README.md")
 end

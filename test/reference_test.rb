@@ -117,7 +117,7 @@ class ReferenceTest < Minitest::Test
   end
 
   def test_shows_an_image_from_the_root_of_the_version_on_the_pages_of_an_example_and_a_class = in_folder do |site, folder|
-    write({ "examples/cart/app.rb" => "# Prints the cart.\n#\n# rdoc-image:/doc/images/cart.png\nputs 1\n", "lib/shop.rb" => "# A shop.\n#\n# rdoc-image:/doc/images/cart.png\nmodule Shop\nend\n" }, site, others: { "doc/images/cart.png" => "cart" })
+    write({ "examples/cart/app.rb" => "# Prints the cart.\n#\n# rdoc-image:/doc/images/cart.png\nputs 1\n", "lib/shop.rb" => "# A shop.\n#\n# rdoc-image:/doc/images/cart.png\nmodule Shop\nend\n" }, site, others: { "doc/images/cart.png" => "cart" }, sidebar: EXAMPLES)
 
     assert_includes File.read(File.join(folder, "examples/cart/app_rb.html")), 'src="../../doc/images/cart.png"'
     assert_includes File.read(File.join(folder, "Shop.html")), 'src="doc/images/cart.png"'
@@ -142,7 +142,7 @@ class ReferenceTest < Minitest::Test
   }.freeze
 
   def test_leads_every_link_between_the_docs_and_the_examples_to_a_page_or_file_that_exists = in_folder do |site, _folder|
-    notes = write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" })
+    notes = write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" }, sidebar: EXAMPLES)
 
     assert_empty RDoculous::Pages.new(site, [notes]).broken_links
   end
@@ -154,7 +154,7 @@ class ReferenceTest < Minitest::Test
   end
 
   def test_links_a_class_s_name_in_an_example_s_comment_to_its_page = in_folder do |site, folder|
-    write({ "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n", "examples/cart/app.rb" => "# Prints the cart of Shop.\nputs 1\n" }, site)
+    write({ "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n", "examples/cart/app.rb" => "# Prints the cart of Shop.\nputs 1\n" }, site, sidebar: EXAMPLES)
 
     assert_includes File.read(File.join(folder, "examples/cart/app_rb.html")), '<a href="../../Shop.html"><code>Shop</code></a>'
   end
@@ -221,10 +221,14 @@ class ReferenceTest < Minitest::Test
     assert_includes docs.anchors.fetch("v1.2/Shop.html"), "module-shop-prices"
   end
 
-  private def write(files, site, others: {}, style_sheets: [], main_page: nil)
+  # The sidebar of section "Examples" path="examples/**" with-files="rb", so
+  # that each example's Ruby file gets a page.
+  EXAMPLES = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: "Examples", pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]))
+
+  private def write(files, site, others: {}, style_sheets: [], main_page: nil, sidebar: RDoculous::Sidebar::DEFAULT)
     version = Version.new(files, others, RDoculous::MainPage.new(named: main_page))
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets:), version:).write(site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets:, sidebar:), version:).write(site)
   end
 
   private def with_style_sheet(text)

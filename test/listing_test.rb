@@ -28,6 +28,8 @@ class ListingTest < Minitest::Test
 
   def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Listing, parser
 
+  def test_leaves_a_ruby_file_in_examples_to_rdoc_without_its_type_in_its_section = refute_instance_of RDoculous::Listing, parser(part: Parts.docs)
+
   def test_leaves_a_markdown_example_to_rdoc = refute_instance_of RDoculous::Listing, parser("# The cart\n", name: "examples/cart/README.md")
 
   def test_leaves_a_ruby_file_of_the_docs_to_rdoc = refute_instance_of RDoculous::Listing, parser(name: "lib/shop.rb", part: Parts.docs)
@@ -66,7 +68,7 @@ class ListingTest < Minitest::Test
     assert_equal "examples/cart/app.rb:2 Multiline directive :call-seq: should end with a blank line.\n", warning.message
   end
 
-  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.docs)
+  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples)
     options = RDoc::Options.new.tap { it.place(part) }
     top_level = RDoc::Store.new(options).add_file("/run/#{name}", relative_name: name)
     RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))

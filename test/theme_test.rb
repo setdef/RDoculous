@@ -26,6 +26,10 @@ class ThemeTest < Minitest::Test
 
   MIT = File.expand_path("../LICENSES/MIT.txt", __dir__)
 
+  # The sidebar of a project whose settings give section "Pages"
+  # with-files="rb", so that its example's Ruby file gets a page.
+  SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)]))
+
   PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html doc/index.html doc/tour/index.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
 
   # Each test builds the docs, and none shares a build made before it, so a
@@ -33,7 +37,7 @@ class ThemeTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [TRUNK, NEWEST, OLDER], latest: NEWEST, current: NEWEST)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: NEWEST).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: [], sidebar: SIDEBAR), version: NEWEST).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -82,7 +86,7 @@ class ThemeTest < Minitest::Test
   end
 
   def test_lists_the_examples_in_the_docs_sidebar_but_not_in_the_search
-    assert_includes read("index.html"), %(<a href="./examples/cart/app_rb.html"><code>app.rb</code></a>)
+    assert_includes read("index.html"), %(<a href="./examples/cart/app_rb.html">App</a>)
     refute_path_exists File.join(@site, "v1.2", "examples", "cart", "README.md")
     assert_empty search.select { it["path"].include?("examples") }
   end
@@ -121,7 +125,7 @@ class ThemeTest < Minitest::Test
 
   def test_lists_the_examples_by_folder_in_the_docs_sidebar_marking_the_one_being_read = assert_includes read("examples/cart/app_rb.html").delete("\n"),
     '<li><details open><summary><a href="../../examples/cart/index.html">Cart</a></summary><ul class="link-list">' \
-      '<li><a href="../../examples/cart/README_md.html">The cart</a></li><li><a href="../../examples/cart/app_rb.html" aria-current="page"><code>app.rb</code></a></li>'
+      '<li><a href="../../examples/cart/README_md.html">The cart</a></li><li><a href="../../examples/cart/app_rb.html" aria-current="page">App</a></li>'
 
   def test_finds_only_the_reference_in_the_search = assert_equal [%w[Shop module]], search.map { it.values_at("name", "type") }
 
@@ -193,7 +197,7 @@ class ThemeOfOneVersionTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: VERSION).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: [], sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)

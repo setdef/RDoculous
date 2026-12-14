@@ -5,7 +5,7 @@ require_relative "test_helper"
 require_relative "support/shop"
 
 class SiteTest < Minitest::Test
-  def self.build_into(output, project: RDoculous::Project.new(Shop.repository.root))
+  def self.build_into(output, project: RDoculous::Project.at(Shop.repository.root))
     err = StringIO.new
     RDoculous::Site.new(project:, output:, err:).build
     [output, err.string]
@@ -287,6 +287,16 @@ puts 1
     assert_equal %w[./demos/app_todo/app_js.html ./demos/widgets/barchart_rb.html], sidebar.scan(/href="([^"]+_(?:rb|js|ts)\.html)"/).flatten
     assert_includes sidebar, '<a href="./demos/widgets/barchart_rb.html">Barchart</a>'
     assert_empty Dir.glob("**/{app_ts,cart_test_rb}.html", base: trunk)
+  ensure
+    repository&.delete
+  end
+
+  def test_gives_an_example_s_ruby_file_no_page_without_a_section_of_its_type = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Shop\n", "examples/app_all_events/README.md" => "# Every Terminal Event\n", "examples/app_all_events/app.rb" => "puts 1\n").commit
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+
+    assert_path_exists File.join(public, "trunk/examples/app_all_events/README_md.html")
+    refute_path_exists File.join(public, "trunk/examples/app_all_events/app_rb.html")
   ensure
     repository&.delete
   end
