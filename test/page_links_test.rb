@@ -26,6 +26,8 @@ class PageLinksTest < Minitest::Test
 
   def test_sends_a_link_to_a_file_with_a_listing_to_its_page_with_its_fragment = assert_includes link("../demos/app.js#top", part: Parts.scripts), 'href="../demos/app_js.html#top"'
 
+  def test_escapes_the_page_s_url_for_html = assert_includes link(%(other%22.md#a"b)), 'href="other&quot;_md.html#a&quot;b"'
+
   def test_leaves_a_link_to_a_file_of_a_type_no_section_lists_as_it_is = assert_includes link("../demos/app.css", part: Parts.scripts), 'href="../demos/app.css"'
 
   def test_notes_no_file_to_copy_for_a_link_to_a_signature = assert_empty linked_files("../sig/shop/cart.rbs")

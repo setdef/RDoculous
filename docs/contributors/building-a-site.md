@@ -44,6 +44,7 @@ A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps
 - **The order of the prepends matters.** `FileLinks` must read a URL before `PageLinks` sends it to a page, or it would copy the page as a file; `RootLinks`, prepended last, runs first, so the others read an ordinary relative URL. `lib/rdoculous.rb` has that order.
 - In a page that RDoc renders, such as a Ruby file's comments, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the site, not of the repository.
 - A relative URL in a comment in `lib/` leads from the folder of its class's page, such as `Shop/`, as a browser reads it.
+- RDoc gives `gen_url` a URL escaped for HTML, and writes the URL that reaches its own `gen_url` into the page unchanged, so a module that sends a link to another URL escapes that URL for HTML. RDoculous reads the escapes of a path in a link, such as `a%22b.md`, so a quote in the path would otherwise end the `href`.
 
 ## Markdown renders as GitHub renders it
 

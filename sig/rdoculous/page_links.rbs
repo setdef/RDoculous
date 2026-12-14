@@ -17,8 +17,9 @@ module RDoculous
     @from_path: String
     @context: RDoc::CodeObject
 
-    # The link for +url+, with +text+ as its label: to the page of the file
-    # +url+ leads to, as PlacedStore#linked_page gives it, such as
+    # The link for +url+, a URL escaped for HTML as RDoc gives it, with
+    # +text+ as its label: to the page of the file +url+ leads to, escaped
+    # for HTML, as PlacedStore#linked_page gives it, such as
     # ../Shop/Cart.html for ../lib/shop/cart.rb#L3, ../index.html#install
     # for ../README.md#install, or ../demos/app_js.html#top for
     # ../demos/app.js#top from doc/guide_md.html; RDoc's link when the
