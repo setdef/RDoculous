@@ -39,11 +39,12 @@ Gem::Specification.new do |spec|
   # files that pages link to, and the text of each page's title.
   spec.add_dependency "html-pipeline", "~> 3.2"
   spec.add_dependency "selma", "~> 0.5"
-  # Parses each Ruby example, to find the comment that leads it. RDoc
-  # depends on it too, so the app gains no gem.
+  # Parses each Ruby file that gets a page showing its source, to find the
+  # comment that leads it. RDoc depends on it too, so the app gains no gem.
   spec.add_dependency "prism", "~> 2.3"
-  # Humanizes a folder's name for its anchor text in the sidebar, and a
-  # section's or group's pattern for its title. It has no dependencies.
+  # Humanizes a folder's name and a source file's name for their anchor
+  # text in the sidebar, and a section's or group's pattern for its title.
+  # It has no dependencies.
   spec.add_dependency "dry-inflector", "~> 1.3"
   # Loads each file of lib/ by the constant it defines, so no list of
   # requires keeps the order in which they load. html-pipeline depends on

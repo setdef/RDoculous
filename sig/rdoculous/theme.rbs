@@ -100,7 +100,8 @@ module RDoculous
     # the look's sidebar shows, but the main page, made once.
     def listed: () -> Array[Folder]
 
-    # The run's Markdown and RDoc files and the examples RDoc parsed.
+    # The run's Markdown and RDoc files, and the source files whose types are
+    # in the with-files of the sections that hold them.
     def text: () -> TextFiles
   end
 end

@@ -1,5 +1,5 @@
 module RDoculous
-  # The patterns of paths that RDoculous reads, such as examples/**/*.rb.
+  # The patterns of paths that RDoculous reads, such as examples/**/*.md.
   module Glob
     # Whether +path+, with / between folders, matches +pattern+, in which **
     # matches any folders and {a,b} either a or b.
