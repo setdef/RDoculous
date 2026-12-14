@@ -48,6 +48,8 @@ class FileLinksTest < Minitest::Test
 
   private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", part: nil, pages: PAGES.to_h { [it, RDoc::Parser::Simple] })
     store = RDoc::Store.new(RDoc::Options.new)
+    # RDoculous runs RDoc with a version's README as its main page.
+    store.options.main_page = "README.md"
     store.options.place(part) if part
     pages.each { |path, parser| store.add_file(path, parser:) }
     document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
