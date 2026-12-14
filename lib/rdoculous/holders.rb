@@ -4,7 +4,10 @@ module RDoculous
   class Holders < Data.define(:all)
     NONE = new(all: [])
 
-    def gather(folder) = folder.pages.partition { holder(it.file) }.then { |held, loose| folder.with(pages: loose, groups: folders(held, nil)) }
+    def gather(folder)
+      held, loose = folder.pages.partition { holder(it.file) }
+      folder.with(pages: loose, groups: folders(held, nil))
+    end
 
     def folders(pages, rest) = held(pages, rest).map { |holder, inside| holder.folder(inside) }
 
