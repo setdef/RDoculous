@@ -42,6 +42,14 @@ class StagedCheckoutTest < Minitest::Test
     assert_equal %w[all all], [git(@checkout, "show", "HEAD:notes.txt"), git(worktree, "show", "HEAD:notes.txt")]
   end
 
+  def test_leaves_out_a_file_added_with_intent_to_add
+    File.write(File.join(@repository, "draft.md"), "draft")
+    git(@repository, "add", "--intent-to-add", "draft.md")
+    git(@repository, "commit", "--quiet", "--allow-empty", "--message", "Keep the draft out")
+
+    assert_equal "notes.txt\n", git(@checkout, "ls-tree", "--name-only", "HEAD")
+  end
+
   private def commit_notes(folder, text)
     File.write(File.join(folder, "notes.txt"), text)
     git(folder, "add", "notes.txt")

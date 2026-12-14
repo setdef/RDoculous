@@ -32,12 +32,22 @@ class StagedCheckout
   def environment = @environment ||= git({}, "rev-parse", "--local-env-vars").split.filter_map { [it, nil] if ENV.key?(it) }.to_h
 
   def write
-    staged = git({}, "-C", @repository, "ls-files", "--stage", "-z")
     git(environment, "clone", "--quiet", "--shared", "--no-checkout", "--no-tags", "--single-branch", @repository, folder)
-    in_checkout("update-index", "-z", "--index-info", input: staged)
+    in_checkout("update-index", "-z", "--index-info", input: staged_entries)
     commit = in_checkout("commit-tree", "--no-gpg-sign", "-p", "HEAD", "-m", "Files staged for the next commit", in_checkout("write-tree").chomp)
     in_checkout("reset", "--quiet", "--hard", commit.chomp)
   end
+
+  # `git add --intent-to-add` puts an entry in the index that `git commit`
+  # leaves out and `ls-files --stage` lists as an empty file. With
+  # --ita-invisible-in-index, `diff-files` lists each such entry as a file
+  # added in the work tree.
+  private def staged_entries
+    intended = in_repository("diff-files", "--name-only", "-z", "--diff-filter=A", "--ita-invisible-in-index").split("\0")
+    in_repository("ls-files", "--stage", "-z").split("\0").reject { intended.include?(it.split("\t", 2).last) }.map { "#{it}\0" }.join
+  end
+
+  private def in_repository(*) = git({}, "-C", @repository, *)
 
   private def in_checkout(*, input: "") = git(environment, "-C", folder, *IDENTITY, *, input:)
 
