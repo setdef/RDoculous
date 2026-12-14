@@ -7,7 +7,7 @@ require "open3"
 # reads, so they can run in any order, and at once. Poka-Yoke Mutation runs the
 # whole suite once for each mutant, which takes far longer, so `rake pym` runs
 # apart from the gate, after the work it checks.
-GATE = %w[test:ruby rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint usage:reference reuse:lint].freeze
+GATE = %w[test:ruby rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint usage:reference reuse:lint site].freeze
 
 desc "Run every check of the gate at once, and fail when any fails"
 task :gate do
