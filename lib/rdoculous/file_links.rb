@@ -12,6 +12,6 @@ module RDoculous
 
     def handle_RDOCLINK(url) = super.tap { url[IMAGE, 1]&.then { note(it) } }
 
-    private def note(url) = @context.store.note_file(FileLink.new(url:, page: version_page))
+    private def note(url) = @context.store.note_file(FileLink.new(url:, page: @from_path))
   end
 end

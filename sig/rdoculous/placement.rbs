@@ -1,10 +1,6 @@
 module RDoculous
   # What Placement asks of the part a run renders.
   interface _Placing
-    # The folders, outermost first, from the root of the version's docs to
-    # where the run writes.
-    def folders: () -> Array[String]
-
     # The classes and modules that a link to a source file leads to, or nil
     # when the run's own pages lead there.
     def class_pages: () -> ClassPages?
@@ -15,12 +11,9 @@ module RDoculous
     def listing?: (String path) -> bool
   end
 
-  # The place of a run that nothing places: the root of the version's docs,
-  # whose own class pages a link to a source file leads to.
+  # The part of a run that nothing places, whose own class pages a link to
+  # a source file leads to.
   module Unplaced
-    # None: the run writes at the root of the version's docs.
-    def self.folders: () -> Array[String]
-
     # Nil: a link to a source file leads to the run's own class pages.
     def self.class_pages: () -> nil
 
@@ -29,22 +22,15 @@ module RDoculous
   end
 
   # The part of a version that one run of RDoc renders, kept in RDoc's
-  # options, which RDoc reads before it parses a file. A run whose root is a
-  # folder of the version, such as examples/, writes its pages into that
-  # folder of the version's docs, so a URL on one of its pages leads from the
-  # page's path in the version, and a link to a source file leads to a class's
-  # page in another run's pages. A run that nothing places is at the root of
-  # the version.
+  # options, which RDoc reads before it parses a file, so that the run's
+  # parsers and pages can ask it which files get listings. A run's root is
+  # the version's root, so a file's path in the run is its path in the
+  # version.
   module Placement
     @part: _Placing?
 
-    # Places the run at +part+, the part of the version it renders, whose
-    # folders its pages sit in.
+    # Places the run at +part+, the part of the version it renders.
     def place: (_Placing part) -> _Placing
-
-    # The path in the version of +path+, a path from the run's root, such as
-    # examples/cart/app_rb.html for cart/app_rb.html.
-    def in_version: (String path) -> String
 
     # The classes and modules that a link to a source file leads to, whose
     # pages are at their paths from the root of the version, or nil when the
@@ -58,7 +44,7 @@ module RDoculous
 
     # Whether +file+, a file of the run, gets a page that shows its source,
     # as Listing makes it, as the part the run renders says by the file's
-    # path in the version.
+    # path.
     def listing_for?: (RDoc::TopLevel file) -> bool
 
     private
@@ -98,22 +84,5 @@ module RDoculous
     # The path in the version of the page FilePage gives the file +link+
     # leads to, if any.
     def page_path: (FileLink link) -> String?
-  end
-
-  # What RDoc's file must have for PlacedFile to extend it.
-  interface _StoredFile
-    # The store of the run that parsed the file.
-    def store: () -> RDoc::Store
-
-    # The file's path, relative to the run's root.
-    def full_name: () -> String
-  end
-
-  # A file's place in the version, as a file of a run that Placement placed
-  # answers it.
-  module PlacedFile : _StoredFile
-    # The file's path in the version, such as examples/cart/app.rb for
-    # cart/app.rb in the run of the examples.
-    def in_version: () -> String
   end
 end

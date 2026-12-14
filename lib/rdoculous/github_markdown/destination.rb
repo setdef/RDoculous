@@ -9,7 +9,9 @@ module RDoculous
 
       private def page_text = (page == address.target) ? own : file_text
 
-      private def file_text = RunFile.new(store:, path: address.target).page_text
+      private def file_text = file&.then { PageText.of(it) }
+
+      private def file = store.find_text_page(address.target)
 
       private def address = Url.new(text: url, page:)
     end

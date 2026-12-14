@@ -26,12 +26,6 @@ module RDoculous
     # Whether the file is the main page's.
     def main?: () -> bool
 
-    # The path in the version of the main page's file, if the run has one.
-    def main_file: () -> String?
-
-    # The path in the version of +path+, a path from the run's root.
-    def in_version: (String path) -> String
-
     # Whether the file is a Ruby, RDoc, or Markdown file, or has a listing
     # in the run.
     def paged?: () -> bool

@@ -9,9 +9,7 @@ module RDoculous
 
     # The index of each folder in +root+, and of each folder below it, each
     # before the folders in it; an empty array when +root+ has no folder.
-    # +base+ names the folders, outermost first, of the version that +root+
-    # is.
-    def self.of: (Folder root, base: Array[String]) -> Array[FolderIndex]
+    def self.of: (Folder root) -> Array[FolderIndex]
 
     # The path in the run's pages of the index of +folder+: the path RDoc
     # gives the page of a file named index in the folder, such as
@@ -21,18 +19,12 @@ module RDoculous
     # The folder the index lists.
     attr_reader folder: Folder
 
-    # The folders, outermost first, of the version that the root of the
-    # folder's tree is: empty for the docs, whose tree is the version's.
-    attr_reader base: Array[String]
+    # The index of +folder+.
+    def self.new: (Folder folder) -> instance
+                | (folder: Folder) -> instance
 
-    # The index of +folder+, in a tree whose root is the folder of the
-    # version that +base+ names.
-    def self.new: (Folder folder, Array[String] base) -> instance
-                | (folder: Folder, base: Array[String]) -> instance
-
-    # The index of +folder+, in a tree whose root is the folder of the
-    # version that +base+ names.
-    def initialize: (folder: Folder, base: Array[String]) -> void
+    # The index of +folder+.
+    def initialize: (folder: Folder) -> void
 
     # The index's path in the run's pages, as FolderIndex.path gives it.
     def path: () -> String

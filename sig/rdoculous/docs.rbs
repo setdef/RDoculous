@@ -39,9 +39,6 @@ module RDoculous
     # Nothing: the docs' title is the project's name and the version's label.
     def subtitle: () -> nil
 
-    # None: the docs are at the root of the version's docs.
-    def folders: () -> Array[String]
-
     # Nil: a link to a source file leads to the docs' own class pages.
     def class_pages: () -> ClassPages?
 

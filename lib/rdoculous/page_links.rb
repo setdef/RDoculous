@@ -11,6 +11,6 @@ module RDoculous
       page ? super(CGI.escapeHTML(page), text) : super
     end
 
-    private def linked_page(url) = @context.store.linked_page(FileLink.new(url:, page: version_page))
+    private def linked_page(url) = @context.store.linked_page(FileLink.new(url:, page: @from_path))
   end
 end

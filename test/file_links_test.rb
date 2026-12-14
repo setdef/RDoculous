@@ -37,10 +37,6 @@ class FileLinksTest < Minitest::Test
     render("[the prices](data.csv) ![chart](images/chart.png)\n").first
   )
 
-  def test_notes_a_file_by_its_path_in_the_version_from_a_run_in_a_folder_of_it = assert_equal %w[doc/images/chart.png examples/cart/screen.png], linked(
-    "![A chart](../../doc/images/chart.png) ![The cart](screen.png)\n", page: "cart/README.md", from: "cart/README_md.html", part: Parts.placed
-  )
-
   private def linked(text, markup: :markdown, **) = render(text, markup:, **).last.to_a
 
   private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", part: nil)

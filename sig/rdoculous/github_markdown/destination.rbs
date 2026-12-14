@@ -42,6 +42,10 @@ module RDoculous
       # any.
       def file_text: () -> PageText::_Anchors?
 
+      # The page of the file the run holds at the path the link leads to, if
+      # any.
+      def file: () -> RDoc::TopLevel?
+
       # The link's URL, for the path it leads to.
       def address: () -> Url
     end

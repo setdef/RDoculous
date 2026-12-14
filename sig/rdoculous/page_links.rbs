@@ -13,7 +13,7 @@ module RDoculous
   # demos/app.js, as written. This sends a link to a file of the version
   # to the page that PlacedStore#linked_page gives, by the rules a link on a
   # Markdown page follows.
-  module PageLinks : _LinkingFiles, _InVersion
+  module PageLinks : _LinkingFiles
     @from_path: String
     @context: RDoc::CodeObject
 

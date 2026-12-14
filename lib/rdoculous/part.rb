@@ -8,8 +8,6 @@ module RDoculous
 
     def title(name) = [name, label, *subtitle].join(" ")
 
-    def into(root) = root.join(*folders)
-
     def place(options) = options.tap { it.place(self) }
 
     def listing?(path) = sections.lists_file?(path)

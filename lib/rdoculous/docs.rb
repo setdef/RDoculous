@@ -10,8 +10,6 @@ module RDoculous
 
     def subtitle = nil
 
-    def folders = []
-
     def class_pages = nil
 
     def root_index(_pages) = []

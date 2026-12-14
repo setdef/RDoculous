@@ -7,18 +7,16 @@ module RDoculous
 
       def html
         document.targets.each { it.lead_from(self) }
-        document.html(page:)
+        document.html(page: path)
       end
 
-      def href(url) = Href.new(url: lead(url), page:, store:, own: document).to_s
+      def href(url) = Href.new(url: lead(url), page: path, store:, own: document).to_s
 
       def lead(url) = PageUrl.new(text: url, path:, file:).from_page.tap { note(it) }
 
-      def root(url) = RootUrl.new(text: url, page:).relative
+      def root(url) = RootUrl.new(text: url, page: path).relative
 
-      def note(url) = store.note_file(FileLink.new(url:, page:))
-
-      private def page = store.options.in_version(path)
+      def note(url) = store.note_file(FileLink.new(url:, page: path))
 
       private def store = file.store
     end

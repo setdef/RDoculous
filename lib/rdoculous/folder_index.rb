@@ -1,16 +1,16 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class FolderIndex < Data.define(:folder, :base)
+  class FolderIndex < Data.define(:folder)
     TEMPLATE = Template.read("theme/folder_index.html.erb")
 
-    def self.of(root, base:) = root.folders.flat_map(&:with_folders_below).map { new(it, base) }
+    def self.of(root) = root.folders.flat_map(&:with_folders_below).map { new(it) }
 
     def self.path(folder) = RDoc::TopLevel.new([*folder.path, "index"].join("/")).http_url
 
     def path = FolderIndex.path(folder)
 
-    def full_name = [*base, *folder.path].join("/")
+    def full_name = folder.path.join("/")
 
     alias page_name full_name
 
@@ -18,7 +18,7 @@ module RDoculous
 
     def description = TEMPLATE.result_with_hash(index: self)
 
-    def folders = folder.folders.map { FolderIndex.new(it, base) }
+    def folders = folder.folders.map { FolderIndex.new(it) }
 
     def href(target) = RDoc::Markup::ToHtml.gen_relative_url(path, target)
   end

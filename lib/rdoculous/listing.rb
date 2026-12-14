@@ -6,7 +6,7 @@ module RDoculous
 
     def initialize(top_level, content, options, stats)
       super
-      @page = ListingPage.of(top_level, content, options.in_version(top_level.relative_name))
+      @page = ListingPage.of(top_level, content, top_level.relative_name)
     end
 
     def scan = @page.file.tap { it.comment = @page.comment }

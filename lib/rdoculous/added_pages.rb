@@ -6,7 +6,7 @@ module RDoculous
 
     def all = MainPageCopy.of(files) + indexes
 
-    private def indexes = root_index + FolderIndex.of(pages, base: part.folders)
+    private def indexes = root_index + FolderIndex.of(pages)
 
     private def root_index = main_page ? [] : part.root_index(pages)
   end

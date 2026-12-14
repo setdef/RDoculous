@@ -4,7 +4,7 @@ require "tmpdir"
 
 module RDoculous
   class Run < Data.define(:look)
-    def render(part, root) = Dir.mktmpdir { document(part, part.stage(it), part.into(root)) }
+    def render(part, root) = Dir.mktmpdir { document(part, part.stage(it), root) }
 
     private def document(part, stage, into) = Theme::Factory.new(look, part).run(stage.command(into))
   end

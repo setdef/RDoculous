@@ -35,8 +35,6 @@ module RDoculous
 
     def navigation = @part.navigation
 
-    def version_root(prefix) = prefix.join(*@part.folders.map { ".." })
-
     def generate_file_files
       super
       added_pages.each { generate_page(it) }

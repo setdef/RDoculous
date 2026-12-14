@@ -9,7 +9,7 @@ module RDoculous
       # The page.
       attr_reader document: Document
 
-      # The path that the page renders at, from the root of the run.
+      # The path that the page renders at, in the version.
       attr_reader path: String
 
       # The file of the page.
@@ -48,9 +48,6 @@ module RDoculous
       def note: (String url) -> Set[String]?
 
       private
-
-      # The path of the page in the version.
-      def page: () -> String
 
       # What RDoc knows of the run.
       def store: () -> RDoc::Store

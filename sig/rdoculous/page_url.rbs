@@ -7,18 +7,15 @@ module RDoculous
     # What a page is rendered for: a file, or a class or a module in a
     # comment.
     interface _File
-      # The name of the file, from the root of the run, or of the class or
+      # The name of the file, its path in the version, or of the class or
       # the module.
       def full_name: () -> String
-
-      # What RDoc knows of the run that holds it.
-      def store: () -> RDoc::Store
     end
 
     # The URL as the page gives it, such as /doc/images/chart.png.
     attr_reader text: String
 
-    # The path of the page from the root of the run, such as
+    # The path of the page in the version, such as
     # doc/guide_md.html.
     attr_reader path: String
 
@@ -37,11 +34,6 @@ module RDoculous
     # main page's file is profile/README.md; the URL as it is when the page
     # leads it so already.
     def from_page: () -> String
-
-    # The path of the page in the version, which is where the run's
-    # placement puts its root, such as examples/cart/app_rb.html for
-    # cart/app_rb.html in a run over examples/.
-    def page: () -> String
 
     private
 

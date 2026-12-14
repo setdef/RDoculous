@@ -68,8 +68,6 @@ module RDoc
 
   # A file that RDoc parsed.
   class TopLevel < CodeObject
-    prepend ::RDoculous::PlacedFile
-
     # The file at +absolute_name+, whose path relative to the root is
     # +relative_name+.
     def initialize: (String absolute_name, ?String relative_name) -> void

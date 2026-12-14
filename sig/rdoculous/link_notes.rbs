@@ -18,7 +18,8 @@ module RDoculous
   # anchors of the raw HTML, and the id, on the page in the version, for the
   # link check, and leaves RDoc's HTML as it is. A link of a cross-reference
   # isn't noted: RDoc writes it only to a page it has.
-  module LinkNotes : _WritingLinks, _InVersion
+  module LinkNotes : _WritingLinks
+    @from_path: String
     @context: RDoc::CodeObject
 
     # RDoc's link for +url+, with +text+ as its label. Notes the link on the

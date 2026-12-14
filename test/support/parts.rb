@@ -9,10 +9,9 @@ module Parts
     def main_page = RDoculous::MainPage::DEFAULT
   end
 
-  # A part whose run writes into the examples folder of the version's docs,
-  # and gives each Ruby example a listing.
+  # A part whose links to a source file lead to the class pages it gives,
+  # and which gives each Ruby example a listing.
   Placed = Data.define(:class_pages) do
-    def folders = ["examples"]
     def listing?(path) = RDoculous::Examples.source?(path)
   end
 

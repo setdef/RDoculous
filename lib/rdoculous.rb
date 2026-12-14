@@ -16,7 +16,6 @@ loader.eager_load
 
 # Each change to an RDoc class is a module prepended to it. Of the modules
 # prepended to one class, the method of the last one runs first.
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::VersionPage)
 # FileLinks, prepended after PageLinks, reads each URL before PageLinks sends
 # it to a page, which is no file of the version.
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::PageLinks)
@@ -32,7 +31,6 @@ RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::LinkNotes)
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RootLinks)
 RDoc::Markup::PreProcess.prepend(RDoculous::IncludedFiles)
 RDoc::Markup::Heading.singleton_class.prepend(RDoculous::LinklessHtml::Heading)
-RDoc::TopLevel.prepend(RDoculous::PlacedFile)
 RDoc::Options.prepend(RDoculous::Placement)
 RDoc::Store.prepend(RDoculous::PlacedStore)
 RDoc::Store.prepend(RDoculous::NotedPages)

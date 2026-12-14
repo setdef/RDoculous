@@ -72,10 +72,6 @@ module RDoculous
     # section, if the version has examples.
     def navigation: () -> _Navigation?
 
-    # The path to the root of the version's docs from a page whose path to
-    # the root of the run's pages is +prefix+.
-    def version_root: (Pathname prefix) -> Pathname
-
     # Writes Aliki's style sheets and scripts, then RDoculous' script and the
     # notice of Aliki's license, into the docs' folder.
     def write_style_sheet: () -> void

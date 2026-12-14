@@ -13,8 +13,8 @@ module RDoculous
     def initialize: (look: Theme::Look) -> void
 
     # Runs RDoc on the files of +part+, which it first writes into a
-    # temporary folder, and writes the pages into the part's folder in
-    # +root+, the version's folder in the site. Returns what RDoc knew of the
+    # temporary folder, and writes the pages into +root+, the version's
+    # folder in the site. Returns what RDoc knew of the
     # files once it had written them.
     def render: (_Part part, Pathname root) -> RDoc::Store
 

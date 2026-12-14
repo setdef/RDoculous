@@ -35,10 +35,9 @@ module RDoculous
     def html: (Pathname prefix) -> String
   end
 
-  # What one run of RDoc renders of a version, and where in the version's
-  # docs: its title, its files, its main page, the folders of the version's
-  # docs that the run writes into, and what the sidebar adds after the list
-  # of pages.
+  # What one run of RDoc renders of a version, at the root of the version's
+  # docs: its title, its files, its main page, and what the sidebar adds
+  # after the list of pages.
   interface _Part
     # The title of each page, after the page's name, for the project named
     # +name+.
@@ -50,15 +49,6 @@ module RDoculous
 
     # Which of the files is the main page.
     def main_page: () -> MainPage
-
-    # The folders, outermost first, that lead from the root of the version's
-    # docs to where the run writes, and from the root of the version to the
-    # run's root, such as ["examples"]: empty for the root.
-    def folders: () -> Array[String]
-
-    # The folder in +root+, the version's folder in the site, that the run
-    # writes into.
-    def into: (Pathname root) -> Pathname
 
     # +options+, the run's, placed at the part.
     def place: (RDoc::Options options) -> RDoc::Options
@@ -96,10 +86,6 @@ module RDoculous
     # +name+: the name, the version's label, and the subtitle, if any, such
     # as Shop v1.2.3 examples.
     def title: (String name) -> String
-
-    # The folder in +root+, the version's folder in the site, that the
-    # folders lead to.
-    def into: (Pathname root) -> Pathname
 
     # +options+, the run's, placed at the part.
     def place: (RDoc::Options options) -> RDoc::Options

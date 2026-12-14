@@ -6,7 +6,7 @@ module RDoculous
 
     def pages = Folder.root(pages_of(files))
 
-    def shown = pages_of(files.select { sidebar.shows?(it.in_version) })
+    def shown = pages_of(files.select { sidebar.shows?(it.full_name) })
 
     private def pages_of(list) = list.map { Page.of(it) }.reject(&:main?)
   end
