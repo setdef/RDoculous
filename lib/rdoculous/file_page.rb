@@ -1,11 +1,9 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class FilePage < Data.define(:file, :options)
-    def path = main? ? Page::MAIN : (RDoc::TopLevel.new(file).http_url if paged?)
+  class FilePage < Data.define(:file, :store)
+    def path = main? ? Page::MAIN : store.find_text_page(file)&.http_url
 
-    private def main? = options.main_page == file
-
-    private def paged? = Glob.match?(Sources::PAGES, file) || options.listing?(file)
+    private def main? = store.options.main_page == file
   end
 end

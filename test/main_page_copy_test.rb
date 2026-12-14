@@ -22,7 +22,9 @@ class MainPageCopyTest < Minitest::Test
   private def main_page_in_a_folder(text)
     options = RDoc::Options.new
     options.main_page = "profile/README.md"
-    file = RDoc::Store.new(options).add_file("profile/README.md")
+    store = RDoc::Store.new(options)
+    store.add_file("profile/guide.md", parser: RDoc::Parser::Simple)
+    file = store.add_file("profile/README.md")
     file.comment = RDoc::Comment.new(text).tap { it.format = "markdown" }
     file
   end

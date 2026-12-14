@@ -4,6 +4,9 @@ require_relative "test_helper"
 require_relative "support/parts"
 
 class FileLinksTest < Minitest::Test
+  # The pages that the run writes beside doc/guide.md.
+  PAGES = %w[doc/tour.md doc/faq.rdoc].freeze
+
   def test_notes_an_image_a_page_shows = assert_equal %w[doc/images/chart.png], linked("![A chart](images/chart.png)\n")
 
   def test_notes_a_file_a_page_links_to = assert_equal %w[doc/data.csv], linked("[the prices](data.csv)\n")
@@ -18,11 +21,11 @@ class FileLinksTest < Minitest::Test
 
   def test_notes_a_ruby_file_or_a_signature_without_a_listing = assert_equal %w[examples/app.rb lib/shop.rb sig/shop.rbs], linked("[the app](../examples/app.rb), [the shop](../lib/shop.rb), and [its types](../sig/shop.rbs)\n").sort
 
-  def test_leaves_out_a_file_with_a_page_of_its_type = assert_empty linked("[the tour](tour.md) and [the FAQ](faq.rdoc)\n")
+  def test_leaves_out_a_file_the_run_writes_a_page_of = assert_empty linked("[the tour](tour.md) and [the FAQ](faq.rdoc)\n")
 
-  def test_notes_a_file_whose_extension_names_a_page_type_in_capitals = assert_equal %w[doc/tour.MD], linked("[the tour](tour.MD)\n")
+  def test_notes_a_markdown_file_the_run_writes_no_page_of = assert_equal %w[test/README.md doc/tour.MD], linked("[the tests](../test/README.md) and [the tour](tour.MD)\n")
 
-  def test_leaves_out_a_file_with_a_listing = assert_empty linked("[the app](../demos/app.js)\n", part: Parts.scripts)
+  def test_leaves_out_a_file_with_a_listing = assert_empty linked("[the app](../demos/app.js)\n", part: Parts.scripts, pages: { "demos/app.js" => RDoculous::Listing })
 
   def test_leaves_out_a_link_off_the_version = assert_empty linked("[the web](https://example.com/a.png) and ![a secret](../../secret.png)\n")
 
@@ -43,9 +46,10 @@ class FileLinksTest < Minitest::Test
 
   private def linked(text, markup: :markdown, **) = render(text, markup:, **).last.to_a
 
-  private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", part: nil)
+  private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", part: nil, pages: PAGES.to_h { [it, RDoc::Parser::Simple] })
     store = RDoc::Store.new(RDoc::Options.new)
     store.options.place(part) if part
+    pages.each { |path, parser| store.add_file(path, parser:) }
     document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
     [RDoc::Markup::ToHtmlCrossref.new(from, store.add_file(page)).convert(document), store.linked_files]
   end

@@ -17,10 +17,11 @@ module RDoculous
 
     # Adds to the linked files the file of the version that +link+ leads
     # to, and returns them, or nil when the link leads off the version or
-    # out of its root. A file that the run gives a page, such as a Markdown
-    # file or a file with a listing, isn't added, since a link to it leads
-    # to the page; a Ruby file without a listing is, in lib/ and sig/ as
-    # anywhere else.
+    # out of its root. A file that the run writes a page of, such as a
+    # Markdown file it reads or a file with a listing, isn't added, since a
+    # link to it leads to the page; a Ruby file without a listing is, in
+    # lib/ and sig/ as anywhere else, and so is a Markdown file the run
+    # doesn't read.
     def note_file: (FileLink link) -> Set[String]?
   end
 end

@@ -1,21 +1,31 @@
 module RDoculous
-  # The page that RDoc makes of a file of the version that a link leads
-  # to: index.html for the main page's file, and the page named after the
-  # file for an RDoc or Markdown file, and for a file of any type that has
-  # a listing in the run, as Listing makes it. A Ruby file in lib/ has a
-  # page only as a listing, like any other.
+  # The page that a run writes of a file of the version that a link leads
+  # to: index.html for the main page's file, and for any other file, the
+  # page of it that the run writes, such as a Markdown file's or a listing,
+  # whatever the file's type and folder. A file that the run doesn't read,
+  # or reads into the reference alone, as a Ruby file in lib/, has none.
   class FilePage < Data
+    # What the store of the run that renders the link must have.
+    interface _TextPages
+      # The settings of the run that made the store.
+      def options: () -> RDoc::Options
+
+      # The page of the file whose path relative to the root is +file_name+,
+      # or nil when the run writes no page of it.
+      def find_text_page: (String file_name) -> RDoc::TopLevel?
+    end
+
     # The file's path in the version, such as doc/v1.0/guide.md.
     attr_reader file: String
 
-    # The settings of the run that renders the link's page.
-    attr_reader options: RDoc::Options
+    # The store of the run that renders the link's page.
+    attr_reader store: _TextPages
 
-    # The page of +file+ in the run whose settings are +options+.
-    def self.new: (file: String, options: RDoc::Options) -> instance
+    # The page of +file+ in the run whose store is +store+.
+    def self.new: (file: String, store: _TextPages) -> instance
 
-    # The page of +file+ in the run whose settings are +options+.
-    def initialize: (file: String, options: RDoc::Options) -> void
+    # The page of +file+ in the run whose store is +store+.
+    def initialize: (file: String, store: _TextPages) -> void
 
     # The page's path in the version, such as index.html, or
     # doc/v1_0/guide_md.html, which names a folder's dots as RDoc names
@@ -26,9 +36,5 @@ module RDoculous
 
     # Whether the file is the main page's.
     def main?: () -> bool
-
-    # Whether the file is an RDoc or Markdown file, by Sources::PAGES, or
-    # has a listing in the run.
-    def paged?: () -> bool
   end
 end

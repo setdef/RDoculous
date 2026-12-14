@@ -49,6 +49,7 @@ class RootLinksTest < Minitest::Test
     options = RDoc::Options.new
     options.main_page = main_page
     store = RDoc::Store.new(options)
+    %w[doc/tour.md profile/guide.md].each { store.add_file(it, parser: RDoc::Parser::Simple) }
     document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
     [RDoc::Markup::ToHtmlCrossref.new(from_path, store.add_file(file)).convert(document), store.linked_files]
   end

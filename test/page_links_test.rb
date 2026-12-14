@@ -4,6 +4,10 @@ require_relative "test_helper"
 require_relative "support/parts"
 
 class PageLinksTest < Minitest::Test
+  # The pages that the run writes beside doc/guide.md, by the parser that
+  # reads each.
+  PAGES = { "demos/app.js" => RDoculous::Listing, %(doc/other".md) => RDoc::Parser::Simple }.freeze
+
   def test_leads_a_link_to_a_ruby_file_in_lib_without_a_listing_to_the_file = assert_includes link("../lib/shop/cart.rb#L3-L5"), 'href="../lib/shop/cart.rb#L3-L5"'
 
   def test_leads_a_link_to_a_signature_in_sig_to_the_file = assert_includes link("../sig/shop/cart.rbs"), 'href="../sig/shop/cart.rbs"'
@@ -47,6 +51,7 @@ class PageLinksTest < Minitest::Test
   private def render(url, from, part)
     store = shop
     store.options.place(part) if part
+    PAGES.each { |path, parser| store.add_file(path, parser:) }
     page = store.add_file("doc/guide.md")
     [RDoc::Markup::ToHtmlCrossref.new(from, page).convert(RDoc::Markdown.parse("[the cart](#{url})")), store.linked_files]
   end
@@ -54,7 +59,9 @@ class PageLinksTest < Minitest::Test
   private def main_page_link(from_path, url, main_page: "README.md", file: "doc/guide.md")
     options = RDoc::Options.new
     options.main_page = main_page
-    page = RDoc::Store.new(options).add_file(file)
+    store = RDoc::Store.new(options)
+    %w[README.md doc/README.md doc/other.md].each { store.add_file(it, parser: RDoc::Parser::Simple) }
+    page = store.add_file(file)
     RDoc::Markup::ToHtmlCrossref.new(from_path, page).convert(RDoc::Markdown.parse("[the README](#{url})"))
   end
 

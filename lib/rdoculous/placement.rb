@@ -18,6 +18,6 @@ module RDoculous
   module PlacedStore
     def linked_page(link) = link.in_version&.then { page_path(it) }&.then { link.with_rest(it) }
 
-    def page_path(file) = FilePage.new(file:, options:).path
+    def page_path(file) = FilePage.new(file:, store: self).path
   end
 end

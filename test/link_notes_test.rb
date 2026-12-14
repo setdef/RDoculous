@@ -41,6 +41,7 @@ class LinkNotesTest < Minitest::Test
     store = RDoc::Store.new(RDoc::Options.new)
     shop = store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop")
     shop.add_class(RDoc::NormalClass, "Cart")
+    store.add_file("doc/tour.md", parser: RDoc::Parser::Simple)
     RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", store.add_file("doc/guide.md")).convert(document)
     store.page_notes
   end

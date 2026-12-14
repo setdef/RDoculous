@@ -25,6 +25,7 @@ class RawLinksTest < Minitest::Test
   private def linked(text)
     store = RDoc::Store.new(RDoc::Options.new)
     page = store.add_file("doc/guide.md")
+    store.add_file("doc/tour.md", parser: RDoc::Parser::Simple)
     RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", page).convert(RDoc::Markdown.parse(text))
     store.linked_files.to_a
   end

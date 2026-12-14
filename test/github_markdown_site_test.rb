@@ -5,18 +5,21 @@ require_relative "test_helper"
 class GitHubMarkdownSiteTest < Minitest::Test
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT
-    def copies(paths) = files.slice(*paths)
+    def copies(paths) = files.merge(IMAGES).slice(*paths)
   end
 
   FILES = {
     "README.md" => "# Shop\n\nSee [the guide](doc/guide.md).\n",
     "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n\n```ruby\ndef shop = 1\n```\n",
     "doc/tour.md" => "<div id=\"search-field\"></div>\n\n# Tour\n\n## Start\n\n## Table of contents\n\n[up](#table-of-contents)\n",
-    "doc/images/chart.png" => "PNG",
     "doc/menu.md" => "# Menu\n\nCaf\xE9 au lait.\n".b,
     "doc/prices.md" => "# Prices\n\n#{'A price. ' * 120}\n\nCaf\xE9 au lait.\n".b,
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
   }.freeze
+
+  # The files a page shows, which a version copies and never hands to RDoc,
+  # as Sources selects no image.
+  IMAGES = { "doc/images/chart.png" => "PNG" }.freeze
 
   VERSION = Version.new("trunk", "trunk", FILES)
 

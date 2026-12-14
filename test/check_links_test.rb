@@ -18,7 +18,7 @@ class CheckLinksTest < Minitest::Test
     status, err = build
 
     assert_equal 1, status
-    assert_equal ["rdoculous: trunk/index.html links to doc/gide_md.html, which leads nowhere", "rdoculous: trunk/index.html links to doc/guide_md.html#instal, which leads nowhere"], err.lines(chomp: true).last(2)
+    assert_equal ["rdoculous: trunk/index.html links to doc/gide.md, which leads nowhere", "rdoculous: trunk/index.html links to doc/guide_md.html#instal, which leads nowhere"], err.lines(chomp: true).last(2)
   end
 
   def test_stops_a_build_on_a_broken_link_when_the_settings_turn_the_check_on
@@ -71,7 +71,7 @@ class CheckLinksTest < Minitest::Test
   def test_finds_a_link_in_the_page_of_an_example
     @repository.write("README.md" => "# Shop\n", "examples/cart/README.md" => "# Cart\n\n[gone](gone.md)\n", "examples/cart/app.rb" => "puts 1\n").commit
 
-    assert_equal ["rdoculous: trunk/examples/cart/README_md.html links to ./gone_md.html, which leads nowhere"], broken_links
+    assert_equal ["rdoculous: trunk/examples/cart/README_md.html links to ./gone.md, which leads nowhere"], broken_links
   end
 
   def test_leads_a_link_to_a_source_file_that_no_section_gives_a_page_to_a_copy_of_it
@@ -80,6 +80,27 @@ class CheckLinksTest < Minitest::Test
     assert_equal 0, build.first
     assert_equal '<p>See <a href="../../test/cli/new_test.rb">the test</a>.</p>', File.read(File.join(output, "trunk", "doc/contributors/e2e_md.html"))[%r{<p>See .*?</p>}]
     assert_equal "puts 1\n", File.read(File.join(output, "trunk", "test/cli/new_test.rb"))
+  end
+
+  def test_leads_a_link_to_a_markdown_file_that_the_build_doesn_t_read_to_a_copy_of_it
+    @repository.write("README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n\nSee [the tests](../test/README.md).\n", "test/README.md" => "# Tests\n").commit
+
+    assert_equal 0, build.first
+    assert_equal '<p>See <a href="../test/README.md">the tests</a>.</p>', File.read(File.join(output, "trunk", "doc/guide_md.html"))[%r{<p>See .*?</p>}]
+    assert_equal "# Tests\n", File.read(File.join(output, "trunk", "test/README.md"))
+  end
+
+  # A repository of its own, since README.md and README.MD are one file on a
+  # file system that ignores case, as macOS's and Windows's do.
+  def test_leads_a_link_to_a_markdown_file_whose_extension_is_in_capitals_to_its_page
+    @repository.delete
+    @repository = Repository.new
+    settings(%(main-page "doc/guide.md"\n))
+    @repository.write("README.MD" => "# Shop\n", "doc/guide.md" => "# Guide\n\nSee [the README](../README.MD).\n").commit
+
+    assert_equal 0, build.first
+    assert_equal '<p>See <a href="../README_MD.html">the README</a>.</p>', File.read(File.join(output, "trunk", "doc/guide_md.html"))[%r{<p>See .*?</p>}]
+    refute_path_exists File.join(output, "trunk", "README.MD")
   end
 
   def test_stops_a_build_at_a_link_to_a_source_file_the_version_doesn_t_have

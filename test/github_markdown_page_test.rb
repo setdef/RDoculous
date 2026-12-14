@@ -4,6 +4,12 @@ require_relative "test_helper"
 require_relative "support/parts"
 
 class GitHubMarkdownPageTest < Minitest::Test
+  # A page beside doc/guide.md, for a run that holds the page a link leads to.
+  TOUR = { "doc/tour.md" => "# Tour\n" }.freeze
+
+  # A script that a run whose part is Parts.scripts gives a listing.
+  APP = { "demos/app.js" => "start();\n" }.freeze
+
   def test_parses_a_markdown_file_with_github_s_markdown = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md")
 
   def test_parses_a_markdown_file_whose_extension_is_in_capitals_too = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/GUIDE.MD")
@@ -20,15 +26,15 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_shows_rdoc_s_other_formatters_an_empty_page = assert_equal "", file("doc/guide.md", "Read this.\n").search_snippet
 
-  def test_sends_a_link_to_a_markdown_file_to_its_page = assert_includes html("[the tour](tour/start.md#top)"), 'href="tour/start_md.html#top"'
+  def test_sends_a_link_to_a_markdown_file_to_its_page = assert_includes html("[the tour](tour/start.md#top)", others: { "doc/tour/start.md" => "# Start\n" }), 'href="tour/start_md.html#top"'
 
-  def test_sends_a_link_to_an_rdoc_file_to_its_page = assert_includes html("[the FAQ](faq.rdoc)"), 'href="./faq_rdoc.html"'
+  def test_sends_a_link_to_an_rdoc_file_to_its_page = assert_includes html("[the FAQ](faq.rdoc)", others: { "doc/faq.rdoc" => "= FAQ\n" }), 'href="./faq_rdoc.html"'
 
-  def test_keeps_the_query_of_a_link_to_a_page = assert_includes html("[the tour](tour.md?plain=1#top)"), 'href="tour_md.html?plain=1#top"'
+  def test_keeps_the_query_of_a_link_to_a_page = assert_includes html("[the tour](tour.md?plain=1#top)", others: TOUR), 'href="tour_md.html?plain=1#top"'
 
-  def test_names_a_page_s_folders_as_rdoc_does = assert_includes html("[the old guide](v1.0/guide.md)"), 'href="v1_0/guide_md.html"'
+  def test_names_a_page_s_folders_as_rdoc_does = assert_includes html("[the old guide](v1.0/guide.md)", others: { "doc/v1.0/guide.md" => "# Old guide\n" }), 'href="v1_0/guide_md.html"'
 
-  def test_leads_a_link_from_the_root_to_a_page = assert_includes html("[the tour](/doc/tour.md)"), 'href="./tour_md.html"'
+  def test_leads_a_link_from_the_root_to_a_page = assert_includes html("[the tour](/doc/tour.md)", others: TOUR), 'href="./tour_md.html"'
 
   def test_leads_a_link_from_the_root_from_the_page = assert_includes html("[prices](/data/prices.csv)"), 'href="../data/prices.csv"'
 
@@ -36,9 +42,9 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_notes_a_ruby_file_in_lib_without_a_listing_to_copy = assert_equal %w[lib/shop/cart.rb], noted("[the cart](../lib/shop/cart.rb#L3)")
 
-  def test_sends_a_link_to_a_file_with_a_listing_to_its_page = assert_includes file("doc/guide.md", "[the app](../demos/app.js?plain=1#top)", part: Parts.scripts).description, 'href="../demos/app_js.html?plain=1#top"'
+  def test_sends_a_link_to_a_file_with_a_listing_to_its_page = assert_includes file("doc/guide.md", "[the app](../demos/app.js?plain=1#top)", part: Parts.scripts, others: APP).description, 'href="../demos/app_js.html?plain=1#top"'
 
-  def test_notes_no_file_to_copy_for_a_link_to_a_file_with_a_listing = assert_empty file("doc/guide.md", "[the app](../demos/app.js)", part: Parts.scripts).tap(&:description).store.linked_files
+  def test_notes_no_file_to_copy_for_a_link_to_a_file_with_a_listing = assert_empty file("doc/guide.md", "[the app](../demos/app.js)", part: Parts.scripts, others: APP).tap(&:description).store.linked_files
 
   def test_keeps_a_link_to_a_file_whose_name_is_a_class_s_but_is_no_source = assert_includes html("[the cart](../lib/shop/cart)"), 'href="../lib/shop/cart"'
 
@@ -46,9 +52,9 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_sends_a_link_to_the_main_page_to_the_index = assert_includes html("[the README](../README.md#install)"), 'href="../index.html#install"'
 
-  def test_sends_a_link_to_the_readme_to_its_page_when_another_file_is_the_main_page = assert_includes file("doc/guide.md", "[the README](../README.md)", main_page: nil).description, 'href="../README_md.html"'
+  def test_sends_a_link_to_the_readme_to_its_page_when_another_file_is_the_main_page = assert_includes file("doc/guide.md", "[the README](../README.md)", main_page: nil, others: { "README.md" => "# Shop\n" }).description, 'href="../README_md.html"'
 
-  def test_leads_a_link_from_the_root_on_a_page_two_folders_down = assert_includes file("examples/cart/README.md", "[the guide](/doc/guide.md) [the cart](/lib/shop/cart.rb)").description, 'href="../../doc/guide_md.html">the guide</a> <a href="../../lib/shop/cart.rb"'
+  def test_leads_a_link_from_the_root_on_a_page_two_folders_down = assert_includes file("examples/cart/README.md", "[the guide](/doc/guide.md) [the cart](/lib/shop/cart.rb)", others: { "doc/guide.md" => "# Guide\n" }).description, 'href="../../doc/guide_md.html">the guide</a> <a href="../../lib/shop/cart.rb"'
 
   def test_notes_the_file_a_page_shows_by_its_path_in_the_version = assert_equal %w[examples/cart/screen.png], file("examples/cart/README.md", "![The cart](screen.png)").tap(&:description).store.linked_files.to_a
 
@@ -80,7 +86,7 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leaves_a_link_to_a_place_on_a_page_of_rdoc_as_written = assert_includes file("doc/guide.md", "[the FAQ](faq.rdoc#label-Start)", others: { "doc/faq.rdoc" => "== Start\n" }).description, 'href="faq_rdoc.html#label-Start"'
 
-  def test_leaves_a_link_to_a_file_the_run_doesn_t_hold_as_written = assert_includes file("examples/cart/README.md", "[the guide](/doc/guide.md#start)").description, 'href="../../doc/guide_md.html#start"'
+  def test_leaves_a_link_to_a_file_the_run_doesn_t_hold_as_written = assert_includes file("examples/cart/README.md", "[the guide](/doc/guide.md#start)").description, 'href="../../doc/guide.md#start"'
 
   def test_leaves_a_link_to_a_heading_on_another_host_as_written_though_the_run_holds_a_page_at_its_path = assert_includes file("doc/guide.md", "[elsewhere](https://example.com/a.md#start)", others: { "doc/https:/example.com/a.md" => "## Start\n" }).description, 'href="https://example.com/a.md#start"'
 
@@ -121,10 +127,10 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_notes_the_file_a_tag_in_a_paragraph_links_to = assert_equal %w[doc/prices.csv], noted(%(See <a href="prices.csv">prices</a>.\n))
 
-  def test_notes_no_file_for_a_link_to_a_page = assert_empty noted("[the tour](tour.md)")
+  def test_notes_no_file_for_a_link_to_a_page = assert_empty noted("[the tour](tour.md)", others: TOUR)
 
   def test_leads_a_link_on_a_main_page_in_a_folder_from_the_file_s_folder
-    page = file("profile/README.md", "![A logo](images/logo.png) [the guide](guide.md)", main_page: "profile/README.md")
+    page = file("profile/README.md", "![A logo](images/logo.png) [the guide](guide.md)", main_page: "profile/README.md", others: { "profile/guide.md" => "# Guide\n" })
 
     assert_includes page.description, '<img src="profile/images/logo.png"'
     assert_includes page.description, 'href="profile/guide_md.html"'
@@ -171,7 +177,7 @@ class GitHubMarkdownPageTest < Minitest::Test
     store
   end
 
-  private def html(text) = file("doc/guide.md", text).description
+  private def html(text, others: {}) = file("doc/guide.md", text, others:).description
 
-  private def noted(text) = file("doc/guide.md", text).tap(&:description).store.linked_files.to_a
+  private def noted(text, others: {}) = file("doc/guide.md", text, others:).tap(&:description).store.linked_files.to_a
 end

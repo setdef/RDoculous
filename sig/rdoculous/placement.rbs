@@ -40,29 +40,24 @@ module RDoculous
     def part: () -> _Placing
   end
 
-  # What RDoc's store must have for PlacedStore to extend it.
-  interface _PlacedStoreOptions
-    # The settings of the run that made the store.
-    def options: () -> RDoc::Options
-  end
-
   # The pages that a link to a file of the version leads to, as the store
   # of a run that Placement placed answers them. A link leads to the page
   # of its file whatever the file's type and folder, lib/ and sig/
   # included, and never to the page of a class the file defines.
-  module PlacedStore : _PlacedStoreOptions
+  module PlacedStore : FilePage::_TextPages
     # The URL, from the link's page, of the page that +link+ leads to in
     # place of its file, the page FilePage gives it, with the link's query
     # and fragment, such as ../index.html#install for ../README.md#install,
     # or ../test/cart_test_rb.html#L3 for ../test/cart_test.rb#L3 when the
-    # run gives that file a listing. Nil when the file has no page, as a
-    # Ruby file without a listing has none, and when the link leads off the
-    # version or out of its root.
+    # run gives that file a listing. Nil when the run writes no page of the
+    # file, as of a Ruby file without a listing or a Markdown file it
+    # doesn't read, and when the link leads off the version or out of its
+    # root.
     def linked_page: (FileLink link) -> String?
 
     # The path in the version of the page FilePage gives +file+, a path in
-    # the version, such as test/cart_test_rb.html; nil when the run gives
-    # it no page.
+    # the version, such as test/cart_test_rb.html; nil when the run writes
+    # no page of it.
     def page_path: (String file) -> String?
   end
 end
