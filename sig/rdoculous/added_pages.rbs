@@ -9,7 +9,7 @@ module RDoculous
     # The run's text files.
     attr_reader files: Array[RDoc::TopLevel]
 
-    # The folder that holds each page of the run but the main page.
+    # The folder that holds each page of the run.
     attr_reader pages: Folder
 
     # The added pages of a run with +files+ and +pages+.
