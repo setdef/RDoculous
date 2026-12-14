@@ -7,11 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-14
+
 ### Added
 
 - List a section of the sidebar as a tree of its folders and files, as an editor shows a project, with `mode="files"`, such as `section "Examples" path="demos/**" mode="files"`. The section shows each folder and page by its name as written, such as `app_todo` and `README.md`, and each group as a folder by its title. A folder or page that a path `call` matches shows the call's text, as in any section, and RDoculous applies a `(regex)` `call` to the folder's or page's name and doesn't humanize the result. Every page keeps its path. Without `mode`, or with `mode="pages"`, a section lists each folder by its name humanized and each page by its first heading. On a page that a section with `mode="files"` lists, that section is open and every other section of the sidebar that links to other pages is closed, the list of classes and modules included, so the sidebar shows the files around the page.
-- Put trunk's docs at your site's root with `root trunk` in `.config/rdoculous/config.kdl`. Each page that would be in `trunk/`, such as `trunk/docs/how-to/install-with-mise_md.html`, is at the root instead, such as `docs/how-to/install-with-mise_md.html`, and the site has no `trunk/` folder and no front page. `latest/` and each release's folder, such as `v1.0/`, stay where they are. A build with `root trunk` stops when trunk's docs have a file or folder at `latest`, `libraries`, or a release's folder, such as `v1.0`, where the site puts its own. Without `root`, or with `root index`, the site's root holds the front page, the list of versions.
-- The app's `app/NOTICES.txt` holds the license texts and notices of the Rust crates that its gems compile into their extensions, and the URL of each crate's source on crates.io.
+- Put trunk's docs at your site's root with `root trunk` in `.config/rdoculous/config.kdl`. Each page that would be in `trunk/`, such as `trunk/docs/how-to/install-with-mise_md.html`, is at the root instead, such as `docs/how-to/install-with-mise_md.html`, and the site has no `trunk/` folder and no front page. `latest/` and each release's folder, such as `v1.0/`, stay where they are. A build with `root trunk` stops when trunk's docs have a file or folder at `latest` or `libraries`, where the site puts its own. Without `root`, or with `root index`, the site's root holds the front page, the list of versions.
 
 ### Changed
 
@@ -21,13 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** RDoculous reads the pattern of a path `call` inside a `section` or a `group` as a path from the section's folder, the whole folder names in the section's pattern before its first wildcard, as it reads a `group`'s pattern, rather than from the repository's root. In `section "Examples" path="examples/**"`, with `call "app_all_events" "All Events App"` in the section or in one of its groups, such as `group "Apps" path="app_*"`, RDoculous shows the folder `examples/app_all_events` as All Events App. A call written with a path from the root, such as `call "examples/app_all_events" "All Events App"` in that section, matches nothing until you take the section's folder out of its pattern. RDoculous still reads the pattern of a call at the top of the file, or in a section without `path`, as a path from the repository's root, and applies a `(regex)` call, which matches anchor text rather than paths, as before.
 - **Breaking:** The `examples` setting is gone, and so is the Examples section of the sidebar, which listed each example by its README's first heading. A settings file with `examples` fails its check, which gives the setting's line. List your examples in a section like any other, such as:
 
-  ```kdl
-  section "Examples" path="examples/**" mode="files" with-files="rb" {
-      group "Apps" path="app_*"
-      group "Widgets" path="widget_*"
-  }
-  hide "examples/verify_*"
-  ```
 
   The section lists `examples/` as a tree of its folders and files, each by its name, with the examples that each `group` covers in a folder by the group's title. To drop words such as "Example" from the sidebar's links, as RDoculous did for `trim-titles`, give a section without `mode="files"` a `(regex)` `call`, such as `call (regex)#"\s+Example$"# ""`; RDoculous removes each match of its expression from the anchor text it takes from each page's first heading.
 - **Breaking:** `examples/` is a folder like any other outside `doc/` and `docs/`. An example's Markdown or RDoc file, such as `examples/cart/README.md`, gets a page only when a section's `path` covers it, and an example's Ruby file, such as `examples/cart/app.rb`, only when the section that lists it also has `rb` in its `with-files`, as any other source file does, such as `section "Examples" path="examples/**" with-files="rb"`. Without such a section, the examples' files have no pages, and a link to one leads to a copy of the file.
@@ -262,7 +256,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/setdef/RDoculous/releases/tag/v0.7.0
 [0.6.0]: https://github.com/setdef/RDoculous/releases/tag/v0.6.0
 [0.5.4]: https://github.com/setdef/RDoculous/releases/tag/v0.5.4
 [0.5.3]: https://github.com/setdef/RDoculous/releases/tag/v0.5.3
