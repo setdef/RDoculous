@@ -2,15 +2,11 @@
 
 module RDoculous
   module Unplaced
-    def self.class_pages = nil
-
     def self.listing?(_path) = false
   end
 
   module Placement
     def place(part) = @part = part
-
-    def class_pages = part.class_pages
 
     def listing?(path) = part.listing?(path)
 
@@ -20,9 +16,7 @@ module RDoculous
   end
 
   module PlacedStore
-    def class_pages = options.class_pages || ClassPages.new(self)
-
-    def linked_page(link) = link.class_page(class_pages) || page_path(link)&.then { link.with_rest(it) }
+    def linked_page(link) = link.class_page(ClassPages.new(self)) || page_path(link)&.then { link.with_rest(it) }
 
     private def page_path(link) = link.in_version&.then { FilePage.new(file: it, options:).path }
   end

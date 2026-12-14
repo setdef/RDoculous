@@ -7,9 +7,6 @@ module RDoculous
     # The version the part is of.
     def version: () -> _Version
 
-    # What the part's title adds after the version's label, if anything.
-    def subtitle: () -> String?
-
     # The contents of each file the run reads, by its path from the run's
     # root.
     def files: () -> Hash[String, String]
@@ -53,21 +50,12 @@ module RDoculous
     # +options+, the run's, placed at the part.
     def place: (RDoc::Options options) -> RDoc::Options
 
-    # The classes and modules that a link to a source file leads to, or nil
-    # when the run's own pages lead there.
-    def class_pages: () -> ClassPages?
-
     # The copy of the files in +folder+, a temporary folder, for RDoc to
     # read.
     def stage: (String folder) -> Stage
 
     # What the sidebar shows after the list of pages, or nil for nothing.
     def navigation: () -> _Navigation?
-
-    # The index of +pages+, the run's folder of pages, that is the run's
-    # main page when it has none, as an array of it, or an empty array when
-    # the run keeps Aliki's.
-    def root_index: (Folder pages) -> Array[FolderIndex]
 
     # The sections the sidebar lists the run's pages in.
     def sections: () -> Sections
@@ -83,8 +71,7 @@ module RDoculous
     def stage: (String folder) -> Stage
 
     # The title of each page, after the page's name, for the project named
-    # +name+: the name, the version's label, and the subtitle, if any, such
-    # as Shop v1.2.3 examples.
+    # +name+: the name and the version's label, such as Shop v1.2.3.
     def title: (String name) -> String
 
     # +options+, the run's, placed at the part.

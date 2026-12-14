@@ -32,15 +32,6 @@ class PageLinksTest < Minitest::Test
 
   def test_notes_no_file_to_copy_for_a_link_to_a_signature = assert_empty linked_files("../sig/shop/cart.rbs")
 
-  def test_sends_a_link_to_the_class_page_of_another_run_that_the_placement_gives
-    store = RDoc::Store.new(RDoc::Options.new)
-    store.options.place(Parts.placed(class_pages: RDoculous::ClassPages.new(shop)))
-    page = store.add_file("examples/cart/README.md")
-    html = RDoc::Markup::ToHtmlCrossref.new("examples/cart/README_md.html", page).convert(RDoc::Markdown.parse("[the cart](../../lib/shop/cart.rb)"))
-
-    assert_includes html, 'href="../../Shop/Cart.html"'
-  end
-
   def test_sends_a_link_to_the_main_page_to_the_index = assert_includes main_page_link("doc/guide_md.html", "../README.md"), 'href="../index.html"'
 
   def test_keeps_the_fragment_of_a_link_to_the_main_page = assert_includes main_page_link("doc/guides/start_md.html", "../../README.md#install"), 'href="../../index.html#install"'

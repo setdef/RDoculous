@@ -92,7 +92,7 @@ module RDoculous
     # Renders the page of each file, as Aliki does, then two kinds of page
     # that RDoc doesn't render by itself: the main page again at the path of
     # its file's page, such as README_md.html, and an index page of each
-    # folder of pages, and of the root when the part's root_index says so.
+    # folder of pages.
     def generate_file_files: () -> void
 
     private

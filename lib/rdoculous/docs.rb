@@ -8,12 +8,6 @@ module RDoculous
 
     def main_page = version.main_page
 
-    def subtitle = nil
-
-    def class_pages = nil
-
-    def root_index(_pages) = []
-
     def listing?(path) = super || Examples.source?(path)
   end
 end

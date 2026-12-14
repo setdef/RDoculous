@@ -1,12 +1,10 @@
 module RDoculous
   # The pages of a run that RDoc doesn't render by itself: the main page
-  # again at the path of its file's page, such as README_md.html, the index
-  # of the root when the run has no main page and its part gives one, and
-  # an index page of each folder of pages.
+  # again at the path of its file's page, such as README_md.html, and an
+  # index page of each folder of pages.
   class AddedPages < Data
-    # The added pages of the run whose text files are +text+, which renders
-    # +part+.
-    def self.of: (TextFiles text, _Part part) -> AddedPages
+    # The added pages of the run whose text files are +text+.
+    def self.of: (TextFiles text) -> AddedPages
 
     # The run's text files.
     attr_reader files: Array[RDoc::TopLevel]
@@ -14,31 +12,13 @@ module RDoculous
     # The folder that holds each page of the run but the main page.
     attr_reader pages: Folder
 
-    # The part the run renders.
-    attr_reader part: _Part
+    # The added pages of a run with +files+ and +pages+.
+    def self.new: (files: Array[RDoc::TopLevel], pages: Folder) -> instance
 
-    # The path of the run's main page, or nil when it has none.
-    attr_reader main_page: String?
+    # The added pages of a run with +files+ and +pages+.
+    def initialize: (files: Array[RDoc::TopLevel], pages: Folder) -> void
 
-    # The added pages of a run of +part+ with +files+, +pages+, and
-    # +main_page+.
-    def self.new: (files: Array[RDoc::TopLevel], pages: Folder, part: _Part, main_page: String?) -> instance
-
-    # The added pages of a run of +part+ with +files+, +pages+, and
-    # +main_page+.
-    def initialize: (files: Array[RDoc::TopLevel], pages: Folder, part: _Part, main_page: String?) -> void
-
-    # The main page's copy, the root's index, if the run has one, then the
-    # index of each folder.
+    # The main page's copy, then the index of each folder.
     def all: () -> Array[MainPageCopy | FolderIndex]
-
-    private
-
-    # The index pages: the root's, if the run has one, then each folder's.
-    def indexes: () -> Array[FolderIndex]
-
-    # The index of the root as the main page, when the run has no main page
-    # and the part gives one, as an array of it, or an empty array.
-    def root_index: () -> Array[FolderIndex]
   end
 end

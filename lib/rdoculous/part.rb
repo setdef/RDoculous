@@ -6,7 +6,7 @@ module RDoculous
 
     def stage(folder) = Stage.new(folder:, files:, main_page:)
 
-    def title(name) = [name, label, *subtitle].join(" ")
+    def title(name) = "#{name} #{label}"
 
     def place(options) = options.tap { it.place(self) }
 

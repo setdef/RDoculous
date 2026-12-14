@@ -9,14 +9,6 @@ module Parts
     def main_page = RDoculous::MainPage::DEFAULT
   end
 
-  # A part whose links to a source file lead to the class pages it gives,
-  # and which gives each Ruby example a listing.
-  Placed = Data.define(:class_pages) do
-    def listing?(path) = RDoculous::Examples.source?(path)
-  end
-
-  def self.placed(class_pages: nil) = Placed.new(class_pages:)
-
   def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, navigation: nil, sections:)
 
   # The docs of a version whose one section, over demos/, gives its

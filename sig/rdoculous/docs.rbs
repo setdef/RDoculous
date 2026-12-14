@@ -36,15 +36,6 @@ module RDoculous
     # The version's main page.
     def main_page: () -> MainPage
 
-    # Nothing: the docs' title is the project's name and the version's label.
-    def subtitle: () -> nil
-
-    # Nil: a link to a source file leads to the docs' own class pages.
-    def class_pages: () -> ClassPages?
-
-    # An empty array: without a README, the docs keep Aliki's main page.
-    def root_index: (Folder _pages) -> Array[FolderIndex]
-
     # Whether the file at +path+ in the version gets a page that shows its
     # source: a file whose type the section that holds it lists, and an
     # example's Ruby file, whatever its section lists.

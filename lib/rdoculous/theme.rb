@@ -40,7 +40,7 @@ module RDoculous
       added_pages.each { generate_page(it) }
     end
 
-    private def added_pages = AddedPages.of(text, @part).all
+    private def added_pages = AddedPages.of(text).all
 
     private def listed = @listed ||= @part.sections.folders(text.shown)
 
