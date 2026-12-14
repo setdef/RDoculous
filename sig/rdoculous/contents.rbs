@@ -2,7 +2,9 @@ module RDoculous
   # The sidebar's lists of a version's pages, one for each section, as one
   # page shows them: each page by its title, and each folder nested in the
   # folder that holds it, its name linked to the folder's index page. The
-  # page being read is marked, and each folder that holds it is open.
+  # page being read is marked, and each folder that holds it is open. On a
+  # page that a section in files mode lists, that section is the only one
+  # open; on every other page, every section is.
   class Contents < Data
     # The template of the list of one folder, which renders the list of each
     # folder in it.
@@ -42,8 +44,19 @@ module RDoculous
     # Whether +page+ is the page being read.
     def current?: (Page page) -> bool
 
-    # Whether +folder+ holds the page being read.
+    # Whether +folder+, or one of its groups, holds the page being read.
     def open?: (Folder folder) -> bool
+
+    # Whether the section whose folder is +root+, one of the roots, shows
+    # open: when it holds the page being read, or when no section whose
+    # naming closes the others holds it.
+    def open_section?: (Folder root) -> bool
+
+    # Whether the page being read is in a section whose naming closes the
+    # sidebar's other sections, as a section in files mode does, so that
+    # every section that doesn't hold it, the list of classes and modules
+    # included, shows closed.
+    def closes_other_sections?: () -> bool
 
     private
 

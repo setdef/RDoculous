@@ -13,6 +13,11 @@ module RDoculous
       # The naming to which +calls+ apply.
       def initialize: (calls: Calls) -> void
 
+      # True: a reader browses the section's files as in an editor, so on a
+      # page that the section lists, the sidebar closes every other section
+      # that links to other pages.
+      def closes_other_sections?: () -> bool
+
       # The anchor text the calls give the folder at +path+, by default its
       # name as written, such as app_all_events. A regular expression's
       # rewrite isn't humanized. A +path+ without names raises IndexError.

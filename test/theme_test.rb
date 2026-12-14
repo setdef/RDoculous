@@ -115,7 +115,7 @@ class ThemeTest < Minitest::Test
 
   def test_opens_the_pages_on_a_page = assert_includes read("doc/guide_md.html"), '<details class="nav-section-collapsible" open>'
 
-  def test_folds_the_pages_on_a_class_s_page = assert_includes read("Shop.html"), '<details class="nav-section-collapsible">'
+  def test_opens_the_pages_on_a_class_s_page = refute_includes read("Shop.html"), '<details class="nav-section-collapsible">'
 
   def test_shows_a_ruby_example_s_leading_comment_then_its_source = assert_match %r{<p>Prints the cart.</p>.*<h2 id="source">.*<pre class="ruby"><span class="ruby-identifier">require</span>}m, read("examples/cart/app_rb.html")
 

@@ -15,6 +15,8 @@ class ThemePartialsTest < Minitest::Test
 
     def generate_class_index_content(classes, prefix) = "<ul>#{classes.join} #{prefix}</ul>"
 
+    def contents(_prefix, _current) = Struct.new(:closes_other_sections?).new(false)
+
     def page = binding
   end
 

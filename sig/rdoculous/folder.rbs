@@ -55,6 +55,10 @@ module RDoculous
     # folder's naming gives, by default its title.
     def anchor_text_of: (Page page) -> String
 
+    # Every page the folder lists: its pages, then the pages of each of its
+    # groups, in their order.
+    def listed_pages: () -> Array[Page]
+
     # The pages right in the folder, not in a folder below it.
     def own_pages: () -> Array[Page]
 

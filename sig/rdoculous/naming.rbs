@@ -1,5 +1,6 @@
 module RDoculous
-  # How a section of the docs' sidebar names its folders and pages: by the
+  # How a section of the docs' sidebar names its folders and pages, and
+  # whether a page in it closes the sidebar's other sections: by the
   # section's mode, with the calls that apply in the section.
   module Naming
     # What a naming must have for a folder of the sidebar to name the
@@ -7,6 +8,10 @@ module RDoculous
     interface _Naming
       # The calls that apply in the section.
       def calls: () -> Calls
+
+      # Whether the sidebar closes its other sections on a page that the
+      # section lists.
+      def closes_other_sections?: () -> bool
 
       # The anchor text of the folder at +path+, the folder names that lead
       # to it from the repository's root. A +path+ without names raises

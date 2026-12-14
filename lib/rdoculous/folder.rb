@@ -14,6 +14,8 @@ module RDoculous
 
     def anchor_text_of(page) = naming.page(page)
 
+    def listed_pages = [*pages, *groups.flat_map(&:pages)]
+
     def own_pages = by_folder.fetch(nil, [])
 
     def folders = by_folder.filter_map { |name, inside| Folder.new(path: [*path, name], pages: inside, naming:) if name }

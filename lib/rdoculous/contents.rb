@@ -12,7 +12,11 @@ module RDoculous
 
     def current?(page) = page.path == current
 
-    def open?(folder) = folder.pages.any? { current?(it) }
+    def open?(folder) = folder.listed_pages.any? { current?(it) }
+
+    def open_section?(root) = open?(root) || !closes_other_sections?
+
+    def closes_other_sections? = roots.any? { it.naming.closes_other_sections? && open?(it) }
 
     private def link(path) = "#{prefix}/#{path}"
   end

@@ -13,6 +13,10 @@ module RDoculous
       # The naming to which +calls+ apply.
       def initialize: (calls: Calls) -> void
 
+      # False: on a page that the section lists, every section of the
+      # sidebar stays open.
+      def closes_other_sections?: () -> bool
+
       # The anchor text the calls give the folder at +path+, by default its
       # name humanized, with the first letter of each word capitalized, such
       # as For Contributors for docs/for_contributors. A +path+ without names

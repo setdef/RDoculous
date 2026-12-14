@@ -11,6 +11,8 @@ class FolderTest < Minitest::Test
 
   ROOT = RDoculous::Folder.root([GUIDE, START, NOTES, FAQ, STOP])
 
+  GROUPED = RDoculous::Folder.new(path: [], pages: [NOTES], groups: [RDoculous::Folder.new(path: %w[doc tour], pages: [START])])
+
   # A naming that names each folder and page by its path, so a test can tell
   # which naming named it.
   module ByPath
@@ -40,6 +42,8 @@ class FolderTest < Minitest::Test
   def test_names_a_folder_in_it_by_its_naming = assert_equal "doc/tour", ROOT.with(naming: ByPath).folders.first.folders.first.anchor_text
 
   def test_names_its_pages_by_its_naming = assert_equal "doc/guide.md", RDoculous::Folder.new(path: %w[doc], pages: [GUIDE], naming: ByPath).then { it.anchor_text_of(it.own_pages.first) }
+
+  def test_lists_its_pages_then_its_groups_pages = assert_equal [NOTES, START], GROUPED.listed_pages
 
   def test_holds_no_page_of_another_folder = assert_equal [FAQ], ROOT.folders.last.pages
 end

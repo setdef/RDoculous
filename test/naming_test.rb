@@ -22,6 +22,10 @@ class NamingTest < Minitest::Test
 
   def test_rewrites_a_page_s_file_name_not_its_title_in_files_mode = assert_equal "README.markdown", files(%(call (regex)#"\\.md$"# ".markdown")).page(README)
 
+  def test_closes_the_other_sections_on_a_page_in_files_mode = assert_equal true, FILES.closes_other_sections?
+
+  def test_leaves_the_other_sections_open_on_a_page_in_pages_mode = assert_equal false, RDoculous::Naming::PAGES.closes_other_sections?
+
   def test_reads_files_mode = assert_equal FILES, RDoculous::Naming.of("files", RDoculous::Calls::NONE)
 
   def test_reads_pages_mode = assert_equal RDoculous::Naming::PAGES, RDoculous::Naming.of("pages", RDoculous::Calls::NONE)

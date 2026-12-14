@@ -15,6 +15,7 @@ class SidebarSectionsTest < Minitest::Test
     "docs/how-to/release.md" => "# Release\n",
     "docs/reference/cli.md" => "# The command line\n",
     "examples/cart/README.md" => "# The cart\n",
+    "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
     "demos/README.md" => "# Demos\n",
     "demos/app_todo/README.md" => "# Todo\n",
     "samples/app_chat/README.md" => "# Talk to a friend\n",
@@ -44,7 +45,7 @@ class SidebarSectionsTest < Minitest::Test
 
   def teardown = FileUtils.rm_rf(@site)
 
-  def test_shows_each_section_in_order_then_the_pages_no_section_holds = assert_equal ["Contributors", "Ready Reference", "Demos", "Samples", "Apps", "Pages"], titles("docs/how-to/release_md.html")
+  def test_shows_each_section_in_order_then_the_pages_no_section_holds = assert_equal ["Contributors", "Ready Reference", "Demos", "Samples", "Apps", "Pages", "Classes and Modules"], titles("docs/how-to/release_md.html")
 
   def test_lists_a_section_s_pages_without_the_folders_that_hold_them_all = assert_match %r{>Contributors</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><a href="\./docs/contributors/roles_md\.html">Roles</a></li></ul>}, sidebar("index.html")
 
@@ -61,6 +62,16 @@ class SidebarSectionsTest < Minitest::Test
   def test_lists_a_section_s_source_files_in_files_mode_by_their_names_beside_its_pages = assert_match %r{>Apps</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><details><summary><a href="\./apps/all_events/index\.html">all_events</a></summary><ul class="link-list"><li><a href="\./apps/all_events/README_md\.html">README\.md</a></li><li><a href="\./apps/all_events/app_rb\.html">app\.rb</a></li><li><details><summary><a href="\./apps/all_events/model/index\.html">model</a></summary><ul class="link-list"><li><a href="\./apps/all_events/model/msg_rb\.html">msg\.rb</a></li></ul></details></li></ul></details></li></ul>}, sidebar("index.html")
 
   def test_gives_an_example_s_page_the_sections_every_page_has = assert_equal titles("index.html"), titles("examples/cart/README_md.html")
+
+  def test_opens_only_the_files_mode_section_that_holds_the_page = assert_equal ["Samples"], opened("samples/app_chat/README_md.html")
+
+  def test_opens_only_the_files_mode_section_that_holds_a_source_file_s_page = assert_equal ["Apps"], opened("apps/all_events/model/msg_rb.html")
+
+  def test_opens_every_section_on_a_page_outside_files_mode = assert_equal titles("docs/how-to/release_md.html"), opened("docs/how-to/release_md.html")
+
+  def test_opens_every_section_on_a_class_s_page = assert_equal titles("Shop.html"), opened("Shop.html")
+
+  private def opened(path) = sidebar(path).scan(%r{<details class="nav-section-collapsible"( open)?><summary class="nav-section-header"><span class="nav-section-icon">.*?</span><span class="nav-section-title">([^<]+)</span>}).filter_map { |open, title| title if open }
 
   private def titles(path) = sidebar(path).scan(%r{<span class="nav-section-title">([^<]+)</span>}).flatten
 
