@@ -10,6 +10,6 @@ module RDoculous
 
     def held(pages, rest) = pages.group_by { holder(it.file) || rest }.slice(*all, rest)
 
-    private def holder(path) = all.find { it.covers?(path) }
+    def holder(path) = all.find { it.covers?(path) }
   end
 end

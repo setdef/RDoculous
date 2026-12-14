@@ -30,6 +30,8 @@ class HoldersTest < Minitest::Test
 
   def test_shows_a_group_s_pages_in_the_folders_after_its_pattern_s_first_wildcard = assert_equal [%w[demos app_todo], %w[demos app_chat]], gather(group("demos/app_*")).groups.fetch(0).folders.map(&:path)
 
+  def test_finds_the_first_holder_whose_pattern_covers_a_path = assert_equal ["demos/app_*", nil], %w[demos/app_todo/README.md docs/README.md].map { RDoculous::Holders.new(all: [group("demos/app_*"), group("demos/**")]).holder(it)&.pattern&.text }
+
   private def gather(*groups) = RDoculous::Holders.new(all: groups).gather(SECTION)
 
   private def group(pattern, title: nil) = RDoculous::Section.new(title:, pattern: RDoculous::PathPattern.new(text: pattern))

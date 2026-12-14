@@ -36,8 +36,6 @@ module RDoculous
     # out, and a holder given twice comes once.
     def held: (Array[Page] pages, untyped rest) -> Hash[untyped, Array[Page]]
 
-    private
-
     # The first holder whose pattern covers the file at +path+, from the
     # repository's root, if any.
     def holder: (String path) -> untyped

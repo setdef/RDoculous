@@ -10,12 +10,14 @@ module RDoculous
 
     def self.with_pages(all, pages) = new(all:, catch_all: all.find(&:catch_all?) || pages)
 
-    def folders(pages) = Holders.new(all:).folders(pages, catch_all)
+    def folders(pages) = holders.folders(pages, catch_all)
 
     def selects?(path) = holder(path).selects?(path)
 
     def lists_file?(path) = holder(path).file_types.include?(path)
 
-    private def holder(path) = all.find { it.covers?(path) } || catch_all
+    private def holder(path) = holders.holder(path) || catch_all
+
+    private def holders = Holders.new(all:)
   end
 end

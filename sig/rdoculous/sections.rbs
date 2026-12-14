@@ -59,5 +59,8 @@ module RDoculous
     # The section that holds the file at +path+: the first whose pattern
     # covers it, else the catch-all section.
     def holder: (String path) -> _Section
+
+    # The sections, as holders of the pages their patterns cover.
+    def holders: () -> Holders
   end
 end
