@@ -5,8 +5,10 @@ module RDoculous
   class SectionSetting
     # The section that each of +settings+, section or group nodes, gives, in
     # their order, to which +calls+ apply as well as the calls inside it, in
-    # its mode, else in the mode of +around+, by default Around::TOP, what
-    # the section around a group gives it.
+    # its mode, else in the mode of +around+, and with its path read as a
+    # path from the folder of +around+. +around+ is what the section around
+    # a group gives it, by default Around::TOP: no mode, and the
+    # repository's root as its folder.
     def self.sections: (Array[Setting] settings, Calls calls, ?Around around) -> Array[Section | CatchAllSection]
 
     @setting: Setting
@@ -15,8 +17,10 @@ module RDoculous
 
     # The reader of +setting+, a section or group node, to which +calls+
     # apply as well as the calls inside it, in the mode its mode property
-    # gives, else in the mode of +around+, by default Around::TOP, what the
-    # section around a group gives it.
+    # gives, else in the mode of +around+, and with its path property read
+    # as a path from the folder of +around+. +around+ is what the section
+    # around a group gives it, by default Around::TOP: no mode, and the
+    # repository's root as its folder.
     def initialize: (Setting setting, Calls calls, ?Around around) -> void
 
     # The section the node gives: a Section when it has a path, else a
