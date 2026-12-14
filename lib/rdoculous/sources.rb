@@ -8,7 +8,7 @@ module RDoculous
 
     PAGES = "**/*.{md,rdoc}"
 
-    PATTERNS = ["{README,README.*}", "*.{md,rdoc}", GUIDES, REFERENCE].freeze
+    DOCUMENTED = "{README,README.*,*.{md,rdoc},#{GUIDES},#{REFERENCE}}"
 
     def initialize(main_page:, excluded: [], sections: Sections::DEFAULT) = super
 
@@ -18,12 +18,12 @@ module RDoculous
 
     def self.reference?(path) = Glob.match?(REFERENCE, path) && !Examples.signature?(path)
 
+    def self.documented?(path) = Glob.match?(DOCUMENTED, path) && !Examples.signature?(path)
+
     def include?(path) = selected?(path) && !excludes?(path)
 
     def excludes?(path) = excluded.any? { it.covers?(path) }
 
-    private def selected?(path) = documented?(path) || main_page.selects?(path) || sections.selects?(path)
-
-    private def documented?(path) = PATTERNS.any? { Glob.match?(it, path) } && !Examples.signature?(path)
+    private def selected?(path) = Sources.documented?(path) || main_page.selects?(path) || sections.selects?(path)
   end
 end

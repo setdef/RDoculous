@@ -20,9 +20,10 @@ module RDoculous
     # files, anywhere.
     PAGES: String
 
-    # The patterns of the paths the docs are built from, relative to the root
-    # of the repository.
-    PATTERNS: Array[String]
+    # The pattern of the paths the docs are built from whatever the settings
+    # say, relative to the root of the repository: the README, the Markdown
+    # and RDoc files at the root, the guides, and the reference's files.
+    DOCUMENTED: String
 
     # The sources of a project whose settings name no main page and exclude
     # nothing.
@@ -37,6 +38,11 @@ module RDoculous
     # and modules it defines: a Ruby file in lib/, or a signature in sig/
     # that isn't an example's.
     def self.reference?: (String path) -> bool
+
+    # Whether the docs are built from the file at +path+, relative to the
+    # root of the repository, whatever the settings say: a file that the
+    # documented pattern matches and that is no signature of an example.
+    def self.documented?: (String path) -> bool
 
     # Which file is the version's main page.
     attr_reader main_page: MainPage
@@ -60,7 +66,7 @@ module RDoculous
 
     # Whether the docs are built from the file at +path+, relative to the
     # root of the repository, with / between folders: a file that matches
-    # one of the patterns and is no signature of an example, the main page,
+    # the documented pattern and is no signature of an example, the main page,
     # which can be anywhere, a Markdown or RDoc file that the pattern of a
     # section covers, wherever it is, or a file that a section gives a page
     # by its type, unless one of the excluded patterns covers it.
@@ -73,12 +79,9 @@ module RDoculous
 
     private
 
-    # Whether something selects the file at +path+ for the docs: one of the
-    # patterns, the main page, or the sidebar's sections.
+    # Whether something selects the file at +path+ for the docs: the
+    # documented pattern, the main page, or the sidebar's sections.
     def selected?: (String path) -> bool
 
-    # Whether +path+ matches one of the patterns and is no signature of an
-    # example.
-    def documented?: (String path) -> bool
   end
 end
