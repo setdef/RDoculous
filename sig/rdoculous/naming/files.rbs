@@ -14,8 +14,8 @@ module RDoculous
       def initialize: (calls: Calls) -> void
 
       # True: a reader browses the section's files as in an editor, so on a
-      # page that the section lists, the sidebar closes every other section
-      # that links to other pages.
+      # page that the section lists, every other section of the sidebar that
+      # links to other pages is closed.
       def closes_other_sections?: () -> bool
 
       # The anchor text the calls give the folder at +path+, by default its

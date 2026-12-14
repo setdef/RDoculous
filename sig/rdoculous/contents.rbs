@@ -47,15 +47,15 @@ module RDoculous
     # Whether +folder+, or one of its groups, holds the page being read.
     def open?: (Folder folder) -> bool
 
-    # Whether the section whose folder is +root+, one of the roots, shows
+    # Whether the section whose folder is +root+, one of the roots, is
     # open: when it holds the page being read, or when no section whose
-    # naming closes the others holds it.
+    # naming says to close the others on its pages holds it.
     def open_section?: (Folder root) -> bool
 
-    # Whether the page being read is in a section whose naming closes the
-    # sidebar's other sections, as a section in files mode does, so that
+    # Whether the page being read is in a section whose naming says to close
+    # the sidebar's other sections on its pages, as files mode does, so that
     # every section that doesn't hold it, the list of classes and modules
-    # included, shows closed.
+    # included, is closed.
     def closes_other_sections?: () -> bool
 
     private
