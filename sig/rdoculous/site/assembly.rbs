@@ -1,0 +1,42 @@
+module RDoculous
+  class Site
+    # The parts of a site, written into the site's folder so that the docs
+    # at the root never take the folder of another part.
+    class Assembly < Data
+      # The message of the Error that #write raises, by the path of the
+      # folder that the docs at the root took.
+      TAKEN: String
+
+      # The folder of the site.
+      attr_reader folder: String
+
+      # The docs of each version.
+      attr_reader versions: Array[Announced]
+
+      # What the site holds beside the versions' docs.
+      attr_reader others: Array[_SitePart]
+
+      # The site in +folder+, which holds the docs of +versions+ and +others+.
+      def self.new: (folder: String, versions: Array[Announced], others: Array[_SitePart]) -> instance
+
+      # The site in +folder+, which holds the docs of +versions+ and +others+.
+      def initialize: (folder: String, versions: Array[Announced], others: Array[_SitePart]) -> void
+
+      # Writes the versions' docs, then the others, in order, and gives what
+      # the pages of each version say about links. Raises Error, before it
+      # writes a part in a folder of its own, when the site has a file or
+      # folder at that folder already, as the docs at the root can.
+      def write: () -> Array[LedNotes]
+
+      private
+
+      # Writes +part+ into the site, unless #refuse_taken raises, and gives
+      # what the write returned.
+      def place: (_SitePart part) -> untyped
+
+      # Raises Error when the site has a file or folder at +place+, a folder
+      # other than the root.
+      def refuse_taken: (SiteFolder place) -> void
+    end
+  end
+end

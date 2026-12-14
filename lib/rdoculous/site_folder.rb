@@ -6,7 +6,11 @@ module RDoculous
 
     def path = names.join("/")
 
+    def root? = names.empty?
+
     def in(site) = Pathname(site).join(*names)
+
+    def occupied?(site) = !root? && self.in(site).exist?
 
     def join(page) = [*names, page].join("/")
 

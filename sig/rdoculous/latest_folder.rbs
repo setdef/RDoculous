@@ -15,6 +15,9 @@ module RDoculous
     # look as +look+ says.
     def initialize: (_Version version, look: Theme::Look) -> void
 
+    # The folder in the site, FOLDER.
+    def folder: () -> SiteFolder
+
     # Writes the folder into the site in +site+: a copy of the folder of
     # +version+'s docs, which the site holds already, or, when that folder is
     # the site's root, the version's docs written again. A page in the folder

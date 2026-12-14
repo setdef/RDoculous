@@ -8,8 +8,12 @@ module RDoculous
 
     SOURCE = File.expand_path(NAME, File.dirname(__FILE__))
 
+    FOLDER = SiteFolder.new([NAME])
+
     def initialize(source: SOURCE) = super
 
-    def write(site) = FileUtils.cp_r(source, File.join(site, NAME))
+    def folder = FOLDER
+
+    def write(site) = FileUtils.cp_r(source, folder.in(site))
   end
 end

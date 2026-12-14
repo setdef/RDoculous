@@ -14,9 +14,11 @@ module RDoculous
       @look = look
     end
 
+    def folder = FOLDER
+
     def write(site) = (@version.folder == SiteFolder::ROOT) ? rewrite(site) : copy(site)
 
-    private def copy(site) = FileUtils.cp_r(@version.folder.in(site), FOLDER.in(site))
+    private def copy(site) = FileUtils.cp_r(@version.folder.in(site), folder.in(site))
 
     # The run that wrote the version's own folder has said which files it
     # left out, so this one says it to nobody.

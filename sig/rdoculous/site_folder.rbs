@@ -21,8 +21,15 @@ module RDoculous
     # string for the root itself.
     def path: () -> String
 
+    # Whether the folder is the site's root.
+    def root?: () -> bool
+
     # The folder in the site in the folder +site+.
     def in: (String | Pathname site) -> Pathname
+
+    # Whether the site in the folder +site+ has a file or folder at the
+    # folder already, which the root never is.
+    def occupied?: (String | Pathname site) -> bool
 
     # The path from the site's root of +page+, a path in the folder:
     # v1.2/doc/guide_md.html for doc/guide_md.html in v1.2, and

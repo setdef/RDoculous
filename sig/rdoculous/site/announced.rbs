@@ -1,0 +1,32 @@
+module RDoculous
+  class Site
+    # A version's docs, which say on +err+ that they are being built before
+    # they are written.
+    class Announced < Data
+      # The docs.
+      attr_reader reference: Reference
+
+      # The version's name, as the docs' pages show it.
+      attr_reader label: String
+
+      # Where the docs say that they are being built.
+      attr_reader err: IO
+
+      # The docs of +reference+, named +label+, which say on +err+ that they
+      # are being built.
+      def self.new: (reference: Reference, label: String, err: IO) -> instance
+
+      # The docs of +reference+, named +label+, which say on +err+ that they
+      # are being built.
+      def initialize: (reference: Reference, label: String, err: IO) -> void
+
+      # The folder of the site that holds the docs.
+      def folder: () -> SiteFolder
+
+      # Says on +err+ that the docs are being built, then writes them into
+      # the site in the folder +site+, and returns what their pages say
+      # about links.
+      def write: (String site) -> LedNotes
+    end
+  end
+end

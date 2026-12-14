@@ -10,6 +10,9 @@ module RDoculous
     # The folder of the libraries in RDoculous.
     SOURCE: String
 
+    # The folder of the libraries in a site.
+    FOLDER: SiteFolder
+
     # The folder that holds the libraries.
     attr_reader source: String
 
@@ -18,6 +21,9 @@ module RDoculous
 
     # The libraries in +source+, by default those that RDoculous has.
     def initialize: (?source: String) -> void
+
+    # The folder of the libraries in a site, FOLDER.
+    def folder: () -> SiteFolder
 
     # Copies the libraries into the folder +site+, as its libraries folder.
     def write: (String site) -> void

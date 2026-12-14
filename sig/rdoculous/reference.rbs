@@ -14,6 +14,9 @@ module RDoculous
     # the version that RDoc can't parse and so leaves out.
     def initialize: (look: Theme::Look, version: _Version, ?err: IO | StringIO, ?folder: SiteFolder) -> void
 
+    # The folder of the site that holds the docs.
+    def folder: () -> SiteFolder
+
     # Writes the docs, examples and all, into their folder in +site+, with
     # the project's name and the version's label on each page, and
     # RDoculous' theme, and the version's files that the pages show or link

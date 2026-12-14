@@ -9,9 +9,11 @@ module RDoculous
       @publication = Publication.new(version:, err:)
     end
 
+    def folder = @look.folder
+
     def write(site)
-      folder = @look.folder.in(site)
-      @publication.publish(@run.render(docs, folder), folder)
+      into = folder.in(site)
+      @publication.publish(@run.render(docs, into), into)
     end
 
     private def docs = Docs.of(@version, @version.files, @look)

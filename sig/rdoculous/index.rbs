@@ -21,6 +21,9 @@ module RDoculous
     # files at +style_sheets+, in that order, and which +template+ renders.
     def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], template: IndexTemplate) -> void
 
+    # The site's root, which holds the page.
+    def folder: () -> SiteFolder
+
     # Writes the page into the folder +site+, as index.html.
     def write: (String site) -> void
 
@@ -36,6 +39,6 @@ module RDoculous
     def names: () -> Array[String]
 
     # The folder of the version whose style sheets the page links.
-    def folder: () -> SiteFolder
+    def latest_folder: () -> SiteFolder
   end
 end

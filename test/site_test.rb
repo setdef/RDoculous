@@ -361,10 +361,12 @@ puts 1
     assert_empty RDoculous::Pages.new(public, [notes]).broken_links
   end
 
-  def test_refuses_docs_at_the_root_that_have_a_folder_the_site_puts_beside_them = %w[latest libraries].each do |name|
+  # RDoculous copies an image that has no page to the path a page gives, dot
+  # and all, where RDoc writes a dot in the path of a page as an underscore.
+  def test_refuses_docs_at_the_root_that_have_a_folder_the_site_puts_beside_them = %w[latest libraries v0.1].each do |name|
     in_folder do |public|
-      version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n", "#{name}/notes.md" => "# Notes\n" })
-      error = assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: RootedProject.new("Cart", [version])) }
+      version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\n![Logo](#{name}/logo.png)\n", "#{name}/logo.png" => "\x89PNG\0" })
+      error = assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: RootedProject.new("Cart", [version, RELEASE])) }
 
       assert_equal "the docs at the site's root have #{name}, the path of the site's #{name}/ folder", error.message
     end
