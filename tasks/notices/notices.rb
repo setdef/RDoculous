@@ -44,6 +44,11 @@ module Notices
   # The names that crates' authors give the files of their licenses and notices.
   LICENSE_FILE = /\A(licen[cs]e|copying|copyright|notice|unlicense)/i
 
+  # The names of the files that contain a license's text. A NOTICE or
+  # COPYRIGHT file contains notices that go beside a license, or only a link
+  # to it.
+  LICENSE_TEXT = /\A(licen[cs]e|copying|unlicense)/i
+
   # A crate at one version, in the folder where cargo unpacked it.
   Crate = Data.define(:name, :version, :license, :folder) do
     def self.from(package) = new(name: package["name"], version: package["version"], license: package["license"], folder: File.dirname(package["manifest_path"]))
@@ -53,6 +58,8 @@ module Notices
     def url = "https://static.crates.io/crates/#{name}/#{name}-#{version}.crate"
 
     def license_files = Dir.children(folder).grep(LICENSE_FILE).sort.map { File.join(folder, it) }.select { File.file?(it) }
+
+    def license_text? = license_files.any? { File.basename(it).match?(LICENSE_TEXT) }
   end
 
   # The crates that a workspace's members link, from cargo metadata's output
@@ -107,10 +114,9 @@ module Notices
 
     private def files_of(crate)
       extras = Dir.glob(File.join(@extra_folder, "#{crate.name}-#{crate.version}", "*"))
-      files = crate.license_files + extras
-      raise Error, "#{crate} has no license file. Add one from its repository to #{@extra_folder}/#{crate.name}-#{crate.version}/." if files.empty?
+      raise Error, "#{crate} has no license file. Add one from its repository to #{@extra_folder}/#{crate.name}-#{crate.version}/." unless crate.license_text? || extras.any?
 
-      files.map { [crate.to_s, it] }
+      (crate.license_files + extras).map { [crate.to_s, it] }
     end
 
     private def check_extras

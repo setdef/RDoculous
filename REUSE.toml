@@ -135,6 +135,16 @@ precedence = "override"
 SPDX-FileCopyrightText = "2022 Garen J. Torikian"
 SPDX-License-Identifier = "MIT"
 
+# usage-lib 7.6.0 and usage-argv 7.6.0 ship a NOTICE.md that links to their
+# license, and not its text. Each file is jdx/usage's LICENSE at the commit
+# that released the crate: 1003e33a17d8d56f23b4c1a246500fe334ae9835 for
+# usage-lib and 20037368a97e25cccc044ce8f930f53ecbbb3ea0 for usage-argv.
+[[annotations]]
+path = ["build/notices/usage-lib-7.6.0/**", "build/notices/usage-argv-7.6.0/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2025 Jeff Dickey"
+SPDX-License-Identifier = "MIT"
+
 # Oniguruma's license, oniguruma/COPYING in onig_sys 69.9.3, which compiles
 # Oniguruma's C source into commonmarker's extension.
 [[annotations]]

@@ -85,6 +85,12 @@ class NoticesTest < Minitest::Test
     assert_includes error.message, "rb-allocator 1.0.0"
   end
 
+  def test_a_crate_with_notices_and_no_license_text_stops_the_notices
+    error = assert_raises(Notices::Error) { Notices::Texts.new([crate_with({ "NOTICE.md" => "Usage is under MIT; see LICENSE." }, "usage-lib")], extra_folder).to_h }
+
+    assert_includes error.message, "usage-lib 1.0.0"
+  end
+
   def test_an_extra_folder_for_no_crate_stops_the_notices
     FileUtils.mkdir_p(File.join(extra_folder, "syntect-0.9.0"))
 
