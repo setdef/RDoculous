@@ -39,6 +39,14 @@ module RDoculous
     # the others. A section given twice shows once.
     def folders: (Array[Page] pages) -> Array[Folder]
 
+    # Whether the sections bring the file at +path+, from the repository's
+    # root, into the docs: whether the section that holds it, the first
+    # whose pattern covers it, else the catch-all section, selects it. A
+    # section with a pattern selects each Markdown or RDoc file it covers,
+    # wherever the file is, and each file of its types; the catch-all
+    # section selects only the files of its types.
+    def selects?: (String path) -> bool
+
     # Whether the file at +path+, from the repository's root, gets a page
     # that shows its source: whether its type is one of the file types of
     # the section that holds it, the first whose pattern covers it, else

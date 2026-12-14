@@ -6,6 +6,8 @@ module RDoculous
 
     def covers?(path) = pattern.covers?(path)
 
+    def selects?(path) = Sources.page?(path) || file_types.include?(path)
+
     def catch_all? = false
 
     def anchor_text = title || naming.calls.folder(pattern.base)

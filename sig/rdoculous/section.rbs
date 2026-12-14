@@ -18,6 +18,10 @@ module RDoculous
     # their source.
     def file_types: () -> FileTypes
 
+    # Whether RDoculous builds a page of the file at +path+, from the
+    # repository's root, which the section holds.
+    def selects?: (String path) -> bool
+
     # Whether the section lists every page that no section with a pattern
     # lists.
     def catch_all?: () -> bool
@@ -67,6 +71,12 @@ module RDoculous
     # Whether the section's pattern covers the file at +path+, from the
     # repository's root.
     def covers?: (String path) -> bool
+
+    # Whether RDoculous builds a page of the file at +path+, from the
+    # repository's root, which the section holds: true for a Markdown or
+    # RDoc file, wherever it is, and for a file whose type is one of the
+    # section's file types.
+    def selects?: (String path) -> bool
 
     # False: the section lists only the pages its pattern covers.
     def catch_all?: () -> bool

@@ -40,6 +40,13 @@ module RDoculous
     # False: the section has no pattern.
     def covers?: (String _path) -> bool
 
+    # Whether RDoculous builds a page of the file at +path+, from the
+    # repository's root, which the section holds: true for a file whose type
+    # is one of the section's file types, but never for a Markdown or RDoc
+    # file, since the section holds every file that no section with a
+    # pattern covers.
+    def selects?: (String path) -> bool
+
     # True.
     def catch_all?: () -> bool
 

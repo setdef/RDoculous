@@ -22,7 +22,7 @@ module RDoculous
 
     def excludes?(path) = excluded.any? { it.covers?(path) }
 
-    private def selected?(path) = documented?(path) || main_page.selects?(path) || sections.lists_file?(path)
+    private def selected?(path) = documented?(path) || main_page.selects?(path) || sections.selects?(path)
 
     private def documented?(path) = PATTERNS.any? { Glob.match?(it, path) } && !Examples.signature?(path)
   end

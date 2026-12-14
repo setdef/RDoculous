@@ -9,6 +9,8 @@ class CatchAllSectionTest < Minitest::Test
 
   def test_covers_no_file_by_itself = assert_equal false, LEARN_MORE.covers?("docs/contributors/roles.rb")
 
+  def test_selects_only_the_files_of_its_types_that_it_holds_never_a_markdown_or_rdoc_file = assert_equal [false, false, true, false], %w[test/README.md test/notes.rdoc test/cart_test.rb test/cart.js].map { RDoculous::CatchAllSection.new(title: nil, file_types: RDoculous::FileTypes.new(extensions: %w[.md .rb])).selects?(it) }
+
   def test_has_no_file_types_by_default = assert_equal RDoculous::FileTypes::NONE, LEARN_MORE.file_types
 
   def test_catches_all = assert LEARN_MORE.catch_all?

@@ -12,6 +12,8 @@ module RDoculous
 
     def folders(pages) = Holders.new(all:).folders(pages, catch_all)
 
+    def selects?(path) = holder(path).selects?(path)
+
     def lists_file?(path) = !Sources.page?(path) && holder(path).file_types.include?(path)
 
     private def holder(path) = all.find { it.covers?(path) } || catch_all

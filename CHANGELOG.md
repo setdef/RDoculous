@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- RDoculous builds a page of every Markdown or RDoc file that a section's `path` covers, wherever the file is in the version, and lists the page in the section. With `section "Formal Proofs" path="proofs/**"`, `proofs/README.md` and `proofs/induction/lemma-1.md` have pages, listed in the Formal Proofs section. Before, RDoculous built pages only of the Markdown files at the root and in `doc/`, `docs/`, and `examples/`, and of the RDoc files in `doc/` and `docs/`, whatever the sections said.
 - A link to a Ruby file outside `lib/` that has no page, such as `test/cart_test.rb` without a section whose `with-files` has `rb`, leads to a copy of the file, as a link to an image does. Before, it led to a page that the build didn't write, so the link check failed the build.
 - A link to a Markdown or RDoc file that RDoculous doesn't read, such as `test/README.md`, leads to a copy of the file. Before, it led to a page that the build didn't write, such as `test/README_md.html`, so the link check failed the build. A link to a Markdown file that the version doesn't have now fails the check by the path written, such as `doc/gide.md`.
 - A link to a file of a type in a section's `with-files`, such as `demos/app_todo/app.js` with `section "Examples" path="demos/**" with-files="rb,js"`, leads to the file's page, as a link to a Ruby file there does. Before, it led to a copy of the file.

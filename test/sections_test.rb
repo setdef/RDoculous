@@ -36,6 +36,12 @@ class SectionsTest < Minitest::Test
 
   def test_lists_no_file_without_sections = assert_equal false, RDoculous::Sections::DEFAULT.lists_file?("demos/cart.rb")
 
+  def test_selects_a_markdown_or_rdoc_file_that_a_section_s_pattern_covers = assert_equal [true, true, false, false], %w[demos/README.md demos/drafts/notes.rdoc demos/notes.txt test/README.md].map { listing.selects?(it) }
+
+  def test_selects_a_file_that_a_section_lists_by_its_type = assert_equal [true, false], %w[demos/cart.rb demos/drafts/cart.rb].map { listing.selects?(it) }
+
+  def test_selects_no_markdown_file_without_a_section_with_a_pattern = assert_equal [false, false], [RDoculous::Sections::DEFAULT, RDoculous::Sections.new(all: [catch_all])].map { it.selects?("docs/guide.md") }
+
   private def listing
     ruby = RDoculous::FileTypes.new(extensions: %w[.rb])
     RDoculous::Sections.new(all: [

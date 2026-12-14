@@ -10,6 +10,8 @@ class SectionTest < Minitest::Test
 
   def test_covers_a_file_its_pattern_covers_by_its_path = assert_equal [true, false], %w[docs/contributors/tools/rake.rb docs/how-to/release.rb].map { section("docs/contributors/**").covers?(it) }
 
+  def test_selects_each_markdown_or_rdoc_file_it_holds_and_each_file_of_its_types = assert_equal [true, true, true, false], %w[demos/README.md demos/notes.rdoc demos/app.rb demos/app.js].map { RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes::RUBY).selects?(it) }
+
   def test_has_no_file_types_by_default = assert_equal RDoculous::FileTypes::NONE, section("docs/**").file_types
 
   def test_doesn_t_catch_all = assert_equal false, section("docs/**").catch_all?

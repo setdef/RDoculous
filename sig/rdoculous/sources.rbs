@@ -2,10 +2,11 @@ module RDoculous
   # Which of a version's files its docs are built from: the README, the
   # Markdown files at the root, the pages in doc/ and docs/, the Ruby files
   # in lib/, the signatures in sig/ except those of the examples, the
-  # Markdown files in examples/, the main page's file, and the files that
-  # the sidebar's sections give pages by their types, such as the examples'
-  # Ruby files, but a file that one of the settings' exclude patterns
-  # covers.
+  # Markdown files in examples/, the main page's file, the Markdown and RDoc
+  # files that the pattern of a section of the sidebar covers, wherever they
+  # are, and the files that the sidebar's sections give pages by their
+  # types, such as the examples' Ruby files, but a file that one of the
+  # settings' exclude patterns covers.
   class Sources < Data
     # The pattern of the guides' paths: the Markdown and RDoc files in doc/
     # and docs/, at any depth.
@@ -60,8 +61,9 @@ module RDoculous
     # Whether the docs are built from the file at +path+, relative to the
     # root of the repository, with / between folders: a file that matches
     # one of the patterns and is no signature of an example, the main page,
-    # which can be anywhere, or a file that a section gives a page by its
-    # type, unless one of the excluded patterns covers it.
+    # which can be anywhere, a Markdown or RDoc file that the pattern of a
+    # section covers, wherever it is, or a file that a section gives a page
+    # by its type, unless one of the excluded patterns covers it.
     def include?: (String path) -> bool
 
     # Whether one of the excluded patterns covers the file at +path+, of any
@@ -72,7 +74,7 @@ module RDoculous
     private
 
     # Whether something selects the file at +path+ for the docs: one of the
-    # patterns, the main page, or a section's file types.
+    # patterns, the main page, or the sidebar's sections.
     def selected?: (String path) -> bool
 
     # Whether +path+ matches one of the patterns and is no signature of an
