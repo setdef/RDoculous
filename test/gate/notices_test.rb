@@ -60,6 +60,24 @@ class NoticesTest < Minitest::Test
     assert_equal %w[LICENSE], crate.license_files.map { File.basename(it) }
   end
 
+  def test_a_crate_s_license_files_include_those_in_its_folders
+    crate = crate_with("LICENSE" => "MIT", "src/tables/LICENSE-UNICODE" => "Unicode", "src/lib.rs" => "")
+
+    assert_equal %w[LICENSE src/tables/LICENSE-UNICODE], crate.license_files.map { it.delete_prefix("#{crate.folder}/") }
+  end
+
+  def test_a_license_text_in_a_crate_s_folder_isn_t_the_crate_s_own
+    error = assert_raises(Notices::Error) { Notices::Texts.new([crate_with({ "third-party/LICENSE-APACHE" => "Apache" }, "usage-lib")], extra_folder).to_h }
+
+    assert_includes error.message, "usage-lib 1.0.0"
+  end
+
+  def test_a_text_in_a_crate_s_folder_is_listed_by_its_path_in_the_crate
+    texts = Notices::Texts.new([crate_with({ "LICENSE" => "MIT", "src/tables/LICENSE-UNICODE" => "Unicode" }, "regex-syntax")], extra_folder)
+
+    assert_equal({ "MIT\n" => ["regex-syntax 1.0.0: LICENSE"], "Unicode\n" => ["regex-syntax 1.0.0: src/tables/LICENSE-UNICODE"] }, texts.to_h)
+  end
+
   def test_crates_with_the_same_text_share_it
     texts = Notices::Texts.new([crate_with({ "LICENSE" => "same" }, "a"), crate_with({ "LICENSE" => "same" }, "b")], extra_folder)
 

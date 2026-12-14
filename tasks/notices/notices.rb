@@ -57,9 +57,15 @@ module Notices
 
     def url = "https://static.crates.io/crates/#{name}/#{name}-#{version}.crate"
 
-    def license_files = Dir.children(folder).grep(LICENSE_FILE).sort.map { File.join(folder, it) }.select { File.file?(it) }
+    # A file in a folder of the crate's is a notice of what the crate holds
+    # there, such as the Unicode data that regex-syntax builds its tables from.
+    def license_files = Dir.glob("**/*", base: folder).select { File.basename(it).match?(LICENSE_FILE) }.sort.map { File.join(folder, it) }.select { File.file?(it) }
 
-    def license_text? = license_files.any? { File.basename(it).match?(LICENSE_TEXT) }
+    # Only a text at the crate's top is the crate's own license: one in a
+    # folder is the license of something the crate took from elsewhere.
+    def license_text? = license_files.any? { File.dirname(it) == folder && File.basename(it).match?(LICENSE_TEXT) }
+
+    def label(file) = "#{self}: #{file.delete_prefix("#{folder}/")}"
   end
 
   # The crates that a workspace's members link, from cargo metadata's output
@@ -105,7 +111,7 @@ module Notices
 
     def to_h
       check_extras
-      @crates.flat_map { files_of(it) }.group_by { text_of(it.last) }.transform_values { |files| files.map { "#{it.first}: #{File.basename(it.last)}" } }
+      @crates.flat_map { files_of(it) }.group_by { text_of(it.last) }.transform_values { |files| files.map(&:first) }
     end
 
     # Git checks NOTICES.txt out with LF line endings (.gitattributes), so a
@@ -116,7 +122,7 @@ module Notices
       extras = Dir.glob(File.join(@extra_folder, "#{crate.name}-#{crate.version}", "*"))
       raise Error, "#{crate} has no license file. Add one from its repository to #{@extra_folder}/#{crate.name}-#{crate.version}/." unless crate.license_text? || extras.any?
 
-      (crate.license_files + extras).map { [crate.to_s, it] }
+      crate.license_files.map { [crate.label(it), it] } + extras.map { ["#{crate}: #{File.basename(it)}", it] }
     end
 
     private def check_extras
