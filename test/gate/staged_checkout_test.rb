@@ -9,11 +9,9 @@ require_relative "../test_helper"
 class StagedCheckoutTest < Minitest::Test
   STAGED_CHECKOUT = File.expand_path("../../tasks/site/staged_checkout.rb", __dir__)
 
-  # The suite runs inside the commit hook too, where git's variables are the
-  # paths of the contributor's repository and index, so the tests run git
-  # without them. StagedCheckout needs only Ruby's standard library, so the
-  # hook starts Ruby without RubyGems or Bundler.
-  ENVIRONMENT = IO.popen(%w[git rev-parse --local-env-vars], &:read).split.to_h { [it, nil] }.merge("RUBYOPT" => nil).freeze
+  # StagedCheckout needs only Ruby's standard library, so the hook starts Ruby
+  # without RubyGems or Bundler.
+  ENVIRONMENT = { "RUBYOPT" => nil }.freeze
 
   def setup
     @folder = Dir.mktmpdir("rdoculous-staged-checkout-test-")
