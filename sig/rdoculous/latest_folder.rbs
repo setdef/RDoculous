@@ -23,9 +23,9 @@ module RDoculous
     # Writes the latest version's docs into the folder, in the site in
     # +site+: a copy of the folder of +version+'s docs, which the site holds
     # already, when neither that folder nor this one is the site's root, or
-    # else the version's docs written again. A page in the folder shows +version+ as its
-    # version, and leads each link to the same place as the page in
-    # +version+'s folder does.
+    # else the version's docs written again. A page in the folder shows
+    # +version+ as its version, and leads each link to the same place as the
+    # page in +version+'s folder does.
     def write: (String site) -> void
 
     private
