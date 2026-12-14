@@ -6,11 +6,6 @@ module RDoculous
       # A fault at +setting+ when it lacks the property, such as "group
       # needs a property named path".
       def missing: (Setting setting) -> Array[Fault]
-
-      private
-
-      # Whether +setting+ has the property.
-      def given?: (Setting setting) -> bool
     end
   end
 end

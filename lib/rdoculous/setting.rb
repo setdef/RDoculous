@@ -22,6 +22,8 @@ module RDoculous
 
     def property(key) = @node.get(key)&.as_string&.to_s
 
+    def property?(key) = @node.entry(key) ? true : false
+
     def children? = @node.iter_children.any?
 
     def children = @node.children&.then { Setting.by_name(it) } || {}

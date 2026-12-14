@@ -36,6 +36,9 @@ module RDoculous
     # when the node doesn't have it.
     def property: (String key) -> String?
 
+    # Whether the node has the property +key+, whatever its value.
+    def property?: (String key) -> bool
+
     # Whether the node has child nodes.
     def children?: () -> bool
 
