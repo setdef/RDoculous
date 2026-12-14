@@ -43,7 +43,7 @@ module RDoculous
     # The call, with a path that it matches read as a path from +folders+,
     # the folder names that lead to a folder from the repository's root,
     # outermost first.
-    def within: (Array[String] folders) -> _Call
+    def under: (Array[String] folders) -> _Call
 
     # +anchor+ as the call leaves it.
     def apply: (AnchorText anchor) -> AnchorText

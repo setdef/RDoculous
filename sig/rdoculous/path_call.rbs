@@ -26,8 +26,8 @@ module RDoculous
 
     # The call with its pattern read as a path from +folders+, the folder
     # names that lead to a folder from the repository's root, outermost
-    # first: app_* within examples gives examples/app_*.
-    def within: (Array[String] folders) -> PathCall
+    # first: app_* under examples gives examples/app_*.
+    def under: (Array[String] folders) -> PathCall
 
     # +anchor+ with the call's text, when the pattern matches its path and
     # no earlier path call gave it one; else +anchor+ as it is.

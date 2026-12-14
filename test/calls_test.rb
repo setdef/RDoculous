@@ -41,15 +41,15 @@ class CallsTest < Minitest::Test
 
   def test_applies_a_section_s_calls_before_a_later_one_at_the_top = assert_equal "Inner", scoped(%(section { call "docs/reference" "Inner" }\ncall "docs/*" "Outer")).folder(%w[docs reference])
 
-  def test_reads_a_path_call_s_pattern_from_a_folder = assert_equal "Detailed Info", within(%(section { call "reference" "Detailed Info" }), %w[docs]).folder(%w[docs reference])
+  def test_reads_a_path_call_s_pattern_from_a_folder = assert_equal "Detailed Info", under(%(section { call "reference" "Detailed Info" }), %w[docs]).folder(%w[docs reference])
 
-  def test_keeps_a_regex_call_s_pattern_in_a_folder = assert_equal "Info", within(%(section { call (regex)#"^docs"# "info" }), %w[docs]).folder(%w[docs docs])
+  def test_keeps_a_regex_call_s_pattern_in_a_folder = assert_equal "Info", under(%(section { call (regex)#"^docs"# "info" }), %w[docs]).folder(%w[docs docs])
 
   private def calls(text) = RDoculous::Calls.of(settings(text).fetch("call"))
 
   private def scoped(text) = settings(text).then { RDoculous::Calls.of(it.fetch("call")).inside(RDoculous::Call.inside(it.fetch("section").fetch(0), [])) }
 
-  private def within(text, folders) = RDoculous::Calls::NONE.inside(RDoculous::Call.inside(settings(text).fetch("section").fetch(0), folders))
+  private def under(text, folders) = RDoculous::Calls::NONE.inside(RDoculous::Call.inside(settings(text).fetch("section").fetch(0), folders))
 
   private def settings(text) = RDoculous::Setting.by_name(Ferro::Kdl::KdlDocument.parse("#{text}\n"))
 end

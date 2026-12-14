@@ -34,7 +34,7 @@ module RDoculous
 
     # The call itself, whatever +_folders+ are, since it matches anchor
     # text, not a path.
-    def within: (Array[String] _folders) -> RegexCall
+    def under: (Array[String] _folders) -> RegexCall
 
     # +anchor+ with its derived text rewritten, unless a path call already
     # gave it its text.
