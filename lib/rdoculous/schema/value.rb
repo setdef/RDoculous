@@ -10,7 +10,7 @@ module RDoculous
         @type = Type.new(name: rule.word("type"))
       end
 
-      def faults(setting) = [*@count.faults(setting), *@type.faults(setting.name, setting.arguments)]
+      def faults(setting) = [*@count.faults(setting), *setting.arguments.flat_map { @type.faults(setting.name, it) }]
     end
   end
 end

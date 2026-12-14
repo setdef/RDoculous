@@ -20,9 +20,9 @@ module RDoculous
       # The type named +name+.
       def initialize: (name: String) -> void
 
-      # A fault at each of +entries+, the arguments of the setting named
-      # +owner+ or the property with that key, that isn't of the type.
-      def faults: (String owner, Array[Ferro::Kdl::KdlEntry] entries) -> Array[Fault]
+      # A fault at +entry+, an argument of the setting named +owner+ or the
+      # property with that key, when it isn't of the type.
+      def faults: (String owner, Ferro::Kdl::KdlEntry entry) -> Array[Fault]
 
       private
 

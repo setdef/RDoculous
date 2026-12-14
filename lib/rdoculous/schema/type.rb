@@ -5,7 +5,7 @@ module RDoculous
     class Type < Data.define(:name)
       METHODS = { "string" => :is_string, "boolean" => :is_bool }.freeze
 
-      def faults(owner, entries) = entries.reject { fits?(it) }.map { fault(owner, it) }
+      def faults(owner, entry) = fits?(entry) ? [] : [fault(owner, entry)]
 
       def self.written(entry) = entry.to_s.strip.delete_prefix("#{entry.name&.value}=")
 

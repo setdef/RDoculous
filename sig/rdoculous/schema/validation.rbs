@@ -1,0 +1,28 @@
+module RDoculous
+  class Schema
+    # What a Schema's rule allows one argument of a setting, or the value of
+    # one property, to be: KDL Schema's type, and its enum, when it has one.
+    class Validation < Data
+      # The validation that +rule+, a value or prop node, gives. Raises
+      # IndexError when it lacks a +type+.
+      def self.of: (Rule rule) -> Validation
+
+      # The type the entry must be of.
+      attr_reader type: Type
+
+      # The values the entry may have.
+      attr_reader choices: _Choices
+
+      # The validation of an entry of +type+ that +choices+ allows.
+      def self.new: (type: Type, choices: _Choices) -> instance
+
+      # The validation of an entry of +type+ that +choices+ allows.
+      def initialize: (type: Type, choices: _Choices) -> void
+
+      # A fault at +entry+, of the setting named +owner+ or the property with
+      # that key, when it isn't of the type, or else when the choices don't
+      # allow it.
+      def faults: (String owner, Ferro::Kdl::KdlEntry entry) -> Array[Fault]
+    end
+  end
+end

@@ -5,8 +5,7 @@ module RDoculous
     # setting may leave the property out, unless the rule is a
     # RequiredProperty.
     class Property
-      @type: Type
-      @choices: _Choices
+      @validation: Validation
 
       # The rule that +rule+, a prop node with a key, gives: a
       # RequiredProperty when its +required+ is #true. Raises IndexError when
