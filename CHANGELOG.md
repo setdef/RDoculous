@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The app holds the source of the Rust crates under MPL-2.0 that its gems compile in, the files crates.io serves, in `app/build/sources/`, which `app/LICENSE-crates.txt` lists with each file's SHA-256.
+- The app's `app/LICENSE-crates.txt` holds the Unicode License v3 for the crates caseless, regex-syntax, unicode-normalization, and unicode-width, which compile in tables built from Unicode's data files, and the MIT License of the base16 themes that the crate syntect packs into its data.
+
 ### Changed
 
+- The app holds the license texts and notices of the Rust crates that its gems compile into their extensions at `app/LICENSE-crates.txt`. Before, it held them at `app/NOTICES.txt`.
 - In the sidebar, a folder's name isn't a link to the folder's index: a reader opens or closes the folder's list by clicking its name, as with a group's title. RDoculous writes each folder's index at the same path as before, such as `docs/contributors/index.html`, so a link to it from another page or site keeps working.
 
 ## [0.7.1] - 2026-12-14
