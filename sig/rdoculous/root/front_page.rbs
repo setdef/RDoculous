@@ -14,6 +14,9 @@ module RDoculous
 
       # The front page that the block makes.
       def front_pages: () { () -> Index } -> Array[Index]
+
+      # latest/.
+      def latest_folder: () -> SiteFolder
     end
   end
 end

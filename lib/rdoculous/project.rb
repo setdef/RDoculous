@@ -33,6 +33,8 @@ module RDoculous
 
     def latest = releases.first || trunk
 
+    def latest_folder = @settings.root.latest_folder
+
     private def committed(path) = path ? trunk.read([path]) : {}
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections)

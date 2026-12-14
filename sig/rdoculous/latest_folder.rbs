@@ -11,18 +11,21 @@ module RDoculous
     @version: _Version
     @look: Theme::Look
 
-    # The folder of +version+, the latest version of a project, whose pages
-    # look as +look+ says.
-    def initialize: (_Version version, look: Theme::Look) -> void
+    # The docs of +version+, the latest version of a project, whose pages
+    # look as +look+ says, in +folder+ of the site, or in FOLDER.
+    def initialize: (_Version version, look: Theme::Look, ?folder: SiteFolder) -> void
 
-    # The folder in the site, FOLDER.
-    def folder: () -> SiteFolder
+    # The folder of the site that holds the latest version's docs, besides
+    # the version's own folder: FOLDER, unless the root setting says
+    # otherwise.
+    attr_reader folder: SiteFolder
 
-    # Writes the folder into the site in +site+: a copy of the folder of
-    # +version+'s docs, which the site holds already, or, when that folder is
-    # the site's root, the version's docs written again. A page in the folder
-    # shows +version+ as its version, and leads each link to the same place
-    # as the page in +version+'s folder does.
+    # Writes the latest version's docs into the folder, in the site in
+    # +site+: a copy of the folder of +version+'s docs, which the site holds
+    # already, when neither that folder nor this one is the site's root, or
+    # else the version's docs written again. A page in the folder shows +version+ as its
+    # version, and leads each link to the same place as the page in
+    # +version+'s folder does.
     def write: (String site) -> void
 
     private

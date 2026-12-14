@@ -22,7 +22,7 @@ module RDoculous
 
     private def assembly(folder, look) = Assembly.new(folder:, versions: look.versions.map { announced(it, look) }, others: beside_versions(look))
 
-    private def beside_versions(look) = [LatestFolder.new(@project.latest, look:), *@project.front_pages(look), Libraries.new]
+    private def beside_versions(look) = [LatestFolder.new(@project.latest, look:, folder: @project.latest_folder), *@project.front_pages(look), Libraries.new]
 
     private def check(folder, notes) = (Pages.new(folder, notes).check_links if @project.check_links?)
 

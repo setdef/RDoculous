@@ -9,19 +9,23 @@ module RDoculous
 
     FOLDER = SiteFolder.new([NAME])
 
-    def initialize(version, look:)
+    attr_reader :folder
+
+    def initialize(version, look:, folder: FOLDER)
       @version = version
       @look = look
+      @folder = folder
     end
 
-    def folder = FOLDER
-
-    def write(site) = (@version.folder == SiteFolder::ROOT) ? rewrite(site) : copy(site)
+    # The root holds every other folder, and a page leads its links to the
+    # site's root by the depth of the folder it was written for, so a copy
+    # stands in for the version's folder only when neither is the root.
+    def write(site) = [folder, @version.folder].any?(&:root?) ? rewrite(site) : copy(site)
 
     private def copy(site) = FileUtils.cp_r(@version.folder.in(site), folder.in(site))
 
     # The run that wrote the version's own folder has said which files it
     # left out, so this one says it to nobody.
-    private def rewrite(site) = Reference.new(look: @look, version: @version, err: StringIO.new, folder: FOLDER).write(site)
+    private def rewrite(site) = Reference.new(look: @look, version: @version, err: StringIO.new, folder:).write(site)
   end
 end

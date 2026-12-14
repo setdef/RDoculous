@@ -15,6 +15,9 @@ module RDoculous
       # None, since trunk's main page takes the front page's place, and the
       # block doesn't run.
       def front_pages: () { () -> Index } -> Array[Index]
+
+      # latest/.
+      def latest_folder: () -> SiteFolder
     end
   end
 end

@@ -1,7 +1,7 @@
 module RDoculous
   class Site
-    # The parts of a site, written into the site's folder so that the docs
-    # at the root never take the folder of another part.
+    # The parts of a site, written into the site's folder in an order that
+    # keeps the docs at the root from taking the folder of another part.
     class Assembly < Data
       # The message of the Error that #write raises, by the path of the
       # folder that the docs at the root took.
@@ -22,13 +22,18 @@ module RDoculous
       # The site in +folder+, which holds the docs of +versions+ and +others+.
       def initialize: (folder: String, versions: Array[Announced], others: Array[_SitePart]) -> void
 
-      # Writes the versions' docs, then the others, in order, and gives what
-      # the pages of each version say about links. Raises Error, before it
-      # writes a part in a folder of its own, when the site has a file or
-      # folder at that folder already, as the docs at the root can.
+      # Writes the parts at the site's root, then the others, each in the
+      # order of the versions' docs and then the others, and gives what the
+      # pages of each version say about links. Raises Error, before it
+      # writes a part in a folder of its own, when the parts at the root
+      # wrote a file or folder at that folder.
       def write: () -> Array[LedNotes]
 
       private
+
+      # The parts at the root, then the others, each in the order of the
+      # versions' docs and then the others.
+      def ordered: () -> Array[_SitePart]
 
       # Writes +part+ into the site, unless #refuse_taken raises, and gives
       # what the write returned.

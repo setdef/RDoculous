@@ -2,6 +2,6 @@
 
 module RDoculous
   module Root
-    NAMED = { "index" => FrontPage.new, "trunk" => TrunkDocs.new }.freeze
+    NAMED = { "index" => FrontPage.new, "trunk" => TrunkDocs.new, "latest" => LatestDocs.new }.freeze
   end
 end

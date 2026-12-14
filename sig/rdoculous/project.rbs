@@ -86,6 +86,10 @@ module RDoculous
     # highest version number, or trunk when the project has no release.
     def latest: () -> (Release | Trunk)
 
+    # The folder of the site that holds the docs of the latest version,
+    # besides the version's own folder, as the root setting gives it.
+    def latest_folder: () -> SiteFolder
+
     private
 
     # The contents of the file at +path+, as the commit that HEAD points to

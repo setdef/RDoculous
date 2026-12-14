@@ -6,6 +6,8 @@ module RDoculous
       def trunk_folder = Trunk::FOLDER
 
       def front_pages = [yield]
+
+      def latest_folder = LatestFolder::FOLDER
     end
   end
 end

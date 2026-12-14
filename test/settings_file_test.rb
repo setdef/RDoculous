@@ -23,6 +23,8 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_a_root_of_trunk_as_trunk_s_docs = assert_equal RDoculous::Root::TrunkDocs.new, settings(%(root trunk\n)).root
 
+  def test_reads_a_root_of_latest_as_the_latest_version_s_docs = assert_equal RDoculous::Root::LatestDocs.new, settings(%(root latest\n)).root
+
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))
@@ -133,6 +135,8 @@ class SettingsFileTest < Minitest::Test
   def test_s_project_puts_trunk_in_its_folder_without_a_root_setting = in_repository(nil) { assert_equal RDoculous::Trunk::FOLDER, it.versions.first.folder }
 
   def test_s_project_has_no_front_page_with_a_root_of_trunk = in_repository(%(root trunk\n)) { assert_empty it.front_pages(nil) }
+
+  def test_s_project_has_no_front_page_with_a_root_of_latest = in_repository(%(root latest\n)) { assert_empty it.front_pages(nil) }
 
   def test_s_project_has_its_front_page_without_a_root_setting = in_repository(nil) { assert_equal [RDoculous::Index], it.front_pages(look(it)).map(&:class) }
 

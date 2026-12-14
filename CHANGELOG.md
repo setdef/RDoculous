@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Put the latest version's docs at your site's root with `root latest` in `.config/rdoculous/config.kdl`. Each page that would be in `latest/`, such as `latest/docs/how-to/install-with-mise_md.html`, is at the root instead, such as `docs/how-to/install-with-mise_md.html`, and the site has no `latest/` folder and no front page. `trunk/` and each release's folder, such as `v1.0/`, stay where they are, and before your project's first release, the root holds trunk's docs. A build with `root latest` stops when the latest version's docs have a file or folder at `trunk`, `libraries`, or a release's folder, where the site puts its own.
+
 ## [0.7.0] - 2026-12-14
 
 ### Added
