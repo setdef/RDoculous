@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class TextFiles < Data.define(:files, :options, :sidebar)
-    def self.of(files, options, sidebar) = new(files: files.select(&:text?), options:, sidebar:)
+  class TextFiles < Data.define(:files, :sidebar)
+    def self.of(files, sidebar) = new(files: files.select(&:text?), sidebar:)
 
     def pages = Folder.root(pages_of(files))
 

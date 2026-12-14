@@ -44,6 +44,6 @@ module RDoculous
 
     private def listed = @listed ||= @part.sections.folders(text.shown)
 
-    private def text = TextFiles.of(files, store.options, @look.sidebar)
+    private def text = TextFiles.of(files, @look.sidebar)
   end
 end
