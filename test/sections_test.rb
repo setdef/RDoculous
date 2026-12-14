@@ -30,7 +30,7 @@ class SectionsTest < Minitest::Test
 
   def test_lists_a_file_no_section_covers_by_the_types_of_the_catch_all_section = assert_equal [true, false], %w[test/cart_test.rb test/cart.js].map { listing.lists_file?(it) }
 
-  def test_lists_no_file_of_the_reference_whatever_the_types = assert_equal [false, false, true], %w[lib/shop/cart.rb sig/shop.rbs test/cart_test.rb].map { reference_listing.lists_file?(it) }
+  def test_lists_a_file_of_the_reference_of_a_type_of_its_section_as_any_file = assert_equal [true, true, true], %w[lib/shop/cart.rb sig/shop.rbs test/cart_test.rb].map { reference_listing.lists_file?(it) }
 
   def test_lists_no_markdown_or_rdoc_file_whatever_the_types = assert_equal [false, false, false, true], %w[docs/guide.md README.rdoc demos/README.md test/cart_test.rb].map { page_listing.lists_file?(it) }
 

@@ -135,6 +135,32 @@ class ReferenceTest < Minitest::Test
     assert_path_exists File.join(folder, "Shop/Cart.html")
   end
 
+  CART_FILES = { "doc/guide.md" => "[the cart](../lib/shop/cart.rb) [its types](../sig/shop/cart.rbs)\n", "lib/shop/cart.rb" => CART, "sig/shop/cart.rbs" => "module Shop\n  class Cart\n  end\nend\n" }.freeze
+
+  def test_gives_a_source_file_of_the_reference_whose_type_its_section_lists_a_page_beside_its_class_s_page = in_folder do |site, folder|
+    write(CART_FILES, site, sidebar: CODE)
+
+    assert_includes File.read(File.join(folder, "lib/shop/cart_rb.html")), "<code>cart.rb</code>"
+    assert_includes File.read(File.join(folder, "sig/shop/cart_rbs.html")), "<code>cart.rbs</code>"
+    assert_includes File.read(File.join(folder, "Shop/Cart.html")), "A cart."
+  end
+
+  def test_leads_a_link_to_a_source_file_of_the_reference_whose_type_its_section_lists_to_its_page = in_folder do |site, folder|
+    notes = write(CART_FILES, site, sidebar: CODE)
+
+    assert_includes File.read(File.join(folder, "doc/guide_md.html")), %(<a href="../lib/shop/cart_rb.html">the cart</a> <a href="../sig/shop/cart_rbs.html">its types</a>)
+    refute_path_exists File.join(folder, "lib/shop/cart.rb")
+    assert_empty RDoculous::Pages.new(site, [notes]).broken_links
+  end
+
+  def test_lists_the_page_of_a_source_file_of_the_reference_in_its_section_and_its_class_in_the_reference = in_folder do |site, folder|
+    write(CART_FILES, site, sidebar: CODE)
+    sidebar = File.read(File.join(folder, "doc/guide_md.html")).delete("\n")
+
+    assert_includes sidebar, '<a href="../lib/shop/cart_rb.html">Cart</a>'
+    assert_includes sidebar, '<a href="../Shop/Cart.html">Cart</a>'
+  end
+
   def test_leads_a_link_in_a_comment_to_a_ruby_file_without_a_listing_to_a_copy_of_it = in_folder do |site, folder|
     write({ "lib/shop.rb" => "# A shop. Try {the cart}[test/cart_test.rb].\nmodule Shop\nend\n" }, site, others: { "test/cart_test.rb" => "puts 1\n" })
 
@@ -235,6 +261,10 @@ class ReferenceTest < Minitest::Test
   # The sidebar of section "Examples" path="examples/**" with-files="rb", so
   # that each example's Ruby file gets a page.
   EXAMPLES = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: "Examples", pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]))
+
+  # The sidebar of section "Code" with-files="rb,rbs", so that each Ruby file
+  # and signature gets a page.
+  CODE = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))]))
 
   private def write(files, site, others: {}, style_sheets: [], main_page: nil, sidebar: RDoculous::Sidebar::DEFAULT)
     version = Version.new(files, others, RDoculous::MainPage.new(named: main_page))

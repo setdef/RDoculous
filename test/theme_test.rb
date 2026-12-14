@@ -27,7 +27,8 @@ class ThemeTest < Minitest::Test
   MIT = File.expand_path("../LICENSES/MIT.txt", __dir__)
 
   # The sidebar of a project whose settings give section "Pages"
-  # with-files="rb", so that its example's Ruby file gets a page.
+  # with-files="rb", so that its Ruby files get pages, the example's and
+  # lib/shop.rb.
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)]))
 
   PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html doc/index.html doc/tour/index.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
@@ -80,7 +81,7 @@ class ThemeTest < Minitest::Test
   def test_nests_pages_by_folder = assert_includes read("index.html").delete("\n"), '<li><details><summary><a href="./doc/tour/index.html">Tour</a></summary><ul class="link-list"><li><a href="./doc/tour/plain_md.html">plain</a></li>'
 
   def test_leads_each_folder_s_link_in_the_sidebar_to_a_page_that_exists = %w[doc/tour/start_md.html examples/cart/app_rb.html].each do |from|
-    links = %w[../../doc/index.html ../../doc/tour/index.html ../../examples/index.html ../../examples/cart/index.html]
+    links = %w[../../doc/index.html ../../doc/tour/index.html ../../examples/index.html ../../examples/cart/index.html ../../lib/index.html]
     assert_equal links, read(from).scan(/<summary><a href="([^"]+)">/).flatten
     links.each { assert_path_exists File.expand_path(it, File.dirname(File.join(@site, "v1.2", from))), it }
   end

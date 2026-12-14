@@ -152,6 +152,9 @@ module RDoc
     # The parser of +content+, the file that +top_level+ stands for.
     def initialize: (TopLevel top_level, String content, Options options, Stats stats) -> void
 
+    # Reads the file into the store, and returns the file.
+    def scan: () -> TopLevel
+
     # Marks a parser whose file is a page, not code.
     module Text
     end

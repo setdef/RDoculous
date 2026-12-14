@@ -26,6 +26,14 @@ class ListingTest < Minitest::Test
 
   SCRIPTS = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.sh]))]))
 
+  CART = "module Shop\n  # A cart.\n  class Cart\n  end\nend\n"
+
+  CART_TYPES = "module Shop\n  class Cart\n  end\nend\n"
+
+  # The docs of a version whose one section, without a pattern, gives its
+  # Ruby files and signatures listings.
+  CODE = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))]))
+
   def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Listing, parser
 
   def test_leaves_a_ruby_file_in_examples_to_rdoc_without_its_type_in_its_section = refute_instance_of RDoculous::Listing, parser(part: Parts.docs)
@@ -40,6 +48,14 @@ class ListingTest < Minitest::Test
 
     refute_instance_of RDoculous::Listing, RDoc::Parser.for(top_level, "module Shop\nend\n", options, RDoc::Stats.new(top_level.store, 1, 0))
   end
+
+  def test_makes_a_page_of_a_ruby_file_of_the_reference_with_a_listing_and_adds_its_classes = assert_equal [true, %w[Shop Shop::Cart]], page_and_classes(CART, "lib/shop/cart.rb")
+
+  def test_makes_a_page_of_a_signature_of_the_reference_with_a_listing_and_adds_its_classes = assert_equal [true, %w[Shop Shop::Cart]], page_and_classes(CART_TYPES, "sig/shop/cart.rbs")
+
+  def test_makes_a_page_of_an_example_s_signature_with_a_listing_and_adds_no_class = assert_equal [true, []], page_and_classes(CART_TYPES, "sig/examples/cart.rbs")
+
+  def test_shows_the_source_of_a_ruby_file_of_the_reference_with_a_listing = assert_equal [[:ruby, CART]], verbatims(CART, name: "lib/shop/cart.rb", part: CODE).map { [it.format, it.text] }
 
   def test_makes_a_page = assert_predicate file, :text?
 
@@ -68,9 +84,14 @@ class ListingTest < Minitest::Test
     assert_equal "examples/cart/app.rb:2 Multiline directive :call-seq: should end with a blank line.\n", warning.message
   end
 
-  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples)
+  # RDoc reads the file from disk to tell whether it is binary before it
+  # chooses a parser, so the file is written into a run's folder first.
+  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples) = Dir.mktmpdir do |run|
+    path = File.join(run, name)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, source)
     options = RDoc::Options.new.tap { it.place(part) }
-    top_level = RDoc::Store.new(options).add_file("/run/#{name}", relative_name: name)
+    top_level = RDoc::Store.new(options).add_file(path, relative_name: name)
     RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))
   end
 
@@ -83,4 +104,6 @@ class ListingTest < Minitest::Test
   private def verbatims(source = SOURCE, **) = document(source, **).parts.grep(RDoc::Markup::Verbatim)
 
   private def html = file.description
+
+  private def page_and_classes(source, name) = file(source, name:, part: CODE).then { [it.text?, it.store.all_classes_and_modules.map(&:full_name).sort] }
 end
