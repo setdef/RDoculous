@@ -5,7 +5,7 @@ RDoculous publishes a GitHub Actions workflow that builds your project's docs si
 ## Before you start
 
 - Your project's repository is on GitHub, and its Actions settings allow actions and reusable workflows from other repositories.
-- Your site has a section for your default branch, `trunk/`, and a section for each minor version of your project, such as `v1.2/`, which RDoculous builds from the newest `vMAJOR.MINOR.PATCH` tag of that minor version, such as `v1.2.3`. Your site also has a section `latest/`, a copy of the section of the release with the highest version number, or of `trunk/` when your project has no such tag, so your website and README can link to `latest/` and never need a new link when you release. With `root trunk` in your settings, your default branch's docs are at the site's root, and the site has no `trunk/` section.
+- Your site has a section for your default branch, `trunk/`, and a section for each minor version of your project, such as `v1.2/`, which RDoculous builds from the newest `vMAJOR.MINOR.PATCH` tag of that minor version, such as `v1.2.3`. Your site also has a section `latest/`, which holds the docs of the release with the highest version number, or your default branch's docs when your project has no such tag, so your website and README can link to `latest/` and never need a new link when you release. With `root trunk` in your settings, your default branch's docs are at the site's root, and the site has no `trunk/` section.
 - Settings for the site go in `.config/rdoculous/config.kdl`, as for a build on your computer. The workflow doesn't need a secret, or any setting beyond those.
 
 ## Turn on Pages for GitHub Actions
@@ -54,7 +54,7 @@ Set the permissions on the `docs` job: a called workflow gets only the permissio
 
 ### What each run builds
 
-Each run checks out your default branch, with every tag, whatever event started it, and builds the site from that checkout: your default branch as `trunk/`, and each minor version from its newest patch tag. So a run that a pushed tag starts builds the same site as a push to your default branch would, including the release that the tag marks.
+Each run checks out your default branch, with every tag, whatever event started it, and builds the site from that checkout: your default branch as `trunk/`, or at the site's root with `root trunk`, and each minor version from its newest patch tag. So a run that a pushed tag starts builds the same site as a push to your default branch would, including the release that the tag marks.
 
 GitHub runs one of these runs at a time in your repository. A run that starts while another runs waits for it, and a newer run takes the place of one that waits, so the last run to publish is the newest.
 

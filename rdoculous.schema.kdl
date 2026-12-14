@@ -107,7 +107,7 @@ document {
             type string
         }
     }
-    node root description="Which pages a reader gets at the site's root: index, the front page, which lists the versions, as without this setting; or trunk, trunk's docs. With trunk, each page that would be at trunk/, such as trunk/doc/guide_md.html, is at the site's root instead, such as doc/guide_md.html, and the site has no trunk/ folder and no front page, so RDoculous doesn't render the template of the version-index setting. latest/ and each release's folder, such as v1.0/, stay where they are, and when the project has no release, latest/ holds trunk's docs too. Without it, the site's root holds the front page." {
+    node root description="Which pages a reader gets at the site's root: index, the front page, which lists the versions; or trunk, trunk's docs. With trunk, each page that would be at trunk/, such as trunk/doc/guide_md.html, is at the site's root instead, such as doc/guide_md.html, and the site has no trunk/ folder and no front page, so RDoculous doesn't render the template of the version-index setting. latest/ and each release's folder, such as v1.0/, stay where they are, and when the project has no release, latest/ holds trunk's docs too. Without it, the site's root holds the front page." {
         max 1
         value {
             min 1
