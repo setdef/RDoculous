@@ -1,0 +1,20 @@
+module RDoculous
+  class SectionSetting
+    # What a section setting takes from the section around it, as a group
+    # does from its section.
+    class Around < Data
+      # Around a section at the top of the settings file: no mode.
+      TOP: Around
+
+      # The mode of the section around, such as files, if it has one.
+      attr_reader mode: String?
+
+      # Around a setting inside a section whose mode is +mode+.
+      def self.new: (String? mode) -> instance
+                  | (mode: String?) -> instance
+
+      # Around a setting inside a section whose mode is +mode+.
+      def initialize: (mode: String?) -> void
+    end
+  end
+end

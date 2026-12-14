@@ -5,17 +5,19 @@ module RDoculous
   class SectionSetting
     # The section that each of +settings+, section or group nodes, gives, in
     # their order, to which +calls+ apply as well as the calls inside it, in
-    # its mode, else in +mode+, the mode of the section around a group.
-    def self.sections: (Array[Setting] settings, Calls calls, ?String? mode) -> Array[Section | CatchAllSection]
+    # its mode, else in the mode of +around+, by default Around::TOP, what
+    # the section around a group gives it.
+    def self.sections: (Array[Setting] settings, Calls calls, ?Around around) -> Array[Section | CatchAllSection]
 
     @setting: Setting
     @calls: Calls
-    @mode: String?
+    @around: Around
 
     # The reader of +setting+, a section or group node, to which +calls+
     # apply as well as the calls inside it, in the mode its mode property
-    # gives, else in +mode+, the mode of the section around a group.
-    def initialize: (Setting setting, Calls calls, ?String? mode) -> void
+    # gives, else in the mode of +around+, by default Around::TOP, what the
+    # section around a group gives it.
+    def initialize: (Setting setting, Calls calls, ?Around around) -> void
 
     # The section the node gives: a Section when it has a path, else a
     # CatchAllSection.
@@ -36,6 +38,9 @@ module RDoculous
     # The types of its with-files property, or none when it doesn't have
     # one.
     def file_types: () -> FileTypes
+
+    # The node's mode property, else the mode of the section around it.
+    def mode: () -> String?
 
     # The groups inside the node, each with the calls and the mode of the
     # section.

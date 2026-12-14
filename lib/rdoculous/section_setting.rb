@@ -2,17 +2,19 @@
 
 module RDoculous
   class SectionSetting
-    def self.sections(settings, calls, mode = nil) = settings.map { new(it, calls, mode).section }
+    def self.sections(settings, calls, around = Around::TOP) = settings.map { new(it, calls, around).section }
 
-    def initialize(setting, calls, mode = nil)
+    def initialize(setting, calls, around = Around::TOP)
       @setting = setting
       @calls = calls.inside(Call.calls_in(setting))
-      @mode = setting.property("mode") || mode
+      @around = around
     end
 
     def section = path&.then { Section.new(title:, pattern: PathPattern.new(text: it), naming:, groups:, file_types:) } || CatchAllSection.new(title:, naming:, groups:, file_types:)
 
-    private def naming = Naming.of(@mode, @calls)
+    private def naming = Naming.of(mode, @calls)
+
+    private def mode = @setting.property("mode") || @around.mode
 
     private def title = @setting.strings.first
 
@@ -20,6 +22,6 @@ module RDoculous
 
     private def file_types = FileTypes.of(@setting.property("with-files"))
 
-    private def groups = Holders.new(all: SectionSetting.sections(@setting.children.fetch("group", []), @calls, @mode))
+    private def groups = Holders.new(all: SectionSetting.sections(@setting.children.fetch("group", []), @calls, Around.new(mode:)))
   end
 end
