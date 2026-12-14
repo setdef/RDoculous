@@ -31,7 +31,7 @@ module RDoculous
 
     def switcher = @look.switcher
 
-    def contents(prefix, current) = Contents.new(listed, prefix:, current: current&.path)
+    def contents(prefix, current) = Contents.new(roots: listed, prefix:, current: current&.path)
 
     def generate_file_files
       super

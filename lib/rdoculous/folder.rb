@@ -6,6 +6,8 @@ module RDoculous
 
     def self.root(pages) = new(path: [], pages:)
 
+    def self.of(section, path, pages) = section.groups.gather(new(path:, pages:, called: section.anchor_text, naming: section.naming))
+
     def name = path.fetch(-1)
 
     def anchor_text = called || naming.folder(path)

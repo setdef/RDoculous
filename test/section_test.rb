@@ -8,10 +8,6 @@ class SectionTest < Minitest::Test
   ROLES = RDoculous::Page.new(path: "docs/contributors/roles_md.html", title: "Roles", file: "docs/contributors/roles.md")
   TOOLS = RDoculous::Page.new(path: "docs/contributors/tools/rake_md.html", title: "Rake", file: "docs/contributors/tools/rake.md")
 
-  def test_holds_a_page_its_pattern_covers = assert section("docs/contributors/**").holds?(TOOLS)
-
-  def test_holds_no_page_its_pattern_doesn_t_cover = refute section("docs/contributors/**").holds?(HOW_TO)
-
   def test_covers_a_file_its_pattern_covers_by_its_path = assert_equal [true, false], %w[docs/contributors/tools/rake.rb docs/how-to/release.rb].map { section("docs/contributors/**").covers?(it) }
 
   def test_has_no_file_types_by_default = assert_equal RDoculous::FileTypes::NONE, section("docs/**").file_types

@@ -40,11 +40,8 @@ module RDoculous
     # The page at +path+, with +title+, made from +file+.
     def initialize: (path: String, title: String, file: String) -> void
 
-    # The name of the page's file, such as start.md for doc/tour/start.md.
-    def name: () -> String
-
-    # The page's anchor text derived from its file's name, before any call
-    # applies to it.
+    # The page's anchor text derived from its file's name, such as start.md
+    # for doc/tour/start.md, before any call applies to it.
     def named: () -> AnchorText
 
     # The folders that hold the page's file, outermost first, such as doc and

@@ -6,6 +6,11 @@ module RDoculous
     # The folder that holds +pages+, at the root of the version's docs.
     def self.root: (Array[Page] pages) -> Folder
 
+    # The folder that +section+ shows +pages+ in, at +path+: called by the
+    # section's anchor text, with its naming, and with the folders of the
+    # section's groups, which take the pages they list out of +pages+.
+    def self.of: (_Section section, Array[String] path, Array[Page] pages) -> Folder
+
     # The names of the folders that lead to it from the root, outermost
     # first, such as doc and tour; none for the root.
     attr_reader path: Array[String]

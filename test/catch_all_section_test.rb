@@ -7,8 +7,6 @@ class CatchAllSectionTest < Minitest::Test
 
   LEARN_MORE = RDoculous::CatchAllSection.new(title: "Learn More")
 
-  def test_holds_no_page_by_itself = assert_equal false, LEARN_MORE.holds?(ROLES)
-
   def test_covers_no_file_by_itself = assert_equal false, LEARN_MORE.covers?("docs/contributors/roles.rb")
 
   def test_has_no_file_types_by_default = assert_equal RDoculous::FileTypes::NONE, LEARN_MORE.file_types

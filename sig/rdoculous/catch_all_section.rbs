@@ -37,10 +37,6 @@ module RDoculous
     # default none of any.
     def initialize: (title: String?, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> void
 
-    # False: the section lists only the pages that aren't in a section with
-    # a path.
-    def holds?: (Page _page) -> bool
-
     # False: the section has no pattern.
     def covers?: (String _path) -> bool
 

@@ -18,7 +18,7 @@ module RDoculous
 
     def verbatim = written || derived
 
-    def html(unchanged) = rewritten? ? ERB::Util.h(written || derived) : unchanged
+    def html(unchanged) = rewritten? ? ERB::Util.h(verbatim) : unchanged
 
     private def rewritten? = written || derived != from
   end

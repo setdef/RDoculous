@@ -27,8 +27,8 @@ module RDoculous
 
     private
 
-    # A page of each of +list+, but the main page.
-    def pages_of: (Array[RDoc::TopLevel] list) -> Array[Page]
+    # A page of each file, but the main page.
+    def all: () -> Array[Page]
 
     # The page of +file+: a SourcePage when the file's type is in the
     # with-files of the section of the sidebar that holds it, else a Page.

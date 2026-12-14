@@ -4,9 +4,11 @@ module RDoculous
   interface _Section
     include ::Hash::_Key
 
-    # Whether the section lists +page+ before any section without a pattern
-    # does.
-    def holds?: (Page page) -> bool
+    # How the section names its folders and pages.
+    def naming: () -> Naming::_Naming
+
+    # The groups inside the section.
+    def groups: () -> Holders
 
     # Whether the section's pattern covers the file at +path+, from the
     # repository's root: false for a section without a pattern.
@@ -61,10 +63,6 @@ module RDoculous
     # which gives a page showing its source to each file it holds of
     # +file_types+, by default none of any.
     def initialize: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> void
-
-    # Whether the section's pattern covers +page+, by its file's path from
-    # the repository's root.
-    def holds?: (Page page) -> bool
 
     # Whether the section's pattern covers the file at +path+, from the
     # repository's root.
