@@ -14,7 +14,7 @@ module RDoculous
 
     def self.within(named) = named.flat_map { |name, settings| (name == "call") ? settings : settings.flat_map { within(it.children) } }
 
-    def self.calls_in(setting) = setting.children.fetch("call", [])
+    def self.inside(setting, folders) = setting.children.fetch("call", []).map { of(it).within(folders) }
 
     def self.regex?(setting) = setting.annotation == REGEX
   end

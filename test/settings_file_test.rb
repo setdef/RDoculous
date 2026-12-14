@@ -39,7 +39,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_gives_each_section_the_calls_inside_it_and_those_at_the_top = assert_equal(
     ["Detailed Info", "Reference", "Reference"],
-    settings(%(call (regex)#"^Old "# ""\nsection "Guides" path="docs/**" {\n  call "docs/reference" "Detailed Info"\n}\nsection "Learn More"\nsection path="lib/**"\n)).sidebar.sections.all.map { it.naming.calls.folder(%w[docs reference]) }
+    settings(%(call (regex)#"^Old "# ""\nsection "Guides" path="docs/**" {\n  call "reference" "Detailed Info"\n}\nsection "Learn More"\nsection path="lib/**"\n)).sidebar.sections.all.map { it.naming.calls.folder(%w[docs reference]) }
   )
 
   def test_gives_the_pages_section_the_calls_at_the_top = assert_equal "Start Here", settings(%(call "**/README.md" "Start Here"\n)).sidebar.sections.catch_all.naming.calls.then { RDoculous::Page.new(path: "docs/README_md.html", title: "Docs", file: "docs/README.md").anchor_text(it) }

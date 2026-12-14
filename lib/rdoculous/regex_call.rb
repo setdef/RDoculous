@@ -12,6 +12,8 @@ module RDoculous
       nil
     end
 
+    def within(_folders) = self
+
     def apply(anchor) = anchor.rewrite(pattern, replacement)
   end
 end

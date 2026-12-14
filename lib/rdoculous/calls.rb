@@ -4,9 +4,9 @@ module RDoculous
   class Calls < Data.define(:all)
     NONE = new(all: [])
 
-    def self.of(settings) = NONE.inside(settings)
+    def self.of(settings) = NONE.inside(settings.map { Call.of(it) })
 
-    def inside(settings) = with(all: [*all, *settings.map { Call.of(it) }].sort_by(&:place))
+    def inside(calls) = with(all: [*all, *calls].sort_by(&:place))
 
     def folder(path) = apply(AnchorText.folder(path)).humanized
 

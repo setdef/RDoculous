@@ -18,9 +18,9 @@ module RDoculous
     # The calls +all+.
     def initialize: (all: Array[_Call]) -> void
 
-    # These calls and those that +settings+, call nodes inside a section,
-    # give, in the order of the settings file.
-    def inside: (Array[Setting] settings) -> Calls
+    # These calls and +calls+, those inside a section, in the order of the
+    # settings file.
+    def inside: (Array[_Call] calls) -> Calls
 
     # The anchor text of the folder at +path+, the folder names that lead to
     # it from the repository's root: the text of the first path call that

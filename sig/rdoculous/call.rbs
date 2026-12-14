@@ -25,8 +25,11 @@ module RDoculous
     # nodes of the others, at any depth.
     def self.within: (Hash[String, Array[Setting]] named) -> Array[Setting]
 
-    # The call nodes inside +setting+, a section or group node.
-    def self.calls_in: (Setting setting) -> Array[Setting]
+    # The calls that the call nodes inside +setting+, a section or group
+    # node, give, in their order, each with a path that it matches read as a
+    # path from +folders+, the folder names that lead to the section's folder
+    # from the repository's root, outermost first.
+    def self.inside: (Setting setting, Array[String] folders) -> Array[PathCall | RegexCall]
 
     # Whether +setting+'s first string is a regular expression.
     def self.regex?: (Setting setting) -> bool
@@ -36,6 +39,11 @@ module RDoculous
   interface _Call
     # The call's place in the settings file, as a byte offset.
     def place: () -> Integer
+
+    # The call, with a path that it matches read as a path from +folders+,
+    # the folder names that lead to a folder from the repository's root,
+    # outermost first.
+    def within: (Array[String] folders) -> _Call
 
     # +anchor+ as the call leaves it.
     def apply: (AnchorText anchor) -> AnchorText

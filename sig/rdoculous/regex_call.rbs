@@ -32,6 +32,10 @@ module RDoculous
     # The call that replaces +pattern+ with +replacement+.
     def initialize: (pattern: Regexp, replacement: String, place: Integer) -> void
 
+    # The call itself, whatever +_folders+ are, since it matches anchor
+    # text, not a path.
+    def within: (Array[String] _folders) -> RegexCall
+
     # +anchor+ with its derived text rewritten, unless a path call already
     # gave it its text.
     def apply: (AnchorText anchor) -> AnchorText
