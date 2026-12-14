@@ -11,6 +11,8 @@ class FileTypesTest < Minitest::Test
 
   def test_leaves_out_a_file_whose_name_only_ends_as_a_type_does = assert_equal [false, false], %w[demos/rb demos/app.rbs].map { RUBY_AND_JAVASCRIPT.include?(it) }
 
+  def test_leaves_out_a_markdown_or_rdoc_file_whatever_its_types = assert_equal [false, false, true], %w[docs/guide.md docs/setup.rdoc test/cart_test.rb].map { RDoculous::FileTypes.of("md,rdoc,rb").include?(it) }
+
   def test_tells_types_apart_by_case = assert_equal false, RUBY_AND_JAVASCRIPT.include?("demos/APP.JS")
 
   def test_reads_the_extensions_of_a_setting_separated_by_commas = assert_equal RUBY_AND_JAVASCRIPT, RDoculous::FileTypes.of("rb,js")

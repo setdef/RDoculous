@@ -14,7 +14,7 @@ module RDoculous
 
     def selects?(path) = holder(path).selects?(path)
 
-    def lists_file?(path) = !Sources.page?(path) && holder(path).file_types.include?(path)
+    def lists_file?(path) = holder(path).file_types.include?(path)
 
     private def holder(path) = all.find { it.covers?(path) } || catch_all
   end

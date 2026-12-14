@@ -8,6 +8,6 @@ module RDoculous
 
     def self.of(setting) = new(extensions: setting.to_s.scan(/[^,\s]+/).map { ".#{it}" })
 
-    def include?(path) = extensions.include?(File.extname(path))
+    def include?(path) = extensions.include?(File.extname(path)) && !Sources.page?(path)
   end
 end

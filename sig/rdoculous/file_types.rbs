@@ -25,7 +25,8 @@ module RDoculous
     def initialize: (extensions: Array[String]) -> void
 
     # Whether the file at +path+ is of one of the types, by the extension
-    # of its name, case and all: false for a name without an extension.
+    # of its name, case and all: false for a name without an extension, and
+    # for a Markdown or RDoc file, which stays a page whatever the types.
     def include?: (String path) -> bool
   end
 end
