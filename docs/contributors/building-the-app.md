@@ -10,7 +10,7 @@ The build sets `BUNDLE_WITHOUT=check`, so the gems that only the checks use stay
 
 ## What ships
 
-RDoculous keeps `fledge.kdl` empty but for the app's name, so the app's archive contains the tracked checkout, `test/`, `tasks/`, and `docs/` included. Those files are public in the repository, so shipping them costs only their size: in v0.4.0's `x86_64-linux` archive of 65.6 MB, they take about 83 KB compressed (checked 2026-12-12).
+RDoculous's `fledge.kdl` has only the app's name and one `ship-ignored` path, so the app's archive contains the tracked checkout, `test/`, `tasks/`, and `docs/` included. Those files are public in the repository, so shipping them costs only their size: in v0.4.0's `x86_64-linux` archive of 65.6 MB, they take about 83 KB compressed (checked 2026-12-12). The `ship-ignored` path is `build/sources/`, the source of the crates under MPL-2.0 ("Notices of the crates in the app's gems").
 
 A file that RDoculous reads at run time has to be tracked by Git, for the app, and listed in `rdoculous.gemspec`'s `spec.files`, for the gem.
 
@@ -35,7 +35,6 @@ So on Linux, CI builds the app in PyPA's `manylinux_2_28` image, AlmaLinux 8 wit
 
 - **`fledge build` fails until `bundle exec rake sources` has written `build/sources/`,** since `fledge.kdl` ships that folder, and Fledge fails a build that lacks a path `ship-ignored` lists (Fledge's `fledge.kdl` reference, "ship-ignored").
 - **Terms added to the app must leave MPL-2.0's rights alone.** MPL-2.0's section 3.2(b) lets a distributor give the compiled crates under other terms "provided that the license for the Executable Form does not attempt to limit or alter the recipients' rights in the Source Code Form under this License".
-
 - **A move of a gem that compiles crates fails the gate** until `bundle exec rake notices` writes `LICENSE-crates.txt` again. Read the diff for each new crate's license. cargo downloads a crate it hasn't unpacked, so the task says so on standard error, and gives each request to crates.io 30 seconds.
 - **The manylinux image follows Fledge.** Each Linux row of `ci.yml`'s `app` job lists, by digest, the image in which Fledge, at the commit in `build/Gemfile`, builds its glibc runtimes (`runtime/sources.yml` in setdef/Fledge). Move the two together.
 - **The Ruby pin follows Fledge.** The Ruby in `mise.toml` is the version that Fledge's `ruby` pin lists (`runtime/sources.yml` in setdef/Fledge) at the commit in `build/Gemfile`. Move the two together. Fledge builds its Windows runtimes from that version, but its macOS and Linux runtimes contain [Outfit](https://github.com/outfit-rb)'s build of a revision of Ruby's master, whose version is `4.1.0dev`, so on those systems the app ships another Ruby 4.1 than the gate runs on. CI's "Run the app from its archive" step builds RDoculous's site with each app, so CI fails when the app's Ruby breaks that build. `mise.toml` lists the pinned Ruby twice: as `ruby` for macOS and Linux, and as `http:ruby` for Windows, where mise's `ruby` installs only RubyInstaller's builds. The Windows pin is a URL into a release of [Outfit's rubies](https://github.com/outfit-rb/builds/releases), with the archive's SHA-256, so moving the Ruby means finding the release that has rubies of that version, and changing the URL and the SHA-256 together.
