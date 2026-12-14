@@ -39,8 +39,8 @@ module RDoculous
       def versions: () -> Array[_Version]
 
       # The look of the pages of +version+, whose switcher shows it as the
-      # current version, in the version's folder of the site.
-      def showing: (_Version version) -> Look
+      # current version, in +folder+ of the site, or in the version's folder.
+      def showing: (_Version version, ?SiteFolder folder) -> Look
 
       # RDoc's arguments for the title of +part+'s pages, and for the style
       # sheets that each page links after Aliki's: RDoculous', then the

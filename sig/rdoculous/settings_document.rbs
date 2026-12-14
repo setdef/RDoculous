@@ -35,6 +35,10 @@ module RDoculous
     # The sidebar that the hide settings give.
     def sidebar: () -> Sidebar
 
+    # Which pages a reader gets at the site's root, by the value of the root
+    # setting, or the front page when the document doesn't have the setting.
+    def root: () -> _Root
+
     private
 
     # The text of the setting +name+, or nil when the document doesn't give

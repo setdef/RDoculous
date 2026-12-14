@@ -5,15 +5,30 @@ module RDoculous
     # The name of the folder, which a link to the site can lead to.
     NAME: String
 
+    # The folder in the site.
+    FOLDER: SiteFolder
+
     @version: _Version
+    @look: Theme::Look
 
-    # The folder of +version+, the latest version of a project.
-    def initialize: (_Version version) -> void
+    # The folder of +version+, the latest version of a project, whose pages
+    # look as +look+ says.
+    def initialize: (_Version version, look: Theme::Look) -> void
 
-    # Writes the folder into the site in +site+, as a copy of the folder of
-    # +version+'s docs, which the site holds already. A page in the copy
-    # shows +version+ as its version, and leads each link as the page in
-    # +version+'s folder does.
+    # Writes the folder into the site in +site+: a copy of the folder of
+    # +version+'s docs, which the site holds already, or, when that folder is
+    # the site's root, the version's docs written again. A page in the folder
+    # shows +version+ as its version, and leads each link to the same place
+    # as the page in +version+'s folder does.
     def write: (String site) -> void
+
+    private
+
+    # Copies the folder of the version's docs into the folder.
+    def copy: (String site) -> void
+
+    # Writes the version's docs into the folder, as for its own folder, and
+    # says nothing of the files that RDoc can't parse.
+    def rewrite: (String site) -> LedNotes
   end
 end

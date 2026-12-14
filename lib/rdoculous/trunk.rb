@@ -6,14 +6,13 @@ module RDoculous
 
     FOLDER = SiteFolder.new(["trunk"])
 
-    attr_reader :sources
+    attr_reader :sources, :folder
 
-    def initialize(git:, sources: Sources::DEFAULT)
+    def initialize(git:, sources: Sources::DEFAULT, folder: FOLDER)
       @sources = sources
+      @folder = folder
       @revision = Revision.new(git:, name: "HEAD")
     end
-
-    def folder = FOLDER
 
     def label = "trunk"
 

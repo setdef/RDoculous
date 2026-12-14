@@ -4,10 +4,12 @@ require "fileutils"
 
 module RDoculous
   class Libraries < Data.define(:folder)
-    FOLDER = File.expand_path("libraries", File.dirname(__FILE__))
+    NAME = "libraries"
+
+    FOLDER = File.expand_path(NAME, File.dirname(__FILE__))
 
     def initialize(folder: FOLDER) = super
 
-    def write(site) = FileUtils.cp_r(folder, File.join(site, "libraries"))
+    def write(site) = FileUtils.cp_r(folder, File.join(site, NAME))
   end
 end

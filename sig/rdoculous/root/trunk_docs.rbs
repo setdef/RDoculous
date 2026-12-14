@@ -1,0 +1,20 @@
+module RDoculous
+  module Root
+    # A site whose root holds trunk's docs, in place of trunk/ and of the
+    # front page.
+    class TrunkDocs < Data
+      # The choice of trunk's docs at the site's root.
+      def self.new: () -> instance
+
+      # The choice of trunk's docs at the site's root.
+      def initialize: () -> void
+
+      # The site's root.
+      def trunk_folder: () -> SiteFolder
+
+      # None, since trunk's main page takes the front page's place, and the
+      # block doesn't run.
+      def front_pages: () { () -> Index } -> Array[Index]
+    end
+  end
+end

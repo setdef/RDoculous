@@ -4,6 +4,9 @@ module RDoculous
   # from its own folder so that reading a page needs no other server. Each
   # is a copy, unchanged, of a package from npm.
   class Libraries < Data
+    # The name of the libraries' folder, in RDoculous and in a site.
+    NAME: String
+
     # The folder of the libraries in RDoculous.
     FOLDER: String
 

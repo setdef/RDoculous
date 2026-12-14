@@ -27,6 +27,8 @@ module RDoculous
 
     def version_index = committed(@settings.version_index).first&.then { |path, text| IndexTemplate.of(path, text) } || IndexTemplate::DEFAULT
 
+    def front_pages(look) = @settings.root.front_pages { Index.of(look, version_index) }
+
     def versions = [trunk, *releases]
 
     def latest = releases.first || trunk
@@ -35,7 +37,7 @@ module RDoculous
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections)
 
-    private def trunk = @trunk ||= Trunk.new(git: @git, sources:)
+    private def trunk = @trunk ||= Trunk.new(git: @git, sources:, folder: @settings.root.trunk_folder)
 
     private def releases = @releases ||= Release.all(@git, sources:)
   end

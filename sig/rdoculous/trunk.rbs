@@ -14,11 +14,12 @@ module RDoculous
     attr_reader sources: Sources
 
     # Trunk of the repository that +git+ reads, whose docs are built from the
-    # files that +sources+ select.
-    def initialize: (git: Git, ?sources: Sources) -> void
+    # files that +sources+ select, in +folder+ of the site, or in FOLDER.
+    def initialize: (git: Git, ?sources: Sources, ?folder: SiteFolder) -> void
 
-    # Always trunk.
-    def folder: () -> SiteFolder
+    # The folder of the site that holds trunk's docs: FOLDER, or the site's
+    # root when the root setting is trunk.
+    attr_reader folder: SiteFolder
 
     # Always trunk.
     def label: () -> String

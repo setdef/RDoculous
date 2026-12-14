@@ -139,7 +139,13 @@ class SiteTest < Minitest::Test
     def check_links? = false
     def style_sheets(_folder) = []
     def sidebar = RDoculous::Sidebar::DEFAULT
-    def version_index = RDoculous::IndexTemplate::DEFAULT
+    def front_pages(look) = [RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT)]
+  end
+
+  # A project whose settings put trunk's docs at the site's root, in place
+  # of the front page.
+  class RootedProject < Project
+    def front_pages(_look) = []
   end
 
   # A version that notes what the output folder's parent holds while the
@@ -306,6 +312,74 @@ puts 1
 
     assert_path_exists File.join(public, "trunk/examples/app_all_events/README_md.html")
     refute_path_exists File.join(public, "trunk/examples/app_all_events/app_rb.html")
+  ensure
+    repository&.delete
+  end
+
+  # A project whose settings put trunk's docs at the site's root.
+  ROOT_TRUNK = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\nOn trunk.\n", "doc/guide.md" => "# Guide\n\n$x^2$\n" })
+
+  RELEASE = Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), { "README.md" => "# Cart\n\nRelease 0.1.0.\n" })
+
+  def test_puts_the_docs_of_a_version_at_the_root_in_place_of_the_front_page = in_folder do |public|
+    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
+
+    assert_includes File.read(File.join(public, "index.html")), "On trunk."
+    refute_path_exists File.join(public, "trunk")
+    assert_path_exists File.join(public, "doc", "guide_md.html")
+    assert_path_exists File.join(public, "v0.1", "index.html")
+  end
+
+  def test_leads_the_pages_at_the_root_to_the_libraries_and_the_other_versions = in_folder do |public|
+    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
+    guide = File.read(File.join(public, "doc", "guide_md.html"))
+
+    assert_includes guide, 'data-libraries="../libraries"'
+    assert_includes guide, '<a href="../v0.1/index.html" aria-current="false">v0.1.0</a>'
+    assert_includes File.read(File.join(public, "v0.1", "index.html")), '<a href="../index.html" aria-current="false">trunk (latest)</a>'
+  end
+
+  def test_writes_the_docs_of_the_latest_version_at_the_root_again_into_latest = in_folder do |public|
+    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK]))
+
+    assert_includes File.read(File.join(public, "latest", "index.html")), "On trunk."
+    assert_includes File.read(File.join(public, "latest", "doc", "guide_md.html")), 'data-libraries="../../libraries"'
+    assert_includes File.read(File.join(public, "doc", "guide_md.html")), 'data-libraries="../libraries"'
+    refute_path_exists File.join(public, "latest", "latest")
+  end
+
+  def test_copies_the_latest_release_into_latest_beside_a_version_at_the_root = in_folder do |public|
+    SiteTest.build_into(public, project: RootedProject.new("Cart", [RELEASE, ROOT_TRUNK]))
+
+    assert_equal File.read(File.join(public, "v0.1", "index.html")), File.read(File.join(public, "latest", "index.html"))
+  end
+
+  def test_leads_every_link_of_a_site_with_a_version_at_the_root_somewhere = in_folder do |public|
+    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
+    notes = RDoculous::PageNotes.new
+    Dir.glob("**/*.html", base: public).each { notes.html(it, File.read(File.join(public, it))) }
+
+    assert_empty RDoculous::Pages.new(public, [notes]).broken_links
+  end
+
+  def test_refuses_docs_at_the_root_that_have_a_folder_the_site_puts_beside_them = %w[latest libraries].each do |name|
+    in_folder do |public|
+      version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n", "#{name}/notes.md" => "# Notes\n" })
+      error = assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: RootedProject.new("Cart", [version])) }
+
+      assert_equal "the docs at the site's root have #{name}, the path of the site's #{name}/ folder", error.message
+    end
+  end
+
+  def test_puts_trunk_s_pages_at_the_root_with_the_root_setting_of_trunk = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
+    repository.write(".config/rdoculous/config.kdl" => "root trunk\n", "README.md" => "# Cart\n\nOn trunk.\n", "docs/how-to/install-with-mise.md" => "# Install with mise\n").commit
+    SiteTest.build_into(public, project: RDoculous::Project.at(repository.root))
+
+    assert_includes File.read(File.join(public, "index.html")), "On trunk."
+    assert_path_exists File.join(public, "docs/how-to/install-with-mise_md.html")
+    assert_includes File.read(File.join(public, "latest", "index.html")), "Release 1.0.0."
+    refute_path_exists File.join(public, "trunk")
   ensure
     repository&.delete
   end

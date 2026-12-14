@@ -1,0 +1,19 @@
+module RDoculous
+  module Root
+    # A site whose root holds the front page, which lists the versions, and
+    # whose trunk's docs are in trunk/.
+    class FrontPage < Data
+      # The choice of the front page at the site's root.
+      def self.new: () -> instance
+
+      # The choice of the front page at the site's root.
+      def initialize: () -> void
+
+      # trunk/.
+      def trunk_folder: () -> SiteFolder
+
+      # The front page that the block makes.
+      def front_pages: () { () -> Index } -> Array[Index]
+    end
+  end
+end

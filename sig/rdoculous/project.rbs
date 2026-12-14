@@ -75,6 +75,10 @@ module RDoculous
     # else RDoculous' own list of the versions.
     def version_index: () -> IndexTemplate
 
+    # The site's front page, which lists the versions as +look+ shows them,
+    # in an array, or none when the root setting is trunk.
+    def front_pages: (Theme::Look look) -> Array[Index]
+
     # Trunk, then each release, newest first.
     def versions: () -> Array[_Version]
 

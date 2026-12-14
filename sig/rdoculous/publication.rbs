@@ -8,15 +8,15 @@ module RDoculous
     attr_reader version: _Version
 
     # Where to say which files a run left out.
-    attr_reader err: IO
+    attr_reader err: IO | StringIO
 
     # The publication of +version+'s runs, which says on +err+ which files
     # each left out.
-    def self.new: (version: _Version, err: IO) -> instance
+    def self.new: (version: _Version, err: IO | StringIO) -> instance
 
     # The publication of +version+'s runs, which says on +err+ which files
     # each left out.
-    def initialize: (version: _Version, err: IO) -> void
+    def initialize: (version: _Version, err: IO | StringIO) -> void
 
     # Says what +store+, a run's, left out, then copies the files its pages
     # show or link to into +folder+, the version's folder in the site.

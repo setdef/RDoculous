@@ -32,18 +32,21 @@ module RDoculous
     # Which pages the sidebars list.
     attr_reader sidebar: Sidebar
 
+    # Which pages a reader gets at the site's root.
+    attr_reader root: _Root
+
     # The settings that +document+, a settings file that matches
     # Schema::SETTINGS, gives, with each setting it leaves out at its
     # default.
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
     # The settings with +name+, +check_links+, +style_sheet+,
-    # +version_index+, +main_page+, +excluded+, and +sidebar+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar) -> instance
+    # +version_index+, +main_page+, +excluded+, +sidebar+, and +root+.
+    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root) -> instance
 
     # The settings with +name+, +check_links+, +style_sheet+,
-    # +version_index+, +main_page+, +excluded+, and +sidebar+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar) -> void
+    # +version_index+, +main_page+, +excluded+, +sidebar+, and +root+.
+    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool

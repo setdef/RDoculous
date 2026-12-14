@@ -2,6 +2,10 @@ module RDoculous
   # A project's docs site: a folder of each version's docs, and an index
   # page that links to each.
   class Site
+    # The names of the folders that a site has beside the versions' folders,
+    # at its root.
+    BESIDE_VERSIONS: Array[String]
+
     @project: Project
     @output: OutputFolder
     @err: IO
@@ -13,8 +17,10 @@ module RDoculous
     # Builds every version's docs in a new folder, then puts it in the output
     # folder's place. Raises Error, and leaves the output folder as it was,
     # when the output folder holds files RDoculous didn't write, when a
-    # version fails to build, or when a link leads nowhere and the project's
-    # settings file doesn't have check-links as false.
+    # version fails to build, when the docs at the site's root have a file
+    # or folder where the site puts one of BESIDE_VERSIONS, or when a link
+    # leads nowhere and the project's settings file doesn't have check-links
+    # as false.
     def build: () -> void
 
     private
@@ -29,9 +35,14 @@ module RDoculous
     # false.
     def write: (String folder, String sheets) -> void
 
+    # Raises Error when the docs at the root of the site in +folder+ have a
+    # file or folder at the path of one of BESIDE_VERSIONS.
+    def refuse_taken: (String folder) -> void
+
     # What sits beside the versions' folders in a site, each of which writes
     # itself into the site's folder: the latest folder, the index page, which
-    # shows +look+'s switcher, and the libraries that the pages load.
+    # shows +look+'s switcher, unless the project's root setting is trunk,
+    # and the libraries that the pages load.
     def beside_versions: (Theme::Look look) -> Array[LatestFolder | Index | Libraries]
 
     # Checks the links of the site in +folder+, by what +notes+, those of
@@ -41,6 +52,8 @@ module RDoculous
 
     # Writes the docs of each version that +look+'s switcher lists into
     # +folder+, and returns what the pages of each version say about links.
+    # Raises Error, by #refuse_taken, when the docs at the site's root have
+    # a file or folder where the site puts one of BESIDE_VERSIONS.
     def write_versions: (String folder, Theme::Look look) -> Array[LedNotes]
 
     # Writes the docs of +version+ into +folder+, with +look+'s switcher on

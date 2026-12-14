@@ -8,7 +8,7 @@ module RDoculous
       @main_page = main_page
     end
 
-    def command(into) = ["--output", into.to_s, "--quiet", *arguments]
+    def command(into) = ["--output", into.to_s, "--force-output", "--quiet", *arguments]
 
     def arguments = ["--root", @folder, *@main_page.arguments(@files.keys), *Copy.new(@folder).write(@files)]
   end

@@ -17,6 +17,12 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_defaults_name_no_main_page = assert_nil RDoculous::Settings::DEFAULT.main_page
 
+  def test_puts_the_front_page_at_the_site_s_root_by_default = assert_equal RDoculous::Root::FrontPage.new, RDoculous::Settings::DEFAULT.root
+
+  def test_reads_a_root_of_index_as_the_front_page = assert_equal RDoculous::Root::FrontPage.new, settings(%(root index\n)).root
+
+  def test_reads_a_root_of_trunk_as_trunk_s_docs = assert_equal RDoculous::Root::TrunkDocs.new, settings(%(root trunk\n)).root
+
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))
@@ -122,6 +128,14 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_renders_rdoculous_s_template_without_a_version_index = in_repository(nil) { assert_equal RDoculous::IndexTemplate::DEFAULT, it.version_index }
 
+  def test_s_project_puts_trunk_at_the_site_s_root_with_a_root_of_trunk = in_repository(%(root trunk\n)) { assert_equal RDoculous::SiteFolder::ROOT, it.versions.first.folder }
+
+  def test_s_project_puts_trunk_in_its_folder_without_a_root_setting = in_repository(nil) { assert_equal RDoculous::Trunk::FOLDER, it.versions.first.folder }
+
+  def test_s_project_has_no_front_page_with_a_root_of_trunk = in_repository(%(root trunk\n)) { assert_empty it.front_pages(nil) }
+
+  def test_s_project_has_its_front_page_without_a_root_setting = in_repository(nil) { assert_equal [RDoculous::Index], it.front_pages(look(it)).map(&:class) }
+
   def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style_sheets(@root) }
 
   def test_s_project_takes_its_name_from_the_settings_file = in_repository(%(name "The Shop"\n)) { assert_equal "The Shop", it.name }
@@ -133,6 +147,8 @@ class SettingsFileTest < Minitest::Test
   def test_s_project_checks_links_without_settings = in_repository(nil) { assert_predicate it, :check_links? }
 
   def test_s_project_leaves_links_unchecked_when_its_settings_turn_the_check_off = in_repository("check-links #false\n") { refute_predicate it, :check_links? }
+
+  private def look(project) = RDoculous::Theme::Look.new(name: project.name, switcher: RDoculous::Switcher.of(project), style_sheets: [])
 
   private def settings(text = nil)
     write(@root, text) if text

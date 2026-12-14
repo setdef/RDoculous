@@ -2,15 +2,15 @@
 
 module RDoculous
   class Reference
-    def initialize(look:, version:, err: $stderr)
-      @look = look.showing(version)
+    def initialize(look:, version:, err: $stderr, folder: version.folder)
+      @look = look.showing(version, folder)
       @run = Run.new(look: @look)
       @version = version
       @publication = Publication.new(version:, err:)
     end
 
     def write(site)
-      folder = @version.folder.in(site)
+      folder = @look.folder.in(site)
       @publication.publish(@run.render(docs, folder), folder)
     end
 

@@ -17,7 +17,9 @@ module RDoculous
     def arguments: () -> Array[String]
 
     # RDoc's whole command line for the copy, quiet, writing the pages into
-    # the folder +into+. Writes the files into the folder as #arguments does.
+    # the folder +into+, even when the folder exists without RDoc's
+    # created.rid, as the site's root does. Writes the files into the folder
+    # as #arguments does.
     def command: (Pathname into) -> Array[String]
   end
 end

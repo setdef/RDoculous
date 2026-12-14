@@ -5,7 +5,7 @@ RDoculous publishes a GitHub Actions workflow that builds your project's docs si
 ## Before you start
 
 - Your project's repository is on GitHub, and its Actions settings allow actions and reusable workflows from other repositories.
-- Your site has a section for your default branch, `trunk/`, and a section for each minor version of your project, such as `v1.2/`, which RDoculous builds from the newest `vMAJOR.MINOR.PATCH` tag of that minor version, such as `v1.2.3`. Your site also has a section `latest/`, a copy of the section of the release with the highest version number, or of `trunk/` when your project has no such tag, so your website and README can link to `latest/` and never need a new link when you release.
+- Your site has a section for your default branch, `trunk/`, and a section for each minor version of your project, such as `v1.2/`, which RDoculous builds from the newest `vMAJOR.MINOR.PATCH` tag of that minor version, such as `v1.2.3`. Your site also has a section `latest/`, a copy of the section of the release with the highest version number, or of `trunk/` when your project has no such tag, so your website and README can link to `latest/` and never need a new link when you release. With `root trunk` in your settings, your default branch's docs are at the site's root, and the site has no `trunk/` section.
 - Settings for the site go in `.config/rdoculous/config.kdl`, as for a build on your computer. The workflow doesn't need a secret, or any setting beyond those.
 
 ## Turn on Pages for GitHub Actions

@@ -7,16 +7,17 @@ module RDoculous
     @version: _Version
     @publication: Publication
 
-    # The docs of +version+, whose pages look as +look+ says: with the
-    # project's name, the switcher, which shows +version+ as the current
-    # version, the project's style sheets, and the sidebar's sections. It says on +err+ each file of the version that RDoc
-    # can't parse and so leaves out.
-    def initialize: (look: Theme::Look, version: _Version, ?err: IO) -> void
+    # The docs of +version+, in +folder+ of the site, or in the version's
+    # folder, whose pages look as +look+ says: with the project's name, the
+    # switcher, which shows +version+ as the current version, the project's
+    # style sheets, and the sidebar's sections. It says on +err+ each file of
+    # the version that RDoc can't parse and so leaves out.
+    def initialize: (look: Theme::Look, version: _Version, ?err: IO | StringIO, ?folder: SiteFolder) -> void
 
-    # Writes the docs, examples and all, into the version's folder in
-    # +site+, with the project's name and the version's label on each page,
-    # and RDoculous' theme, and the version's files that the pages show or
-    # link to, at their paths. No page's parsed Markdown outlives the call.
+    # Writes the docs, examples and all, into their folder in +site+, with
+    # the project's name and the version's label on each page, and
+    # RDoculous' theme, and the version's files that the pages show or link
+    # to, at their paths. No page's parsed Markdown outlives the call.
     # Returns what the pages say about links, for the link check.
     def write: (String site) -> LedNotes
 

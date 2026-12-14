@@ -171,15 +171,26 @@ A main page in a folder, such as `profile/README.md`, renders at two paths, `ind
 - Aliki takes a page's description from its first run of words that ends with a period and has neither a slash nor a colon, so an index's text is a sentence without a path.
 - A tag in a raw HTML block on a main page in a folder leads its relative URLs from the root.
 
+## Where each version's docs sit
+
+Each version's docs sit in a folder of the site, such as `trunk/` or `v1.2/`, or at the site's root, where RDoculous writes trunk's with `root trunk`. A `SiteFolder` is that place: it gives a page's path from the root, and leads a page up to the root by the folder's depth. The switcher's links and the path to `libraries/` lead from a page to the root by the folder of the run that wrote the page, which the run's look carries, so no page assumes that its version is one folder down.
+
+RDoculous reads the root setting as a `Root`, with a class for each value, so neither `Project` nor `Site` asks which value the settings file has. With `Root::FrontPage`, RDoculous writes trunk's docs in `trunk/` and the front page at the root. With `Root::TrunkDocs`, it writes trunk's docs at the root, where trunk's main page is the site's `index.html`, and writes no front page.
+
+- **RDoc writes into a folder that exists.** RDoc refuses an output folder that exists without its `created.rid` (RDoc 8.1.0's `RDoc::RDoc#setup_output_dir`), and the site's root exists before any version is written, so RDoculous passes `--force-output` to every run. Each folder that a run writes into is one that RDoculous made for the build, so RDoc's check would protect no person's files there.
+- **The folders beside the versions don't share a path with the docs at the root.** Trunk's docs at the root could have a file or folder at `latest` or `libraries`, and `FileUtils.cp_r` copies a folder into a folder that exists rather than in its place (checked 2026-12-13 on Ruby 4.1.0-preview2, macOS). So the build stops at such a path before it writes either folder.
+
 ## The latest folder
 
 A site's `latest/` folder is a copy of the latest version's folder, made after every version is written. The latest version is the newest release, or trunk when the project has no release, so a link to `latest/` works from a project's first build. `Project#latest` is the one place RDoculous makes that choice, and RDoculous copies `latest/`, marks the switcher, and picks the front page's style sheets by it, so the three never disagree. A second build of that version would repeat its RDoc runs, and the copy is the same pages: each page leads its links from the place it is in, as a browser reads them, so they lead the same from either folder. The pages in `latest/` keep the latest version's label in their switcher, so a reader sees which version they read.
 
-The switcher and the front page leave `latest/` out, since it would repeat the latest version. The link check reads the notes of the pages RDoc wrote, which the copy repeats, so it doesn't read the copy.
+When the latest version's docs sit at the site's root, as trunk's do with `root trunk` until a project's first release, a copy can't stand in for them. The root holds `latest/` itself, so `FileUtils.cp_r` raises an `ArgumentError` rather than copy the root into it (checked 2026-12-13 on Ruby 4.1.0-preview2, macOS), and a page one folder down from where RDoc wrote it would lead to the root one folder short. So RDoculous writes that version's docs again into `latest/`, at the cost of the version's RDoc runs a second time. The second run doesn't say again which files RDoc can't parse.
+
+The switcher and the front page leave `latest/` out, since it would repeat the latest version. The link check reads the notes of the pages RDoc wrote in each version's own folder, which `latest/` repeats, so it doesn't read `latest/`.
 
 ## The front page
 
-The front page is HTML that RDoculous writes, outside RDoc's templates. It links the style sheets of the latest version's pages, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which browsers lay out as a block by the rules in `rdoculous.css`. A project's style sheet can rely on that class on a front page that RDoculous's own template renders.
+The front page is HTML that RDoculous writes, outside RDoc's templates, at the site's root, unless RDoculous writes trunk's docs there for `root trunk`. It links the style sheets of the latest version's pages, in the order those pages link them, and a test compares the two. Aliki's layout assumes a header and a sidebar, so the front page's `<body>` has the class `rdoculous-front-page`, which browsers lay out as a block by the rules in `rdoculous.css`. A project's style sheet can rely on that class on a front page that RDoculous's own template renders.
 
 A project whose docs sit inside its website gives the front page that website's header and footer with the `version-index` setting, the path of an ERB template. With a style sheet, a project can restyle the page but can't add markup, such as the website's navigation.
 

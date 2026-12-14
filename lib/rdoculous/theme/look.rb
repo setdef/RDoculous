@@ -9,7 +9,7 @@ module RDoculous
 
       def versions = switcher.versions
 
-      def showing(version) = with(switcher: switcher.showing(version), folder: version.folder)
+      def showing(version, folder = version.folder) = with(switcher: switcher.showing(version), folder:)
 
       def arguments(part) = ["--title", part.title(name), *[Theme::STYLESHEET, *style_sheets].flat_map { ["--template-stylesheets", it] }]
     end
