@@ -3,10 +3,10 @@
 module RDoculous
   class Schema
     class Value
-      def self.of(rule, name:) = rule ? new(rule) : Valueless.new(name)
+      def self.of(rule, name:) = rule ? new(rule, name:) : Valueless.new(name)
 
-      def initialize(rule)
-        @count = Count.of(rule)
+      def initialize(rule, name:)
+        @count = Count.of(rule, name:)
         @validation = Validation.of(rule)
       end
 

@@ -29,14 +29,6 @@ module RDoculous
     # The text of each of the node's arguments, which must be strings.
     def strings: () -> Array[String]
 
-    # A fault at the setting when it has fewer arguments than +min+, such as
-    # "check-links takes at least 1 argument"; none when it has enough.
-    def short_of: (Integer min) -> Array[Fault]
-
-    # A fault at the first of the setting's arguments past the most +limit+
-    # allows, if any is, such as "name takes at most 1 argument".
-    def past: (Schema::Limit limit) -> Array[Fault]
-
     # The node's properties, its entries with a name, each with its key.
     def properties: () -> Array[[String, Ferro::Kdl::KdlEntry]]
 
@@ -50,11 +42,5 @@ module RDoculous
     # The node's child nodes, as settings grouped by their names, in the
     # order of their first appearance: empty when it has none.
     def children: () -> Hash[String, Array[Setting]]
-
-    private
-
-    # The fault at +at+ that says the setting takes +bound+, such as "at
-    # least", +number+ arguments.
-    def takes: (String bound, Integer number, ?at: _Placed) -> Fault
   end
 end

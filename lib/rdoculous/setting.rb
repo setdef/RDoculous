@@ -18,10 +18,6 @@ module RDoculous
 
     def strings = arguments.map { it.value.as_string.to_s }
 
-    def short_of(min) = [takes("at least", min)].select { arguments.size < min }
-
-    def past(limit) = limit.beyond(arguments).map { |argument, most| takes("at most", most, at: argument) }
-
     def properties = @node.entries.filter_map { |entry| entry.name&.then { [it.value, entry] } }
 
     def property(key) = @node.get(key)&.as_string&.to_s
@@ -29,7 +25,5 @@ module RDoculous
     def children? = @node.iter_children.any?
 
     def children = @node.children&.then { Setting.by_name(it) } || {}
-
-    private def takes(bound, number, at: self) = Fault.at(at, "#{name} takes #{bound} #{number} argument#{'s' unless number == 1}")
   end
 end

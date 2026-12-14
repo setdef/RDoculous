@@ -17,9 +17,10 @@ module RDoculous
       # The limit of +max+, or no limit when +max+ is nil.
       def initialize: (max: Integer?) -> void
 
-      # The first of +items+ past the most allowed, if any is, with that
-      # most.
-      def beyond: [T] (Array[T] items) -> Array[[T, Integer]]
+      # A fault at the first of +items+ past the most allowed, if any is,
+      # with the message that the block gives for that most; none when no
+      # item is past it, or when any number is allowed.
+      def faults: (Array[_Placed] items) { (Integer most) -> String } -> Array[Fault]
     end
   end
 end

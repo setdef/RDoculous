@@ -5,7 +5,11 @@ module RDoculous
     class Limit < Data.define(:max)
       def self.of(rule) = new(max: rule.optional("max")&.integer)
 
-      def beyond(items) = max&.then { |most| items.drop(most).first(1).product([most]) }.to_a
+      def faults(items)
+        return [] unless (most = max) && (past = items[most])
+
+        [Fault.at(past, yield(most))]
+      end
     end
   end
 end

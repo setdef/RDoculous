@@ -3,9 +3,13 @@ module RDoculous
     # How many arguments a Schema allows a setting: KDL Schema's min and max
     # of a value node.
     class Count < Data
-      # The count that the min and max child nodes of +rule+ give, with no
-      # most when it has no max. Raises IndexError when it lacks a min.
-      def self.of: (Rule rule) -> Count
+      # The count that the min and max child nodes of +rule+ give for the
+      # setting named +name+, with no most when +rule+ has no max. Raises
+      # IndexError when it lacks a min.
+      def self.of: (Rule rule, name: String) -> Count
+
+      # The name of the setting the count is for, such as check-links.
+      attr_reader name: String
 
       # The fewest allowed.
       attr_reader min: Integer
@@ -13,15 +17,32 @@ module RDoculous
       # The most allowed, as a Limit.
       attr_reader limit: Limit
 
-      # The count from +min+ to the most +limit+ allows.
-      def self.new: (min: Integer, limit: Limit) -> instance
+      # The count from +min+ to the most +limit+ allows, for the setting
+      # named +name+.
+      def self.new: (name: String, min: Integer, limit: Limit) -> instance
 
-      # The count from +min+ to the most +limit+ allows.
-      def initialize: (min: Integer, limit: Limit) -> void
+      # The count from +min+ to the most +limit+ allows, for the setting
+      # named +name+.
+      def initialize: (name: String, min: Integer, limit: Limit) -> void
 
       # A fault at +setting+ when it has fewer arguments than the count
-      # allows, and one at its first argument past the most, if any is.
+      # allows, such as "check-links takes at least 1 argument", and one at
+      # its first argument past the most, if any is, such as "name takes at
+      # most 1 argument".
       def faults: (Setting setting) -> Array[Fault]
+
+      private
+
+      # The fault at +setting+ when it has fewer arguments than +min+, or nil
+      # when it has enough.
+      def too_few: (Setting setting) -> Fault?
+
+      # Whether +setting+ has fewer arguments than +min+.
+      def short?: (Setting setting) -> bool
+
+      # What the setting takes: +bound+, such as "at least", +number+
+      # arguments.
+      def takes: (String bound, Integer number) -> String
     end
   end
 end

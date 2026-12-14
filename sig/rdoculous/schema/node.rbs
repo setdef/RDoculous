@@ -21,10 +21,6 @@ module RDoculous
 
       private
 
-      # A fault at the first of +settings+ past the most the rule takes, if
-      # any is.
-      def extra: (Array[Setting] settings) -> Array[Fault]
-
       # What is wrong with giving the setting +count+ times when the rule
       # takes at most +most+.
       def too_often: (Integer count, Integer most) -> String

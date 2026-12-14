@@ -11,10 +11,11 @@ module RDoculous
       # is nil.
       def self.of: (Rule? rule, name: String) -> (Value | Valueless)
 
-      # The rule that +rule+, a value node of a KDL Schema, gives. Raises
-      # IndexError when it lacks a +min+ or a +type+. Without a +max+, it
-      # allows any number of arguments past the +min+.
-      def initialize: (Rule rule) -> void
+      # The rule that +rule+, a value node of a KDL Schema, gives for the
+      # setting named +name+. Raises IndexError when it lacks a +min+ or a
+      # +type+. Without a +max+, it allows any number of arguments past the
+      # +min+.
+      def initialize: (Rule rule, name: String) -> void
 
       # Each fault of the arguments of +setting+.
       def faults: (Setting setting) -> Array[Fault]
