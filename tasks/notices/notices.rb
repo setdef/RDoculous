@@ -51,7 +51,7 @@ module Notices
     def checksums = lockfile.scan(/^name = "(.+)"\nversion = "(.+)"\nsource = ".+"\nchecksum = "(\h{64})"$/).to_h { |name, version, checksum| ["#{name} #{version}", checksum] }
 
     # Every target's crates, since a dependency can be for one platform alone.
-    def crates = TARGETS.values.flat_map { Linked.new(Cargo.metadata(File.join(folder, "Cargo.toml"), it)).crates }.uniq.sort_by(&:to_s)
+    def crates = TARGETS.values.flat_map { Dependencies.new(Cargo.metadata(File.join(folder, "Cargo.toml"), it)).crates }.uniq.sort_by(&:to_s)
 
     # Bundler checks a gem of a git source out with git, which can give
     # Cargo.lock CRLF line endings on Windows.
@@ -119,12 +119,14 @@ module Notices
     end
   end
 
-  # The crates that a workspace's members link, from cargo metadata's output
-  # for one target: what they depend on, and what that depends on, except
-  # through build and dev dependencies, which only build or test them. A crate
-  # of a path, such as the extension's crate or a copy the gem vendors, ships in
-  # the gem's folder with its license, so only crates.io's are listed.
-  class Linked
+  # The crates that a workspace's members depend on, from cargo metadata's
+  # output for one target: what they depend on, and what that depends on,
+  # except through build and dev dependencies, which only build or test them.
+  # A proc-macro crate counts, since the code it writes is compiled into the
+  # members. A crate of a path, such as the extension's crate or a copy the gem
+  # vendors, ships in the gem's folder with its license, so only crates.io's
+  # are listed.
+  class Dependencies
     def initialize(metadata) = @metadata = metadata
 
     def crates
@@ -141,12 +143,12 @@ module Notices
         next if found.include?(id)
 
         found << id
-        pending.concat(nodes.fetch(id)["deps"].select { linked?(it) }.map { it["pkg"] })
+        pending.concat(nodes.fetch(id)["deps"].select { normal?(it) }.map { it["pkg"] })
       end
       found
     end
 
-    private def linked?(dependency) = dependency["dep_kinds"].any? { it["kind"].nil? }
+    private def normal?(dependency) = dependency["dep_kinds"].any? { it["kind"].nil? }
   end
 
   # The license texts and notices of a set of crates, each text once, with

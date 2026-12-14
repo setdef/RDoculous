@@ -38,7 +38,7 @@ class NoticesTest < Minitest::Test
     assert_equal headings.first, headings.last
   end
 
-  def test_a_gem_links_what_its_extension_depends_on_normally_and_only_from_crates_io
+  def test_a_gem_s_crates_are_what_its_extension_depends_on_normally_from_crates_io
     metadata = metadata_of(
       root: { deps: [normal("serde"), build("cc"), development("minitest"), normal("magnus")] },
       serde: { deps: [normal("serde_core")] },
@@ -47,7 +47,7 @@ class NoticesTest < Minitest::Test
       "magnus-macros": {},
     )
 
-    assert_equal %w[magnus-macros serde serde_core], Notices::Linked.new(metadata).crates.map(&:name).sort
+    assert_equal %w[magnus-macros serde serde_core], Notices::Dependencies.new(metadata).crates.map(&:name).sort
   end
 
   def test_a_crate_s_license_files_are_those_named_for_a_license_or_a_notice
