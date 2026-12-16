@@ -6,9 +6,8 @@
 #
 # It installs and runs the release of RDoculous whose tag points at the
 # commit the caller pinned, so the caller's pin of this workflow is its pin
-# of RDoculous too. docs/how-to/publish-to-github-pages.md is the guide for
-# a project's maintainers. GitHub doesn't follow a reusable workflow that
-# moved, so moving or renaming this file breaks every caller.
+# of RDoculous too. GitHub doesn't follow a reusable workflow that moved, so
+# moving or renaming this file breaks every caller.
 
 name: GitHub Pages
 

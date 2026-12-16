@@ -115,18 +115,4 @@ namespace :usage do
   task :lint do
     sh "usage", "lint", "--warnings-as-errors", "rdoculous.usage.kdl"
   end
-
-  # usage 7.6.0 has no check mode, so this generates the reference again and
-  # compares it with the file, byte for byte.
-  desc "Fail when docs/reference/cli.md differs from what rdoculous.usage.kdl generates"
-  task :reference do
-    generated = IO.popen(%w[usage generate markdown --file rdoculous.usage.kdl --out-file -], &:read)
-    abort "rake usage:reference: usage generate markdown failed" unless $?.success?
-    next if File.exist?("docs/reference/cli.md") && generated == File.read("docs/reference/cli.md")
-
-    abort <<~MESSAGE
-      rake usage:reference: docs/reference/cli.md isn't what rdoculous.usage.kdl generates. Never edit it by hand. Generate it again with:
-        usage generate markdown --file rdoculous.usage.kdl --out-file docs/reference/cli.md
-    MESSAGE
-  end
 end

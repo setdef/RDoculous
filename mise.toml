@@ -28,8 +28,7 @@ python = "3.15.3"
 # ShellCheck lints the shell scripts under bin/ (rake shellcheck).
 shellcheck = "0.12.0"
 
-# usage lints rdoculous.usage.kdl and generates docs/reference/cli.md from it
-# (rake usage:lint, rake usage:reference).
+# usage lints rdoculous.usage.kdl (rake usage:lint).
 "aqua:jdx/usage" = "7.6.0"
 
 # On x64 Windows, the same Ruby, from release v0.2.2 of Outfit's rubies, by the

@@ -24,7 +24,7 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 
 ## The workflow that projects call
 
-`github-pages.yml` is a reusable workflow for projects that build their docs with RDoculous; no workflow of this repository calls it. [The how-to guide](../how-to/publish-to-github-pages.md) is for those projects' maintainers.
+`github-pages.yml` is a reusable workflow for projects that build their docs with RDoculous; no workflow of this repository calls it.
 
 - **The caller's pin chooses the release.** The workflow installs the release whose tag points at the commit the caller pinned, since that commit is what tag, branch, and SHA pins share. A version file at that commit would contain the last release's version on any commit between releases, and building from source would run code no release shipped.
 - **The app comes from the release's assets,** checked against `SHA256SUMS`, so the workflow needs nothing installed from the caller's project.

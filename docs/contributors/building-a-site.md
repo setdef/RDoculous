@@ -1,10 +1,10 @@
 # How RDoculous builds a site
 
-This page is for people who change how RDoculous builds a site. [The command-line reference](../reference/cli.md) says what a build does for its users, and the doc comments in `sig/` say what each class does. This page says how the parts fit, and why they have the shape they do.
+This page is for people who change how RDoculous builds a site. The doc comments in `sig/` say what each class does; this page says how the parts fit, and why they have the shape they do.
 
 ## The shape of a build
 
-- **The command line** comes from one spec, `rdoculous.usage.kdl`, which ferro-usage_lib parses arguments by and writes `--help` from. The gate fails when the command-line reference isn't what `usage` generates from it, so no option is described twice.
+- **The command line** comes from one spec, `rdoculous.usage.kdl`, which ferro-usage_lib parses arguments by and writes `--help` from. Each option is declared once, for parsing and for `--help`.
 - **The domain** works out what a site contains: a `Project`'s `Versions`, its `Settings`, and the `Site` that writes each version's docs, the `Switcher` between them, the front page, and the libraries that pages load.
 - **The adapters** reach outside the process: `Git` reads each version's files, and each version's docs come from runs of RDoc with RDoculous's theme and parsers.
 
