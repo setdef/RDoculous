@@ -98,12 +98,31 @@ os = ["windows"]
 platforms.windows-x64 = { url = "https://github.com/ruby/setup-msys2-gcc/releases/download/v20261112.002116/msys2-ucrt64.7z", checksum = "sha256:2b1b2508f754bfed6e343b7a1f8211646c8df3bb7fb9cb5a42592929f11f1499" }
 platforms.windows-arm64 = { url = "https://github.com/ruby/setup-msys2-gcc/releases/download/v20261112.002116/msys2-clangarm64.7z", checksum = "sha256:8c95e197ce13c53c48a0a3b13c0e73bdd7e7989579e2231b400dd19b559d74e7" }
 
+# Poka-Yoke Mutation's gem, which RubyGems.org doesn't have, from its GitHub
+# release (setdef/PokaYokeMutation, README, "Installation"), by the URLs and
+# SHA-256s that the release's SHA256SUMS lists. mise installs a single
+# downloaded file under its tool's name, `pym`, and RDOCULOUS_PYM_GEM, below, is
+# its path. The install folder is shared by every project that pins this
+# version, and mise skips an install that exists, so no option here can rename
+# the file: bin/setup copies it to a name that ends in .gem, which RubyGems needs. bin/setup installs the gem with the Ruby that this file pins, and
+# `pym` runs by name from that Ruby.
+[tools."http:pym"]
+version = "0.2.0"
+os = ["linux", "macos/arm64", "windows"]
+platforms.linux-x64 = { url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.0/pym-0.2.0-x86_64-linux.gem", checksum = "sha256:2473fb1ca0c862319946001c16cc8460fd31d99f5585606e2677a9a1930f00d1" }
+platforms.linux-arm64 = { url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.0/pym-0.2.0-aarch64-linux.gem", checksum = "sha256:d20ca65dbd1414048df4e2039eb62144ba92b19766c1f5fc1576f50267bf1fc6" }
+platforms.macos-arm64 = { url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.0/pym-0.2.0-arm64-darwin.gem", checksum = "sha256:9ea40d54e38d09d2fceed8839e5913e8a30c3dd9825f16b70be6920f0bf7197c" }
+platforms.windows-x64 = { url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.0/pym-0.2.0-x64-mingw-ucrt.gem", checksum = "sha256:c0f2fcc6d18d5c5754bff38c59ef66e6f9c3f89c0bcd50ea959ca2d9ad1b2469" }
+platforms.windows-arm64 = { url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.0/pym-0.2.0-aarch64-mingw-ucrt.gem", checksum = "sha256:bdfbb5ca9aab455137ff643b0de33c5210bde8fd6f9fdba6fbbe3b3b657ff5ee" }
+
 [env]
 # The folder of the libclang for .config/mise/libclang.env: the wheel's, or, on
 # ARM64 Windows, CLANGARM64's. There the C compiler on PATH is CLANGARM64's
 # clang, whose include folders bindgen adds to its parse, so the libclang of
 # the same version parses with them, where the wheel's older one would not.
 RDOCULOUS_LIBCLANG = { value = '{% if tools["http:libclang"] is defined %}{{ tools["http:libclang"].path }}/libclang-18.1.1.data/platlib/clang/native{% elif tools["http:msys2"] is defined %}{{ tools["http:msys2"].path }}/clangarm64/bin{% endif %}', tools = true }
+# The path of Poka-Yoke Mutation's gem, for bin/setup, where the platform has one.
+RDOCULOUS_PYM_GEM = { value = '{% if tools["http:pym"] is defined %}{{ tools["http:pym"].path }}/pym{% endif %}', tools = true }
 # The folder of the MSYS2 above, for .config/mise/msys2.env.
 RDOCULOUS_MSYS2 = { value = '{% if tools["http:msys2"] is defined %}{{ tools["http:msys2"].path }}{% endif %}', tools = true }
 # The wheel carries libclang without clang's headers (stddef.h, stdbool.h),

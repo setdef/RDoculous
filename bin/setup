@@ -15,6 +15,37 @@ install_git_hook() {
   fi
 }
 
+# Installs Poka-Yoke Mutation's gem, which mise.toml downloads, with the Ruby
+# that mise.toml pins, as Poka-Yoke Mutation's guide "How to install Poka-Yoke
+# Mutation" says. It runs under mise, which sets RDOCULOUS_PYM_GEM to the gem's
+# path only on a platform that has a gem.
+install_pym() {
+  local gem_file=${RDOCULOUS_PYM_GEM:-}
+  if [[ -z ${gem_file} ]]; then
+    local platform
+    platform=$(ruby -e 'puts Gem::Platform.local')
+    echo "Poka-Yoke Mutation has no gem for the platform ${platform}." >&2
+    return 1
+  fi
+
+  # RubyGems, in the Ruby on PATH, as its gem command runs it. Outfit's Windows
+  # Ruby has a gem.cmd, which bash doesn't run, and no gem script, so a bare gem
+  # would run another Ruby's, or none.
+  local gem=(ruby -r rubygems/gem_runner -e 'Gem::GemRunner.new.run(ARGV)' --)
+  local version
+  version=$(ruby -r rubygems/package -e 'puts Gem::Package.new(ARGV.fetch(0)).spec.version' -- "${gem_file}")
+  if "${gem[@]}" list --installed --exact --version "${version}" pym >/dev/null 2>&1; then
+    return 0
+  fi
+
+  # RubyGems installs a file only when its name ends in .gem, and mise's does not.
+  # Not local: the trap runs when the shell ends, after this function returns.
+  pym_folder=$(mktemp -d)
+  trap 'rm -rf "${pym_folder}"' EXIT
+  cp "${gem_file}" "${pym_folder}/pym.gem"
+  "${gem[@]}" install --local --no-document "${pym_folder}/pym.gem"
+}
+
 # reuse and pre-commit install with pip into the Python that mise.toml pins, so
 # that no other tool has to be installed first.
 #
@@ -29,7 +60,7 @@ if command -v mise >/dev/null 2>&1; then
   mise x -- reuse download --all
   # mise starts each command through the system, and Windows doesn't run a
   # script by its shebang.
-  mise x -- bash bin/install-pym
+  mise x -- bash -c "set -euo pipefail; $(declare -f install_pym); install_pym"
   install_git_hook
 else
   echo "mise isn't installed. Please install it to continue." >&2
