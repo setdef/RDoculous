@@ -1,0 +1,16 @@
+module RDoculous
+  module HtmlPage
+    # HTML that lol-html, the parser of selma, refuses to read, because a
+    # browser could read it in more than one way, such as a script element
+    # after an open frameset element.
+    class Ambiguity < Error
+      # What selma's message starts with when lol-html finds such HTML.
+      SIGNAL: Regexp
+
+      # Runs the block, which reads HTML with selma, and stops the build with
+      # an Ambiguity that names +origin+, where the HTML came from, when
+      # lol-html finds the HTML ambiguous. Returns what the block returns.
+      def self.guard: [T] (String origin) { () -> T } -> T
+    end
+  end
+end
