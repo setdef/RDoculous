@@ -42,7 +42,7 @@ class ProjectTest < Minitest::Test
     File.binwrite(File.join(folder, "Gemfile"), "source \"https://rubygems.org\"\n")
     project = RDoculous::Project.of(RDoculous::Checkout.at(folder))
 
-    assert_equal [File.realpath(folder), %w[trunk], { "Gemfile" => "source \"https://rubygems.org\"\n" }], [project.root, project.versions.map(&:label), project.versions.first.files]
+    assert_equal [RDoculous::RealFolder.of(folder).path, %w[trunk], { "Gemfile" => "source \"https://rubygems.org\"\n" }], [project.root, project.versions.map(&:label), project.versions.first.files]
   end
 
   def test_stops_at_a_repository_that_git_can_t_read

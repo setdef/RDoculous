@@ -14,7 +14,7 @@ class FolderCheckoutTest < Minitest::Test
     ".hidden.md" => "# Hidden\n",
   }.freeze
 
-  def setup = @root = File.realpath(Dir.mktmpdir("rdoculous-folder-"))
+  def setup = @root = RDoculous::RealFolder.of(Dir.mktmpdir("rdoculous-folder-")).path
 
   def teardown = FileUtils.rm_rf(@root)
 
@@ -65,7 +65,7 @@ class FolderCheckoutTest < Minitest::Test
     assert_equal({ "notes.yml" => "a: 1\n" }, checkout.head.read(%w[notes.yml .hidden.md missing.md ../secret.md]))
   end
 
-  def test_is_at_the_real_path_of_its_folder = assert_equal File.realpath(@root), RDoculous::FolderCheckout.new(root: "#{@root}/.", output: nil, reason: "").root
+  def test_is_at_the_real_path_of_its_folder = assert_equal @root, RDoculous::FolderCheckout.new(root: "#{@root}/.", output: nil, reason: "").root
 
   def test_has_no_releases = checkout.releases(RDoculous::Sources::DEFAULT, RDoculous::LatestFolder::FOLDER).then { assert_equal [[], nil], [it.to_a, it.latest] }
 

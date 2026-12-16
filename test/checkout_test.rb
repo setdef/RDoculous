@@ -10,7 +10,7 @@ class CheckoutTest < Minitest::Test
   def test_says_nothing_of_where_it_reads_a_repository = assert_empty announced(RDoculous::Checkout.at(Shop.repository.root))
 
   def test_reads_a_folder_that_no_repository_holds_from_the_folder = Dir.mktmpdir do |folder|
-    assert_equal "rdoculous: reading the files in #{File.realpath(folder)}, since no git repository holds it\n", announced(RDoculous::Checkout.at(folder))
+    assert_equal "rdoculous: reading the files in #{RDoculous::RealFolder.of(folder).path}, since no git repository holds it\n", announced(RDoculous::Checkout.at(folder))
   end
 
   def test_leaves_the_output_folder_out_of_a_folder_that_no_repository_holds = Dir.mktmpdir do |folder|

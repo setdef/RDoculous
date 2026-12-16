@@ -49,7 +49,7 @@ class CommandLineTest < Minitest::Test
     status, out, err = run_with("build")
 
     assert_equal [0, ""], [status, out]
-    assert_equal "rdoculous: reading the files in #{File.realpath(@folder)}, since no git repository holds it\nrdoculous: building trunk\n", err.lines.first(2).join
+    assert_equal "rdoculous: reading the files in #{RDoculous::RealFolder.of(@folder).path}, since no git repository holds it\nrdoculous: building trunk\n", err.lines.first(2).join
     assert_path_exists File.join(@folder, "tmp", "site", "trunk", "Gemfile.html")
   end
 

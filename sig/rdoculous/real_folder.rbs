@@ -1,7 +1,9 @@
 module RDoculous
   # A folder by its real path, with each symbolic link in the path followed.
   class RealFolder < Data
-    # The folder at +folder+, a path that may lead through symbolic links.
+    # The folder at +folder+, a path that may lead through symbolic links,
+    # with each folder of its path named by its long name, as Dir.glob names
+    # it on Windows, where a folder can also have a short 8.3 name.
     def self.of: (String folder) -> RealFolder
 
     # The folder's real path.

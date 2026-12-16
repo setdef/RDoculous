@@ -42,6 +42,7 @@ RDoc builds docs in any folder, with or without git, so RDoculous does too. When
 ### Traps
 
 - RDoc matches the patterns of `exclude` against each file's full path, since it walks the folder from its full path, so a pattern that matches a folder above the project leaves out every file, as it does when RDoc runs there.
+- On Windows, a folder can have a short 8.3 name too, such as `RUNNER~1` in a GitHub runner's TMP. `File.realpath` keeps a short name, and `Dir.glob`, which RDoc lists a folder's files with, writes each folder by its long name, so `RealFolder` names the project's folder by its long names. Under its short name, the folder would hold none of the files RDoc gives.
 - `RDoc::Options.load_options` reads `.rdoc_options` from the current folder, so `RDocFiles` changes into the project's folder for that read, which happens before any run of RDoc changes the current folder.
 
 ## Linked files reach the site at the path the page gives

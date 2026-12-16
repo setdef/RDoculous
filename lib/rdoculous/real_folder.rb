@@ -2,7 +2,7 @@
 
 module RDoculous
   class RealFolder < Data.define(:path)
-    def self.of(folder) = new(path: File.realpath(folder))
+    def self.of(folder) = new(path: LongPath.of(File.realpath(folder)))
 
     def holds?(file) = file.start_with?(prefix)
 
