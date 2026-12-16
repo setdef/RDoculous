@@ -13,9 +13,9 @@ module RDoculous
       @schema = schema
     end
 
-    def settings = File.file?(@file) ? read(File.read(@file)) : absent
+    def settings = present? ? read(File.read(@file)) : Settings::DEFAULT
 
-    private def absent = Settings::DEFAULT
+    def present? = File.file?(@file)
 
     private def read(text)
       document = parse(text)

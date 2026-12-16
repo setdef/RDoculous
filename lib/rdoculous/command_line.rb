@@ -22,29 +22,31 @@ module RDoculous
     private def help(arguments) = say(Help.page(arguments.first, long: true))
 
     private def act(request)
-      return build(request.output) if request.build?
+      return build(request) if request.build?
       return say("rdoculous #{VERSION}") if request.version?
 
       usage
     end
 
-    private def build(output)
-      site(output).build
+    private def build(request)
+      site(request).build
       0
     rescue Interrupt
       stopped
     end
 
-    private def site(output)
-      folder = File.expand_path(output, @folder)
-      Site.new(project: project(folder), output: folder, err: @err, built_sites: @built_sites)
+    private def site(request)
+      folder = File.expand_path(request.output, @folder)
+      Site.new(project: project(folder, request.config), output: folder, err: @err, built_sites: @built_sites)
     end
 
-    private def project(output)
+    private def project(output, config)
       checkout = Checkout.at(@folder, output:)
       checkout.announce(@err)
-      Project.of(checkout)
+      Project.of(checkout, settings_file(checkout, config))
     end
+
+    private def settings_file(checkout, config) = config ? SettingsFile::Given.new(config, folder: @folder, head: checkout.head) : SettingsFile.in(checkout)
 
     private def say(text)
       @out.puts(text)

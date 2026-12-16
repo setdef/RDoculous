@@ -37,9 +37,10 @@ module RDoculous
     @all_versions: Versions?
     @settings: Settings
 
-    # The project with the files of +checkout+ and the settings of its
-    # settings file. Raises Error when the settings file is wrong.
-    def self.of: (_Checkout checkout) -> Project
+    # The project with the files of +checkout+ and the settings of
+    # +settings_file+, by default the settings file in its repository.
+    # Raises Error when the settings file is wrong.
+    def self.of: (_Checkout checkout, ?_SettingsFile settings_file) -> Project
 
     # The project with the files of +checkout+, and +settings+.
     def initialize: (_Checkout checkout, ?settings: Settings) -> void

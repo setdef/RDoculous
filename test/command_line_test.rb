@@ -79,6 +79,26 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
+  def test_builds_with_the_settings_file_that_config_gives_relative_to_the_folder_it_runs_in
+    File.write(File.join(@folder, "site.kdl"), %(name "Given Shop"\n))
+    repository = Repository.new.write("README.md" => "# Cart\n", RDoculous::SettingsFile::PATH => %(name "Repository Shop"\n)).commit
+    status, = run_with("build", "--config", "../#{File.basename(@folder)}/site.kdl", folder: repository.root)
+
+    assert_equal 0, status
+    assert_match(/Given Shop/, File.read(File.join(repository.root, "tmp", "site", "index.html")))
+  ensure
+    repository&.delete
+  end
+
+  def test_stops_before_it_builds_when_config_gives_no_file
+    repository = Repository.new.write("README.md" => "# Cart\n").commit
+
+    assert_equal [1, "", "rdoculous: --config takes the path of a file, and missing.kdl isn't one\n"], run_with("build", "--config", "missing.kdl", folder: repository.root)
+    refute_path_exists File.join(repository.root, "tmp", "site")
+  ensure
+    repository&.delete
+  end
+
   # RDoc reads each version's files from a temporary folder beside this
   # test's, so ../../ leaves it, and the name after that reaches this test's.
   def test_stops_a_build_whose_page_includes_a_file_outside_the_project

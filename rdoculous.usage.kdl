@@ -26,10 +26,12 @@ flag "--version"
 
 cmd "build" {
   flag "-o --output <dir>" default="tmp/site"
+  flag "--config <file>"
 }
 
 example "rdoculous build"
 example "rdoculous build --output public"
+example "rdoculous build --config ../website/rdoculous.kdl"
 
 exit_code 0 " "
 exit_code 1 " "

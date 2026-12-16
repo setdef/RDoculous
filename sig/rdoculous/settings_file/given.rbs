@@ -1,0 +1,20 @@
+module RDoculous
+  class SettingsFile
+    # A settings file that the command line gives in place of the one in the
+    # project's repository.
+    class Given
+      @path: String
+      @file: SettingsFile
+
+      # The settings file at +path+, relative to +folder+, checked against
+      # +head+, the files of the project's trunk, for the files its settings
+      # give. Each fault it reports gives +path+ as written.
+      def initialize: (String path, folder: String, head: _Revision) -> void
+
+      # The settings the file gives. Raises Error when no file is at the
+      # path, since the command line asked for one, or when the file is
+      # wrong, as SettingsFile#settings does.
+      def settings: () -> Settings
+    end
+  end
+end

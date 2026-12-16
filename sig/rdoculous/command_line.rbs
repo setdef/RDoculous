@@ -29,17 +29,24 @@ module RDoculous
     # Does what +request+ asks for.
     def act: (Request request) -> Integer
 
-    # Builds the site into +output+.
-    def build: (String output) -> Integer
+    # Builds the site that +request+ asks for.
+    def build: (Request request) -> Integer
 
-    # The site of the project in the command's folder, in +output+, relative
-    # to that folder.
-    def site: (String output) -> Site
+    # The site of the project in the command's folder, in the output folder
+    # that +request+ gives, relative to that folder, with the settings of the
+    # settings file it gives.
+    def site: (Request request) -> Site
 
     # The project in the command's folder, whose site is written into
-    # +output+. Says on standard error where the project's files are read
-    # from, when they aren't read from git.
-    def project: (String output) -> Project
+    # +output+, with the settings of the file at +config+, relative to that
+    # folder, or else of the project's settings file. Says on standard error
+    # where the project's files are read from, when they aren't read from
+    # git.
+    def project: (String output, String? config) -> Project
+
+    # The settings file at +config+, relative to the command's folder, or
+    # else the one in the repository of +checkout+.
+    def settings_file: (_Checkout checkout, String? config) -> _SettingsFile
 
     # Prints +text+ as output, and returns 0.
     def say: (String text) -> Integer

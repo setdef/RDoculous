@@ -15,5 +15,7 @@ module RDoculous
     def version? = flags.key?("version")
 
     def output = flags.fetch("output")
+
+    def config = flags["config"]
   end
 end

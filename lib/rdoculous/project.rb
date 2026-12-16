@@ -2,7 +2,7 @@
 
 module RDoculous
   class Project
-    def self.of(checkout) = new(checkout, settings: SettingsFile.in(checkout).settings)
+    def self.of(checkout, settings_file = SettingsFile.in(checkout)) = new(checkout, settings: settings_file.settings)
 
     def initialize(checkout, settings: Settings::DEFAULT)
       @checkout = checkout

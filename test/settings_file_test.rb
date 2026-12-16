@@ -166,6 +166,21 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_leaves_links_unchecked_when_its_settings_turn_the_check_off = in_repository("check-links #false\n") { refute_predicate it, :check_links? }
 
+  def test_s_given_file_reports_each_fault_at_the_path_given = assert_equal "site.kdl:2: name takes a string, not 7", given_failure("site.kdl", %(// The shop's settings.\nname 7\n))
+
+  def test_s_given_file_stops_on_a_folder = assert_equal "--config takes the path of a file, and settings isn't one", given_failure("settings", nil)
+
+  def test_s_given_file_reads_the_style_sheet_from_the_project
+    repository = Repository.new.write("README.md" => "# Shop\n", "doc/custom.css" => "body {}\n").commit
+    File.write(File.join(@root, "site.kdl"), %(style-sheet "doc/custom.css"\n))
+    checkout = RDoculous::Checkout.at(repository.root)
+    project = RDoculous::Project.of(checkout, RDoculous::SettingsFile::Given.new("site.kdl", folder: @root, head: checkout.head))
+
+    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style_sheets(folder).map { File.read(it) } }
+  ensure
+    repository&.delete
+  end
+
   private def look(project) = RDoculous::Theme::Look.new(name: project.name, switcher: RDoculous::Switcher.of(project), style_sheets: [])
 
   private def settings(text = nil)
@@ -174,6 +189,14 @@ class SettingsFileTest < Minitest::Test
   end
 
   private def failure(text) = assert_raises(RDoculous::Error) { settings(text) }.message
+
+  # The message of the error that a settings file given at +path+, relative to
+  # the test's folder, raises: a file with +text+, or else a folder.
+  private def given_failure(path, text)
+    file = File.join(@root, path)
+    text ? File.binwrite(file, text) : FileUtils.mkdir_p(file)
+    assert_raises(RDoculous::Error) { RDoculous::SettingsFile::Given.new(path, folder: @root, head: RDoculous::GitCheckout.new(root: @root).head).settings }.message
+  end
 
   private def write(root, text)
     file = File.join(root, RDoculous::SettingsFile::PATH)

@@ -1,4 +1,10 @@
 module RDoculous
+  # A file that gives a project's settings.
+  interface _SettingsFile
+    # The settings the file gives. Raises Error when the file is wrong.
+    def settings: () -> Settings
+  end
+
   # A file of a project's settings, by default .config/rdoculous/config.kdl
   # in its repository, as the checkout holds it.
   class SettingsFile
@@ -24,10 +30,10 @@ module RDoculous
     # fault, when the file isn't KDL in UTF-8 or doesn't match the schema.
     def settings: () -> Settings
 
-    private
+    # Whether a file is at the settings file's path.
+    def present?: () -> bool
 
-    # The settings of a project without a settings file.
-    def absent: () -> Settings
+    private
 
     # The settings that +text+, the file's text, gives. Raises Error when the
     # text doesn't match the schema.

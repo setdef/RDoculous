@@ -29,5 +29,9 @@ module RDoculous
 
     # The folder to write the site into, as given.
     def output: () -> String
+
+    # The path of the settings file to build with, as given, or nil when the
+    # command line gives none.
+    def config: () -> String?
   end
 end
