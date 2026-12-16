@@ -3,14 +3,6 @@
 # installs what this file pins first.
 
 [tools]
-# The Ruby that Fledge's ruby pin lists (runtime/sources.yml in setdef/Fledge)
-# at the commit in build/Gemfile. Fledge's runtimes contain Outfit's build of
-# that version, so on macOS and Linux every app ships another build of the Ruby
-# that the gate runs on (docs/contributors/building-the-app.md). On Windows,
-# mise's ruby installs only RubyInstaller's builds, which have no preview, so on
-# Windows mise installs this Ruby from http:ruby, below.
-ruby = { version = "4.1.0-preview2", os = ["unix"] }
-
 # Bundler compiles ferro-usage_lib and ferro-kdl from source. Compiling
 # ferro-kdl needs Rust 1.95 or newer, and ferro-usage_lib needs 1.91 or newer.
 # The Windows Ruby is a MinGW build, so on Windows Bundler compiles them with
@@ -33,14 +25,20 @@ shellcheck = "0.12.0"
 # usage lints rdoculous.usage.kdl (rake usage:lint).
 "aqua:jdx/usage" = "7.6.0"
 
-# On Windows, the same Ruby, from release v0.2.2 of Outfit's rubies, by the URL
-# and SHA-256 that the release lists. mise puts the archive's bin folder on
-# PATH.
+# Ruby, Outfit's build of it, from the release of outfit-rb/builds that the
+# `outfit` pin of Fledge's runtime/sources.yml names at the commit in
+# build/Gemfile (setdef/Fledge), by the URL and SHA-256 that the release's
+# SHA256SUMS lists. Fledge's runtimes contain this build, so the gate runs on
+# the Ruby that every app ships (docs/contributors/building-the-app.md). mise's
+# own ruby installs another build, and on Windows only RubyInstaller's, which
+# has no preview. mise puts the archive's bin folder on PATH.
 [tools."http:ruby"]
 version = "4.1.0-preview2"
-os = ["windows"]
-platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.2.2/ruby-4.1.0-preview2.x86_64_windows.tar.gz", checksum = "sha256:4703d585cd8418bf7cefd2815fc944feca27c60112230f40e7e218909708c2e8" }
-platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.2.2/ruby-4.1.0-preview2.arm64_windows.tar.gz", checksum = "sha256:ace236611904d8a352ca6028f4f4ac965928cab1821a4c1a74e23a4cc5e7db58" }
+platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.macos.tar.gz", checksum = "sha256:2cf354541bf02550131384553e09c13d1bea50d387d2a40dc14431e3d22cfb8d" }
+platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.x86_64_linux.tar.gz", checksum = "sha256:0689701bdb185e675a5d009af2988865f5b74ffa63bbdd3f816c88be04218884" }
+platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.arm64_linux.tar.gz", checksum = "sha256:64398e60ae02daedee595d5e073941df333fe1cea12ce7726e3c83cbc8a5f380" }
+platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.x86_64_windows.tar.gz", checksum = "sha256:647f1df2fcf294706e555fb0195b425f910920d3a8b8a335fa48498cb6222698" }
+platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.arm64_windows.tar.gz", checksum = "sha256:df0c664890317a97eba41983300bd305dc13425c121801b6d2b414045863397f" }
 
 # On Linux and x64 Windows, libclang, which bindgen loads to read Ruby's headers
 # when rb-sys compiles the gems written in Rust. Xcode's command line tools have

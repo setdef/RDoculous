@@ -30,9 +30,19 @@ class MiseTest < Minitest::Test
 
   def test_arm64_windows_reads_ruby_s_headers_with_msys2_s_libclang = assert_includes MISE, '{% elif tools["http:msys2"] is defined %}{{ tools["http:msys2"].path }}/clangarm64/bin{% endif %}'
 
-  def test_each_windows_platform_has_a_checked_ruby = { "x64" => "x86_64", "arm64" => "arm64" }.each do |platform, outfit|
-    assert_match(%r{^platforms\.windows-#{platform} = \{ url = "https://github\.com/outfit-rb/builds/releases/download/v[\d.]+/ruby-[^"]+\.#{outfit}_windows\.tar\.gz", #{SHA256} \}$}, MISE)
+  OUTFIT_RUBY = %r{\{ url = "https://github\.com/outfit-rb/builds/releases/download/(v[\d.]+)/ruby-[^"]+\.(\w+)\.tar\.gz", #{SHA256} \}$}
+
+  def test_each_platform_has_a_checked_ruby_of_outfit = { "macos-arm64" => "macos", "linux-x64" => "x86_64_linux", "linux-arm64" => "arm64_linux", "windows-x64" => "x86_64_windows", "windows-arm64" => "arm64_windows" }.each do |platform, build|
+    assert_equal build, MISE[/^platforms\.#{platform} = #{OUTFIT_RUBY}/, 2]
   end
+
+  def test_every_ruby_of_outfit_is_from_one_release
+    releases = MISE.scan(/^platforms\.\S+ = #{OUTFIT_RUBY}/).map(&:first).uniq
+
+    assert_equal 1, releases.size
+  end
+
+  def test_mise_installs_no_other_ruby = refute_match(/^ruby = /, MISE)
 
   def test_windows_compiles_with_a_mingw_toolchain_of_the_same_rust
     rust = MISE[/^rust = \[\n.*?^\]$/m]

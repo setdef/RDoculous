@@ -196,7 +196,7 @@ jobs:
       - name: Build the app in the image
         if: ${{ matrix.image }}
         run: |
-          docker exec manylinux mise install ruby rust http:libclang
+          docker exec manylinux mise install http:ruby rust http:libclang
           docker exec --workdir "${GITHUB_WORKSPACE}/build" manylinux mise x -- bundle install
           docker exec --workdir "${GITHUB_WORKSPACE}/build" --env BUNDLE_WITHOUT=check manylinux mise x -- bundle exec fledge build ..
 
