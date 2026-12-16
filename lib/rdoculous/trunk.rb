@@ -8,10 +8,10 @@ module RDoculous
 
     attr_reader :sources, :folder
 
-    def initialize(git:, sources: Sources::DEFAULT, folder: FOLDER)
+    def initialize(revision:, sources: Sources::DEFAULT, folder: FOLDER)
+      @revision = revision
       @sources = sources
       @folder = folder
-      @revision = Revision.new(git:, name: "HEAD")
     end
 
     def label = "trunk"

@@ -1,4 +1,15 @@
 module RDoculous
+  # A version's files, as trunk and a release read them.
+  interface _Revision
+    # The path of each of the version's files, relative to the root of the
+    # project.
+    def listed: () -> Array[String]
+
+    # The contents of each of +paths+ that is one of the version's files, by
+    # its path.
+    def read: (Array[String] paths) -> Hash[String, String]
+  end
+
   # The plain files that a revision of the repository holds, read from git,
   # never from the checkout. A revision lists its tree from git once, and
   # answers every later call from that listing.

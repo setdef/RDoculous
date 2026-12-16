@@ -2,18 +2,16 @@
 
 module RDoculous
   class Project
-    def self.at(folder)
-      root = Git.new(folder).run("rev-parse", "--show-toplevel").chomp
-      new(root, settings: SettingsFile.new(root).settings)
-    end
+    def self.at(folder) = of(GitCheckout.at(folder))
 
-    attr_reader :root
+    def self.of(checkout) = new(checkout, settings: SettingsFile.new(checkout.root, head: checkout.head).settings)
 
-    def initialize(root, settings: Settings::DEFAULT)
-      @root = root
-      @git = Git.new(root)
+    def initialize(checkout, settings: Settings::DEFAULT)
+      @checkout = checkout
       @settings = settings
     end
+
+    def root = @checkout.root
 
     def name = @settings.name || File.basename(root)
 
@@ -39,6 +37,6 @@ module RDoculous
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections)
 
-    private def all_versions = @all_versions ||= Versions.of(git: @git, sources:, root: @settings.root)
+    private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources:, root: @settings.root)
   end
 end

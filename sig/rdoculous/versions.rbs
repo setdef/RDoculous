@@ -12,16 +12,15 @@ module RDoculous
     # besides the version's own folder.
     attr_reader latest_folder: SiteFolder
 
-    # The versions of the repository that +git+ reads, whose docs are built
-    # from the files that +sources+ select, in the folders that +root+, the
-    # root setting, gives: trunk at the commit that HEAD points to, and the
-    # releases at their tags.
-    def self.of: (git: Git, sources: Sources, root: _Root) -> Versions
+    # The versions of +checkout+, whose docs are built from the files that
+    # +sources+ select, in the folders that +root+, the root setting, gives:
+    # trunk at the checkout's head, and the releases at their tags.
+    def self.of: (checkout: GitCheckout, sources: Sources, root: _Root) -> Versions
 
-    # The releases among the tags of the repository that +git+ reads that the
-    # site has docs for, whose docs are built from the files that +sources+
-    # select, where the latest folder of the site is +latest_folder+.
-    def self.releases: (Git git, Sources sources, SiteFolder latest_folder) -> Releases[Release]
+    # The releases among the tags of +checkout+ that the site has docs for,
+    # whose docs are built from the files that +sources+ select, where the
+    # latest folder of the site is +latest_folder+.
+    def self.releases: (GitCheckout checkout, Sources sources, SiteFolder latest_folder) -> Releases[Release]
 
     # The versions +trunk+ and +releases+, with the latest version's docs
     # also in +latest_folder+.

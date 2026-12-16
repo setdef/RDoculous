@@ -6,10 +6,10 @@ module RDoculous
     NAMES: Array[String]
 
     # The faults of the files that +document+, a settings file that
-    # matches Schema::SETTINGS, gives, as the line of each setting, in the
-    # project whose repository's root is +root+. None when it gives none, or
-    # when each is fit.
-    def self.faults: (Ferro::Kdl::KdlDocument document, String root) -> Array[Fault]
+    # matches Schema::SETTINGS, gives, as the line of each setting, among the
+    # files of +head+, the project's trunk. None when it gives none, or when
+    # each is fit.
+    def self.faults: (Ferro::Kdl::KdlDocument document, _Revision head) -> Array[Fault]
 
     # Each setting of +document+ whose name is one of NAMES.
     def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
@@ -17,15 +17,15 @@ module RDoculous
     # The setting that gives the file's path.
     attr_reader setting: Setting
 
-    # Trunk of the project's repository, which holds the files of the commit
-    # that HEAD points to.
-    attr_reader trunk: Trunk
+    # The files of the project's trunk, such as the commit that HEAD points
+    # to.
+    attr_reader head: _Revision
 
-    # The file that +setting+ gives, in +trunk+.
-    def self.new: (setting: Setting, trunk: Trunk) -> instance
+    # The file that +setting+ gives, among the files of +head+.
+    def self.new: (setting: Setting, head: _Revision) -> instance
 
-    # The file that +setting+ gives, in +trunk+.
-    def initialize: (setting: Setting, trunk: Trunk) -> void
+    # The file that +setting+ gives, among the files of +head+.
+    def initialize: (setting: Setting, head: _Revision) -> void
 
     # The fault at the setting's line when the commit that HEAD points to has
     # no plain file at the path as written, or nil.

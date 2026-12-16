@@ -4,9 +4,9 @@ module RDoculous
   class SettingsFile
     PATH = ".config/rdoculous/config.kdl"
 
-    def initialize(root, schema: Schema::SETTINGS)
-      @root = root
+    def initialize(root, head: GitCheckout.new(root:).head, schema: Schema::SETTINGS)
       @file = File.join(root, PATH)
+      @head = head
       @schema = schema
     end
 
@@ -19,7 +19,7 @@ module RDoculous
       Settings.of(document)
     end
 
-    private def faults(document) = @schema.faults(document).then { it.empty? ? [*CommittedFile.faults(document, @root), *Call.faults(document)] : it }
+    private def faults(document) = @schema.faults(document).then { it.empty? ? [*CommittedFile.faults(document, @head), *Call.faults(document)] : it }
 
     private def parse(text)
       Ferro::Kdl::KdlDocument.parse(text)

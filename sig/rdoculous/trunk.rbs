@@ -8,14 +8,15 @@ module RDoculous
     # The folder of trunk's docs in the site.
     FOLDER: SiteFolder
 
-    @revision: Revision
+    @revision: _Revision
 
     # Which of the repository's files the docs are built from.
     attr_reader sources: Sources
 
-    # Trunk of the repository that +git+ reads, whose docs are built from the
-    # files that +sources+ select, in +folder+ of the site, or in FOLDER.
-    def initialize: (git: Git, ?sources: Sources, ?folder: SiteFolder) -> void
+    # Trunk with the files of +revision+, such as the commit that HEAD points
+    # to, whose docs are built from the files that +sources+ select, in
+    # +folder+ of the site, or in FOLDER.
+    def initialize: (revision: _Revision, ?sources: Sources, ?folder: SiteFolder) -> void
 
     # The folder of the site that holds trunk's docs: FOLDER, or the site's
     # root when the root setting is trunk.

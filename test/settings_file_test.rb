@@ -111,7 +111,7 @@ class SettingsFileTest < Minitest::Test
     Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style_sheets(folder).map { File.read(it) } }
   end
 
-  def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(File.join(@root, "missing")).style_sheets(@root)
+  def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(RDoculous::GitCheckout.new(root: File.join(@root, "missing"))).style_sheets(@root)
 
   def test_s_project_gives_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.main_page }
 

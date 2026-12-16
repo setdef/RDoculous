@@ -43,7 +43,7 @@ class TrunkTest < Minitest::Test
 
   def test_lists_the_commit_once_for_the_files_and_the_copies_of_a_build
     git = CountingGit.new(Shop.repository.root)
-    trunk = RDoculous::Trunk.new(git:)
+    trunk = RDoculous::Trunk.new(revision: RDoculous::GitCheckout.new(root: Shop.repository.root, git:).head)
     trunk.files
     trunk.copies(%w[doc/images/cart.png])
 
@@ -53,6 +53,6 @@ class TrunkTest < Minitest::Test
   private def trunk(main_page: nil, excluded: [])
     root = Shop.repository.root
     sources = RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page), excluded: excluded.map { RDoculous::PathPattern.new(text: it) })
-    RDoculous::Trunk.new(git: RDoculous::Git.new(root), sources:)
+    RDoculous::Trunk.new(revision: RDoculous::GitCheckout.new(root:).head, sources:)
   end
 end

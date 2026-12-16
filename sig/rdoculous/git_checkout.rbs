@@ -1,0 +1,33 @@
+module RDoculous
+  # A project's files as its git repository holds them: trunk at the commit
+  # that HEAD points to, and each release at its tag.
+  class GitCheckout < Data
+    # The checkout of the repository that holds +folder+. Raises Error when
+    # no repository holds it.
+    def self.at: (String folder) -> GitCheckout
+
+    # The folder at the root of the repository.
+    attr_reader root: String
+
+    # The git command, run at the root of the repository.
+    attr_reader git: Git
+
+    # The repository whose root is +root+, read with +git+, by default git
+    # run at +root+.
+    def self.new: (root: String, ?git: Git) -> instance
+                | (String root, ?Git git) -> instance
+
+    # The repository whose root is +root+, read with +git+, by default git
+    # run at +root+.
+    def initialize: (root: String, ?git: Git) -> void
+
+    # The commit that HEAD points to.
+    def head: () -> Revision
+
+    # Each tag that could name a release, as Release::Tag.all lists them.
+    def tags: () -> Array[Release::Tag]
+
+    # The commit that +tag+ names.
+    def tagged: (Release::Tag tag) -> Revision
+  end
+end

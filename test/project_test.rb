@@ -14,7 +14,7 @@ class ProjectTest < Minitest::Test
 
   def test_puts_its_latest_release_in_the_latest_folder_when_a_prerelease_has_its_minor_version_s
     repository = Repository.new.commit(tag: "v1.5.0").commit(tag: "v1.5.1.rc1")
-    project = RDoculous::Project.new(repository.root)
+    project = RDoculous::Project.new(RDoculous::GitCheckout.new(root: repository.root))
 
     assert_equal [%w[trunk trunk], %w[v1.5.1.rc1 v1.5], %w[v1.5.0 latest]], project.versions.map { [it.label, it.folder.path] }
     assert_same project.versions.last, project.latest
@@ -30,7 +30,7 @@ class ProjectTest < Minitest::Test
 
   def test_s_latest_version_is_trunk_before_its_first_release
     repository = Repository.new.commit
-    project = RDoculous::Project.new(repository.root)
+    project = RDoculous::Project.new(RDoculous::GitCheckout.new(root: repository.root))
 
     assert_equal "trunk", project.latest.label
     assert_includes project.versions, project.latest

@@ -3,14 +3,17 @@ module RDoculous
   # repository, as the checkout holds it.
   class SettingsFile
     @file: String
+    @head: _Revision
     @schema: Schema
 
     # The path of the settings file in a project's repository.
     PATH: String
 
     # The settings file of the project whose repository's root is +root+,
-    # checked against +schema+.
-    def initialize: (String root, ?schema: Schema) -> void
+    # checked against +schema+, and against +head+, the files of the
+    # project's trunk, by default the commit that HEAD points to, for the
+    # files its settings give.
+    def initialize: (String root, ?head: _Revision, ?schema: Schema) -> void
 
     # The settings the file gives, or Settings::DEFAULT when the project has
     # no settings file. Raises Error, with the path and the line of each

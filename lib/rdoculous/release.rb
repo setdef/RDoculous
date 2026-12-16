@@ -6,11 +6,11 @@ module RDoculous
 
     attr_reader :sources, :folder
 
-    def initialize(git:, tag:, sources: Sources::DEFAULT, folder: tag.folder)
+    def initialize(revision:, tag:, sources: Sources::DEFAULT, folder: tag.folder)
+      @revision = revision
       @tag = tag
       @sources = sources
       @folder = folder
-      @revision = Revision.new(git:, name: "refs/tags/#{label}")
     end
 
     def label = @tag.name

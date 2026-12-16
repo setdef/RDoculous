@@ -32,7 +32,7 @@ module RDoculous
 
   # A Ruby project in a git repository, whose docs the site holds.
   class Project
-    @git: Git
+    @checkout: GitCheckout
     @all_versions: Versions?
     @settings: Settings
 
@@ -41,11 +41,15 @@ module RDoculous
     # the settings file is wrong.
     def self.at: (String folder) -> Project
 
-    # The folder at the root of the repository.
-    attr_reader root: String
+    # The project with the files of +checkout+ and the settings of its
+    # settings file. Raises Error when the settings file is wrong.
+    def self.of: (GitCheckout checkout) -> Project
 
-    # The project whose repository's root is +root+, with +settings+.
-    def initialize: (String root, ?settings: Settings) -> void
+    # The project with the files of +checkout+, and +settings+.
+    def initialize: (GitCheckout checkout, ?settings: Settings) -> void
+
+    # The folder at the root of the repository.
+    def root: () -> String
 
     # The project's name: the one its settings give, or else the name of the
     # repository's folder.

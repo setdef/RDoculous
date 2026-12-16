@@ -19,5 +19,5 @@ class VersionsTest < Minitest::Test
 
   def test_builds_each_version_s_docs_from_the_files_the_sources_select = assert_equal [RDoculous::Sources::DEFAULT] * 4, versions.to_a.map(&:sources)
 
-  private def versions(root = RDoculous::Root::FrontPage.new) = RDoculous::Versions.of(git: RDoculous::Git.new(Shop.repository.root), sources: RDoculous::Sources::DEFAULT, root:)
+  private def versions(root = RDoculous::Root::FrontPage.new) = RDoculous::Versions.of(checkout: RDoculous::GitCheckout.new(root: Shop.repository.root), sources: RDoculous::Sources::DEFAULT, root:)
 end
