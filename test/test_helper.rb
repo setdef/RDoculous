@@ -32,6 +32,11 @@ $LOAD_PATH.unshift File.expand_path("../lib", __dir__)
 require "rdoculous"
 require "minitest/autorun"
 
+# The files of lib/rdoculous that requiring rdoculous alone left unloaded. It
+# is read here, before any test names a constant that would load one.
+lib = File.realpath(File.expand_path("../lib", __dir__))
+UNLOADED_AFTER_REQUIRE = Dir.glob("rdoculous/**/*.rb", base: lib).reject { $LOADED_FEATURES.include?(File.join(lib, it)) }
+
 require "fileutils"
 require "tmpdir"
 
