@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
 ### Added
 
 - A prerelease, such as `v1.3.0.rc1` or `v1.3.0-beta.1`, gets docs: the folder of its minor version, such as `v1.3/`, has the docs of the minor version's highest release, a prerelease or not, so a minor version with only prereleases has its highest prerelease's docs until you tag its release. `latest/` keeps the docs of the highest release that isn't a prerelease, as `gem install` without `--prerelease` chooses a version. With `v1.5.0` and `v1.5.1.rc1`, `v1.5/` has 1.5.1.rc1's docs, and 1.5.0's docs are in `latest/`, where the version switcher and the front page link to them.
@@ -313,7 +315,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.7.3...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/setdef/RDoculous/releases/tag/v0.8.0
 [0.7.3]: https://github.com/setdef/RDoculous/releases/tag/v0.7.3
 [0.7.2]: https://github.com/setdef/RDoculous/releases/tag/v0.7.2
 [0.7.1]: https://github.com/setdef/RDoculous/releases/tag/v0.7.1
