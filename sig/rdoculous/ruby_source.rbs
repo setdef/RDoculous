@@ -9,11 +9,17 @@ module RDoculous
     # RDoc's warnings about the comment name.
     attr_reader path: String
 
-    # The source +text+ of the Ruby file at +path+ in the version.
-    def self.new: (text: String, path: String) -> instance
+    # What gives the text of the file that an :include: directive in the
+    # leading comment names.
+    attr_reader including: _Including
 
-    # The source +text+ of the Ruby file at +path+ in the version.
-    def initialize: (text: String, path: String) -> void
+    # The source +text+ of the Ruby file at +path+ in the version, whose
+    # :include: directives +including+ answers.
+    def self.new: (text: String, path: String, including: _Including) -> instance
+
+    # The source +text+ of the Ruby file at +path+ in the version, whose
+    # :include: directives +including+ answers.
+    def initialize: (text: String, path: String, including: _Including) -> void
 
     # The text of the source's LeadingComment, or an empty string when it
     # has none.

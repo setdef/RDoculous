@@ -2,10 +2,6 @@ module RDoculous
   # Lines that each hold only a comment, one after another, in the source of
   # a Ruby example.
   class CommentBlock < Data
-    # What a comment's :include: directive includes: nothing, though RDoc
-    # would read the file given in it.
-    INCLUDED: ^(String file, String indent) -> String
-
     # The lines of the example's source, each with its line break.
     attr_reader lines: Array[String]
 
@@ -31,10 +27,11 @@ module RDoculous
 
     # The block's text in RDoc's markup, as RDoc reads a comment: without the
     # # marks, the directives, and the lines between <tt>#--</tt> and
-    # <tt>#++</tt>, and with nothing where an :include: directive was. A
-    # warning that RDoc prints about a directive gives the example's path and
+    # <tt>#++</tt>, and with the text that the block gives, called with the
+    # file's name and the directive's indent, where an :include: directive
+    # was. A warning that RDoc prints about a directive gives the example's path and
     # the directive's line.
-    def text: () -> String
+    def text: () { (String file, String indent) -> String } -> String
 
     private
 

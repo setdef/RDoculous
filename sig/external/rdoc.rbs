@@ -38,6 +38,10 @@ module RDoc
     # settings.
     def self.load_options: () -> Options
 
+    # The folders in which an :include: directive's file is looked for after
+    # the directive's own folder.
+    def rdoc_include: () -> Array[String]
+
     # What RDoc makes a run's generator with: anything that, as a generator's
     # class does, answers new(store, options).
     interface _GeneratorClass
@@ -98,6 +102,9 @@ module RDoc
     # The file at +absolute_name+, whose path relative to the root is
     # +relative_name+.
     def initialize: (String absolute_name, ?String relative_name) -> void
+
+    # The file's path on the computer.
+    def absolute_name: () -> String
 
     # The file's path, relative to the root.
     def full_name: () -> String
@@ -378,6 +385,15 @@ module RDoc
     # Reads the directives in a page or a comment, and puts the file given in
     # an :include: directive into the text.
     class PreProcess
+      # The reader of the directives in the file +input_file_name+, which looks
+      # for an included file beside that file and then in each of
+      # +include_path+.
+      def initialize: (String input_file_name, Array[String] include_path) -> void
+
+      # The text of the file that an :include: directive names, with +indent+
+      # before each line, read as +encoding+, or an empty string, after a
+      # warning, when no file is found.
+      def include_file: (String name, String indent, ::Encoding encoding) -> String
     end
 
     # Renders markup as HTML.

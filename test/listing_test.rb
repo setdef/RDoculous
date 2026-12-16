@@ -84,18 +84,35 @@ class ListingTest < Minitest::Test
     assert_equal "examples/cart/app.rb:2 Multiline directive :call-seq: should end with a blank line.\n", warning.message
   end
 
-  # RDoc reads the file from disk to tell whether it is binary before it
-  # chooses a parser, so the file is written into a run's folder first.
-  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples) = Dir.mktmpdir do |run|
-    path = File.join(run, name)
-    FileUtils.mkdir_p(File.dirname(path))
-    File.write(path, source)
-    options = RDoc::Options.new.tap { it.place(part) }
-    top_level = RDoc::Store.new(options).add_file(path, relative_name: name)
-    RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))
+  def test_includes_a_file_of_the_version_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: notes.txt\nputs 1\n", files: { "examples/cart/notes.txt" => "Run it with <tt>ruby</tt>.\n" }), "<p>Run it with <code>ruby</code>.</p>"
+
+  def test_includes_a_file_from_the_root_of_the_version_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: NOTES.txt\nputs 1\n", files: { "NOTES.txt" => "From the root.\n" }), "<p>From the root.</p>"
+
+  def test_stops_at_a_file_the_leading_comment_includes_from_outside_the_version
+    error = assert_raises(RDoculous::Error) { html_of("# Prints the cart.\n#\n# :include: ../../../secret.txt\nputs 1\n", files: { "../secret.txt" => "A secret.\n" }) }
+
+    assert_equal "examples/cart/app.rb includes ../../../secret.txt, which is outside the version's files", error.message
   end
 
-  private def file(source = SOURCE, **) = parser(source, **).scan
+  # RDoc reads the file from disk to tell whether it is binary before it
+  # chooses a parser, so the file is written into a run's folder first.
+  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples, files: {}) = Dir.mktmpdir do |parent|
+    run = File.join(parent, "version")
+    files.merge(name => source).each do |file, text|
+      FileUtils.mkdir_p(File.dirname(File.join(run, file)))
+      File.write(File.join(run, file), text)
+    end
+    path = File.join(run, name)
+    options = RDoc::Options.new.tap { it.place(part) }
+    options.rdoc_include = [run]
+    top_level = RDoc::Store.new(options).add_file(path, relative_name: name)
+    made = RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))
+    block_given? ? yield(made) : made
+  end
+
+  # An include reads its file when the parser scans, so the scan comes before
+  # the run's folder goes.
+  private def file(source = SOURCE, **) = parser(source, **, &:scan)
 
   private def document(source = SOURCE, **) = file(source, **).then { it.parse(it.comment) }
 
@@ -104,6 +121,8 @@ class ListingTest < Minitest::Test
   private def verbatims(source = SOURCE, **) = document(source, **).parts.grep(RDoc::Markup::Verbatim)
 
   private def html = file.description
+
+  private def html_of(source, **) = file(source, **).description
 
   private def page_and_classes(source, name) = file(source, name:, part: CODE).then { [it.text?, it.store.all_classes_and_modules.map(&:full_name).sort] }
 end

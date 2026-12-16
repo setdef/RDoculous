@@ -189,6 +189,8 @@ A project's examples are pages of their version like any other, each at its path
 
 RDoc keeps a comment only with the code below it, never with the file, so RDoculous finds an example's leading comment itself. Prism, the parser that Ruby and RDoc run, lists the comments as Ruby reads the source, so a line in a heredoc that starts with `#` is part of a string, and only Prism decides which lines are comments. Ripper would add a second grammar, and masking the lines of strings out of the source for a scan by patterns would leave two readings of what a comment is. RDoculous then matches line patterns against each run of comment lines to tell where it sits: before the code, apart from it, or above a class, a module, or a constant. RDoculous gives the comment the example's path in the version, since RDoc names that file in its warning about a directive.
 
+An `:include:` in that comment reads its file with RDoc's own preprocessor, the one that reads it on every other page, so `Inclusion` looks beside the example and then in the version's root, and `IncludedFiles` stops the build at a file outside the version.
+
 ## Pages RDoc doesn't write
 
 Sites that projects published before RDoculous have pages at two paths RDoc doesn't write, and other sites link to them: the main page at its file's path, such as `README_md.html`, and an `index.html` in each folder of pages. The theme renders both through the same method Aliki renders every page with, so each has the switcher and the sidebar, and no HTML is edited.

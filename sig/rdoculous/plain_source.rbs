@@ -9,11 +9,15 @@ module RDoculous
     # The file's path in the version, such as demos/app_todo/app.js.
     attr_reader path: String
 
-    # The source +text+ of the file at +path+ in the version.
-    def self.new: (text: String, path: String) -> instance
+    # What gives the text of a file that an :include: directive names, which
+    # the source has no use for, since its page shows no comment.
+    attr_reader including: _Including
 
     # The source +text+ of the file at +path+ in the version.
-    def initialize: (text: String, path: String) -> void
+    def self.new: (text: String, path: String, including: _Including) -> instance
+
+    # The source +text+ of the file at +path+ in the version.
+    def initialize: (text: String, path: String, including: _Including) -> void
 
     # An empty string: the page shows no comment before the source.
     def leading_comment: () -> String

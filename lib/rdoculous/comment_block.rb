@@ -2,14 +2,9 @@
 
 module RDoculous
   class CommentBlock < Data.define(:lines, :run, :path)
-    # RDoc::Comment.parse asks this for the text of the file given in a
-    # comment's :include: directive. An example's page shows only what the
-    # example's file holds, so an included file reads as empty.
-    INCLUDED = -> (_file, _indent) { "" }
-
     def leads? = RubyLine::BEFORE_CODE.match?(head.join) || apart? || RubyLine::DEFINITION.match?(after)
 
-    def text = RDoc::Comment.parse(unindented, path, line, :ruby, &INCLUDED).first
+    def text(&including) = RDoc::Comment.parse(unindented, path, line, :ruby, &including).first
 
     private def apart? = RubyLine::UNINDENTED.match?(comment) && RubyLine::BLANK_LINE.match?(after)
 

@@ -75,7 +75,7 @@ class LeadingCommentTest < Minitest::Test
 
   def test_is_empty_without_a_comment = assert_equal "", text("puts 1\n")
 
-  def test_reads_no_file_that_the_comment_includes = assert_equal "The cart.", text("# The cart.\n# :include: /etc/hosts\nputs 1\n")
+  def test_includes_the_text_that_its_caller_gives_for_the_file = assert_equal "The cart.\n  Ships free.", text("# The cart.\n#   :include: notes.txt\nputs 1\n", -> (file, indent) { "#{indent}Ships free." if file == "notes.txt" })
 
   def test_gives_rdoc_the_example_and_the_line_it_warns_about
     warning = assert_raises(Minitest::UnexpectedWarning) { text("#{HEADER}# The cart.\n# :call-seq:\n#   cart.total\n# Totals it.\nputs 1\n") }
@@ -83,5 +83,5 @@ class LeadingCommentTest < Minitest::Test
     assert_equal "examples/cart.rb:9 Multiline directive :call-seq: should end with a blank line.\n", warning.message
   end
 
-  private def text(source) = RDoculous::LeadingComment.new(source, "examples/cart.rb").text
+  private def text(source, including = -> (_file, _indent) { flunk "Included a file" }) = RDoculous::LeadingComment.new(source, "examples/cart.rb", including).text
 end

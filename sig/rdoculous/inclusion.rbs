@@ -1,0 +1,36 @@
+module RDoculous
+  # What turns into the block that gives RDoc the text of a file that an
+  # :include: directive names: an Inclusion, or a lambda that does the same.
+  interface _Including
+    # The block, given the name in the directive and the indent of its line.
+    def to_proc: () -> ^(String name, String indent) -> String
+  end
+
+  # The files that an :include: directive in a comment of a file can name, as
+  # RDoc reads them: beside the file, then in the folders of RDoc's options,
+  # the root of the version's files last. Reading a file outside the
+  # version's files stops the build.
+  class Inclusion < Data
+    # RDoc's reader of the directives in the file.
+    attr_reader preprocess: RDoc::Markup::PreProcess
+
+    # The encoding that an included file's text is read as.
+    attr_reader encoding: Encoding
+
+    # The inclusion that reads files as +preprocess+ does, as +encoding+.
+    def self.new: (preprocess: RDoc::Markup::PreProcess, encoding: Encoding) -> instance
+
+    # The inclusion that reads files as +preprocess+ does, as +encoding+.
+    def initialize: (preprocess: RDoc::Markup::PreProcess, encoding: Encoding) -> void
+
+    # The inclusion for the directives in +file+, as +options+ say, whose
+    # text is read as +encoding+.
+    def self.of: (RDoc::TopLevel file, RDoc::Options options, Encoding encoding) -> instance
+
+    # A block that is given the name in a directive and the indent of its
+    # line, and returns the text of the file, the whole of it with the indent
+    # before each line, or an empty string after a warning when RDoc finds no
+    # such file.
+    def to_proc: () -> ^(String name, String indent) -> String
+  end
+end

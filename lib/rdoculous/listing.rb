@@ -7,7 +7,7 @@ module RDoculous
     def initialize(top_level, content, options, stats, reference: nil)
       super(top_level, content, options, stats)
       @reference = reference
-      @page = ListingPage.of(top_level, content, top_level.relative_name)
+      @page = ListingPage.of(top_level, content, Inclusion.of(top_level, options, content.encoding))
     end
 
     def scan

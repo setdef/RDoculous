@@ -4,7 +4,7 @@ module RDoculous
   class ListingPage < Data.define(:file, :source)
     SOURCE = "Source"
 
-    def self.of(file, text, path) = new(file:, source: (FileTypes::RUBY.include?(path) ? RubySource : PlainSource).new(text:, path:))
+    def self.of(file, text, including) = file.relative_name.then { |path| new(file:, source: (FileTypes::RUBY.include?(path) ? RubySource : PlainSource).new(text:, path:, including:)) }
 
     def comment = description.tap { it.document = document(it) }
 
