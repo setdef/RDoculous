@@ -17,11 +17,6 @@ module RDoculous
     # trunk at the checkout's head, and the releases at their tags.
     def self.of: (checkout: GitCheckout, sources: Sources, root: _Root) -> Versions
 
-    # The releases among the tags of +checkout+ that the site has docs for,
-    # whose docs are built from the files that +sources+ select, where the
-    # latest folder of the site is +latest_folder+.
-    def self.releases: (GitCheckout checkout, Sources sources, SiteFolder latest_folder) -> Releases[Release]
-
     # The versions +trunk+ and +releases+, with the latest version's docs
     # also in +latest_folder+.
     def self.new: (trunk: Trunk, releases: Releases[Release], latest_folder: SiteFolder) -> instance

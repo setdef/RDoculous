@@ -13,8 +13,8 @@ module RDoculous
     # The folder of the site that holds the release's docs.
     attr_reader folder: SiteFolder
 
-    # The release that +tag+ names, with the files of +revision+, the commit
-    # that +tag+ names, whose docs are built from the files that +sources+
+    # The release of +tag+, with the files of +revision+, the commit that
+    # +tag+ points to, whose docs are built from the files that +sources+
     # select, in +folder+ of the site, or in the folder of its minor version,
     # such as v1.2.
     def initialize: (revision: _Revision, tag: Tag, ?sources: Sources, ?folder: SiteFolder) -> void

@@ -8,6 +8,10 @@ module RDoculous
     # The contents of each of +paths+ that is one of the version's files, by
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    # Where the version's files are, in words for a message, such as the
+    # commit that HEAD points to.
+    def place: () -> String
   end
 
   # The plain files that a revision of the repository holds, read from git,
@@ -20,6 +24,9 @@ module RDoculous
 
     # The revision that +name+ names, such as HEAD or refs/tags/v1.2.3.
     def initialize: (git: Git, name: String) -> void
+
+    # The commit that the revision's name points to, in words for a message.
+    def place: () -> String
 
     # The path of each plain file of the revision.
     def listed: () -> Array[String]

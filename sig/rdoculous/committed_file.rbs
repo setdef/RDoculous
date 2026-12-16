@@ -27,8 +27,8 @@ module RDoculous
     # The file that +setting+ gives, among the files of +head+.
     def initialize: (setting: Setting, head: _Revision) -> void
 
-    # The fault at the setting's line when the commit that HEAD points to has
-    # no plain file at the path as written, or nil.
+    # The fault at the setting's line when +head+ has no file at the path as
+    # written, or nil.
     def fault: () -> Fault?
 
     private
