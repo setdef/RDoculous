@@ -170,7 +170,7 @@ class SettingsFileTest < Minitest::Test
 
   private def settings(text = nil)
     write(@root, text) if text
-    RDoculous::SettingsFile.new(@root).settings
+    RDoculous::SettingsFile.in(RDoculous::GitCheckout.new(root: @root)).settings
   end
 
   private def failure(text) = assert_raises(RDoculous::Error) { settings(text) }.message

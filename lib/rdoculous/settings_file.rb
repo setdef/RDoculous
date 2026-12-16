@@ -4,13 +4,18 @@ module RDoculous
   class SettingsFile
     PATH = ".config/rdoculous/config.kdl"
 
-    def initialize(root, head: GitCheckout.new(root:).head, schema: Schema::SETTINGS)
-      @file = File.join(root, PATH)
+    def self.in(checkout) = new(File.join(checkout.root, PATH), head: checkout.head)
+
+    def initialize(file, head:, name: PATH, schema: Schema::SETTINGS)
+      @file = file
       @head = head
+      @name = name
       @schema = schema
     end
 
-    def settings = File.file?(@file) ? read(File.read(@file)) : Settings::DEFAULT
+    def settings = File.file?(@file) ? read(File.read(@file)) : absent
+
+    private def absent = Settings::DEFAULT
 
     private def read(text)
       document = parse(text)
@@ -24,13 +29,13 @@ module RDoculous
     private def parse(text)
       Ferro::Kdl::KdlDocument.parse(text)
     rescue Ferro::Kdl::KdlError => error
-      stop(diagnosed(error), error.input, "#{PATH} isn't KDL")
+      stop(diagnosed(error), error.input, "#{@name} isn't KDL")
     rescue EncodingError
-      stop([], text, "#{PATH} isn't UTF-8 text")
+      stop([], text, "#{@name} isn't UTF-8 text")
     end
 
     private def diagnosed(error) = error.diagnostics.map { Fault.of(it) }
 
-    private def stop(faults, text, *summary) = raise(Error, [*summary, *faults.map { it.report(PATH, text) }].join("\n"))
+    private def stop(faults, text, *summary) = raise(Error, [*summary, *faults.map { it.report(@name, text) }].join("\n"))
   end
 end

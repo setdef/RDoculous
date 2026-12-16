@@ -1,19 +1,23 @@
 module RDoculous
-  # The settings file of a project, .config/rdoculous/config.kdl in its
-  # repository, as the checkout holds it.
+  # A file of a project's settings, by default .config/rdoculous/config.kdl
+  # in its repository, as the checkout holds it.
   class SettingsFile
     @file: String
     @head: _Revision
+    @name: String
     @schema: Schema
 
     # The path of the settings file in a project's repository.
     PATH: String
 
-    # The settings file of the project whose repository's root is +root+,
-    # checked against +schema+, and against +head+, the files of the
-    # project's trunk, by default the commit that HEAD points to, for the
-    # files its settings give.
-    def initialize: (String root, ?head: _Revision, ?schema: Schema) -> void
+    # The settings file in the repository of +checkout+, checked against the
+    # files of the project's trunk for the files its settings give.
+    def self.in: (_Checkout checkout) -> SettingsFile
+
+    # The settings file at +file+, a full path, checked against +schema+,
+    # and against +head+, the files of the project's trunk, for the files its
+    # settings give. Each fault it reports gives +name+ as the file's path.
+    def initialize: (String file, head: _Revision, ?name: String, ?schema: Schema) -> void
 
     # The settings the file gives, or Settings::DEFAULT when the project has
     # no settings file. Raises Error, with the path and the line of each
@@ -21,6 +25,9 @@ module RDoculous
     def settings: () -> Settings
 
     private
+
+    # The settings of a project without a settings file.
+    def absent: () -> Settings
 
     # The settings that +text+, the file's text, gives. Raises Error when the
     # text doesn't match the schema.
