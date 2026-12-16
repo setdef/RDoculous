@@ -26,6 +26,7 @@ fi
 
 case "${platform}" in
   aarch64-linux) sha256=0faea143367bc3ddb00ebb6dd375632ff6fd07dfd6fab00231e3fecbecacb665 ;;
+  aarch64-mingw-ucrt) sha256=077200a23d4e99a962fb1700d6edcb60f0442dd1bf6ef9c25df7bdafafb4ce85 ;;
   arm64-darwin) sha256=c6d706d4c875d520f235f364b7f7966d355ad672c88c4830cfa3648413528064 ;;
   x64-mingw-ucrt) sha256=c07d5a01d148a152fcf8e7ec07074a8e1572b72f60d0bf55ecc302c46ee52c93 ;;
   x86_64-linux) sha256=5e2166c987dc33bd0d924889c92e60b3695b318e10be7a1cf2044aa2151ed77f ;;

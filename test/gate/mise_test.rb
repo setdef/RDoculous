@@ -3,9 +3,9 @@
 require_relative "../test_helper"
 
 # bin/setup compiles the gems written in Rust, whose build loads libclang, and a
-# stock Linux or Windows computer has none, so mise.toml installs one there. A
-# stock Windows computer has no C compiler or make either, for the gems written
-# in C, so mise.toml installs MSYS2's there.
+# stock Linux or Windows computer has none, so mise.toml installs one there: on
+# ARM64 Windows, MSYS2's. A stock Windows computer has no C compiler or make
+# either, for the gems written in C, so mise.toml installs MSYS2's there.
 class MiseTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
   MISE = File.read(File.join(ROOT, "mise.toml"))
@@ -14,25 +14,32 @@ class MiseTest < Minitest::Test
 
   def test_mise_pins_no_tool_that_a_backend_installs_with_uv_or_pipx = refute_match(/^"(pypi|pipx):/, MISE)
 
-  def test_mise_installs_libclang_on_linux_and_windows = assert_match(/^\[tools\."http:libclang"\]\nversion = "[\d.]+"\nos = \["linux", "windows"\]$/, MISE)
+  def test_mise_installs_libclang_s_wheel_on_linux_and_x64_windows = assert_match(%r{^\[tools\."http:libclang"\]\nversion = "[\d.]+"\nos = \["linux", "windows/x64"\]$}, MISE)
 
   def test_each_platform_of_libclang_has_a_checked_wheel = %w[linux-x64 linux-arm64 windows-x64].each do |platform|
     assert_match(/^platforms\.#{platform} = #{WHEEL}$/, MISE)
   end
 
-  def test_mise_installs_clang_s_headers_on_windows_only = assert_match(/^\[tools\."http:ziglang"\]\nversion = "[\d.]+"\nos = \["windows"\]\nplatforms\.windows-x64 = #{WHEEL}$/, MISE)
+  def test_mise_installs_clang_s_headers_on_x64_windows_only = assert_match(%r{^\[tools\."http:ziglang"\]\nversion = "[\d.]+"\nos = \["windows/x64"\]\nplatforms\.windows-x64 = #{WHEEL}$}, MISE)
 
   def test_mise_installs_msys2_s_compiler_on_windows_only
-    archive = %r{\{ url = "https://github\.com/ruby/setup-msys2-gcc/releases/download/v[\d.]+/msys2-ucrt64\.7z", #{SHA256} \}}
+    ucrt64, clangarm64 = %w[ucrt64 clangarm64].map { %r{\{ url = "https://github\.com/ruby/setup-msys2-gcc/releases/download/v[\d.]+/msys2-#{it}\.7z", #{SHA256} \}} }
 
-    assert_match(/^\[tools\."http:msys2"\]\nversion = "[\d.]+"\nos = \["windows"\]\nplatforms\.windows-x64 = #{archive}$/, MISE)
+    assert_match(/^\[tools\."http:msys2"\]\nversion = "[\d.]+"\nos = \["windows"\]\nplatforms\.windows-x64 = #{ucrt64}\nplatforms\.windows-arm64 = #{clangarm64}$/, MISE)
   end
 
-  def test_windows_compiles_with_the_gnu_toolchain_of_the_same_rust
+  def test_arm64_windows_reads_ruby_s_headers_with_msys2_s_libclang = assert_includes MISE, '{% elif tools["http:msys2"] is defined %}{{ tools["http:msys2"].path }}/clangarm64/bin{% endif %}'
+
+  def test_each_windows_platform_has_a_checked_ruby = { "x64" => "x86_64", "arm64" => "arm64" }.each do |platform, outfit|
+    assert_match(%r{^platforms\.windows-#{platform} = \{ url = "https://github\.com/outfit-rb/builds/releases/download/v[\d.]+/ruby-[^"]+\.#{outfit}_windows\.tar\.gz", #{SHA256} \}$}, MISE)
+  end
+
+  def test_windows_compiles_with_a_mingw_toolchain_of_the_same_rust
     rust = MISE[/^rust = \[\n.*?^\]$/m]
     version = rust[/\{ version = "([\d.]+)", os = \["unix"\] \}/, 1]
 
-    assert_includes rust, %({ version = "#{version}-x86_64-pc-windows-gnu", os = ["windows"] })
+    assert_includes rust, %({ version = "#{version}-x86_64-pc-windows-gnu", os = ["windows/x64"] })
+    assert_includes rust, %({ version = "#{version}-aarch64-pc-windows-gnullvm", os = ["windows/arm64"] })
   end
 
   def test_clang_reads_ruby_s_headers_on_windows_as_mingw_s = assert_includes MISE, '{% if tools["http:ziglang"] is defined %}--target=x86_64-pc-windows-gnu '
@@ -44,10 +51,10 @@ class MiseTest < Minitest::Test
     assert_includes MISE, 'tools["http:msys2"] is defined %}msys2{% else %}none{% endif %}.env'
   end
 
-  def test_clang_sys_is_pointed_at_the_wheel_only_where_it_is_installed
+  def test_clang_sys_is_pointed_at_a_libclang_only_where_one_is_installed
     env = File.read(File.join(ROOT, ".config/mise/libclang.env"))
 
     assert_match(/^LIBCLANG_PATH=\$\{RDOCULOUS_LIBCLANG\}$/, env)
-    assert_includes MISE, 'tools["http:libclang"] is defined %}libclang{% else %}none{% endif %}.env'
+    assert_includes MISE, 'tools["http:libclang"] is defined or tools["http:msys2"] is defined %}libclang{% else %}none{% endif %}.env'
   end
 end
