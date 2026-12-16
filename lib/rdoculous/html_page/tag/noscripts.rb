@@ -14,7 +14,8 @@ module RDoculous
 
         def selector = SELECTOR
 
-        def handle_element(_element) = @texts << String.new(encoding: Encoding::UTF_8)
+        # pym permit next-line StringLiteral: the empty string starts the text that chunks are added to, and text before them without a "<" starts no tag, so it changes no tag read from it
+        def handle_element(_element) = @texts << +""
 
         def handle_text_chunk(chunk) = @texts.last << chunk.to_s
       end
