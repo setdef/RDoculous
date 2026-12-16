@@ -29,18 +29,16 @@ module RDoculous
 
     def front_pages(look) = @settings.root.front_pages { Index.of(look, version_index) }
 
-    def versions = [trunk, *releases]
+    def versions = all_versions.to_a
 
-    def latest = releases.first || trunk
+    def latest = all_versions.latest
 
-    def latest_folder = @settings.root.latest_folder
+    def latest_folder = all_versions.latest_folder
 
-    private def committed(path) = path ? trunk.read([path]) : {}
+    private def committed(path) = path ? all_versions.trunk.read([path]) : {}
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections)
 
-    private def trunk = @trunk ||= Trunk.new(git: @git, sources:, folder: @settings.root.trunk_folder)
-
-    private def releases = @releases ||= Releases.new(Release::Tag.all(@git)).to_h.map { |tag, folder| Release.new(git: @git, tag:, sources:, folder:) }
+    private def all_versions = @all_versions ||= Versions.of(git: @git, sources:, root: @settings.root)
   end
 end

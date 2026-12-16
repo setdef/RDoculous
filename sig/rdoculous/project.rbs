@@ -33,8 +33,7 @@ module RDoculous
   # A Ruby project in a git repository, whose docs the site holds.
   class Project
     @git: Git
-    @releases: Array[Release]?
-    @trunk: Trunk?
+    @all_versions: Versions?
     @settings: Settings
 
     # The project whose repository holds +folder+, with the settings of its
@@ -79,15 +78,15 @@ module RDoculous
     # in an array, or none when the root setting is trunk.
     def front_pages: (Theme::Look look) -> Array[Index]
 
-    # Trunk, then each release, newest first.
+    # Trunk, then each release, newest first (Versions#to_a).
     def versions: () -> Array[_Version]
 
-    # The latest version, which is one of #versions: the release with the
-    # highest version number, or trunk when the project has no release.
+    # The latest version, which is one of #versions (Versions#latest).
     def latest: () -> (Release | Trunk)
 
     # The folder of the site that holds the docs of the latest version,
-    # besides the version's own folder, as the root setting gives it.
+    # besides the version's own folder, as the root setting gives it
+    # (Versions#latest_folder).
     def latest_folder: () -> SiteFolder
 
     private
@@ -100,11 +99,8 @@ module RDoculous
     # the project's settings say.
     def sources: () -> Sources
 
-    # Trunk, made once.
-    def trunk: () -> Trunk
-
-    # Each release that the site has docs for, newest first, read from git
+    # The project's versions, as its settings place them, read from git
     # once.
-    def releases: () -> Array[Release]
+    def all_versions: () -> Versions
   end
 end
