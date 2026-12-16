@@ -29,8 +29,8 @@ module RDoculous
     # # marks, the directives, and the lines between <tt>#--</tt> and
     # <tt>#++</tt>, and with the text that the block gives, called with the
     # file's name and the directive's indent, where an :include: directive
-    # was. A warning that RDoc prints about a directive gives the example's path and
-    # the directive's line.
+    # was. A warning that RDoc prints about a directive gives the example's
+    # path and the directive's line.
     def text: () { (String file, String indent) -> String } -> String
 
     private

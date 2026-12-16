@@ -1,15 +1,15 @@
 module RDoculous
-  # What turns into the block that gives RDoc the text of a file that an
-  # :include: directive names: an Inclusion, or a lambda that does the same.
+  # What turns into the block that gives RDoc the text of the file given in
+  # an :include: directive: an Inclusion, or a lambda that does the same.
   interface _Including
     # The block, given the name in the directive and the indent of its line.
     def to_proc: () -> ^(String name, String indent) -> String
   end
 
-  # The files that an :include: directive in a comment of a file can name, as
-  # RDoc reads them: beside the file, then in the folders of RDoc's options,
-  # the root of the version's files last. Reading a file outside the
-  # version's files stops the build.
+  # The reader of the file given in an :include: directive in a comment of a
+  # file, which looks for it as RDoc does: beside the file, then in the
+  # folders of RDoc's options, the root of the version's files last. It
+  # raises Error for a file outside the version's files.
   class Inclusion < Data
     # RDoc's reader of the directives in the file.
     attr_reader preprocess: RDoc::Markup::PreProcess

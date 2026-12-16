@@ -9,8 +9,8 @@ module RDoculous
     # RDoc's warnings about the comment name.
     attr_reader path: String
 
-    # What gives the text of the file that an :include: directive in the
-    # leading comment names.
+    # What gives the text of the file given in an :include: directive in the
+    # leading comment.
     attr_reader including: _Including
 
     # The source +text+ of the Ruby file at +path+ in the version, whose

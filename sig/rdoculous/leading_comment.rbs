@@ -9,7 +9,7 @@ module RDoculous
 
     # The leading comment of +source+, the Ruby of the example at +path+,
     # relative to the root of the version's files. +including+ gives the text
-    # of a file that the comment's :include: directive names.
+    # of the file given in an :include: directive in the comment.
     def initialize: (String source, String path, _Including including) -> void
 
     # The comment's text, in RDoc's markup; empty when the example has no

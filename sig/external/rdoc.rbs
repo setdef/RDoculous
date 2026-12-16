@@ -38,8 +38,8 @@ module RDoc
     # settings.
     def self.load_options: () -> Options
 
-    # The folders in which an :include: directive's file is looked for after
-    # the directive's own folder.
+    # The folders that RDoc looks in for the file given in an :include:
+    # directive, after the folder of the file that holds the directive.
     def rdoc_include: () -> Array[String]
 
     # What RDoc makes a run's generator with: anything that, as a generator's
@@ -390,9 +390,9 @@ module RDoc
       # +include_path+.
       def initialize: (String input_file_name, Array[String] include_path) -> void
 
-      # The text of the file that an :include: directive names, with +indent+
-      # before each line, read as +encoding+, or an empty string, after a
-      # warning, when no file is found.
+      # The text of the file given as +name+ in an :include: directive, with
+      # +indent+ before each line, read as +encoding+, or an empty string,
+      # after a warning, when no file is found.
       def include_file: (String name, String indent, ::Encoding encoding) -> String
     end
 

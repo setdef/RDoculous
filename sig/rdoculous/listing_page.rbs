@@ -21,10 +21,10 @@ module RDoculous
     # The heading of the source.
     SOURCE: String
 
-    # The page of +file+, whose source is +text+:
-    # a RubySource for a Ruby file, and a PlainSource for a file of any other
-    # type. +including+ reads the files that a Ruby file's leading comment
-    # includes.
+    # The page of +file+, whose source is +text+: a RubySource for a Ruby
+    # file, and a PlainSource for a file of any other type. +including+ reads
+    # the files given in :include: directives in a Ruby file's leading
+    # comment.
     def self.of: (RDoc::TopLevel file, String text, Inclusion including) -> instance
 
     # The file, as RDoc parsed it.

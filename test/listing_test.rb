@@ -110,8 +110,8 @@ class ListingTest < Minitest::Test
     block_given? ? yield(made) : made
   end
 
-  # An include reads its file when the parser scans, so the scan comes before
-  # the run's folder goes.
+  # RDoc reads an included file when the parser scans, so the scan comes
+  # before the run's folder goes.
   private def file(source = SOURCE, **) = parser(source, **, &:scan)
 
   private def document(source = SOURCE, **) = file(source, **).then { it.parse(it.comment) }
