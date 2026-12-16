@@ -25,9 +25,8 @@ module RDoculous
 
     @revision: Revision
 
-    # The newest patch release of each minor version among the tags of the
-    # repository, newest first, whose docs are built from the files that
-    # +sources+ select.
+    # Each release among the tags of the repository, newest first, whose docs
+    # are built from the files that +sources+ select.
     def self.all: (Git git, ?sources: Sources) -> Array[Release]
 
     # The tags that name releases, newest first, as git sorts versions.

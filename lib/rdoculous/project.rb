@@ -29,9 +29,9 @@ module RDoculous
 
     def front_pages(look) = @settings.root.front_pages { Index.of(look, version_index) }
 
-    def versions = [trunk, *releases]
+    def versions = [trunk, *releases.to_a]
 
-    def latest = releases.first || trunk
+    def latest = releases.latest || trunk
 
     def latest_folder = @settings.root.latest_folder
 
@@ -41,6 +41,6 @@ module RDoculous
 
     private def trunk = @trunk ||= Trunk.new(git: @git, sources:, folder: @settings.root.trunk_folder)
 
-    private def releases = @releases ||= Release.all(@git, sources:)
+    private def releases = @releases ||= Releases.new(Release.all(@git, sources:))
   end
 end

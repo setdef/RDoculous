@@ -11,7 +11,7 @@ module RDoculous
     BUILD = /[\da-zA-Z-]+/
     SEMVER = /\A#{NUMBER}\.#{NUMBER}\.#{NUMBER}(?:-#{PRERELEASE}(?:\.#{PRERELEASE})*)?(?:\+#{BUILD}(?:\.#{BUILD})*)?\z/
 
-    def self.all(git, sources: Sources::DEFAULT) = tags(git).map { new(git:, tag: it, sources:) }.uniq(&:folder)
+    def self.all(git, sources: Sources::DEFAULT) = tags(git).map { new(git:, tag: it, sources:) }
 
     def self.tags(git) = git.run("tag", "--list", "--sort=-version:refname").split("\n").grep(TAG)
 

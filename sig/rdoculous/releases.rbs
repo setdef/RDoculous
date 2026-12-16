@@ -1,0 +1,18 @@
+module RDoculous
+  # The releases of a project that its site has docs for, chosen from all of
+  # them.
+  class Releases
+    @releases: Array[Release]
+
+    # The releases among +releases+, which are newest first, that the site
+    # has docs for.
+    def initialize: (Array[Release] releases) -> void
+
+    # The newest release of each minor version, newest first.
+    def to_a: () -> Array[Release]
+
+    # The release with the highest version number, or nil when there is
+    # none.
+    def latest: () -> Release?
+  end
+end

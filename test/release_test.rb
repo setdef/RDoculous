@@ -6,7 +6,7 @@ require_relative "support/counting_git"
 require_relative "support/shop"
 
 class ReleaseTest < Minitest::Test
-  def test_takes_the_newest_patch_of_each_minor_version_newest_first = assert_equal %w[v10.1.0 v1.10.0 v1.9.10 v0.1.0], labels(%w[v0.1.0 v1.9.2 v1.10.0 v10.1.0 v1.9.10 v1.9.3])
+  def test_takes_every_release_newest_first = assert_equal %w[v10.1.0 v1.10.0 v1.9.10 v1.9.3 v1.9.2 v0.1.0], labels(%w[v0.1.0 v1.9.2 v1.10.0 v10.1.0 v1.9.10 v1.9.3])
 
   def test_leaves_out_tags_that_name_no_release = assert_equal %w[v2.0.0], labels(%w[v2.0.0 v2.1.0-rc.1 v2.2 2.3.0 nightly v2.4.0.pre v2.5.0.1 release-v2.6.0])
 
