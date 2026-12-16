@@ -50,4 +50,9 @@ Gem::Specification.new do |spec|
   # requires keeps the order in which they load. html-pipeline depends on
   # it too, so the app gains no gem.
   spec.add_dependency "zeitwerk", "~> 2.8"
+  # Finds the folder where RDoculous keeps its record of the sites it built,
+  # by each platform's convention for a command-line program. Before 1.0.0 a
+  # minor release can break its API, so the requirement stops before the
+  # next minor release.
+  spec.add_dependency "etcetera", "~> 0.12.0"
 end

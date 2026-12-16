@@ -10,6 +10,13 @@ gem "rdoc", "8.1.0"
 
 gem "rake", "~> 13.0"
 
+# etcetera depends on fiddle, and loads it only on Windows. Fledge's runtime
+# carries fiddle 1.1.8 with libffi compiled into its extension, and fledge
+# build ships the runtime's copy of a gem the lockfile locks at the same
+# version. Any other version compiles against the system's libffi, which
+# fledge build refuses to ship, so this pin follows the runtime's fiddle.
+gem "fiddle", "1.1.8"
+
 # The precompiled gems of commonmarker and selma declare Ruby older than 4.1,
 # so Bundler compiles their Rust extensions from source on every platform.
 gem "commonmarker", force_ruby_platform: true
