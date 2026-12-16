@@ -27,7 +27,7 @@ Every read of a version's files, the pages' and the linked files', takes its pat
 
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what a version's `.gitattributes` marks `export-ignore`, as a project may mark `doc/`.
 
-The folder doesn't keep RDoc's `:include:` directive in, since RDoc follows a path such as `../../.ssh/id_ed25519` out of it. So `IncludedFiles` stops the build when the file RDoc found is outside the folder. It checks the file RDoc found, not the directive's path, so it repeats none of RDoc's search.
+The folder doesn't keep RDoc's `:include:` directive in, since RDoc follows a path such as `../../.ssh/id_ed25519` out of it. So `IncludedFiles` stops the build when the file RDoc found is outside the folder. It checks the file RDoc found, not the directive's path, so it repeats none of RDoc's search. RDoc warns with the path of the page it reads in the temporary folder, such as when it can't find a file, so `IncludedFiles` gives each such warning the page's path in the version, which a maintainer can find in the project.
 
 ## A project that git can't read
 
@@ -189,7 +189,7 @@ A project's examples are pages of their version like any other, each at its path
 
 RDoc keeps a comment only with the code below it, never with the file, so RDoculous finds an example's leading comment itself. Prism, the parser that Ruby and RDoc run, lists the comments as Ruby reads the source, so a line in a heredoc that starts with `#` is part of a string, and only Prism decides which lines are comments. Ripper would add a second grammar, and masking the lines of strings out of the source for a scan by patterns would leave two readings of what a comment is. RDoculous then matches line patterns against each run of comment lines to tell where it sits: before the code, apart from it, or above a class, a module, or a constant. RDoculous gives the comment the example's path in the version, since RDoc names that file in its warning about a directive.
 
-RDoculous reads the file given in an `:include:` in that comment with RDoc's preprocessor, as RDoc's parsers read it on every other page, so it finds the file beside the example and then in the version's root, and `IncludedFiles` stops the build at a file outside the version. RDoc's warning for a file it can't find names the example by its path in the temporary folder, so `IncludedFiles` gives that warning the example's path in the version, which a maintainer can find in the project.
+RDoculous reads the file given in an `:include:` in that comment with RDoc's preprocessor, as RDoc's parsers read it on every other page, so it finds the file beside the example and then in the version's root, and `IncludedFiles` stops the build at a file outside the version.
 
 ## Pages RDoc doesn't write
 
