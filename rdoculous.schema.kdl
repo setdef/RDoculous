@@ -7,10 +7,9 @@
 document {
     info {
         title "RDoculous settings" lang=en
-        description "A project's settings for RDoculous, in .config/rdoculous/config.kdl" lang=en
         link "https://github.com/setdef/RDoculous" rel=documentation
     }
-    node name description="The project's name, which every page's title holds. Without it, the name is the name of the repository's folder." {
+    node name {
         max 1
         value {
             min 1
@@ -18,7 +17,7 @@ document {
             type string
         }
     }
-    node check-links description="Whether a build fails when a link in the project's pages or comments, to a page of the site or to a heading on one, leads nowhere. RDoculous doesn't check the links of its sidebar, version switcher, and folder indexes. Without it, RDoculous checks links." {
+    node check-links {
         max 1
         value {
             min 1
@@ -26,7 +25,7 @@ document {
             type boolean
         }
     }
-    node main-page description="The path of a file of the project, from the project's root, such as profile/README.md, that is each version's main page and so its index.html, and which also has its page at its own path. A version without a file that git lists at that path takes the README at its root, as it does without this setting." {
+    node main-page {
         max 1
         value {
             min 1
@@ -34,34 +33,34 @@ document {
             type string
         }
     }
-    node exclude description="Patterns of paths, such as AGENTS.md or docs/drafts/**, of files that RDoculous leaves out of the site: it doesn't build a page of a file that a pattern covers, or copy such a file into the site, even when a page links to it or shows it. Nor does it read the classes and modules of a Ruby file or signature that a pattern covers into the reference, so with sig/examples/**, a class that only a signature in sig/examples/ declares has no page. A pattern is a path from the repository's root, matched as Ruby's File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so * never crosses a /, and {a,b} matches a or b. It covers a file when it matches the file's path or the path of a folder the file is in, so docs/drafts and docs/drafts/** both cover every file below docs/drafts/. The setting can be given more than once, and RDoculous leaves out a file that any of its patterns covers. Without it, the site holds every file RDoculous reads." {
+    node exclude {
         value {
             min 1
             type string
         }
     }
-    node hide description="Patterns of paths, as exclude takes, of pages that RDoculous leaves out of the sidebar's sections. RDoculous still builds each such page, so a link to it still works, and so does its URL. The setting can be given more than once, and RDoculous leaves out a page that any of its patterns covers. Without it, the sidebar lists every page." {
+    node hide {
         value {
             min 1
             type string
         }
     }
-    node call description="The anchor text of a link in the docs' sidebar, set by two strings. When the first is a path pattern, as exclude takes, such as call \"docs/reference\" \"Detailed Info\", a folder or page whose own path it matches has the second as its anchor text, as written, and the first such call in the file wins. When the first is a regular expression, written as a raw string after (regex), such as call (regex)#\"^verif(y|ies)_\"# \"\", RDoculous replaces each match of it, in the anchor text it would give a folder or page, with the second, in which \\1 stands for the first capture; it does this before it humanizes a folder's name or a source file's name without its extension, and to the text of a page's first heading, without its formatting, or, in a section with mode=\"files\", to a folder's or page's name, which it then doesn't humanize. Every such call applies, in the order of the file, until a path call matches. A call at the top of the file applies to every section and to the Pages section; a call inside a section applies within that section only, and a call inside a group within that group only. RDoculous reads a path pattern at the top of the file as a path from the repository's root, and one inside a section or a group as a path from the section's folder, the whole folder names in the section's pattern before its first wildcard, as it reads a group's pattern: in a section of examples/**, call \"app_all_events\" \"All Events App\" matches examples/app_all_events. In a section without path, the pattern is a path from the repository's root. Without it, each folder's anchor text is its name humanized, each page's is its first heading, and the page of a source file whose type is in with-files has the file's name without its extension, humanized, or, in a section with mode=\"files\", each one's name as written." {
+    node call {
         value {
             min 2
             max 2
             type string
         }
     }
-    node section description="A section of the docs' sidebar, such as section \"For Contributors\" path=\"docs/contributors/**\", which lists the pages its path pattern covers, by folder. RDoculous shows the sections in the order the file lists them, in the Pages section's place, and lists each page in the first section whose pattern covers it. It titles a section that has no title from its pattern: the last name in the pattern before its first wildcard, humanized, with the first letter of each word capitalized, so docs/contributors/** gives Contributors. It leaves out of a section the whole folder names in its pattern before the first wildcard, so a section of docs/{how-to,reference}/** shows how-to and reference as folders inside it, not docs, and one of docs/contributors/** shows the pages in docs/contributors/ right inside it. A section without path lists every page that no other section lists. When every section has a path, RDoculous lists the pages that no section lists in a Pages section after them, so every page stays in the sidebar. RDoculous lists the pages that a section's group settings cover in a folder for each group, before the section's other pages. Without the setting, the sidebar lists every page in one Pages section." {
-        prop path description="A pattern of paths, as exclude takes, of the pages the section lists, such as docs/contributors/**. RDoculous builds a page of each Markdown or RDoc file that the pattern covers, wherever the file is, so with proofs/**, proofs/induction/lemma-1.md has a page." {
+    node section {
+        prop path {
             type string
         }
-        prop mode description="How the section lists its pages: pages, by default, as a website does, with each folder by its name humanized, each page by its first heading, and the page of a source file whose type is in with-files by the file's name without its extension, humanized, such as Cart Test for test/cart_test.rb; or files, as an editor shows a project, with each folder and page by its name as written, such as app_all_events, README.md, or app.rb, the page of a source file whose type is in with-files. Its groups are folders by their titles in either mode, and RDoculous applies calls in either mode, though in files mode it doesn't humanize a name that a regular expression rewrites. Every page stays at its path. On a page that a section in files mode lists, RDoculous opens that section of the sidebar and closes every other section that links to other pages, the list of classes and modules included; on every other page, every section is open." {
+        prop mode {
             type string
             enum pages files
         }
-        prop with-files description="The types of source files, by their extensions without the dot, separated by commas, such as rb,js, whose files in the section RDoculous gives pages and lists in the section, by folder, beside its Markdown and RDoc pages. Each such page has the file's name as its title and shows the file's source, and a Ruby file's page shows its leading comment, the first comment before its code or above a class, a module, or a constant, before the source. A section without mode=\"files\" lists such a page by the file's name without its extension, humanized as a folder's name is, such as Cart Test for test/cart_test.rb, whatever classes the file defines. RDoculous gives a page to each file of those types that the section lists, as it lists pages: a file its pattern covers and no earlier section's does, or, for a section without path, a file that no section with a path covers. A Ruby file in lib/ and a signature in sig/ get such a page too, beside their classes' pages in the reference, and a Markdown or RDoc file stays a page, whatever the setting says. Without it, RDoculous doesn't build a page of the section's source files." {
+        prop with-files {
             type string
         }
         value {
@@ -70,15 +69,15 @@ document {
             type string
         }
         children {
-        node call description="The anchor text of a link in the docs' sidebar, set by two strings. When the first is a path pattern, as exclude takes, such as call \"docs/reference\" \"Detailed Info\", a folder or page whose own path it matches has the second as its anchor text, as written, and the first such call in the file wins. When the first is a regular expression, written as a raw string after (regex), such as call (regex)#\"^verif(y|ies)_\"# \"\", RDoculous replaces each match of it, in the anchor text it would give a folder or page, with the second, in which \\1 stands for the first capture; it does this before it humanizes a folder's name or a source file's name without its extension, and to the text of a page's first heading, without its formatting, or, in a section with mode=\"files\", to a folder's or page's name, which it then doesn't humanize. Every such call applies, in the order of the file, until a path call matches. A call at the top of the file applies to every section and to the Pages section; a call inside a section applies within that section only, and a call inside a group within that group only. RDoculous reads a path pattern at the top of the file as a path from the repository's root, and one inside a section or a group as a path from the section's folder, the whole folder names in the section's pattern before its first wildcard, as it reads a group's pattern: in a section of examples/**, call \"app_all_events\" \"All Events App\" matches examples/app_all_events. In a section without path, the pattern is a path from the repository's root. Without it, each folder's anchor text is its name humanized, each page's is its first heading, and the page of a source file whose type is in with-files has the file's name without its extension, humanized, or, in a section with mode=\"files\", each one's name as written." {
+        node call {
             value {
                 min 2
                 max 2
                 type string
             }
         }
-        node group description="A folder in a section of the docs' sidebar that lists the section's pages that its path pattern covers, by folder, such as group \"Applications\" path=\"app_*\" in a section of demos/**. RDoculous shows a section's groups in the order the file lists them, before the section's other pages and folders, and lists each page in the first group whose pattern covers it; the pages that no group lists stay in the section, outside the groups. It titles a group that has no title from its pattern, as it titles a section, so widgets/** gives Widgets, and leaves out of a group the whole folder names in its pattern before the first wildcard, as it does for a section. A group's title isn't a link, since a group has no index page." {
-            prop path description="A pattern of paths, as exclude takes, of the section's pages that the group lists, except that it is a path from the section's folder, the whole folder names in the section's pattern before its first wildcard, not from the repository's root: in a section of demos/**, app_* covers demos/app_todo/README.md, and in a section of docs/{how-to,reference}/**, */pay* covers docs/how-to/pay-with-a-card.md and docs/reference/payments.md. In a section without path, the pattern is a path from the repository's root, and RDoculous builds a page of each Markdown or RDoc file that it covers, wherever the file is, as it does for a section's path, so in section \"Learn More\" { group \"Proofs\" path=\"proofs/**\" }, proofs/README.md has a page, listed in the Proofs group." {
+        node group {
+            prop path {
                 required #true
                 type string
             }
@@ -88,7 +87,7 @@ document {
                 type string
             }
             children {
-                node call description="The anchor text of a link in the docs' sidebar, set by two strings. When the first is a path pattern, as exclude takes, such as call \"docs/reference\" \"Detailed Info\", a folder or page whose own path it matches has the second as its anchor text, as written, and the first such call in the file wins. When the first is a regular expression, written as a raw string after (regex), such as call (regex)#\"^verif(y|ies)_\"# \"\", RDoculous replaces each match of it, in the anchor text it would give a folder or page, with the second, in which \\1 stands for the first capture; it does this before it humanizes a folder's name or a source file's name without its extension, and to the text of a page's first heading, without its formatting, or, in a section with mode=\"files\", to a folder's or page's name, which it then doesn't humanize. Every such call applies, in the order of the file, until a path call matches. A call at the top of the file applies to every section and to the Pages section; a call inside a section applies within that section only, and a call inside a group within that group only. RDoculous reads a path pattern at the top of the file as a path from the repository's root, and one inside a section or a group as a path from the section's folder, the whole folder names in the section's pattern before its first wildcard, as it reads a group's pattern: in a section of examples/**, call \"app_all_events\" \"All Events App\" matches examples/app_all_events. In a section without path, the pattern is a path from the repository's root. Without it, each folder's anchor text is its name humanized, each page's is its first heading, and the page of a source file whose type is in with-files has the file's name without its extension, humanized, or, in a section with mode=\"files\", each one's name as written." {
+                node call {
                     value {
                         min 2
                         max 2
@@ -99,7 +98,7 @@ document {
         }
         }
     }
-    node style-sheet description="The path of a CSS file of the project, from the project's root, such as doc/custom.css. The file must be a plain file in the commit that HEAD points to. Every page of every version links it after RDoculous's style sheet. Without it, pages link no style sheet of the project's." {
+    node style-sheet {
         max 1
         value {
             min 1
@@ -107,7 +106,7 @@ document {
             type string
         }
     }
-    node root description="Which pages a reader gets at the site's root: index, the front page, which lists the versions; trunk, trunk's docs; or latest, the latest version's docs. With trunk, each page that would be at trunk/, such as trunk/doc/guide_md.html, is at the site's root instead, such as doc/guide_md.html, and the site has no trunk/ folder. latest/ and each release's folder, such as v1.0/, stay where they are, and when the project has no release, latest/ holds trunk's docs too. With latest, each page that would be at latest/, such as latest/doc/guide_md.html, is at the site's root instead, and the site has no latest/ folder. trunk/ and each release's folder stay where they are, and when the project has no release, the site's root holds trunk's docs, as trunk/ does. With trunk or latest, the site has no front page, so RDoculous doesn't render the template of the version-index setting. Without it, the site's root holds the front page." {
+    node root {
         max 1
         value {
             min 1
@@ -116,7 +115,7 @@ document {
             enum index trunk latest
         }
     }
-    node version-index description="The path of an ERB template of the project, from the project's root, such as docs/.front-page.html.erb, that RDoculous renders as the site's front page, the index.html at the site's root, in place of its own list of the versions. The file must be a plain file in the commit that HEAD points to, and RDoculous reads it from that commit for every build, never from a release. RDoculous renders it with Ruby's ERB in its - trim mode, so a line of Ruby between <%- and -%> leaves no line in the page, and runs its Ruby in RDoculous's own Ruby, without loading any other file or gem of the project. The template has three locals: name, the project's name; style_sheets, the path from the site's root of each style sheet that the latest version's pages link, such as v1.2/css/rdoc.css, in the order they link them; and versions, each version in the order the version switcher lists them, trunk first and then each release, newest first. Each version has name, its label: trunk, or the release's tag, such as v1.2.3, without the (latest) that the version switcher adds; href, the path from the site's root to the main page of its docs, such as v1.2/index.html; folder, its folder in the site, such as v1.2; latest, true for the one version whose docs latest/ holds; semver, the release's version as SemVer 2.0.0 writes it, such as 1.2.3, or nil for trunk and for a tag whose text after v isn't a SemVer version; and gem_version, the release's version as RubyGems writes it, such as 1.2.3, or nil for trunk. ERB doesn't escape what <%= writes, so write ERB::Util.h(version.name) for text in HTML. A build stops when the template raises an error, and gives the path and line of the template. Without it, the front page lists each version, linked to its docs, and links the latest version's style sheets." {
+    node version-index {
         max 1
         value {
             min 1
