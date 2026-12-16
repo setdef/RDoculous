@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - RDoculous keeps its record of the sites it built in its state folder, `~/.local/state/rdoculous` (or `$XDG_STATE_HOME/rdoculous`) on Linux and macOS and `%APPDATA%\setdef\RDoculous\data` on Windows, instead of a `.rdoculous-site` file in each site.
 - A build refuses an output folder whose site someone changed or added a file to, such as a `CNAME`, and a site built for another user or on another computer. Delete such a folder, or name another with `--output`.
+- **Breaking:** The app for ARM64 Linux, `rdoculous-aarch64-linux.tar.gz`, runs on Linux with glibc 2.39 or newer, such as Debian 13, Ubuntu 24.04, and AlmaLinux 10, where it ran on glibc 2.28 or newer. It doesn't start on Debian 12, Ubuntu 22.04, AlmaLinux 9, or older systems. The app for x86-64 Linux, `rdoculous-x86_64-linux.tar.gz`, still runs on glibc 2.28 or newer.
 
 ## [0.7.3] - 2026-12-16
 
