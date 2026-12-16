@@ -33,7 +33,7 @@ module RDoculous
   # A Ruby project in a git repository, whose docs the site holds.
   class Project
     @git: Git
-    @releases: Releases?
+    @releases: Array[Release]?
     @trunk: Trunk?
     @settings: Settings
 
@@ -103,7 +103,8 @@ module RDoculous
     # Trunk, made once.
     def trunk: () -> Trunk
 
-    # The releases that the site has docs for, read from git once.
-    def releases: () -> Releases
+    # Each release that the site has docs for, newest first, read from git
+    # once.
+    def releases: () -> Array[Release]
   end
 end

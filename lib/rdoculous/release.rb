@@ -4,35 +4,23 @@ module RDoculous
   class Release
     include Documented
 
-    TAG = /\Av\d+\.\d+\.\d+\z/
+    attr_reader :sources, :folder
 
-    NUMBER = /0|[1-9]\d*/
-    PRERELEASE = /#{NUMBER}|\d*[a-zA-Z-][\da-zA-Z-]*/
-    BUILD = /[\da-zA-Z-]+/
-    SEMVER = /\A#{NUMBER}\.#{NUMBER}\.#{NUMBER}(?:-#{PRERELEASE}(?:\.#{PRERELEASE})*)?(?:\+#{BUILD}(?:\.#{BUILD})*)?\z/
-
-    def self.all(git, sources: Sources::DEFAULT) = tags(git).map { new(git:, tag: it, sources:) }
-
-    def self.tags(git) = git.run("tag", "--list", "--sort=-version:refname").split("\n").grep(TAG)
-
-    attr_reader :label, :sources
-
-    def initialize(git:, tag:, sources: Sources::DEFAULT)
-      @label = tag
+    def initialize(git:, tag:, sources: Sources::DEFAULT, folder: tag.folder)
+      @tag = tag
       @sources = sources
+      @folder = folder
       @revision = Revision.new(git:, name: "refs/tags/#{label}")
     end
 
-    def folder = SiteFolder.new([label.rpartition(".").first])
+    def label = @tag.name
 
     def listed = @revision.listed
 
     def read(paths) = @revision.read(paths)
 
-    def semver = number[SEMVER]
+    def semver = @tag.semver
 
-    def gem_version = Gem::Version.new(number).to_s
-
-    private def number = label.delete_prefix("v")
+    def gem_version = @tag.gem_version
   end
 end

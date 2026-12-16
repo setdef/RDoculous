@@ -1,18 +1,15 @@
 module RDoculous
-  # The releases of a project that its site has docs for, chosen from all of
-  # them.
+  # The releases of a project that its site has docs for, chosen from the
+  # tags of all of them, and the folder of the site for each one's docs.
   class Releases
-    @releases: Array[Release]
+    @tags: Array[Release::Tag]
 
-    # The releases among +releases+, which are newest first, that the site
+    # The releases among those that +tags+ name, newest first, that the site
     # has docs for.
-    def initialize: (Array[Release] releases) -> void
+    def initialize: (Array[Release::Tag] tags) -> void
 
-    # The newest release of each minor version, newest first.
-    def to_a: () -> Array[Release]
-
-    # The release with the highest version number, or nil when there is
-    # none.
-    def latest: () -> Release?
+    # The tag of the newest release of each minor version, newest first, with
+    # the folder of its docs.
+    def to_h: () -> Hash[Release::Tag, SiteFolder]
   end
 end

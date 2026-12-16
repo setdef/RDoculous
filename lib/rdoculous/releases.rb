@@ -2,10 +2,8 @@
 
 module RDoculous
   class Releases
-    def initialize(releases) = @releases = releases
+    def initialize(tags) = @tags = tags
 
-    def to_a = @releases.uniq(&:folder)
-
-    def latest = to_a.first
+    def to_h = @tags.uniq(&:folder).to_h { [it, it.folder] }
   end
 end

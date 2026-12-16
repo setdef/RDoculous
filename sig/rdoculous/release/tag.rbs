@@ -1,0 +1,58 @@
+module RDoculous
+  class Release
+    # A tag that names a release, such as v1.2.3, and what its name says of
+    # the release's version.
+    class Tag < Data
+      # A tag that names a release, with no prerelease or build part.
+      PATTERN: Regexp
+
+      # A numeric identifier of SemVer 2.0.0, such as 0 or 12, which has no
+      # leading zero.
+      NUMBER: Regexp
+
+      # An identifier of a SemVer 2.0.0 prerelease, such as beta or 1: a
+      # numeric identifier, or letters, digits, and hyphens with at least one
+      # letter or hyphen.
+      PRERELEASE: Regexp
+
+      # An identifier of a SemVer 2.0.0 build, such as 001 or exp-sha:
+      # letters, digits, and hyphens.
+      BUILD: Regexp
+
+      # A whole version as SemVer 2.0.0 writes it, such as 1.0.0-beta.1+exp.
+      SEMVER: Regexp
+
+      # The tags of the repository that +git+ reads that name releases, newest
+      # first, as git sorts versions.
+      def self.all: (Git git) -> Array[Tag]
+
+      # The tag's name, such as v1.2.3.
+      attr_reader name: String
+
+      # The tag named +name+.
+      def self.new: (name: String) -> instance
+                  | (String name) -> instance
+
+      # The tag named +name+.
+      def initialize: (name: String) -> void
+                    | (String name) -> void
+
+      # The folder of the site for the docs of the release's minor version,
+      # vMAJOR.MINOR, such as v1.2 for v1.2.3.
+      def folder: () -> SiteFolder
+
+      # The name after its v, such as 1.2.3 for v1.2.3, when that is a version
+      # as SemVer 2.0.0 writes it, and nil when it isn't, as for v01.2.3.
+      def semver: () -> String?
+
+      # The name after its v as RubyGems writes it (Gem::Version#to_s), such
+      # as 1.0.0.pre.beta.1 for v1.0.0-beta.1.
+      def gem_version: () -> String
+
+      private
+
+      # The name after its v.
+      def number: () -> String
+    end
+  end
+end
