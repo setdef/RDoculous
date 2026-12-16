@@ -20,6 +20,11 @@ class StateFolderTest < Minitest::Test
 
   def test_is_a_folder_of_rdoculous_s_alone = assert_equal "rdoculous", File.basename(RDoculous::StateFolder.of(xdg))
 
+  def test_is_a_folder_of_setdef_s_where_the_convention_names_the_author = assert_match(
+    %r{[/\\]setdef[/\\]RDoculous[/\\]data\z},
+    RDoculous::StateFolder.of(windows)
+  )
+
   private def xdg = Etcetera::AppStrategy::Xdg.new(RDoculous::StateFolder::APP)
 
   private def windows = Etcetera::AppStrategy::Windows.new(RDoculous::StateFolder::APP)
