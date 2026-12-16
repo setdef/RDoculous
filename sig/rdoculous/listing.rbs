@@ -15,7 +15,7 @@ module RDoculous
     # stands for, as RDoc makes each parser. +reference+ is RDoc's parser
     # of a file of the reference, which reads its classes and modules into
     # the reference, and nil for any other file.
-    def initialize: (RDoc::TopLevel top_level, String content, RDoc::Options options, RDoc::Stats stats, ?reference: RDoc::Parser?) -> void
+    def initialize: (RDoc::TopLevel top_level, String content, RDoc::Options options, RDoc::Stats stats, reference: RDoc::Parser?) -> void
 
     # Reads a file of the reference into the reference, gives the file the
     # comment that its page shows, and returns the file.

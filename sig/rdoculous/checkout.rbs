@@ -6,6 +6,6 @@ module RDoculous
     # as RDoc chooses them, leaving out +output+, the folder the site is
     # written into, when it is inside. Raises Error when git can't read the
     # repository.
-    def self.at: (String folder, ?output: String?) -> _Checkout
+    def self.at: (String folder, output: String?) -> _Checkout
   end
 end

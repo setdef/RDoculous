@@ -13,8 +13,8 @@ module RDoculous
     end
 
     private def next_blob
-      @scanner.skip_until(/ (\d+)\n/)
-      size = @scanner[1].to_i
+      @scanner.skip_until(/ (?<size>\d+)\n/)
+      size = @scanner[:size].to_i
       blob = @scanner.peek(size)
       @scanner.pos += size + 1
       blob

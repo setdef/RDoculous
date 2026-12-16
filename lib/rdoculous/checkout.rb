@@ -2,7 +2,7 @@
 
 module RDoculous
   module Checkout
-    def self.at(folder, output: nil)
+    def self.at(folder, output:)
       GitCheckout.at(folder)
     rescue Git::Unavailable => error
       FolderCheckout.new(root: folder, output:, reason: error.message)

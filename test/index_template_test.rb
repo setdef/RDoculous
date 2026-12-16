@@ -25,6 +25,8 @@ class IndexTemplateTest < Minitest::Test
     %(<link href="trunk/rdoculous.css" rel="stylesheet">)
   )
 
+  def test_has_no_file_of_the_project_for_rdoculous_s_own_template = assert_nil RDoculous::IndexTemplate::DEFAULT.path
+
   private def render(text) = RDoculous::IndexTemplate.of(PATH, text).render(name: "Shop", versions: %w[trunk v1.2], style_sheets: [])
 
   private def failure(text) = assert_raises(RDoculous::Error) { render(text) }.message

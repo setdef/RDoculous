@@ -10,6 +10,11 @@ module RDoculous
 
     def self.asked?(arguments) = arguments.take_while { it != "--" }.include?("--help")
 
-    def self.page(name, long:) = Ferro::UsageLib::Docs::Cli.render_help(SPEC, ROOT.subcommands.fetch(name.to_s, ROOT), long)
+    def self.page(name, long:) = render(ROOT.subcommands.fetch(name.to_s, ROOT), long)
+
+    def self.overview(long:) = render(ROOT, long)
+
+    def self.render(command, long) = Ferro::UsageLib::Docs::Cli.render_help(SPEC, command, long)
+    private_class_method :render
   end
 end

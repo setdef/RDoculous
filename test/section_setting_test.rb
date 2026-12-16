@@ -5,6 +5,8 @@ require_relative "test_helper"
 class SectionSettingTest < Minitest::Test
   def test_gives_a_section_with_a_path = assert_equal RDoculous::Section.new(title: "Guides", pattern: RDoculous::PathPattern.new(text: "docs/**")), of(%(section "Guides" path="docs/**"\n))
 
+  def test_has_no_mode_to_give_a_section_inside_no_other_section = assert_nil RDoculous::SectionSetting::Around::TOP.mode
+
   def test_gives_a_catch_all_section_without_a_path = assert_equal RDoculous::CatchAllSection.new(title: "Learn More"), of(%(section "Learn More"\n))
 
   def test_gives_a_section_the_file_types_of_its_with_files = assert_equal %w[.rb .js], of(%(section path="demos/**" with-files="rb,js"

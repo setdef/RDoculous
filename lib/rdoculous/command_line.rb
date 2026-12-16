@@ -59,7 +59,7 @@ module RDoculous
     end
 
     private def usage
-      @err.puts(Help.page(nil, long: false))
+      @err.puts(Help.overview(long: false))
       2
     end
   end

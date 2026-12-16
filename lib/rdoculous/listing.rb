@@ -4,7 +4,7 @@ module RDoculous
   class Listing < RDoc::Parser
     include RDoc::Parser::Text
 
-    def initialize(top_level, content, options, stats, reference: nil)
+    def initialize(top_level, content, options, stats, reference:)
       super(top_level, content, options, stats)
       @reference = reference
       @page = ListingPage.of(top_level, content, Inclusion.of(top_level, options, content.encoding))

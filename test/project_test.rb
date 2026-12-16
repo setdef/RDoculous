@@ -40,7 +40,7 @@ class ProjectTest < Minitest::Test
 
   def test_reads_a_folder_that_no_repository_holds_as_rdoc_reads_it = Dir.mktmpdir do |folder|
     File.binwrite(File.join(folder, "Gemfile"), "source \"https://rubygems.org\"\n")
-    project = RDoculous::Project.of(RDoculous::Checkout.at(folder))
+    project = RDoculous::Project.of(RDoculous::Checkout.at(folder, output: nil))
 
     assert_equal [RDoculous::RealFolder.of(folder).path, %w[trunk], { "Gemfile" => "source \"https://rubygems.org\"\n" }], [project.root, project.versions.map(&:label), project.versions.first.files]
   end
@@ -48,10 +48,10 @@ class ProjectTest < Minitest::Test
   def test_stops_at_a_repository_that_git_can_t_read
     repository = Repository.new
 
-    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root)).versions.first.files }
+    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)).versions.first.files }
   ensure
     repository&.delete
   end
 
-  private def project = RDoculous::Project.of(RDoculous::Checkout.at(File.join(Shop.repository.root, "doc")))
+  private def project = RDoculous::Project.of(RDoculous::Checkout.at(File.join(Shop.repository.root, "doc"), output: nil))
 end

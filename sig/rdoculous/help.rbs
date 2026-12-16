@@ -15,5 +15,10 @@ module RDoculous
     # The help page of the command named +name+, or of rdoculous when no
     # command has that name; whole when +long+.
     def self.page: (String? name, long: bool) -> String
+
+    # The help page of rdoculous itself; whole when +long+.
+    def self.overview: (long: bool) -> String
+
+    def self.render: (Ferro::UsageLib::SpecCommand command, bool long) -> String
   end
 end
