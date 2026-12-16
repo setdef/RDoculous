@@ -1,4 +1,26 @@
 module RDoculous
+  # Where a project's versions read their files from.
+  interface _Checkout
+    # The folder at the root of the project.
+    def root: () -> String
+
+    # Says on +err+ where the files are read from, and why, when they aren't
+    # read from git.
+    def announce: (IO | StringIO err) -> void
+
+    # The files of trunk.
+    def head: () -> _Revision
+
+    # The releases that the site has docs for, whose docs are built from the
+    # files that +sources+ select, where the latest folder of the site is
+    # +latest_folder+.
+    def releases: (Sources sources, SiteFolder latest_folder) -> _Releases[Release]
+
+    # The paths of the files that every version's docs are built from,
+    # whatever the settings say.
+    def documented: () -> _PathSet
+  end
+
   # A project's files as its git repository holds them: trunk at the commit
   # that HEAD points to, and each release at its tag.
   class GitCheckout < Data
@@ -23,6 +45,10 @@ module RDoculous
 
     # The commit that HEAD points to.
     def head: () -> Revision
+
+    # Says nothing: a repository's files are read from git, as RDoculous
+    # reads them unless git can't.
+    def announce: (IO | StringIO err) -> nil
 
     # The releases among the repository's tags that the site has docs for,
     # whose docs are built from the files that +sources+ select, where the

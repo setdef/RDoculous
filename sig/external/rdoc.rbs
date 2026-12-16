@@ -1,13 +1,21 @@
 # The part of RDoc that RDoculous changes or calls.
 module RDoc
-  # What RDoc raises when a page it generates fails: the failure is its
-  # cause.
+  # What RDoc raises when it can't go on: when a page it generates fails,
+  # with the failure as its cause, or on a file of options it can't read.
   class Error < StandardError
   end
 
   # Runs RDoc: parses a project's files and writes its docs.
   class RDoc
     prepend ::RDoculous::FlaglessOutput
+
+    # Sets the settings that the run follows.
+    def options=: (Options options) -> Options
+
+    # The path of each file that RDoc parses in +files+, files and folders,
+    # as the run's settings say: a folder's .document lists its files, or
+    # else RDoc takes every file in it that it can parse.
+    def gather_files: (Array[String] files) -> Array[String]
 
     # Parses the files that +options+ name, and writes their docs as +options+
     # say.
@@ -24,6 +32,11 @@ module RDoc
   # The settings of one run of RDoc.
   class Options
     prepend ::RDoculous::Placement
+
+    # The settings in .rdoc_options in the current folder, or RDoc's
+    # defaults without the file. Raises Error when the file isn't RDoc's
+    # settings.
+    def self.load_options: () -> Options
 
     # What RDoc makes a run's generator with: anything that, as a generator's
     # class does, answers new(store, options).

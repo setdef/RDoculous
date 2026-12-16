@@ -1,0 +1,13 @@
+module RDoculous
+  # The releases of a project without tags: none.
+  class NoReleases
+    # The one value of the class.
+    NONE: NoReleases
+
+    # None.
+    def to_a: () -> Array[Release]
+
+    # Always nil.
+    def latest: () -> nil
+  end
+end

@@ -35,10 +35,29 @@ class CommandLineTest < Minitest::Test
   )
 
   def test_says_why_a_build_failed
-    status, out, err = run_with("build")
+    repository = Repository.new
+    status, out, err = run_with("build", folder: repository.root)
 
     assert_equal [1, ""], [status, out]
-    assert_match(/\Ardoculous: git rev-parse failed in #{Regexp.escape(@folder)}: /, err)
+    assert_match(/\Ardoculous: building trunk\nrdoculous: git ls-tree failed in #{Regexp.escape(repository.root)}: /, err)
+  ensure
+    repository&.delete
+  end
+
+  def test_builds_the_files_of_a_folder_that_no_repository_holds_as_rdoc_chooses_them
+    File.write(File.join(@folder, "Gemfile"), "source \"https://rubygems.org\"\n")
+    status, out, err = run_with("build")
+
+    assert_equal [0, ""], [status, out]
+    assert_equal "rdoculous: reading the files in #{File.realpath(@folder)}, since no git repository holds it\nrdoculous: building trunk\n", err.lines.first(2).join
+    assert_path_exists File.join(@folder, "tmp", "site", "trunk", "Gemfile.html")
+  end
+
+  def test_reads_no_page_of_its_last_site_in_a_folder_that_no_repository_holds
+    File.write(File.join(@folder, "README.md"), "# Cart\n")
+    2.times { run_with("build") }
+
+    assert_equal %w[README_md.html], Dir.glob("*.html", base: File.join(@folder, "tmp", "site", "trunk")).grep_v(/\A(index|table_of_contents)\.html\z/)
   end
 
   def test_builds_into_a_folder_relative_to_the_one_it_runs_in

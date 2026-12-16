@@ -36,6 +36,11 @@ module RDoculous
     # to that folder.
     def site: (String output) -> Site
 
+    # The project in the command's folder, whose site is written into
+    # +output+. Says on standard error where the project's files are read
+    # from, when they aren't read from git.
+    def project: (String output) -> Project
+
     # Prints +text+ as output, and returns 0.
     def say: (String text) -> Integer
 

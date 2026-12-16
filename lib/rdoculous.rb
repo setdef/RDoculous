@@ -4,7 +4,7 @@ require "rdoc"
 require "zeitwerk"
 
 loader = Zeitwerk::Loader.for_gem
-loader.inflector.inflect("rdoculous" => "RDoculous", "github_markdown" => "GitHubMarkdown")
+loader.inflector.inflect("rdoculous" => "RDoculous", "github_markdown" => "GitHubMarkdown", "rdoc_files" => "RDocFiles")
 loader.setup
 
 module RDoculous

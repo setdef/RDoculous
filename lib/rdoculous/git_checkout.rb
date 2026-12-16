@@ -8,6 +8,8 @@ module RDoculous
 
     def head = Revision.new(git:, name: "HEAD")
 
+    def announce(_err) = nil
+
     def releases(sources, latest_folder) = Releases.new(Release::Tag.all(git), latest_folder:) { |tag, folder| Release.new(revision: tagged(tag), tag:, sources:, folder:) }
 
     def documented = Sources::DOCUMENTED

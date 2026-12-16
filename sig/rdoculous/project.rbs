@@ -30,23 +30,19 @@ module RDoculous
     def gem_version: () -> String?
   end
 
-  # A Ruby project in a git repository, whose docs the site holds.
+  # A Ruby project, whose docs the site holds: the files of its git
+  # repository, or, without one, the files of its folder.
   class Project
-    @checkout: GitCheckout
+    @checkout: _Checkout
     @all_versions: Versions?
     @settings: Settings
 
-    # The project whose repository holds +folder+, with the settings of its
-    # settings file. Raises Error when no repository holds +folder+, or when
-    # the settings file is wrong.
-    def self.at: (String folder) -> Project
-
     # The project with the files of +checkout+ and the settings of its
     # settings file. Raises Error when the settings file is wrong.
-    def self.of: (GitCheckout checkout) -> Project
+    def self.of: (_Checkout checkout) -> Project
 
     # The project with the files of +checkout+, and +settings+.
-    def initialize: (GitCheckout checkout, ?settings: Settings) -> void
+    def initialize: (_Checkout checkout, ?settings: Settings) -> void
 
     # The folder at the root of the repository.
     def root: () -> String
@@ -68,14 +64,14 @@ module RDoculous
     def sidebar: () -> Sidebar
 
     # Writes each CSS file that the project's settings give for every page to
-    # link, as the commit that HEAD points to holds it, into +folder+, at its
-    # path from the root of the repository, and gives the full path of each.
-    # None when the settings give none.
+    # link, as trunk has it, such as the commit that HEAD points to, into
+    # +folder+, at its path from the root of the project, and gives the full
+    # path of each. None when the settings give none.
     def style_sheets: (String folder) -> Array[String]
 
     # The template of the site's front page: the ERB file that the
-    # project's settings give, as the commit that HEAD points to holds it, or
-    # else RDoculous' own list of the versions.
+    # project's settings give, as trunk has it, or else RDoculous' own list
+    # of the versions.
     def version_index: () -> IndexTemplate
 
     # The site's front page, which lists the versions as +look+ shows them,
@@ -95,8 +91,8 @@ module RDoculous
 
     private
 
-    # The contents of the file at +path+, as the commit that HEAD points to
-    # holds it, by its path, or none when +path+ is nil.
+    # The contents of the file at +path+, as trunk has it, by its path, or
+    # none when +path+ is nil.
     def committed: (String? path) -> Hash[String, String]
 
     # Which of the repository's files each version's docs are built from, as

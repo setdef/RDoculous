@@ -2,8 +2,6 @@
 
 module RDoculous
   class Project
-    def self.at(folder) = of(GitCheckout.at(folder))
-
     def self.of(checkout) = new(checkout, settings: SettingsFile.new(checkout.root, head: checkout.head).settings)
 
     def initialize(checkout, settings: Settings::DEFAULT)

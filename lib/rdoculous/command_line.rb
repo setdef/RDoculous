@@ -35,7 +35,16 @@ module RDoculous
       stopped
     end
 
-    private def site(output) = Site.new(project: Project.at(@folder), output: File.expand_path(output, @folder), err: @err, built_sites: @built_sites)
+    private def site(output)
+      folder = File.expand_path(output, @folder)
+      Site.new(project: project(folder), output: folder, err: @err, built_sites: @built_sites)
+    end
+
+    private def project(output)
+      checkout = Checkout.at(@folder, output:)
+      checkout.announce(@err)
+      Project.of(checkout)
+    end
 
     private def say(text)
       @out.puts(text)

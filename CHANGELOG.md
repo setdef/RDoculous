@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A prerelease, such as `v1.3.0.rc1` or `v1.3.0-beta.1`, gets docs: the folder of its minor version, such as `v1.3/`, has the docs of the minor version's highest release, a prerelease or not, so a minor version with only prereleases has its highest prerelease's docs until you tag its release. `latest/` keeps the docs of the highest release that isn't a prerelease, as `gem install` without `--prerelease` chooses a version. With `v1.5.0` and `v1.5.1.rc1`, `v1.5/` has 1.5.1.rc1's docs, and 1.5.0's docs are in `latest/`, where the version switcher and the front page link to them.
 - Each release has an app for Windows on x64, `rdoculous-x64-mingw-ucrt.zip`.
+- `rdoculous build` builds a project that git can't read, when git isn't on PATH or no git repository holds the folder it runs in, as RDoc builds one. It reads the folder's files as they are, uncommitted changes included, and builds the files RDoc would read there: what each folder's `.document` lists, or else every file RDoc can parse, leaving out hidden files, `test/` and `spec/`, and what the `exclude` of `.rdoc_options` covers. Your settings file's sections, `exclude`, and `main-page` apply as in a git repository. The site has trunk's docs and no releases, and RDoculous says on standard error which folder it reads and why. Before, the build stopped: without git it printed a Ruby backtrace, and outside a repository it said `git rev-parse` failed.
 
 ### Changed
 

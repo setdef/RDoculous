@@ -38,5 +38,13 @@ class GitTest < Minitest::Test
     assert_equal error.message.strip, error.message
   end
 
+  def test_says_git_isn_t_on_path_when_it_can_t_start = assert_equal "rdoculous-missing-git isn't on PATH", assert_raises(RDoculous::Git::Unavailable) { RDoculous::Git.new(@repository.root, program: "rdoculous-missing-git").run("status") }.message
+
+  def test_says_no_repository_holds_a_folder_outside_every_repository = Dir.mktmpdir do |folder|
+    assert_equal "no git repository holds it", assert_raises(RDoculous::Git::Unavailable) { RDoculous::Git.new(folder).run("rev-parse", "--show-toplevel") }.message
+  end
+
+  def test_says_what_went_wrong_in_a_repository_without_a_commit = assert_match(/\Agit ls-tree failed in /, assert_raises(RDoculous::Error) { git.run("ls-tree", "HEAD") }.tap { refute_kind_of RDoculous::Git::Unavailable, it }.message)
+
   private def git = RDoculous::Git.new(@repository.root)
 end

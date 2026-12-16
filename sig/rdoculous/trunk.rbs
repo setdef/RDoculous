@@ -1,7 +1,8 @@
 module RDoculous
   # The project as the commit that HEAD points to holds it, read from git, never
   # from the checkout, so a file that git doesn't track, and a change that
-  # isn't committed, never reach the site.
+  # isn't committed, never reach the site; or, for a project that git can't
+  # read, as its folder holds it.
   class Trunk
     include Documented
 
@@ -25,11 +26,11 @@ module RDoculous
     # Always trunk.
     def label: () -> String
 
-    # The path of each plain file of the commit that HEAD points to.
+    # The path of each of trunk's files, such as each plain file of the commit
+    # that HEAD points to.
     def listed: () -> Array[String]
 
-    # The contents of each of +paths+ that is a plain file of that commit, as
-    # the commit has it.
+    # The contents of each of +paths+ that is one of trunk's files.
     def read: (Array[String] paths) -> Hash[String, String]
 
     # Always nil: trunk has no version number.

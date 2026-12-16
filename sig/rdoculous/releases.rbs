@@ -5,6 +5,15 @@ module RDoculous
     def prerelease?: () -> bool
   end
 
+  # The releases that a site has docs for, and the latest of them.
+  interface _Releases[R]
+    # Each release the site has docs for, highest first.
+    def to_a: () -> Array[R]
+
+    # The latest release, one of #to_a, or nil when there is none.
+    def latest: () -> R?
+  end
+
   # The releases of a project that its site has docs for, chosen from the
   # tags of all of them, and the folder of the site for each one's docs.
   class Releases[R < _Prerelease]

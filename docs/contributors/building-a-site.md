@@ -6,7 +6,7 @@ This page is for people who change how RDoculous builds a site. The doc comments
 
 - **The command line** comes from one spec, `rdoculous.usage.kdl`, which ferro-usage_lib parses arguments by and writes `--help` from. Each option is declared once, for parsing and for `--help`.
 - **The domain** works out what a site contains: a `Project`'s `Versions`, its `Settings`, and the `Site` that writes each version's docs, the `Switcher` between them, the front page, and the libraries that pages load.
-- **The adapters** reach outside the process: `Git` reads each version's files, and each version's docs come from runs of RDoc with RDoculous's theme and parsers.
+- **The adapters** reach outside the process: `Git` reads each version's files, or, for a project that git can't read, `FolderFiles` reads its folder, and each version's docs come from runs of RDoc with RDoculous's theme and parsers.
 
 Two rules hold everywhere RDoculous changes RDoc. Each change to an RDoc class is a module prepended to it, and the project pins RDoc at an exact release in `Gemfile`, so a move of that pin that changes a method a module overrides fails the tests. And RDoculous never edits HTML that RDoc wrote: a page is output, and a change that searches it for a marker breaks silently when RDoc moves the marker.
 
@@ -28,6 +28,21 @@ Every read of a version's files, the pages' and the linked files', takes its pat
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what a version's `.gitattributes` marks `export-ignore`, as a project may mark `doc/`.
 
 The folder doesn't keep RDoc's `:include:` directive in, since RDoc follows a path such as `../../.ssh/id_ed25519` out of it. So `IncludedFiles` stops the build when the file RDoc found is outside the folder. It checks the file RDoc found, not the directive's path, so it repeats none of RDoc's search.
+
+## A project that git can't read
+
+RDoc builds docs in any folder, with or without git, so RDoculous does too. When git isn't on PATH, or no repository holds the folder RDoculous runs in, the project is that folder. Its one version is trunk, placed by `root` as for a project with no releases, and RDoculous says on standard error which folder it reads and why, since the site then has uncommitted changes. `Checkout.at` makes that choice once. Every other part reads files through the checkout it chose, `GitCheckout` or `FolderCheckout`, which answer the same questions: which files trunk has, which releases there are (`NoReleases` for a folder), and which files every version's docs are built from whatever the settings say. So a second kind of project adds a checkout, and the versions stay as they are.
+
+- **RDoc chooses the files.** `RDocFiles` asks RDoc's `gather_files` which files RDoc reads in the folder when it runs there with no files named. Each folder's `.document`, the `exclude` and `apply_default_exclude` of `.rdoc_options`, the folders RDoc skips, such as `test/`, and the types it never parses apply as RDoc applies them, today and after a move of the pin. The settings' sections, `with-files`, `exclude`, and `main-page` then add and remove files as they do for a git repository. The `main_page` and `title` of `.rdoc_options` don't count, since the settings file has both, and two files would disagree.
+- **What git says tells the two cases apart.** git exits with 128 outside every repository and in a repository it refuses, such as one that another user owns, so RDoculous runs git with `LC_ALL=C`, in which git writes its messages untranslated, and reads the folder only when git says that no repository holds it, or when git doesn't start. Any other failure stops the build, so RDoculous never builds a refused or broken repository from its working files. Under `LC_ALL=C`, git 2.53 on Linux and Windows and git 2.54 on macOS print `fatal: not a git repository (or any of the parent directories): .git` (checked 2026-12-16).
+- **The files still go through the temporary folder,** so `IncludedFiles`, the rule for `sig/`, and the copies of linked files work as for a git repository.
+- **A symbolic link counts only when its target is inside the folder.** RDoc follows every link, and a link to a file elsewhere on the computer would publish that file. A link whose target is inside is read as RDoc reads it.
+- **The output folder is left out.** RDoc skips a folder that holds `created.rid`, which `FlaglessOutput` deletes, and `--output` defaults to `tmp/site`, inside the project, so a second build would read the first one's pages. `FolderFiles` leaves out every file under the output folder's real path. Like RDoc, it leaves out hidden files and folders, so `.git`, the folder in which RDoculous builds a site before the swap, and a file in a hidden folder are never read.
+
+### Traps
+
+- RDoc matches the patterns of `exclude` against each file's full path, since it walks the folder from its full path, so a pattern that matches a folder above the project leaves out every file, as it does when RDoc runs there.
+- `RDoc::Options.load_options` reads `.rdoc_options` from the current folder, so `RDocFiles` changes into the project's folder for that read, which happens before any run of RDoc changes the current folder.
 
 ## Linked files reach the site at the path the page gives
 
@@ -255,7 +270,7 @@ A project's settings come from the checkout, before any version builds, so a wro
 
 `rdoculous.schema.kdl` is the one description of the settings file, and RDoculous checks the file against it at run time, so what a release publishes as its schema is what it enforces. Neither ferro-kdl nor kdl-rb reads KDL Schema, and none of the implementations that kdl-org/kdl's README lists is a Ruby one that does (checked 2026-12-12), so `Schema` reads the rules RDoculous's settings need, and fails loudly at load on any other. A test fails when the schema file uses a rule `Schema` doesn't read.
 
-- **A style sheet and the front page's template are checked against the commit that HEAD points to,** by the rules trunk reads every file by, which keeps the path inside the project, and each build reads it from that commit, so a change that isn't committed never reaches the site. KDL Schema describes a file's shape, not the project it's read in, so this check sits outside the schema.
+- **A style sheet and the front page's template are checked against the commit that HEAD points to,** or the folder of a project that git can't read, by the rules trunk reads every file by, which keeps the path inside the project, and each build reads it from that commit, so a change that isn't committed never reaches the site. KDL Schema describes a file's shape, not the project it's read in, so this check sits outside the schema.
 - **A main page is read from each version,** because each version takes its main page from its files, and a version without the file keeps its README. So a misspelled path builds every version with its README, silently.
 - **A pattern of paths covers a file as a `.gitignore` pattern does,** by the file's path or the path of any folder it is in. `File.fnmatch?` lets a trailing `**` match one level only (checked 2026-12-12 on Ruby 4.1.0-preview2, `docs/**` matches `docs/a.md` and not `docs/a/b.md`), so matching the path alone would keep files two or more folders down in the site.
 - **`exclude` leaves a file out of the copies too,** not only out of the pages, so a page that links to an excluded image doesn't publish it.

@@ -111,6 +111,20 @@ class SettingsFileTest < Minitest::Test
     Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style_sheets(folder).map { File.read(it) } }
   end
 
+  def test_stops_on_a_style_sheet_missing_from_a_folder_that_no_repository_holds
+    write(@root, %(style-sheet "doc/custom.css"\n))
+
+    assert_equal ".config/rdoculous/config.kdl:1: style-sheet takes the path of a plain file in the project's folder, and doc/custom.css isn't one", assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(@root)) }.message
+  end
+
+  def test_s_project_writes_the_style_sheet_of_a_folder_that_no_repository_holds_as_the_folder_has_it
+    write(@root, %(style-sheet "doc/custom.css"\n))
+    FileUtils.mkdir_p(File.join(@root, "doc"))
+    File.write(File.join(@root, "doc/custom.css"), "body {}\n")
+
+    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], RDoculous::Project.of(RDoculous::Checkout.at(@root)).style_sheets(folder).map { File.read(it) } }
+  end
+
   def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(RDoculous::GitCheckout.new(root: File.join(@root, "missing"))).style_sheets(@root)
 
   def test_s_project_gives_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.main_page }
@@ -171,7 +185,7 @@ class SettingsFileTest < Minitest::Test
     repository = Repository.new.write("README.md" => "# Shop\n").commit
     repository.write(files).commit
     write(repository.root, text) if text
-    yield RDoculous::Project.at(repository.root)
+    yield RDoculous::Project.of(RDoculous::Checkout.at(repository.root))
   ensure
     repository&.delete
   end
@@ -184,7 +198,7 @@ class SettingsFileTest < Minitest::Test
     File.symlink(link.last, File.join(repository.root, link.first)) if link
     repository.commit
     write(repository.root, text.sub("ROOT", repository.root))
-    assert_raises(RDoculous::Error) { RDoculous::Project.at(repository.root) }.message
+    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root)) }.message
   ensure
     repository&.delete
   end

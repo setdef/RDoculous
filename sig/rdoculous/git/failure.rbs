@@ -1,0 +1,39 @@
+module RDoculous
+  class Git
+    # A run of git that failed, and what git said of it.
+    class Failure < Data
+      # The start of what git says when no repository holds the folder it
+      # runs in.
+      OUTSIDE: String
+
+      # The git command that failed, such as rev-parse.
+      attr_reader command: String?
+
+      # The folder git ran in.
+      attr_reader folder: String
+
+      # What git printed on standard error.
+      attr_reader said: String
+
+      # The run of git's +command+ in +folder+ that failed, saying +said+.
+      def self.new: (command: String?, folder: String, said: String) -> instance
+                  | (String? command, String folder, String said) -> instance
+
+      # The run of git's +command+ in +folder+ that failed, saying +said+.
+      def initialize: (command: String?, folder: String, said: String) -> void
+                    | (String? command, String folder, String said) -> void
+
+      # The error to raise: Unavailable when no repository holds the folder,
+      # and otherwise Error, with the command, the folder, and what git said.
+      def error: () -> Error
+
+      private
+
+      # Whether git said that no repository holds the folder.
+      def outside?: () -> bool
+
+      # What the error says: the command, the folder, and what git said.
+      def message: () -> String
+    end
+  end
+end
