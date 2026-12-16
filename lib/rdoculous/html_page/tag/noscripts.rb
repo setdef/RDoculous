@@ -10,11 +10,11 @@ module RDoculous
 
         def initialize = @texts = []
 
-        def tags = @texts.flat_map { Reader.new.read(it.join) }
+        def tags = @texts.flat_map { Reader.new.read(it) }
 
         def selector = SELECTOR
 
-        def handle_element(_element) = @texts << []
+        def handle_element(_element) = @texts << String.new(encoding: Encoding::UTF_8)
 
         def handle_text_chunk(chunk) = @texts.last << chunk.to_s
       end
