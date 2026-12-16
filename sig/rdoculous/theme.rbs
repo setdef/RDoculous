@@ -60,7 +60,6 @@ module RDoculous
     @look: Look
     @part: _Part
     @partials: Partials
-    @pages: Folder?
     @listed: Array[Folder]?
 
     # The theme that renders +part+, whose files +store+ holds, as +options+
