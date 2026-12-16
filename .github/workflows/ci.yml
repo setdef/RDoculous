@@ -101,6 +101,8 @@ jobs:
             mise-sha256: 55498775a343d15e567c445acb14f252dad3abfb49f7ee05eebddff6e1b27e2a
           - platform: x64-mingw-ucrt
             runner: windows-2025
+          - platform: aarch64-mingw-ucrt
+            runner: windows-11-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -124,10 +126,10 @@ jobs:
           export_path: ${{ runner.os != 'Windows' }}
 
       # bindgen, which the gems written in Rust build with, parses Ruby's
-      # headers with mise's libclang 18, adding the include folders of the
-      # first clang on PATH. A Windows runner's PATH has LLVM's clang, of
-      # another version, whose headers that parse fails on, so every step
-      # after this one gets PATH without LLVM's folders.
+      # headers on x64 Windows with mise's libclang 18, adding the include
+      # folders of the first clang on PATH. A Windows runner's PATH has
+      # LLVM's clang, of another version, whose headers that parse fails on,
+      # so every step after this one gets PATH without LLVM's folders.
       - name: Leave the runner's LLVM off PATH
         if: ${{ runner.os == 'Windows' }}
         shell: pwsh

@@ -33,6 +33,7 @@ module Notices
     "x86_64-linux" => "x86_64-unknown-linux-gnu",
     "aarch64-linux" => "aarch64-unknown-linux-gnu",
     "x64-mingw-ucrt" => "x86_64-pc-windows-gnu",
+    "aarch64-mingw-ucrt" => "aarch64-pc-windows-gnullvm",
   }.freeze
 
   # A gem of the app whose extension cargo builds from the Cargo.lock that the
