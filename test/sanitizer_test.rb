@@ -119,6 +119,14 @@ class SanitizerTest < Minitest::Test
 
   def test_leads_an_image_that_starts_with_a_slash_from_the_root = assert_equal %(<img src="../docs/logo.png">), clean(%(<img src="/docs/logo.png">), page: "doc/guide_md.html")
 
+  def test_leads_the_long_description_of_an_image_from_the_root = assert_equal %(<img src="../a.png" longdesc="../a.txt">), clean(%(<img src="/a.png" longdesc="/a.txt">), page: "doc/guide_md.html")
+
+  def test_leads_the_source_of_a_quote_from_the_root = assert_equal %(<q cite="../source.html">Quote</q>), clean(%(<q cite="/source.html">Quote</q>), page: "doc/guide_md.html")
+
+  def test_leads_a_url_from_the_root_in_every_attribute_the_allowlist_keeps_one_in = RDoculous::GitHubMarkdown::Allowlist::DEFAULT[:protocols].each do |element, attributes|
+    attributes.each_key { |attribute| assert_equal %(<#{element} #{attribute}="../x.html">), clean(%(<#{element} #{attribute}="/x.html">), page: "doc/guide_md.html").delete_suffix("</#{element}>"), "#{element} #{attribute}" }
+  end
+
   def test_leads_each_url_of_a_srcset_from_the_root = assert_equal %(<source srcset="../a.png 1x, ../b.png 2x, c.png 3x">), clean(%(<source srcset="/a.png 1x, /b.png 2x, c.png 3x">), page: "doc/guide_md.html")
 
   def test_leads_a_srcset_of_one_image_without_a_descriptor_from_the_root = assert_equal %(<source srcset="../a.png">), clean(%(<source srcset="/a.png">), page: "doc/guide_md.html")

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- On a Markdown page, a URL in a tag of raw HTML that starts with a slash leads from the root of the version's files in a `longdesc` or a `cite` too, as it does in an `href`, a `src`, and a `srcset`. Before, it led from the root of the server, so the page's `<img longdesc="/docs/chart.txt">` or `<q cite="/docs/source.html">` led to a file that isn't there.
 - On the main page, `index.html`, the sidebar marks the main page's file as the page being read, as it does on the file's own page, such as `README_md.html`: its link is the current page, and the folders that hold it are open. Before, the link was unmarked and those folders were closed.
 
 ## [0.7.2] - 2026-12-14

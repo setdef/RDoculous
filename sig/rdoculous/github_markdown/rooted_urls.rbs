@@ -7,8 +7,8 @@ module RDoculous
     # leaves a URL with a scheme, or one that starts with two slashes, as
     # written.
     class RootedUrls < HTMLPipeline::NodeFilter
-      # The filters of every attribute whose URL leads from the root: href,
-      # src, and srcset.
+      # The filters of every attribute the sanitizer keeps a URL in: href,
+      # src, longdesc, cite, and srcset.
       def self.all: () -> Array[RootedUrls]
 
       # The name of the attribute.
