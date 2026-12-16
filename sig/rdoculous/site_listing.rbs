@@ -21,7 +21,7 @@ module RDoculous
     private
 
     # The path inside the site of each file and folder it holds, hidden ones
-    # included, in order.
+    # included, in the order Dir.glob gives them.
     def paths: () -> Array[String]
 
     # Each file and folder the site holds, in the order of their paths.

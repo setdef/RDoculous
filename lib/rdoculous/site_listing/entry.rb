@@ -3,13 +3,13 @@
 module RDoculous
   class SiteListing
     class Entry < Data.define(:path, :stat)
-      # Each of the four facts ends with a NUL, the one byte no path can
-      # hold, so no two listings run together into one.
+      # Each fact ends with a NUL, the one byte no path can hold, so no two
+      # listings run together into one.
       def to_s = facts.map { "#{it}\0".b }.join
 
-      private def facts = [path, stat.ftype, *contents]
+      private def facts = stat.file? ? [*identity, *measures] : identity
 
-      private def contents = stat.file? ? measures : [nil, nil]
+      private def identity = [path, stat.ftype]
 
       private def measures = [stat.size, stat.mtime.to_r]
     end

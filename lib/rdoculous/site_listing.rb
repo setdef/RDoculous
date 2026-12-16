@@ -14,8 +14,7 @@ module RDoculous
 
     private def entries = paths.map { Entry.new(path: it, stat: File.lstat(File.join(@folder, it))) }
 
-    # With FNM_DOTMATCH, the glob lists hidden files too, and the folder
-    # itself as ".".
-    private def paths = (Dir.glob("**/*", File::FNM_DOTMATCH, base: @folder) - ["."]).sort
+    # With FNM_DOTMATCH, the glob lists hidden files too.
+    private def paths = Dir.glob("**/*", File::FNM_DOTMATCH, base: @folder)
   end
 end

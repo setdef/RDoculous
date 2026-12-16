@@ -21,12 +21,12 @@ module RDoculous
 
       private
 
-      # The path, the type, and the contents' facts.
-      def facts: () -> Array[String | Integer | Rational | nil]
+      # The path, the type, and a file's measures. A folder has none, since
+      # its contents are entries of their own.
+      def facts: () -> Array[String | Integer | Rational]
 
-      # A file's measures, or nils for a folder, whose contents are entries
-      # of their own.
-      def contents: () -> Array[Integer | Rational | nil]
+      # The path and the type.
+      def identity: () -> Array[String]
 
       # The size and modification time of the file.
       def measures: () -> [Integer, Rational]
