@@ -1,0 +1,10 @@
+module RDoculous
+  # A path with each folder named by its long name. On Windows a folder can
+  # also have a short 8.3 name, such as RUNNER~1, the name a GitHub runner's TMP
+  # gives its user's folder, which File.realpath keeps and Dir.glob doesn't.
+  module LongPath
+    # +path+, an absolute path to a file or folder that exists, with each
+    # folder named by its long name. Elsewhere than on Windows, +path+.
+    def self.of: (String path) -> String
+  end
+end
