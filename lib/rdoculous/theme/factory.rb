@@ -5,7 +5,18 @@ module RDoculous
     class Factory < Data.define(:look, :part)
       def new(store, options) = Theme.new(store, options, look, part)
 
-      def run(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }.store
+      def run(arguments)
+        written(arguments)
+      rescue RDoc::Error => error
+        raise stopped_by(error)
+      end
+
+      private def written(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }.store
+
+      # RDoc wraps every fault in a page in an RDoc::Error, with the fault as
+      # its cause, so only the code that runs RDoc's generation sees that an
+      # RDoculous Error was raised there.
+      private def stopped_by(error) = (cause = error.cause).is_a?(Error) ? Error.new("#{part.label}: #{cause.message}") : error
 
       private def options(arguments) = part.place(parsed(arguments)).tap { it.generator = self }
 

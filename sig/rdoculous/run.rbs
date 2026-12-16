@@ -15,9 +15,7 @@ module RDoculous
     # Runs RDoc on the files of +part+, which it first writes into a
     # temporary folder, and writes the pages into +root+, the version's
     # folder in the site. Returns what RDoc knew of the
-    # files once it had written them. When a page of the run has a fault that
-    # RDoculous names with an Error, raises that Error, its message after the
-    # part's label, in place of the RDoc::Error that RDoc raises for it.
+    # files once it had written them.
     def render: (_Part part, Pathname root) -> RDoc::Store
 
     private

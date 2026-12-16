@@ -22,9 +22,8 @@ module RDoculous
   # docs: its title, its files, its main page, and the sections its
   # sidebar lists the pages in.
   interface _Part
-    # The error to raise for +error+, which RDoc raised for a page of the
-    # part.
-    def stopped_by: (RDoc::Error error) -> (Error | RDoc::Error)
+    # The version's label, such as v1.2.3.
+    def label: () -> String
 
     # The title of each page, after the page's name, for the project named
     # +name+.
@@ -63,11 +62,6 @@ module RDoculous
 
     # +options+, the run's, placed at the part.
     def place: (RDoc::Options options) -> RDoc::Options
-
-    # The error to raise for +error+, which RDoc raised for a page of the
-    # part: an Error of RDoculous' that RDoc wrapped, with the label before
-    # its message, or else +error+.
-    def stopped_by: (RDoc::Error error) -> (Error | RDoc::Error)
 
     # Whether the file at +path+ in the version gets a page that shows its
     # source, as the part's sections say by the type of the file.

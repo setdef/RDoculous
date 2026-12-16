@@ -23,9 +23,20 @@ module RDoculous
 
       # Runs RDoc on its command line +arguments+, with this factory as the
       # run's generator and the look's title and style sheets, and returns the run's store, which holds what RDoc read.
+      # When a page has a fault that RDoculous names with an Error, raises that
+      # Error, with the part's label before its message, in place of the
+      # RDoc::Error that RDoc raises for it.
       def run: (Array[String] arguments) -> RDoc::Store
 
       private
+
+      # Runs RDoc on +arguments+, and returns the run's store.
+      def written: (Array[String] arguments) -> RDoc::Store
+
+      # The error to raise for +error+, which RDoc raised for a page: the
+      # RDoculous Error that RDoc wrapped, with the part's label before its
+      # message, or else +error+.
+      def stopped_by: (RDoc::Error error) -> (Error | RDoc::Error)
 
       # RDoc's settings for +arguments+, placed by the part, with this factory
       # as the generator.
