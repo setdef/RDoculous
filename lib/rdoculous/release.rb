@@ -22,5 +22,7 @@ module RDoculous
     def semver = @tag.semver
 
     def gem_version = @tag.gem_version
+
+    def prerelease? = @tag.prerelease?
   end
 end

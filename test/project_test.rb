@@ -8,9 +8,19 @@ class ProjectTest < Minitest::Test
 
   def test_is_named_for_the_repository_s_folder = assert_equal File.basename(Shop.repository.root), project.name
 
-  def test_has_trunk_then_each_release_newest_first = assert_equal %w[trunk v1.2.1 v1.1.0], project.versions.map(&:label)
+  def test_has_trunk_then_the_highest_release_of_each_minor_version_highest_first = assert_equal %w[trunk v1.3.0-rc.1 v1.2.1 v1.1.0], project.versions.map(&:label)
 
-  def test_s_latest_release_is_its_newest = assert_equal "v1.2.1", project.latest.label
+  def test_s_latest_release_is_its_highest_that_isn_t_a_prerelease = assert_equal "v1.2.1", project.latest.label
+
+  def test_puts_its_latest_release_in_the_latest_folder_when_a_prerelease_has_its_minor_version_s
+    repository = Repository.new.commit(tag: "v1.5.0").commit(tag: "v1.5.1.rc1")
+    project = RDoculous::Project.new(repository.root)
+
+    assert_equal [%w[trunk trunk], %w[v1.5.1.rc1 v1.5], %w[v1.5.0 latest]], project.versions.map { [it.label, it.folder.path] }
+    assert_same project.versions.last, project.latest
+  ensure
+    repository&.delete
+  end
 
   def test_s_latest_release_is_one_of_its_versions
     project = self.project

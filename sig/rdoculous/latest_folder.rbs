@@ -11,6 +11,12 @@ module RDoculous
     @version: _Version
     @look: Theme::Look
 
+    # The folder of +version+'s docs, the latest version of a project, whose
+    # pages look as +look+ says, in +folder+ of the site, or in FOLDER, as a
+    # part of the site, in an array, or none when +folder+ is the version's
+    # own folder, which holds its docs already.
+    def self.parts: (_Version version, look: Theme::Look, ?folder: SiteFolder) -> Array[LatestFolder]
+
     # The docs of +version+, the latest version of a project, whose pages
     # look as +look+ says, in +folder+ of the site, or in FOLDER.
     def initialize: (_Version version, look: Theme::Look, ?folder: SiteFolder) -> void

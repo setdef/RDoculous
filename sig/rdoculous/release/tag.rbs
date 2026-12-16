@@ -1,10 +1,8 @@
 module RDoculous
   class Release
-    # A tag that names a release, such as v1.2.3 or v1.2.3.4, and what its
-    # name says of the release's version.
+    # The tag of a release, such as v1.2.3 or v1.2.3.4, and what its name
+    # says of the release's version.
     class Tag < Data
-      include Comparable
-
       # A numeric identifier of SemVer 2.0.0, such as 0 or 12, which has no
       # leading zero.
       NUMBER: Regexp
@@ -21,8 +19,8 @@ module RDoculous
       # A whole version as SemVer 2.0.0 writes it, such as 1.0.0-beta.1+exp.
       SEMVER: Regexp
 
-      # The tags of the repository that +git+ reads that name releases, but
-      # prereleases.
+      # The tags of the releases of the repository that +git+ reads,
+      # prereleases included.
       def self.all: (Git git) -> Array[Tag]
 
       # The name of each tag of the repository that +git+ reads that is v
@@ -54,10 +52,10 @@ module RDoculous
       # vMAJOR.MINOR, such as v1.2 for v1.2.3 and v1.0 for v1.
       def folder: () -> SiteFolder
 
-      # Orders tags as RubyGems orders their versions (Gem::Version#<=>), and
-      # two tags of equal versions, such as v1.0 and v1.0.0, as their names
-      # sort, byte by byte.
-      def <=>: (Tag other) -> Integer?
+      # What tags are ordered by: the version, as RubyGems orders versions
+      # (Gem::Version#<=>), then the name, byte by byte, for two tags of
+      # equal versions, such as v1.0 and v1.0.0.
+      def ordering: () -> [Gem::Version, String]
 
       # The name after its v, such as 1.2.3 for v1.2.3, when that is a version
       # as SemVer 2.0.0 writes it, and nil when it isn't, as for v01.2.3.

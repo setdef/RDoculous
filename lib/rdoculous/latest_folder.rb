@@ -9,6 +9,11 @@ module RDoculous
 
     FOLDER = SiteFolder.new([NAME])
 
+    # The latest version's docs are in this folder already when it is the
+    # version's own folder, as when a prerelease has the folder of the latest
+    # release's minor version.
+    def self.parts(version, look:, folder: FOLDER) = (version.folder == folder) ? [] : [new(version, look:, folder:)]
+
     attr_reader :folder
 
     def initialize(version, look:, folder: FOLDER)

@@ -5,8 +5,8 @@ module RDoculous
     # Trunk.
     attr_reader trunk: Trunk
 
-    # Each release the site has docs for, newest first.
-    attr_reader releases: Array[Release]
+    # The releases the site has docs for.
+    attr_reader releases: Releases[Release]
 
     # The folder of the site that holds the docs of the latest version,
     # besides the version's own folder.
@@ -18,26 +18,28 @@ module RDoculous
     # releases at their tags.
     def self.of: (git: Git, sources: Sources, root: _Root) -> Versions
 
-    # Each release among the tags of the repository that +git+ reads that the
-    # site has docs for, newest first, whose docs are built from the files
-    # that +sources+ select.
-    def self.releases: (Git git, Sources sources) -> Array[Release]
+    # The releases among the tags of the repository that +git+ reads that the
+    # site has docs for, whose docs are built from the files that +sources+
+    # select, where the latest folder of the site is +latest_folder+.
+    def self.releases: (Git git, Sources sources, SiteFolder latest_folder) -> Releases[Release]
 
     # The versions +trunk+ and +releases+, with the latest version's docs
     # also in +latest_folder+.
-    def self.new: (trunk: Trunk, releases: Array[Release], latest_folder: SiteFolder) -> instance
-                | (Trunk trunk, Array[Release] releases, SiteFolder latest_folder) -> instance
+    def self.new: (trunk: Trunk, releases: Releases[Release], latest_folder: SiteFolder) -> instance
+                | (Trunk trunk, Releases[Release] releases, SiteFolder latest_folder) -> instance
 
     # The versions +trunk+ and +releases+, with the latest version's docs
     # also in +latest_folder+.
-    def initialize: (trunk: Trunk, releases: Array[Release], latest_folder: SiteFolder) -> void
-                  | (Trunk trunk, Array[Release] releases, SiteFolder latest_folder) -> void
+    def initialize: (trunk: Trunk, releases: Releases[Release], latest_folder: SiteFolder) -> void
+                  | (Trunk trunk, Releases[Release] releases, SiteFolder latest_folder) -> void
 
-    # Trunk, then each release, newest first.
+    # Trunk, then each release the site has docs for, highest first.
     def to_a: () -> Array[_Version]
 
-    # The latest version, which is one of #to_a: the release with the highest
-    # version, or trunk when the project has no release.
+    # The latest version, which is one of #to_a: the latest release
+    # (Releases#latest), the release of the highest version that isn't a
+    # prerelease, as gem install chooses a version without --prerelease, or
+    # trunk when the project has no such release.
     def latest: () -> (Release | Trunk)
   end
 end

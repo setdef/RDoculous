@@ -15,7 +15,7 @@ module RDoculous
 
     # The release at +tag+ of the repository that +git+ reads, whose docs are
     # built from the files that +sources+ select, in +folder+ of the site, or
-    # in the folder of its minor version.
+    # in the folder of its minor version, such as v1.2.
     def initialize: (git: Git, tag: Tag, ?sources: Sources, ?folder: SiteFolder) -> void
 
     # The tag's name, such as v1.2.3.
@@ -34,5 +34,9 @@ module RDoculous
 
     # The version as RubyGems writes it (Tag#gem_version).
     def gem_version: () -> String
+
+    # Whether the version is a prerelease, as RubyGems tells one
+    # (Tag#prerelease?), such as v1.0.0.rc1.
+    def prerelease?: () -> bool
   end
 end

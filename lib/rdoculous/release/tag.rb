@@ -3,14 +3,12 @@
 module RDoculous
   class Release
     class Tag < Data.define(:name)
-      include Comparable
-
       NUMBER = /0|[1-9]\d*/
       PRERELEASE = /#{NUMBER}|\d*[a-zA-Z-][\da-zA-Z-]*/
       BUILD = /[\da-zA-Z-]+/
       SEMVER = /\A#{NUMBER}\.#{NUMBER}\.#{NUMBER}(?:-#{PRERELEASE}(?:\.#{PRERELEASE})*)?(?:\+#{BUILD}(?:\.#{BUILD})*)?\z/
 
-      def self.all(git) = names(git).map { new(it) }.reject(&:prerelease?)
+      def self.all(git) = names(git).map { new(it) }
 
       # RubyGems reads an empty string as the version 0, so git lists only
       # the tags of v and at least one more character.
@@ -24,7 +22,7 @@ module RDoculous
 
       def folder = minor.folder
 
-      def <=>(other) = [version, name] <=> [other.version, other.name]
+      def ordering = [version, name]
 
       def semver = number[SEMVER]
 

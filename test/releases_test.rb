@@ -5,13 +5,43 @@ require_relative "test_helper"
 class ReleasesTest < Minitest::Test
   def test_has_the_newest_release_of_each_minor_version_newest_first = assert_equal %w[v10.1.0 v1.10.0 v1.9.10 v0.1.0], names(%w[v0.1.0 v1.9.2 v1.10.0 v10.1.0 v1.9.10 v1.9.3])
 
-  def test_puts_each_release_s_docs_in_its_minor_version_s_folder = assert_equal [RDoculous::SiteFolder.new(["v1.9"])], releases(%w[v1.9.10]).values
+  def test_puts_each_release_s_docs_in_its_minor_version_s_folder = assert_equal({ "v1.9.10" => "v1.9" }, folders(%w[v1.9.10]))
 
   def test_has_the_release_of_the_highest_version_of_each_minor_version = assert_equal %w[v1.2.3.4 v1.1], names(%w[v1.1 v1.2.3.4 v1.2.3])
 
   def test_has_of_two_equal_versions_the_one_whose_tag_sorts_last = assert_equal %w[v1.2.3 v1.0.0], names(%w[v1.0.0 v1.0 v1.2.3 v01.2.3])
 
-  private def names(tags) = releases(tags).keys.map(&:name)
+  def test_orders_a_release_above_its_prereleases = assert_equal %w[v1.0.0], names(%w[v1.0.0.rc1 v1.0.0 v1.0.0.pre v1.0.0-beta.1])
 
-  private def releases(tags) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }).to_h
+  def test_orders_prereleases_as_rubygems_does = assert_equal [%w[v1.0.0.rc1], %w[v1.0.0.pre]], [names(%w[v1.0.0.pre v1.0.0.rc1 v1.0.0-beta.1]), names(%w[v1.0.0-beta.1 v1.0.0.pre])]
+
+  def test_has_the_highest_prerelease_of_a_minor_version_without_a_release = assert_equal({ "v1.1.0.rc2" => "v1.1", "v1.0.0" => "v1.0" }, folders(%w[v1.0.0 v1.1.0.rc1 v1.1.0.rc2]))
+
+  def test_puts_the_latest_release_in_the_latest_folder_when_a_prerelease_has_its_minor_version_s = assert_equal({ "v1.5.1.rc1" => "v1.5", "v1.5.0" => "latest", "v1.4.2" => "v1.4" }, folders(%w[v1.4.2 v1.5.0 v1.5.1.rc1]))
+
+  def test_puts_the_latest_release_in_its_minor_version_s_folder_beside_a_higher_prerelease_of_another = assert_equal({ "v2.0.0.rc1" => "v2.0", "v1.5.0" => "v1.5" }, folders(%w[v1.5.0 v2.0.0.rc1]))
+
+  def test_puts_no_release_in_the_latest_folder_without_a_release_that_isn_t_a_prerelease = assert_equal({ "v1.0.0.rc1" => "v1.0" }, folders(%w[v1.0.0.rc1]))
+
+  def test_s_latest_is_the_release_of_the_highest_version_that_isn_t_a_prerelease_in_its_folder = assert_equal Placed.new("v1.5.0", "latest"), releases(%w[v1.4.2 v1.5.0 v1.5.1.rc1]).latest
+
+  def test_has_no_latest_without_a_release_that_isn_t_a_prerelease = assert_nil releases(%w[v1.0.0.rc1]).latest
+
+  def test_makes_each_release_once
+    releases = releases(%w[v1.0.0])
+
+    assert_same releases.to_a.first, releases.latest
+  end
+
+  # A release as the block makes it: its tag's name and the path of its
+  # folder.
+  Placed = Data.define(:name, :folder) do
+    def prerelease? = RDoculous::Release::Tag.new(name).prerelease?
+  end
+
+  private def names(tags) = releases(tags).to_a.map(&:name)
+
+  private def folders(tags) = releases(tags).to_a.to_h { [it.name, it.folder] }
+
+  private def releases(tags) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }, latest_folder: RDoculous::LatestFolder::FOLDER) { |tag, folder| Placed.new(tag.name, folder.path) }
 end

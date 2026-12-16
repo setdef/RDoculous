@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A prerelease, such as `v1.3.0.rc1` or `v1.3.0-beta.1`, gets docs: the folder of its minor version, such as `v1.3/`, has the docs of the minor version's highest release, a prerelease or not, so a minor version with only prereleases has its highest prerelease's docs until you tag its release. `latest/` keeps the docs of the highest release that isn't a prerelease, as `gem install` without `--prerelease` chooses a version. With `v1.5.0` and `v1.5.1.rc1`, `v1.5/` has 1.5.1.rc1's docs, and 1.5.0's docs are in `latest/`, where the version switcher and the front page link to them.
+
 ### Changed
 
 - RDoculous leaves `created.rid`, RDoc's record of when it wrote a folder, out of each version's folder of a site.
