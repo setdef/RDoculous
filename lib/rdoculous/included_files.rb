@@ -8,7 +8,7 @@ module RDoculous
 
     private def page = Pathname(@input_file_name).relative_path_from(root).to_s
 
-    private def warn(message, ...) = super(message.gsub(@input_file_name, page), ...)
+    private def warn(*messages, **) = super(*messages.map { it.gsub(@input_file_name, page) }, **)
 
     private def root = @include_path.last
   end
