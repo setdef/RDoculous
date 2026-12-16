@@ -5,6 +5,8 @@ require "cgi/escape"
 module RDoculous
   module HtmlPage
     class Tag < Data.define(:name, :attributes)
+      URL_ATTRIBUTES = %w[src longdesc cite].freeze
+
       def self.all(html) = Reader.new.read(html)
 
       def self.urls(html) = all(html).flat_map(&:urls)
@@ -15,7 +17,7 @@ module RDoculous
 
       def href = (attributes["href"] if link?)
 
-      def urls = [href, attributes["src"], *srcset].compact
+      def urls = [href, *attributes.values_at(*URL_ATTRIBUTES), *srcset].compact
 
       def anchors = [attributes["id"], (attributes["name"] if link?)].compact
 

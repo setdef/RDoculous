@@ -6,7 +6,7 @@ module RDoculous
   module HtmlPage
     class Tag
       class Reader
-        SELECTOR = Selma::Selector.new(match_element: "[href], [src], [srcset], [id], [name]")
+        SELECTOR = Selma::Selector.new(match_element: %w[href srcset id name].concat(Tag::URL_ATTRIBUTES).map { "[#{it}]" }.join(", "))
 
         def initialize = @tags = []
 

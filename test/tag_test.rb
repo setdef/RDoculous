@@ -33,6 +33,8 @@ class TagTest < Minitest::Test
 
   def test_lists_the_urls_a_tag_shows_or_links_to = assert_equal %w[a.html logo.png data.csv], urls(%(<a href="a.html">A</a><img src="logo.png" alt="Logo"><a href="data.csv">D</a>))
 
+  def test_lists_the_urls_of_the_longer_description_of_an_image_and_the_source_of_a_quote = assert_equal %w[logo.png logo.txt source.html], urls(%(<img src="logo.png" longdesc="logo.txt"><q cite="source.html">Q</q>))
+
   def test_lists_the_urls_of_a_srcset_without_their_descriptors = assert_equal %w[dark.png wide.png], urls(%(<source srcset="dark.png 1x, wide.png 640w">))
 
   def test_lists_the_urls_of_a_srcset_that_a_comma_alone_separates = assert_equal %w[a.png b.png], urls(%(<source srcset="a.png, b.png">))

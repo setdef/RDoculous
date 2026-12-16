@@ -9,6 +9,8 @@ class RawLinksTest < Minitest::Test
 
   def test_notes_every_file_of_a_raw_html_block = assert_equal %w[doc/a.png doc/b.csv], linked(%(<div><img src="a.png"><a href='b.csv'>b</a></div>\n))
 
+  def test_notes_the_files_the_longer_description_of_an_image_and_the_source_of_a_quote_name = assert_equal %w[doc/logo.png doc/logo.txt doc/source.html], linked(%(<p><img src="logo.png" longdesc="logo.txt"><q cite="source.html">Q</q></p>\n))
+
   def test_reads_the_escapes_of_a_raw_html_block_s_attribute = assert_equal ["doc/a&b.png"], linked(%(<p><img src="a&amp;b.png"></p>\n))
 
   def test_leaves_out_what_a_raw_html_block_links_to_that_leads_to_no_file_to_copy = assert_equal %w[doc/logo.png], linked(%(<p><img src="logo.png"> <a href="https://example.com/a.png">web</a> <a href="#install">here</a> <a href="tour.md">the tour</a> <img src="../../secret.png"></p>\n))

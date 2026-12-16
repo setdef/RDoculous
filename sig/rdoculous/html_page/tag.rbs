@@ -12,6 +12,9 @@ module RDoculous
       # never HTML.
       def self.urls: (String html) -> Array[String]
 
+      # The attributes, other than href and srcset, whose value is a URL.
+      URL_ATTRIBUTES: Array[String]
+
       # The tag that +element+ starts, with its attributes' values as a
       # browser reads them.
       def self.of: (Selma::HTML::Element element) -> Tag
@@ -33,8 +36,8 @@ module RDoculous
       # one.
       def href: () -> String?
 
-      # The URLs the tag shows or links to: its src, the URLs of its srcset,
-      # and a link's href.
+      # The URLs the tag shows or links to: a link's href, its src, longdesc,
+      # and cite, and the URLs of its srcset.
       def urls: () -> Array[String]
 
       # The places on the page the tag gives a fragment to lead to: its id,

@@ -123,6 +123,8 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_notes_the_file_a_tag_in_a_block_shows = assert_equal %w[doc/images/raw.png], noted(%(<img src="images/raw.png">\n))
 
+  def test_notes_the_files_the_longer_description_of_an_image_and_the_source_of_a_quote_name = assert_equal %w[doc/logo.png doc/logo.txt doc/source.html], noted(%(<p><img src="logo.png" longdesc="logo.txt"><q cite="source.html">Q</q></p>\n))
+
   def test_notes_the_files_a_picture_shows_for_a_dark_theme = assert_equal %w[doc/images/dark.png doc/images/light.png], noted(%(<picture><source srcset="images/dark.png"><img src="images/light.png"></picture>\n))
 
   def test_notes_the_file_a_tag_in_a_paragraph_links_to = assert_equal %w[doc/prices.csv], noted(%(See <a href="prices.csv">prices</a>.\n))
