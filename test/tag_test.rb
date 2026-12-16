@@ -23,6 +23,8 @@ class TagTest < Minitest::Test
 
   def test_reads_the_links_inside_each_noscript_element = assert_equal %w[a.html b.html c.html d.html], hrefs(%(<noscript><a href="a.html">A</a></noscript><a href="b.html">B</a><noscript><a href="c.html">C</a><noscript><a href="d.html">D</a></noscript>)).sort
 
+  def test_reads_no_tag_across_two_noscript_elements = assert_empty hrefs(%(<noscript><a href="a.html</noscript><noscript>">A</a></noscript>))
+
   def test_reads_an_id_inside_a_noscript_element = assert_equal %w[top], anchors(%(<noscript><h1 id="top">T</h1></noscript>))
 
   def test_reads_the_end_of_a_script_that_has_a_space_before_its_closing_bracket = assert_equal %w[a.html], hrefs(%(<script>'<a href="x.html">'</script ><a href="a.html">A</a>))
