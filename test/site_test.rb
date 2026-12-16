@@ -5,9 +5,9 @@ require_relative "test_helper"
 require_relative "support/shop"
 
 class SiteTest < Minitest::Test
-  def self.build_into(output, project: RDoculous::Project.at(Shop.repository.root))
+  def self.build_into(output, project: RDoculous::Project.at(Shop.repository.root), built_sites: RDoculous::BuiltSites.in(TEST_STATE))
     err = StringIO.new
-    RDoculous::Site.new(project:, output:, err:).build
+    RDoculous::Site.new(project:, output:, err:, built_sites:).build
     [output, err.string]
   end
 
@@ -20,7 +20,7 @@ class SiteTest < Minitest::Test
     def style_sheets(_folder) = []
   end
 
-  def test_has_trunk_the_highest_release_of_each_minor_version_latest_and_the_libraries = assert_equal %w[.rdoculous-site index.html latest libraries trunk v1.1 v1.2 v1.3], Dir.children(output).sort
+  def test_has_trunk_the_highest_release_of_each_minor_version_latest_and_the_libraries = assert_equal %w[index.html latest libraries trunk v1.1 v1.2 v1.3], Dir.children(output).sort
 
   def test_leaves_out_the_record_rdoc_keeps_of_when_it_wrote_a_folder = assert_empty Dir.glob("**/created.rid", base: output)
 
@@ -120,7 +120,7 @@ class SiteTest < Minitest::Test
 
     assert_includes File.read(File.join(public, "index.html")), "Release 1.5.0."
     assert_includes File.read(File.join(public, "v1.5", "index.html")), '<a href="../index.html" aria-current="false">v1.5.0 (latest)</a>'
-    assert_equal %w[.rdoculous-site css index.html js libraries trunk v1.5], Dir.children(public).sort & %w[.rdoculous-site css index.html js latest libraries trunk v1.5]
+    assert_equal %w[css index.html js libraries trunk v1.5], Dir.children(public).sort & %w[css index.html js latest libraries trunk v1.5]
   ensure
     repository&.delete
   end
@@ -229,18 +229,18 @@ class SiteTest < Minitest::Test
     assert_match(/\A\.rdoculous-/, peeking.seen.first)
   end
 
-  def test_marks_the_folder_as_one_it_built = in_folder do |public|
-    SiteTest.build_into(public, project: cart)
+  def test_records_the_folder_as_one_it_built_outside_it = in_folder do |public|
+    SiteTest.build_into(public, project: cart, built_sites: built_sites = RDoculous::BuiltSites.in(File.join(File.dirname(public), "state")))
 
-    assert_equal "RDoculous wrote this folder, and replaces all of it on its next build.\n", File.read(File.join(public, ".rdoculous-site"))
+    assert built_sites.built?(public)
+    assert_equal %w[index.html latest libraries trunk], Dir.children(public).sort
   end
 
   def test_replaces_a_folder_it_built = in_folder do |public|
     SiteTest.build_into(public)
-    File.write(File.join(public, "trunk", "stale.html"), "")
-    SiteTest.build_into(public)
+    SiteTest.build_into(public, project: cart)
 
-    refute_path_exists File.join(public, "trunk", "stale.html")
+    refute_path_exists File.join(public, "v1.1")
   end
 
   def test_builds_into_an_empty_folder = in_folder do |public|
@@ -490,6 +490,29 @@ puts 1
 
     assert_equal "#{public} holds files that RDoculous didn't write; name an empty folder, or one RDoculous built, with --output", error.message
     assert_equal %w[keep.txt], Dir.children(public)
+  end
+
+  def test_refuses_a_site_that_it_has_no_record_of = in_folder do |public|
+    SiteTest.build_into(public, project: cart, built_sites: RDoculous::BuiltSites.in(File.join(File.dirname(public), "other-state")))
+
+    assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: cart) }
+    assert_path_exists File.join(public, "trunk", "index.html")
+  end
+
+  def test_refuses_a_site_it_built_that_someone_added_a_file_to = in_folder do |public|
+    SiteTest.build_into(public, project: cart)
+    File.write(File.join(public, "CNAME"), "docs.example.com")
+
+    assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: cart) }
+    assert_equal "docs.example.com", File.read(File.join(public, "CNAME"))
+  end
+
+  def test_refuses_a_site_it_built_that_moved_to_another_path = in_folder do |public|
+    SiteTest.build_into(public, project: cart)
+    File.rename(public, moved = "#{public}-moved")
+
+    assert_raises(RDoculous::Error) { SiteTest.build_into(moved, project: cart) }
+    assert_path_exists File.join(moved, "trunk", "index.html")
   end
 
   def test_refuses_a_file = in_folder do |public|

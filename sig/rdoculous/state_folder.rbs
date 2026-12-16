@@ -1,0 +1,15 @@
+module RDoculous
+  # The folder where RDoculous keeps what lasts between builds on this
+  # computer, for this user.
+  module StateFolder
+    # How etcetera names RDoculous in the folders it gives.
+    APP: Etcetera::AppStrategy::AppStrategyArgs
+
+    # The state folder that +convention+ gives RDoculous, or its data folder
+    # under a convention without state folders, as Apple's and Windows' are.
+    # By default the convention is the one that etcetera gives command-line
+    # programs: Windows' on Windows, and the XDG Base Directory
+    # Specification's elsewhere, macOS included.
+    def self.of: (?Etcetera::_AppStrategy convention) -> String
+  end
+end

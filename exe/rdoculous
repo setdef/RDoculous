@@ -3,4 +3,4 @@
 
 require_relative "../lib/rdoculous"
 
-exit RDoculous::CommandLine.new(out: $stdout, err: $stderr, folder: Dir.pwd).run(ARGV)
+exit RDoculous::CommandLine.new(out: $stdout, err: $stderr, folder: Dir.pwd, built_sites: RDoculous::BuiltSites.in(RDoculous::StateFolder.of)).run(ARGV)

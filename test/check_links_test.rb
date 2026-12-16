@@ -141,7 +141,7 @@ class CheckLinksTest < Minitest::Test
 
   private def build
     err = StringIO.new
-    status = RDoculous::CommandLine.new(out: StringIO.new, err:, folder: @repository.root).run(["build"])
+    status = RDoculous::CommandLine.new(out: StringIO.new, err:, folder: @repository.root, built_sites: RDoculous::BuiltSites.in(TEST_STATE)).run(["build"])
     [status, err.string]
   end
 end

@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A prerelease, such as `v1.3.0.rc1` or `v1.3.0-beta.1`, gets docs: the folder of its minor version, such as `v1.3/`, has the docs of the minor version's highest release, a prerelease or not, so a minor version with only prereleases has its highest prerelease's docs until you tag its release. `latest/` keeps the docs of the highest release that isn't a prerelease, as `gem install` without `--prerelease` chooses a version. With `v1.5.0` and `v1.5.1.rc1`, `v1.5/` has 1.5.1.rc1's docs, and 1.5.0's docs are in `latest/`, where the version switcher and the front page link to them.
 
+### Changed
+
+- RDoculous keeps its record of the sites it built in its state folder, `~/.local/state/rdoculous` (or `$XDG_STATE_HOME/rdoculous`) on Linux and macOS and `%APPDATA%\setdef\RDoculous\data` on Windows, instead of a `.rdoculous-site` file in each site.
+- A build refuses an output folder whose site someone changed or added a file to, such as a `CNAME`, and a site built for another user or on another computer. Delete such a folder, or name another with `--output`.
+
 ## [0.7.3] - 2026-12-16
 
 ### Changed

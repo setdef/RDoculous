@@ -122,7 +122,7 @@ class CommandLineTest < Minitest::Test
 
   private def run_with(*arguments, folder: @folder, err: StringIO.new)
     out = StringIO.new
-    status = RDoculous::CommandLine.new(out:, err:, folder:).run(arguments)
+    status = RDoculous::CommandLine.new(out:, err:, folder:, built_sites: RDoculous::BuiltSites.in(TEST_STATE)).run(arguments)
     [status, out.string, err.string]
   end
 end

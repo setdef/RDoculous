@@ -1,0 +1,30 @@
+module RDoculous
+  # What a site's folder holds, as RDoculous compares it between builds:
+  # each file's and folder's path inside the site, its type, and each file's
+  # size and modification time, at the precision File::Stat gives.
+  class SiteListing
+    @folder: String
+
+    # The listing of the site in +folder+.
+    def initialize: (String folder) -> void
+
+    # The SHA-256 digest of the listing, in hexadecimal. It differs once
+    # anyone adds, removes, renames, or rewrites a file or folder in the
+    # site, or changes a file's modification time.
+    def digest: () -> String
+
+    # The listing as RDoculous records it: the real path of its folder, as
+    # bytes, and its digest. Raises SystemCallError when the folder doesn't
+    # exist.
+    def to_h: () -> Hash[String, String]
+
+    private
+
+    # The path inside the site of each file and folder it holds, hidden ones
+    # included, in order.
+    def paths: () -> Array[String]
+
+    # Each file and folder the site holds, in the order of their paths.
+    def entries: () -> Array[Entry]
+  end
+end

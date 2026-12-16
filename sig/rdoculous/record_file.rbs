@@ -1,0 +1,34 @@
+module RDoculous
+  # A file that RDoculous keeps between builds, of a map of strings to
+  # strings, none of which holds a NUL.
+  class RecordFile
+    # What ends each key and each value in the file.
+    TERMINATOR: String
+
+    @path: String
+
+    # +map+ as the file holds it.
+    def self.encoded: (Hash[String, String] map) -> String
+
+    # The map that .encoded wrote as +bytes+.
+    def self.decoded: (String bytes) -> Hash[String, String]
+
+    # The file at +path+, which may not exist yet.
+    def initialize: (String path) -> void
+
+    # The map in the file, or an empty one when the file doesn't exist.
+    # Raises Error, with the file's path, when it can't read the file.
+    def read: () -> Hash[String, String]
+
+    # Replaces the map in the file with +map+, and makes the folders that
+    # hold the file. Raises Error, with the file's path, when it can't write
+    # the file.
+    def write: (Hash[String, String] map) -> void
+
+    private
+
+    # Yields, and raises Error, with the file's path, in place of a system
+    # error.
+    def guarded: [T] () { () -> T } -> T
+  end
+end

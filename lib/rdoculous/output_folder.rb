@@ -5,11 +5,12 @@ require "tmpdir"
 
 module RDoculous
   class OutputFolder
-    MARKER = ".rdoculous-site"
-
     READABLE = 0o777 & ~File.umask
 
-    def initialize(path) = @path = File.expand_path(path)
+    def initialize(path, built_sites)
+      @path = File.expand_path(path)
+      @built_sites = built_sites
+    end
 
     def to_s = @path
 
@@ -30,14 +31,19 @@ module RDoculous
     end
 
     private def swap(folder)
-      File.write(File.join(folder, MARKER), "RDoculous wrote this folder, and replaces all of it on its next build.\n")
       # Dir.mktmpdir makes a folder that only its owner can read, and a web
       # server that serves the site may run as another user.
       File.chmod(READABLE, folder)
       # A signal between renaming the old site aside and renaming the new one
-      # into its place would leave the output folder missing, and one during
-      # the old site's deletion would leave half of it beside the output folder.
-      Thread.handle_interrupt(SignalException => :never) { put_in_place(folder) }
+      # into its place would leave the output folder missing, one during the
+      # old site's deletion would leave half of it beside the output folder,
+      # and one before the record would leave the new site unrecorded.
+      Thread.handle_interrupt(SignalException => :never) do
+        put_in_place(folder)
+        # Recorded once in place, so that the record lists the site as a
+        # reader finds it.
+        @built_sites.record(@path)
+      end
     end
 
     private def put_in_place(folder)
@@ -55,6 +61,6 @@ module RDoculous
       raise Error, "#{@path} holds files that RDoculous didn't write; name an empty folder, or one RDoculous built, with --output" if File.exist?(@path) && !ours?
     end
 
-    private def ours? = File.directory?(@path) && (Dir.empty?(@path) || File.file?(File.join(@path, MARKER)))
+    private def ours? = File.directory?(@path) && (Dir.empty?(@path) || @built_sites.built?(@path))
   end
 end

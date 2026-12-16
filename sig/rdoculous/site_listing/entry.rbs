@@ -1,0 +1,35 @@
+module RDoculous
+  class SiteListing
+    # One file or folder of a site, as its listing has it.
+    class Entry < Data
+      # The path of the file or folder inside the site.
+      attr_reader path: String
+
+      # What File.lstat gives for the file or folder.
+      attr_reader stat: File::Stat
+
+      # The entry at +path+ inside the site, whose File.lstat is +stat+.
+      def self.new: (path: String, stat: File::Stat) -> instance
+                  | (String path, File::Stat stat) -> instance
+
+      # The entry at +path+ inside the site, whose File.lstat is +stat+.
+      def initialize: (path: String, stat: File::Stat) -> void
+
+      # The entry as bytes: its path, its type, and, for a file, its size and
+      # its modification time, at the precision File::Stat gives.
+      def to_s: () -> String
+
+      private
+
+      # The path, the type, and the contents' facts.
+      def facts: () -> Array[String | Integer | Rational | nil]
+
+      # A file's measures, or nils for a folder, whose contents are entries
+      # of their own.
+      def contents: () -> Array[Integer | Rational | nil]
+
+      # The size and modification time of the file.
+      def measures: () -> [Integer, Rational]
+    end
+  end
+end
