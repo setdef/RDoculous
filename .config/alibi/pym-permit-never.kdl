@@ -39,4 +39,23 @@ alibi "lib/rdoculous/html_page/tag/noscripts.rb" {
         """#
 }
 
-seal "sha256:d8b49b4cc6ae44789d2d280428c3c0a9b57a1f2662a0e280f795ff04a13b7052"
+alibi "lib/rdoculous/git_checkout.rb" {
+    id "5f42de6"
+    snippet #"""
+            # pym permit next-line NullLiteral: CommandLine calls announce on whichever checkout it has and reads nothing that announce returns, so a git checkout that returns another value than nil changes nothing a caller can see
+        """#
+    tried #"""
+        Replaced `= nil` with an empty body, `def announce(_err); end` (a7a5c4a). It gives Poka-Yoke Mutation no literal to change, but the code does the same, so it only hides the line from the tool, as c6d9c1d says of 95ad140. 65a374e undoes it. I also weighed a test that asserts `announce` returns nil, and did not write it: `Checkout`'s interface declares the return `void` (sig/rdoculous/git_checkout.rbs), so the test would pin a value that no caller reads.
+        """#
+    evidence #"""
+        Run `pym verify -s lib/rdoculous/git_checkout.rb` with the permit comment deleted, at 65a374e, with Poka-Yoke Mutation 0.2.0 on Linux. It reports `[FalselyAccepted] NullLiteral` at git_checkout.rb:11:26, `def announce(_err) = nil` changed to `def announce(_err) = "pym was here!"`, which all 27 poka-yokes that run the line accept. `grep -rn "\.announce(" lib` finds one caller, `CommandLine#project` (command_line.rb:45), which discards the value.
+        """#
+    unfixable #"""
+        Nothing reads what `announce` returns, and the interface leaves it `void`, so no poka-yoke can reject a changed return value without checking an accident of the code. Every body that gives Poka-Yoke Mutation no literal to change is the same code written another way, which AGENTS.md's Quality section forbids as steering by the tool.
+        """#
+    reason #"""
+        `GitCheckout` has nothing to announce, since it reads files from git as RDoculous reads them unless git can't, and `CommandLine` reads nothing that `announce` returns, so the red rabbit behaves as the code does.
+        """#
+}
+
+seal "sha256:9b5518c1a9676de4eabc086d917b93596bf22e46ba529077fb3d9241d6ae2294"
