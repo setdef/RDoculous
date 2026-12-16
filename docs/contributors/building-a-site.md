@@ -108,6 +108,21 @@ A project's old releases hold files that today's parsers can't read, such as a s
 - RDoculous's `Error` must pass the rescue: a build that left out a file whose `:include:` leads outside the version would publish the rest.
 - RDoc passes RBS the text without a file name, so RBS calls the file `a.rbs` in its message; RDoculous drops that name, since the report gives the path.
 
+## HTML that selma can't read stops the build
+
+RDoculous reads raw HTML with selma, which wraps lol-html: the sanitizer, the link check, and the titles of pages all go through it. lol-html stops on HTML whose meaning depends on how a browser reads it, such as a `<script>` after an open `<frameset>`, and selma raises a `RuntimeError` whose message starts with `ParsingAmbiguity(`. A build that meets such HTML stops with a one-line message, and a project fixes the HTML.
+
+- **Reading the HTML is out of reach.** lol-html has a setting that reads such HTML anyway (`with_strict(false)` in lol_html 3.0.1), and selma 0.5.4 never sets it (checked 2026-12-15 in both sources). Reading the HTML would take a change in selma or another parser, and Nokogiri, the other engine that takes html-pipeline's allowlist, doesn't build its libxml2 on macOS without `xz`.
+- **One class matches selma's message.** selma raises a plain `RuntimeError` for the ambiguity, so `HtmlPage::Ambiguity` is the one place that reads its message, and it turns the match into an `Error`. A test gives selma the HTML and checks the match, so a selma that rewords the message fails the tests, rather than letting a backtrace through.
+- **Each caller gives the guard where its HTML came from,** since the guard can't know. A Markdown page's HTML is read for the links of each raw tag and by the sanitizer, and the sanitizer reads it again when another page links to one of its headings, while that other page renders. So the guard is `GitHubMarkdown::Origin`'s, the file's converter and path, and the message gives the path of the file whose HTML it is, whichever page asked.
+- **A Ruby comment's message gives the page, not the file.** RDoc's formatter has the page's path when it reaches raw HTML, and a class can be documented in several files, so the comment's file would have to be carried through `LinkNotes` and `RawLinks` for this one case.
+- **RDoc hides the `Error`, and `Theme::Factory#run` finds it.** RDoc rescues every fault raised while it writes a page and raises an `RDoc::Error`, with the fault as its cause. The command line reports only an `Error` of RDoculous's, so the factory, which runs RDoc's generation, raises the cause in its place. A fault that isn't an `Error` of RDoculous's keeps RDoc's error and its backtrace, since the backtrace is what a maintainer needs for a fault no one expected. The message gets the version's label, because a comment's page path, such as `A.html`, is the same in every version.
+
+### Traps
+
+- Any code that hands raw HTML to selma, or to html-pipeline, which runs selma, must go through `HtmlPage::Ambiguity.guard`. A call outside it stops the build with RDoc's backtrace for a project's HTML.
+- `PageNotes#html` has no guard, because the readers before it, `RawLinks` for a comment and the sanitizer for a page, already stopped the build on the same text. A reader of HTML that comes from somewhere else needs one.
+
 ## The theme
 
 RDoculous's theme, `Theme`, is RDoc's Aliki theme with RDoculous's partials rendered through RDoc's hooks.
