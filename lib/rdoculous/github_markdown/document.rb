@@ -6,12 +6,12 @@ module RDoculous
       # What each type of node that holds a URL is to a rendering.
       TARGETS = { link: Link, image: Image, html_block: RawHtml, html_inline: RawHtml }.freeze
 
-      attr_reader :root, :markdown, :targets
+      attr_reader :root, :origin, :targets
 
-      def initialize(root, markdown)
+      def initialize(root, origin)
         super()
         @root = root
-        @markdown = markdown
+        @origin = origin
         @nodes = root.walk.group_by(&:type)
         @targets = TARGETS.flat_map { |type, kind| of(type, kind) }
       end
@@ -22,9 +22,11 @@ module RDoculous
 
       def title = headings.first&.html
 
-      def html(page:) = markdown.html(root, page:)
+      def html(page:) = origin.html(root, page:)
 
       def anchor(fragment) = page_ids.anchor(fragment)
+
+      def lead_from(rendering) = origin.reading { targets.each { it.lead_from(rendering) } }
 
       private def page_ids = @page_ids ||= PageIds.of(html(page: Page::MAIN))
 

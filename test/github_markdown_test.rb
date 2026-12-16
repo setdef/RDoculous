@@ -94,7 +94,7 @@ class GitHubMarkdownTest < Minitest::Test
   def test_anchors_a_percent_encoded_fragment_that_names_a_heading = assert_equal "user-content-caf%C3%A9", document("# Café\n").anchor("caf%C3%A9")
 
   def test_renders_a_page_once_to_find_its_ids_for_all_the_links_to_it = Counting.new.then { |sanitizer|
-    page = RDoculous::GitHubMarkdown.new(sanitizer:).document("# Hello\n")
+    page = RDoculous::GitHubMarkdown.new(sanitizer:).document("# Hello\n", file: "README.md")
     3.times { page.anchor("hello") }
 
     assert_equal 1, sanitizer.cleaned
@@ -128,7 +128,7 @@ class GitHubMarkdownTest < Minitest::Test
 
   private def markdown = RDoculous::GitHubMarkdown.new(sanitizer: Marking.new)
 
-  private def document(text) = markdown.document(text)
+  private def document(text) = markdown.document(text, file: "README.md")
 
   private def html(text) = document(text).html(page: "index.html")
 end

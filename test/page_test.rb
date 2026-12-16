@@ -18,6 +18,12 @@ class PageTest < Minitest::Test
 
   def test_has_its_file_s_name_as_plain_text_without_a_heading = assert_equal "a&b", page("No heading.\n", page_name: "a&b").plain_title
 
+  def test_stops_the_build_with_its_file_when_its_title_has_html_that_a_browser_could_read_in_more_than_one_way
+    error = assert_raises(RDoculous::Error) { RDoculous::Page.new(path: "doc/tour/start_md.html", title: "<frameset><script>1</script></frameset>", file: "doc/tour/start.md").plain_title }
+
+    assert_match(%r{\Adoc/tour/start\.md has HTML that a browser could read in more than one way}, error.message)
+  end
+
   def test_keeps_its_path = assert_equal "doc/tour/start_md.html", page.path
 
   def test_is_in_the_folders_that_hold_its_file = assert_equal %w[doc tour], page.folders

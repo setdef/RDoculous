@@ -6,7 +6,7 @@ module RDoculous
       def self.of(document, formatter) = new(document:, path: formatter.from_path, file: formatter.context)
 
       def html
-        document.targets.each { it.lead_from(self) }
+        document.lead_from(self)
         document.html(page: path)
       end
 

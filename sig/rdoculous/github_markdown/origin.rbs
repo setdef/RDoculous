@@ -1,0 +1,30 @@
+module RDoculous
+  class GitHubMarkdown
+    # A Markdown file that a page is of: the converter that parsed it, and the
+    # file's path in the version, which a message about the file gives.
+    class Origin < Data
+      # The converter that parsed the file, which renders its page.
+      attr_reader markdown: GitHubMarkdown
+
+      # The file's path in the version.
+      attr_reader file: String
+
+      # The origin of the file at +file+, which +markdown+ parsed.
+      def self.new: (markdown: GitHubMarkdown, file: String) -> instance
+
+      # The origin of the file at +file+, which +markdown+ parsed.
+      def initialize: (markdown: GitHubMarkdown, file: String) -> void
+
+      # The cleaned HTML of +root+, the file's parsed document, as
+      # GitHubMarkdown#html gives it. Stops the build with a message that
+      # gives the file's path when a browser could read the HTML in more than
+      # one way.
+      def html: (Commonmarker::Node root, page: String) -> String
+
+      # Runs the block, which reads the file's HTML, and stops the build with
+      # a message that gives the file's path when a browser could read the
+      # HTML in more than one way. Returns what the block returns.
+      def reading: [T] () { () -> T } -> T
+    end
+  end
+end

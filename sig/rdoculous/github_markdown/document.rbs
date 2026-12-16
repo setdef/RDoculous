@@ -26,15 +26,22 @@ module RDoculous
       # The parsed document.
       attr_reader root: Commonmarker::Node
 
-      # The converter that parsed it, which renders it.
-      attr_reader markdown: GitHubMarkdown
+      # The file that it was parsed from, and the converter that renders it.
+      attr_reader origin: Origin
 
       # The page's links, images, and pieces of raw HTML, each with the URLs
       # the file gives it.
       attr_reader targets: Array[_Target]
 
-      # The page that +root+, which +markdown+ parsed, is.
-      def initialize: (Commonmarker::Node root, GitHubMarkdown markdown) -> void
+      # The page that +root+, which was parsed from the file +origin+ gives,
+      # is.
+      def initialize: (Commonmarker::Node root, Origin origin) -> void
+
+      # Leads the URLs of each of the page's targets from the page that
+      # +rendering+ renders. Stops the build with a message that gives the
+      # file's path when a browser could read the HTML of a target in more
+      # than one way.
+      def lead_from: (Rendering rendering) -> Array[_Target]
 
       # The page as +visitor+ renders it: the page's HTML for RDoc's
       # formatter of a page, which leads each link from where the page

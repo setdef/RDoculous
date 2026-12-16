@@ -14,7 +14,7 @@ module RDoculous
 
       def scan = @file.tap { it.comment = comment }
 
-      private def comment = RDoc::Comment.new(@text, @file).tap { it.document = @markdown.document(@text) }
+      private def comment = RDoc::Comment.new(@text, @file).tap { it.document = @markdown.document(@text, file: @file.relative_name) }
     end
   end
 end

@@ -30,8 +30,9 @@ module RDoculous
     def initialize: (sanitizer: _Sanitizer) -> void
 
     # The document that +text+, a Markdown file's UTF-8 text, parses to, a
-    # new one that nothing but its file holds.
-    def document: (String text) -> Document
+    # new one that nothing but its file holds. +file+ is the file's path in
+    # the version.
+    def document: (String text, file: String) -> Document
 
     # +text+, a file's bytes, as UTF-8, with a replacement character for each
     # byte that isn't.
@@ -44,7 +45,8 @@ module RDoculous
 
     private
 
-    # The document of +text+, parsed.
-    def parsed: (String text) -> Document
+    # The document of +text+, the text of the file that +origin+ gives,
+    # parsed.
+    def parsed: (String text, Origin origin) -> Document
   end
 end

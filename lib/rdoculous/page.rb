@@ -10,7 +10,7 @@ module RDoculous
 
     def self.title(file) = PageText.of(file).title || ERB::Util.h(file.page_name)
 
-    def plain_title = PlainText.of(title)
+    def plain_title = HtmlPage::Ambiguity.guard(file) { PlainText.of(title) }
 
     def anchor_text(calls) = calls.apply(AnchorText.at(file, plain_title)).html(title)
 

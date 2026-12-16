@@ -19,6 +19,24 @@ class AmbiguousHtmlTest < Minitest::Test
     assert_equal [1, stopped("trunk: A.html")], build
   end
 
+  def test_stops_a_build_on_raw_html_in_a_markdown_page_with_the_file_and_the_version
+    @repository.write("README.md" => "# Shop\n\n#{AMBIGUOUS}\n").commit
+
+    assert_equal [1, stopped("trunk: README.md")], build
+  end
+
+  def test_stops_a_build_on_ambiguity_that_only_the_whole_page_has
+    @repository.write("README.md" => "# Shop\n", "doc/guide.md" => "# Guide\n\nA <frameset> b <script>1</script> c\n").commit
+
+    assert_equal [1, stopped("trunk: doc/guide.md")], build
+  end
+
+  def test_names_the_file_of_the_page_that_has_the_html_when_another_page_links_to_it
+    @repository.write("README.md" => "# Shop\n\nSee [the guide](doc/guide.md#guide).\n", "doc/guide.md" => "# Guide\n\nA <frameset> b <script>1</script> c\n").commit
+
+    assert_equal [1, stopped("trunk: doc/guide.md")], build
+  end
+
   private def stopped(origin) = "rdoculous: building trunk\nrdoculous: #{origin} has HTML that a browser could read in more than one way, so RDoculous can't read it: #{SELMA}\n"
 
   private def build
