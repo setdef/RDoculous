@@ -16,13 +16,7 @@ class PageTest < Minitest::Test
 
   def test_has_its_title_as_plain_text = assert_equal "The guide <b> & more", page("## The `guide` &lt;b&gt; &amp; *more*\n").plain_title
 
-  def test_reads_a_title_s_html_as_a_browser_does = assert_equal "The guide & more", RDoculous::Page.plain(%(The <span title="a > b">guide</span><!-- <b> --> &amp; more))
-
   def test_has_its_file_s_name_as_plain_text_without_a_heading = assert_equal "a&b", page("No heading.\n", page_name: "a&b").plain_title
-
-  def test_is_located_at_its_path_but_for_the_main_page = assert_equal "doc/guide_md.html", RDoculous::Page.located(Parsed.new(path: "doc/guide_md.html", http_url: "doc/guide_md.html", full_name: "", page_name: "", comment: ""))
-
-  def test_is_located_at_its_file_s_own_page_as_the_main_page = assert_equal "README_md.html", RDoculous::Page.located(Parsed.new(path: "index.html", http_url: "README_md.html", full_name: "", page_name: "", comment: ""))
 
   def test_keeps_its_path = assert_equal "doc/tour/start_md.html", page.path
 

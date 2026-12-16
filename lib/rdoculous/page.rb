@@ -1,26 +1,16 @@
 # frozen_string_literal: true
 
-require "cgi/escape"
 require "erb"
-require "selma"
 
 module RDoculous
   class Page < Data.define(:path, :title, :file)
     MAIN = "index.html"
 
-    # selma's default sanitizer allows no element, so the rewriter keeps only
-    # the text a browser shows.
-    TEXT = Selma::Rewriter.new
-
     def self.of(file) = new(path: file.http_url, title: title(file), file: file.full_name)
 
     def self.title(file) = PageText.of(file).title || ERB::Util.h(file.page_name)
 
-    def self.located(current) = current.path.then { (it == MAIN) ? current.http_url : it }
-
-    def self.plain(html) = CGI.unescapeHTML(TEXT.rewrite(html))
-
-    def plain_title = Page.plain(title)
+    def plain_title = PlainText.of(title)
 
     def anchor_text(calls) = calls.apply(AnchorText.at(file, plain_title)).html(title)
 

@@ -6,11 +6,6 @@ module RDoculous
     # index.html.
     MAIN: String
 
-    # Rewrites HTML to the text a browser shows: without its tags, its
-    # comments, and the contents of elements such as script, and with its
-    # character references as written.
-    TEXT: Selma::Rewriter
-
     # The page made from +file+, which RDoc has parsed, at the path of the
     # file's page, such as README_md.html for README.md, even when the file
     # is the main page, which RDoc renders as the version's index.html too.
@@ -20,17 +15,6 @@ module RDoculous
     # The <code>guide</code>; or the file's name without its extension, as
     # escaped HTML, when the file has no heading.
     def self.title: (RDoc::TopLevel file) -> String
-
-    # The path at which the sidebar lists the page that +current+ renders: its
-    # path, but for the main page, where RDoc writes index.html for the file,
-    # its file's own page, such as README_md.html, which is where the sidebar
-    # lists that file.
-    def self.located: (_Linked current) -> String
-
-    # +html+, a title, as text, as a browser shows it: without its tags and
-    # comments, whatever their attributes hold, and with its character
-    # references read.
-    def self.plain: (String html) -> String
 
     # The page's path in the version's docs, such as doc/guide_md.html.
     attr_reader path: String
