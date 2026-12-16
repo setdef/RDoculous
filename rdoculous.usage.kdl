@@ -27,3 +27,11 @@ flag "--version"
 cmd "build" {
   flag "-o --output <dir>" default="tmp/site"
 }
+
+example "rdoculous build"
+example "rdoculous build --output public"
+
+exit_code 0 " "
+exit_code 1 " "
+exit_code 2 " "
+exit_code 130 " "
