@@ -29,6 +29,15 @@ class GitTest < Minitest::Test
 
   def test_gives_git_an_empty_standard_input = assert_equal "#{EMPTY_BLOB}\n", git.run("hash-object", "--stdin")
 
+  def test_runs_git_in_the_c_locale_whatever_the_locale_of_the_computer
+    locale = ENV.fetch("LC_ALL", nil)
+    ENV["LC_ALL"] = "de_DE.UTF-8"
+
+    assert_equal "C", git.run("-c", %(alias.locale=!printf %s "$LC_ALL"), "locale")
+  ensure
+    ENV["LC_ALL"] = locale
+  end
+
   def test_runs_in_its_folder = assert_equal "#{@repository.root}\n", git.run("rev-parse", "--show-toplevel")
 
   def test_raises_what_git_said_when_it_fails
