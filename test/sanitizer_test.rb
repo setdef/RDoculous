@@ -127,6 +127,16 @@ class SanitizerTest < Minitest::Test
     attributes.each_key { |attribute| assert_equal %(<#{element} #{attribute}="../x.html">), clean(%(<#{element} #{attribute}="/x.html">), page: "doc/guide_md.html").delete_suffix("</#{element}>"), "#{element} #{attribute}" }
   end
 
+  def test_leads_a_url_from_the_root_in_an_attribute_that_only_the_given_allowlist_keeps_one_in = assert_equal %(<a data-url="../x.html">x</a>), clean(%(<a data-url="/x.html">x</a>), page: "doc/guide_md.html", allowlist: with_data_url)
+
+  def test_keeps_a_bare_url_in_an_attribute_that_only_the_given_allowlist_keeps_one_in = assert_equal %(<a data-url="./x.png">x</a>), clean(%(<a data-url="x.png">x</a>), allowlist: with_data_url)
+
+  def test_leaves_the_urls_of_a_srcset_as_written_when_the_given_allowlist_has_no_srcset
+    allowlist = RDoculous::GitHubMarkdown::Allowlist::CONFIG.merge(attributes: { "source" => %w[media] }, protocols: { "a" => { "href" => [:relative] } })
+
+    assert_equal %(<source media="/a.png">), clean(%(<source media="/a.png" srcset="/a.png">), page: "doc/guide_md.html", allowlist:)
+  end
+
   def test_leads_each_url_of_a_srcset_from_the_root = assert_equal %(<source srcset="../a.png 1x, ../b.png 2x, c.png 3x">), clean(%(<source srcset="/a.png 1x, /b.png 2x, c.png 3x">), page: "doc/guide_md.html")
 
   def test_leads_a_srcset_of_one_image_without_a_descriptor_from_the_root = assert_equal %(<source srcset="../a.png">), clean(%(<source srcset="/a.png">), page: "doc/guide_md.html")
@@ -147,5 +157,10 @@ class SanitizerTest < Minitest::Test
 
   def test_leaves_an_element_with_no_url_as_it_is = assert_equal %(<p>Text.</p>), clean(%(<p>Text.</p>), page: "doc/guide_md.html")
 
-  private def clean(html, page: "index.html") = RDoculous::GitHubMarkdown::Sanitizer.new.clean(html, page:)
+  private def with_data_url
+    allowlist = RDoculous::GitHubMarkdown::Allowlist::CONFIG.merge(protocols: { "a" => { "data-url" => ["http", "https", :relative] } })
+    allowlist.merge(attributes: allowlist[:attributes].merge("a" => [*allowlist[:attributes]["a"], "data-url"]))
+  end
+
+  private def clean(html, page: "index.html", allowlist: RDoculous::GitHubMarkdown::Allowlist::CONFIG) = RDoculous::GitHubMarkdown::Sanitizer.new(allowlist).clean(html, page:)
 end

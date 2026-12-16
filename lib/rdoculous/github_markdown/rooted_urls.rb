@@ -3,7 +3,7 @@
 module RDoculous
   class GitHubMarkdown
     class RootedUrls < HTMLPipeline::NodeFilter
-      def self.all = [*%w[href src longdesc cite].map { new(it) }, RootedSrcsets.new]
+      def self.all(allowlist) = UrlAttributes.new(allowlist).names.map { (it == "srcset") ? RootedSrcsets.new : new(it) }
 
       def initialize(attribute)
         super()

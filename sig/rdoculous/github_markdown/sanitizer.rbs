@@ -8,8 +8,10 @@ module RDoculous
       @relative: HTMLPipeline
       @pipeline: HTMLPipeline
 
-      # The sanitizer.
-      def initialize: () -> void
+      # The sanitizer of +allowlist+, selma's configuration of the HTML a page
+      # may hold. It leads the URL in each attribute that +allowlist+ keeps a
+      # URL in.
+      def initialize: (?Hash[Symbol, untyped] allowlist) -> void
 
       # +html+, the HTML of +page+, a path in the version's docs, without the
       # elements, attributes, and classes that Allowlist doesn't allow, and

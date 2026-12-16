@@ -12,7 +12,8 @@ module RDoculous
       # never HTML.
       def self.urls: (String html) -> Array[String]
 
-      # The attributes, other than href and srcset, whose value is a URL.
+      # The attributes, other than href and srcset, that
+      # GitHubMarkdown::UrlAttributes lists a URL in.
       URL_ATTRIBUTES: Array[String]
 
       # The tag that +element+ starts, with its attributes' values as a

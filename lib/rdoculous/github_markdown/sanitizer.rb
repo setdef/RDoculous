@@ -3,9 +3,9 @@
 module RDoculous
   class GitHubMarkdown
     class Sanitizer
-      def initialize
-        @relative = HTMLPipeline.new(sanitization_config: nil, node_filters: [RelativeUrls.new])
-        @pipeline = HTMLPipeline.new(sanitization_config: Allowlist::CONFIG, node_filters: [*RootedUrls.all, Classes.new, Inputs.new, Clobbering.new])
+      def initialize(allowlist = Allowlist::CONFIG)
+        @relative = HTMLPipeline.new(sanitization_config: nil, node_filters: [RelativeUrls.new(allowlist)])
+        @pipeline = HTMLPipeline.new(sanitization_config: allowlist, node_filters: [*RootedUrls.all(allowlist), Classes.new, Inputs.new, Clobbering.new])
       end
 
       def clean(html, page:) = @pipeline.call(@relative.call(html).fetch(:output), context: { page: }).fetch(:output)

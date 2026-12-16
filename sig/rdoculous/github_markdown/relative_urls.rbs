@@ -11,9 +11,9 @@ module RDoculous
       # query.
       BARE: Regexp
 
-      # The filter of the attributes whose URLs +protocols+, by element and
-      # attribute, as html-pipeline's allowlist gives them, checks.
-      def initialize: (?Hash[String, Hash[String, untyped]] protocols) -> void
+      # The filter of the attributes whose URLs +allowlist+ checks the scheme
+      # of.
+      def initialize: (?Hash[Symbol, untyped] allowlist) -> void
 
       # Every element with one of those attributes.
       def selector: () -> Selma::Selector

@@ -5,7 +5,7 @@ require "cgi/escape"
 module RDoculous
   module HtmlPage
     class Tag < Data.define(:name, :attributes)
-      URL_ATTRIBUTES = %w[src longdesc cite].freeze
+      URL_ATTRIBUTES = (GitHubMarkdown::UrlAttributes.new.names - %w[href srcset]).freeze
 
       def self.all(html) = Reader.new.read(html)
 

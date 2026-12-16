@@ -9,9 +9,9 @@ module RDoculous
       # leads to the page itself, and ./ would lead it to the folder.
       BARE = %r{\A[^:/#?][^:/#]*\z}
 
-      def initialize(protocols = Allowlist::DEFAULT[:protocols])
+      def initialize(allowlist = Allowlist::CONFIG)
         super()
-        @attributes = protocols.transform_values(&:keys)
+        @attributes = UrlAttributes.new(allowlist).by_element
       end
 
       def selector = Selma::Selector.new(match_element: @attributes.flat_map { |element, names| names.map { "#{element}[#{it}]" } }.join(", "))
