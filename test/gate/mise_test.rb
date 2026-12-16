@@ -42,6 +42,18 @@ class MiseTest < Minitest::Test
     assert_equal 1, releases.size
   end
 
+  ALIBI = MISE[%r{^\[tools\."github:setdef/Alibi"\]\n.*?(?=\n\n)}m].to_s
+
+  def test_mise_installs_one_exact_version_of_alibi = assert_match(/^version = "\d+\.\d+\.\d+"$/, ALIBI)
+
+  def test_mise_puts_alibi_on_path_without_the_ruby_inside_it = assert_includes ALIBI, %(strip_components = 1\nbin_path = ".")
+
+  def test_each_platform_of_alibi_has_a_checked_archive = { "macos-arm64" => "arm64-darwin.tar.gz", "linux-x64" => "x86_64-linux.tar.gz", "linux-arm64" => "aarch64-linux.tar.gz", "windows-x64" => "x64-mingw-ucrt.zip" }.each do |platform, archive|
+    assert_match(/^platforms\.#{platform} = \{ asset_pattern = "alibi-#{Regexp.escape(archive)}", #{SHA256} \}$/, ALIBI)
+  end
+
+  def test_arm64_windows_runs_alibi_s_x64_build = assert_match(/^platforms\.windows-arm64 = \{ asset_pattern = "alibi-x64-mingw-ucrt\.zip", #{SHA256} \}$/, ALIBI)
+
   def test_mise_installs_no_other_ruby = refute_match(/^ruby = /, MISE)
 
   def test_windows_compiles_with_a_mingw_toolchain_of_the_same_rust

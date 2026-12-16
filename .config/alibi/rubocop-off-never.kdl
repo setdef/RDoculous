@@ -1,0 +1,22 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    RuboCop's cops hold everywhere in RDoculous: fix the code instead of
+    switching a cop off. RuboCop stops running a cop after a directive comment,
+    such as # rubocop:disable or # rubocop:todo; in every file when a
+    .rubocop*.yml has Enabled: false for it; in the files a cop's or
+    AllCops' Exclude lists; and, given --except, in every file of that run. The
+    project bans each, so that a cop that stops holding somewhere has a reason
+    on the record.
+
+    The pattern matches every directive comment RuboCop 1.93 reads, with any
+    spaces around the colon; Enabled with false, no, or off, in any case, and an
+    Exclude key, each at the start of a line; and the --except flag. The glob
+    covers every Ruby file git tracks, Rake tasks included, and every
+    .rubocop*.yml. Markdown is left out, since its prose quotes the directives.
+    """#
+files "{**/*.rb,**/*.rake,**/*.gemspec,**/Gemfile,Rakefile,Steepfile,exe/*,**/.rubocop*.yml}"
+pattern #"#\s*rubocop\s*:|^[ \t]*Enabled[ \t]*:[ \t]*(?i:false|no|off)\b|^[ \t]*Exclude[ \t]*:|--except\b"#
+
+seal "sha256:12d58f58657300b2091facb9b3b94128c2aa351736bd4b061b47bcb1462ee7ac"

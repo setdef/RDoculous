@@ -1,0 +1,82 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    Reek reports each code smell so that someone fixes the code, and the gate
+    fails on any smell. Reek leaves a smell alone, or loosens a detector, for a
+    class, module, or method that has a :reek: comment above it; stops running a
+    detector everywhere its configuration covers when .reek.yml has enabled:
+    false for it; and skips the classes, modules, and methods that a detector's
+    exclude lists. The project bans each, so that a smell Reek doesn't report
+    has a reason on the record.
+
+    The pattern matches the :reek: marker with the first character of a
+    detector's name after it, as Reek 6.5.0 reads it, anywhere in a line;
+    enabled with a value that YAML reads as false (false, no, or off, in any
+    case), plain or in quotes, in a block or a flow mapping; and an exclude key
+    at the start of a line. The glob covers every Ruby file git tracks, Rake
+    tasks included, and .reek.yml in any folder.
+    """#
+files "{**/*.rb,**/*.rake,**/*.gemspec,**/Gemfile,Rakefile,Steepfile,exe/*,**/.reek.yml}"
+pattern #":reek:\w|^[ \t]*+(?!#)[^#\n]*?(?<![\w/.-])(?:enabled|"enabled"|'enabled')[ \t]*:[ \t]*+(?i:false|no|off)(?![^\s,}\]#])|^[ \t]*exclude[ \t]*:"#
+
+alibi ".reek.yml" {
+    id "615a2e3"
+    snippet #"""
+            enabled: false
+        """#
+    tried #"""
+        Turned IrresponsibleModule on (`enabled: true`). Reek reported 202 warnings, one for each class and module of lib/, such as "lib/rdoculous/added_pages.rb:4: IrresponsibleModule: RDoculous::AddedPages has no descriptive comment", and no other warning. Reek takes a module's description only from a comment directly above its definition in a Ruby file. Writing those comments would put each doc comment in lib/, which CONTRIBUTING.md ("Writing code") forbids.
+        """#
+    evidence #"""
+        Change `enabled: false` to `enabled: true` under IrresponsibleModule in .reek.yml and run `bundle exec rake reek`: it reports 202 IrresponsibleModule warnings and nothing else. CONTRIBUTING.md, "Writing code", puts the doc comment of every public class and module in its signature in sig/, and `rake rdoc:coverage` fails a public module with none there. `rake reek` hands Reek only `lib/**/*.rb` (tasks/quality.rake, DESIGN_SOURCES).
+        """#
+    unfixable #"""
+        Reek reads a module's description only from a comment above its definition in Ruby, and CONTRIBUTING.md keeps every doc comment in sig/, where RDoc's coverage check counts it. A comment in lib/ alone would break CONTRIBUTING.md and fail RDoc's check. A comment in both places would be a second copy that drifts from the first.
+        """#
+    reason #"""
+        Each class and module of lib/ has its description in its signature in sig/, where `rake rdoc:coverage` requires one. Reek reads a description only from a comment in a Ruby file, so IrresponsibleModule would flag every module.
+        """#
+}
+
+alibi ".reek.yml" {
+    id "e61e6e9"
+    snippet #"""
+            exclude:
+              - RDoculous::FileLinks#handle_RDOCLINK
+        """#
+    tried #"""
+        Renamed both methods to `handle_rdoclink` and took them out of the exclude list. Reek passed, and 10 tests failed in test/file_links_test.rb, test/root_links_test.rb, and test/reference_test.rb, such as FileLinksTest#test_notes_an_image_a_page_shows, since RDoc no longer called either method. No image was noted or led from the root.
+        """#
+    evidence #"""
+        RDoc 8.1.0's lib/rdoc/markup/to_html.rb calls `handle_RDOCLINK` by that name at lines 287, 296, and 385, on the paths that render an `rdoc-image:` link. lib/rdoculous.rb prepends FileLinks and RootLinks to RDoc::Markup::ToHtmlCrossref. To reproduce: `sed -i 's/def handle_RDOCLINK/def handle_rdoclink/' lib/rdoculous/file_links.rb lib/rdoculous/root_links.rb`, then run those three test files: 10 tests fail.
+        """#
+    unfixable #"""
+        FileLinks and RootLinks see each image only by overriding the method RDoc calls, and RDoc chose its name. Overriding the methods that call it at those three lines, under names Reek accepts, would copy three of RDoc's methods into RDoculous. That would tie RDoculous to more of RDoc's internals, only to change a name.
+        """#
+    reason #"""
+        RDoc renders every `rdoc-image:` link through `handle_RDOCLINK`, a name RDoc chose. FileLinks and RootLinks override that method to note and lead each image, so Reek's rule on method names can't hold for those two methods.
+        """#
+}
+
+alibi ".reek.yml" {
+    id "a4fed67"
+    snippet #"""
+            exclude:
+              - RDoculous::Listing::Choice#for
+        """#
+    tried #"""
+        Gave GitHubMarkdown::Choice#for one parameter for the top level and a splat, `*parsing`, for the three it only passes on, with the signature `*(String | RDoc::Options | RDoc::Stats) parsing`, and took it out of the exclude list. Reek passed. Steep failed with two `Ruby::UnexpectedPositionalArgument` errors at `Parser.new(top_level, *parsing, MARKDOWN)`, since an RBS splat has one type for all its items and Parser.new takes a String, an Options, and a Stats in turn. Listing::Choice#for reads `options` and passes all four on, so a splat there would also hide the parameter it reads.
+        """#
+    evidence #"""
+        RDoc chooses a file's parser with `RDoc::Parser.for(top_level, content, options, stats)` (sig/external/rdoc.rbs:184), and lib/rdoculous.rb prepends both Choice modules to RDoc::Parser's singleton class, so each calls `super` with the four. The reshape above, at 5aceaed, passes `rake reek` and fails `rake steep` with "lib/rdoculous/github_markdown/choice.rb:10:98: [error] Unexpected positional argument" twice.
+        """#
+    unfixable #"""
+        The four parameters are RDoc's: RDoc calls Parser.for with them, and each Choice wraps that method and calls `super` with them. Fewer parameters means a splat, which Steep can't type here, or an object that RDoc never passes.
+        """#
+    reason #"""
+        Listing::Choice#for and GitHubMarkdown::Choice#for wrap RDoc::Parser.for, which RDoc calls with four arguments. So each takes the same four, which Steep can type, where a splat would lose their types.
+        """#
+}
+
+seal "sha256:2e923ad476c7ddf2a7ae55466dbf5246aa72f9dc504009fbf32d98de3f7c23b5"

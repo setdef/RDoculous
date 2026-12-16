@@ -1,0 +1,42 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    Poka-Yoke Mutation fails the build when the tests accept a red rabbit, so
+    that someone strengthens a test or the code. pym leaves a red rabbit unrun
+    where a deviation permit covers it: a # pym permit comment, in its permit
+    and permit next-line forms, covers lines of a Ruby file; the permit option in
+    .config/pym/config.kdl covers every line of the scope; and pym verify takes
+    the same permit from its --permit flag, as in the command line that rake pym
+    runs. The project bans all three, so that each red rabbit pym leaves unrun
+    has a reason on the record.
+
+    The pattern matches the comment as pym 0.1.1 reads it, with at most one
+    space or tab after the #, the permit option as a node at the start of a
+    line, and the flag. # pym end permit, which only ends a permit, is left
+    alone. The glob covers every Ruby file git tracks, Rake tasks included, and
+    pym's configuration.
+    """#
+files "{**/*.rb,**/*.rake,**/*.gemspec,**/Gemfile,Rakefile,Steepfile,exe/*,.config/pym/config.kdl}"
+pattern #"#[ \t]?pym permit |^[ \t]*permit\b|--permit\b"#
+
+alibi "lib/rdoculous/html_page/tag/noscripts.rb" {
+    id "11c89dc"
+    snippet #"""
+                # pym permit next-line StringLiteral: the empty string starts the text that chunks are added to, and text before them without a "<" starts no tag, so it changes no tag read from it
+        """#
+    tried #"""
+        Kept each noscript's text as a list of chunks, joined when its tags are read (1ff512e). Poka-Yoke Mutation then falsely accepted the ArrayDeclaration red rabbit `@texts << ["pym was here"]` on the same line, since the list's first item comes before every chunk, as the empty string did. Started each text with `String.new(encoding: Encoding::UTF_8)` (95ad140), which gives pym no literal to change. c6d9c1d undid that, since the code does the same and only hides the line from the tool.
+        """#
+    evidence #"""
+        Run `pym verify -s lib/rdoculous/html_page/tag/noscripts.rb` with the permit comment deleted, at 02c1274, with Poka-Yoke Mutation 0.1.1 on Linux. It reports `[FalselyAccepted] StringLiteral` at noscripts.rb:17:51, `+""` changed to `+"pym was here!"`, which the three controls in test/tag_test.rb accept. Run on 1ff512e's version of the file, it reports `[FalselyAccepted] ArrayDeclaration` at 17:50. The messages of 1ff512e, 95ad140, and c6d9c1d give each attempt.
+        """#
+    unfixable #"""
+        The string only starts the text that `handle_text_chunk` adds each chunk to. `Tag::Reader` reads that text as HTML, where a tag starts only at a `<`, so any start without a `<` gives the same tags. The red rabbit behaves as the code does, and no test can reject it. Every other way to start the text either holds a value pym changes in the same harmless way, such as a list holding a string, or hides the value from pym, as `String.new` does. AGENTS.md's Quality section forbids that: a tool's numbers are clues, never scores to game.
+        """#
+    reason #"""
+        `handle_element` starts each noscript's text with an empty string, and text without a `<` before a noscript's first chunk changes no tag read from it. So Poka-Yoke Mutation's red rabbit for that string behaves as the code does, and no test can reject it.
+        """#
+}
+
+seal "sha256:d8b49b4cc6ae44789d2d280428c3c0a9b57a1f2662a0e280f795ff04a13b7052"

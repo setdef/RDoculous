@@ -25,6 +25,22 @@ shellcheck = "0.12.0"
 # usage lints rdoculous.usage.kdl (rake usage:lint).
 "aqua:jdx/usage" = "7.6.0"
 
+# Alibi fails the gate at each place where a check is switched off that has
+# no alibi in .config/alibi/ (rake alibi). This is the recipe of its README,
+# with each archive pinned by the SHA-256 that GitHub records for it. With
+# strip_components and bin_path, mise puts the alibi program on PATH and leaves
+# the Ruby inside the build off it. Alibi has no build for Windows on ARM64, so
+# there mise installs the x64 build, which Windows 11 runs under x64 emulation.
+[tools."github:setdef/Alibi"]
+version = "0.5.3"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64 = { asset_pattern = "alibi-arm64-darwin.tar.gz", checksum = "sha256:7754f56bac4ffc2b21e7e7f82257cb6fb9840375eca6e0d4ccb4063efd75a381" }
+platforms.linux-x64 = { asset_pattern = "alibi-x86_64-linux.tar.gz", checksum = "sha256:79b3521519c55885b643175c548659150bbe0878878fdc23b214297a42ba3378" }
+platforms.linux-arm64 = { asset_pattern = "alibi-aarch64-linux.tar.gz", checksum = "sha256:61870cb4d7f06873ad865bed1d3e28c956e5b834f97b75e41b8310e87f1d34d0" }
+platforms.windows-x64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
+platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
+
 # Ruby, Outfit's build of it, from the release of outfit-rb/builds that the
 # `outfit` pin of Fledge's runtime/sources.yml names at the commit in
 # build/Gemfile (setdef/Fledge), by the URL and SHA-256 that the release's

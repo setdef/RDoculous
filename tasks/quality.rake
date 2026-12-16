@@ -78,6 +78,13 @@ task :shellcheck do
   sh "shellcheck", *scripts
 end
 
+# Each file in .config/alibi/ bans one way to switch a check off, and holds an
+# alibi for each place the project keeps; alibi fails at a place without one.
+desc "Fail at each place in .config/alibi/'s bans that has no alibi"
+task :alibi do
+  sh "alibi"
+end
+
 desc "Fail when Poka-Yoke Mutation's miss rate is over andon in .config/pym/config.kdl"
 task :pym do
   # pym starts the project's Ruby and sets up the project's bundle itself, so
