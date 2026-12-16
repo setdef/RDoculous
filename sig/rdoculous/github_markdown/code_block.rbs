@@ -9,13 +9,6 @@ module RDoculous
     # block of a language that the reader's browser draws, stay as
     # commonmarker writes them.
     class CodeBlock < Data
-      # The names that Linguist, which GitHub highlights by, gives Ruby.
-      RUBY: Array[String]
-
-      # The names of the languages whose blocks the reader's browser draws
-      # as pictures, which GitHub does for Mermaid.
-      DRAWN: Array[String]
-
       # The block's node in its document.
       attr_reader node: Commonmarker::Node
 
@@ -41,15 +34,8 @@ module RDoculous
 
       private
 
-      # Whether the block's language is one that the reader's browser draws.
-      def drawn?: () -> bool
-
-      # Whether the block's info string names Ruby.
-      def ruby?: () -> bool
-
-      # The first word of the block's info string, in lowercase, or nil when
-      # it has none.
-      def language: () -> String?
+      # The language the block's info string names.
+      def language: () -> (Language | Language::Unnamed)
 
       # The node of the block's highlighted HTML.
       def highlighted: () -> Commonmarker::Node

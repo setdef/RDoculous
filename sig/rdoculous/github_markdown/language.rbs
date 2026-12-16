@@ -1,0 +1,50 @@
+module RDoculous
+  class GitHubMarkdown
+    # The language that a fenced code block's info string names, as GitHub
+    # reads it: by its first word, whatever its case.
+    class Language < Data
+      # The names that Linguist, which GitHub highlights by, gives Ruby.
+      RUBY: Array[String]
+
+      # The names of the languages whose blocks the reader's browser draws
+      # as pictures, which GitHub does for Mermaid.
+      DRAWN: Array[String]
+
+      # The language of a block whose info string names none.
+      class Unnamed
+        # Whether RDoculous colors such a block: it doesn't.
+        def colored?: () -> false
+
+        # Whether such a block is Ruby: it isn't.
+        def ruby?: () -> false
+      end
+
+      # The language of every block whose info string names none.
+      UNNAMED: Unnamed
+
+      # The language's name, in lowercase.
+      attr_reader name: String
+
+      # The language named +name+, in lowercase.
+      def self.new: (name: String) -> instance
+                  | (String name) -> instance
+
+      # The language that the info string +info+ names by its first word, or
+      # UNNAMED when it has none.
+      def self.of: (String info) -> (instance | Unnamed)
+
+      # The language named +name+, in lowercase.
+      def initialize: (name: String) -> void
+
+      # Whether RDoculous colors a block of the language, which it does for
+      # every language but those the reader's browser draws.
+      def colored?: () -> bool
+
+      # Whether the language is Ruby, by any name Linguist gives it.
+      def ruby?: () -> bool
+
+      # The language's name, in lowercase.
+      def to_s: () -> String
+    end
+  end
+end
