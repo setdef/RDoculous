@@ -108,6 +108,8 @@ class ThemeTest < Minitest::Test
 
   def test_lists_the_main_page_at_its_file_s_page = assert_includes read("doc/guide_md.html"), %(<li><a href="../README_md.html">Shop</a></li>)
 
+  def test_marks_the_main_page_s_file_as_the_page_being_read_on_the_main_page = assert_includes read("index.html"), %(<a href="./README_md.html" aria-current="page">Shop</a>)
+
   def test_marks_the_page_being_read_in_the_sidebar = assert_includes read("doc/tour/start_md.html"), %(<a href="../../doc/tour/start_md.html" aria-current="page">Start here</a>)
 
   def test_opens_the_pages_on_a_page = assert_includes read("doc/guide_md.html"), '<details class="nav-section-collapsible" open>'
@@ -186,6 +188,31 @@ class ThemeTest < Minitest::Test
   private def sidebar(path) = read(path)[%r{<nav id="sidebar-navigation".*?</nav>}m].sub(' aria-current="page"', "").gsub("<details open>", "<details>")
 
   private def search = JSON.parse(read("js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")
+end
+
+class ThemeOfAMainPageInAFolderTest < Minitest::Test
+  MAIN = Struct.new(:files) do
+    def main_page = RDoculous::MainPage.new(named: "profile/README.md")
+    def copies(paths) = files.slice(*paths)
+    def label = "trunk"
+    def folder = RDoculous::SiteFolder.new(["trunk"])
+  end
+
+  VERSION = MAIN.new({ "profile/README.md" => "# Profile\n\nAbout me.\n", "doc/guide.md" => "# Guide\n" })
+
+  def setup
+    @site = Dir.mktmpdir("rdoculous-theme-test-")
+    switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: [], sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
+  end
+
+  def teardown = FileUtils.rm_rf(@site)
+
+  def test_marks_the_main_page_s_file_on_the_main_page = assert_includes read("index.html"), %(<a href="./profile/README_md.html" aria-current="page">Profile</a>)
+
+  def test_opens_the_folders_that_hold_the_main_page_s_file_on_the_main_page = assert_includes read("index.html").delete("\n"), "<details open><summary>Profile</summary>"
+
+  private def read(path) = File.read(File.join(@site, "trunk", path))
 end
 
 class ThemeOfOneVersionTest < Minitest::Test

@@ -33,7 +33,7 @@ module RDoculous
 
     def site_root(prefix) = @look.folder.root_from(prefix)
 
-    def contents(prefix, current) = Contents.new(roots: listed, prefix:, current: current&.path)
+    def contents(prefix, current) = Contents.new(roots: listed, prefix:, current: current && Page.located(current))
 
     def generate_file_files
       super

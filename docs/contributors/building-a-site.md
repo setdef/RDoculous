@@ -170,7 +170,7 @@ A main page in a folder, such as `profile/README.md`, renders at two paths, `ind
 - RDoc writes a dot in a folder's name as an underscore in its pages' path (`v1.0` becomes `v1_0`), so a folder's index takes its path from RDoc.
 - Aliki takes a page's description from its first run of words that ends with a period and has neither a slash nor a colon, so an index's text is a sentence without a path.
 - A tag in a raw HTML block on a main page in a folder leads its relative URLs from the root.
-- RDoc gives the main page's file `index.html` as its path, so `Page` takes a page's path from its file's `http_url`, and the sidebar and a folder's index list the main page's file at its own page, such as `README_md.html`, as they list any other file.
+- RDoc gives the main page's file `index.html` as its path, so `Page` takes a page's path from its file's `http_url`, and the sidebar and a folder's index list the main page's file at its own page, such as `README_md.html`, as they list any other file. That path is the one the sidebar compares to find the page being read, so on `index.html` `Theme` compares the file's own page, and the sidebar marks the file's link and opens the folders that hold it, as on `README_md.html`.
 
 ## Where each version's docs sit
 

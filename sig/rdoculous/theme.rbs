@@ -3,6 +3,10 @@ module RDoculous
   interface _Linked
     # The page's path in the version's docs.
     def path: () -> String
+
+    # The path of the page of the file the page shows, which differs from
+    # +path+ on the main page, where RDoc writes +index.html+ for the file.
+    def http_url: () -> String
   end
 
   # What Aliki's page template reads of the file whose page it renders.

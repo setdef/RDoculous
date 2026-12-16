@@ -16,6 +16,10 @@ module RDoculous
 
     def self.title(file) = PageText.of(file).title || ERB::Util.h(file.page_name)
 
+    # RDoc gives the main page's file the path index.html, but the sidebar
+    # lists the file at its own page, so it compares that one.
+    def self.located(current) = current.path.then { (it == MAIN) ? current.http_url : it }
+
     def self.plain(html) = CGI.unescapeHTML(TEXT.rewrite(html))
 
     def plain_title = Page.plain(title)
