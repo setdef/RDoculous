@@ -28,6 +28,13 @@ class SiteListingTest < Minitest::Test
 
   def test_changes_when_a_file_changes_time = assert_changes { File.utime(Time.at(0), Time.at(0), File.join(@site, "index.html")) }
 
+  def test_is_the_same_when_only_a_folder_s_time_changes
+    before = digest
+    File.utime(Time.at(0), Time.at(0), File.join(@site, "trunk", "css"))
+
+    assert_equal before, digest
+  end
+
   def test_changes_when_a_folder_becomes_a_file_of_the_same_name = assert_changes do
     FileUtils.rm_rf(File.join(@site, "trunk", "css"))
     File.write(File.join(@site, "trunk", "css"), "")
