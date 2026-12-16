@@ -40,6 +40,12 @@ class IncludedFilesTest < Minitest::Test
     assert_equal "Couldn't find file to include '../../missing.txt' from doc/guide.rdoc\n", warning.message
   end
 
+  def test_gives_the_page_s_path_in_the_version_wherever_the_warning_has_the_page_s_path
+    warning = assert_raises(Minitest::UnexpectedWarning) { included("#{page}.missing") }
+
+    assert_equal "Couldn't find file to include 'doc/guide.rdoc.missing' from doc/guide.rdoc\n", warning.message
+  end
+
   private def included(name, include_path = [@root]) = RDoc::Markup::PreProcess.new(page, include_path).include_file(name, "", Encoding::UTF_8)
 
   private def page = File.join(@root, "doc", "guide.rdoc")
