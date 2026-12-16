@@ -3,7 +3,9 @@
 require_relative "../test_helper"
 
 # bin/setup compiles the gems written in Rust, whose build loads libclang, and a
-# stock Linux or Windows computer has none, so mise.toml installs one there.
+# stock Linux or Windows computer has none, so mise.toml installs one there. A
+# stock Windows computer has no C compiler or make either, for the gems written
+# in C, so mise.toml installs MSYS2's there.
 class MiseTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
   MISE = File.read(File.join(ROOT, "mise.toml"))
@@ -19,6 +21,12 @@ class MiseTest < Minitest::Test
   end
 
   def test_mise_installs_clang_s_headers_on_windows_only = assert_match(/^\[tools\."http:ziglang"\]\nversion = "[\d.]+"\nos = \["windows"\]\nplatforms\.windows-x64 = #{WHEEL}$/, MISE)
+
+  def test_mise_installs_msys2_s_compiler_on_windows_only
+    archive = %r{\{ url = "https://github\.com/ruby/setup-msys2-gcc/releases/download/v[\d.]+/msys2-ucrt64\.7z", #{SHA256} \}}
+
+    assert_match(/^\[tools\."http:msys2"\]\nversion = "[\d.]+"\nos = \["windows"\]\nplatforms\.windows-x64 = #{archive}$/, MISE)
+  end
 
   def test_windows_compiles_with_the_gnu_toolchain_of_the_same_rust
     rust = MISE[/^rust = \[\n.*?^\]$/m]

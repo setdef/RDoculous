@@ -65,6 +65,19 @@ version = "0.13.0"
 os = ["windows"]
 platforms.windows-x64 = { url = "https://files.pythonhosted.org/packages/e0/0c/66f4710aedf5544e15779ff9c6e770322986e15daf9299b1a4df0be19e09/ziglang-0.13.0-py3-none-win_amd64.whl", checksum = "sha256:b64b2aa936ebbfeecfbb2611df331a5474edebe1246b98c2f56d6ae4d58b71fc", format = "zip" }
 
+# On x64 Windows, MSYS2 with its UCRT64 GCC, which compiles the gems written in
+# C for the Windows Ruby, and MSYS2's make and shell, which run the Makefiles
+# their extconf.rb files write. A stock Windows computer has none of them. With
+# no bin_path, mise puts the bin folder of each top folder on PATH, ucrt64/bin
+# ahead of usr/bin, and the others are empty. This is the archive of MSYS2 that
+# ruby/setup-msys2-gcc built on 2026-11-12, by the URL and SHA-256 that GitHub
+# records, the one that Fledge's mise.toml pins at the commit in build/Gemfile;
+# its msys2-ucrt64.packages.txt lists what it holds.
+[tools."http:msys2"]
+version = "20261112.002116"
+os = ["windows"]
+platforms.windows-x64 = { url = "https://github.com/ruby/setup-msys2-gcc/releases/download/v20261112.002116/msys2-ucrt64.7z", checksum = "sha256:2b1b2508f754bfed6e343b7a1f8211646c8df3bb7fb9cb5a42592929f11f1499" }
+
 [env]
 # The folder of the wheel's libclang, for .config/mise/libclang.env.
 RDOCULOUS_LIBCLANG = { value = '{% if tools["http:libclang"] is defined %}{{ tools["http:libclang"].path }}/libclang-18.1.1.data/platlib/clang/native{% endif %}', tools = true }
