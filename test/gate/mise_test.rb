@@ -37,6 +37,13 @@ class MiseTest < Minitest::Test
 
   def test_clang_reads_ruby_s_headers_on_windows_as_mingw_s = assert_includes MISE, '{% if tools["http:ziglang"] is defined %}--target=x86_64-pc-windows-gnu '
 
+  def test_fledge_is_pointed_at_mise_s_msys2_only_where_it_is_installed
+    env = File.read(File.join(ROOT, ".config/mise/msys2.env"))
+
+    assert_match(/^MSYS2_PATH=\$\{RDOCULOUS_MSYS2\}$/, env)
+    assert_includes MISE, 'tools["http:msys2"] is defined %}msys2{% else %}none{% endif %}.env'
+  end
+
   def test_clang_sys_is_pointed_at_the_wheel_only_where_it_is_installed
     env = File.read(File.join(ROOT, ".config/mise/libclang.env"))
 

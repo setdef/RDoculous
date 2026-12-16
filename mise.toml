@@ -81,6 +81,8 @@ platforms.windows-x64 = { url = "https://github.com/ruby/setup-msys2-gcc/release
 [env]
 # The folder of the wheel's libclang, for .config/mise/libclang.env.
 RDOCULOUS_LIBCLANG = { value = '{% if tools["http:libclang"] is defined %}{{ tools["http:libclang"].path }}/libclang-18.1.1.data/platlib/clang/native{% endif %}', tools = true }
+# The folder of the MSYS2 above, for .config/mise/msys2.env.
+RDOCULOUS_MSYS2 = { value = '{% if tools["http:msys2"] is defined %}{{ tools["http:msys2"].path }}{% endif %}', tools = true }
 # The wheel carries libclang without clang's headers (stddef.h, stdbool.h),
 # which bindgen's parse of Ruby's headers needs. On Windows, clang searches
 # Zig's copies of them first, and reads Ruby's headers as MinGW's, since the
@@ -92,7 +94,9 @@ RDOCULOUS_LIBCLANG = { value = '{% if tools["http:libclang"] is defined %}{{ too
 BINDGEN_EXTRA_CLANG_ARGS = { value = '{% if tools["http:ziglang"] is defined %}--target=x86_64-pc-windows-gnu -isystem "{{ tools["http:ziglang"].path | replace(from="\\", to="/") }}/ziglang/lib/include" {% elif tools["http:libclang"] is defined %}{% set include = exec(command="cc -print-file-name=include 2>/dev/null || true") %}{% if include %}-idirafter {{ include }} {% endif %}{% endif %}{{ get_env(name="BINDGEN_EXTRA_CLANG_ARGS", default="") }}', tools = true }
 # clang-sys, which bindgen loads libclang with, looks in LIBCLANG_PATH alone
 # when it is set, so an empty one would hide the Xcode libclang on macOS. mise
-# reads libclang.env, which sets it, only where the wheel is installed.
+# reads libclang.env, which sets it, only where the wheel is installed, and
+# msys2.env, which sets MSYS2_PATH, only where MSYS2 is.
 _.file = [
   { path = '.config/mise/{% if tools["http:libclang"] is defined %}libclang{% else %}none{% endif %}.env', tools = true, expand = true },
+  { path = '.config/mise/{% if tools["http:msys2"] is defined %}msys2{% else %}none{% endif %}.env', tools = true, expand = true },
 ]
