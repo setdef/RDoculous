@@ -31,8 +31,9 @@ module Selma
   # Which elements a filter rewrites.
   class Selector
     # The selector of each element that the CSS selector +match_element+
+    # matches, and of the text within each element that +match_text_within+
     # matches.
-    def initialize: (match_element: String) -> void
+    def initialize: (?match_element: String, ?match_text_within: String) -> void
   end
 
   # Cleans HTML by an allowlist.
@@ -46,7 +47,8 @@ module Selma
   end
 
   # Rewrites HTML in one pass, calling each handler's handle_element for
-  # each element its selector matches.
+  # each element its selector matches, and its handle_text_chunk for each
+  # chunk of text it matches.
   class Rewriter
     # A rewriter that cleans HTML by +sanitizer+, or not at all when it's
     # nil, and calls +handlers+. Without +sanitizer+, it cleans HTML by
@@ -59,6 +61,13 @@ module Selma
 
   # HTML as selma rewrites it.
   module HTML
+    # A chunk of the text of an element; an element's text can come in
+    # several chunks.
+    class TextChunk
+      # The chunk's text.
+      def to_s: () -> String
+    end
+
     # An element that a filter rewrites.
     class Element
       # The element's name, in lowercase.

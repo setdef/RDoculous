@@ -285,7 +285,7 @@ Unless a project's settings file has `check-links #false`, the build checks the 
 - **A class page's ids come from the store.** RDoc writes them in Aliki's class template, which has no hook, so `ClassAnchors` lists what the template writes: the class's heading, each section's, its constants', attributes', and methods', and a method's source when RDoc has it. A test compares the list with the page RDoc writes.
 - **The templates' links go unchecked,** such as the sidebar's, the switcher's, and a folder index's, and so do RDoc's cross-references, which RDoc writes only to a page it has, and the ids that appear only in Aliki's templates, such as the search field's. A test reads every page of a built site, so a broken link in a template fails RDoculous's tests, never a project's build.
 
-`HtmlPage::Tag` reads tags with selma, as the sanitizer does, so it reads them as a browser does, and never takes the text of a comment, a script, or a `<textarea>` for a tag.
+`HtmlPage::Tag` reads tags with selma, as the sanitizer does, so it reads them as a browser does, and never takes the text of a comment, a script, or a `<textarea>` for a tag. The one text it does read is a `<noscript>`'s: selma reads what a `<noscript>` holds as text, as a browser with scripting on does, but a visitor whose browser has scripting off sees its links, so `Tag::Noscripts` collects that text and `Reader` reads it as HTML again. A `<noscript>` in a Markdown page never gets that far, since the sanitizer removes it.
 
 A link off the site is skipped, so the check never makes a network request. The check and the copy of linked files read a URL the same way, so they agree on where it leads.
 

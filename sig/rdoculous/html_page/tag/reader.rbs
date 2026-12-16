@@ -11,7 +11,8 @@ module RDoculous
         # A reader that has read nothing.
         def initialize: () -> void
 
-        # The tags that +html+ starts, as Tag.all gives them.
+        # The tags that +html+ starts, as Tag.all gives them, and the tags in
+        # the HTML that its noscript elements hold.
         def read: (String html) -> Array[Tag]
 
         # The tags the reader reads.
@@ -19,6 +20,10 @@ module RDoculous
 
         # Reads the tag that +element+ starts.
         def handle_element: (Selma::HTML::Element element) -> Array[Tag]
+
+        private
+
+        def rewrite: (String html, Noscripts noscripts) -> String
       end
     end
   end

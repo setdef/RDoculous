@@ -1,0 +1,30 @@
+module RDoculous
+  module HtmlPage
+    class Tag
+      # Collects what each noscript element of a piece of HTML holds, which a
+      # browser with scripting on reads as text.
+      class Noscripts
+        @texts: Array[String]
+
+        # Each noscript element, and the text within it.
+        SELECTOR: Selma::Selector
+
+        # A collection that has seen no noscript.
+        def initialize: () -> void
+
+        # The tags that the HTML in each noscript element starts.
+        def tags: () -> Array[Tag]
+
+        # The elements and text the collection reads.
+        def selector: () -> Selma::Selector
+
+        # Starts the text of the noscript element +_element+.
+        def handle_element: (Selma::HTML::Element _element) -> Array[String]
+
+        # Adds +chunk+, a part of a noscript's text, to the text of the
+        # noscript it is in.
+        def handle_text_chunk: (Selma::HTML::TextChunk chunk) -> String
+      end
+    end
+  end
+end

@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A link inside a `<noscript>` in raw HTML in a Ruby comment is checked by `check-links`, and the file it leads to reaches the site, as they did before 0.5.0.
 - A file that only a `longdesc` or `cite` attribute in a page's raw HTML names, such as the text an image's `longdesc` leads to, reaches the site, where before the site had a broken link to it.
 - A build stops with a one-line message, not a backtrace, when raw HTML in a Markdown page or a Ruby comment has an element such as `<script>` after an open `<frameset>`, which a browser could read in more than one way. The message gives the version and, for a Markdown page, the file's path, such as `trunk: README.md has HTML that a browser could read in more than one way, so RDoculous can't read it`. For a Ruby comment it gives the page the comment is on, such as `A.html`.
 
