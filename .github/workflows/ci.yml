@@ -99,12 +99,18 @@ jobs:
             image: quay.io/pypa/manylinux_2_39_aarch64:2026.12.11-1@sha256:a044c3fbe4afb255448ff176a8769765e80a53339a44a76426ceb7ba55d7b446
             mise: mise-v2026.12.7-linux-arm64-musl.tar.xz
             mise-sha256: 55498775a343d15e567c445acb14f252dad3abfb49f7ee05eebddff6e1b27e2a
+          - platform: x64-mingw-ucrt
+            runner: windows-2025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # As in gate.yml.
+      # As in gate.yml. Every step runs its tools through `mise x`, which
+      # sets their environment. On Windows, mise-action's export of that
+      # environment and its shims would give later steps a second Path,
+      # before which Git Bash's tools come instead of mise's MSYS2's, so
+      # it exports nothing there.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
           LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
@@ -113,6 +119,21 @@ jobs:
           install: false
           cache_save_post: true
           cache_key: "{{default}}-{{env.LOCKS}}"
+          env: ${{ runner.os != 'Windows' }}
+          add_shims_to_path: ${{ runner.os != 'Windows' }}
+          export_path: ${{ runner.os != 'Windows' }}
+
+      # bindgen, which the gems written in Rust build with, parses Ruby's
+      # headers with mise's libclang 18, adding the include folders of the
+      # first clang on PATH. A Windows runner's PATH has LLVM's clang, of
+      # another version, whose headers that parse fails on, so every step
+      # after this one gets PATH without LLVM's folders.
+      - name: Leave the runner's LLVM off PATH
+        if: ${{ runner.os == 'Windows' }}
+        shell: pwsh
+        run: |
+          $path = ($env:Path -split ';' | Where-Object { $_ -notmatch '\\LLVM\\' }) -join ';'
+          "Path=$path" >> $env:GITHUB_ENV
 
       - name: Set up
         run: bin/setup
@@ -124,8 +145,15 @@ jobs:
       - name: Download the source of the crates under MPL-2.0
         run: mise x -- bundle exec rake sources
 
+      # fledge build compiles the app's gems in a folder under TMPDIR. On
+      # Windows, the Rust build of commonmarker writes files more than 210
+      # characters deep in it, and MinGW's dlltool fails on a path longer
+      # than 260, so the build gets the runner's temporary folder, whose
+      # path is short (docs/contributors/building-the-app.md).
       - name: Build the app
         if: ${{ !matrix.image }}
+        env:
+          TMPDIR: ${{ runner.temp }}
         run: |
           cd build
           mise x -- bundle install
@@ -174,31 +202,44 @@ jobs:
       # system's, so that an app that reaches for a Ruby outside itself
       # fails here; on Linux, in the container, so that an app that needs a
       # glibc newer than the image's fails here too. The image's git, which a build
-      # reads the project with, is in /usr/local/bin, beside no Ruby.
+      # reads the project with, is in /usr/local/bin, beside no Ruby. On
+      # Windows, Fledge packs the app as a .zip, which Windows' tar unpacks
+      # and Git Bash's can't; bash runs rdoculous.exe by the name rdoculous;
+      # the folder of Git Bash's git, /ucrt64/bin or /mingw64/bin by Git's
+      # version, holds no Ruby; and the app keeps SYSTEMROOT, the Windows
+      # folder, which every Windows process has.
       - name: Run the app from its archive
         env:
           PLATFORM: ${{ matrix.platform }}
+          ARCHIVE: rdoculous-${{ matrix.platform }}.${{ runner.os == 'Windows' && 'zip' || 'tar.gz' }}
           IN_IMAGE: ${{ matrix.image && 'docker exec manylinux' || '' }}
         run: |
           mkdir "${RUNNER_TEMP}/app"
-          tar -xzf "build/dist/rdoculous-${PLATFORM}.tar.gz" -C "${RUNNER_TEMP}/app"
+          if [[ ${RUNNER_OS} == Windows ]]; then
+            "${SYSTEMROOT}/System32/tar.exe" -xf "build/dist/${ARCHIVE}" -C "${RUNNER_TEMP}/app"
+            system=(SYSTEMROOT="${SYSTEMROOT}")
+            path="$(dirname "$(command -v git)"):/usr/bin:/bin"
+          else
+            tar -xzf "build/dist/${ARCHIVE}" -C "${RUNNER_TEMP}/app"
+            system=()
+            path=${IN_IMAGE:+/usr/local/bin:}/usr/bin:/bin
+          fi
           app="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}/rdoculous"
           expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
           read -r -a in_image <<<"${IN_IMAGE}"
           home=${IN_IMAGE:+/home/ci}
           home=${home:-${HOME}}
-          path=${IN_IMAGE:+/usr/local/bin:}/usr/bin:/bin
-          actual=$("${in_image[@]}" env -i HOME="${home}" PATH="${path}" "${app}" --version)
+          actual=$("${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" "${app}" --version)
           if [[ ${actual} != "${expected}" ]]; then
             echo "::error title=Wrong version::The app says '${actual}', not '${expected}'."
             exit 1
           fi
-          "${in_image[@]}" env -i HOME="${home}" PATH="${path}" "${app}" build --output "${RUNNER_TEMP}/site"
+          "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" "${app}" build --output "${RUNNER_TEMP}/site"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-${{ matrix.platform }}
-          path: build/dist/rdoculous-${{ matrix.platform }}.tar.gz
+          path: build/dist/rdoculous-${{ matrix.platform }}.${{ runner.os == 'Windows' && 'zip' || 'tar.gz' }}
           if-no-files-found: error
           # A rerun of the job replaces the archive of an earlier attempt.
           overwrite: true

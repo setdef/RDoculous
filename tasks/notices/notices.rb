@@ -32,6 +32,7 @@ module Notices
     "arm64-darwin" => "aarch64-apple-darwin",
     "x86_64-linux" => "x86_64-unknown-linux-gnu",
     "aarch64-linux" => "aarch64-unknown-linux-gnu",
+    "x64-mingw-ucrt" => "x86_64-pc-windows-gnu",
   }.freeze
 
   # A gem of the app whose extension cargo builds from the Cargo.lock that the
