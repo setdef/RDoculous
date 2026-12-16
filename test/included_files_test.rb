@@ -34,10 +34,10 @@ class IncludedFilesTest < Minitest::Test
     assert_equal "doc/guide.rdoc includes secret.txt, which is outside the version's files", error.message
   end
 
-  def test_warns_of_a_file_that_isn_t_there
+  def test_warns_of_a_file_that_isn_t_there_with_the_page_s_path_in_the_version
     warning = assert_raises(Minitest::UnexpectedWarning) { included("../../missing.txt") }
 
-    assert_equal "Couldn't find file to include '../../missing.txt' from #{page}\n", warning.message
+    assert_equal "Couldn't find file to include '../../missing.txt' from doc/guide.rdoc\n", warning.message
   end
 
   private def included(name, include_path = [@root]) = RDoc::Markup::PreProcess.new(page, include_path).include_file(name, "", Encoding::UTF_8)

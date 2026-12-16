@@ -29,6 +29,13 @@ module RDoculous
     # files.
     def page: () -> String
 
+    # Warns with +message+, as RDoc does, but gives the path of the page being
+    # read relative to the folder of the version's files, where RDoc gives the
+    # path of the file in the temporary folder RDoculous writes the version into.
+    # So any warning from RDoc's preprocessor that holds the path of the page
+    # reads this way, such as the one for a file it can't find.
+    def warn: (String message, *untyped) -> void
+
     # The folder of the version's files, which RDoculous gives RDoc as its
     # root, and RDoc puts last on its include path, after any folder that
     # --include gives.
