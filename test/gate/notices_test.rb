@@ -2,6 +2,7 @@
 
 require "fileutils"
 require "tmpdir"
+require "yaml"
 require_relative "../test_helper"
 require_relative "../../tasks/notices/notices"
 
@@ -22,6 +23,14 @@ class NoticesTest < Minitest::Test
     notices = File.read(File.join(ROOT, Notices::FILE))
 
     assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write LICENSE-crates.txt again"
+  end
+
+  # A crate can be a dependency on one platform alone, so the notices cover
+  # each platform that a release ships an app for.
+  def test_the_notices_cover_every_platform_of_ci_s_app_job
+    rows = YAML.safe_load_file(File.join(ROOT, ".github/workflows/ci.yml")).dig("jobs", "app", "strategy", "matrix", "include")
+
+    assert_equal rows.map { it["platform"] }.sort, Notices::TARGETS.keys.sort
   end
 
   def test_the_app_s_gems_that_compile_crates_are_found_by_their_cargo_lock
