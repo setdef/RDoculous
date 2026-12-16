@@ -1,5 +1,10 @@
 # The part of RDoc that RDoculous changes or calls.
 module RDoc
+  # What RDoc raises when a page it generates fails: the failure is its
+  # cause.
+  class Error < StandardError
+  end
+
   # Runs RDoc: parses a project's files and writes its docs.
   class RDoc
     prepend ::RDoculous::FlaglessOutput

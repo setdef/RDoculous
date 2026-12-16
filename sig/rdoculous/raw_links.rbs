@@ -16,13 +16,16 @@ module RDoculous
   # to by its href, as FileLinks does for a link in markup, and leaves RDoc's
   # HTML as it is.
   module RawLinks : _ShowingRaw
+    @from_path: String
+
     # RDoc's HTML for +raw+. Notes each file that a tag of the block shows or
     # links to.
     def accept_raw: (RDoc::Markup::Raw raw) -> untyped
 
     private
 
-    # Notes each file that a tag in +html+ shows or links to.
+    # Notes each file that a tag in +html+ shows or links to. Stops the build
+    # when a browser could read the HTML in more than one way.
     def note_tags: (String html) -> Array[String]
   end
 end

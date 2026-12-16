@@ -11,5 +11,9 @@ module RDoculous
     def place(options) = options.tap { it.place(self) }
 
     def listing?(path) = sections.lists_file?(path)
+
+    # RDoc wraps every fault in a page in an RDoc::Error, whose message the
+    # command line can't report in one line.
+    def stopped_by(error) = (cause = error.cause).is_a?(Error) ? Error.new("#{label}: #{cause.message}") : error
   end
 end
