@@ -23,7 +23,8 @@ module RDoculous
 
     # The path at which the sidebar lists the page that +current+ renders: its
     # path, but for the main page, where RDoc writes index.html for the file,
-    # its file's own page, such as README_md.html.
+    # its file's own page, such as README_md.html, which is where the sidebar
+    # lists that file.
     def self.located: (_Linked current) -> String
 
     # +html+, a title, as text, as a browser shows it: without its tags and
