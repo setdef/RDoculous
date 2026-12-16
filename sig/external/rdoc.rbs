@@ -2,12 +2,18 @@
 module RDoc
   # Runs RDoc: parses a project's files and writes its docs.
   class RDoc
+    prepend ::RDoculous::FlaglessOutput
+
     # Parses the files that +options+ name, and writes their docs as +options+
     # say.
     def document: (Options options) -> void
 
     # What RDoc knows of the project, once #document has parsed it.
     def store: () -> Store
+
+    # The path of created.rid, RDoc's record of when it wrote the folder
+    # +op_dir+.
+    def output_flag_file: (String op_dir) -> String
   end
 
   # The settings of one run of RDoc.
@@ -26,6 +32,9 @@ module RDoc
 
     # The file of the main page, relative to the root.
     def main_page: () -> String?
+
+    # The folder RDoc writes the docs into.
+    def op_dir: () -> String
 
     # Sets what RDoc makes the run's generator with.
     def generator=: (_GeneratorClass generator) -> _GeneratorClass

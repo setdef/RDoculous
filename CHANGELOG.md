@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- RDoculous leaves `created.rid`, RDoc's record of when it wrote a folder, out of each version's folder of a site.
+
 ### Fixed
 
 - On a Markdown page, a URL in a tag of raw HTML that starts with a slash leads from the root of the version's files in a `longdesc` or a `cite` too, as it does in an `href`, a `src`, and a `srcset`. Before, it led from the root of the server, so the page's `<img longdesc="/docs/chart.txt">` or `<q cite="/docs/source.html">` led to a file that isn't there.
