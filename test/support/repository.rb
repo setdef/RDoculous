@@ -16,7 +16,7 @@ class Repository
   attr_reader :root
 
   def initialize
-    @root = File.realpath(Dir.mktmpdir("rdoculous-test-"))
+    @root = long_path(File.realpath(Dir.mktmpdir("rdoculous-test-")))
     git("init", "--quiet", "--initial-branch=trunk")
   end
 
@@ -44,4 +44,16 @@ class Repository
   end
 
   def delete = FileUtils.rm_rf(root)
+
+  # path with each folder named by its long name, as git names it. Windows
+  # gives TMP the short 8.3 name of a folder, such as a GitHub runner's
+  # RUNNER~1, and File.realpath keeps it, while File.absolute_path names only
+  # the last part of a path by its long name, so the path is rebuilt from its
+  # root one folder at a time.
+  private def long_path(path)
+    parent = File.dirname(path)
+    return path if parent == path
+
+    File.absolute_path(File.basename(path), long_path(parent))
+  end
 end
