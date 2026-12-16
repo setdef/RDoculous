@@ -1,0 +1,26 @@
+module RDoculous
+  # A set of paths, by whether each is in it.
+  interface _PathSet
+    # Whether +path+, relative to the root of the project, with / between
+    # folders, is in the set.
+    def include?: (String path) -> bool
+  end
+
+  # The paths that one pattern of Glob matches.
+  class GlobPattern < Data
+    # The pattern, such as {doc,docs}/**/*.{md,rdoc}.
+    attr_reader text: String
+
+    # The paths that +text+ matches.
+    def self.new: (text: String) -> instance
+                | (String text) -> instance
+
+    # The paths that +text+ matches.
+    def initialize: (text: String) -> void
+                  | (String text) -> void
+
+    # Whether +path+, with / between folders, matches the pattern
+    # (Glob.match?).
+    def include?: (String path) -> bool
+  end
+end

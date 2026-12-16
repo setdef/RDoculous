@@ -35,7 +35,7 @@ module RDoculous
 
     private def committed(path) = path ? all_versions.trunk.read([path]) : {}
 
-    private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections)
+    private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections, documented: @checkout.documented)
 
     private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources:, root: @settings.root)
   end

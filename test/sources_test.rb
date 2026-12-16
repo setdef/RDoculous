@@ -11,6 +11,8 @@ class SourcesTest < Minitest::Test
 
   def test_leaves_out_every_other_file = assert_empty LEFT_OUT.select { RDoculous::Sources::DEFAULT.include?(it) }
 
+  def test_builds_from_the_documented_files_it_s_given_in_place_of_the_pattern = assert_equal %w[Gemfile lib/shop.rb], %w[README.md Gemfile lib/shop.rb lib/cart.rb].select { RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, documented: %w[Gemfile lib/shop.rb]).include?(it) }
+
   def test_leaves_out_a_file_a_pattern_of_the_settings_covers = assert_equal %w[README.md docs/setup.rdoc], %w[README.md AGENTS.md docs/setup.rdoc docs/drafts/new.md].select { EXCLUDING.include?(it) }
 
   def test_leaves_out_the_main_page_when_a_pattern_covers_it = refute RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: "AGENTS.md"), excluded: [RDoculous::PathPattern.new(text: "AGENTS.md")]).include?("AGENTS.md")

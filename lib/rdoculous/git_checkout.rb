@@ -10,6 +10,8 @@ module RDoculous
 
     def tags = Release::Tag.all(git)
 
+    def documented = Sources::DOCUMENTED
+
     def tagged(tag) = Revision.new(git:, name: "refs/tags/#{tag.name}")
   end
 end
