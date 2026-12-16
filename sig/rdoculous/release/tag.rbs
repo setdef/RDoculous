@@ -1,10 +1,9 @@
 module RDoculous
   class Release
-    # A tag that names a release, such as v1.2.3, and what its name says of
-    # the release's version.
+    # A tag that names a release, such as v1.2.3 or v1.2.3.4, and what its
+    # name says of the release's version.
     class Tag < Data
-      # A tag that names a release, with no prerelease or build part.
-      PATTERN: Regexp
+      include Comparable
 
       # A numeric identifier of SemVer 2.0.0, such as 0 or 12, which has no
       # leading zero.
@@ -22,9 +21,13 @@ module RDoculous
       # A whole version as SemVer 2.0.0 writes it, such as 1.0.0-beta.1+exp.
       SEMVER: Regexp
 
-      # The tags of the repository that +git+ reads that name releases, newest
-      # first, as git sorts versions.
+      # The tags of the repository that +git+ reads that name releases, but
+      # prereleases.
       def self.all: (Git git) -> Array[Tag]
+
+      # The name of each tag of the repository that +git+ reads that is v
+      # followed by a version that Gem::Version.correct? accepts.
+      def self.names: (Git git) -> Array[String]
 
       # The tag's name, such as v1.2.3.
       attr_reader name: String
@@ -37,9 +40,24 @@ module RDoculous
       def initialize: (name: String) -> void
                     | (String name) -> void
 
-      # The folder of the site for the docs of the release's minor version,
-      # vMAJOR.MINOR, such as v1.2 for v1.2.3.
+      # The name after its v, as RubyGems reads it.
+      def version: () -> Gem::Version
+
+      # Whether the version is a prerelease, as RubyGems tells one
+      # (Gem::Version#prerelease?), such as 1.0.0.rc1 or 1.0.0-beta.1.
+      def prerelease?: () -> bool
+
+      # The minor version of the version, such as 1.2 for v1.2.3.4.
+      def minor: () -> MinorVersion
+
+      # The folder of the site for the docs of the minor version,
+      # vMAJOR.MINOR, such as v1.2 for v1.2.3 and v1.0 for v1.
       def folder: () -> SiteFolder
+
+      # Orders tags as RubyGems orders their versions (Gem::Version#<=>), and
+      # two tags of equal versions, such as v1.0 and v1.0.0, as their names
+      # sort, byte by byte.
+      def <=>: (Tag other) -> Integer?
 
       # The name after its v, such as 1.2.3 for v1.2.3, when that is a version
       # as SemVer 2.0.0 writes it, and nil when it isn't, as for v01.2.3.

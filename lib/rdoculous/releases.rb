@@ -2,8 +2,8 @@
 
 module RDoculous
   class Releases
-    def initialize(tags) = @tags = tags
+    def initialize(tags) = @tags = tags.sort.reverse
 
-    def to_h = @tags.uniq(&:folder).to_h { [it, it.folder] }
+    def to_h = @tags.uniq(&:minor).to_h { [it, it.folder] }
   end
 end

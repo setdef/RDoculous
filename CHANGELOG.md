@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - RDoculous leaves `created.rid`, RDoc's record of when it wrote a folder, out of each version's folder of a site.
+- A release is a tag of `v` followed by a version as RubyGems writes one, such as `v1.2.3.4` or `v2`, and RDoculous orders releases as RubyGems orders versions. Before, a release was a tag of three numbers, such as `v1.2.3`, so RDoculous left a tag such as `v1.2.3.4` out of the site. The docs of a release whose version has one segment, such as `v2`, are in `v2.0/`. Of two tags of equal versions, such as `v1.0` and `v1.0.0`, RDoculous builds the one whose tag sorts last, byte by byte, `v1.0.0`.
 
 ### Fixed
 

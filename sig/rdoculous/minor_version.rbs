@@ -1,0 +1,27 @@
+module RDoculous
+  # A minor version, such as 1.2, the first two segments of the versions
+  # 1.2.0, 1.2.3, 1.2.3.4, and 1.2.4.rc1.
+  class MinorVersion < Data
+    # The first segment, such as 1 for 1.2.
+    attr_reader major: Integer
+
+    # The second segment, such as 2 for 1.2.
+    attr_reader minor: Integer
+
+    # The minor version of +version+: its first two segments, with a minor
+    # of 0 when it has one, such as 1.0 for 1 and for 1.rc1.
+    def self.of: (Gem::Version version) -> MinorVersion
+
+    # The minor version +major+.+minor+.
+    def self.new: (major: Integer, minor: Integer) -> instance
+                | (Integer major, Integer minor) -> instance
+
+    # The minor version +major+.+minor+.
+    def initialize: (major: Integer, minor: Integer) -> void
+                  | (Integer major, Integer minor) -> void
+
+    # The folder of the site for the minor version's docs, vMAJOR.MINOR, such
+    # as v1.2.
+    def folder: () -> SiteFolder
+  end
+end

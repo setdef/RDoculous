@@ -4,12 +4,11 @@ module RDoculous
   class Releases
     @tags: Array[Release::Tag]
 
-    # The releases among those that +tags+ name, newest first, that the site
-    # has docs for.
+    # The releases among those that +tags+ name that the site has docs for.
     def initialize: (Array[Release::Tag] tags) -> void
 
-    # The tag of the newest release of each minor version, newest first, with
-    # the folder of its docs.
+    # The tag of the release of the highest version of each minor version,
+    # highest first, with the folder of its docs.
     def to_h: () -> Hash[Release::Tag, SiteFolder]
   end
 end
