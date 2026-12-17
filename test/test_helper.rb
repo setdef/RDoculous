@@ -39,9 +39,3 @@ UNLOADED_AFTER_REQUIRE = Dir.glob("rdoculous/**/*.rb", base: lib).reject { $LOAD
 
 require "fileutils"
 require "tmpdir"
-
-# The folder where the tests' builds keep their record of the sites they
-# built, so that no test writes into the state folder of the computer it
-# runs on.
-TEST_STATE = Dir.mktmpdir("rdoculous-state-")
-Minitest.after_run { FileUtils.rm_rf(TEST_STATE) }

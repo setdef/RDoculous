@@ -2,14 +2,11 @@
 
 require "stringio"
 require_relative "test_helper"
+require_relative "support/built_sites_record"
 require_relative "support/shop"
 
 class SiteTest < Minitest::Test
-  def self.build_into(output, project: RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: nil)), built_sites: RDoculous::BuiltSites.in(TEST_STATE))
-    err = StringIO.new
-    RDoculous::Site.new(project:, output:, err:, built_sites:).build
-    [output, err.string]
-  end
+  include BuiltSitesRecord
 
   def teardown = FileUtils.rm_rf(@parent.to_s)
 
@@ -63,7 +60,7 @@ class SiteTest < Minitest::Test
 
   def test_treats_trunk_as_the_latest_version_before_the_first_release = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Cart\n\nOn trunk.\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
     index = File.read(File.join(public, "index.html"))
 
     assert_equal File.read(File.join(public, "trunk", "index.html")), File.read(File.join(public, "latest", "index.html"))
@@ -100,7 +97,7 @@ class SiteTest < Minitest::Test
   def test_writes_the_latest_release_s_docs_in_latest_when_a_prerelease_has_its_minor_version_s_folder = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Cart\n\nRelease 1.5.0.\n").commit(tag: "v1.5.0")
     repository.write("README.md" => "# Cart\n\nRelease 1.5.1.rc1.\n").commit(tag: "v1.5.1.rc1")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
     prerelease = File.read(File.join(public, "v1.5", "index.html"))
     latest = File.read(File.join(public, "latest", "index.html"))
 
@@ -116,7 +113,7 @@ class SiteTest < Minitest::Test
   def test_writes_the_latest_release_s_docs_at_the_root_with_root_latest_when_a_prerelease_has_its_minor_version_s_folder = in_folder do |public|
     repository = Repository.new.write(".config/rdoculous/config.kdl" => "root latest\n", "README.md" => "# Cart\n\nRelease 1.5.0.\n").commit(tag: "v1.5.0")
     repository.write("README.md" => "# Cart\n\nRelease 1.5.1.rc1.\n").commit(tag: "v1.5.1.rc1")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_includes File.read(File.join(public, "index.html")), "Release 1.5.0."
     assert_includes File.read(File.join(public, "v1.5", "index.html")), '<a href="../index.html" aria-current="false">v1.5.0 (latest)</a>'
@@ -128,7 +125,7 @@ class SiteTest < Minitest::Test
   def test_has_a_folder_for_each_major_version_with_versions_major = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
     repository.write(RDoculous::SettingsFile::PATH => "versions major\n", "README.md" => "# Cart\n\nRelease 1.1.0.\n").commit(tag: "v1.1.0")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_equal %w[index.html latest libraries trunk v1], Dir.children(public).sort
     assert_includes File.read(File.join(public, "v1", "index.html")), "Release 1.1.0."
@@ -141,7 +138,7 @@ class SiteTest < Minitest::Test
     repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest-and-trunk\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
     repository.write("README.md" => "# Cart\n\nRelease 1.1.0.\n").commit(tag: "v1.1.0")
     repository.write("README.md" => "# Cart\n\nRelease 1.2.0.rc1.\n").commit(tag: "v1.2.0.rc1")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_equal %w[index.html latest libraries trunk], Dir.children(public).sort
     assert_includes File.read(File.join(public, "latest", "index.html")), "Release 1.1.0."
@@ -153,7 +150,7 @@ class SiteTest < Minitest::Test
 
   def test_puts_the_latest_release_at_the_root_with_versions_latest_and_trunk_and_root_latest = in_folder do |public|
     repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest-and-trunk\nroot latest\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_includes File.read(File.join(public, "index.html")), "Release 1.0.0."
     assert_includes File.read(File.join(public, "trunk", "index.html")), '<a href="../index.html" aria-current="false">v1.0.0 (latest)</a>'
@@ -165,7 +162,7 @@ class SiteTest < Minitest::Test
   def test_has_trunk_alone_in_trunk_and_latest_with_versions_trunk = in_folder do |public|
     repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions trunk\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
     repository.write("README.md" => "# Cart\n\nOn trunk.\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_equal %w[index.html latest libraries trunk], Dir.children(public).sort
     assert_equal File.read(File.join(public, "trunk", "index.html")), File.read(File.join(public, "latest", "index.html"))
@@ -178,7 +175,7 @@ class SiteTest < Minitest::Test
   def test_has_the_latest_release_alone_in_latest_with_versions_latest = in_folder do |public|
     repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
     repository.write("README.md" => "# Cart\n\nOn trunk.\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_equal %w[index.html latest libraries], Dir.children(public).sort
     assert_includes File.read(File.join(public, "latest", "index.html")), "Release 1.0.0."
@@ -190,7 +187,7 @@ class SiteTest < Minitest::Test
 
   def test_puts_the_latest_release_alone_at_the_root_with_versions_latest_and_root_latest = in_folder do |public|
     repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\nroot latest\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_includes File.read(File.join(public, "index.html")), "Release 1.0.0."
     assert_empty Dir.children(public) & %w[latest trunk v1.0]
@@ -274,21 +271,21 @@ class SiteTest < Minitest::Test
 
   def test_says_what_it_builds = in_folder do |public|
     versions = [Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n" }), Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), {})]
-    _, err = SiteTest.build_into(public, project: Project.new("Cart", versions))
+    _, err = build_into(public, project: Project.new("Cart", versions))
 
     assert_equal "rdoculous: building trunk\nrdoculous: building v0.1.0\nrdoculous: wrote the site to #{public}\n", err
   end
 
   def test_says_on_the_same_stream_which_file_of_which_version_it_leaves_out = in_folder do |public|
     versions = [Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n", "sig/cart.rbs" => "class Cart\n  def total: (\nend\n" }), Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), {})]
-    output, err = SiteTest.build_into(public, project: Project.new("Cart", versions))
+    output, err = build_into(public, project: Project.new("Cart", versions))
 
     assert_match(%r{\Ardoculous: building trunk\nrdoculous: trunk: leaving out sig/cart\.rbs, which RDoc can't parse: .*\nrdoculous: building v0\.1\.0\n}, err)
     assert_path_exists File.join(output, "trunk", "index.html")
   end
 
   def test_lets_others_read_the_site_as_they_can_a_new_folder = in_folder do |public|
-    SiteTest.build_into(public, project: cart)
+    build_into(public, project: cart)
     Dir.mkdir(File.join(File.dirname(public), "new"))
 
     assert_equal File.stat(File.join(File.dirname(public), "new")).mode, File.stat(public).mode
@@ -296,29 +293,29 @@ class SiteTest < Minitest::Test
 
   def test_builds_in_a_hidden_folder_beside_the_output_folder = in_folder do |public|
     peeking = Peeking.new(File.dirname(public), [])
-    SiteTest.build_into(public, project: Project.new("Cart", [peeking]))
+    build_into(public, project: Project.new("Cart", [peeking]))
 
     assert_equal 1, peeking.seen.size
     assert_match(/\A\.rdoculous-/, peeking.seen.first)
   end
 
   def test_records_the_folder_as_one_it_built_outside_it = in_folder do |public|
-    SiteTest.build_into(public, project: cart, built_sites: built_sites = RDoculous::BuiltSites.in(File.join(File.dirname(public), "state")))
+    build_into(public, project: cart, built_sites: built_sites = RDoculous::BuiltSites.in(File.join(File.dirname(public), "state")))
 
     assert built_sites.built?(public)
     assert_equal %w[index.html latest libraries trunk], Dir.children(public).sort
   end
 
   def test_replaces_a_folder_it_built = in_folder do |public|
-    SiteTest.build_into(public)
-    SiteTest.build_into(public, project: cart)
+    build_into(public)
+    build_into(public, project: cart)
 
     refute_path_exists File.join(public, "v1.1")
   end
 
   def test_builds_into_an_empty_folder = in_folder do |public|
     Dir.mkdir(public)
-    SiteTest.build_into(public)
+    build_into(public)
 
     assert_path_exists File.join(public, "trunk", "index.html")
   end
@@ -327,7 +324,7 @@ class SiteTest < Minitest::Test
     repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v1.0.0")
     repository.write(".config/rdoculous/config.kdl" => %(style-sheet "doc/custom.css"\n), "doc/custom.css" => "body { color: red; }\n").commit
     File.write(File.join(repository.root, "doc/custom.css"), ".UNCOMMITTED {}\n")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     %w[trunk v1.0].each do |folder|
       assert_equal "body { color: red; }\n", File.read(File.join(public, folder, "custom.css"))
@@ -343,7 +340,7 @@ class SiteTest < Minitest::Test
     template = "<%= name %> <%= style_sheets.join(' ') %>\n<%- versions.each do |version| -%>\n<%= [version.name, version.href, version.folder, version.latest, version.semver, version.gem_version].inspect %>\n<%- end -%>\n"
     repository.write(".config/rdoculous/config.kdl" => %(name "The Shop"\nversion-index "docs/.front-page.html.erb"\n), "docs/.front-page.html.erb" => template).commit
     File.write(File.join(repository.root, "docs/.front-page.html.erb"), "Uncommitted\n")
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_equal <<~HTML, File.read(File.join(public, "index.html"))
       The Shop v1.0/css/rdoc.css v1.0/rdoculous.css
@@ -357,7 +354,7 @@ class SiteTest < Minitest::Test
   def test_takes_each_version_s_main_page_from_its_own_files_at_the_path_of_the_setting = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n\nThe README.\n").commit(tag: "v1.0.0")
     repository.write(".config/rdoculous/config.kdl" => %(main-page "profile/README.md"\n), "profile/README.md" => "# Org\n\nThe profile.\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_includes File.read(File.join(public, "trunk", "index.html")), "The profile."
     assert_includes File.read(File.join(public, "v1.0", "index.html")), "The README."
@@ -368,7 +365,7 @@ class SiteTest < Minitest::Test
   def test_lists_the_examples_as_the_settings_of_the_checkout_say_in_every_version = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n", "examples/app_todo/README.md" => "# Todo App\n", "examples/verify_readme/README.md" => "# Verify\n").commit(tag: "v1.0.0")
     repository.write(".config/rdoculous/config.kdl" => %(section "Examples" path="examples/**" mode="files" {\n  group "Apps" path="app_*"\n}\nhide "examples/verify_*"\n))
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     %w[trunk v1.0].each do |folder|
       page = File.read(File.join(public, folder, "index.html")).delete("\n")
@@ -396,7 +393,7 @@ puts 1
       "test/cart_test.rb" => "puts 1
 "
     ).commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
     trunk = File.join(public, "trunk")
     sidebar = File.read(File.join(trunk, "index.html"))[%r{<nav id="sidebar-navigation".*?</nav>}m]
 
@@ -411,7 +408,7 @@ puts 1
 
   def test_gives_no_page_to_an_example_without_a_section_that_covers_it = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n", "examples/app_all_events/README.md" => "# Every Terminal Event\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     refute_path_exists File.join(public, "trunk/examples/app_all_events/README_md.html")
   ensure
@@ -420,7 +417,7 @@ puts 1
 
   def test_gives_an_example_s_ruby_file_no_page_without_a_section_of_its_type = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Shop\n", RDoculous::SettingsFile::PATH => %(section path="examples/**"\n), "examples/app_all_events/README.md" => "# Every Terminal Event\n", "examples/app_all_events/app.rb" => "puts 1\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_path_exists File.join(public, "trunk/examples/app_all_events/README_md.html")
     refute_path_exists File.join(public, "trunk/examples/app_all_events/app_rb.html")
@@ -434,7 +431,7 @@ puts 1
   RELEASE = Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), { "README.md" => "# Cart\n\nRelease 0.1.0.\n" })
 
   def test_puts_the_docs_of_a_version_at_the_root_in_place_of_the_front_page = in_folder do |public|
-    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
+    build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
 
     assert_includes File.read(File.join(public, "index.html")), "On trunk."
     refute_path_exists File.join(public, "trunk")
@@ -443,7 +440,7 @@ puts 1
   end
 
   def test_leads_the_pages_at_the_root_to_the_libraries_and_the_other_versions = in_folder do |public|
-    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
+    build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
     guide = File.read(File.join(public, "doc", "guide_md.html"))
 
     assert_includes guide, 'data-libraries="../libraries"'
@@ -452,7 +449,7 @@ puts 1
   end
 
   def test_writes_the_docs_of_the_latest_version_at_the_root_again_into_latest = in_folder do |public|
-    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK]))
+    build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK]))
 
     assert_includes File.read(File.join(public, "latest", "index.html")), "On trunk."
     assert_includes File.read(File.join(public, "latest", "doc", "guide_md.html")), 'data-libraries="../../libraries"'
@@ -461,13 +458,13 @@ puts 1
   end
 
   def test_copies_the_latest_release_into_latest_beside_a_version_at_the_root = in_folder do |public|
-    SiteTest.build_into(public, project: RootedProject.new("Cart", [RELEASE, ROOT_TRUNK]))
+    build_into(public, project: RootedProject.new("Cart", [RELEASE, ROOT_TRUNK]))
 
     assert_equal File.read(File.join(public, "v0.1", "index.html")), File.read(File.join(public, "latest", "index.html"))
   end
 
   def test_leads_every_link_of_a_site_with_a_version_at_the_root_somewhere = in_folder do |public|
-    SiteTest.build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
+    build_into(public, project: RootedProject.new("Cart", [ROOT_TRUNK, RELEASE]))
     notes = RDoculous::PageNotes.new
     Dir.glob("**/*.html", base: public).each { notes.html(it, File.read(File.join(public, it))) }
 
@@ -479,7 +476,7 @@ puts 1
   def test_refuses_docs_at_the_root_that_have_a_folder_the_site_puts_beside_them = %w[latest libraries v0.1].each do |name|
     in_folder do |public|
       version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\n![Logo](#{name}/logo.png)\n", "#{name}/logo.png" => "\x89PNG\0" })
-      error = assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: RootedProject.new("Cart", [version, RELEASE])) }
+      error = assert_raises(RDoculous::Error) { build_into(public, project: RootedProject.new("Cart", [version, RELEASE])) }
 
       assert_equal "the docs at the site's root have #{name}, the path of the site's #{name}/ folder", error.message
     end
@@ -494,7 +491,7 @@ puts 1
   end
 
   def test_keeps_one_copy_of_a_templated_theme_s_files_beside_the_versions = in_folder do |public|
-    SiteTest.build_into(public, project: folio(Project).new("Cart", [TRUNK, RELEASE]))
+    build_into(public, project: folio(Project).new("Cart", [TRUNK, RELEASE]))
 
     assert_equal %w[index.html latest libraries theme trunk v0.1], Dir.children(public).sort
     assert_empty Dir.glob("{latest,trunk,v0.1}/**/{fonts,folio.css,code-colors.css,theme.js}", base: public)
@@ -502,7 +499,7 @@ puts 1
 
   def test_leads_each_page_of_a_templated_theme_to_its_files_from_a_version_s_folder_latest_and_the_root = { Project => [TRUNK, RELEASE], RootedProject => [ROOT_TRUNK, RELEASE], LatestRootedProject => [TRUNK, RELEASE] }.each do |kind, versions|
     in_folder do |public|
-      SiteTest.build_into(public, project: folio(kind).new("Cart", versions))
+      build_into(public, project: folio(kind).new("Cart", versions))
       loaded = loaded_files(public)
 
       assert_includes loaded, File.join(public, "theme", "folio.css"), kind
@@ -513,13 +510,13 @@ puts 1
 
   def test_refuses_docs_at_the_root_that_have_the_folder_of_a_templated_theme_s_files = in_folder do |public|
     version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\n![Logo](theme/logo.png)\n", "theme/logo.png" => "\x89PNG\0" })
-    error = assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: folio(RootedProject).new("Cart", [version, RELEASE])) }
+    error = assert_raises(RDoculous::Error) { build_into(public, project: folio(RootedProject).new("Cart", [version, RELEASE])) }
 
     assert_equal "the docs at the site's root have theme, the path of the site's theme/ folder", error.message
   end
 
   def test_puts_the_latest_release_s_docs_at_the_root_in_place_of_latest = in_folder do |public|
-    SiteTest.build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
+    build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
 
     refute_path_exists File.join(public, "latest")
     %w[trunk v0.1 libraries].each { assert_path_exists File.join(public, it) }
@@ -529,7 +526,7 @@ puts 1
   end
 
   def test_shows_the_latest_release_as_the_version_of_the_pages_at_the_root = in_folder do |public|
-    SiteTest.build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
+    build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
     page = File.read(File.join(public, "index.html"))
 
     assert_includes page, "<summary>v0.1.0</summary>"
@@ -538,7 +535,7 @@ puts 1
   end
 
   def test_puts_trunk_s_docs_at_the_root_too_before_the_first_release = in_folder do |public|
-    SiteTest.build_into(public, project: LatestRootedProject.new("Cart", [TRUNK]))
+    build_into(public, project: LatestRootedProject.new("Cart", [TRUNK]))
 
     assert_includes File.read(File.join(public, "index.html")), "On trunk."
     assert_includes File.read(File.join(public, "trunk", "index.html")), "On trunk."
@@ -547,13 +544,13 @@ puts 1
 
   def test_refuses_the_latest_docs_at_the_root_that_have_trunk_s_folder = in_folder do |public|
     release = Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), { "README.md" => "# Cart\n\n![Logo](trunk/logo.png)\n", "trunk/logo.png" => "\x89PNG\0" })
-    error = assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, release])) }
+    error = assert_raises(RDoculous::Error) { build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, release])) }
 
     assert_equal "the docs at the site's root have trunk, the path of the site's trunk/ folder", error.message
   end
 
   def test_leads_every_link_of_a_site_with_the_latest_release_at_the_root_somewhere = in_folder do |public|
-    SiteTest.build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
+    build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
     notes = RDoculous::PageNotes.new
     Dir.glob("**/*.html", base: public).each { notes.html(it, File.read(File.join(public, it))) }
 
@@ -563,7 +560,7 @@ puts 1
   def test_puts_the_latest_release_s_pages_at_the_root_with_the_root_setting_of_latest = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Cart\n\nRelease 1.0.0.\n", "docs/how-to/install-with-mise.md" => "# Install with mise\n").commit(tag: "v1.0.0")
     repository.write(".config/rdoculous/config.kdl" => "root latest\n", "README.md" => "# Cart\n\nOn trunk.\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_includes File.read(File.join(public, "index.html")), "Release 1.0.0."
     assert_path_exists File.join(public, "docs/how-to/install-with-mise_md.html")
@@ -577,7 +574,7 @@ puts 1
   def test_puts_trunk_s_pages_at_the_root_with_the_root_setting_of_trunk = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
     repository.write(".config/rdoculous/config.kdl" => "root trunk\n", "README.md" => "# Cart\n\nOn trunk.\n", "docs/how-to/install-with-mise.md" => "# Install with mise\n").commit
-    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+    build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
     assert_includes File.read(File.join(public, "index.html")), "On trunk."
     assert_path_exists File.join(public, "docs/how-to/install-with-mise_md.html")
@@ -590,47 +587,47 @@ puts 1
   def test_refuses_a_folder_that_holds_others_files = in_folder do |public|
     FileUtils.mkdir_p(public)
     File.write(File.join(public, "keep.txt"), "mine")
-    error = assert_raises(RDoculous::Error) { SiteTest.build_into(public) }
+    error = assert_raises(RDoculous::Error) { build_into(public) }
 
     assert_equal "#{public} holds files that RDoculous didn't write; name an empty folder, or one RDoculous built, with --output", error.message
     assert_equal %w[keep.txt], Dir.children(public)
   end
 
   def test_refuses_a_site_that_it_has_no_record_of = in_folder do |public|
-    SiteTest.build_into(public, project: cart, built_sites: RDoculous::BuiltSites.in(File.join(File.dirname(public), "other-state")))
+    build_into(public, project: cart, built_sites: RDoculous::BuiltSites.in(File.join(File.dirname(public), "other-state")))
 
-    assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: cart) }
+    assert_raises(RDoculous::Error) { build_into(public, project: cart) }
     assert_path_exists File.join(public, "trunk", "index.html")
   end
 
   def test_refuses_a_site_it_built_that_someone_added_a_file_to = in_folder do |public|
-    SiteTest.build_into(public, project: cart)
+    build_into(public, project: cart)
     File.write(File.join(public, "CNAME"), "docs.example.com")
 
-    assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: cart) }
+    assert_raises(RDoculous::Error) { build_into(public, project: cart) }
     assert_equal "docs.example.com", File.read(File.join(public, "CNAME"))
   end
 
   def test_refuses_a_site_it_built_that_moved_to_another_path = in_folder do |public|
-    SiteTest.build_into(public, project: cart)
+    build_into(public, project: cart)
     File.rename(public, moved = "#{public}-moved")
 
-    assert_raises(RDoculous::Error) { SiteTest.build_into(moved, project: cart) }
+    assert_raises(RDoculous::Error) { build_into(moved, project: cart) }
     assert_path_exists File.join(moved, "trunk", "index.html")
   end
 
   def test_refuses_a_file = in_folder do |public|
     File.write(public, "mine")
 
-    assert_raises(RDoculous::Error) { SiteTest.build_into(public) }
+    assert_raises(RDoculous::Error) { build_into(public) }
     assert_equal "mine", File.read(public)
   end
 
   def test_leaves_the_folder_as_it_was_when_a_build_fails = in_folder do |public|
-    SiteTest.build_into(public)
+    build_into(public)
     before = Dir.glob("**/*", base: public).sort
 
-    assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: Failing.new(root: "/")) }
+    assert_raises(RDoculous::Error) { build_into(public, project: Failing.new(root: "/")) }
     assert_equal before, Dir.glob("**/*", base: public).sort
     assert_equal %w[public], Dir.children(File.dirname(public))
   end
@@ -651,7 +648,13 @@ puts 1
   # tests of a class runs its code in the first test alone, so Poka-Yoke
   # Mutation would count that test as the only control of the code and run no
   # other test with a defect in it.
-  private def output = @output ||= SiteTest.build_into(File.join(@parent = Dir.mktmpdir("rdoculous-site-test-"), "public")).first
+  private def output = @output ||= build_into(File.join(@parent = Dir.mktmpdir("rdoculous-site-test-"), "public")).first
+
+  private def build_into(output, project: RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: nil)), built_sites: self.built_sites)
+    err = StringIO.new
+    RDoculous::Site.new(project:, output:, err:, built_sites:).build
+    [output, err.string]
+  end
 
   private def project_name = File.basename(Shop.repository.root)
 

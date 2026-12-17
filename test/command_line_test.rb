@@ -2,9 +2,12 @@
 
 require "stringio"
 require_relative "test_helper"
+require_relative "support/built_sites_record"
 require_relative "support/repository"
 
 class CommandLineTest < Minitest::Test
+  include BuiltSitesRecord
+
   def setup = @folder = Dir.mktmpdir("rdoculous-command-line-test-")
 
   def teardown = FileUtils.rm_rf(@folder)
@@ -161,7 +164,7 @@ class CommandLineTest < Minitest::Test
 
   private def run_with(*arguments, folder: @folder, err: StringIO.new)
     out = StringIO.new
-    status = RDoculous::CommandLine.new(out:, err:, folder:, built_sites: RDoculous::BuiltSites.in(TEST_STATE)).run(arguments)
+    status = RDoculous::CommandLine.new(out:, err:, folder:, built_sites:).run(arguments)
     [status, out.string, err.string]
   end
 end
