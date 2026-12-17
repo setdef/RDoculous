@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `oldest-version` in `.config/rdoculous/config.kdl` sets the oldest version your site builds docs for, such as `oldest-version "1.0.0"`. A release below it has no folder, and neither the version switcher nor the front page lists it. The value is a version as RubyGems writes it, and RDoculous orders versions as RubyGems does, so `oldest-version "1.0.0"` also leaves out the prereleases of 1.0.0, such as `v1.0.0.rc1`. Trunk always builds. `latest/` holds the highest release that the setting leaves in and that isn't a prerelease, or trunk's docs when there is none. Without the setting, every release builds. A value that RubyGems can't read as a version, such as `v1.0.0` or an empty string, stops the build with a message that gives its line.
+- With `oldest-version` in `.config/rdoculous/config.kdl`, such as `oldest-version "1.0.0"`, RDoculous builds docs only for releases at or above that version. A release below it has no folder, and neither the version switcher nor the front page lists it. The value is a version as RubyGems writes it, and RDoculous orders versions as RubyGems does, so `oldest-version "1.0.0"` also leaves out the prereleases of 1.0.0, such as `v1.0.0.rc1`. Trunk always builds. `latest/` holds the highest release that the setting leaves in and that isn't a prerelease, or trunk's docs when there is none. Without the setting, every release builds. A value that RubyGems can't read as a version, such as `v1.0.0` or an empty string, stops the build with a message that gives its line.
 
 ## [0.8.0] - 2026-12-16
 
