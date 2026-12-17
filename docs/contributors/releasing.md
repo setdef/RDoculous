@@ -38,17 +38,10 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 
 ## RDoculous's docs site
 
-RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release from trunk, as every project's is: by the release just published. `.config/rdoculous/config.kdl` holds the site's settings.
-
-- **CI calls the workflow by its path, which pins the release.** GitHub takes a workflow that a job calls by its path from the caller's commit, so the workflow looks for the tag on the commit that the CI run tested, which is the commit Cutter tags when it releases. A pin by tag or branch can't follow the release: GitHub reads a `uses:` line without expressions, and a branch's tip when the run starts may be a newer commit than the one released.
-- **The docs build is a job of CI, not a workflow of its own.** Cutter tags and publishes with the run's token, and GitHub doesn't start a workflow for a tag or a release made with that token, so a workflow that runs on a pushed tag or a published release would never run. A workflow that a `workflow_run` event starts runs from the last commit on the default branch, and a `./` call takes its workflow from the caller's commit, so that workflow would call `github-pages.yml` at trunk's tip, which may be newer than the commit Cutter tagged.
-- **Only a release from trunk deploys.** The repository's settings let only trunk deploy to the `github-pages` environment. A release from a `release/X.Y` branch is older than trunk's newest, and would replace the site with one built by an older RDoculous. A release of a tag that a person pushed doesn't deploy either; the next release from trunk does.
-- **The site leaves out what only contributors read,** such as the reference of `lib/` and `sig/`. RDoculous ships as an app, so no reader calls its classes, and `sig/external` holds the signatures of other projects' gems.
+RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release from trunk, as every project's is: by the release just published. `.config/rdoculous/config.kdl` holds the site's settings. CI's `docs` job says in its comments why it is a job of CI, why it calls the workflow by its path, and when it runs.
 
 ### Traps
 
-- **A failed deploy turns CI red.** A job that calls a reusable workflow can't set `continue-on-error`. The build cop runs the job again, and when it fails again, judges the run's commits. It never reverts a version commit, the commit a release's run usually tests alone, and reports it instead. In a run that tested several commits it bisects, and the job doesn't run on its `bisect/` branches, where Cutter publishes nothing.
-- **Run only the failed job again.** Run again as a whole, CI's release job finds its release published, so its `published` output is `false` and the Docs site job is skipped.
 - **The settings come from trunk's tip, and the app from the release.** The workflow checks out trunk's tip, which is newer than the released commit when pushes land during the run, and the release's app stops on a setting it doesn't have. Change `.config/rdoculous/config.kdl` to use a setting only after a release has that setting.
 - **Each deploy builds every version's docs with the release just published,** so a release whose link check finds a link that leads nowhere in an older version's docs fails the job. A release can't change, so leave that file out with `exclude` in `.config/rdoculous/config.kdl`.
 

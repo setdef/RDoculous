@@ -326,14 +326,45 @@ jobs:
     secrets:
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
-  # Called by its path, so that the site is built by the release this run
-  # published. docs/contributors/releasing.md says why it runs only after a
-  # release on trunk.
+  # RDoculous's docs site, built by the release this run published. The site
+  # is a job of this workflow because Cutter tags and publishes with the
+  # run's token, and GitHub starts no workflow for a tag or a release made
+  # with that token, so a workflow that ran on a pushed tag or a published
+  # release would never run. A workflow that a workflow_run event starts
+  # runs from the last commit on the default branch, and a ./ call takes its
+  # workflow from the caller's commit, so it would call github-pages.yml at
+  # trunk's tip, which may be newer than the commit Cutter tagged.
+  # docs/contributors/releasing.md says how the site's settings and the
+  # release fit.
   docs:
     name: Docs site
     needs: release
+    # Only a release from trunk deploys, since only trunk may deploy to the
+    # github-pages environment, by the repository's settings. A release
+    # from a release/X.Y branch is older than trunk's newest, and would
+    # replace the site with one built by an older RDoculous. A release of a
+    # tag that a person pushed doesn't deploy either; the next release from
+    # trunk does. The job doesn't run on a bisect/ branch either, where
+    # Cutter publishes nothing.
+    #
+    # Run only this job again after a failure. Run again as a whole, the
+    # release job finds its release published, so its published output is
+    # false and this job is skipped.
     if: ${{ github.ref == 'refs/heads/trunk' && needs.release.outputs.published == 'true' }}
+    # Called by its path, which pins the release: GitHub takes a workflow
+    # that a job calls by its path from the caller's commit, so
+    # github-pages.yml looks for the tag on the commit this run tested, which
+    # is the commit Cutter tags when it releases. A pin by tag or branch
+    # can't follow the release: GitHub reads a uses: line without
+    # expressions, and a branch's tip when the run starts may be a newer
+    # commit than the one released.
     uses: ./.github/workflows/github-pages.yml
+    # A failed deploy turns the run red, since a job that calls a reusable
+    # workflow can't set continue-on-error. The build cop runs the job
+    # again, and when it fails again, judges the run's commits. It never
+    # reverts a version commit, the commit a release's run usually tests
+    # alone, and reports it instead. In a run that tested several commits it
+    # bisects.
     permissions:
       contents: read
       pages: write
