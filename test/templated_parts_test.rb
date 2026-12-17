@@ -107,6 +107,10 @@ class TemplatedMemberTest < Minitest::Test
 
   def test_tells_a_call_seq_line_that_doesn_t_start_with_the_method_s_name = refute_predicate RDoculous::Theme::Templated::Signature.of("brew", "Kettle.new.brew"), :named?
 
+  def test_tells_a_call_seq_line_that_starts_with_the_method_s_name = assert_predicate RDoculous::Theme::Templated::Signature.of("brew", "brew(leaves)"), :named?
+
+  def test_keeps_a_receiver_inside_the_arguments = assert_equal "brew(kettle.water)", RDoculous::Theme::Templated::Signature.of("brew", "brew(kettle.water)").call
+
   # A method that RDoc says has a call-seq, though it gives none, such as an
   # alias of a method documented in C.
   Seqless = Data.define(:name) do
@@ -163,6 +167,10 @@ class TemplatedClassIndexTest < Minitest::Test
   def test_opens_the_only_namespace_at_the_top_on_every_page = assert index(nil).open?(teapot)
 
   def test_closes_a_namespace_that_neither_holds_the_class_nor_stands_alone = refute index(nil, grouped: { nil => [teapot, teapot.dup] }).open?(teapot)
+
+  def test_opens_the_namespace_of_the_class_being_read_beside_others_at_the_top = assert index(Parsed.kettle, grouped: { nil => [teapot, teapot.dup] }).open?(teapot)
+
+  def test_lists_nothing_without_classes = refute_includes index(nil, grouped: {}).html, "<li>"
 
   def test_writes_a_namespace_without_a_page_as_code_without_a_link
     teapot.document_self = false
