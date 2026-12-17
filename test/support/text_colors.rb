@@ -65,6 +65,12 @@ module TextColors
     def color(palette) = palette.color_of(declarations["color"], self)
 
     def ground(palette) = (palette.color_of(declarations["background"] || declarations["background-color"], self) if holds_text?)
+
+    # The palette's colors that the rule gives another meaning inside the
+    # element it styles, by declaring a custom property of the same name:
+    # each is the name of the palette's color that now stands for it, or nil
+    # for no color at all.
+    def redefinitions(palette) = declarations.filter_map { |property, value| [property.delete_prefix("--"), value[/\Avar\(--([\w-]+)\)\z/, 1]] if palette.color?(property.delete_prefix("--")) }.to_h
   end
 
   # The rules of a style sheet, read from its text. crass 1.0.10, the Ruby
@@ -124,6 +130,8 @@ module TextColors
 
     def initialize(colors) = @colors = colors
 
+    def color?(name) = @colors.key?(name)
+
     # The name of the palette's color in a value, or nil for a value without
     # one. A test can't measure any other color, such as a mix, without the
     # ground behind it.
@@ -160,5 +168,22 @@ module TextColors
     texts = given.filter_map { |color, ground, _| color unless ground }
     grounds = given.filter_map { |color, ground, page| ground if page || !color }
     (given.map { it.first(2) }.select(&:all?) + texts.product(grounds)).uniq
+  end
+
+  # Each pair of text color and ground that a browser could paint inside the
+  # element that the rule for +selector+ styles, which holds a page's content
+  # on a ground and a text color of its own. The page's rules for text and
+  # grounds reach that content too, so each takes the meaning that the rule
+  # gives it by redefining a color of the palette, and a ground redefined as
+  # nothing leaves the element's ground showing.
+  def self.inside(rules, palette, selector)
+    owner = rules.find { it.selectors.include?(selector) && it.color(palette) && it.ground(palette) }
+    raise ArgumentError, "#{selector} isn't a rule with a text color and a ground" unless owner
+
+    meaning = owner.redefinitions(palette)
+    others = (rules - [owner]).map { |rule| [rule.color(palette), rule.ground(palette), rule.page?] }
+    texts = others.filter_map { |color, ground, _| meaning.fetch(color, color) unless ground }
+    grounds = others.filter_map { |color, ground, page| meaning.fetch(ground, ground) unless color || page }
+    ([owner.color(palette)] + texts).compact.product([owner.ground(palette)] + grounds.compact).uniq
   end
 end

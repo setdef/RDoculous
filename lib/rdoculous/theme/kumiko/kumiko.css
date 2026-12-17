@@ -783,8 +783,18 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
 .kumiko .markdown-alert-warning > .markdown-alert-title { border-color: var(--kumiko-red-fill); background: var(--kumiko-red-fill); color: var(--kumiko-on-red); }
 
-/* light-dark() resolves where a color is computed, so a caution takes its colors from the tokens itself, not by inheriting them. */
+/*
+ * light-dark() resolves where a color is computed, so a caution takes its colors from the tokens itself, not by inheriting them.
+ * Its content, such as a list's markers and a table's header, reads the page's tokens too, so inside a caution every ink is
+ * the white of the red and every fill is the red itself.
+ */
 .kumiko .markdown-alert-caution {
+  --kumiko-ink: var(--kumiko-on-red);
+  --kumiko-ink-2: var(--kumiko-on-red);
+  --kumiko-link: var(--kumiko-on-red);
+  --kumiko-ground: transparent;
+  --kumiko-fill: transparent;
+  --kumiko-fill-2: transparent;
   border-color: var(--kumiko-red-fill);
   background: var(--kumiko-red-fill);
   color: var(--kumiko-on-red);

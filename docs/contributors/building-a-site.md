@@ -163,7 +163,7 @@ A text color that meets AA and falls short of AAA is listed in the test with its
 
 #### Traps
 
-- A ground that a rule declares with its own text color counts as holding that text alone, and that text as sitting on that ground alone. Inside such an element, a list's markers can take another color, and a table's header can put the text on another ground, and the test measures neither. The rule for a ground that holds a page's content declares the opposite scheme instead, as the rule for folio's caution does, so the content inside it takes the opposite scheme's colors, which the test measures.
+- A ground that a rule declares with its own text color counts as holding that text alone, and that text as sitting on that ground alone. Inside such an element, a list's markers can take another color, and a table's header can put the text on another ground, and the test measures neither. The rule for a ground that holds a page's content gives that content colors the test can measure: folio's caution declares the opposite scheme, so the content inside it takes the opposite scheme's colors, and kumiko's caution declares each palette color its content reads again, as the red's white or as nothing. The test lists the rule of each such ground, and measures the colors of every other rule on it as that rule redefines them, so a text color or a ground added to the palette's rules and left out of the caution's list fails there.
 - The test reads only the theme's style sheet: the colors of code and a project's `style-sheet` are outside it.
 
 ### The switcher
