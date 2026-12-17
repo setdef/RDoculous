@@ -55,86 +55,86 @@
     </div>
     <div class="folio-members">
 <%- folio_chapters.each do |chapter| -%>
-<%- section = chapter.section -%>
-<%- level = section.title ? 3 : 2 -%>
-      <span id="<%= section.legacy_aref %>" class="legacy-anchor"></span>
+<%- folio_section = chapter.section -%>
+<%- folio_level = folio_section.title ? 3 : 2 -%>
+      <span id="<%= folio_section.legacy_aref %>" class="legacy-anchor"></span>
       <section class="folio-chapter">
-<%- if section.title -%>
-        <h2 id="<%= section.aref %>" class="folio-chapter-title"><span class="folio-sigil">Section</span><a href="#<%= section.aref %>"><%= section.title %></a></h2>
+<%- if folio_section.title -%>
+        <h2 id="<%= folio_section.aref %>" class="folio-chapter-title"><span class="folio-sigil">Section</span><a href="#<%= folio_section.aref %>"><%= folio_section.title %></a></h2>
 <%- end -%>
-<%- if section.comment -%>
+<%- if folio_section.comment -%>
         <div class="folio-intro">
-<%= section.description %>
+<%= folio_section.description %>
         </div>
 <%- end -%>
 <%- chapter.groups.each do |group| -%>
         <section class="folio-group"<%= %( id="#{group.details}") if group.details %>>
-          <h<%= level %> id="<%= group.heading %>" class="folio-group-title"><span class="folio-sigil" aria-hidden="true"><%= group.sigil %></span><a href="#<%= group.heading %>"><%= group.title %></a></h<%= level %>>
+          <h<%= folio_level %> id="<%= group.heading %>" class="folio-group-title"><span class="folio-sigil" aria-hidden="true"><%= group.sigil %></span><a href="#<%= group.heading %>"><%= group.title %></a></h<%= folio_level %>>
 <%- group.members.each do |folio_member| -%>
-<%- code_object = folio_member.code_object -%>
+<%- folio_object = folio_member.code_object -%>
 <%- case folio_member -%>
 <%- when RDoculous::Theme::Templated::Constant -%>
-          <article class="folio-entry" id="<%= code_object.name %>">
-            <h<%= level + 1 %> class="folio-code"><a href="#<%= folio_member.id %>"><%= h folio_member.code %></a></h<%= level + 1 %>>
+          <article class="folio-entry" id="<%= folio_object.name %>">
+            <h<%= folio_level + 1 %> class="folio-code"><a href="#<%= folio_member.id %>"><%= h folio_member.code %></a></h<%= folio_level + 1 %>>
             <div class="folio-body">
-<%- if code_object.mixin_from -%>
-              <p class="folio-meta">Included from <a href="<%= klass.aref_to(code_object.mixin_from.path) %>"><%= code_object.mixin_from.full_name %></a></p>
+<%- if folio_object.mixin_from -%>
+              <p class="folio-meta">Included from <a href="<%= klass.aref_to(folio_object.mixin_from.path) %>"><%= folio_object.mixin_from.full_name %></a></p>
 <%- end -%>
-<%- if code_object.comment -%>
-              <div class="folio-text"><%= code_object.description.strip %></div>
+<%- if folio_object.comment -%>
+              <div class="folio-text"><%= folio_object.description.strip %></div>
 <%- else -%>
               <p class="folio-missing">Not documented.</p>
 <%- end -%>
             </div>
           </article>
 <%- when RDoculous::Theme::Templated::Attribute -%>
-          <article class="folio-entry" id="<%= code_object.aref %>">
-            <a class="folio-code" href="#<%= code_object.aref %>"><%= h folio_member.code %></a>
+          <article class="folio-entry" id="<%= folio_object.aref %>">
+            <a class="folio-code" href="#<%= folio_object.aref %>"><%= h folio_member.code %></a>
             <div class="folio-body">
-              <h<%= level + 1 %> class="folio-signature"><code><b><%= h code_object.name %></b> <span class="folio-access"><%= folio_member.access %></span></code></h<%= level + 1 %>>
-<%- if (folio_types = type_signature_html(code_object, klass.path)) -%>
+              <h<%= folio_level + 1 %> class="folio-signature"><code><b><%= h folio_object.name %></b> <span class="folio-access"><%= folio_member.access %></span></code></h<%= folio_level + 1 %>>
+<%- if (folio_types = type_signature_html(folio_object, klass.path)) -%>
               <pre class="folio-types"><code><%= folio_types %></code></pre>
 <%- end -%>
-<%- if code_object.mixin_from -%>
-              <p class="folio-meta"><%= code_object.singleton ? "Extended" : "Included" %> from <a href="<%= klass.aref_to(code_object.mixin_from.path) %>"><%= code_object.mixin_from.full_name %></a></p>
+<%- if folio_object.mixin_from -%>
+              <p class="folio-meta"><%= folio_object.singleton ? "Extended" : "Included" %> from <a href="<%= klass.aref_to(folio_object.mixin_from.path) %>"><%= folio_object.mixin_from.full_name %></a></p>
 <%- end -%>
-<%- if code_object.comment -%>
-              <div class="folio-text"><%= code_object.description.strip %></div>
+<%- if folio_object.comment -%>
+              <div class="folio-text"><%= folio_object.description.strip %></div>
 <%- else -%>
               <p class="folio-missing">Not documented.</p>
 <%- end -%>
             </div>
           </article>
 <%- else -%>
-          <article class="folio-entry" id="<%= code_object.aref %>">
-            <a class="folio-code" href="#<%= code_object.aref %>"><%= h folio_member.code %></a>
+          <article class="folio-entry" id="<%= folio_object.aref %>">
+            <a class="folio-code" href="#<%= folio_object.aref %>"><%= h folio_member.code %></a>
             <div class="folio-body">
-              <h<%= level + 1 %> class="folio-signature"><%- folio_member.signatures.each do |signature| -%><code><%- if signature.named? -%><b><%= h signature.name %></b><span class="folio-arguments"><%= h signature.arguments %></span><%- else -%><%= h signature.call %><%- end -%><%- if signature.result -%> <span class="folio-result">&rarr; <%= h signature.result %></span><%- end -%></code><%- end -%></h<%= level + 1 %>>
-<%- if (folio_types = type_signature_html(code_object, klass.path)) -%>
+              <h<%= folio_level + 1 %> class="folio-signature"><%- folio_member.signatures.each do |signature| -%><code><%- if signature.named? -%><b><%= h signature.name %></b><span class="folio-arguments"><%= h signature.arguments %></span><%- else -%><%= h signature.call %><%- end -%><%- if signature.result -%> <span class="folio-result">&rarr; <%= h signature.result %></span><%- end -%></code><%- end -%></h<%= folio_level + 1 %>>
+<%- if (folio_types = type_signature_html(folio_object, klass.path)) -%>
               <pre class="folio-types"><code><%= folio_types %></code></pre>
 <%- end -%>
-<%- unless code_object.skip_description? -%>
-<%- if code_object.mixin_from -%>
-              <p class="folio-meta"><%= code_object.singleton ? "Extended" : "Included" %> from <a href="<%= klass.aref_to(code_object.mixin_from.path) %>"><%= code_object.mixin_from.full_name %></a></p>
+<%- unless folio_object.skip_description? -%>
+<%- if folio_object.mixin_from -%>
+              <p class="folio-meta"><%= folio_object.singleton ? "Extended" : "Included" %> from <a href="<%= klass.aref_to(folio_object.mixin_from.path) %>"><%= folio_object.mixin_from.full_name %></a></p>
 <%- end -%>
-<%- if code_object.comment -%>
-              <div class="folio-text"><%= code_object.description.strip %></div>
+<%- if folio_object.comment -%>
+              <div class="folio-text"><%= folio_object.description.strip %></div>
 <%- else -%>
               <p class="folio-missing">Not documented.</p>
 <%- end -%>
-<%- if code_object.calls_super -%>
-              <p class="folio-meta">Calls the superclass's method <%= code_object.superclass_method_link %></p>
+<%- if folio_object.calls_super -%>
+              <p class="folio-meta">Calls the superclass's method <%= folio_object.superclass_method_link %></p>
 <%- end -%>
 <%- end -%>
-<%- unless code_object.aliases.empty? -%>
-              <p class="folio-meta">Also aliased as: <%= code_object.aliases.map { |aka| aka.parent ? %(<a href="#{klass.aref_to aka.path}">#{h aka.name}</a>) : h(aka.name) }.join(", ") %></p>
+<%- unless folio_object.aliases.empty? -%>
+              <p class="folio-meta">Also aliased as: <%= folio_object.aliases.map { |aka| aka.parent ? %(<a href="#{klass.aref_to aka.path}">#{h aka.name}</a>) : h(aka.name) }.join(", ") %></p>
 <%- end -%>
-<%- if code_object.is_alias_for -%>
-              <p class="folio-meta">Alias for: <a href="<%= klass.aref_to code_object.is_alias_for.path %>"><%= h code_object.is_alias_for.name %></a></p>
+<%- if folio_object.is_alias_for -%>
+              <p class="folio-meta">Alias for: <a href="<%= klass.aref_to folio_object.is_alias_for.path %>"><%= h folio_object.is_alias_for.name %></a></p>
 <%- end -%>
-<%- if code_object.token_stream -%>
-              <details class="folio-source" id="<%= code_object.html_name %>-source"><summary>Source</summary>
-<pre class="<%= code_object.source_language %>"><%= code_object.markup_code %></pre>
+<%- if folio_object.token_stream -%>
+              <details class="folio-source" id="<%= folio_object.html_name %>-source"><summary>Source</summary>
+<pre class="<%= folio_object.source_language %>"><%= folio_object.markup_code %></pre>
               </details>
 <%- end -%>
             </div>
