@@ -48,6 +48,8 @@ After each release from trunk, CI's last job, **Docs site**, calls `github-pages
 ### Traps
 
 - **A failed deploy turns CI red.** A job that calls a reusable workflow can't set `continue-on-error`. The build cop runs the job again, and when it fails again, judges the run's commits. It never reverts a version commit, the commit a release's run usually tests alone, and reports it instead. In a run that tested several commits it bisects, and the job doesn't run on its `bisect/` branches, where Cutter publishes nothing.
+- **Run only the failed job again.** Run again as a whole, CI's release job finds its release published, so its `published` output is `false` and the Docs site job is skipped.
+- **The settings come from trunk's tip, and the app from the release.** The workflow checks out trunk's tip, which is newer than the released commit when pushes land during the run, and the release's app stops on a setting it doesn't have. Change `.config/rdoculous/config.kdl` to use a setting only after a release has that setting.
 - **Each deploy builds every version's docs with the release just published,** so a release whose link check finds a link that leads nowhere in an older version's docs fails the job. A release can't change, so leave that file out with `exclude` in `.config/rdoculous/config.kdl`.
 
 ## Traps
