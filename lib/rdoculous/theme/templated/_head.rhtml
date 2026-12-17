@@ -3,7 +3,7 @@
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("rdoculous-color-scheme")??"light dark"}catch{}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= h @title %></title>
-<%- folio_description = if defined?(klass)
+<%- templated_description = if defined?(klass)
       klass.comment.empty? ? "Documentation for the #{klass.full_name} #{klass.type}" : "#{klass.type} #{klass.full_name}: #{excerpt(klass.comment)}"
     elsif defined?(current) && current.respond_to?(:comment)
       excerpt(current.comment)
@@ -12,10 +12,10 @@
     else
       "Documentation for #{@title}"
     end -%>
-<meta name="description" content="<%= h folio_description %>">
+<meta name="description" content="<%= h templated_description %>">
 <meta property="og:type" content="website">
 <meta property="og:title" content="<%= h @title %>">
-<meta property="og:description" content="<%= h folio_description %>">
+<meta property="og:description" content="<%= h templated_description %>">
 <%- if (canonical_url = @options.canonical_root) -%>
 <%- canonical_url = current.canonical_url if defined?(current) && current.respond_to?(:canonical_url) -%>
 <link rel="canonical" href="<%= canonical_url %>">
