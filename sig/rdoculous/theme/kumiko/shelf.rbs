@@ -10,6 +10,10 @@ module RDoculous
         # The groups of the methods, one for each section that has any.
         attr_reader groups: Array[Templated::MethodGroup]
 
+        # A shelf for each visibility of +groups+, in the order RDoc lists
+        # them, public first (RDoc 8.1.0's RDoc::Context#methods_by_type).
+        def self.all: (Array[Templated::MethodGroup] groups) -> Array[Shelf]
+
         # The shelf of the methods of +visibility+ in +groups+.
         def self.new: (Symbol visibility, Array[Templated::MethodGroup] groups) -> instance
                     | (visibility: Symbol, groups: Array[Templated::MethodGroup]) -> instance

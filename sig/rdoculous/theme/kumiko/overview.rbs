@@ -5,9 +5,6 @@ module RDoculous
       # them: its constants, its attributes, and its methods of each type by
       # visibility, from every section of the page.
       class Overview < Data
-        # The order of the visibilities: public, protected, then private.
-        VISIBILITIES: Array[Symbol]
-
         # The sections of the class's page.
         attr_reader chapters: Array[Templated::Chapter]
 
@@ -31,11 +28,8 @@ module RDoculous
 
         private
 
-        # The groups of methods of +type+ and +visibility+ from every section.
-        def groups_of: (String type, Symbol visibility) -> Array[Templated::MethodGroup]
-
-        # The groups of methods of every section, by their type and visibility.
-        def shelved: () -> Hash[[String, Symbol], Array[Templated::MethodGroup]]
+        # The groups of methods of +type+ from every section.
+        def typed: (String type) -> Array[Templated::MethodGroup]
 
         # The groups of methods of every section.
         def method_groups: () -> Array[Templated::MethodGroup]

@@ -4,6 +4,8 @@ module RDoculous
   class Theme
     class Kumiko
       class Shelf < Data.define(:visibility, :groups)
+        def self.all(groups) = groups.group_by(&:visibility).map { |visibility, shelved| new(visibility, shelved) }
+
         def title = visibility.to_s.capitalize
 
         def routines = Templated::Routine.all(groups.flat_map(&:code_objects))
