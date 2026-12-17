@@ -36,9 +36,9 @@ module RDoculous
       # project's style sheets, which it takes, in place of theirs.
       def copied: () { (Array[String] sheets) -> Array[String] } -> Style
 
-      # The paths in a version's folder of every style sheet that each page
-      # links, in order: the theme's, then the project's.
-      def linked: () -> Array[String]
+      # The paths from the site's root of every style sheet that each page in
+      # the folder +docs+ links, in order: the theme's, then the project's.
+      def linked: (SiteFolder docs) -> Array[String]
     end
   end
 end

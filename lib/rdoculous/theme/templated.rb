@@ -15,7 +15,7 @@ module RDoculous
 
       def self.style_sheets = [CodeColors::STYLE_SHEET, "#{folder}/#{basename}.css"]
 
-      def self.linked_style_sheets = style_sheets.map { File.basename(it) }
+      def self.linked_style_sheets(docs) = style_sheets.map { docs.join(File.basename(it)) }
 
       def self.assets = ["#{folder}/fonts", CodeColors::NOTICE]
 

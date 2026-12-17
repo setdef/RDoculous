@@ -2,12 +2,12 @@
 
 module RDoculous
   class Index
-    def self.of(look, template) = new(name: look.name, switcher: look.switcher, style_sheets: look.style.linked, template:)
+    def self.of(look, template) = new(name: look.name, switcher: look.switcher, style: look.style, template:)
 
-    def initialize(name:, switcher:, style_sheets:, template:)
+    def initialize(name:, switcher:, style:, template:)
       @name = name
       @switcher = switcher
-      @style_sheets = style_sheets
+      @style = style
       @template = template
     end
 
@@ -17,8 +17,6 @@ module RDoculous
 
     private def versions = @switcher.versions.map { Entry.of(it, latest: @switcher.latest) }
 
-    private def style_sheets = @style_sheets.map { latest_folder.join(it) }
-
-    private def latest_folder = @switcher.latest.folder
+    private def style_sheets = @style.linked(@switcher.latest.folder)
   end
 end

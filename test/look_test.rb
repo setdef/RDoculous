@@ -7,7 +7,7 @@ class LookTest < Minitest::Test
   # A theme whose pages link one style sheet of its own, and none of Aliki's.
   Restyled = Class.new(RDoculous::Theme) do
     def self.style_sheets = %w[/themes/restyled.css]
-    def self.linked_style_sheets = %w[restyled.css]
+    def self.linked_style_sheets(docs) = [docs.join("restyled.css")]
   end
 
   def test_renders_with_rdoculous_s_theme_and_no_other_style_sheet_by_default = assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: []), look.style
@@ -19,9 +19,9 @@ class LookTest < Minitest::Test
     look(theme: Restyled, sheets: ["/sheets/custom.css"]).arguments(Parts.docs).drop(2)
   )
 
-  def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[css/rdoc.css rdoculous.css custom.css], style(RDoculous::Theme).linked
+  def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css v1.2/custom.css], style(RDoculous::Theme).linked(RDoculous::SiteFolder.new(["v1.2"]))
 
-  def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).linked
+  def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).linked(RDoculous::SiteFolder::ROOT)
 
   def test_copies_the_project_s_style_sheets_where_the_block_says = assert_equal %w[/site/custom.css], style(RDoculous::Theme).copied { |sheets| sheets.map { it.sub("/sheets", "/site") } }.sheets
 

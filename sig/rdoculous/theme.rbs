@@ -65,10 +65,10 @@ module RDoculous
     # others: RDoculous' style sheet.
     def self.style_sheets: () -> Array[String]
 
-    # The paths in a version's folder of the style sheets that each page of a
-    # theme of this class links before a project's, in order: Aliki's, then
-    # RDoculous'.
-    def self.linked_style_sheets: () -> Array[String]
+    # The paths from the site's root of the style sheets that each page of a
+    # theme of this class in the folder +docs+ links before a project's, in
+    # order: Aliki's, then RDoculous'.
+    def self.linked_style_sheets: (SiteFolder docs) -> Array[String]
 
     # The partials that a theme of this class renders in place of Aliki's,
     # for the run whose files +store+ holds.

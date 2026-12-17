@@ -9,7 +9,7 @@ module RDoculous
 
       def copied = with(sheets: yield(sheets))
 
-      def linked = [*theme.linked_style_sheets, *sheets.map { File.basename(it) }]
+      def linked(docs) = [*theme.linked_style_sheets(docs), *sheets.map { docs.join(File.basename(it)) }]
 
       DEFAULT = new(theme: Theme, sheets: [])
     end

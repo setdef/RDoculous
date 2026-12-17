@@ -4,7 +4,7 @@ module RDoculous
   class Index
     @name: String
     @switcher: Switcher
-    @style_sheets: Array[String]
+    @style: Theme::Style
     @template: IndexTemplate
 
     # The index page of the site whose pages have +look+, which +template+
@@ -13,10 +13,10 @@ module RDoculous
     def self.of: (Theme::Look look, IndexTemplate template) -> Index
 
     # The index page of the site of the project named +name+, which lists
-    # the versions that +switcher+ does and links +style_sheets+, the paths
-    # of the style sheets in the folder of +switcher+'s latest version, in
-    # their order, and which +template+ renders.
-    def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], template: IndexTemplate) -> void
+    # the versions that +switcher+ does, links the style sheets that +style+
+    # gives the pages of +switcher+'s latest version, in their order, and
+    # which +template+ renders.
+    def initialize: (name: String, switcher: Switcher, style: Theme::Style, template: IndexTemplate) -> void
 
     # The site's root, which holds the page.
     def folder: () -> SiteFolder
@@ -29,10 +29,8 @@ module RDoculous
     # The entry of each version, in the switcher's order.
     def versions: () -> Array[Entry]
 
-    # The path of each style sheet from the site's root.
+    # The path from the site's root of each style sheet that the latest
+    # version's pages link.
     def style_sheets: () -> Array[String]
-
-    # The folder of the version whose style sheets the page links.
-    def latest_folder: () -> SiteFolder
   end
 end

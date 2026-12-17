@@ -47,9 +47,9 @@ module RDoculous
       # browser fetch before its style sheets ask for them.
       def self.preloaded_fonts: () -> Array[String]
 
-      # The paths of the theme's style sheets in a version's folder, the
-      # style sheets of the theme's that each page links, in order.
-      def self.linked_style_sheets: () -> Array[String]
+      # The paths from the site's root of the theme's style sheets that each
+      # page in the folder +docs+ links, in order.
+      def self.linked_style_sheets: (SiteFolder docs) -> Array[String]
 
       # No partial in place of any of Aliki's: each name renders the partial of
       # that name in the theme's folder.

@@ -19,7 +19,7 @@ module RDoculous
 
     def self.style_sheets = [STYLESHEET]
 
-    def self.linked_style_sheets = [ALIKI_STYLE_SHEET, File.basename(STYLESHEET)]
+    def self.linked_style_sheets(docs) = [ALIKI_STYLE_SHEET, File.basename(STYLESHEET)].map { docs.join(it) }
 
     def self.partials(store) = Partials.of(store)
 
