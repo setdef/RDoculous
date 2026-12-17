@@ -109,6 +109,8 @@ class TemplatedMemberTest < Minitest::Test
 
   def test_tells_a_call_seq_line_that_starts_with_the_method_s_name = assert_predicate RDoculous::Theme::Templated::Signature.of("brew", "brew(leaves)"), :named?
 
+  def test_splits_a_line_at_an_arrow_with_any_spaces_around_it = assert_equal signature("brew", "brew", "cup"), RDoculous::Theme::Templated::Signature.of("brew", "brew  ->  cup")
+
   def test_keeps_a_receiver_inside_the_arguments = assert_equal "brew(kettle.water)", RDoculous::Theme::Templated::Signature.of("brew", "brew(kettle.water)").call
 
   # A method that RDoc says has a call-seq, though it gives none, such as an

@@ -4,14 +4,18 @@ module RDoculous
   class Theme
     class Templated
       class Signature < Data.define(:name, :call, :result)
-        ARROW = /\s+(?:->|=>|→)\s+/
+        RESULT = /(?<call>.*\S)\s+(?:->|=>|→)\s+(?<result>.*)/
 
-        RECEIVER = /\A\w+\./
+        RECEIVER = /\w+\./
 
-        def self.of(name, line)
-          call, arrow, result = line.strip.sub(RECEIVER, "").rpartition(ARROW)
-          arrow.empty? ? new(name:, call: result, result: nil) : new(name:, call:, result:)
+        def self.of(name, line) = divided(name, line.strip.then { it.delete_prefix(it[RECEIVER].to_s) })
+
+        def self.divided(name, text)
+          parts = RESULT.match(text)
+          parts ? new(name:, call: parts[:call], result: parts[:result]) : new(name:, call: text, result: nil)
         end
+
+        private_class_method :divided
 
         def named? = call.start_with?(name)
 

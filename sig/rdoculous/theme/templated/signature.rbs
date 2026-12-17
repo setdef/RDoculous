@@ -6,11 +6,12 @@ module RDoculous
       # arrow. A line of a call-seq loses the receiver that starts it, such as
       # cart in cart.add(item).
       class Signature < Data
-        # An arrow before the result, with space on either side, so an
-        # operator such as <=> isn't one.
-        ARROW: Regexp
+        # A call, then the result after the last arrow in the line that has
+        # space on either side, so an operator such as <=> isn't one.
+        RESULT: Regexp
 
-        # The receiver that starts a line of a call-seq.
+        # A receiver, such as cart. in cart.add(item), which a line of a
+        # call-seq loses when the line starts with it.
         RECEIVER: Regexp
 
         # The method's name.
@@ -24,6 +25,11 @@ module RDoculous
 
         # The signature +line+ of the method named +name+.
         def self.of: (String name, String line) -> Signature
+
+        # The signature of the method named +name+ whose line, without its
+        # receiver, is +text+: the call, and the result when an arrow comes
+        # before one.
+        def self.divided: (String name, String text) -> Signature
 
         # The signature of the method named +name+ whose call is +call+ and
         # result +result+.
