@@ -10,10 +10,6 @@ module RDoculous
     # +map+ as the file holds it.
     def self.encoded: (Hash[String, String] map) -> String
 
-    # The map that .encoded wrote as +bytes+, or the entries that +bytes+
-    # holds whole when .encoded wrote only part of them.
-    def self.decoded: (String bytes) -> Hash[String, String]
-
     # The file at +path+, which may not exist yet.
     def initialize: (String path) -> void
 
