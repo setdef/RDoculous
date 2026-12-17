@@ -25,8 +25,12 @@
   var rdoc_rel_prefix = "<%= h asset_rel_prefix %>/";
   var index_rel_prefix = "<%= h rel_prefix %>/";
 </script>
+<%- templated_shared = shared(rel_prefix) -%>
 <%- self.class.preloaded_fonts.each do |font| -%>
-<link rel="preload" href="<%= h asset_rel_prefix %>/<%= h font %>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<%= h templated_shared.join(font) %>" as="font" type="font/woff2" crossorigin>
+<%- end -%>
+<%- self.class.shared_style_sheets.each do |stylesheet| -%>
+<link href="<%= h templated_shared.join(File.basename(stylesheet)) %>?v=<%= h RDoculous::VERSION %>" rel="stylesheet">
 <%- end -%>
 <%- @options.template_stylesheets.each do |stylesheet| -%>
 <link href="<%= h asset_rel_prefix %>/<%= h File.basename(stylesheet) %>?v=<%= h RDoculous::VERSION %>" rel="stylesheet">
@@ -36,6 +40,6 @@
 <%- end -%>
 <script src="<%= h asset_rel_prefix %>/js/search_data.js?v=<%= h RDoculous::VERSION %>" defer></script>
 <%- self.class.scripts.each do |script| -%>
-<script src="<%= h asset_rel_prefix %>/js/<%= h File.basename(script) %>?v=<%= h RDoculous::VERSION %>" defer></script>
+<script src="<%= h templated_shared.join(File.basename(script)) %>?v=<%= h RDoculous::VERSION %>" defer></script>
 <%- end -%>
 <script src="<%= h asset_rel_prefix %>/rdoculous.js?v=<%= h RDoculous::VERSION %>" data-libraries="<%= h(site_root(rel_prefix).join("libraries").to_s) %>" defer></script>

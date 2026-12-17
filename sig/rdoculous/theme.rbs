@@ -70,6 +70,10 @@ module RDoculous
     # order: Aliki's, then RDoculous'.
     def self.linked_style_sheets: (SiteFolder docs) -> Array[String]
 
+    # What a site of a theme of this class has beside the versions for the
+    # theme: nothing.
+    def self.beside_versions: () -> Array[_SitePart]
+
     # The partials that a theme of this class renders in place of Aliki's,
     # for the run whose files +store+ holds.
     def self.partials: (RDoc::Store store) -> Partials

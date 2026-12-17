@@ -19,6 +19,13 @@ class LookTest < Minitest::Test
     look(theme: Restyled, sheets: ["/sheets/custom.css"]).arguments(Parts.docs).drop(2)
   )
 
+  def test_keeps_nothing_beside_the_versions_with_rdoculous_s_theme = assert_empty look.beside_versions
+
+  def test_has_rdoc_copy_only_the_project_s_style_sheets_for_a_theme_that_keeps_its_own_beside_the_versions = assert_equal(
+    ["--template-stylesheets", "/sheets/custom.css"],
+    look(theme: RDoculous::Theme::Folio, sheets: ["/sheets/custom.css"]).arguments(Parts.docs).drop(2)
+  )
+
   def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css v1.2/custom.css], style(RDoculous::Theme).linked(RDoculous::SiteFolder.new(["v1.2"]))
 
   def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).linked(RDoculous::SiteFolder::ROOT)

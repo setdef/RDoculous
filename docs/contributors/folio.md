@@ -14,7 +14,7 @@ A class page reads as a dictionary. Each member's Ruby notation, such as `::new`
 - **The search is Aliki's.** Folio copies Aliki's search scripts and its highlighters of C and shell unchanged, and the script that every theme of its own templates shares connects them to folio's field and list. Aliki's sidebar script stays out, since folio has no Aliki sidebar for it to build.
 - **The templates hold markup, and Ruby objects hold the decisions,** which every theme of its own templates shares: how a class page divides into sections and groups of members, how a member and its signature are written, what the class's description shows, and which versions the running head links. So each decision is tested without a build, and a fix reaches every such theme.
 - **A script adds what only a browser can know:** the search, the toggle, the prose headings in "On this page", the mark on the reader's section, and a scrolling region around each wide table. Without it, a page still reads in the reader's system scheme, its versions still open as a list, and a class page still lists its members.
-- **The fonts are files of each version's docs,** as RDoculous' other libraries are, so a reader's browser loads them from the site and from no other server. Archivo and JetBrains Mono are under the OFL, and each font's license goes beside the fonts, so a copy of a version's folder keeps the notices.
+- **The fonts are files of the site,** in `theme/` beside the versions with folio's style sheets and scripts, so a reader's browser loads them from the site and from no other server. Archivo and JetBrains Mono are under the OFL, and each font's license goes beside the fonts.
 
 ## Why it has this shape
 

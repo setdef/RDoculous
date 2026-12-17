@@ -33,27 +33,31 @@ module RDoculous
       # The folder of the theme's templates, style sheet, script, and fonts.
       def self.folder: () -> String
 
+      # None: every version's pages link the theme's style sheets from the
+      # site's theme folder.
+      def self.style_sheets: () -> Array[String]
+
       # The colors of code, then the theme's style sheet, so the theme's
       # rules come later in the cascade.
-      def self.style_sheets: () -> Array[String]
+      def self.shared_style_sheets: () -> Array[String]
 
       # The theme's scripts, which each page loads after Aliki's, in order:
       # the script of every such theme.
       def self.scripts: () -> Array[String]
 
-      # What the theme copies into each version's docs beside Aliki's files:
-      # the folder of the fonts its style sheet loads, with their licenses,
-      # and the notice that the license of the colors of code asks to
-      # accompany them.
-      def self.assets: () -> Array[String]
+      # What the site has once, beside the versions, for every page to
+      # load: the theme's style sheets, the notice that the license of the
+      # colors of code asks to accompany them, the theme's scripts, and the
+      # folder of the fonts its style sheet loads, with their licenses.
+      def self.beside_versions: () -> Array[Shared]
 
-      # The paths in a version's folder of the fonts that each page has the
-      # browser fetch before its style sheets ask for them.
+      # The paths in the site's theme folder of the fonts that each page has
+      # the browser fetch before its style sheets ask for them.
       def self.preloaded_fonts: () -> Array[String]
 
-      # The paths from the site's root of the theme's style sheets that each
-      # page in the folder +docs+ links, in order.
-      def self.linked_style_sheets: (SiteFolder docs) -> Array[String]
+      # The paths from the site's root of the theme's style sheets, in the
+      # order each page links them, in +_docs+ or in any other folder.
+      def self.linked_style_sheets: (SiteFolder _docs) -> Array[String]
 
       # No partial in place of any of Aliki's: each name renders the partial of
       # that name in the theme's folder.
@@ -64,12 +68,14 @@ module RDoculous
       # each page and the pages +look+'s sidebar shows in its index.
       def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
 
-      # Writes what Aliki's theme writes from the theme's folder, the theme's
-      # style sheets and a project's, then Aliki's scripts of search and
-      # highlighting, the script of every such theme, the theme's assets,
-      # RDoculous' script, and the notice of Aliki's license into the docs'
-      # folder.
+      # Writes a project's style sheets, Aliki's scripts of search and
+      # highlighting, RDoculous' script, and the notice of Aliki's license
+      # into the docs' folder.
       def write_style_sheet: () -> void
+
+      # The path to the site's theme folder from the page whose path to the
+      # root of the docs is +prefix+.
+      def shared: (Pathname prefix) -> Pathname
 
       # The project's name, which each page shows.
       def project: () -> String
@@ -81,12 +87,6 @@ module RDoculous
       # the root of the docs is +prefix+, which marks +current+ when it is
       # one of them.
       def class_index: (Pathname prefix, RDoc::ClassModule? current) -> ClassIndex
-
-      private
-
-      # Copies +files+ into +folder+ of the docs, which it makes when it is
-      # missing.
-      def install: (Array[String] files, String folder) -> void
     end
   end
 end

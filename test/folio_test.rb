@@ -24,6 +24,7 @@ class FolioTest < Minitest::Test
     @site = Dir.mktmpdir("rdoculous-folio-test-")
     switcher = RDoculous::Switcher.new(versions: [ThemeTest::TRUNK, NEWEST, ThemeTest::OLDER], latest: NEWEST, current: NEWEST)
     @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style:, sidebar: ThemeTest::SIDEBAR), version: NEWEST).write(@site)
+    RDoculous::Theme::Folio.beside_versions.each { it.write(@site) }
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -39,23 +40,32 @@ class FolioTest < Minitest::Test
 
   def test_lists_every_version_under_all_versions_when_some_aren_t_shown = assert_includes read("index.html").delete("\n"), '<summary>All versions</summary>          <ul>            <li><a href="../trunk/index.html">trunk</a></li>'
 
-  def test_links_the_style_sheet_and_scripts_from_every_page_to_files_the_run_wrote = PAGES.each do |page|
+  def test_links_the_style_sheet_and_scripts_from_every_page_to_files_of_the_site = PAGES.each do |page|
     read(page).scan(/(?:href|src)="([^"?]+\.(?:css|js))\?/).flatten.each do |asset|
       assert_path_exists File.expand_path(asset, File.join(@site, "v1.2", File.dirname(page))), "#{page}: #{asset}"
     end
   end
 
-  def test_links_the_code_colors_then_folio_s_style_sheet_and_none_of_aliki_s = assert_equal %w[code-colors.css folio.css], read("doc/guide_md.html").scan(/<link href="[^"]*?([\w.-]+\.css)\?/).flatten
+  def test_links_the_code_colors_then_folio_s_style_sheet_and_none_of_aliki_s = assert_equal %w[../../theme/code-colors.css ../../theme/folio.css], read("doc/guide_md.html").scan(/<link href="([^"?]+)[^"]*" rel="stylesheet">/).flatten
 
-  def test_preloads_the_font_it_sets_text_in = assert_includes read("doc/guide_md.html"), '<link rel="preload" href="../fonts/archivo-latin-wght-normal.woff2" as="font"'
+  def test_preloads_the_font_it_sets_text_in = assert_includes read("doc/guide_md.html"), '<link rel="preload" href="../../theme/fonts/archivo-latin-wght-normal.woff2" as="font"'
 
   def test_leads_rdoculous_s_script_to_the_site_s_libraries_from_the_page = assert_includes read("doc/tour/start_md.html"), %(data-libraries="../../../libraries")
 
   def test_writes_aliki_s_search_and_its_index = %w[js/search_controller.js js/search_ranker.js js/search_navigation.js js/search_data.js aliki-license.txt].each { assert_path_exists File.join(@site, "v1.2", it) }
 
-  def test_writes_the_fonts_with_their_licenses = %w[fonts/archivo-latin-wght-normal.woff2 fonts/jetbrains-mono-latin-wght-normal.woff2 fonts/licenses/Archivo-OFL.txt fonts/licenses/JetBrainsMono-OFL.txt].each { assert_path_exists File.join(@site, "v1.2", it) }
+  def test_writes_the_fonts_with_their_licenses = %w[fonts/archivo-latin-wght-normal.woff2 fonts/jetbrains-mono-latin-wght-normal.woff2 fonts/licenses/Archivo-OFL.txt fonts/licenses/JetBrainsMono-OFL.txt].each { assert_path_exists File.join(@site, "theme", it) }
 
-  def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes read("a11y-syntax-highlighting-license.txt"), "Copyright (c) 2017 Eric Bailey"
+  def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes File.read(File.join(@site, "theme", "a11y-syntax-highlighting-license.txt")), "Copyright (c) 2017 Eric Bailey"
+
+  def test_finds_each_font_its_style_sheet_loads_beside_the_style_sheet
+    fonts = File.read(File.join(@site, "theme", "folio.css")).scan(%r{url\("(fonts/[^"]+)"\)}).flatten
+
+    refute_empty fonts
+    fonts.each { assert_path_exists File.join(@site, "theme", it) }
+  end
+
+  def test_leaves_the_theme_s_files_out_of_the_version_s_folder = %w[fonts folio.css code-colors.css a11y-syntax-highlighting-license.txt js/theme.js].each { refute_path_exists File.join(@site, "v1.2", it) }
 
   def test_marks_the_page_being_read_in_the_index = assert_includes read("doc/tour/start_md.html"), %(<a href="../../doc/tour/start_md.html" aria-current="page">Start here</a>)
 
@@ -122,11 +132,11 @@ class FolioFrontPageTest < Minitest::Test
 
   LATEST = Release.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]))
 
-  def test_links_folio_s_style_sheets_from_the_latest_version_s_folder = Dir.mktmpdir do |site|
+  def test_links_folio_s_style_sheets_from_the_theme_s_folder_and_the_project_s_from_the_latest_version_s = Dir.mktmpdir do |site|
     switcher = RDoculous::Switcher.new(versions: [LATEST], latest: LATEST, current: nil)
     look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: ["/sheets/custom.css"]))
     RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT).write(site)
 
-    assert_equal %w[v1.2/code-colors.css v1.2/folio.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
+    assert_equal %w[theme/code-colors.css theme/folio.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
   end
 end

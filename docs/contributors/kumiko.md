@@ -14,7 +14,7 @@ A guide, a source page, or a folder's index reads in one calm module at a readin
 - **It shares the parts that would be the same in any theme:** a class page's sections, groups, and members, each method's signature, the class's description without its title heading, the ancestors, the index of classes, the versions the bar links, the colors of code, and the script that adds the search, the toggle, and the headings of "On this page". A member's text in one line is shared too: only kumiko shows it today, but nothing in it is kumiko's decision.
 - **The first screen lists a class's members by kind,** whichever section of the page holds them, since a reader looks for a member by its kind first. That grouping is kumiko's decision, so it stays with kumiko.
 - **Kumiko's own script only places "On this page"** on a narrow window. Everything else that only a browser can know comes from the shared script.
-- **The fonts are files of each version's docs,** with each font's license beside them, as folio's are.
+- **The fonts are files of the site,** in `theme/` with kumiko's style sheets and scripts, and each font's license beside them, as folio's are.
 
 ## Why it has this shape
 

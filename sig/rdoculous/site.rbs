@@ -51,8 +51,9 @@ module RDoculous
     # What sits beside the versions' folders in a site, each of which writes
     # itself into the site's folder: the latest folder, the index page, which
     # shows +look+'s switcher, unless the project's root setting is trunk,
-    # and the libraries that the pages load.
-    def beside_versions: (Theme::Look look) -> Array[LatestFolder | Index | Libraries]
+    # the libraries that the pages load, and what +look+'s theme keeps
+    # beside the versions.
+    def beside_versions: (Theme::Look look) -> Array[_SitePart]
 
     # Checks the links of the site in +folder+, by what +notes+, those of
     # every version, say of the pages, unless the project's settings file has

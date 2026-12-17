@@ -9,6 +9,8 @@ module RDoculous
 
       def versions = switcher.versions
 
+      def beside_versions = style.theme.beside_versions
+
       def showing(version, folder = version.folder) = with(switcher: switcher.showing(version), folder:)
 
       def factory(part) = Factory.new(style.theme, self, part)

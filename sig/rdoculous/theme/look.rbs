@@ -42,6 +42,9 @@ module RDoculous
       # The versions that the look's switcher lists.
       def versions: () -> Array[_Version]
 
+      # What the site has beside the versions for the look's theme.
+      def beside_versions: () -> Array[_SitePart]
+
       # The look of the pages of +version+, whose switcher shows it as the
       # current version, in +folder+ of the site, or in the version's folder.
       def showing: (_Version version, ?SiteFolder folder) -> Look

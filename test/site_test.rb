@@ -487,6 +487,37 @@ puts 1
 
   TRUNK = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n\nOn trunk.\n" })
 
+  # The settings of a project that name folio, a theme of its own
+  # templates.
+  module Folio
+    def style(_folder) = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: [])
+  end
+
+  def test_keeps_one_copy_of_a_templated_theme_s_files_beside_the_versions = in_folder do |public|
+    SiteTest.build_into(public, project: folio(Project).new("Cart", [TRUNK, RELEASE]))
+
+    assert_equal %w[index.html latest libraries theme trunk v0.1], Dir.children(public).sort
+    assert_empty Dir.glob("{latest,trunk,v0.1}/**/{fonts,folio.css,code-colors.css,theme.js}", base: public)
+  end
+
+  def test_leads_each_page_of_a_templated_theme_to_its_files_from_a_version_s_folder_latest_and_the_root = { Project => [TRUNK, RELEASE], RootedProject => [ROOT_TRUNK, RELEASE], LatestRootedProject => [TRUNK, RELEASE] }.each do |kind, versions|
+    in_folder do |public|
+      SiteTest.build_into(public, project: folio(kind).new("Cart", versions))
+      loaded = loaded_files(public)
+
+      assert_includes loaded, File.join(public, "theme", "folio.css"), kind
+      assert_includes loaded, File.join(public, "theme", "fonts", "archivo-latin-wght-normal.woff2"), kind
+      loaded.each { assert_path_exists it, kind }
+    end
+  end
+
+  def test_refuses_docs_at_the_root_that_have_the_folder_of_a_templated_theme_s_files = in_folder do |public|
+    version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\n![Logo](theme/logo.png)\n", "theme/logo.png" => "\x89PNG\0" })
+    error = assert_raises(RDoculous::Error) { SiteTest.build_into(public, project: folio(RootedProject).new("Cart", [version, RELEASE])) }
+
+    assert_equal "the docs at the site's root have theme, the path of the site's theme/ folder", error.message
+  end
+
   def test_puts_the_latest_release_s_docs_at_the_root_in_place_of_latest = in_folder do |public|
     SiteTest.build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
 
@@ -607,6 +638,14 @@ puts 1
   private def cart = Project.new("Cart", [Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n" })])
 
   private def in_folder = Dir.mktmpdir { yield File.join(it, "public") }
+
+  private def folio(kind) = Class.new(kind) { include Folio }
+
+  # The file that each style sheet, script, and preloaded font of each page
+  # in the site in +public+ leads to.
+  private def loaded_files(public) = Dir.glob("**/*.html", base: public).flat_map do |page|
+    File.read(File.join(public, page)).scan(/<(?:link|script)\b[^>]*?(?:href|src)="([^"?]+)/).flatten.map { File.expand_path(it, File.join(public, File.dirname(page))) }
+  end.uniq
 
   # The shop's site, built for the test that reads it. A build shared by the
   # tests of a class runs its code in the first test alone, so Poka-Yoke

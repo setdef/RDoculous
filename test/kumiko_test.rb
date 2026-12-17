@@ -23,6 +23,7 @@ class KumikoTest < Minitest::Test
     @site = Dir.mktmpdir("rdoculous-kumiko-test-")
     switcher = RDoculous::Switcher.new(versions: [ThemeTest::TRUNK, NEWEST, ThemeTest::OLDER], latest: NEWEST, current: NEWEST)
     @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style:, sidebar: ThemeTest::SIDEBAR), version: NEWEST).write(@site)
+    RDoculous::Theme::Kumiko.beside_versions.each { it.write(@site) }
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -38,17 +39,17 @@ class KumikoTest < Minitest::Test
 
   def test_lists_every_version_under_all_versions_when_some_aren_t_shown = assert_includes read("index.html").delete("\n"), '<summary>All versions</summary>          <ul>            <li><a href="../trunk/index.html">trunk</a></li>'
 
-  def test_links_the_style_sheets_and_scripts_from_every_page_to_files_the_run_wrote = PAGES.each do |page|
+  def test_links_the_style_sheets_and_scripts_from_every_page_to_files_of_the_site = PAGES.each do |page|
     read(page).scan(/(?:href|src)="([^"?]+\.(?:css|js))\?/).flatten.each do |asset|
       assert_path_exists File.expand_path(asset, File.join(@site, "v1.2", File.dirname(page))), "#{page}: #{asset}"
     end
   end
 
-  def test_loads_kumiko_s_script_after_the_shared_one = assert_match(%r{js/theme\.js\?.*js/kumiko\.js\?}m, read("doc/guide_md.html"))
+  def test_loads_kumiko_s_script_after_the_shared_one = assert_match(%r{theme/theme\.js\?.*theme/kumiko\.js\?}m, read("doc/guide_md.html"))
 
-  def test_links_the_code_colors_then_kumiko_s_style_sheet_and_none_of_aliki_s = assert_equal %w[code-colors.css kumiko.css], read("doc/guide_md.html").scan(/<link href="[^"]*?([\w.-]+\.css)\?/).flatten
+  def test_links_the_code_colors_then_kumiko_s_style_sheet_and_none_of_aliki_s = assert_equal %w[../../theme/code-colors.css ../../theme/kumiko.css], read("doc/guide_md.html").scan(/<link href="([^"?]+)[^"]*" rel="stylesheet">/).flatten
 
-  def test_preloads_the_font_it_sets_text_in = assert_includes read("doc/guide_md.html"), '<link rel="preload" href="../fonts/zen-kaku-gothic-new-latin-400-normal.woff2" as="font"'
+  def test_preloads_the_font_it_sets_text_in = assert_includes read("doc/guide_md.html"), '<link rel="preload" href="../../theme/fonts/zen-kaku-gothic-new-latin-400-normal.woff2" as="font"'
 
   def test_writes_the_fonts_with_their_licenses = %w[
     fonts/zen-kaku-gothic-new-latin-400-normal.woff2
@@ -59,9 +60,18 @@ class KumikoTest < Minitest::Test
     fonts/licenses/ZenKakuGothicNew-OFL.txt
     fonts/licenses/Iosevka-OFL.txt
     fonts/licenses/NotoSans-OFL.txt
-  ].each { assert_path_exists File.join(@site, "v1.2", it) }
+  ].each { assert_path_exists File.join(@site, "theme", it) }
 
-  def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes read("a11y-syntax-highlighting-license.txt"), "Copyright (c) 2017 Eric Bailey"
+  def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes File.read(File.join(@site, "theme", "a11y-syntax-highlighting-license.txt")), "Copyright (c) 2017 Eric Bailey"
+
+  def test_finds_each_font_its_style_sheet_loads_beside_the_style_sheet
+    fonts = File.read(File.join(@site, "theme", "kumiko.css")).scan(%r{url\("(fonts/[^"]+)"\)}).flatten
+
+    refute_empty fonts
+    fonts.each { assert_path_exists File.join(@site, "theme", it) }
+  end
+
+  def test_leaves_the_theme_s_files_out_of_the_version_s_folder = %w[fonts kumiko.css code-colors.css a11y-syntax-highlighting-license.txt js/theme.js js/kumiko.js].each { refute_path_exists File.join(@site, "v1.2", it) }
 
   def test_marks_the_page_being_read_in_the_index = assert_includes read("doc/tour/start_md.html"), %(<a href="../../doc/tour/start_md.html" aria-current="page">Start here</a>)
 
@@ -126,12 +136,12 @@ class KumikoFrontPageTest < Minitest::Test
 
   LATEST = Release.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]))
 
-  def test_links_kumiko_s_style_sheets_from_the_latest_version_s_folder = Dir.mktmpdir do |site|
+  def test_links_kumiko_s_style_sheets_from_the_theme_s_folder_and_the_project_s_from_the_latest_version_s = Dir.mktmpdir do |site|
     switcher = RDoculous::Switcher.new(versions: [LATEST], latest: LATEST, current: nil)
     look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme::Kumiko, sheets: ["/sheets/custom.css"]))
     RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT).write(site)
 
-    assert_equal %w[v1.2/code-colors.css v1.2/kumiko.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
+    assert_equal %w[theme/code-colors.css theme/kumiko.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
   end
 end
 

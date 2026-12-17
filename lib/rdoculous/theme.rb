@@ -23,6 +23,8 @@ module RDoculous
 
     def self.partials(store) = Partials.of(store)
 
+    def self.beside_versions = []
+
     def initialize(store, options, look, part)
       super(store, options)
       @look = look
