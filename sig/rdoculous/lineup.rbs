@@ -4,6 +4,10 @@ module RDoculous
     # Which releases the site has docs for, among those that +oldest+, the
     # oldest version, admits.
     def selection: (_Oldest oldest) -> _Selection
+
+    # The kind of Versions the site lists: Versions, which lists trunk and
+    # each release, or LatestVersion, which lists the latest version alone.
+    def listing: () -> singleton(Versions)
   end
 
   # Which versions a site has docs for, by the value of the versions setting.
@@ -11,7 +15,7 @@ module RDoculous
     # The Lineup of each value of the versions setting, by the value: a
     # TrunkAndReleases with a Series of MajorVersion for major, of
     # MinorVersion for minor, of PatchVersion for patch, and with NoSeries
-    # for latest-and-trunk; and TrunkAlone for trunk.
+    # for latest-and-trunk; TrunkAlone for trunk; and LatestAlone for latest.
     NAMED: Hash[String, _Lineup]
   end
 end

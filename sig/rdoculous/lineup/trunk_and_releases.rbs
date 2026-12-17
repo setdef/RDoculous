@@ -18,6 +18,9 @@ module RDoculous
       # The highest release of each series among the releases that +oldest+
       # admits.
       def selection: (_Oldest oldest) -> Selection
+
+      # Versions, which lists trunk and each release.
+      def listing: () -> singleton(Versions)
     end
   end
 end

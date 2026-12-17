@@ -175,6 +175,29 @@ class SiteTest < Minitest::Test
     repository&.delete
   end
 
+  def test_has_the_latest_release_alone_in_latest_with_versions_latest = in_folder do |public|
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
+    repository.write("README.md" => "# Cart\n\nOn trunk.\n").commit
+    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+
+    assert_equal %w[index.html latest libraries], Dir.children(public).sort
+    assert_includes File.read(File.join(public, "latest", "index.html")), "Release 1.0.0."
+    refute_includes File.read(File.join(public, "latest", "index.html")), "rdoculous-versions"
+    assert_equal [["latest/index.html", "v1.0.0 (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
+  ensure
+    repository&.delete
+  end
+
+  def test_puts_the_latest_release_alone_at_the_root_with_versions_latest_and_root_latest = in_folder do |public|
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\nroot latest\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
+    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+
+    assert_includes File.read(File.join(public, "index.html")), "Release 1.0.0."
+    assert_empty Dir.children(public) & %w[latest trunk v1.0]
+  ensure
+    repository&.delete
+  end
+
   def test_makes_a_page_of_each_example_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
     assert_includes read("#{folder}/examples/README_md.html"), "<h1 id=\"user-content-examples\">"
     assert_includes read("#{folder}/examples/cart/app_rb.html"), "<p>Prints the cart.</p>"

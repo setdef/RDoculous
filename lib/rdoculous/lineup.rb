@@ -8,6 +8,7 @@ module RDoculous
       "patch" => TrunkAndReleases.new(Series.new(PatchVersion)),
       "latest-and-trunk" => TrunkAndReleases.new(NoSeries::NONE),
       "trunk" => TrunkAlone.new,
+      "latest" => LatestAlone.new(NoSeries::NONE),
     }.freeze
   end
 end

@@ -56,6 +56,10 @@ class SettingsFileTest < Minitest::Test
 
   def test_stops_with_the_line_of_a_root_of_latest_with_versions_trunk = assert_equal ".config/rdoculous/config.kdl:2: root latest puts the latest release's docs at the site's root, and versions trunk leaves every release out of the site; write root trunk to put trunk's docs there", failure(%(versions trunk\nroot latest\n))
 
+  def test_reads_versions_latest_as_the_latest_version_alone = assert_equal RDoculous::LatestVersion, settings(%(versions latest\n)).lineup.listing
+
+  def test_stops_with_the_line_of_a_root_of_trunk_with_versions_latest = assert_equal ".config/rdoculous/config.kdl:1: root trunk puts trunk's docs at the site's root, and versions latest leaves trunk out of the site; write root latest to put the latest release's docs there", failure(%(root trunk\nversions latest\n))
+
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))

@@ -80,9 +80,9 @@ section "Learn More" with-files="rb"
 
   def test_finds_an_oldest_version_given_twice = assert_equal ["2: oldest-version is given 2 times, and RDoculous takes at most 1"], faults(%(oldest-version "1.0.0"\noldest-version "2.0.0"\n))
 
-  def test_passes_each_versions_it_lists = assert_empty %w[major minor patch latest-and-trunk trunk].flat_map { faults(%(versions #{it}\n)) }
+  def test_passes_each_versions_it_lists = assert_empty %w[major minor patch latest-and-trunk trunk latest].flat_map { faults(%(versions #{it}\n)) }
 
-  def test_finds_a_versions_it_doesn_t_list = assert_equal ["1: versions takes major or minor or patch or latest-and-trunk or trunk, not all"], faults(%(versions all\n))
+  def test_finds_a_versions_it_doesn_t_list = assert_equal ["1: versions takes major or minor or patch or latest-and-trunk or trunk or latest, not all"], faults(%(versions all\n))
 
   def test_finds_a_versions_given_twice = assert_equal ["2: versions is given 2 times, and RDoculous takes at most 1"], faults(%(versions major\nversions minor\n))
 

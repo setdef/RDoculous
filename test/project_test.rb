@@ -41,6 +41,25 @@ class ProjectTest < Minitest::Test
     repository&.delete
   end
 
+  def test_has_only_its_latest_release_in_latest_with_versions_latest
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\n").commit(tag: "v1.0.0").commit(tag: "v1.1.0").commit(tag: "v1.2.0.rc1")
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+
+    assert_equal [%w[v1.1.0 latest]], project.versions.map { [it.label, it.folder.path] }
+    assert_same project.versions.first, project.latest
+  ensure
+    repository&.delete
+  end
+
+  def test_has_only_trunk_with_versions_latest_before_its_first_release
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\n").commit
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+
+    assert_equal [%w[trunk trunk]], project.versions.map { [it.label, it.folder.path] }
+  ensure
+    repository&.delete
+  end
+
   def test_s_latest_release_is_one_of_its_versions
     project = self.project
 

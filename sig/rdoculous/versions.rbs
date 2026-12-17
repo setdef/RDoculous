@@ -15,7 +15,8 @@ module RDoculous
     # The versions of +checkout+, whose docs are built from the files that
     # +sources+ select, in the folders that the root setting of +settings+
     # gives: trunk at the checkout's head, and the releases at their tags,
-    # but those that the oldest-version setting leaves out.
+    # but those that the oldest-version setting leaves out, as the kind of
+    # Versions that the lineup of +settings+ lists (_Lineup#listing).
     def self.of: (checkout: _Checkout, sources: Sources, settings: Settings) -> Versions
 
     # The versions +trunk+ and +releases+, with the latest version's docs
@@ -32,6 +33,11 @@ module RDoculous
     # +sources+ select, in the folder that the root setting of +settings+
     # gives.
     def self.trunk: (_Checkout checkout, Sources sources, Settings settings) -> Trunk
+
+    # The releases of +checkout+ that the selection of +settings+ chooses,
+    # whose docs are built from the files that +sources+ select, where the
+    # root setting of +settings+ gives the latest folder.
+    def self.releases: (_Checkout checkout, Sources sources, Settings settings) -> _Releases[Release]
 
     # Trunk, then each release the site has docs for, highest first.
     def to_a: () -> Array[_Version]

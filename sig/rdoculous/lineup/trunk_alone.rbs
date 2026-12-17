@@ -4,6 +4,9 @@ module RDoculous
     class TrunkAlone
       # NoSelection, whatever +oldest+ is.
       def selection: (_Oldest oldest) -> NoSelection
+
+      # Versions, which lists trunk and each release.
+      def listing: () -> singleton(Versions)
     end
   end
 end
