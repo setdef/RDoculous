@@ -40,10 +40,16 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 
 RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release from trunk, as every project's is: by the release just published. `.config/rdoculous/config.kdl` holds the site's settings. CI's `docs` job says in its comments why it is a job of CI, why it calls the workflow by its path, and when it runs.
 
+When the **Docs site** job fails, CI's next job, **Docs site issue**, opens an issue with a link to the run, or comments on the one still open, and closes it once a later attempt or release publishes the site. CI files this issue because the build cop can't put such a failure right. The build cop runs the failed job again, but no revert unpublishes a release, and the job doesn't run on the build cop's `bisect/` branches. When the job fails again, the build cop usually reports the version commit, which it never reverts, in an issue of its own, and Cutter closes that issue once a newer run on trunk passes, whether or not the site was published.
+
+To publish the site again, put the cause right, then run only the failed run's Docs site job again, as the job's comments say.
+
 ### Traps
 
 - **The settings come from trunk's tip, and the app from the release.** The workflow checks out trunk's tip, which is newer than the released commit when pushes land during the run, and the release's app stops on a setting it doesn't have. Change `.config/rdoculous/config.kdl` to use a setting only after a release has that setting.
 - **Each deploy builds every version's docs with the release just published,** so a release whose link check finds a link that leads nowhere in an older version's docs fails the job. A release can't change, so leave that file out with `exclude` in `.config/rdoculous/config.kdl`.
+- **Running an older release's Docs site job again replaces the site with that release's build,** since GitHub runs it with the workflow from the run's first attempt. Once a newer release exists, run the newest release's job again instead.
+- **The Docs site issue job finds its issue by the hidden line its body starts with,** and by its author, `github-actions[bot]`. Keep the line when you edit the issue, or the next failure opens another.
 
 ## Traps
 

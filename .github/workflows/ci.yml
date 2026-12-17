@@ -369,3 +369,49 @@ jobs:
       contents: read
       pages: write
       id-token: write
+
+  # An issue for a Docs site job that failed, since the build cop can't put
+  # that failure right: no revert unpublishes a release, a run on a bisect/
+  # branch skips the job, and Cutter closes the build cop's issue once a
+  # newer run on trunk passes, such as the record commit's run, while the
+  # site stays unpublished. This job keeps one issue open at a time, found
+  # by the hidden line MARKER, which starts its body: each failure comments
+  # on the open issue, and the next attempt or release that publishes the
+  # site closes it. When the build cop runs the Docs site job again, GitHub
+  # runs this job again too, so a failure that passes on its rerun opens
+  # the issue and then closes it.
+  docs-issue:
+    name: Docs site issue
+    needs: [release, docs]
+    if: ${{ !cancelled() && (needs.docs.result == 'failure' || needs.docs.result == 'success') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, comment on, or close the issue
+        timeout-minutes: 2
+        env:
+          RESULT: ${{ needs.docs.result }}
+          TAG: ${{ needs.release.outputs.tag }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+          MARKER: "<!-- rdoculous-issue docs-site -->"
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Listing the open issues of ${GH_REPO} that github-actions[bot] opened" >&2
+          issue=$(gh api --paginate "repos/${GH_REPO}/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq ".[] | select(.pull_request == null) | select((.body // \"\") | startswith(\"${MARKER}\")) | .number" | head -n 1)
+          if [[ ${RESULT} == failure && -n ${issue} ]]; then
+            echo "Commenting on issue ${issue} of ${GH_REPO}" >&2
+            gh issue comment "${issue}" --body "CI couldn't publish the docs site of ${TAG}: ${RUN_URL}"
+          elif [[ ${RESULT} == failure ]]; then
+            echo "Opening an issue in ${GH_REPO}" >&2
+            gh issue create --title "CI couldn't publish RDoculous's docs site" --body "${MARKER}
+          CI couldn't publish the docs site of ${TAG}: ${RUN_URL}
+
+          The build cop runs the failed jobs again, and CI comments here on each attempt or release that fails to publish the site, and closes this issue once one publishes it. The build cop may file an issue of its own for the same run, and closes it once a newer run on trunk passes. docs/contributors/releasing.md says what fails the job, and how to publish the site again."
+          elif [[ -n ${issue} ]]; then
+            echo "Closing issue ${issue} of ${GH_REPO}" >&2
+            gh issue close "${issue}" --comment "CI published the docs site of ${TAG}: ${RUN_URL}"
+          fi
