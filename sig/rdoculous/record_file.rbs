@@ -21,11 +21,16 @@ module RDoculous
     def read: () -> Hash[String, String]
 
     # Replaces the map in the file with +map+, and makes the folders that
-    # hold the file. Raises Error, with the file's path, when it can't write
-    # the file.
+    # hold the file. A reader of the file finds the earlier map or +map+,
+    # whole, even when the write stops partway. Raises Error, with the file's
+    # path, when it can't write the file, as on Windows while another process
+    # has the file open.
     def write: (Hash[String, String] map) -> void
 
     private
+
+    # Puts a file of +bytes+ at the file's path, in place of the file there.
+    def replace_with: (String bytes) -> void
 
     # Yields, and raises Error, with the file's path, in place of a system
     # error.

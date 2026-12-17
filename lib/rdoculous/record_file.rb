@@ -17,7 +17,19 @@ module RDoculous
 
     def write(map) = guarded do
       FileUtils.mkdir_p(File.dirname(@path))
-      File.binwrite(@path, RecordFile.encoded(map))
+      replace_with(RecordFile.encoded(map))
+    end
+
+    # Renamed into place, never written over, so that a build that reads the
+    # file while another writes it, or after another stopped writing it, reads
+    # one whole map. The new file is named for the process, so two builds at
+    # once never write the same file.
+    private def replace_with(bytes)
+      fresh = "#{@path}.#{Process.pid}"
+      File.binwrite(fresh, bytes)
+      File.rename(fresh, @path)
+    ensure
+      FileUtils.rm_f(fresh)
     end
 
     private def guarded
