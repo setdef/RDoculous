@@ -13,7 +13,10 @@ module RDoculous
           # first superclass it hasn't read, such as Object, ends the list. A
           # module that a class and one of its superclasses both include
           # shows twice, as in RDoc's list (RDoc 8.1.0's
-          # RDoc::NormalClass#ancestors), where Ruby looks it up once.
+          # RDoc::NormalClass#ancestors), where Ruby lists it once: with
+          # `include M` in A and in `class B < A`, B.ancestors starts
+          # [B, A, M, Object] (checked 2026-12-17 on Ruby 4.1.0-preview2,
+          # macOS).
           [own, *klass.ancestors.map { Ancestor.of(it, relation(it)) }]
         end
 

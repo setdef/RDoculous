@@ -45,7 +45,12 @@
 /*
  * Zen Kaku Gothic New draws these marks at the width of a Japanese character
  * or in a Japanese style, which opens gaps in Latin text, so a Latin face
- * draws them, and only them.
+ * draws them, and only them. In the Latin file of
+ * @fontsource/zen-kaku-gothic-new 5.3.2, measured with fontTools 4.69.1
+ * (checked 2026-12-16), the em dash advances 1.0 em, the ellipsis, ×, §, ¶,
+ * −, ÷, and ± 0.922 em, ° 0.48 em, and the curly quotes 0.24 to 0.43 em.
+ * Noto Sans's Latin file holds none of U+2010 to U+2012 or U+2015, so a
+ * browser takes those from the next face in the stack.
  */
 @font-face {
   font-family: "Kumiko Punctuation";
@@ -91,7 +96,12 @@
   --kumiko-hair: light-dark(#d6d6d6, #3a3a3a);
   --kumiko-hair-strong: light-dark(#8c8c8c, #7a7a7a);
 
-  /* One red: a lighter one for thin marks and links on the dark ground, a deeper one under white text. */
+  /*
+   * One red: a lighter one for thin marks and links on the dark ground, a
+   * deeper one under white text. Every text color meets 7:1 on the ground,
+   * links included, and white meets 7:1 on the red fill; the deep red would
+   * fall short of that on a near-black ground.
+   */
   --kumiko-red: light-dark(#a3001b, #ff6b6b);
   --kumiko-red-fill: light-dark(#a3001b, #8f0018);
   --kumiko-on-red: #ffffff;
@@ -451,7 +461,12 @@ body.rdoculous-front-page a {
 
 .kumiko-fold:not([open]) > summary { border-bottom: 0; }
 
-/* The frame: the index, the page, and "On this page", packed and centered. */
+/*
+ * The frame: the index, the page, and "On this page", packed and centered as
+ * one group, so a wide window shows a guide's module beside its neighbors,
+ * neither stretched nor stranded at the left. A page whose text has no
+ * headings leaves "On this page" hidden, and the frame drops its column.
+ */
 
 .kumiko-frame {
   display: grid;
@@ -553,7 +568,12 @@ ul.kumiko-tree ul { padding-left: 12px; }
   line-height: 1.8;
 }
 
-/* Text in a module: a guide, a class's description, and each member's. */
+/*
+ * Text in a module: a guide, a class's description, and each member's.
+ * kumiko.js moves "On this page" into a guide's module on a narrow window, so
+ * a rule here that would also match it, such as one for every <details> or
+ * every link, leaves out .kumiko-fold and .kumiko-contents.
+ */
 
 :is(.kumiko-reading, .kumiko-description, .kumiko-text, .kumiko-intro) {
   overflow-wrap: break-word;
@@ -705,7 +725,7 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
 .rdoculous-table:has(> table) { border: 0; }
 
-/* A diagram keeps the size Mermaid drew it at and scrolls inside its box. */
+/* A diagram keeps the size Mermaid drew it at and scrolls inside its box, since a diagram shrunk to the column shrinks its text with it. */
 .kumiko .rdoculous-diagram {
   margin: 1.2em 0;
   padding: 16px;
@@ -761,6 +781,7 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
 .kumiko .markdown-alert-warning > .markdown-alert-title { border-color: var(--kumiko-red-fill); background: var(--kumiko-red-fill); color: var(--kumiko-on-red); }
 
+/* light-dark() resolves where a color is computed, so a caution takes its colors from the tokens itself, not by inheriting them. */
 .kumiko .markdown-alert-caution {
   border-color: var(--kumiko-red-fill);
   background: var(--kumiko-red-fill);
@@ -991,6 +1012,13 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
 .kumiko-missing { font-style: italic; }
 
+/*
+ * A method's source opens as a row of its own under both cells, so a long
+ * line of code has the whole row. Its toggle follows the signature in the
+ * markup, so a keyboard reaches it after the signature and before the text,
+ * as a reader sees it. A <details> can't take part in its parent's grid in
+ * every browser, so the toggle sits in the signature's cell by position.
+ */
 .kumiko-source { grid-column: 1 / -1; grid-row: 2; }
 
 .kumiko-source > summary {
@@ -1033,7 +1061,11 @@ ul.kumiko-tree ul { padding-left: 12px; }
   line-height: 1.6;
 }
 
-/* The mosaic sets the description beside the glance once the page is wide enough for both. */
+/*
+ * The mosaic sets the description beside the glance once the page is wide
+ * enough for both. The query measures the page's region, not the window,
+ * since the index and "On this page" take a varying share of the window.
+ */
 @container (width >= 54rem) {
   .kumiko-mosaic { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
