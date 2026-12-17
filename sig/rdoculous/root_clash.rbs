@@ -6,15 +6,19 @@ module RDoculous
   module RootClash
     # The value of versions and the value of root, in that order, of each
     # pair that RDoculous stops a build on, with the fault's message.
-    MESSAGES: Hash[Array[String?], String]
+    MESSAGES: Hash[Array[String], String]
 
     # The fault at the line of the root setting of +document+, a settings
     # file that matches Schema::SETTINGS, when its root and versions values
     # are such a pair, or none.
     def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-    # The fault at +root+'s line when +root+ and +versions+, or the default
-    # without a versions setting, are such a pair, or nil.
-    def self.fault: (Setting root, Setting? versions) -> Fault?
+    # Each pair of a versions setting and a root setting among +named+,
+    # settings by their names, as Setting.by_name gives them.
+    def self.pairs: (Hash[String, Array[Setting]] named) -> Array[[Setting, Setting]]
+
+    # The fault at +root+'s line when +root+ and +versions+ are such a pair,
+    # or nil.
+    def self.fault: (Setting root, Setting versions) -> Fault?
   end
 end
