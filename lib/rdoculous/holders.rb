@@ -5,13 +5,13 @@ module RDoculous
     NONE = new(all: [])
 
     def gather(folder)
-      held, loose = folder.pages.partition { holder(it.file) }
-      folder.with(pages: loose, groups: folders(held, nil))
+      pages = folder.pages
+      folder.with(pages: pages.reject { holder(it.file) }, groups: folders(pages))
     end
 
-    def folders(pages, rest) = held(pages, rest).map { |holder, inside| holder.folder(inside) }
+    def folders(pages, rest = nil) = held(pages, rest).map { |holder, inside| holder.folder(inside) }
 
-    def held(pages, rest) = pages.group_by { holder(it.file) || rest }.slice(*all, rest)
+    def held(pages, rest) = pages.group_by { holder(it.file) || rest }.slice(*all, rest).except(nil)
 
     def selects?(path) = holder(path)&.selects?(path) || false
 

@@ -26,14 +26,16 @@ module RDoculous
 
     # The folder of each section or group among the holders that holds any
     # of +pages+, in their order, then the folder of +rest+, a section, for
-    # the pages that none holds, if any. Each page goes to the first holder
-    # that holds it, and a holder given twice comes once.
-    def folders: (Array[Page] pages, untyped rest) -> Array[Folder]
+    # the pages that none holds, if any; without +rest+, those pages are
+    # left out. Each page goes to the first holder that holds it, and a
+    # holder given twice comes once.
+    def folders: (Array[Page] pages, ?untyped rest) -> Array[Folder]
 
     # +pages+ by the holder that holds each, in the order of the holders,
-    # then under +rest+ those that none holds. Each page goes to the first
-    # holder whose pattern covers its file, a holder that holds none is left
-    # out, and a holder given twice comes once.
+    # then under +rest+ those that none holds, or, when +rest+ is nil,
+    # without them. Each page goes to the first holder whose pattern covers
+    # its file, a holder that holds none is left out, and a holder given
+    # twice comes once.
     def held: (Array[Page] pages, untyped rest) -> Hash[untyped, Array[Page]]
 
     # Whether the first holder whose pattern covers the file at +path+, from
