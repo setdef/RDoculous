@@ -39,7 +39,8 @@ module RDoculous
     # setting, or the front page when the document doesn't have the setting.
     def root: () -> _Root
 
-    # The oldest version whose release the site has docs for.
+    # The oldest version whose release the site has docs for, by the
+    # oldest-version setting, or none when the document doesn't give one.
     def oldest_version: () -> _Oldest
 
     private

@@ -40,7 +40,8 @@ module RDoculous
     def read: (String text) -> Settings
 
     # The faults of +document+: those of the schema, or, when there are none,
-    # those of the project's style sheet, which the schema can't check.
+    # those of the project's style sheet and oldest version, which the schema
+    # can't check.
     def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
     # The KDL document +text+ is.

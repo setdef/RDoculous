@@ -25,6 +25,22 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_a_root_of_latest_as_the_latest_version_s_docs = assert_equal RDoculous::Root::LatestDocs.new, settings(%(root latest\n)).root
 
+  def test_s_defaults_leave_no_release_out = assert_equal RDoculous::NoOldestVersion::NONE, RDoculous::Settings::DEFAULT.oldest_version
+
+  def test_reads_the_oldest_version = assert_equal RDoculous::OldestVersion.of("1.0.0"), settings(%(oldest-version "1.0.0"\n)).oldest_version
+
+  def test_reads_no_oldest_version_without_the_setting = assert_equal RDoculous::NoOldestVersion::NONE, settings(%(name "Shop"\n)).oldest_version
+
+  def test_stops_with_the_line_of_an_oldest_version_that_rubygems_can_t_read = assert_equal ".config/rdoculous/config.kdl:2: oldest-version takes a version as RubyGems reads it, such as 1.2.3, and \"v1.0.0\" isn't one", failure(%(name "Shop"\noldest-version "v1.0.0"\n))
+
+  def test_stops_on_an_oldest_version_that_is_empty = assert_match(/:1: oldest-version takes a version .* and "" isn't one\z/, failure(%(oldest-version ""\n)))
+
+  def test_stops_on_an_oldest_version_given_in_the_file_that_config_gives = assert_equal "site.kdl:1: oldest-version takes a version as RubyGems reads it, such as 1.2.3, and \"latest\" isn't one", given_failure("site.kdl", %(oldest-version "latest"\n))
+
+  def test_s_project_has_the_releases_the_oldest_version_admits_and_trunk = in_repository(%(oldest-version "1.1.0"\n), tags: %w[v1.0.0 v1.1.0.rc1 v1.1.0 v2.0.0]) { assert_equal %w[trunk v2.0.0 v1.1.0], it.versions.map(&:label) }
+
+  def test_s_project_has_every_release_without_an_oldest_version = in_repository(%(name "Shop"\n), tags: %w[v1.0.0 v1.1.0.rc1]) { assert_equal %w[trunk v1.1.0.rc1 v1.0.0], it.versions.map(&:label) }
+
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))
@@ -204,9 +220,10 @@ class SettingsFileTest < Minitest::Test
     File.binwrite(file, text)
   end
 
-  private def in_repository(text, files: {})
+  private def in_repository(text, files: {}, tags: [])
     repository = Repository.new.write("README.md" => "# Shop\n").commit
     repository.write(files).commit
+    tags.each { repository.git("tag", it) }
     write(repository.root, text) if text
     yield RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
   ensure

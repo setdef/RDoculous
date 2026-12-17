@@ -74,6 +74,12 @@ section "Learn More" with-files="rb"
 
   def test_finds_a_root_given_twice = assert_equal ["2: root is given 2 times, and RDoculous takes at most 1"], faults(%(root index\nroot trunk\n))
 
+  def test_passes_an_oldest_version = assert_empty faults(%(oldest-version "1.0.0"\n))
+
+  def test_finds_an_oldest_version_of_the_wrong_type = assert_equal ["1: oldest-version takes a string, not 1"], faults(%(oldest-version 1\n))
+
+  def test_finds_an_oldest_version_given_twice = assert_equal ["2: oldest-version is given 2 times, and RDoculous takes at most 1"], faults(%(oldest-version "1.0.0"\noldest-version "2.0.0"\n))
+
   def test_passes_no_settings = assert_empty faults("")
 
   def test_finds_a_setting_it_doesn_t_name = assert_equal ["2: RDoculous has no setting named colour"], faults(%(name "Shop"\ncolour red\n))

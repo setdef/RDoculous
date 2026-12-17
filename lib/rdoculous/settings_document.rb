@@ -22,7 +22,7 @@ module RDoculous
 
     def root = Root::NAMED.fetch(string("root") || "index")
 
-    def oldest_version = NoOldestVersion::NONE
+    def oldest_version = string("oldest-version")&.then { OldestVersion.of(it) } || NoOldestVersion::NONE
 
     private def string(name) = @document.get_arg(name)&.as_string
 

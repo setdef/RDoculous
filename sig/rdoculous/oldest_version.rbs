@@ -10,12 +10,28 @@ module RDoculous
   # setting gives it. A release whose version RubyGems orders below it is
   # left out of the site.
   class OldestVersion < Data
+    # The name of the setting.
+    NAME: String
+
     # The version, as RubyGems reads it.
     attr_reader version: Gem::Version
 
     # The oldest version +text+ names, a version as RubyGems reads it, such
     # as 1.0.0. Raises ArgumentError when RubyGems can't read +text+.
     def self.of: (String text) -> OldestVersion
+
+    # The fault at the line of each oldest-version setting of +document+, a
+    # settings file that matches Schema::SETTINGS, whose text RubyGems can't
+    # read as a version (.readable?). None when there is none.
+    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+
+    # Each oldest-version setting of +document+.
+    def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
+
+    # The fault at the line of +setting+, an oldest-version setting whose
+    # text RubyGems can't read as a version, which says what the setting
+    # takes and which text isn't it.
+    def self.fault: (Setting setting) -> Fault
 
     # Whether RubyGems reads +text+ as a version, other than an empty text or
     # one of spaces, which it reads as 0.
