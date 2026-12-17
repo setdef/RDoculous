@@ -8,7 +8,7 @@ module RDoculous
 
         private def document = klass.parse(klass.comment_location)
 
-        private def untitled(document) = rebuilt(document, untitled_parts(document.parts))
+        private def untitled(document) = RDoc::Markup::Document.new(*untitled_parts(document.parts))
 
         private def untitled_parts(parts)
           first, *rest = parts
@@ -20,8 +20,6 @@ module RDoculous
         end
 
         private def title?(text) = [klass.full_name, klass.name].include?(text)
-
-        private def rebuilt(document, parts) = RDoc::Markup::Document.new(*parts).tap { it.file = document.file }
       end
     end
   end

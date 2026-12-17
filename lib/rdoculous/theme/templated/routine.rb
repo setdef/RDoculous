@@ -6,7 +6,7 @@ module RDoculous
       class Routine < Member
         def signatures = lines.map { Signature.of(code_object.name, it) }
 
-        private def lines = (code_object.call_seq || plain).strip.lines
+        private def lines = (code_object.call_seq || plain).lines
 
         private def plain
           name = code_object.name

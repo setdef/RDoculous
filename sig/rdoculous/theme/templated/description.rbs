@@ -35,9 +35,6 @@ module RDoculous
         # Whether +text+, a heading's, is the class's full name or its last
         # name.
         def title?: (String text) -> bool
-
-        # A document of +parts+, of the file that +document+ is of.
-        def rebuilt: (RDoc::Markup::Document document, Array[Object] parts) -> RDoc::Markup::Document
       end
     end
   end

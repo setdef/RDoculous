@@ -28,8 +28,9 @@ module RDoculous
         # How +ancestor+ came to be one: superclass or included.
         def relation: (RDoc::ClassModule | String ancestor) -> String
 
-        # The class's superclasses, or none for a module.
-        def superclasses: () -> Array[RDoc::ClassModule | String]
+        # Whether +ancestor+ is one of the class's superclasses, which a
+        # module never has.
+        def superclass?: (RDoc::ClassModule | String ancestor) -> bool
       end
     end
   end

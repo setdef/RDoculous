@@ -266,6 +266,9 @@ module RDoc
     # class or module.
     def type: () -> String
 
+    # Whether it is a module rather than a class.
+    def module?: () -> bool
+
     # The modules it includes, the latest first, then, for a class, each
     # superclass and the modules that superclass includes: by its object when
     # RDoc has read it, or else by its name.
@@ -369,12 +372,6 @@ module RDoc
 
       # The document's headings, in order.
       def table_of_contents: () -> Array[Heading]
-
-      # The file whose comment the document is, if RDoc knows it.
-      def file: () -> TopLevel?
-
-      # Sets the file whose comment the document is.
-      def file=: (TopLevel? file) -> TopLevel?
 
       # What +visitor+, such as a formatter, makes of the document.
       def accept: (untyped visitor) -> untyped

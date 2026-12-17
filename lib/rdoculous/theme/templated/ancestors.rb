@@ -8,9 +8,9 @@ module RDoculous
 
         private def own = Ancestor.new(klass.full_name, nil, "this #{klass.type}")
 
-        private def relation(ancestor) = superclasses.include?(ancestor) ? "superclass" : "included"
+        private def relation(ancestor) = superclass?(ancestor) ? "superclass" : "included"
 
-        private def superclasses = (klass.type == "class") ? klass.super_classes : []
+        private def superclass?(ancestor) = !klass.module? && klass.super_classes.include?(ancestor)
       end
     end
   end
