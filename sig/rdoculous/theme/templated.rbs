@@ -33,7 +33,7 @@ module RDoculous
       # The folder of the theme's templates, style sheet, script, and fonts.
       def self.folder: () -> String
 
-      # None: every version's pages link the theme's style sheets from the
+      # An empty list: every version's pages link the theme's style sheets from the
       # site's theme folder.
       def self.style_sheets: () -> Array[String]
 
@@ -56,7 +56,8 @@ module RDoculous
       def self.preloaded_fonts: () -> Array[String]
 
       # The paths from the site's root of the theme's style sheets, in the
-      # order each page links them, in +_docs+ or in any other folder.
+      # order each page links them. They are the same for the docs in any
+      # folder, since they lead to the site's theme folder.
       def self.linked_style_sheets: (SiteFolder _docs) -> Array[String]
 
       # No partial in place of any of Aliki's: each name renders the partial of
