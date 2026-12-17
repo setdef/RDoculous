@@ -41,6 +41,13 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_has_every_release_without_an_oldest_version = in_repository(%(name "Shop"\n), tags: %w[v1.0.0 v1.1.0.rc1]) { assert_equal %w[trunk v1.1.0.rc1 v1.0.0], it.versions.map(&:label) }
 
+  def test_has_a_folder_for_each_minor_version_by_default = assert_equal RDoculous::Lineup::NAMED.fetch("minor"), RDoculous::Settings::DEFAULT.lineup
+
+  def test_reads_versions_as_the_series_of_releases_with_folders = assert_equal(
+    [RDoculous::MajorVersion, RDoculous::MinorVersion, RDoculous::PatchVersion],
+    %w[major minor patch].map { settings(%(versions #{it}\n)).selection.series.level }
+  )
+
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))

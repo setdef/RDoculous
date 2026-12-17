@@ -1,0 +1,36 @@
+module RDoculous
+  # A patch version, such as 1.2.3: a version without its prerelease, which
+  # 1.2.3 and 1.2.3.rc1 share. Two are equal when their versions are, as 1
+  # and 1.0.0 are.
+  class PatchVersion < Data
+    # The fewest segments a patch version has: major, minor, and patch.
+    SEGMENTS: Integer
+
+    # The segments, without trailing zeros, such as [1, 2, 3] for 1.2.3 and
+    # [1] for 1.0.0.
+    attr_reader segments: Array[Integer]
+
+    # The patch version of +version+: its segments before any prerelease,
+    # without trailing zeros, such as 1.2.3 for 1.2.3.rc1 and for 1.2.3.0, 1
+    # for 1.0.0, and 1.2.3.4 for 1.2.3.4.
+    def self.of: (Gem::Version version) -> PatchVersion
+
+    # The patch version of +segments+.
+    def self.new: (segments: Array[Integer]) -> instance
+                | (Array[Integer] segments) -> instance
+
+    # The patch version of +segments+.
+    def initialize: (segments: Array[Integer]) -> void
+                  | (Array[Integer] segments) -> void
+
+    # The folder of the site for the patch version's docs, v and the segments
+    # joined by dots, with zeros up to SEGMENTS of them, such as v1.2.3, v1.0.0
+    # for 1, and v1.2.3.4.
+    def folder: () -> SiteFolder
+
+    private
+
+    # The segments, with zeros up to SEGMENTS of them.
+    def numbers: () -> Array[Integer]
+  end
+end

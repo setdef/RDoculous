@@ -35,6 +35,9 @@ module RDoculous
     # Which pages a reader gets at the site's root.
     attr_reader root: _Root
 
+    # Which versions the site has docs for.
+    attr_reader lineup: _Lineup
+
     # The oldest version whose release the site has docs for.
     attr_reader oldest_version: _Oldest
 
@@ -44,18 +47,20 @@ module RDoculous
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
     # The settings with +name+, +check_links+, +style_sheet+,
-    # +version_index+, +main_page+, +excluded+, +sidebar+, +root+, and +oldest_version+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, oldest_version: _Oldest) -> instance
+    # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
+    # +lineup+, and +oldest_version+.
+    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> instance
 
     # The settings with +name+, +check_links+, +style_sheet+,
-    # +version_index+, +main_page+, +excluded+, +sidebar+, +root+, and +oldest_version+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, oldest_version: _Oldest) -> void
+    # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
+    # +lineup+, and +oldest_version+.
+    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool
 
     # Which releases the site has docs for: those the oldest version admits,
-    # one for each minor version.
+    # as the lineup chooses them (_Lineup#selection).
     def selection: () -> Selection
   end
 end

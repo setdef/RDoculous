@@ -22,6 +22,15 @@ class ProjectTest < Minitest::Test
     repository&.delete
   end
 
+  def test_has_a_folder_for_each_release_with_versions_patch
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions patch\n").commit(tag: "v1.0.0").commit(tag: "v1.0.1.rc1").commit(tag: "v1.0.1")
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+
+    assert_equal [%w[trunk trunk], %w[v1.0.1 v1.0.1], %w[v1.0.0 v1.0.0]], project.versions.map { [it.label, it.folder.path] }
+  ensure
+    repository&.delete
+  end
+
   def test_s_latest_release_is_one_of_its_versions
     project = self.project
 

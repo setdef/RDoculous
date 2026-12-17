@@ -41,6 +41,12 @@ class ReleasesTest < Minitest::Test
 
   def test_has_no_release_when_the_oldest_version_is_above_every_one = assert_empty names(%w[v0.9.0 v1.0.0], oldest: oldest("2.0.0"))
 
+  def test_has_the_highest_release_of_each_major_version_in_its_folder = assert_equal({ "v2.0.0.rc1" => "v2", "v1.5.0" => "v1", "v0.9.0" => "v0" }, folders(%w[v0.1.0 v0.9.0 v1.0.0 v1.5.0 v2.0.0.rc1], level: RDoculous::MajorVersion))
+
+  def test_puts_the_latest_release_in_the_latest_folder_when_a_prerelease_has_its_major_version_s = assert_equal({ "v1.6.0.rc1" => "v1", "v1.5.0" => "latest" }, folders(%w[v1.5.0 v1.6.0.rc1], level: RDoculous::MajorVersion))
+
+  def test_has_each_release_in_its_own_folder_and_a_prerelease_in_its_release_s = assert_equal({ "v1.0.1.rc1" => "v1.0.1", "v1.0.0" => "v1.0.0" }, folders(%w[v1.0.0.rc1 v1.0.0 v1.0.1.rc1], level: RDoculous::PatchVersion))
+
   def test_makes_each_release_once
     releases = releases(%w[v1.0.0])
 
@@ -55,9 +61,9 @@ class ReleasesTest < Minitest::Test
 
   private def names(tags, oldest: RDoculous::NoOldestVersion::NONE) = releases(tags, oldest:).to_a.map(&:name)
 
-  private def folders(tags, oldest: RDoculous::NoOldestVersion::NONE) = releases(tags, oldest:).to_a.to_h { [it.name, it.folder] }
+  private def folders(tags, oldest: RDoculous::NoOldestVersion::NONE, level: RDoculous::MinorVersion) = releases(tags, oldest:, series: RDoculous::Series.new(level)).to_a.to_h { [it.name, it.folder] }
 
   private def oldest(text) = RDoculous::OldestVersion.of(text)
 
-  private def releases(tags, oldest: RDoculous::NoOldestVersion::NONE) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }, latest_folder: RDoculous::LatestFolder::FOLDER, selection: RDoculous::Selection.new(series: RDoculous::Series.new(RDoculous::MinorVersion), oldest:)) { |tag, folder| Placed.new(tag.name, folder.path) }
+  private def releases(tags, oldest: RDoculous::NoOldestVersion::NONE, series: RDoculous::Series.new(RDoculous::MinorVersion)) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }, latest_folder: RDoculous::LatestFolder::FOLDER, selection: RDoculous::Selection.new(series:, oldest:)) { |tag, folder| Placed.new(tag.name, folder.path) }
 end

@@ -4,7 +4,7 @@ module RDoculous
   class SettingsDocument
     def initialize(document) = @document = document
 
-    def settings = Settings.new(name:, check_links:, style_sheet:, version_index:, main_page:, excluded:, sidebar:, root:, oldest_version:)
+    def settings = Settings.new(name:, check_links:, style_sheet:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, oldest_version:)
 
     def name = string("name")
 
@@ -21,6 +21,8 @@ module RDoculous
     def sidebar = Sidebar.new(hidden: patterns("hide"), sections: Sections.of(all("section"), Calls.of(all("call"))))
 
     def root = Root::NAMED.fetch(string("root") || "index")
+
+    def lineup = Lineup::NAMED.fetch(string("versions") || "minor")
 
     def oldest_version = string("oldest-version")&.then { OldestVersion.of(it) } || NoOldestVersion::NONE
 

@@ -125,6 +125,18 @@ class SiteTest < Minitest::Test
     repository&.delete
   end
 
+  def test_has_a_folder_for_each_major_version_with_versions_major = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
+    repository.write(RDoculous::SettingsFile::PATH => "versions major\n", "README.md" => "# Cart\n\nRelease 1.1.0.\n").commit(tag: "v1.1.0")
+    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+
+    assert_equal %w[index.html latest libraries trunk v1], Dir.children(public).sort
+    assert_includes File.read(File.join(public, "v1", "index.html")), "Release 1.1.0."
+    assert_equal [%w[trunk/index.html trunk], ["v1/index.html", "v1.1.0 (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
+  ensure
+    repository&.delete
+  end
+
   def test_makes_a_page_of_each_example_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
     assert_includes read("#{folder}/examples/README_md.html"), "<h1 id=\"user-content-examples\">"
     assert_includes read("#{folder}/examples/cart/app_rb.html"), "<p>Prints the cart.</p>"

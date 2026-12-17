@@ -25,5 +25,7 @@ class VersionsTest < Minitest::Test
 
   def test_s_latest_is_trunk_when_the_oldest_version_setting_leaves_out_every_release_that_isn_t_a_prerelease = versions(oldest: RDoculous::OldestVersion.of("1.3.0")).then { assert_same it.trunk, it.latest }
 
-  private def versions(root = RDoculous::Root::FrontPage.new, oldest: RDoculous::NoOldestVersion::NONE) = RDoculous::Versions.of(checkout: RDoculous::GitCheckout.new(root: Shop.repository.root), sources: RDoculous::Sources::DEFAULT, settings: RDoculous::Settings::DEFAULT.with(root:, oldest_version: oldest))
+  def test_has_the_highest_release_of_each_series_that_its_lineup_chooses = assert_equal [%w[trunk trunk], %w[v1.3.0-rc.1 v1], %w[v1.2.1 latest]], versions(lineup: "major").to_a.map { [it.label, it.folder.path] }
+
+  private def versions(root = RDoculous::Root::FrontPage.new, oldest: RDoculous::NoOldestVersion::NONE, lineup: "minor") = RDoculous::Versions.of(checkout: RDoculous::GitCheckout.new(root: Shop.repository.root), sources: RDoculous::Sources::DEFAULT, settings: RDoculous::Settings::DEFAULT.with(root:, lineup: RDoculous::Lineup::NAMED.fetch(lineup), oldest_version: oldest))
 end
