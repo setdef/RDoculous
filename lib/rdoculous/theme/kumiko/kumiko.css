@@ -552,8 +552,10 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
 .kumiko-tree code { font-size: 13px; }
 
+/* Ink meets 7:1 on the wash, and the second ink and a link's red fall short, so the page being read takes the ink. */
 .kumiko-tree a[aria-current="page"] {
   background: var(--kumiko-wash);
+  color: var(--kumiko-ink);
   box-shadow: inset 3px 0 0 var(--kumiko-red);
   font-weight: 700;
 }
@@ -929,11 +931,13 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
 .kumiko-glance-list dd { margin: 0; color: var(--kumiko-ink-2); }
 
+/* Ink meets 7:1 on the shelf's gray, and the second ink and a link's red fall short, so a shelf takes the ink. */
 .kumiko-shelf {
   margin: 0;
   padding: 2px 12px;
   border-block: 1px solid var(--kumiko-hair);
   background: var(--kumiko-fill-2);
+  color: var(--kumiko-ink);
   font-size: 12px;
   font-weight: 700;
 }
