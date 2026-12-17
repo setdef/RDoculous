@@ -798,7 +798,7 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
 .kumiko .markdown-alert-caution :not(pre) > code {
   border-color: color-mix(in srgb, var(--kumiko-on-red) 50%, transparent);
-  background: color-mix(in srgb, var(--kumiko-on-red) 14%, transparent);
+  background: none;
   color: inherit;
 }
 
