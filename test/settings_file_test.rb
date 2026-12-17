@@ -11,7 +11,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_defaults_name_nothing_and_check_links = assert_equal [nil, true], [RDoculous::Settings::DEFAULT.name, RDoculous::Settings::DEFAULT.check_links?]
 
-  def test_s_defaults_add_no_style_sheet = assert_nil RDoculous::Settings::DEFAULT.style_sheet
+  def test_s_defaults_add_no_style_sheet = assert_empty RDoculous::Settings::DEFAULT.style.sheets
 
   def test_s_defaults_give_no_version_index = assert_nil RDoculous::Settings::DEFAULT.version_index
 
@@ -98,6 +98,16 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_gives_the_sidebar_of_its_settings = in_repository(%(hide "AGENTS.md"\n)) { assert_equal [RDoculous::PathPattern.new(text: "AGENTS.md")], it.sidebar.hidden }
 
+  def test_renders_with_rdoculous_s_theme_by_default = assert_equal RDoculous::Theme, RDoculous::Settings::DEFAULT.style.theme
+
+  def test_reads_a_theme_of_aliki_as_rdoculous_s_theme = assert_equal RDoculous::Theme, settings(%(theme aliki\n)).style.theme
+
+  def test_reads_a_theme_of_folio_as_the_folio_theme = assert_equal RDoculous::Theme::Folio, settings(%(theme folio\n)).style.theme
+
+  def test_s_project_styles_its_pages_with_its_theme_and_its_style_sheet = in_repository(%(theme folio\nstyle-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) do |project|
+    Dir.mktmpdir { |folder| assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: [File.join(File.realpath(folder), "doc/custom.css")]), project.style(File.realpath(folder)) }
+  end
+
   def test_s_defaults_exclude_nothing = assert_empty RDoculous::Settings::DEFAULT.excluded
 
   def test_reads_the_project_s_name = assert_equal "The Shop", settings(%(name "The Shop"\n)).name
@@ -138,12 +148,12 @@ class SettingsFileTest < Minitest::Test
   def test_stops_on_a_style_sheet_that_is_a_folder = assert_match(/:1: style-sheet takes .*doc isn't one\z/, stopped(%(style-sheet "doc"\n), files: { "doc/custom.css" => "body {}\n" }))
 
   def test_s_project_writes_the_committed_file_of_its_style_sheet_into_a_folder = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) do |project|
-    Dir.mktmpdir { |folder| assert_equal [File.join(File.realpath(folder), "doc/custom.css")], project.style_sheets(File.realpath(folder)).each { |path| assert_equal "body {}\n", File.read(path) } }
+    Dir.mktmpdir { |folder| assert_equal [File.join(File.realpath(folder), "doc/custom.css")], project.style(File.realpath(folder)).sheets.each { |path| assert_equal "body {}\n", File.read(path) } }
   end
 
   def test_s_project_leaves_an_uncommitted_edit_of_its_style_sheet_out_of_the_folder = in_repository(%(style-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) do |project|
     File.write(File.join(project.root, "doc/custom.css"), ".UNCOMMITTED {}\n")
-    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style_sheets(folder).map { File.read(it) } }
+    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style(folder).sheets.map { File.read(it) } }
   end
 
   def test_stops_on_a_style_sheet_missing_from_a_folder_that_no_repository_holds
@@ -157,10 +167,10 @@ class SettingsFileTest < Minitest::Test
     FileUtils.mkdir_p(File.join(@root, "doc"))
     File.write(File.join(@root, "doc/custom.css"), "body {}\n")
 
-    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], RDoculous::Project.of(RDoculous::Checkout.at(@root, output: nil)).style_sheets(folder).map { File.read(it) } }
+    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], RDoculous::Project.of(RDoculous::Checkout.at(@root, output: nil)).style(folder).sheets.map { File.read(it) } }
   end
 
-  def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(RDoculous::GitCheckout.new(root: File.join(@root, "missing"))).style_sheets(@root)
+  def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(RDoculous::GitCheckout.new(root: File.join(@root, "missing"))).style(@root).sheets
 
   def test_s_project_gives_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.main_page }
 
@@ -189,7 +199,11 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_has_its_front_page_without_a_root_setting = in_repository(nil) { assert_equal [RDoculous::Index], it.front_pages(look(it)).map(&:class) }
 
-  def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style_sheets(@root) }
+  def test_s_project_styles_its_pages_with_the_theme_its_settings_name = in_repository(%(theme folio\n)) { assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: []), it.style(@root) }
+
+  def test_s_project_s_look_renders_with_the_theme_its_settings_name = in_repository(%(theme folio\n)) { assert_equal RDoculous::Theme::Folio, RDoculous::Theme::Look.of(it, @root).style.theme }
+
+  def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style(@root).sheets }
 
   def test_s_project_takes_its_name_from_the_settings_file = in_repository(%(name "The Shop"\n)) { assert_equal "The Shop", it.name }
 
@@ -211,7 +225,7 @@ class SettingsFileTest < Minitest::Test
     checkout = RDoculous::Checkout.at(repository.root, output: nil)
     project = RDoculous::Project.of(checkout, RDoculous::SettingsFile::Given.new("site.kdl", folder: @root, head: checkout.head))
 
-    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style_sheets(folder).map { File.read(it) } }
+    Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style(folder).sheets.map { File.read(it) } }
   ensure
     repository&.delete
   end

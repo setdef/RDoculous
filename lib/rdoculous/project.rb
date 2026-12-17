@@ -19,7 +19,7 @@ module RDoculous
 
     def sidebar = @settings.sidebar
 
-    def style_sheets(folder) = Copy.new(folder).write(committed(@settings.style_sheet))
+    def style(folder) = @settings.style.copied { Copy.new(folder).write(committed(*it)) }
 
     def version_index = committed(@settings.version_index).first&.then { |path, text| IndexTemplate.of(path, text) } || IndexTemplate::DEFAULT
 
@@ -31,7 +31,7 @@ module RDoculous
 
     def latest_folder = all_versions.latest_folder
 
-    private def committed(path) = path ? all_versions.trunk.read([path]) : {}
+    private def committed(*paths) = paths.compact.then { it.empty? ? {} : all_versions.trunk.read(it) }
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections, documented: @checkout.documented)
 

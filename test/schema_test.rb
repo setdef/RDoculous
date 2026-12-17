@@ -74,6 +74,10 @@ section "Learn More" with-files="rb"
 
   def test_finds_a_root_given_twice = assert_equal ["2: root is given 2 times, and RDoculous takes at most 1"], faults(%(root index\nroot trunk\n))
 
+  def test_passes_each_theme_it_lists = assert_empty [*faults(%(theme aliki\n)), *faults(%(theme folio\n))]
+
+  def test_finds_a_theme_it_doesn_t_list = assert_equal ["1: theme takes aliki or folio, not darkfish"], faults(%(theme darkfish\n))
+
   def test_passes_an_oldest_version = assert_empty faults(%(oldest-version "1.0.0"\n))
 
   def test_finds_an_oldest_version_of_the_wrong_type = assert_equal ["1: oldest-version takes a string, not 1"], faults(%(oldest-version 1\n))

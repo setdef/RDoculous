@@ -17,7 +17,7 @@ class SiteTest < Minitest::Test
     def name = "Broken"
     def versions = raise(RDoculous::Error, "git ls-tree failed")
     def latest = nil
-    def style_sheets(_folder) = []
+    def style(_folder) = RDoculous::Theme::Style::DEFAULT
   end
 
   def test_has_trunk_the_highest_release_of_each_minor_version_latest_and_the_libraries = assert_equal %w[index.html latest libraries trunk v1.1 v1.2 v1.3], Dir.children(output).sort
@@ -242,7 +242,7 @@ class SiteTest < Minitest::Test
     def latest = versions.first
     def latest_folder = RDoculous::LatestFolder::FOLDER
     def check_links? = false
-    def style_sheets(_folder) = []
+    def style(_folder) = RDoculous::Theme::Style::DEFAULT
     def sidebar = RDoculous::Sidebar::DEFAULT
     def front_pages(look) = [RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT)]
   end

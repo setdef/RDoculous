@@ -32,6 +32,10 @@ module RDoculous
       # project's, in that order, since RDoc links them in the order given.
       def arguments: () -> Array[String]
 
+      # This style, with the paths that the block gives for the copies of the
+      # project's style sheets, which it takes, in place of theirs.
+      def copied: () { (Array[String] sheets) -> Array[String] } -> Style
+
       # The paths in a version's folder of every style sheet that each page
       # links, in order: the theme's, then the project's.
       def linked: () -> Array[String]

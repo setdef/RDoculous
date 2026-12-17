@@ -17,9 +17,10 @@ module RDoculous
     # document has check-links as false, and true otherwise.
     def check_links: () -> bool
 
-    # The path of the project's style sheet, or nil when the document
-    # doesn't give one.
-    def style_sheet: () -> String?
+    # The theme that the theme setting names, or RDoculous' Aliki-based theme
+    # without one, with the path of the style sheet that the style-sheet
+    # setting gives, if any.
+    def style: () -> Theme::Style
 
     # The path of the ERB template of the site's front page, or nil when the
     # document doesn't give one.
@@ -46,6 +47,7 @@ module RDoculous
     # The oldest version whose release the site has docs for, by the
     # oldest-version setting, or none when the document doesn't give one.
     def oldest_version: () -> _Oldest
+
 
     private
 

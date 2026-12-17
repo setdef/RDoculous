@@ -4,13 +4,13 @@ module RDoculous
   class SettingsDocument
     def initialize(document) = @document = document
 
-    def settings = Settings.new(name:, check_links:, style_sheet:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, oldest_version:)
+    def settings = Settings.new(name:, check_links:, style:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, oldest_version:)
 
     def name = string("name")
 
     def check_links = @document.get_arg("check-links")&.as_bool != false
 
-    def style_sheet = string("style-sheet")
+    def style = Theme::Style.new(theme: Themes::NAMED.fetch(string("theme") || "aliki"), sheets: [string("style-sheet")].compact)
 
     def version_index = string("version-index")
 

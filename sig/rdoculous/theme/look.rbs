@@ -5,8 +5,9 @@ module RDoculous
     # and which pages the sidebars list.
     class Look < Data
       # How the pages of every version of +project+ look: with the project's
-      # name, its switcher, its sidebar settings, and RDoculous' theme with
-      # the project's style sheets as written into the folder +sheets+.
+      # name, its switcher, its sidebar settings, and the theme its settings
+      # name, with the project's style sheets as written into the folder
+      # +sheets+.
       def self.of: (Project project, String sheets) -> Look
 
       # The project's name.

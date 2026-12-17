@@ -64,11 +64,11 @@ module RDoculous
     # say.
     def sidebar: () -> Sidebar
 
-    # Writes each CSS file that the project's settings give for every page to
-    # link, as trunk has it, such as the commit that HEAD points to, into
-    # +folder+, at its path from the root of the project, and gives the full
-    # path of each. None when the settings give none.
-    def style_sheets: (String folder) -> Array[String]
+    # How every page is styled: the theme the settings name, and each CSS
+    # file that the settings give for every page to link, as trunk has it,
+    # such as the commit that HEAD points to, written into +folder+ at its
+    # path from the root of the project, by its full path there.
+    def style: (String folder) -> Theme::Style
 
     # The template of the site's front page: the ERB file that the
     # project's settings give, as trunk has it, or else RDoculous' own list
@@ -92,9 +92,10 @@ module RDoculous
 
     private
 
-    # The contents of the file at +path+, as trunk has it, by its path, or
-    # none when +path+ is nil.
-    def committed: (String? path) -> Hash[String, String]
+    # The text of each of +paths+, relative to the project's root, as trunk
+    # has it, by its path, leaving out nil, and read without git when that
+    # leaves none.
+    def committed: (*String? paths) -> Hash[String, String]
 
     # Which of the repository's files each version's docs are built from, as
     # the project's settings say.

@@ -23,6 +23,8 @@ class LookTest < Minitest::Test
 
   def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).linked
 
+  def test_copies_the_project_s_style_sheets_where_the_block_says = assert_equal %w[/site/custom.css], style(RDoculous::Theme).copied { |sheets| sheets.map { it.sub("/sheets", "/site") } }.sheets
+
   private def style(theme, sheets = ["/sheets/custom.css"]) = RDoculous::Theme::Style.new(theme:, sheets:)
 
   private def look(**style)

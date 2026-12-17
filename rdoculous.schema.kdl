@@ -132,6 +132,15 @@ document {
             enum major minor patch latest-and-trunk trunk latest
         }
     }
+    node theme {
+        max 1
+        value {
+            min 1
+            max 1
+            type string
+            enum aliki folio
+        }
+    }
     node version-index {
         max 1
         value {

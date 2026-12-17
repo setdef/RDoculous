@@ -11,10 +11,10 @@ module RDoculous
     # Whether a build fails on a link that leads nowhere.
     attr_reader check_links: bool
 
-    # The path, relative to the project's root, of the CSS file that every
-    # page links after RDoculous' style sheet, or nil when the settings don't
-    # give one.
-    attr_reader style_sheet: String?
+    # The theme that renders every page, and the paths, relative to the
+    # project's root, of the CSS files that every page links after the
+    # theme's style sheets: none, or the one the style-sheet setting gives.
+    attr_reader style: Theme::Style
 
     # The path, relative to the project's root, of the ERB template of the
     # site's front page, or nil when the settings don't give one.
@@ -41,20 +41,21 @@ module RDoculous
     # The oldest version whose release the site has docs for.
     attr_reader oldest_version: _Oldest
 
+
     # The settings that +document+, a settings file that matches
     # Schema::SETTINGS, gives, with each setting it leaves out at its
     # default.
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
-    # The settings with +name+, +check_links+, +style_sheet+,
+    # The settings with +name+, +check_links+, +style+,
     # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
     # +lineup+, and +oldest_version+.
-    def self.new: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> instance
+    def self.new: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> instance
 
-    # The settings with +name+, +check_links+, +style_sheet+,
+    # The settings with +name+, +check_links+, +style+,
     # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
     # +lineup+, and +oldest_version+.
-    def initialize: (name: String?, check_links: bool, style_sheet: String?, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> void
+    def initialize: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: String?, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool
