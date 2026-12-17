@@ -23,7 +23,7 @@ module RDoculous
       # search, and its highlighters of C and shell.
       ALIKI_SCRIPTS: Array[String]
 
-      @scripts: Array[String]
+      @aliki_scripts: Array[String]
       @template_dir: Pathname
 
       # The base name of the theme's folder, beside this class's file, and
@@ -36,6 +36,10 @@ module RDoculous
       # The colors of code, then the theme's style sheet, so the theme's
       # rules come later in the cascade.
       def self.style_sheets: () -> Array[String]
+
+      # The theme's scripts, which each page loads after Aliki's, in order:
+      # the script of every such theme.
+      def self.scripts: () -> Array[String]
 
       # What the theme copies into each version's docs beside Aliki's files:
       # the folder of the fonts its style sheet loads, with their licenses,

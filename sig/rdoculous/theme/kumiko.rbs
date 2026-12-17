@@ -9,6 +9,10 @@ module RDoculous
       # kumiko.
       def self.basename: () -> String
 
+      # The script of every theme of its own templates, then kumiko's, which
+      # places "On this page".
+      def self.scripts: () -> Array[String]
+
       # Zen Kaku Gothic New's regular Latin face, which every page sets its
       # text in.
       def self.preloaded_fonts: () -> Array[String]

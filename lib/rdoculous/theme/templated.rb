@@ -17,6 +17,8 @@ module RDoculous
 
       def self.linked_style_sheets(docs) = style_sheets.map { docs.join(File.basename(it)) }
 
+      def self.scripts = [THEME_SCRIPT]
+
       def self.assets = ["#{folder}/fonts", CodeColors::NOTICE]
 
       def self.partials(_store) = Partials.new(changed: Hash.new)
@@ -25,14 +27,15 @@ module RDoculous
         super
         # Aliki's scripts come from Aliki's folder, so they're found before the
         # theme's folder takes its place.
-        @scripts = [*ALIKI_SCRIPTS.map { "#{@template_dir}/js/#{it}" }, THEME_SCRIPT]
+        @aliki_scripts = ALIKI_SCRIPTS.map { "#{@template_dir}/js/#{it}" }
         @template_dir = Pathname(self.class.folder)
       end
 
       def write_style_sheet
         super
-        install(@scripts, "js")
-        install(self.class.assets, ".")
+        theme = self.class
+        install([*@aliki_scripts, *theme.scripts], "js")
+        install(theme.assets, ".")
       end
 
       def project = look.name
