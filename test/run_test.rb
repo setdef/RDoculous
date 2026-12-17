@@ -20,7 +20,7 @@ class RunTest < Minitest::Test
   # A theme that differs from RDoculous's only in its style sheet, which RDoc
   # copies into the docs of a run that renders with it.
   Restyled = Class.new(RDoculous::Theme) do
-    def self.style_sheet = File.expand_path("../LICENSES/MIT-0.txt", __dir__)
+    def self.style_sheets = [File.expand_path("../LICENSES/MIT-0.txt", __dir__)]
   end
 
   def setup = @root = Dir.mktmpdir("rdoculous-run-test-")
@@ -42,7 +42,7 @@ class RunTest < Minitest::Test
   def test_renders_with_the_theme_the_look_names
     RDoculous::Run.new(look: look.with(style: RDoculous::Theme::Style.new(theme: Restyled, sheets: []))).render(RDoculous::Docs.new(version: Parts::Version.new, files: { "README.md" => "# Shop\n" }, sections: RDoculous::Sections::DEFAULT), Pathname(@root))
 
-    assert_path_exists File.join(@root, File.basename(Restyled.style_sheet))
+    assert_path_exists File.join(@root, File.basename(Restyled.style_sheets.first))
   end
 
   private def render(fault) = RDoculous::Run.new(look:).render(RDoculous::Docs.new(version: Parts::Version.new, files: { "README.md" => "# Shop\n" }, sections: Failing.new(fault)), Pathname(@root))

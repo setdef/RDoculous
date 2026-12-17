@@ -45,7 +45,7 @@ class FolioTest < Minitest::Test
     end
   end
 
-  def test_links_folio_s_style_sheet_and_none_of_aliki_s = assert_equal %w[folio.css], read("doc/guide_md.html").scan(/<link href="[^"]*?([\w.]+\.css)\?/).flatten
+  def test_links_the_code_colors_then_folio_s_style_sheet_and_none_of_aliki_s = assert_equal %w[code-colors.css folio.css], read("doc/guide_md.html").scan(/<link href="[^"]*?([\w.-]+\.css)\?/).flatten
 
   def test_leads_rdoculous_s_script_to_the_site_s_libraries_from_the_page = assert_includes read("doc/tour/start_md.html"), %(data-libraries="../../../libraries")
 
@@ -120,11 +120,11 @@ class FolioFrontPageTest < Minitest::Test
 
   LATEST = Release.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]))
 
-  def test_links_folio_s_style_sheet_from_the_latest_version_s_folder = Dir.mktmpdir do |site|
+  def test_links_folio_s_style_sheets_from_the_latest_version_s_folder = Dir.mktmpdir do |site|
     switcher = RDoculous::Switcher.new(versions: [LATEST], latest: LATEST, current: nil)
     look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: ["/sheets/custom.css"]))
     RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT).write(site)
 
-    assert_equal %w[v1.2/folio.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
+    assert_equal %w[v1.2/code-colors.css v1.2/folio.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
   end
 end

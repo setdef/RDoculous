@@ -1,4 +1,4 @@
-The colors of code in folio.css come from a11y-syntax-highlighting
+The colors of code in code-colors.css come from a11y-syntax-highlighting
 (https://github.com/ericwbailey/a11y-syntax-highlighting), under this
 license:
 

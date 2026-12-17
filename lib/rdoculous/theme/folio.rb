@@ -7,11 +7,11 @@ module RDoculous
 
       STYLESHEET = "#{FOLDER}/folio.css"
 
-      ASSETS = %w[fonts a11y-syntax-highlighting-license.txt].map { "#{FOLDER}/#{it}" }.freeze
+      ASSETS = ["#{FOLDER}/fonts", CODE_COLORS_LICENSE].freeze
 
       def self.folder = FOLDER
 
-      def self.style_sheet = STYLESHEET
+      def self.style_sheets = [CODE_COLORS, STYLESHEET]
 
       def self.assets = ASSETS
     end

@@ -17,7 +17,7 @@ module RDoculous
 
     ALIKI_STYLE_SHEET = "css/rdoc.css"
 
-    def self.style_sheet = STYLESHEET
+    def self.style_sheets = [STYLESHEET]
 
     def self.linked_style_sheets = [ALIKI_STYLE_SHEET, File.basename(STYLESHEET)]
 

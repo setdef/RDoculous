@@ -6,6 +6,17 @@ module RDoculous
     # link check work as with RDoculous' theme. Each such theme names its
     # folder, its style sheet, and the files it copies beside them.
     class Templated < Theme
+      # The folder of what every theme of its own templates may share.
+      FOLDER: String
+
+      # The colors of code, from a11y-syntax-highlighting, for the code in a
+      # page's main region.
+      CODE_COLORS: String
+
+      # The notice that the license of the colors of code asks to accompany
+      # them, which a theme that links them copies beside its style sheets.
+      CODE_COLORS_LICENSE: String
+
       # The scripts of Aliki's that each page loads, from Aliki's folder: its
       # search, and its highlighters of C and shell.
       ALIKI_SCRIPTS: Array[String]
@@ -19,8 +30,8 @@ module RDoculous
       # What the theme copies into each version's docs beside Aliki's files.
       def self.assets: () -> Array[String]
 
-      # The path of the theme's style sheet in a version's folder, the one
-      # style sheet of the theme's that each page links.
+      # The paths of the theme's style sheets in a version's folder, the
+      # style sheets of the theme's that each page links, in order.
       def self.linked_style_sheets: () -> Array[String]
 
       # No partial in place of any of Aliki's: each name renders the partial of

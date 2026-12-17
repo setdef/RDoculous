@@ -13,15 +13,16 @@ module RDoculous
 
       # What the theme copies into each version's docs beside Aliki's files:
       # the folder of the fonts folio's style sheet loads, with their
-      # licenses, and the notice that the license of the code colors in
-      # folio's style sheet asks to accompany it.
+      # licenses, and the notice that the license of the colors of code asks
+      # to accompany them.
       ASSETS: Array[String]
 
       # Folio's folder.
       def self.folder: () -> String
 
-      # Folio's style sheet.
-      def self.style_sheet: () -> String
+      # The colors of code, then folio's style sheet, so folio's rules come
+      # later in the cascade.
+      def self.style_sheets: () -> Array[String]
 
       # The fonts and the notice of the code colors' license.
       def self.assets: () -> Array[String]

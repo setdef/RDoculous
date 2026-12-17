@@ -1,0 +1,71 @@
+/*
+ * The colors of code in every theme of its own templates: the
+ * a11y-syntax-highlighting theme's light-on-light and dark-on-dark colors,
+ * each given to the classes of RDoc's Ruby colorizer, of the TextMate scopes
+ * that CodeBlock writes, and of Aliki's C and shell highlighters, that mean
+ * what its highlight.js token means. Only code in a page's main region takes
+ * them, so a theme's search results and other chrome keep the theme's ink.
+ */
+
+/* SPDX-SnippetBegin */
+/* SPDX-License-Identifier: MIT */
+/* SPDX-SnippetCopyrightText: 2017 Eric Bailey */
+/* SPDX-SnippetComment: The colors of a11y-light-on-light-dark-on-dark.css from ericwbailey/a11y-syntax-highlighting 1.2.0 (dist/highlight/), and its forced-colors fallbacks, with each highlight.js class's color given to the RDoc and TextMate classes that mean the same token, and light-dark() in place of its prefers-color-scheme queries, so a theme's toggle drives them. */
+:root {
+  --rdoculous-code-background: light-dark(hsla(0, 0%, 100%, 1), hsla(0, 0%, 17%, 1));
+  --rdoculous-code-text: light-dark(hsla(0, 0%, 33%, 1), hsla(60, 30%, 96%, 1));
+  --rdoculous-code-comment: light-dark(hsla(16, 100%, 25%, 1), hsla(54, 32%, 75%, 1));
+  --rdoculous-code-cyan: light-dark(hsla(195, 100%, 30%, 1), hsla(187, 77.9%, 66.3%, 1));
+  --rdoculous-code-green: light-dark(hsla(120, 100%, 25%, 1), hsla(80, 75%, 55%, 1));
+  --rdoculous-code-orange: light-dark(hsla(33, 100%, 33%, 1), hsla(37, 91%, 58%, 1));
+  --rdoculous-code-purple: light-dark(hsla(282, 100%, 41%, 1), hsla(291, 30%, 83%, 1));
+  --rdoculous-code-red: light-dark(hsla(2, 80%, 47%, 1), hsla(17, 100%, 74%, 1));
+  --rdoculous-code-yellow: light-dark(hsla(43, 74%, 30%, 1), hsla(51, 100%, 50%, 1));
+}
+
+:where(main) pre {
+  background: var(--rdoculous-code-background);
+  color: var(--rdoculous-code-text);
+}
+
+/* .hljs-comment */
+:where(main) :is(.ruby-comment, .hl-comment, .c-comment, .sh-comment) { color: var(--rdoculous-code-comment); }
+
+/* .hljs-variable, .hljs-tag, .hljs-name, .hljs-regexp, .hljs-deletion */
+:where(main) :is(.ruby-ivar, .ruby-regexp, .hl-variable, .hl-string.hl-regexp, .hl-entity.hl-name.hl-tag, .hl-markup.hl-deleted, .sh-envvar) { color: var(--rdoculous-code-red); }
+
+/* .hljs-number, .hljs-built_in, .hljs-literal, .hljs-type, .hljs-params, .hljs-meta, .hljs-link */
+:where(main) :is(.ruby-value, .hl-constant.hl-numeric, .hl-constant.hl-language, .hl-support, .hl-variable.hl-parameter, .hl-storage.hl-type, .hl-markup.hl-underline.hl-link, .c-value, .c-type, .c-preprocessor, .c-macro, .sh-prompt, .sh-command) { color: var(--rdoculous-code-orange); }
+
+/* .hljs-attribute */
+:where(main) :is(.hl-entity.hl-other.hl-attribute-name, .sh-option) { color: var(--rdoculous-code-yellow); }
+
+/* .hljs-string, .hljs-symbol, .hljs-addition */
+:where(main) :is(.ruby-string, .hl-string, .hl-constant.hl-other.hl-symbol, .hl-markup.hl-inserted, .c-string, .sh-string) { color: var(--rdoculous-code-green); }
+
+/* .hljs-title, .hljs-section */
+:where(main) :is(.ruby-constant, .hl-entity.hl-name:not(.hl-tag), .hl-markup.hl-heading, .c-function) { color: var(--rdoculous-code-cyan); }
+
+/* .hljs-keyword */
+:where(main) :is(.ruby-keyword, .hl-keyword:not(.hl-operator), .hl-storage:not(.hl-type), .c-keyword) { color: var(--rdoculous-code-purple); }
+
+/* .hljs-emphasis, .hljs-strong */
+:where(main) .hl-markup.hl-italic { font-style: italic; }
+:where(main) .hl-markup.hl-bold { font-weight: bold; }
+
+@media (forced-colors: active) {
+  :root {
+    --rdoculous-code-background: Canvas;
+    --rdoculous-code-text: CanvasText;
+    --rdoculous-code-comment: GrayText;
+    --rdoculous-code-cyan: LinkText;
+    --rdoculous-code-green: CanvasText;
+    --rdoculous-code-orange: CanvasText;
+    --rdoculous-code-purple: CanvasText;
+    --rdoculous-code-red: CanvasText;
+    --rdoculous-code-yellow: GrayText;
+  }
+
+  :where(main) :is(.ruby-keyword, .hl-keyword:not(.hl-operator), .hl-storage:not(.hl-type), .c-keyword) { font-weight: bold; }
+}
+/* SPDX-SnippetEnd */
