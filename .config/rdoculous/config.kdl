@@ -1,0 +1,10 @@
+// RDoculous's settings for its own docs site, which ci.yml publishes to
+// GitHub Pages after each release (docs/contributors/releasing.md).
+name "RDoculous"
+theme "folio"
+
+// The site is for people who use RDoculous. RDoculous ships as an app, so
+// nobody calls its Ruby classes: the reference of lib/ and sig/ and the
+// pages for contributors and their agents serve the people who change
+// RDoculous, who read them in the repository.
+exclude "AGENTS.md" "CLAUDE.md" "CONTRIBUTING.md" "docs/contributors" "lib" "sig"
