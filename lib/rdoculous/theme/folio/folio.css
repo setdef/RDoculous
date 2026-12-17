@@ -580,7 +580,8 @@ body.folio {
 
 .folio-chapter-name ~ li { padding-left: 16px !important; }
 
-.folio-codes { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+/* A member's link is less than 24px tall, so its rows sit 24px or more apart, as WCAG 2.2's 2.5.8 requires of a small target. */
+.folio-codes { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 
 .folio-codes a { font-family: var(--folio-mono); font-size: 14px; font-variant-ligatures: none; }
 
