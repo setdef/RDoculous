@@ -7,11 +7,11 @@ module RDoculous
 
       STYLESHEET = "#{FOLDER}/folio.css"
 
-      ASSETS = ["#{FOLDER}/fonts", CODE_COLORS_LICENSE].freeze
+      ASSETS = ["#{FOLDER}/fonts", CodeColors::NOTICE].freeze
 
       def self.folder = FOLDER
 
-      def self.style_sheets = [CODE_COLORS, STYLESHEET]
+      def self.style_sheets = [CodeColors::STYLE_SHEET, STYLESHEET]
 
       def self.assets = ASSETS
     end

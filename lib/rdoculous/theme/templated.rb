@@ -5,10 +5,6 @@ module RDoculous
     class Templated < Theme
       FOLDER = File.expand_path("templated", __dir__)
 
-      CODE_COLORS = "#{FOLDER}/code-colors.css"
-
-      CODE_COLORS_LICENSE = "#{FOLDER}/a11y-syntax-highlighting-license.txt"
-
       THEME_SCRIPT = "#{FOLDER}/theme.js"
 
       ALIKI_SCRIPTS = %w[search_navigation.js search_ranker.js search_controller.js c_highlighter.js bash_highlighter.js].freeze

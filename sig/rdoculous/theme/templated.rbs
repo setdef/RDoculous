@@ -9,14 +9,6 @@ module RDoculous
       # The folder of what every theme of its own templates may share.
       FOLDER: String
 
-      # The colors of code, from a11y-syntax-highlighting, for the code in a
-      # page's main region.
-      CODE_COLORS: String
-
-      # The notice that the license of the colors of code asks to accompany
-      # them, which a theme that links them copies beside its style sheets.
-      CODE_COLORS_LICENSE: String
-
       # The script that every such theme's pages load: the scheme toggle, the
       # search, the prose's headings in "On this page", the mark on the
       # reader's section, and a scrolling region around each table.

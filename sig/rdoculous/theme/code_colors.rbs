@@ -1,0 +1,18 @@
+module RDoculous
+  class Theme
+    # The colors of code from a11y-syntax-highlighting, for a theme that links
+    # them: a style sheet that colors the code in a page's main region, and
+    # the notice that its license asks to accompany it.
+    module CodeColors
+      # The folder of the style sheet and its notice.
+      FOLDER: String
+
+      # The style sheet, which a theme links before its own.
+      STYLE_SHEET: String
+
+      # The notice of the colors' license, which a theme that links the
+      # style sheet copies beside it.
+      NOTICE: String
+    end
+  end
+end
