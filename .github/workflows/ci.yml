@@ -325,3 +325,21 @@ jobs:
       app-environment: ${{ (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) && 'release' || '' }}
     secrets:
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+  # RDoculous's docs site, built and published by the workflow that projects
+  # call, as every project's is. GitHub takes a workflow called by its path
+  # from the caller's commit, so that workflow installs the release whose
+  # tag is on this run's commit: the release Cutter published in this run.
+  # The job runs only after a release in a run on trunk, since the
+  # repository's settings let only trunk deploy to the github-pages
+  # environment, and a patch release on a release branch is older than
+  # trunk's newest. docs/contributors/releasing.md says why.
+  docs:
+    name: Docs site
+    needs: release
+    if: ${{ github.ref == 'refs/heads/trunk' && needs.release.outputs.published == 'true' }}
+    uses: ./.github/workflows/github-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

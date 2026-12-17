@@ -5,7 +5,7 @@ This page is for people who change RDoculous's GitHub Actions workflows or its r
 ## Three workflows
 
 - **Gate** (`gate.yml`) runs `bundle exec rake` on Linux for each push to trunk.
-- **CI** (`ci.yml`) runs the gate on every platform a release ships an app for, builds and runs the app on each, runs Poka-Yoke Mutation, and ends with Cutter's release. Pushes that arrive while a run goes are tested together in the next run.
+- **CI** (`ci.yml`) runs the gate on every platform a release ships an app for, builds and runs the app on each, runs Poka-Yoke Mutation, and ends with Cutter's release and, after a release, RDoculous's docs site. Pushes that arrive while a run goes are tested together in the next run.
 - **Build cop** (`build-cop.yml`) runs Cutter's build cop after Gate and CI.
 
 Gate is separate from CI so that each push gets its own verdict within minutes, since GitHub ends a run only when its slowest job ends, and CI's app builds take minutes after the gate. That per-push verdict is also why Gate is the build cop's per-push workflow in `.config/cutter.yml`.
@@ -24,7 +24,7 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 
 ## The workflow that projects call
 
-`github-pages.yml` is a reusable workflow for projects that build their docs with RDoculous; no workflow of this repository calls it.
+`github-pages.yml` is a reusable workflow for projects that build their docs with RDoculous. CI calls it too, for [RDoculous's docs site](#rdoculouss-docs-site).
 
 - **The caller's pin chooses the release.** The workflow installs the release whose tag points at the commit the caller pinned, since that commit is what tag, branch, and SHA pins share. A version file at that commit would contain the last release's version on any commit between releases, and building from source would run code no release shipped.
 - **The app comes from the release's assets,** checked against `SHA256SUMS`, so the workflow needs nothing installed from the caller's project.
@@ -35,6 +35,20 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 - **A fix reaches a project only when its maintainers move their pin.**
 - **Moving or renaming the file breaks every caller.**
 - **The workflow installs the release's `x86_64-linux` archive,** so dropping that row from CI's `app` job, or renaming the archive or the folder inside it, breaks every caller. `test/gate/github_pages_install_test.rb` checks the names the workflow uses.
+
+## RDoculous's docs site
+
+After each release from trunk, CI's last job, **Docs site**, calls `github-pages.yml` by its path, so RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built as every project's is: by the release just published. `.config/rdoculous/config.kdl` holds the site's settings.
+
+- **The path pins the release.** GitHub takes a workflow that a job calls by its path from the caller's commit, so the workflow looks for the tag on the commit that the CI run tested, which is the commit Cutter tags when it releases. A pin by tag or branch can't follow the release: GitHub reads a `uses:` line without expressions, and a branch's tip when the run starts may be a newer commit than the one released.
+- **The job runs in CI, after the release job.** Cutter tags and publishes with the run's token, and GitHub doesn't start a workflow for a tag or a release made with that token, so a workflow that runs on a pushed tag or a published release would never run. Nor does GitHub send a `workflow_run` event when a run that Cutter started with `workflow_dispatch` ends, as the run of each version commit is.
+- **Only a release from trunk deploys.** The repository's settings let only trunk deploy to the `github-pages` environment. A release from a `release/X.Y` branch is older than trunk's newest, and would replace the site with one built by an older RDoculous. A release of a tag that a person pushed doesn't deploy either; the next release from trunk does.
+- **The site leaves out what only contributors read:** the reference of `lib/` and `sig/`, this folder, and the files at the root for contributors and their agents. RDoculous ships as an app, so no reader calls its classes, and `sig/external` holds the signatures of other projects' gems.
+
+### Traps
+
+- **A failed deploy turns CI red.** A job that calls a reusable workflow can't set `continue-on-error`. The build cop runs the job again, and when it fails again, judges the run's commits. It never reverts a version commit, the commit a release's run usually tests alone, and reports it instead. In a run that tested several commits it bisects, and the job doesn't run on its `bisect/` branches, where Cutter publishes nothing.
+- **Each deploy builds every version's docs with the release just published,** so a release whose link check finds a link that leads nowhere in an older version's docs fails the job. A release can't change, so leave that file out with `exclude` in `.config/rdoculous/config.kdl`.
 
 ## Traps
 
