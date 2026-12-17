@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # The constants or the attributes in a section of a class's page.
       class Group < Data
         # The id of the section's heading.

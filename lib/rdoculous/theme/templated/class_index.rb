@@ -2,9 +2,9 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class ClassIndex < Data.define(:grouped, :prefix, :current)
-        TEMPLATE = Template.read("theme/folio/class_index.html.erb")
+        TEMPLATE = Template.read("theme/templated/class_index.html.erb")
 
         def html = list(top)
 

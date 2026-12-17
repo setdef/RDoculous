@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Signature < Data.define(:name, :call, :result)
         ARROW = /\s+(?:->|=>|→)\s+/
 

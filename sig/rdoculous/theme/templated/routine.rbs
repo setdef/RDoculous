@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # What a class page shows of one of its methods: its signatures.
       class Routine < Member
         # The method's signatures, one for each line of its call-seq, or else

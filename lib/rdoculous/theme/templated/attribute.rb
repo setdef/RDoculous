@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Attribute < Member
         ACCESS = { "R" => "attr_reader", "W" => "attr_writer", "RW" => "attr_accessor" }.freeze
 

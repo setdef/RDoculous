@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # What a class page shows of one of its attributes.
       class Attribute < Member
         # The method that declares an attribute, by RDoc's letters for it.

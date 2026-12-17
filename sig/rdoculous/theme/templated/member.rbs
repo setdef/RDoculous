@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # What a class page shows of one of its members: its Ruby notation and
       # the id of its entry. Constant, Attribute, and Routine say more of
       # their kind.

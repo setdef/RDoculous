@@ -1,7 +1,7 @@
 </head>
 <body class="folio folio-reference">
 <%= render '_running_head.rhtml' %>
-<%- folio_chapters = RDoculous::Theme::Folio::Chapter.all(klass) -%>
+<%- folio_chapters = RDoculous::Theme::Templated::Chapter.all(klass) -%>
 <div class="folio-sheet">
   <div class="folio-mast">
     <span id="<%= h klass.legacy_aref %>" class="legacy-anchor"></span>
@@ -10,7 +10,7 @@
   </div>
   <main id="content" class="folio-column folio-class" aria-labelledby="<%= h klass.aref %>">
     <section class="folio-description" data-folio-headings aria-label="Description">
-<%= RDoculous::Theme::Folio::Description.new(klass).html %>
+<%= RDoculous::Theme::Templated::Description.new(klass).html %>
     </section>
     <div class="folio-side">
       <section class="folio-lineage" aria-labelledby="folio-lineage-heading">
@@ -76,7 +76,7 @@
 <%- group.members.each do |folio_member| -%>
 <%- code_object = folio_member.code_object -%>
 <%- case folio_member -%>
-<%- when RDoculous::Theme::Folio::Constant -%>
+<%- when RDoculous::Theme::Templated::Constant -%>
           <article class="folio-entry" id="<%= code_object.name %>">
             <h<%= level + 1 %> class="folio-code"><a href="#<%= folio_member.id %>"><%= h folio_member.code %></a></h<%= level + 1 %>>
             <div class="folio-body">
@@ -90,7 +90,7 @@
 <%- end -%>
             </div>
           </article>
-<%- when RDoculous::Theme::Folio::Attribute -%>
+<%- when RDoculous::Theme::Templated::Attribute -%>
           <article class="folio-entry" id="<%= code_object.aref %>">
             <a class="folio-code" href="#<%= code_object.aref %>"><%= h folio_member.code %></a>
             <div class="folio-body">

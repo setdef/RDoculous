@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class MethodGroup < Data.define(:aref, :type, :visibility, :code_objects)
         SIGILS = { "class" => "::", "instance" => "#" }.freeze
 

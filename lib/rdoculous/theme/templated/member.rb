@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Member < Data.define(:code_object)
         def self.all(code_objects) = code_objects.map { new(it) }
 

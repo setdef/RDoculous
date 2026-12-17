@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # A class's or module's comment as its page shows it. A leading heading
       # whose text is the class's full name or its last name repeats the
       # page's title, so the page leaves it out: a page has one top heading.

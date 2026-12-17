@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Group < Data.define(:aref, :kind, :code_objects)
         def heading = "#{aref}-#{title.downcase}"
 

@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Routine < Member
         def signatures = lines.map { Signature.of(code_object.name, it) }
 

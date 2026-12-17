@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Versions
         def initialize(switcher) = @links = switcher.links
 

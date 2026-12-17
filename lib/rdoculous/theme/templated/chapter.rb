@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Chapter < Data.define(:klass, :section, :constants, :attributes)
         def self.all(klass) = klass.each_section.map { |section, constants, attributes| new(klass, section, constants, attributes) }
 

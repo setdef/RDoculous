@@ -1,0 +1,53 @@
+module RDoculous
+  class Theme
+    # A theme that renders every page from templates of its own, in its own
+    # folder, in place of Aliki's. It keeps Aliki's generation, its search and
+    # the index it searches, and the ids of each class page, so links and the
+    # link check work as with RDoculous' theme. Each such theme names its
+    # folder, its style sheet, and the files it copies beside them.
+    class Templated < Theme
+      # The scripts of Aliki's that each page loads, from Aliki's folder: its
+      # search, and its highlighters of C and shell.
+      ALIKI_SCRIPTS: Array[String]
+
+      @aliki_scripts: Array[String]
+      @template_dir: Pathname
+
+      # The folder of the theme's templates, style sheet, script, and fonts.
+      def self.folder: () -> String
+
+      # What the theme copies into each version's docs beside Aliki's files.
+      def self.assets: () -> Array[String]
+
+      # The path of the theme's style sheet in a version's folder, the one
+      # style sheet of the theme's that each page links.
+      def self.linked_style_sheets: () -> Array[String]
+
+      # No partial in place of any of Aliki's: each name renders the partial of
+      # that name in the theme's folder.
+      def self.partials: (RDoc::Store _store) -> Partials
+
+      # The theme that renders +part+, whose files +store+ holds, as
+      # +options+ say, in the theme's templates, with +look+'s switcher on
+      # each page and the pages +look+'s sidebar shows in its index.
+      def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
+
+      # Writes what Aliki's theme writes from the theme's folder, the theme's
+      # style sheet and a project's, and the theme's script, then Aliki's
+      # scripts of search and highlighting, the theme's assets, RDoculous'
+      # script, and the notice of Aliki's license into the docs' folder.
+      def write_style_sheet: () -> void
+
+      # The project's name, which each page shows.
+      def project: () -> String
+
+      # The versions that each page links.
+      def versions: () -> Versions
+
+      # The list of the run's classes and modules, on the page whose path to
+      # the root of the docs is +prefix+, which marks +current+ when it is
+      # one of them.
+      def class_index: (Pathname prefix, RDoc::ClassModule? current) -> ClassIndex
+    end
+  end
+end

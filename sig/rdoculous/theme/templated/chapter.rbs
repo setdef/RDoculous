@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # A section of a class's page, with its members in groups.
       class Chapter < Data
         # The class or module whose page shows the section.

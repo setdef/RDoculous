@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # The methods of one type and visibility in a section of a class's
       # page, such as its protected instance methods.
       class MethodGroup < Data

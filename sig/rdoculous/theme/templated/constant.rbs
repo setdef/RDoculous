@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # What a class page shows of one of its constants, which belong to the
       # class, so each is written after ::.
       class Constant < Member

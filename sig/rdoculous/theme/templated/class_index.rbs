@@ -1,6 +1,6 @@
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       # The index's list of classes and modules, nested by namespace, which
       # marks the class being read and opens the namespaces that hold it.
       class ClassIndex < Data

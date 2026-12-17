@@ -2,8 +2,8 @@
 
 require_relative "test_helper"
 
-# The classes and methods of a parsed file, for the tests of what folio shows
-# of them.
+# The classes and methods of a parsed file, for the tests of what a theme
+# of its own templates shows of them.
 module Parsed
   RUBY = <<~RUBY
     module Teapot
@@ -62,7 +62,7 @@ module Parsed
   def self.attribute(name) = kettle.attributes.find { it.name == name }
 end
 
-class FolioVersionsTest < Minitest::Test
+class TemplatedVersionsTest < Minitest::Test
   Version = Data.define(:label, :folder)
 
   VERSIONS = %w[trunk v3.0 v2.1 v2.0 v1.0].map { Version.new(it, RDoculous::SiteFolder.new([it])) }
@@ -77,18 +77,18 @@ class FolioVersionsTest < Minitest::Test
 
   private def versions(current:, count: 5)
     listed = VERSIONS.first(count)
-    RDoculous::Theme::Folio::Versions.new(RDoculous::Switcher.new(versions: listed, latest: listed[1], current: listed.find { it.label == current }))
+    RDoculous::Theme::Templated::Versions.new(RDoculous::Switcher.new(versions: listed, latest: listed[1], current: listed.find { it.label == current }))
   end
 end
 
-class FolioMemberTest < Minitest::Test
+class TemplatedMemberTest < Minitest::Test
   def test_codes_an_instance_method_with_a_hash = assert_equal "#brew", member(Parsed.method("brew")).code
 
   def test_codes_a_class_method_with_two_colons = assert_equal "::each", member(Parsed.method("each")).code
 
-  def test_codes_a_constant_with_two_colons = assert_equal "::MAX", RDoculous::Theme::Folio::Constant.new(Parsed.kettle.constants.first).code
+  def test_codes_a_constant_with_two_colons = assert_equal "::MAX", RDoculous::Theme::Templated::Constant.new(Parsed.kettle.constants.first).code
 
-  def test_names_a_constant_s_entry_by_its_name = assert_equal "MAX", RDoculous::Theme::Folio::Constant.new(Parsed.kettle.constants.first).id
+  def test_names_a_constant_s_entry_by_its_name = assert_equal "MAX", RDoculous::Theme::Templated::Constant.new(Parsed.kettle.constants.first).id
 
   def test_names_a_method_s_entry_by_its_id = assert_equal "method-i-brew", member(Parsed.method("brew")).id
 
@@ -103,9 +103,9 @@ class FolioMemberTest < Minitest::Test
     member(Parsed.method("brew")).signatures
   )
 
-  def test_splits_a_line_at_its_last_arrow = assert_equal signature("fetch", "fetch(a => b)", "value"), RDoculous::Theme::Folio::Signature.of("fetch", "fetch(a => b) => value")
+  def test_splits_a_line_at_its_last_arrow = assert_equal signature("fetch", "fetch(a => b)", "value"), RDoculous::Theme::Templated::Signature.of("fetch", "fetch(a => b) => value")
 
-  def test_tells_a_call_seq_line_that_doesn_t_start_with_the_method_s_name = refute_predicate RDoculous::Theme::Folio::Signature.of("brew", "Kettle.new.brew"), :named?
+  def test_tells_a_call_seq_line_that_doesn_t_start_with_the_method_s_name = refute_predicate RDoculous::Theme::Templated::Signature.of("brew", "Kettle.new.brew"), :named?
 
   # A method that RDoc says has a call-seq, though it gives none, such as an
   # alias of a method documented in C.
@@ -119,14 +119,14 @@ class FolioMemberTest < Minitest::Test
 
   def test_names_each_attribute_s_access = assert_equal %w[attr_reader attr_writer attr_accessor], %w[capacity leaf temperature].map { attribute(it).access }
 
-  private def member(code_object) = RDoculous::Theme::Folio::Routine.new(code_object)
+  private def member(code_object) = RDoculous::Theme::Templated::Routine.new(code_object)
 
-  private def signature(name, call, result) = RDoculous::Theme::Folio::Signature.new(name:, call:, result:)
+  private def signature(name, call, result) = RDoculous::Theme::Templated::Signature.new(name:, call:, result:)
 
-  private def attribute(name) = RDoculous::Theme::Folio::Attribute.new(Parsed.attribute(name))
+  private def attribute(name) = RDoculous::Theme::Templated::Attribute.new(Parsed.attribute(name))
 end
 
-class FolioChapterTest < Minitest::Test
+class TemplatedChapterTest < Minitest::Test
   def test_makes_a_chapter_of_each_section = assert_equal [nil, "Deprecated"], chapters.map { it.section.title }
 
   def test_groups_the_members_of_a_section_by_kind_and_visibility = assert_equal(
@@ -145,14 +145,14 @@ class FolioChapterTest < Minitest::Test
 
   def test_lists_a_section_with_members_or_a_title = assert_equal [true, true], chapters.map(&:listed?)
 
-  def test_leaves_a_section_without_members_or_a_title_out_of_the_contents = refute_predicate RDoculous::Theme::Folio::Chapter.all(Parsed.store.find_class_named("Teapot::Cup")).first, :listed?
+  def test_leaves_a_section_without_members_or_a_title_out_of_the_contents = refute_predicate RDoculous::Theme::Templated::Chapter.all(Parsed.store.find_class_named("Teapot::Cup")).first, :listed?
 
-  def test_holds_each_member_of_a_group_by_its_kind = assert_equal [RDoculous::Theme::Folio::Constant, RDoculous::Theme::Folio::Attribute, RDoculous::Theme::Folio::Routine], chapters.first.groups.first(3).map { it.members.first.class }
+  def test_holds_each_member_of_a_group_by_its_kind = assert_equal [RDoculous::Theme::Templated::Constant, RDoculous::Theme::Templated::Attribute, RDoculous::Theme::Templated::Routine], chapters.first.groups.first(3).map { it.members.first.class }
 
-  private def chapters = RDoculous::Theme::Folio::Chapter.all(Parsed.kettle)
+  private def chapters = RDoculous::Theme::Templated::Chapter.all(Parsed.kettle)
 end
 
-class FolioClassIndexTest < Minitest::Test
+class TemplatedClassIndexTest < Minitest::Test
   def test_lists_the_namespaces_with_their_classes_by_their_last_names = assert_equal(
     '<ul><li><details open><summary><a href="../Teapot.html"><code>Teapot</code></a></summary><ul><li><a href="../Teapot/Cup.html"><code>::Cup</code></a></li><li><a href="../Teapot/Kettle.html" aria-current="page"><code>::Kettle</code></a></li></ul></details></li></ul>',
     index(Parsed.kettle).html.delete("\n")
@@ -182,10 +182,10 @@ class FolioClassIndexTest < Minitest::Test
 
   private def store = @store ||= Parsed.store
 
-  private def index(current, grouped: { nil => [teapot], "Teapot" => [store.find_class_named("Teapot::Cup"), store.find_class_named("Teapot::Kettle")] }) = RDoculous::Theme::Folio::ClassIndex.new(grouped:, prefix: "..", current: current&.full_name.to_s)
+  private def index(current, grouped: { nil => [teapot], "Teapot" => [store.find_class_named("Teapot::Cup"), store.find_class_named("Teapot::Kettle")] }) = RDoculous::Theme::Templated::ClassIndex.new(grouped:, prefix: "..", current: current&.full_name.to_s)
 end
 
-class FolioDescriptionTest < Minitest::Test
+class TemplatedDescriptionTest < Minitest::Test
   def test_leaves_out_a_leading_heading_that_repeats_the_full_name = refute_includes description("# = Teapot::Kettle\n#\n# Heats water.\n"), "<h1"
 
   def test_leaves_out_a_leading_heading_that_repeats_the_last_name = refute_includes description("# = Kettle\n#\n# Heats water.\n"), "<h1"
@@ -202,6 +202,6 @@ class FolioDescriptionTest < Minitest::Test
     options = RDoc::Options.new
     store = RDoc::Store.new(options)
     RDoc::Parser::Ruby.new(store.add_file("lib/teapot.rb"), "module Teapot\n#{comment}class Kettle\nend\nend\n", options, RDoc::Stats.new(store, 0)).scan
-    RDoculous::Theme::Folio::Description.new(store.find_class_named("Teapot::Kettle")).html
+    RDoculous::Theme::Templated::Description.new(store.find_class_named("Teapot::Kettle")).html
   end
 end

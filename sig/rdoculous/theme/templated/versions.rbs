@@ -1,0 +1,22 @@
+module RDoculous
+  class Theme
+    class Templated
+      # The versions that a page links: a few beside one another, and every
+      # version in a list that opens under them when there are more.
+      class Versions
+        @links: Array[Switcher::Link]
+
+        # The versions that +switcher+ lists, as links.
+        def initialize: (Switcher switcher) -> void
+
+        # The links that a page shows beside one another, in the switcher's
+        # order: to the first version, such as trunk, to the latest, and to
+        # the version being read.
+        def shown: () -> Array[Switcher::Link]
+
+        # Whether some version has no link among those shown.
+        def more?: () -> bool
+      end
+    end
+  end
+end

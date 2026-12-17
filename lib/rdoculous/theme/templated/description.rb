@@ -2,7 +2,7 @@
 
 module RDoculous
   class Theme
-    class Folio
+    class Templated
       class Description < Data.define(:klass)
         def html = untitled(document).accept(klass.formatter)
 
