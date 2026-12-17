@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - With `versions trunk`, the site has trunk's docs alone, in `trunk/` and again in `latest/`, and the front page lists trunk; with `root trunk`, trunk's docs are at the site's root. RDoculous stops a build with `versions trunk` and `root latest`, with a message that gives the line of `root`, since the site has no release to put at its root.
 - With `versions latest`, the site has the latest release's docs alone, in `latest/`, and the front page lists that release; with `root latest`, its docs are at the site's root. Before your first release, the site has trunk's docs, where `root` puts them and again in `latest/`. RDoculous stops a build with `versions latest` and `root trunk`, with a message that gives the line of `root`, since the site leaves trunk out once you tag a release.
 
+### Fixed
+
+- A build that reads RDoculous's record of the sites it built while another build writes it, or after a build stopped while writing it, reads the whole record, where before it could stop with a Ruby backtrace. A record that is cut short stops the build with a message that gives the record's path and says to delete it.
+
 ## [0.8.0] - 2026-12-16
 
 ### Added

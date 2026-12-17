@@ -10,14 +10,17 @@ module RDoculous
     # +map+ as the file holds it.
     def self.encoded: (Hash[String, String] map) -> String
 
-    # The map that .encoded wrote as +bytes+.
+    # The map that .encoded wrote as +bytes+, or the entries that +bytes+
+    # holds whole when .encoded wrote only part of them.
     def self.decoded: (String bytes) -> Hash[String, String]
 
     # The file at +path+, which may not exist yet.
     def initialize: (String path) -> void
 
     # The map in the file, or an empty one when the file doesn't exist.
-    # Raises Error, with the file's path, when it can't read the file.
+    # Raises Error, with the file's path, when it can't read the file, and
+    # when the file isn't the whole of a map that #write wrote, such as when
+    # it's cut short.
     def read: () -> Hash[String, String]
 
     # Replaces the map in the file with +map+, and makes the folders that
@@ -28,6 +31,10 @@ module RDoculous
     def write: (Hash[String, String] map) -> void
 
     private
+
+    # The map that +bytes+ holds. Raises Error, with the file's path and what
+    # to do, unless .encoded wrote all of +bytes+.
+    def whole: (String bytes) -> Hash[String, String]
 
     # Puts a file of +bytes+ at the file's path, in place of the file there.
     def replace_with: (String bytes) -> void
