@@ -2,9 +2,7 @@
 
 module RDoculous
   class Index
-    ALIKI_STYLE_SHEET = "css/rdoc.css"
-
-    def self.of(look, template) = new(name: look.name, switcher: look.switcher, style_sheets: look.style_sheets, template:)
+    def self.of(look, template) = new(name: look.name, switcher: look.switcher, style_sheets: look.style.linked, template:)
 
     def initialize(name:, switcher:, style_sheets:, template:)
       @name = name
@@ -19,9 +17,7 @@ module RDoculous
 
     private def versions = @switcher.versions.map { Entry.of(it, latest: @switcher.latest) }
 
-    private def style_sheets = names.map { latest_folder.join(it) }
-
-    private def names = [ALIKI_STYLE_SHEET, *[Theme::STYLESHEET, *@style_sheets].map { File.basename(it) }]
+    private def style_sheets = @style_sheets.map { latest_folder.join(it) }
 
     private def latest_folder = @switcher.latest.folder
   end

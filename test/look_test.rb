@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+require_relative "support/parts"
+
+class LookTest < Minitest::Test
+  # A theme whose pages link one style sheet of its own, and none of Aliki's.
+  Restyled = Class.new(RDoculous::Theme) do
+    def self.style_sheet = "/themes/restyled.css"
+    def self.linked_style_sheets = %w[restyled.css]
+  end
+
+  def test_renders_with_rdoculous_s_theme_and_no_other_style_sheet_by_default = assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: []), look.style
+
+  def test_makes_the_factory_of_the_theme_its_style_names = assert_equal Restyled, look(theme: Restyled).factory(Parts.docs).theme
+
+  def test_has_rdoc_copy_the_theme_s_style_sheet_then_the_project_s = assert_equal(
+    ["--template-stylesheets", "/themes/restyled.css", "--template-stylesheets", "/sheets/custom.css"],
+    look(theme: Restyled, sheets: ["/sheets/custom.css"]).arguments(Parts.docs).drop(2)
+  )
+
+  def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[css/rdoc.css rdoculous.css custom.css], style(RDoculous::Theme).linked
+
+  def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).linked
+
+  private def style(theme, sheets = ["/sheets/custom.css"]) = RDoculous::Theme::Style.new(theme:, sheets:)
+
+  private def look(**style)
+    version = Parts::Version.new
+    switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
+    style.empty? ? RDoculous::Theme::Look.new(name: "Shop", switcher:) : RDoculous::Theme::Look.new(name: "Shop", switcher:, style: style(style.fetch(:theme), style.fetch(:sheets, [])))
+  end
+end

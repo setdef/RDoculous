@@ -139,7 +139,7 @@ class SettingsFileTest < Minitest::Test
   def test_s_project_renders_the_committed_template_of_its_version_index = in_repository(%(version-index "docs/index.html.erb"\n), files: { "docs/index.html.erb" => "<%= name %> docs\n" }) do |project|
     File.write(File.join(project.root, "docs/index.html.erb"), "Uncommitted\n")
 
-    assert_equal "Shop docs\n", project.version_index.render(name: "Shop", versions: [], style_sheets: [])
+    assert_equal "Shop docs\n", project.version_index.render(name: "Shop", versions: [])
   end
 
   def test_s_project_renders_rdoculous_s_template_without_a_version_index = in_repository(nil) { assert_equal RDoculous::IndexTemplate::DEFAULT, it.version_index }
@@ -181,7 +181,7 @@ class SettingsFileTest < Minitest::Test
     repository&.delete
   end
 
-  private def look(project) = RDoculous::Theme::Look.new(name: project.name, switcher: RDoculous::Switcher.of(project), style_sheets: [])
+  private def look(project) = RDoculous::Theme::Look.new(name: project.name, switcher: RDoculous::Switcher.of(project))
 
   private def settings(text = nil)
     write(@root, text) if text

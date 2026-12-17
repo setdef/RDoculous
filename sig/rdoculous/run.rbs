@@ -1,6 +1,6 @@
 module RDoculous
-  # A run of the RDoc that RDoculous carries, with RDoculous' theme, over one
-  # part of a version.
+  # A run of the RDoc that RDoculous carries, with the theme its look names,
+  # over one part of a version.
   class Run < Data
     # How each page of the run looks.
     attr_reader look: Theme::Look

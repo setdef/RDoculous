@@ -17,6 +17,12 @@ class RunTest < Minitest::Test
     def folders(*) = raise(@fault)
   end
 
+  # A theme that differs from RDoculous's only in its style sheet, which RDoc
+  # copies into the docs of a run that renders with it.
+  Restyled = Class.new(RDoculous::Theme) do
+    def self.style_sheet = File.expand_path("../LICENSES/MIT-0.txt", __dir__)
+  end
+
   def setup = @root = Dir.mktmpdir("rdoculous-run-test-")
 
   def teardown = FileUtils.rm_rf(@root)
@@ -33,10 +39,16 @@ class RunTest < Minitest::Test
     assert_match(/another/, error.message)
   end
 
+  def test_renders_with_the_theme_the_look_names
+    RDoculous::Run.new(look: look.with(style: RDoculous::Theme::Style.new(theme: Restyled, sheets: []))).render(RDoculous::Docs.new(version: Parts::Version.new, files: { "README.md" => "# Shop\n" }, sections: RDoculous::Sections::DEFAULT), Pathname(@root))
+
+    assert_path_exists File.join(@root, File.basename(Restyled.style_sheet))
+  end
+
   private def render(fault) = RDoculous::Run.new(look:).render(RDoculous::Docs.new(version: Parts::Version.new, files: { "README.md" => "# Shop\n" }, sections: Failing.new(fault)), Pathname(@root))
 
   private def look
     version = Parts::Version.new
-    RDoculous::Theme::Look.new(name: "Shop", switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version), style_sheets: [])
+    RDoculous::Theme::Look.new(name: "Shop", switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version))
   end
 end

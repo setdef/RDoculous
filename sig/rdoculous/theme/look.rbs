@@ -1,12 +1,12 @@
 module RDoculous
   class Theme
     # How each page of a version's docs looks: the project's name in its
-    # title, the version switcher, the project's style sheets, and which
-    # pages the sidebars list.
+    # title, the version switcher, the theme and the project's style sheets,
+    # and which pages the sidebars list.
     class Look < Data
       # How the pages of every version of +project+ look: with the project's
-      # name, its switcher, its sidebar settings, and its style sheets as
-      # written into the folder +sheets+.
+      # name, its switcher, its sidebar settings, and RDoculous' theme with
+      # the project's style sheets as written into the folder +sheets+.
       def self.of: (Project project, String sheets) -> Look
 
       # The project's name.
@@ -15,8 +15,9 @@ module RDoculous
       # The switcher that each page shows.
       attr_reader switcher: Switcher
 
-      # The CSS files that each page links after RDoculous' style sheet.
-      attr_reader style_sheets: Array[String]
+      # The theme that renders each page, and the project's style sheets that
+      # each page links after the theme's.
+      attr_reader style: Style
 
       # Which pages the sidebars list.
       attr_reader sidebar: Sidebar
@@ -26,14 +27,16 @@ module RDoculous
       attr_reader folder: SiteFolder
 
       # The look of pages in +folder+ of the site, or at its root, titled
-      # with +name+, showing +switcher+, linking +style_sheets+, and listing
-      # the pages +sidebar+ shows, or every page.
-      def self.new: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar, ?folder: SiteFolder) -> instance
+      # with +name+, showing +switcher+, styled as +style+ says, or by
+      # RDoculous' theme alone, and listing the pages +sidebar+ shows, or
+      # every page.
+      def self.new: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?folder: SiteFolder) -> instance
 
       # The look of pages in +folder+ of the site, or at its root, titled
-      # with +name+, showing +switcher+, linking +style_sheets+, and listing
-      # the pages +sidebar+ shows, or every page.
-      def initialize: (name: String, switcher: Switcher, style_sheets: Array[String], ?sidebar: Sidebar, ?folder: SiteFolder) -> void
+      # with +name+, showing +switcher+, styled as +style+ says, or by
+      # RDoculous' theme alone, and listing the pages +sidebar+ shows, or
+      # every page.
+      def initialize: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?folder: SiteFolder) -> void
 
       # The versions that the look's switcher lists.
       def versions: () -> Array[_Version]
@@ -42,9 +45,11 @@ module RDoculous
       # current version, in +folder+ of the site, or in the version's folder.
       def showing: (_Version version, ?SiteFolder folder) -> Look
 
-      # RDoc's arguments for the title of +part+'s pages, and for the style
-      # sheets that each page links after Aliki's: RDoculous', then the
-      # look's, in that order, since RDoc links them in the order given.
+      # What RDoc takes as the generator of a run over +part+: it makes a
+      # theme of the style's class, which renders the part with this look.
+      def factory: (_Part part) -> Factory
+
+      # RDoc's arguments for the title of +part+'s pages, then the style's.
       def arguments: (_Part part) -> Array[String]
     end
   end

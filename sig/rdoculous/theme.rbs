@@ -57,6 +57,18 @@ module RDoculous
     # from Aliki into each version's docs.
     ALIKI_LICENSE: String
 
+    # The path of Aliki's style sheet in each version's folder.
+    ALIKI_STYLE_SHEET: String
+
+    # The style sheet that RDoc copies into each version's docs for a theme
+    # of this class, and that each page links after the theme's others.
+    def self.style_sheet: () -> String
+
+    # The paths in a version's folder of the style sheets that each page of a
+    # theme of this class links before a project's, in order: Aliki's, then
+    # RDoculous'.
+    def self.linked_style_sheets: () -> Array[String]
+
     @look: Look
     @part: _Part
     @partials: Partials

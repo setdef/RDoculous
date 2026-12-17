@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class Theme
+    class Style < Data.define(:theme, :sheets)
+      def arguments = [theme.style_sheet, *sheets].flat_map { ["--template-stylesheets", it] }
+
+      def linked = [*theme.linked_style_sheets, *sheets.map { File.basename(it) }]
+
+      DEFAULT = new(theme: Theme, sheets: [])
+    end
+  end
+end

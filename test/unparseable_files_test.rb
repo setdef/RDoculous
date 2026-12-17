@@ -84,6 +84,6 @@ class UnparseableFilesTest < Minitest::Test
   private def build(files)
     version = Version.new(files)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version:, err: @err).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:), version:, err: @err).write(@site)
   end
 end

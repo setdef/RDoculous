@@ -15,6 +15,12 @@ module RDoculous
 
     ALIKI_LICENSE = "#{FOLDER}/aliki-license.txt"
 
+    ALIKI_STYLE_SHEET = "css/rdoc.css"
+
+    def self.style_sheet = STYLESHEET
+
+    def self.linked_style_sheets = [ALIKI_STYLE_SHEET, File.basename(STYLESHEET)]
+
     def initialize(store, options, look, part)
       super(store, options)
       @look = look

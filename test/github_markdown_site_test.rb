@@ -26,7 +26,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-github-markdown-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style_sheets: []), version: VERSION).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
