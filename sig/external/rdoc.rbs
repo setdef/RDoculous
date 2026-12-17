@@ -377,6 +377,10 @@ module RDoc
       def accept: (untyped visitor) -> untyped
     end
 
+    # A paragraph of a document.
+    class Paragraph
+    end
+
     # A heading of a document.
     class Heading
       # A heading of +level+, from 1, whose text is +text+, in RDoc's markup.

@@ -277,6 +277,8 @@ class TemplatedSummaryTest < Minitest::Test
 
   def test_keeps_a_period_inside_a_word = assert_equal "Reads v1.2 notes.", summary("# Reads v1.2 notes. Then stops.\n")
 
+  def test_passes_over_a_list_before_the_first_paragraph = assert_equal "Brews a cup.", summary("# * green\n# * black\n#\n# Brews a cup.\n")
+
   def test_gives_an_empty_string_for_a_method_without_a_description = assert_equal "", summary("")
 
   private def summary(comment)
