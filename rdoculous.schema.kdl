@@ -138,7 +138,7 @@ document {
             min 1
             max 1
             type string
-            enum aliki folio
+            enum aliki folio kumiko
         }
     }
     node version-index {

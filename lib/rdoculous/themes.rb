@@ -2,6 +2,6 @@
 
 module RDoculous
   module Themes
-    NAMED = { "aliki" => Theme, "folio" => Theme::Folio }.freeze
+    NAMED = { "aliki" => Theme, "folio" => Theme::Folio, "kumiko" => Theme::Kumiko }.freeze
   end
 end
