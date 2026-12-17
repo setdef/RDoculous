@@ -48,6 +48,8 @@ class SettingsFileTest < Minitest::Test
     %w[major minor patch].map { settings(%(versions #{it}\n)).selection.series.level }
   )
 
+  def test_reads_versions_latest_and_trunk_as_releases_without_series = assert_equal RDoculous::NoSeries::NONE, settings(%(versions latest-and-trunk\n)).selection.series
+
   def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))

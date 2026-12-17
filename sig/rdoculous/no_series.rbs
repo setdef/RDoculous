@@ -1,0 +1,11 @@
+module RDoculous
+  # No series: no release has a folder for the releases it shares a version
+  # with, so a site has the latest release alone, in the latest folder.
+  class NoSeries
+    # The one value of the class.
+    NONE: NoSeries
+
+    # None, whatever +tags+ are.
+    def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+  end
+end

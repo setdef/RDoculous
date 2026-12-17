@@ -137,6 +137,31 @@ class SiteTest < Minitest::Test
     repository&.delete
   end
 
+  def test_has_trunk_and_the_latest_release_in_latest_with_versions_latest_and_trunk = in_folder do |public|
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest-and-trunk\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
+    repository.write("README.md" => "# Cart\n\nRelease 1.1.0.\n").commit(tag: "v1.1.0")
+    repository.write("README.md" => "# Cart\n\nRelease 1.2.0.rc1.\n").commit(tag: "v1.2.0.rc1")
+    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+
+    assert_equal %w[index.html latest libraries trunk], Dir.children(public).sort
+    assert_includes File.read(File.join(public, "latest", "index.html")), "Release 1.1.0."
+    assert_includes File.read(File.join(public, "trunk", "index.html")), '<a href="../latest/index.html" aria-current="false">v1.1.0 (latest)</a>'
+    assert_equal [%w[trunk/index.html trunk], ["latest/index.html", "v1.1.0 (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
+  ensure
+    repository&.delete
+  end
+
+  def test_puts_the_latest_release_at_the_root_with_versions_latest_and_trunk_and_root_latest = in_folder do |public|
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest-and-trunk\nroot latest\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
+    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+
+    assert_includes File.read(File.join(public, "index.html")), "Release 1.0.0."
+    assert_includes File.read(File.join(public, "trunk", "index.html")), '<a href="../index.html" aria-current="false">v1.0.0 (latest)</a>'
+    assert_empty Dir.children(public) & %w[latest v1.0]
+  ensure
+    repository&.delete
+  end
+
   def test_makes_a_page_of_each_example_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
     assert_includes read("#{folder}/examples/README_md.html"), "<h1 id=\"user-content-examples\">"
     assert_includes read("#{folder}/examples/cart/app_rb.html"), "<p>Prints the cart.</p>"

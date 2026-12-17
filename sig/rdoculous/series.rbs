@@ -16,6 +16,14 @@ module RDoculous
     def of: (Gem::Version version) -> _SeriesVersion
   end
 
+  # Which releases share a folder of the site, such as a Series.
+  interface _Series
+    # The first of +tags+ that has a folder for the releases it shares a
+    # version with, with that folder. With tags highest first, that is the
+    # tag of the highest release of those that share each folder.
+    def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+  end
+
   # Releases that share a version of one kind, such as every release of the
   # minor version 1.2, and so share a folder of the site, which has the docs
   # of the highest of them.

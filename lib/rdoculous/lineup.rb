@@ -6,6 +6,7 @@ module RDoculous
       "major" => TrunkAndReleases.new(Series.new(MajorVersion)),
       "minor" => TrunkAndReleases.new(Series.new(MinorVersion)),
       "patch" => TrunkAndReleases.new(Series.new(PatchVersion)),
+      "latest-and-trunk" => TrunkAndReleases.new(NoSeries::NONE),
     }.freeze
   end
 end

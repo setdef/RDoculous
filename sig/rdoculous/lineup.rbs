@@ -10,7 +10,8 @@ module RDoculous
   module Lineup
     # The Lineup of each value of the versions setting, by the value: a
     # TrunkAndReleases with a Series of MajorVersion for major, of
-    # MinorVersion for minor, and of PatchVersion for patch.
+    # MinorVersion for minor, of PatchVersion for patch, and with NoSeries
+    # for latest-and-trunk.
     NAMED: Hash[String, _Lineup]
   end
 end

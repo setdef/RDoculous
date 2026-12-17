@@ -47,6 +47,10 @@ class ReleasesTest < Minitest::Test
 
   def test_has_each_release_in_its_own_folder_and_a_prerelease_in_its_release_s = assert_equal({ "v1.0.1.rc1" => "v1.0.1", "v1.0.0" => "v1.0.0" }, folders(%w[v1.0.0.rc1 v1.0.0 v1.0.1.rc1], level: RDoculous::PatchVersion))
 
+  def test_has_only_the_latest_release_in_the_latest_folder_without_series = assert_equal({ "v1.1.0" => "latest" }, folders(%w[v1.0.0 v1.1.0 v1.2.0.rc1], series: RDoculous::NoSeries::NONE))
+
+  def test_has_no_release_without_series_or_a_release_that_isn_t_a_prerelease = assert_empty folders(%w[v1.0.0.rc1], series: RDoculous::NoSeries::NONE)
+
   def test_makes_each_release_once
     releases = releases(%w[v1.0.0])
 
@@ -61,7 +65,7 @@ class ReleasesTest < Minitest::Test
 
   private def names(tags, oldest: RDoculous::NoOldestVersion::NONE) = releases(tags, oldest:).to_a.map(&:name)
 
-  private def folders(tags, oldest: RDoculous::NoOldestVersion::NONE, level: RDoculous::MinorVersion) = releases(tags, oldest:, series: RDoculous::Series.new(level)).to_a.to_h { [it.name, it.folder] }
+  private def folders(tags, oldest: RDoculous::NoOldestVersion::NONE, level: RDoculous::MinorVersion, series: RDoculous::Series.new(level)) = releases(tags, oldest:, series:).to_a.to_h { [it.name, it.folder] }
 
   private def oldest(text) = RDoculous::OldestVersion.of(text)
 

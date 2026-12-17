@@ -1,18 +1,19 @@
 module RDoculous
   module Lineup
     # A site with docs for trunk and for the highest release of each series,
-    # such as each minor version.
+    # such as each minor version, and for the latest release, which has the
+    # latest folder when it lacks a folder of its series, as with NoSeries.
     class TrunkAndReleases < Data
       # Which releases share each folder of the site.
-      attr_reader series: Series
+      attr_reader series: _Series
 
       # The lineup of trunk and of the highest release of each of +series+.
-      def self.new: (series: Series) -> instance
-                  | (Series series) -> instance
+      def self.new: (series: _Series) -> instance
+                  | (_Series series) -> instance
 
       # The lineup of trunk and of the highest release of each of +series+.
-      def initialize: (series: Series) -> void
-                    | (Series series) -> void
+      def initialize: (series: _Series) -> void
+                    | (_Series series) -> void
 
       # The highest release of each series among the releases that +oldest+
       # admits.
