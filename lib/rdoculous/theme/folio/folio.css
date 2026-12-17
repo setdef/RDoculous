@@ -127,8 +127,11 @@ body.folio {
 
 .folio a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 
-/* A link in running text takes the link color and a full underline, so it reads as a link without the tint. */
-.folio :is(.folio-column, .folio-colophon) :is(p, li, dd, td, th, blockquote, .folio-meta) a:not(.anchor, .footnote-backref) {
+/*
+ * A link in running text takes the link color and a full underline, so it reads as a link without the tint.
+ * A class page's right margin sits inside the column, and its lists are navigation, as on every other page.
+ */
+.folio :is(.folio-column, .folio-colophon) :is(p, li, dd, td, th, blockquote, .folio-meta) a:not(.anchor, .footnote-backref, .folio-side *) {
   color: var(--folio-link);
   text-decoration-color: currentColor;
   text-decoration-thickness: 1.5px;
@@ -962,7 +965,7 @@ body.folio {
 
 .folio-access { margin-left: 0.4em; font-size: 14px; }
 
-.folio-types { margin: 8px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: var(--folio-ink-2) !important; font-size: 14px !important; }
+.folio-types { margin: 8px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: var(--folio-ink-2) !important; font-size: 14px !important; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .folio-text { margin-top: 8px; }
 
