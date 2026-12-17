@@ -1,0 +1,28 @@
+module RDoculous
+  # Which releases of a project a site has docs for: those no older than the
+  # oldest version, one for each series that shares a folder.
+  class Selection < Data
+    # How releases share folders.
+    attr_reader series: Series
+
+    # The oldest version a site has docs for.
+    attr_reader oldest: _Oldest
+
+    # The selection of one release of each of +series+ among the releases
+    # that +oldest+ admits.
+    def self.new: (series: Series, oldest: _Oldest) -> instance
+                | (Series series, _Oldest oldest) -> instance
+
+    # The selection of one release of each of +series+ among the releases
+    # that +oldest+ admits.
+    def initialize: (series: Series, oldest: _Oldest) -> void
+                  | (Series series, _Oldest oldest) -> void
+
+    # The tags among +tags+ that the oldest version admits, in their order.
+    def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
+
+    # The first of +tags+ in each series, with the series' folder
+    # (Series#folders).
+    def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+  end
+end

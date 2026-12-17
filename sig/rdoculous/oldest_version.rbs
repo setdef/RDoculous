@@ -1,0 +1,37 @@
+module RDoculous
+  # What a site's releases must answer, to say which of them the site has
+  # docs for by their versions: the oldest-version setting.
+  interface _Oldest
+    # Whether the site has docs for the release that +tag+ names.
+    def admits?: (Release::Tag tag) -> bool
+  end
+
+  # The oldest version that a site builds docs for, as the oldest-version
+  # setting gives it. A release whose version RubyGems orders below it is
+  # left out of the site.
+  class OldestVersion < Data
+    # The version, as RubyGems reads it.
+    attr_reader version: Gem::Version
+
+    # The oldest version +text+ names, a version as RubyGems reads it, such
+    # as 1.0.0. Raises ArgumentError when RubyGems can't read +text+.
+    def self.of: (String text) -> OldestVersion
+
+    # Whether RubyGems reads +text+ as a version, other than an empty text or
+    # one of spaces, which it reads as 0.
+    def self.readable?: (String text) -> bool
+
+    # The oldest version +version+.
+    def self.new: (version: Gem::Version) -> instance
+                | (Gem::Version version) -> instance
+
+    # The oldest version +version+.
+    def initialize: (version: Gem::Version) -> void
+                  | (Gem::Version version) -> void
+
+    # Whether +tag+'s version is the oldest version or one RubyGems orders
+    # above it. A prerelease of the oldest version, such as 1.0.0.rc1 for
+    # 1.0.0, is below it.
+    def admits?: (Release::Tag tag) -> bool
+  end
+end

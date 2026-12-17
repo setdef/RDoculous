@@ -1,0 +1,11 @@
+module RDoculous
+  # The oldest version of a site without the oldest-version setting: none,
+  # so every release has docs.
+  class NoOldestVersion
+    # The one value of the class.
+    NONE: NoOldestVersion
+
+    # Always true.
+    def admits?: (Release::Tag _tag) -> true
+  end
+end

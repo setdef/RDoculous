@@ -35,6 +35,6 @@ module RDoculous
 
     private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections, documented: @checkout.documented)
 
-    private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources:, root: @settings.root)
+    private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources:, settings: @settings)
   end
 end

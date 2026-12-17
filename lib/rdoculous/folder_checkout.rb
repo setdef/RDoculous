@@ -14,7 +14,7 @@ module RDoculous
 
     def announce(err) = err.puts("rdoculous: reading the files in #{root}, since #{@reason}")
 
-    def releases(_sources, _latest_folder, _series) = NoReleases::NONE
+    def releases(_sources, _latest_folder, _selection) = NoReleases::NONE
 
     def documented = @documented ||= head.among(@chosen.to_a).to_set
   end

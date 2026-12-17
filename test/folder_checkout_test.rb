@@ -67,7 +67,7 @@ class FolderCheckoutTest < Minitest::Test
 
   def test_is_at_the_real_path_of_its_folder = assert_equal @root, RDoculous::FolderCheckout.new(root: "#{@root}/.", output: nil, reason: "").root
 
-  def test_has_no_releases = checkout.releases(RDoculous::Sources::DEFAULT, RDoculous::LatestFolder::FOLDER, RDoculous::Series.new(RDoculous::MinorVersion)).then { assert_equal [[], nil], [it.to_a, it.latest] }
+  def test_has_no_releases = checkout.releases(RDoculous::Sources::DEFAULT, RDoculous::LatestFolder::FOLDER, RDoculous::Selection.new(series: RDoculous::Series.new(RDoculous::MinorVersion), oldest: RDoculous::NoOldestVersion::NONE)).then { assert_equal [[], nil], [it.to_a, it.latest] }
 
   def test_says_where_it_reads_the_files_and_why
     err = StringIO.new

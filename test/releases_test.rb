@@ -27,6 +27,20 @@ class ReleasesTest < Minitest::Test
 
   def test_has_no_latest_without_a_release_that_isn_t_a_prerelease = assert_nil releases(%w[v1.0.0.rc1]).latest
 
+  def test_leaves_out_the_releases_below_the_oldest_version = assert_equal %w[v1.2.0 v1.1.0], names(%w[v0.9.0 v1.0.0 v1.1.0 v1.2.0], oldest: oldest("1.1.0"))
+
+  def test_leaves_out_the_prereleases_of_the_oldest_version = assert_equal %w[v1.0.0], names(%w[v0.9.0 v1.0.0.rc1 v1.0.0-beta.1 v1.0.0], oldest: oldest("1.0.0"))
+
+  def test_has_a_release_of_a_version_equal_to_the_oldest_version = assert_equal %w[v1.0], names(%w[v1.0], oldest: oldest("1.0.0"))
+
+  def test_has_a_prerelease_above_the_oldest_version = assert_equal %w[v1.1.0.rc1], names(%w[v1.0.0 v1.1.0.rc1], oldest: oldest("1.0.1"))
+
+  def test_puts_the_highest_release_above_the_oldest_version_in_the_latest_folder_beside_a_higher_prerelease = assert_equal({ "v1.5.1.rc1" => "v1.5", "v1.5.0" => "latest", "v1.4.2" => "v1.4" }, folders(%w[v1.3.0 v1.4.2 v1.5.0 v1.5.1.rc1], oldest: oldest("1.4.0")))
+
+  def test_has_no_latest_when_every_release_that_isn_t_a_prerelease_is_below_the_oldest_version = assert_nil releases(%w[v0.9.0 v1.0.0.rc1], oldest: oldest("1.0.0")).latest
+
+  def test_has_no_release_when_the_oldest_version_is_above_every_one = assert_empty names(%w[v0.9.0 v1.0.0], oldest: oldest("2.0.0"))
+
   def test_makes_each_release_once
     releases = releases(%w[v1.0.0])
 
@@ -39,9 +53,11 @@ class ReleasesTest < Minitest::Test
     def prerelease? = RDoculous::Release::Tag.new(name).prerelease?
   end
 
-  private def names(tags) = releases(tags).to_a.map(&:name)
+  private def names(tags, oldest: RDoculous::NoOldestVersion::NONE) = releases(tags, oldest:).to_a.map(&:name)
 
-  private def folders(tags) = releases(tags).to_a.to_h { [it.name, it.folder] }
+  private def folders(tags, oldest: RDoculous::NoOldestVersion::NONE) = releases(tags, oldest:).to_a.to_h { [it.name, it.folder] }
 
-  private def releases(tags) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }, latest_folder: RDoculous::LatestFolder::FOLDER, series: RDoculous::Series.new(RDoculous::MinorVersion)) { |tag, folder| Placed.new(tag.name, folder.path) }
+  private def oldest(text) = RDoculous::OldestVersion.of(text)
+
+  private def releases(tags, oldest: RDoculous::NoOldestVersion::NONE) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }, latest_folder: RDoculous::LatestFolder::FOLDER, selection: RDoculous::Selection.new(series: RDoculous::Series.new(RDoculous::MinorVersion), oldest:)) { |tag, folder| Placed.new(tag.name, folder.path) }
 end

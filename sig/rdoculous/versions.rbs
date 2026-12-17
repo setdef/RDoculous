@@ -13,9 +13,10 @@ module RDoculous
     attr_reader latest_folder: SiteFolder
 
     # The versions of +checkout+, whose docs are built from the files that
-    # +sources+ select, in the folders that +root+, the root setting, gives:
-    # trunk at the checkout's head, and the releases at their tags.
-    def self.of: (checkout: _Checkout, sources: Sources, root: _Root) -> Versions
+    # +sources+ select, in the folders that the root setting of +settings+
+    # gives: trunk at the checkout's head, and the releases at their tags,
+    # but those that the oldest-version setting leaves out.
+    def self.of: (checkout: _Checkout, sources: Sources, settings: Settings) -> Versions
 
     # The versions +trunk+ and +releases+, with the latest version's docs
     # also in +latest_folder+.
@@ -26,6 +27,11 @@ module RDoculous
     # also in +latest_folder+.
     def initialize: (trunk: Trunk, releases: _Releases[Release], latest_folder: SiteFolder) -> void
                   | (Trunk trunk, _Releases[Release] releases, SiteFolder latest_folder) -> void
+
+    # Trunk at the checkout's head, whose docs are built from the files that
+    # +sources+ select, in the folder that the root setting of +settings+
+    # gives.
+    def self.trunk: (_Checkout checkout, Sources sources, Settings settings) -> Trunk
 
     # Trunk, then each release the site has docs for, highest first.
     def to_a: () -> Array[_Version]

@@ -19,18 +19,19 @@ module RDoculous
   class Releases[R < _Prerelease]
     @tags: Array[Release::Tag]
     @latest_folder: SiteFolder
-    @series: Series
+    @selection: Selection
     @release: ^(Release::Tag, SiteFolder) -> R
     @to_a: Array[R]?
 
     # The releases among those that +tags+ name that the site has docs for,
-    # one for each of +series+, where the latest folder of the site is
+    # as +selection+ chooses them, where the latest folder of the site is
     # +latest_folder+, each made by the block from its tag and the folder of
     # its docs.
-    def initialize: (Array[Release::Tag] tags, latest_folder: SiteFolder, series: Series) { (Release::Tag tag, SiteFolder folder) -> R } -> void
+    def initialize: (Array[Release::Tag] tags, latest_folder: SiteFolder, selection: Selection) { (Release::Tag tag, SiteFolder folder) -> R } -> void
 
-    # Each release the site has docs for, highest first, made once: the
-    # release of the highest version of each series, prerelease or not, in
+    # Each release the site has docs for, highest first, made once: of the
+    # releases that the selection's oldest version admits, the release of
+    # the highest version of each series, prerelease or not, in
     # the series' folder, and the release of the highest version that isn't
     # a prerelease, the latest release, in the latest folder when a
     # prerelease is the highest release of its series. With series of minor
@@ -38,8 +39,8 @@ module RDoculous
     # v1.5.0's in the latest folder.
     def to_a: () -> Array[R]
 
-    # The latest release, one of #to_a, or nil when every release is a
-    # prerelease.
+    # The latest release, one of #to_a, or nil when every release the site
+    # has docs for is a prerelease.
     def latest: () -> R?
 
     private
@@ -51,8 +52,8 @@ module RDoculous
     # The folder of +tag+'s docs, or nil when the site has none of them.
     def folder: (Release::Tag tag) -> SiteFolder?
 
-    # The tag of the highest release of each series, highest first, with the
-    # folder of the series.
+    # The tag of the highest admitted release of each series, highest first,
+    # with the folder of the series.
     def series_folders: () -> Hash[Release::Tag, SiteFolder]
 
     # The first of +versions+, which are highest first, that isn't a
