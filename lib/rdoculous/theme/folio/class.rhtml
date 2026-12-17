@@ -13,20 +13,17 @@
 <%= RDoculous::Theme::Templated::Description.new(klass).html %>
     </section>
     <div class="folio-side">
-      <section class="folio-lineage" aria-labelledby="folio-lineage-heading">
-        <h2 id="folio-lineage-heading">Lineage</h2>
+      <section class="folio-ancestry" aria-labelledby="folio-ancestors-heading">
+        <h2 id="folio-ancestors-heading">Ancestors</h2>
+        <ol class="folio-ancestors">
+<%- RDoculous::Theme::Templated::Ancestors.new(klass).to_a.each do |ancestor| -%>
+          <li><code><%- if (folio_page = ancestor.page) -%><a href="<%= klass.aref_to folio_page.path %>"><%= h ancestor.name %></a><%- else -%><%= h ancestor.name %><%- end -%></code><span class="folio-relation"><%= ancestor.relation %></span></li>
+<%- end -%>
+        </ol>
         <dl>
-<%- if klass.type == "class" && (folio_ancestors = klass.super_classes).any? -%>
-          <div><dt>Superclasses</dt><dd><ol>
-<%- folio_ancestors.each do |ancestor| -%>
-            <li><code><%- if ancestor.is_a?(::RDoc::NormalClass) -%><a href="<%= klass.aref_to ancestor.path %>"><%= h ancestor.full_name %></a><%- else -%><%= h ancestor.to_s %><%- end -%></code></li>
-<%- end -%>
-          </ol></dd></div>
-<%- end -%>
-<%- { "Includes" => klass.includes, "Extends" => klass.extends }.each do |folio_relation, folio_mixins| -%>
-<%- next if folio_mixins.empty? -%>
-          <div><dt><%= folio_relation %></dt><dd><ul>
-<%- folio_mixins.each do |mixin| -%>
+<%- unless klass.extends.empty? -%>
+          <div><dt>Extended by</dt><dd><ul>
+<%- klass.extends.each do |mixin| -%>
             <li><code><%- if mixin.module.is_a?(String) -%><%= h mixin.name %><%- else -%><a href="<%= klass.aref_to mixin.module.path %>"><%= h mixin.module.full_name %></a><%- end -%></code></li>
 <%- end -%>
           </ul></dd></div>

@@ -205,3 +205,53 @@ class TemplatedDescriptionTest < Minitest::Test
     RDoculous::Theme::Templated::Description.new(store.find_class_named("Teapot::Kettle")).html
   end
 end
+
+class TemplatedAncestorsTest < Minitest::Test
+  RUBY = <<~RUBY
+    module Teapot
+      # Strength.
+      module Strength
+      end
+
+      # A vessel.
+      class Vessel
+      end
+
+      # Heats water.
+      class Kettle < Vessel
+        include Comparable
+        include Strength
+        extend Enumerable
+      end
+
+      # Brews.
+      module Brewing
+        include Strength
+      end
+    end
+  RUBY
+
+  # Ruby's own order for this hierarchy, from Kettle.ancestors, is Kettle,
+  # Strength, Comparable, Vessel, Object.
+  def test_lists_a_class_s_ancestors_in_the_order_ruby_looks_methods_up = assert_equal(
+    [["Teapot::Kettle", "this class"], ["Teapot::Strength", "included"], %w[Comparable included], ["Teapot::Vessel", "superclass"], %w[Object superclass]],
+    ancestors("Teapot::Kettle").map { [it.name, it.relation] }
+  )
+
+  def test_links_the_ancestors_the_docs_have_pages_of_but_the_class_itself = assert_equal [false, true, false, true, false], ancestors("Teapot::Kettle").map { !it.page.nil? }
+
+  def test_lists_the_modules_a_module_includes_as_included = assert_equal [["Teapot::Brewing", "this module"], ["Teapot::Strength", "included"]], ancestors("Teapot::Brewing").map { [it.name, it.relation] }
+
+  def test_links_no_ancestor_the_docs_hide = assert_nil ancestors("Teapot::Kettle") { it.find_class_named("Teapot::Vessel").document_self = false }[3].page
+
+  def test_lists_a_module_and_nothing_above_it = assert_equal [["Teapot::Strength", "this module"]], ancestors("Teapot::Strength").map { [it.name, it.relation] }
+
+  private def ancestors(name)
+    options = RDoc::Options.new
+    store = RDoc::Store.new(options)
+    RDoc::Parser::Ruby.new(store.add_file("lib/teapot.rb"), RUBY, options, RDoc::Stats.new(store, 0)).scan
+    store.complete(:public)
+    yield store if block_given?
+    RDoculous::Theme::Templated::Ancestors.new(store.find_class_or_module(name)).to_a
+  end
+end

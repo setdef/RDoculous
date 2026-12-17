@@ -18,7 +18,7 @@ class FolioTest < Minitest::Test
 
   # The ids that folio's templates give a page, beside the ids of the
   # content they show.
-  TEMPLATE_IDS = %w[content search-field search-results index folio-lineage-heading folio-contents-heading].freeze
+  TEMPLATE_IDS = %w[content search-field search-results index folio-ancestors-heading folio-contents-heading].freeze
 
   def setup
     @site = Dir.mktmpdir("rdoculous-folio-test-")

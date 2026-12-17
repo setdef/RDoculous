@@ -581,11 +581,28 @@ body.folio {
 
 .folio-codes a { font-family: var(--folio-mono); font-size: 14px; font-variant-ligatures: none; }
 
-.folio-lineage { margin-bottom: 32px; }
+.folio-ancestry { margin-bottom: 32px; }
 
-.folio-sheet .folio-lineage dl { margin: 0; }
+.folio-sheet .folio-ancestry dl { margin: 0; }
 
-.folio-lineage dl > div {
+.folio-sheet .folio-ancestors { margin: 0 0 16px; }
+
+.folio-ancestors li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--folio-unit);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+.folio-ancestors li:first-child code { font-weight: 700; }
+
+.folio-ancestors code { font-size: 14px; overflow-wrap: anywhere; }
+
+.folio-relation { flex: none; color: var(--folio-ink-2); font-size: 13px; }
+
+.folio-ancestry dl > div {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
   column-gap: var(--folio-unit);
@@ -593,11 +610,11 @@ body.folio {
   border-bottom: 1px solid var(--folio-rule);
 }
 
-.folio-sheet .folio-lineage dt { color: var(--folio-ink-2); font-weight: 400; }
+.folio-sheet .folio-ancestry dt { color: var(--folio-ink-2); font-weight: 400; }
 
-.folio-sheet .folio-lineage dd { margin: 0; overflow-wrap: anywhere; }
+.folio-sheet .folio-ancestry dd { margin: 0; overflow-wrap: anywhere; }
 
-.folio-lineage code { font-size: 14px; }
+.folio-ancestry code { font-size: 14px; }
 
 /* The reading column: prose keeps its measure, and code, tables, and diagrams take the column. */
 
@@ -1150,14 +1167,12 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
 
   .folio-column h2 { font-size: 24px; }
 
-  .folio-side { padding: 24px 0 0; border-top: 2px solid var(--folio-ink); }
+  .folio-side { padding: 24px 0 0; }
 
   .folio-side[hidden],
   .folio-side:not(:has(> :not([hidden]))) { display: none; }
 
-  .folio-side h2 { border-bottom: 0; padding-bottom: 0; }
-
-  .folio-reference .folio-side { padding-top: 24px; border-top: 2px solid var(--folio-ink); }
+  .folio-reference .folio-side { padding-top: 24px; }
 
   .folio-index { padding: 24px 0 48px; border-top: 2px solid var(--folio-ink); }
 

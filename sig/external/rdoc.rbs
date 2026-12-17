@@ -263,6 +263,18 @@ module RDoc
     # Its name, without the names of the modules it's in, such as Cart.
     def name: () -> String
 
+    # class or module.
+    def type: () -> String
+
+    # The modules it includes, the latest first, then, for a class, each
+    # superclass and the modules that superclass includes: by its object when
+    # RDoc has read it, or else by its name.
+    def ancestors: () -> Array[ClassModule | String]
+
+    # A class's superclasses, nearest first: by its object when RDoc has read
+    # it, or else by its name, which ends the list.
+    def super_classes: () -> Array[ClassModule | String]
+
     # Its comments, by the file that holds each.
     def comment_location: () -> Hash[TopLevel, Array[Comment]]
 
