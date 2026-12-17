@@ -7,7 +7,7 @@ require "rdoc/rdoc"
 
 module RDoculous
   class Theme < RDoc::Generator::Aliki
-    FOLDER = File.expand_path("theme", File.dirname(__FILE__))
+    FOLDER = File.expand_path("theme", __dir__)
 
     STYLESHEET = "#{FOLDER}/rdoculous.css"
 
@@ -21,16 +21,18 @@ module RDoculous
 
     def self.linked_style_sheets = [ALIKI_STYLE_SHEET, File.basename(STYLESHEET)]
 
+    def self.partials(store) = Partials.of(store)
+
     def initialize(store, options, look, part)
       super(store, options)
       @look = look
-      @partials = Partials.of(store)
+      @partials = self.class.partials(store)
       @part = part
     end
 
     def write_style_sheet
       super
-      FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
+      write_rdoculous_files
     end
 
     def render(file_name) = @partials.rendering(file_name).map { super(it) }.join
@@ -45,6 +47,10 @@ module RDoculous
       super
       added_pages.each { generate_page(it) }
     end
+
+    private def look = @look
+
+    private def write_rdoculous_files = FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
 
     private def added_pages = AddedPages.of(text).all
 

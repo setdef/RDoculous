@@ -1,0 +1,1257 @@
+/*
+ * The folio theme: each page is a sheet of a standards manual. One ink on
+ * one paper, rules that open and part the blocks, and one tint kept for
+ * where the reader stands: the current version, page, and section.
+ */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * The scheme follows the reader's system until they press the toggle, which
+ * folio.js records in the color-scheme meta element; these rules carry that
+ * record into the cascade, so every light-dark() color follows it.
+ */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+
+  --folio-paper: light-dark(#ffffff, #0e0f11);
+  --folio-ink: light-dark(#16171a, #e9eaec);
+  --folio-ink-2: light-dark(#474a50, #a8acb2);
+  --folio-rule: light-dark(#d6d8dc, #2c2f34);
+  --folio-rule-strong: light-dark(#7e8188, #767a82);
+  --folio-fill: light-dark(#f3f4f6, #18191c);
+  --folio-tint: light-dark(#1d4ed8, #8cadff);
+  --folio-tint-wash: light-dark(#dfe7fb, #1c2848);
+  --folio-link: light-dark(#1a3a9e, #a9c1ff);
+
+  --folio-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --folio-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --folio-unit: 8px;
+  --folio-measure: 68ch;
+  --folio-gutter: 8.5rem;
+  --folio-margin: 288px;
+  --folio-aside: 304px;
+  --folio-edge: calc(var(--folio-unit) * 5);
+
+  accent-color: var(--folio-ink);
+  scrollbar-color: var(--folio-rule-strong) var(--folio-fill);
+}
+
+* { box-sizing: border-box; }
+
+body.folio {
+  margin: 0;
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  font: 400 17px/1.6 var(--folio-sans);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* JetBrains Mono draws <=> and != as ligatures; Ruby's notation needs the characters. */
+.folio :is(code, kbd, pre, samp, .folio-code, .folio-signature) {
+  font-family: var(--folio-mono);
+  font-variant-ligatures: none;
+}
+
+::selection { background: var(--folio-tint-wash); color: var(--folio-ink); }
+
+:focus-visible {
+  outline: 3px solid var(--folio-tint);
+  outline-offset: 2px;
+}
+
+.folio a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--folio-rule-strong);
+  text-underline-offset: 0.22em;
+}
+
+.folio a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+/* A link in running text takes the link color and a full underline, so it reads as a link without the tint. */
+.folio :is(.folio-column, .folio-colophon) :is(p, li, dd, td, th, blockquote, .folio-meta) a:not(.anchor, .footnote-backref) {
+  color: var(--folio-link);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+}
+
+.folio-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.legacy-anchor { display: block; height: 0; }
+
+.folio-skip {
+  position: absolute;
+  top: var(--folio-unit);
+  left: var(--folio-unit);
+  z-index: 20;
+  padding: var(--folio-unit) calc(var(--folio-unit) * 2);
+  border: 2px solid var(--folio-ink);
+  background: var(--folio-paper);
+  transform: translateY(-200%);
+}
+
+.folio-skip:focus-visible { transform: none; }
+
+/* The running head: the project, the search, every version worth a click, and the toggle. */
+
+.folio-head {
+  display: grid;
+  grid-template-columns: var(--folio-margin) minmax(0, 1fr) auto auto;
+  grid-template-areas: "project search versions scheme";
+  align-items: end;
+  column-gap: calc(var(--folio-unit) * 4);
+  min-height: 72px;
+  padding: 0 var(--folio-edge);
+  border-bottom: 2px solid var(--folio-ink);
+}
+
+.folio-project {
+  grid-area: project;
+  padding-bottom: 14px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none !important;
+  overflow-wrap: anywhere;
+}
+
+.folio-search {
+  grid-area: search;
+  position: relative;
+  max-width: 380px;
+  margin-bottom: 12px;
+}
+
+.folio-search form {
+  display: flex;
+  align-items: center;
+  gap: var(--folio-unit);
+  padding: 0 10px;
+  border: 1px solid var(--folio-rule-strong);
+  background: var(--folio-paper);
+}
+
+.folio-search form:focus-within { outline: 3px solid var(--folio-tint); outline-offset: 2px; }
+
+.folio-search svg { flex: none; width: 16px; height: 16px; color: var(--folio-ink-2); }
+
+.folio-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: var(--folio-ink);
+  font: 400 15px/1.2 var(--folio-sans);
+}
+
+.folio-search input:focus { outline: none; }
+
+.folio-search input::placeholder { color: var(--folio-ink-2); opacity: 1; }
+
+.folio-search kbd {
+  padding: 0 6px;
+  border: 1px solid var(--folio-rule-strong);
+  color: var(--folio-ink-2);
+  font-size: 12px;
+}
+
+.folio-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  width: min(560px, calc(100vw - 2 * var(--folio-edge)));
+  max-height: min(70vh, 520px);
+  margin: 0;
+  padding: var(--folio-unit) 0;
+  overflow: hidden auto;
+  border: 2px solid var(--folio-ink);
+  background: var(--folio-paper);
+  list-style: none;
+}
+
+.folio-results li { padding: 6px calc(var(--folio-unit) * 2); }
+
+.folio-results .search-match { display: flex; align-items: baseline; justify-content: space-between; gap: var(--folio-unit); margin: 0; }
+
+.folio-results .search-match a { font-family: var(--folio-mono); font-size: 15px; font-weight: 700; }
+
+.folio-results .search-match em { font-style: normal; text-decoration: underline; text-decoration-color: var(--folio-tint); text-decoration-thickness: 2px; }
+
+.folio-results .params { font-weight: 400; color: var(--folio-ink-2); }
+
+.folio-results .search-type { flex: none; color: var(--folio-ink-2); font-size: 13px; }
+
+.folio-results .search-snippet { color: var(--folio-ink-2); font-size: 14px; }
+
+.folio-results .search-snippet p { margin: 0; }
+
+.folio-results .search-snippet pre { margin: 4px 0 0; overflow-x: auto; font-size: 13px; }
+
+.folio-results .search-selected { background: var(--folio-fill); box-shadow: inset 4px 0 0 var(--folio-tint); }
+
+.folio-versions { grid-area: versions; }
+
+.folio-versions > ul {
+  display: flex;
+  align-items: end;
+  gap: calc(var(--folio-unit) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folio-versions > ul > li > a,
+.folio-all-versions > summary {
+  display: block;
+  margin-bottom: -2px;
+  padding-bottom: 14px;
+  border-bottom: 4px solid transparent;
+  color: var(--folio-ink-2);
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.folio-versions > ul > li > a:hover,
+.folio-all-versions > summary:hover,
+.folio-all-versions[open] > summary {
+  border-bottom-color: var(--folio-rule-strong);
+  color: var(--folio-ink);
+}
+
+.folio-versions a[aria-current="true"] {
+  color: var(--folio-ink) !important;
+  font-weight: 700;
+}
+
+.folio-versions > ul > li > a[aria-current="true"] { border-bottom-color: var(--folio-tint) !important; }
+
+.folio-note { color: var(--folio-ink-2); font-weight: 400; }
+
+.folio-all-versions { position: relative; }
+
+.folio-all-versions > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.folio-all-versions > summary::-webkit-details-marker { display: none; }
+
+.folio-all-versions > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.folio-all-versions[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+
+.folio-all-versions > ul {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 10;
+  min-width: 260px;
+  max-height: min(60vh, 440px);
+  margin: 0;
+  padding: var(--folio-unit) 0;
+  overflow: auto;
+  border: 2px solid var(--folio-ink);
+  background: var(--folio-paper);
+  list-style: none;
+}
+
+.folio-all-versions a {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--folio-unit) * 2);
+  padding: 6px calc(var(--folio-unit) * 2);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.folio-all-versions a:hover { background: var(--folio-fill); text-decoration: underline; }
+
+.folio-all-versions a[aria-current="true"] { box-shadow: inset 4px 0 0 var(--folio-tint); }
+
+.folio-jump { display: none; }
+
+.folio-scheme {
+  grid-area: scheme;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border: 1px solid var(--folio-rule-strong);
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  cursor: pointer;
+}
+
+.folio-scheme:hover { border-color: var(--folio-ink); }
+
+.folio-scheme svg { width: 20px; height: 20px; }
+
+/* The toggle shows the action that flips what the reader sees, from the same rules that pick the scheme. */
+.folio-to-light { display: none; }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .folio-to-dark { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .folio-to-light { display: inline-flex; }
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .folio-to-dark { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .folio-to-light { display: inline-flex; }
+}
+
+/* The sheet: a left margin with the page's name and the index, the reading column, and a right margin. */
+
+.folio-sheet {
+  display: grid;
+  grid-template-columns: var(--folio-margin) minmax(0, 1fr) var(--folio-aside);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "mast main side"
+    "index main side";
+  padding: 0 var(--folio-edge);
+}
+
+.folio-reference .folio-sheet {
+  grid-template-areas:
+    "mast main main"
+    "index main main";
+}
+
+.folio-mast {
+  grid-area: mast;
+  padding: 48px 32px 0 0;
+  container-type: inline-size;
+}
+
+.folio-mast p { margin: 0; color: var(--folio-ink-2); font-size: 14px; overflow-wrap: anywhere; }
+
+.folio-mast h1 {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.folio-namespace {
+  display: block;
+  margin-bottom: var(--folio-unit);
+  color: var(--folio-ink-2);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* A long name shrinks to fit the margin on one line, down to a floor at which it wraps. */
+.folio-name { display: block; font-size: clamp(28px, 15cqi, 64px); }
+
+.folio-mast .folio-kind {
+  margin: 16px 0 0;
+  padding-top: var(--folio-unit);
+  border-top: 2px solid var(--folio-ink);
+  color: var(--folio-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folio-index {
+  grid-area: index;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  padding: 40px 32px 64px 0;
+  overflow: auto;
+  font-size: 15px;
+}
+
+.folio-index-group + .folio-index-group { margin-top: 24px; }
+
+.folio-index-group > summary,
+.folio-sheet .folio-side h2 {
+  padding-top: 0;
+  border-top: 0;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 var(--folio-unit);
+  padding-bottom: var(--folio-unit);
+  border-bottom: 2px solid var(--folio-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folio-index-group > summary { cursor: pointer; list-style: none; }
+
+.folio-index-group > summary::-webkit-details-marker { display: none; }
+
+.folio-index-group > summary h2 { margin: 0; font: inherit; letter-spacing: inherit; }
+
+.folio-index-group > summary::after,
+.folio-index li details > summary::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 11px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 11px no-repeat;
+}
+
+.folio-index-group[open] > summary::after,
+.folio-index li details[open] > summary::before { background: linear-gradient(currentColor, currentColor) center / 11px 2px no-repeat; }
+
+.folio-index-group:not([open]) > summary { margin-bottom: 0; }
+
+.folio-index ul { margin: 0; padding: 0; list-style: none; }
+
+.folio-index ul ul { padding-left: 16px; }
+
+.folio-index li > a,
+.folio-index li details > summary {
+  display: block;
+  padding: 5px 0 5px 12px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.folio-index li > a:hover { text-decoration: underline; }
+
+.folio-index li details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--folio-unit);
+  color: var(--folio-ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.folio-index li details > summary::-webkit-details-marker { display: none; }
+
+.folio-index li details > summary::before { width: 9px; height: 9px; background-size: 9px 1.5px, 1.5px 9px; }
+
+.folio-index li details[open] > summary::before { background-size: 9px 1.5px; }
+
+.folio-index code { font-size: 14px; }
+
+.folio-index summary a { text-decoration: none; }
+
+.folio-index a[aria-current="page"] {
+  box-shadow: inset 4px 0 0 var(--folio-tint);
+  font-weight: 700;
+}
+
+.folio-column {
+  grid-area: main;
+  min-width: 0;
+  padding: 48px 56px 96px;
+  border-inline: 1px solid var(--folio-rule);
+}
+
+.folio-side {
+  grid-area: side;
+  padding: 48px 0 64px 32px;
+  font-size: 15px;
+}
+
+.folio-sheet .folio-side :is(ol, ul) { max-width: none; margin: 0; padding: 0; list-style: none; }
+
+.folio-sheet .folio-side :is(h2, dl) { max-width: none; }
+
+.folio-sheet .folio-side li { margin: 0; }
+
+.folio-contents {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  padding-bottom: 32px;
+  overflow: auto;
+}
+
+.folio-contents > ol > li { padding: 4px 0; line-height: 1.4; }
+
+.folio-contents > ol > li.folio-subheading > a { padding-left: 16px; }
+
+.folio-contents a { text-decoration: none; }
+
+.folio-contents a:hover { text-decoration: underline; }
+
+.folio-contents a[aria-current="location"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--folio-tint);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.folio-group-name { display: block; margin-top: 12px; color: var(--folio-ink-2); font-size: 13px; }
+
+.folio-chapter-name { margin-top: 16px; padding-top: 8px !important; border-top: 1px solid var(--folio-rule); font-weight: 700; }
+
+.folio-chapter-name ~ li { padding-left: 16px !important; }
+
+.folio-codes { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+
+.folio-codes a { font-family: var(--folio-mono); font-size: 14px; font-variant-ligatures: none; }
+
+.folio-lineage { margin-bottom: 32px; }
+
+.folio-sheet .folio-lineage dl { margin: 0; }
+
+.folio-lineage dl > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  column-gap: var(--folio-unit);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+.folio-sheet .folio-lineage dt { color: var(--folio-ink-2); font-weight: 400; }
+
+.folio-sheet .folio-lineage dd { margin: 0; overflow-wrap: anywhere; }
+
+.folio-lineage code { font-size: 14px; }
+
+/* The reading column: prose keeps its measure, and code, tables, and diagrams take the column. */
+
+.folio-column :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, details, .markdown-alert) { max-width: var(--folio-measure); }
+
+.folio-column :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.folio-column h1 { margin: 0 0 24px; font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
+
+.folio-column h2 {
+  margin: 56px 0 16px;
+  padding-top: 12px;
+  border-top: 2px solid var(--folio-ink);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.folio-column h3 { margin: 40px 0 12px; font-size: 21px; font-weight: 700; }
+
+.folio-column :is(h4, h5, h6) { margin: 32px 0 8px; font-size: 17px; font-weight: 700; }
+
+.folio-column :is(h1, h2, h3, h4, h5, h6) a { text-decoration: none; }
+
+.folio-column :is(h1, h2, h3, h4, h5, h6) a:hover { text-decoration: underline; }
+
+.folio-column p { margin: 0 0 20px; }
+
+.folio-column :is(ul, ol) { margin: 0 0 20px; padding-left: 1.5em; }
+
+.folio-column li { margin: 4px 0; }
+
+.folio-column li > p { margin: 0; }
+
+.folio-column li > :is(ul, ol) { margin: 4px 0 0; }
+
+.folio-column li::marker { color: var(--folio-ink-2); font-variant-numeric: tabular-nums; }
+
+.folio-column dl { margin: 0 0 20px; }
+
+.folio-column dt { font-weight: 700; }
+
+.folio-column dd { margin: 0 0 12px; }
+
+.folio-column dd > p { margin: 0; }
+
+/* RDoc's label lists read as a dictionary: each term flush left, its text beside it. */
+.folio-column :is(.label-list, .note-list) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 24px;
+}
+
+.folio-column :is(.label-list, .note-list) dd { margin: 0; }
+
+.folio-column :not(pre) > code {
+  padding: 0.12em 0.32em;
+  background: var(--folio-fill);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.folio-column :is(h1, h2, h3, h4, h5, h6, .folio-signature) code { padding: 0; background: none; font-size: inherit; }
+
+/* A file's name as a page's title is code, set smaller than display type so it reads as a label of the file. */
+.folio-column :is(h1, h2) code { font-size: 0.72em; letter-spacing: 0; }
+
+.folio kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--folio-rule-strong);
+  border-bottom-width: 2px;
+  font-size: 0.82em;
+}
+
+.folio-column pre {
+  margin: 24px 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  border-top: 2px solid var(--folio-ink);
+  font-size: 14.5px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.folio-column pre code { padding: 0; background: none; font-size: inherit; }
+
+.folio-column img { display: block; max-width: 100%; height: auto; }
+
+.folio-column hr { margin: 40px 0; border: 0; border-top: 1px solid var(--folio-rule-strong); }
+
+.folio-column blockquote { margin: 24px 0; padding: 0 0 0 32px; font-size: 19px; font-style: italic; }
+
+.folio-column details { margin: 24px 0; padding: 12px 0; border-block: 1px solid var(--folio-rule); }
+
+.folio-column details > summary { cursor: pointer; font-weight: 700; }
+
+.folio-column details[open] > summary { margin-bottom: var(--folio-unit); }
+
+.folio-table {
+  max-width: 100%;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.folio-column table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-column :is(th, td) { padding: 8px 16px 8px 0; vertical-align: top; }
+
+.folio-column th { border-bottom: 2px solid var(--folio-ink); font-weight: 700; vertical-align: bottom; }
+
+.folio-column td { border-bottom: 1px solid var(--folio-rule); }
+
+.folio-column :is(th, td):not([align], [style]) { text-align: left; }
+
+.folio-column li:has(> input[type="checkbox"]:first-child) { margin-left: -1.5em; list-style: none; }
+
+.folio-column input[type="checkbox"] {
+  display: inline-grid;
+  place-content: center;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.5em 0 0;
+  border: 1.5px solid var(--folio-ink);
+  background: var(--folio-paper);
+  vertical-align: -0.12em;
+  appearance: none;
+}
+
+.folio-column input[type="checkbox"]:checked { background: var(--folio-ink); }
+
+.folio-column input[type="checkbox"]:checked::before {
+  content: "";
+  width: 0.62em;
+  height: 0.62em;
+  background: var(--folio-paper);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* commonmarker's empty link in each heading becomes a mark that shows on hover or focus. */
+.folio-column :is(h1, h2, h3, h4, h5, h6) > a.anchor {
+  margin-left: 0.35em;
+  color: var(--folio-ink-2);
+  font-weight: 400;
+  opacity: 0;
+}
+
+.folio-column :is(h1, h2, h3, h4, h5, h6) > a.anchor::before { content: "#"; }
+
+.folio-column :is(h1, h2, h3, h4, h5, h6):hover > a.anchor,
+.folio-column a.anchor:focus-visible { opacity: 1; }
+
+@media (hover: none) {
+  .folio-column a.anchor { opacity: 1; }
+}
+
+.folio-column .footnotes {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--folio-rule-strong);
+  font-size: 15px;
+}
+
+.folio-column .footnote-backref { text-decoration: none; }
+
+.rdoculous-diagram { margin: 24px 0; padding: 16px; overflow-x: auto; border: 1px solid var(--folio-rule); }
+
+.rdoculous-diagram svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+
+/*
+ * Alerts are graded in ink, so their weight reads before their label does:
+ * a note sits between two rules, a tip in a hairline box, an important note
+ * in a heavy box, a warning under an inverted band, and a caution is inverted
+ * whole.
+ */
+
+.folio-column .markdown-alert {
+  margin: 24px 0;
+  padding: 14px 20px;
+  border: 1px solid var(--folio-rule-strong);
+}
+
+.folio-column .markdown-alert > :last-child { margin-bottom: 0; }
+
+.folio-column .markdown-alert > * { max-width: none; }
+
+.folio-column .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: var(--folio-unit);
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* commonmarker writes GitHub's octicon into each title; the theme draws its own mark in its place. */
+.folio-column .markdown-alert-title svg { display: none; }
+
+.folio-column .markdown-alert-title::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--folio-glyph) center / contain no-repeat;
+}
+
+.folio-column .markdown-alert-note { padding-inline: 0; border-width: 1px 0; }
+
+.folio-column .markdown-alert-important { border: 2px solid var(--folio-ink); }
+
+.folio-column .markdown-alert-warning { padding: 0 0 14px; border: 2px solid var(--folio-ink); }
+
+.folio-column .markdown-alert-warning > .markdown-alert-title {
+  margin: 0 0 12px;
+  padding: var(--folio-unit) 20px;
+  background: var(--folio-ink);
+  color: var(--folio-paper);
+}
+
+.folio-column .markdown-alert-warning > :not(.markdown-alert-title) { margin-inline: 20px; }
+
+/* A caution takes the opposite scheme, so its links and code invert with it. */
+.folio-column .markdown-alert-caution {
+  color-scheme: dark;
+  padding: 16px 20px;
+  border: 2px solid var(--folio-ink);
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  accent-color: var(--folio-ink);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .folio-column .markdown-alert-caution { color-scheme: light; }
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .folio-column .markdown-alert-caution { color-scheme: light; }
+}
+
+.folio-column .markdown-alert-caution .markdown-alert-title { font-size: 17px; font-weight: 800; }
+
+.folio-column .markdown-alert-note { --folio-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 9v5M10 6v.5'/%3E%3C/svg%3E"); }
+.folio-column .markdown-alert-tip { --folio-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M10 2l8 8-8 8-8-8z'/%3E%3Cpath d='M10 7v6M7 10h6'/%3E%3C/svg%3E"); }
+.folio-column .markdown-alert-important { --folio-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='2' y='2' width='16' height='16'/%3E%3Cpath d='M10 5.5v6M10 14v.5'/%3E%3C/svg%3E"); }
+.folio-column .markdown-alert-warning { --folio-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M10 2l8.5 15h-17z'/%3E%3Cpath d='M10 7.5v5M10 14.5v.5'/%3E%3C/svg%3E"); }
+.folio-column .markdown-alert-caution { --folio-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M6.7 2h6.6L18 6.7v6.6L13.3 18H6.7L2 13.3V6.7z'/%3E%3Cpath d='M10 5.5v6M10 14v.5'/%3E%3C/svg%3E"); }
+
+/*
+ * Class and module pages read as a dictionary: each member's Ruby code, such
+ * as ::new or #brew, sits flush left in a gutter, and its text follows it.
+ */
+
+.folio-class { padding-right: 0; border-right: 0; }
+
+.folio-description > :first-child { margin-top: 0; }
+
+.folio-description > h2 { font-size: 24px; }
+
+.folio-group { margin-top: 64px; }
+
+.folio-group-title,
+.folio-chapter-title {
+  display: grid;
+  grid-template-columns: var(--folio-gutter) minmax(0, 1fr);
+  column-gap: 16px;
+  max-width: none !important;
+  margin: 0 !important;
+  font-size: 22px !important;
+}
+
+.folio-sigil { color: var(--folio-ink-2); font-family: var(--folio-mono); font-variant-ligatures: none; }
+
+.folio-chapter { margin-top: 80px; }
+
+.folio-chapter:first-of-type { margin-top: 0; }
+
+.folio-chapter-title { font-size: 32px !important; }
+
+.folio-chapter-title .folio-sigil {
+  font: 400 14px/2.6 var(--folio-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.folio-intro { margin: 16px 0 0 calc(var(--folio-gutter) + 16px); }
+
+.folio-chapter-title ~ .folio-group .folio-group-title { padding-top: 8px; border-top-width: 1px; font-size: 19px !important; }
+
+.folio-entry {
+  display: grid;
+  grid-template-columns: var(--folio-gutter) minmax(0, var(--folio-measure));
+  column-gap: 16px;
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--folio-rule);
+}
+
+.folio-group-title + .folio-entry { border-top: 0; }
+
+.folio-entry > .folio-code {
+  margin: 0;
+  padding-top: 1px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.folio-entry > .folio-code a { text-decoration: none; }
+
+.folio-entry > a.folio-code:hover,
+.folio-entry > .folio-code a:hover { text-decoration: underline; }
+
+.folio-entry:target { border-top: 4px solid var(--folio-tint); }
+
+.folio-entry:target > .folio-code { color: var(--folio-tint); }
+
+.folio-entry > h3.folio-code + .folio-body,
+.folio-entry > h4.folio-code + .folio-body { padding-top: 1px; }
+
+.folio-signature {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
+}
+
+.folio-signature code { display: block; }
+
+.folio-signature b { font-weight: 700; }
+
+.folio-arguments,
+.folio-result,
+.folio-access { color: var(--folio-ink-2); }
+
+.folio-access { margin-left: 0.4em; font-size: 14px; }
+
+.folio-types { margin: 8px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: var(--folio-ink-2) !important; font-size: 14px !important; }
+
+.folio-text { margin-top: 8px; }
+
+.folio-text > :last-child { margin-bottom: 0; }
+
+.folio-meta { margin: 8px 0 0 !important; color: var(--folio-ink-2); font-size: 15px; }
+
+.folio-missing { margin: 8px 0 0 !important; color: var(--folio-ink-2); font-style: italic; }
+
+.folio-source { margin: 12px 0 0 !important; padding: 0 !important; border: 0 !important; }
+
+.folio-source > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--folio-unit);
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600 !important;
+  cursor: pointer;
+  list-style: none;
+}
+
+.folio-source > summary::-webkit-details-marker { display: none; }
+
+.folio-source > summary::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 11px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 11px no-repeat;
+}
+
+.folio-source[open] > summary::before { background: linear-gradient(currentColor, currentColor) center / 11px 2px no-repeat; }
+
+.folio-source pre { margin: var(--folio-unit) 0 0; border-top: 1px solid var(--folio-rule-strong); }
+
+.folio-reference .folio-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--folio-aside);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "description side"
+    "members side";
+  column-gap: 56px;
+  align-content: start;
+}
+
+.folio-description { grid-area: description; }
+
+.folio-members { grid-area: members; min-width: 0; }
+
+.folio-reference .folio-side {
+  margin: -48px 0 -96px;
+  padding-bottom: 96px;
+  border-left: 1px solid var(--folio-rule);
+}
+
+/*
+ * Code: the a11y-syntax-highlighting theme's light-on-light and dark-on-dark
+ * colors, each given to the classes of RDoc's Ruby colorizer and of the
+ * TextMate scopes that mean what its highlight.js token means.
+ */
+
+/* SPDX-SnippetBegin */
+/* SPDX-License-Identifier: MIT */
+/* SPDX-SnippetCopyrightText: 2017 Eric Bailey */
+/* SPDX-SnippetComment: The colors of a11y-light-on-light-dark-on-dark.css from ericwbailey/a11y-syntax-highlighting 1.2.0 (dist/highlight/), and its forced-colors fallbacks, with each highlight.js class's color given to the RDoc and TextMate classes that mean the same token, and light-dark() in place of its prefers-color-scheme queries, so the theme's toggle drives them. */
+:root {
+  --folio-code-background: light-dark(hsla(0, 0%, 100%, 1), hsla(0, 0%, 17%, 1));
+  --folio-code-text: light-dark(hsla(0, 0%, 33%, 1), hsla(60, 30%, 96%, 1));
+  --folio-code-comment: light-dark(hsla(16, 100%, 25%, 1), hsla(54, 32%, 75%, 1));
+  --folio-code-cyan: light-dark(hsla(195, 100%, 30%, 1), hsla(187, 77.9%, 66.3%, 1));
+  --folio-code-green: light-dark(hsla(120, 100%, 25%, 1), hsla(80, 75%, 55%, 1));
+  --folio-code-orange: light-dark(hsla(33, 100%, 33%, 1), hsla(37, 91%, 58%, 1));
+  --folio-code-purple: light-dark(hsla(282, 100%, 41%, 1), hsla(291, 30%, 83%, 1));
+  --folio-code-red: light-dark(hsla(2, 80%, 47%, 1), hsla(17, 100%, 74%, 1));
+  --folio-code-yellow: light-dark(hsla(43, 74%, 30%, 1), hsla(51, 100%, 50%, 1));
+}
+
+.folio-column pre {
+  background: var(--folio-code-background);
+  color: var(--folio-code-text);
+}
+
+/* .hljs-comment */
+.folio-column :is(.ruby-comment, .hl-comment, .c-comment, .sh-comment) { color: var(--folio-code-comment); }
+
+/* .hljs-variable, .hljs-tag, .hljs-name, .hljs-regexp, .hljs-deletion */
+.folio-column :is(.ruby-ivar, .ruby-regexp, .hl-variable, .hl-string.hl-regexp, .hl-entity.hl-name.hl-tag, .hl-markup.hl-deleted, .sh-envvar) { color: var(--folio-code-red); }
+
+/* .hljs-number, .hljs-built_in, .hljs-literal, .hljs-type, .hljs-params, .hljs-meta, .hljs-link */
+.folio-column :is(.ruby-value, .hl-constant.hl-numeric, .hl-constant.hl-language, .hl-support, .hl-variable.hl-parameter, .hl-storage.hl-type, .hl-markup.hl-underline.hl-link, .c-value, .c-type, .c-preprocessor, .c-macro, .sh-prompt, .sh-command) { color: var(--folio-code-orange); }
+
+/* .hljs-attribute */
+.folio-column :is(.hl-entity.hl-other.hl-attribute-name, .sh-option) { color: var(--folio-code-yellow); }
+
+/* .hljs-string, .hljs-symbol, .hljs-addition */
+.folio-column :is(.ruby-string, .hl-string, .hl-constant.hl-other.hl-symbol, .hl-markup.hl-inserted, .c-string, .sh-string) { color: var(--folio-code-green); }
+
+/* .hljs-title, .hljs-section */
+.folio-column :is(.ruby-constant, .hl-entity.hl-name:not(.hl-tag), .hl-markup.hl-heading, .c-function) { color: var(--folio-code-cyan); }
+
+/* .hljs-keyword */
+.folio-column :is(.ruby-keyword, .hl-keyword:not(.hl-operator), .hl-storage:not(.hl-type), .c-keyword) { color: var(--folio-code-purple); }
+
+/* .hljs-emphasis, .hljs-strong */
+.folio-column .hl-markup.hl-italic { font-style: italic; }
+.folio-column .hl-markup.hl-bold { font-weight: bold; }
+
+@media (forced-colors: active) {
+  :root {
+    --folio-code-background: Canvas;
+    --folio-code-text: CanvasText;
+    --folio-code-comment: GrayText;
+    --folio-code-cyan: LinkText;
+    --folio-code-green: CanvasText;
+    --folio-code-orange: CanvasText;
+    --folio-code-purple: CanvasText;
+    --folio-code-red: CanvasText;
+    --folio-code-yellow: GrayText;
+  }
+
+  .folio-column :is(.ruby-keyword, .hl-keyword:not(.hl-operator), .hl-storage:not(.hl-type), .c-keyword) { font-weight: bold; }
+}
+/* SPDX-SnippetEnd */
+
+@media (forced-colors: active) {
+  .folio-index a[aria-current="page"],
+  .folio-versions a[aria-current="true"],
+  .folio-all-versions a[aria-current="true"] { box-shadow: none; border-color: Highlight; text-decoration: underline; }
+
+  .folio-column .markdown-alert-title::before { background: CanvasText; }
+}
+
+/* The colophon */
+
+.folio-colophon {
+  display: grid;
+  grid-template-columns: var(--folio-margin) minmax(0, 1fr);
+  column-gap: 32px;
+  padding: 16px var(--folio-edge) 48px;
+  border-top: 2px solid var(--folio-ink);
+  color: var(--folio-ink-2);
+  font-size: 14px;
+}
+
+.folio-colophon p { margin: 0; }
+
+.folio-colophon b { display: block; color: var(--folio-ink); font-weight: 700; }
+
+/* The site's front page lists the versions in the reading column's type. */
+
+body.rdoculous-front-page {
+  max-width: calc(var(--folio-measure) + 2 * var(--folio-edge));
+  margin: 0 auto;
+  padding: 48px var(--folio-edge);
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  font: 400 17px/1.6 var(--folio-sans);
+}
+
+body.rdoculous-front-page h1 {
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--folio-ink);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+body.rdoculous-front-page ul { margin: 0; padding: 0; list-style: none; }
+
+body.rdoculous-front-page li { padding: 8px 0; border-bottom: 1px solid var(--folio-rule); }
+
+body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+
+/* Between a tablet and a laptop: the right margin folds into the left one. */
+
+@media (width < 1180px) {
+  :root { --folio-margin: 240px; }
+
+  .folio-sheet,
+  .folio-reference .folio-sheet {
+    grid-template-columns: var(--folio-margin) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "mast main"
+      "side main"
+      "index main";
+  }
+
+  .folio-reference .folio-sheet {
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "mast main"
+      "index main";
+  }
+
+  .folio-column { padding-right: 16px; border-right: 0; }
+
+  .folio-side { padding: 24px 32px 0 0; }
+
+  .folio-side .folio-contents { position: static; max-height: none; }
+
+  .folio-index { position: static; max-height: none; }
+
+  .folio-mast h1 { font-size: 52px; }
+
+  .folio-reference .folio-column { display: block; }
+
+  .folio-reference .folio-side {
+    max-width: var(--folio-measure);
+    margin: 48px 0 0;
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+/* A phone: one column in reading order, with the index at the foot, one tap away. */
+
+@media (width <= 760px) {
+  :root { --folio-edge: 20px; --folio-gutter: 0px; }
+
+  .folio-head {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "project jump scheme"
+      "search search search"
+      "versions versions versions";
+    row-gap: 12px;
+    padding-top: 12px;
+  }
+
+  .folio-project { padding-bottom: 0; align-self: center; }
+
+  .folio-jump { grid-area: jump; display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--folio-unit); font-size: 15px; }
+
+  .folio-scheme { margin: 0; align-self: center; }
+
+  .folio-search { max-width: none; margin: 0; }
+
+  .folio-search kbd { display: none; }
+
+  .folio-versions { position: relative; }
+
+  .folio-versions > ul { flex-wrap: wrap; column-gap: 20px; }
+
+  .folio-versions > ul > li > a,
+  .folio-all-versions > summary { padding-bottom: 10px; }
+
+  .folio-all-versions { position: static; }
+
+  .folio-all-versions > ul { left: 0; right: 0; min-width: 0; }
+
+  .folio-sheet,
+  .folio-reference .folio-sheet { display: block; }
+
+  .folio-page .folio-mast { display: none; }
+
+  .folio-mast { padding: 32px 0 0; }
+
+  .folio-mast h1 { font-size: 48px; }
+
+  .folio-column { padding: 32px 0 48px; border: 0; }
+
+  .folio-page .folio-column { padding-top: 24px; }
+
+  .folio-column h1 { font-size: 34px; }
+
+  .folio-column h2 { font-size: 24px; }
+
+  .folio-side { padding: 24px 0 0; border-top: 2px solid var(--folio-ink); }
+
+  .folio-side[hidden],
+  .folio-side:not(:has(> :not([hidden]))) { display: none; }
+
+  .folio-side h2 { border-bottom: 0; padding-bottom: 0; }
+
+  .folio-reference .folio-side { padding-top: 24px; border-top: 2px solid var(--folio-ink); }
+
+  .folio-index { padding: 24px 0 48px; border-top: 2px solid var(--folio-ink); }
+
+  .folio-column :is(.label-list, .note-list) { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+
+  .folio-column :is(.label-list, .note-list) dd { margin-bottom: var(--folio-unit); }
+
+  .folio-group-title,
+  .folio-chapter-title { display: block; }
+
+  .folio-group-title .folio-sigil,
+  .folio-chapter-title .folio-sigil { display: none; }
+
+  .folio-intro { margin-left: 0; }
+
+  .folio-entry { display: block; }
+
+  .folio-entry > .folio-code { display: inline-block; margin-bottom: 4px; color: var(--folio-ink-2); font-size: 14px; }
+
+  .folio-entry > h3.folio-code,
+  .folio-entry > h4.folio-code { color: var(--folio-ink); font-size: 16px; }
+
+  .folio-colophon { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(body.folio) { scroll-behavior: smooth; }
+}

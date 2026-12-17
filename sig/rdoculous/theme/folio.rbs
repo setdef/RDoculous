@@ -1,0 +1,65 @@
+module RDoculous
+  class Theme
+    # The folio theme, which renders every page from templates of its own:
+    # each page reads as a sheet of a standards manual, with the project's
+    # tint kept for where the reader stands, and each member of a class set
+    # beside its Ruby notation, such as ::new or #brew. It keeps Aliki's
+    # generation, its search and the index it searches, and the ids of each
+    # class page, so links and the link check work as with RDoculous' theme.
+    class Folio < Theme
+      # The folder of folio's templates, style sheet, script, and fonts.
+      FOLDER: String
+
+      # Folio's style sheet, which RDoc copies into each version's docs and
+      # links from each page before a project's.
+      STYLESHEET: String
+
+      # What the theme copies into each version's docs beside Aliki's files:
+      # the folder of the fonts folio's style sheet loads, with their
+      # licenses, and the notice that the license of the code colors in
+      # folio's style sheet asks to accompany it.
+      ASSETS: Array[String]
+
+      # The scripts of Aliki's that each page loads, from Aliki's folder: its
+      # search, and its highlighters of C and shell.
+      ALIKI_SCRIPTS: Array[String]
+
+      @aliki_scripts: Array[String]
+      @template_dir: Pathname
+
+      # Folio's style sheet.
+      def self.style_sheet: () -> String
+
+      # The path of folio's style sheet in a version's folder, the one style
+      # sheet of the theme's that each page links.
+      def self.linked_style_sheets: () -> Array[String]
+
+      # No partial in place of any of Aliki's: each name renders the partial of
+      # that name in folio's folder.
+      def self.partials: (RDoc::Store _store) -> Partials
+
+      # The theme that renders +part+, whose files +store+ holds, as
+      # +options+ say, in folio's templates, with +look+'s switcher on each
+      # page and the pages +look+'s sidebar shows in its index.
+      def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
+
+      # Writes what Aliki's theme writes from folio's folder, folio's style
+      # sheet and a project's, and folio's script, then Aliki's scripts of
+      # search and highlighting, the fonts and the notices of their licenses
+      # and the code colors', RDoculous' script, and the notice of Aliki's
+      # license into the docs' folder.
+      def write_style_sheet: () -> void
+
+      # The project's name, which the running head shows.
+      def project: () -> String
+
+      # The versions that the running head links.
+      def versions: () -> Versions
+
+      # The list of the run's classes and modules, on the page whose path to
+      # the root of the docs is +prefix+, which marks +current+ when it is
+      # one of them.
+      def class_index: (Pathname prefix, RDoc::ClassModule? current) -> ClassIndex
+    end
+  end
+end

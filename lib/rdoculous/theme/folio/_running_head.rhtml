@@ -1,0 +1,40 @@
+<a class="folio-skip" href="#content">Skip to content</a>
+<header class="folio-head">
+  <a class="folio-project" href="<%= rel_prefix %>/index.html"><%= h project %></a>
+  <div class="folio-search" data-search-container>
+    <form role="search" action="#" method="get" accept-charset="utf-8">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <label for="search-field" class="folio-hidden">Search</label>
+      <input id="search-field" type="search" name="q" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" placeholder="Search classes and methods" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <ul id="search-results" aria-label="Search results" aria-busy="false" aria-expanded="false" class="folio-results" hidden></ul>
+  </div>
+<%- if switcher.offers_choice? -%>
+<%- folio_versions = versions -%>
+  <nav class="folio-versions" aria-label="Versions">
+    <ul>
+<%- folio_versions.shown.each do |link| -%>
+      <li><a href="<%= h link.href(site_root(rel_prefix)) %>"<%= ' aria-current="true"' if link.current %>><%= h link.label %><%- if link.latest -%> <span class="folio-note">latest</span><%- end -%></a></li>
+<%- end -%>
+<%- if folio_versions.more? -%>
+      <li>
+        <details class="folio-all-versions">
+          <summary>All versions</summary>
+          <ul>
+<%- switcher.links.each do |link| -%>
+            <li><a href="<%= h link.href(site_root(rel_prefix)) %>"<%= ' aria-current="true"' if link.current %>><%= h link.label %><%- if link.latest -%> <span class="folio-note">latest</span><%- end -%></a></li>
+<%- end -%>
+          </ul>
+        </details>
+      </li>
+<%- end -%>
+    </ul>
+  </nav>
+<%- end -%>
+  <a class="folio-jump" href="#index">Index</a>
+  <button class="folio-scheme" type="button">
+    <span class="folio-to-dark"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z"/></svg><span class="folio-hidden">Switch to the dark theme</span></span>
+    <span class="folio-to-light"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4"/></svg><span class="folio-hidden">Switch to the light theme</span></span>
+  </button>
+</header>

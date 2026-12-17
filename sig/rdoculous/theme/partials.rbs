@@ -12,6 +12,7 @@ module RDoculous
       # renders as nothing.
       CLASSLESS: Hash[String, Array[String]]
 
+
       # The partials, by the name of the partial of Aliki's that each
       # replaces.
       attr_reader changed: Hash[String, Array[String]]

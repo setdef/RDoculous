@@ -1,0 +1,18 @@
+</head>
+<body class="folio folio-page">
+<%= render '_running_head.rhtml' %>
+<div class="folio-sheet">
+  <div class="folio-mast"><%- if @main_page -%><p><code><%= h @main_page.full_name %></code></p><%- end -%></div>
+  <main id="content" class="folio-column" data-folio-headings>
+<%- if @main_page -%>
+<%= @main_page.description %>
+<%- else -%>
+    <p>This is the API documentation for <%= h @title %>.</p>
+<%- end -%>
+  </main>
+  <aside class="folio-side"><%= render '_contents.rhtml' %></aside>
+<%= render '_index.rhtml' %>
+</div>
+<%= render '_colophon.rhtml' %>
+</body>
+</html>

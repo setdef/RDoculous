@@ -58,6 +58,10 @@ module RDoc
     # The folder RDoc writes the docs into.
     def op_dir: () -> String
 
+    # The paths of the style sheets that the theme copies into the docs and
+    # links from each page after its own.
+    def template_stylesheets: () -> Array[String]
+
     # Sets what RDoc makes the run's generator with.
     def generator=: (_GeneratorClass generator) -> _GeneratorClass
   end
@@ -69,6 +73,10 @@ module RDoc
     class Darkfish
       # Each file RDoc parsed, sorted by path, once the generator has set up.
       def files: () -> Array[TopLevel]
+
+      # Each class and module RDoc found, sorted by name, once the generator
+      # has set up.
+      def classes: () -> Array[ClassModule]
 
       # What RDoc knows of the project.
       def store: () -> Store
@@ -88,6 +96,11 @@ module RDoc
 
       # Renders +file+'s page, at its path, with the page template.
       def generate_page: (::RDoculous::_PageFile file) -> void
+
+      # +classes+ by the full name of the namespace that holds each, and nil
+      # for those at the top, leaving out the namespaces whose classes have
+      # no page.
+      def group_classes_by_namespace_for_sidebar: (Array[ClassModule] classes) -> Hash[String?, Array[ClassModule]]
     end
 
     # RDoc's default theme, Aliki.
@@ -247,6 +260,19 @@ module RDoc
     # Its name, with the names of the modules it's in, such as Shop::Cart.
     def full_name: () -> String
 
+    # Its name, without the names of the modules it's in, such as Cart.
+    def name: () -> String
+
+    # Its comments, by the file that holds each.
+    def comment_location: () -> Hash[TopLevel, Array[Comment]]
+
+    # +comment_location+, comments by file, as a document of a document for
+    # each comment.
+    def parse: (Hash[TopLevel, Array[Comment]] comment_location) -> Markup::Document
+
+    # The formatter that renders its text, with links that lead from its page.
+    def formatter: () -> Markup::ToHtmlCrossref
+
     # The path of its page in the docs, such as Shop/Cart.html.
     def path: () -> String
 
@@ -278,6 +304,9 @@ module RDoc
 
     # The id its heading had before RDoc 6, such as 5Buntitled-5D.
     def legacy_aref: () -> String
+
+    # Its comment, which its heading leads into, or nil without one.
+    def comment: () -> Object?
   end
 
   # A constant of a class or a module.
@@ -328,6 +357,12 @@ module RDoc
 
       # The document's headings, in order.
       def table_of_contents: () -> Array[Heading]
+
+      # The file whose comment the document is, if RDoc knows it.
+      def file: () -> TopLevel?
+
+      # Sets the file whose comment the document is.
+      def file=: (TopLevel? file) -> TopLevel?
 
       # What +visitor+, such as a formatter, makes of the document.
       def accept: (untyped visitor) -> untyped

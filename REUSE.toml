@@ -182,3 +182,19 @@ path = "build/notices/syntect-5.3.0/default-syntaxes-sublimehq-Packages-YAML-hea
 precedence = "override"
 SPDX-FileCopyrightText = "2015 FichteFoll <fichtefoll2@googlemail.com>"
 SPDX-License-Identifier = "MIT"
+
+# The fonts of the folio theme's pages, the variable woff2 files of the npm
+# packages @fontsource-variable/archivo 5.3.1 and
+# @fontsource-variable/jetbrains-mono 5.3.1, copied unchanged, beside the
+# license file each package ships, under licenses/.
+[[annotations]]
+path = ["lib/rdoculous/theme/folio/fonts/archivo-*.woff2", "lib/rdoculous/theme/folio/fonts/licenses/Archivo-OFL.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["lib/rdoculous/theme/folio/fonts/jetbrains-mono-*.woff2", "lib/rdoculous/theme/folio/fonts/licenses/JetBrainsMono-OFL.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+SPDX-License-Identifier = "OFL-1.1"

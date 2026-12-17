@@ -1,0 +1,157 @@
+</head>
+<body class="folio folio-reference">
+<%= render '_running_head.rhtml' %>
+<%- folio_chapters = RDoculous::Theme::Folio::Chapter.all(klass) -%>
+<div class="folio-sheet">
+  <div class="folio-mast">
+    <span id="<%= h klass.legacy_aref %>" class="legacy-anchor"></span>
+    <h1 id="<%= h klass.aref %>"><%- breadcrumb.reject { it[:self] }.each do |namespace| -%><span class="folio-namespace"><%- if namespace[:path].empty? -%><%= namespace[:name] %><%- else -%><a href="<%= namespace[:path] %>"><%= namespace[:name] %></a><%- end -%>::</span><%- end -%><span class="folio-name"><%= h klass.name %></span></h1>
+    <p class="folio-kind"><%= klass.type %></p>
+  </div>
+  <main id="content" class="folio-column folio-class" aria-labelledby="<%= h klass.aref %>">
+    <section class="folio-description" data-folio-headings aria-label="Description">
+<%= RDoculous::Theme::Folio::Description.new(klass).html %>
+    </section>
+    <div class="folio-side">
+      <section class="folio-lineage" aria-labelledby="folio-lineage-heading">
+        <h2 id="folio-lineage-heading">Lineage</h2>
+        <dl>
+<%- if klass.type == "class" && (folio_ancestors = klass.super_classes).any? -%>
+          <div><dt>Superclasses</dt><dd><ol>
+<%- folio_ancestors.each do |ancestor| -%>
+            <li><code><%- if ancestor.is_a?(::RDoc::NormalClass) -%><a href="<%= klass.aref_to ancestor.path %>"><%= h ancestor.full_name %></a><%- else -%><%= h ancestor.to_s %><%- end -%></code></li>
+<%- end -%>
+          </ol></dd></div>
+<%- end -%>
+<%- { "Includes" => klass.includes, "Extends" => klass.extends }.each do |folio_relation, folio_mixins| -%>
+<%- next if folio_mixins.empty? -%>
+          <div><dt><%= folio_relation %></dt><dd><ul>
+<%- folio_mixins.each do |mixin| -%>
+            <li><code><%- if mixin.module.is_a?(String) -%><%= h mixin.name %><%- else -%><a href="<%= klass.aref_to mixin.module.path %>"><%= h mixin.module.full_name %></a><%- end -%></code></li>
+<%- end -%>
+          </ul></dd></div>
+<%- end -%>
+          <div><dt>Defined in</dt><dd><ul>
+<%- klass.in_files.each do |file| -%>
+            <li><code><%= h file.relative_name %></code></li>
+<%- end -%>
+          </ul></dd></div>
+        </dl>
+      </section>
+      <nav class="folio-contents" aria-labelledby="folio-contents-heading" data-folio-contents<%= " hidden" unless folio_chapters.any?(&:listed?) %>>
+        <h2 id="folio-contents-heading">On this page</h2>
+        <ol>
+<%- folio_chapters.each do |chapter| -%>
+<%- if chapter.section.title -%>
+          <li class="folio-chapter-name"><a href="#<%= chapter.section.aref %>"><%= chapter.section.title %></a></li>
+<%- end -%>
+<%- chapter.groups.each do |group| -%>
+          <li><span class="folio-group-name"><%= group.title %></span><ul class="folio-codes">
+<%- group.members.each do |folio_member| -%>
+            <li><a href="#<%= folio_member.id %>"><%= h folio_member.code %></a></li>
+<%- end -%>
+          </ul></li>
+<%- end -%>
+<%- end -%>
+        </ol>
+      </nav>
+    </div>
+    <div class="folio-members">
+<%- folio_chapters.each do |chapter| -%>
+<%- section = chapter.section -%>
+<%- level = section.title ? 3 : 2 -%>
+      <span id="<%= section.legacy_aref %>" class="legacy-anchor"></span>
+      <section class="folio-chapter">
+<%- if section.title -%>
+        <h2 id="<%= section.aref %>" class="folio-chapter-title"><span class="folio-sigil">Section</span><a href="#<%= section.aref %>"><%= section.title %></a></h2>
+<%- end -%>
+<%- if section.comment -%>
+        <div class="folio-intro">
+<%= section.description %>
+        </div>
+<%- end -%>
+<%- chapter.groups.each do |group| -%>
+        <section class="folio-group"<%= %( id="#{group.details}") if group.details %>>
+          <h<%= level %> id="<%= group.heading %>" class="folio-group-title"><span class="folio-sigil" aria-hidden="true"><%= group.sigil %></span><a href="#<%= group.heading %>"><%= group.title %></a></h<%= level %>>
+<%- group.members.each do |folio_member| -%>
+<%- code_object = folio_member.code_object -%>
+<%- case folio_member -%>
+<%- when RDoculous::Theme::Folio::Constant -%>
+          <article class="folio-entry" id="<%= code_object.name %>">
+            <h<%= level + 1 %> class="folio-code"><a href="#<%= folio_member.id %>"><%= h folio_member.code %></a></h<%= level + 1 %>>
+            <div class="folio-body">
+<%- if code_object.mixin_from -%>
+              <p class="folio-meta">Included from <a href="<%= klass.aref_to(code_object.mixin_from.path) %>"><%= code_object.mixin_from.full_name %></a></p>
+<%- end -%>
+<%- if code_object.comment -%>
+              <div class="folio-text"><%= code_object.description.strip %></div>
+<%- else -%>
+              <p class="folio-missing">Not documented.</p>
+<%- end -%>
+            </div>
+          </article>
+<%- when RDoculous::Theme::Folio::Attribute -%>
+          <article class="folio-entry" id="<%= code_object.aref %>">
+            <a class="folio-code" href="#<%= code_object.aref %>"><%= h folio_member.code %></a>
+            <div class="folio-body">
+              <h<%= level + 1 %> class="folio-signature"><code><b><%= h code_object.name %></b> <span class="folio-access"><%= folio_member.access %></span></code></h<%= level + 1 %>>
+<%- if (folio_types = type_signature_html(code_object, klass.path)) -%>
+              <pre class="folio-types"><code><%= folio_types %></code></pre>
+<%- end -%>
+<%- if code_object.mixin_from -%>
+              <p class="folio-meta"><%= code_object.singleton ? "Extended" : "Included" %> from <a href="<%= klass.aref_to(code_object.mixin_from.path) %>"><%= code_object.mixin_from.full_name %></a></p>
+<%- end -%>
+<%- if code_object.comment -%>
+              <div class="folio-text"><%= code_object.description.strip %></div>
+<%- else -%>
+              <p class="folio-missing">Not documented.</p>
+<%- end -%>
+            </div>
+          </article>
+<%- else -%>
+          <article class="folio-entry" id="<%= code_object.aref %>">
+            <a class="folio-code" href="#<%= code_object.aref %>"><%= h folio_member.code %></a>
+            <div class="folio-body">
+              <h<%= level + 1 %> class="folio-signature"><%- folio_member.signatures.each do |signature| -%><code><%- if signature.named? -%><b><%= h signature.name %></b><span class="folio-arguments"><%= h signature.arguments %></span><%- else -%><%= h signature.call %><%- end -%><%- if signature.result -%> <span class="folio-result">&rarr; <%= h signature.result %></span><%- end -%></code><%- end -%></h<%= level + 1 %>>
+<%- if (folio_types = type_signature_html(code_object, klass.path)) -%>
+              <pre class="folio-types"><code><%= folio_types %></code></pre>
+<%- end -%>
+<%- unless code_object.skip_description? -%>
+<%- if code_object.mixin_from -%>
+              <p class="folio-meta"><%= code_object.singleton ? "Extended" : "Included" %> from <a href="<%= klass.aref_to(code_object.mixin_from.path) %>"><%= code_object.mixin_from.full_name %></a></p>
+<%- end -%>
+<%- if code_object.comment -%>
+              <div class="folio-text"><%= code_object.description.strip %></div>
+<%- else -%>
+              <p class="folio-missing">Not documented.</p>
+<%- end -%>
+<%- if code_object.calls_super -%>
+              <p class="folio-meta">Calls the superclass's method <%= code_object.superclass_method_link %></p>
+<%- end -%>
+<%- end -%>
+<%- unless code_object.aliases.empty? -%>
+              <p class="folio-meta">Also aliased as: <%= code_object.aliases.map { |aka| aka.parent ? %(<a href="#{klass.aref_to aka.path}">#{h aka.name}</a>) : h(aka.name) }.join(", ") %></p>
+<%- end -%>
+<%- if code_object.is_alias_for -%>
+              <p class="folio-meta">Alias for: <a href="<%= klass.aref_to code_object.is_alias_for.path %>"><%= h code_object.is_alias_for.name %></a></p>
+<%- end -%>
+<%- if code_object.token_stream -%>
+              <details class="folio-source" id="<%= code_object.html_name %>-source"><summary>Source</summary>
+<pre class="<%= code_object.source_language %>"><%= code_object.markup_code %></pre>
+              </details>
+<%- end -%>
+            </div>
+          </article>
+<%- end -%>
+<%- end -%>
+        </section>
+<%- end -%>
+      </section>
+<%- end -%>
+    </div>
+  </main>
+<%= render '_index.rhtml' %>
+</div>
+<%= render '_colophon.rhtml' %>
+</body>
+</html>

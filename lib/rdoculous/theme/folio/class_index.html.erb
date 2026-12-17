@@ -1,0 +1,13 @@
+<ul>
+<%- classes.each do |klass| -%>
+<%- inner = index.inner(klass) -%>
+<%- next unless inner || klass.display? -%>
+<%- name = %(<code>#{ERB::Util.h(klass.full_name.delete_prefix(namespace&.full_name.to_s))}</code>) -%>
+<%- link = klass.display? ? %(<a href="#{ERB::Util.h(index.href(klass))}"#{' aria-current="page"' if index.current?(klass)}>#{name}</a>) : name -%>
+<%- if inner -%>
+<li><details<%= " open" if index.open?(klass) %>><summary><%= link %></summary><%= index.list(inner, klass) %></details></li>
+<%- else -%>
+<li><%= link %></li>
+<%- end -%>
+<%- end -%>
+</ul>

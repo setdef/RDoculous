@@ -3,7 +3,9 @@
 module RDoculous
   class Theme
     class Style < Data.define(:theme, :sheets)
-      def arguments = [theme.style_sheet, *sheets].flat_map { ["--template-stylesheets", it] }
+      def files = [theme.style_sheet, *sheets]
+
+      def arguments = files.flat_map { ["--template-stylesheets", it] }
 
       def linked = [*theme.linked_style_sheets, *sheets.map { File.basename(it) }]
 

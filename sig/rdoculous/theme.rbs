@@ -69,6 +69,10 @@ module RDoculous
     # RDoculous'.
     def self.linked_style_sheets: () -> Array[String]
 
+    # The partials that a theme of this class renders in place of Aliki's,
+    # for the run whose files +store+ holds.
+    def self.partials: (RDoc::Store store) -> Partials
+
     @look: Look
     @part: _Part
     @partials: Partials
@@ -111,6 +115,13 @@ module RDoculous
     def generate_file_files: () -> void
 
     private
+
+    # How each page of the run looks.
+    def look: () -> Look
+
+    # Writes RDoculous' script and the notice of Aliki's license into the
+    # docs' folder.
+    def write_rdoculous_files: () -> void
 
     # The pages that RDoc doesn't render by itself, as AddedPages gives them.
     def added_pages: () -> Array[MainPageCopy | FolderIndex]

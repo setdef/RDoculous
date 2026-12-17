@@ -1,0 +1,23 @@
+module RDoculous
+  class Theme
+    class Folio
+      # What a class page shows of one of its constants, which belong to the
+      # class, so each is written after ::.
+      class Constant < Member
+        # The title of the group of a section's constants.
+        def self.title: () -> String
+
+        # The Ruby notation of the group of a section's constants, ::.
+        def self.listed_sigil: () -> String
+
+        # The constant's name, the id of its entry, as Aliki gives it.
+        def id: () -> String
+
+        private
+
+        # ::, since a constant belongs to the class.
+        def sigil: () -> String
+      end
+    end
+  end
+end

@@ -22,6 +22,11 @@ module RDoculous
       # sheets at +sheets+ after the theme's.
       def initialize: (theme: singleton(Theme), sheets: Array[String]) -> void
 
+      # The paths of the style sheets that RDoc copies into the docs and that
+      # each page links after the theme's others: the theme's, then the
+      # project's.
+      def files: () -> Array[String]
+
       # RDoc's arguments for the style sheets that it copies into the docs and
       # that each page links after the theme's others: the theme's, then the
       # project's, in that order, since RDoc links them in the order given.
