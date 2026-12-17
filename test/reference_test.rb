@@ -116,6 +116,13 @@ class ReferenceTest < Minitest::Test
     assert_path_exists File.join(folder, "docs/images/sorting.webp")
   end
 
+  def test_shows_a_reference_style_image_with_its_whole_alt_text_and_publishes_its_file = in_folder do |site, folder|
+    write({ "docs/guide.md" => "![a chart][chart] and ![the cart][]\n\n[chart]: images/chart.png\n[the cart]: /docs/images/cart.png \"The cart\"\n" }, site, others: { "docs/images/chart.png" => "chart", "docs/images/cart.png" => "cart" })
+
+    assert_includes File.read(File.join(folder, "docs/guide_md.html")), %(<img src="images/chart.png" alt="a chart" /> and <img src="images/cart.png" alt="the cart" title="The cart" />)
+    assert_equal %w[chart cart], %w[docs/images/chart.png docs/images/cart.png].map { File.read(File.join(folder, it)) }
+  end
+
   def test_shows_an_image_from_the_root_of_the_version_on_the_pages_of_an_example_and_a_class = in_folder do |site, folder|
     write({ "examples/cart/app.rb" => "# Prints the cart.\n#\n# rdoc-image:/doc/images/cart.png\nputs 1\n", "lib/shop.rb" => "# A shop.\n#\n# rdoc-image:/doc/images/cart.png\nmodule Shop\nend\n" }, site, others: { "doc/images/cart.png" => "cart" }, sidebar: EXAMPLES)
 
