@@ -24,7 +24,7 @@ module RDoculous
     def announce: (IO | StringIO err) -> void
 
     # None: a folder has no tags.
-    def releases: (Sources sources, SiteFolder latest_folder) -> NoReleases
+    def releases: (Sources sources, SiteFolder latest_folder, Series series) -> NoReleases
 
     # The paths of the files that RDoc chooses in the folder (RDocFiles) and
     # that the head lists.

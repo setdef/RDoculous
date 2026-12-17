@@ -45,13 +45,6 @@ module RDoculous
       # (Gem::Version#prerelease?), such as 1.0.0.rc1 or 1.0.0-beta.1.
       def prerelease?: () -> bool
 
-      # The minor version of the version, such as 1.2 for v1.2.3.4.
-      def minor: () -> MinorVersion
-
-      # The folder of the site for the docs of the minor version,
-      # vMAJOR.MINOR, such as v1.2 for v1.2.3 and v1.0 for v1.
-      def folder: () -> SiteFolder
-
       # What tags are ordered by: the version, as RubyGems orders versions
       # (Gem::Version#<=>), then the name, byte by byte, for two tags of
       # equal versions, such as v1.0 and v1.0.0.

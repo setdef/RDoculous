@@ -6,7 +6,7 @@ module RDoculous
 
     attr_reader :sources, :folder
 
-    def initialize(revision:, tag:, sources: Sources::DEFAULT, folder: tag.folder)
+    def initialize(revision:, tag:, folder:, sources: Sources::DEFAULT)
       @revision = revision
       @tag = tag
       @sources = sources

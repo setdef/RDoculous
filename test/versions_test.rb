@@ -13,7 +13,7 @@ class VersionsTest < Minitest::Test
     assert_same versions.to_a[2], versions.latest
   end
 
-  def test_s_latest_is_trunk_without_a_release_that_isn_t_a_prerelease = versions.with(releases: RDoculous::Releases.new([RDoculous::Release::Tag.new("v1.0.0.rc1")], latest_folder: RDoculous::LatestFolder::FOLDER) { |tag, _| tag }).then { assert_same it.trunk, it.latest }
+  def test_s_latest_is_trunk_without_a_release_that_isn_t_a_prerelease = versions.with(releases: RDoculous::Releases.new([RDoculous::Release::Tag.new("v1.0.0.rc1")], latest_folder: RDoculous::LatestFolder::FOLDER, series: RDoculous::Series.new(RDoculous::MinorVersion)) { |tag, _| tag }).then { assert_same it.trunk, it.latest }
 
   def test_places_its_versions_in_the_root_setting_s_folders = assert_equal [RDoculous::SiteFolder::ROOT, RDoculous::LatestFolder::FOLDER], [versions(RDoculous::Root::TrunkDocs.new).trunk.folder, versions(RDoculous::Root::TrunkDocs.new).latest_folder]
 

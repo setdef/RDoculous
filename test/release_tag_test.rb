@@ -12,10 +12,6 @@ class ReleaseTagTest < Minitest::Test
 
   def test_lists_prereleases = assert_equal %w[v2.1.0-rc.1 v2.4.0.pre v3.a], names(%w[v2.1.0-rc.1 v2.4.0.pre v3.a]).sort
 
-  def test_names_its_folder_for_its_minor_version = assert_equal [RDoculous::SiteFolder.new(["v1.10"]), RDoculous::SiteFolder.new(["v1.2"]), RDoculous::SiteFolder.new(["v1.0"])], %w[v1.10.3 v1.2.3.4 v1].map { Tag.new(it).folder }
-
-  def test_has_its_minor_version = assert_equal RDoculous::MinorVersion.new(1, 2), Tag.new("v1.2.3.4").minor
-
   def test_is_ordered_after_a_tag_of_a_lower_version = assert_equal 1, Tag.new("v1.10.0").ordering <=> Tag.new("v1.9.10.1").ordering
 
   def test_is_ordered_after_a_tag_of_an_equal_version_whose_name_sorts_first = assert_equal 1, Tag.new("v1.0.0").ordering <=> Tag.new("v1.0").ordering

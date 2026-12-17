@@ -18,10 +18,6 @@ module RDoculous
 
       def prerelease? = version.prerelease?
 
-      def minor = MinorVersion.of(version)
-
-      def folder = minor.folder
-
       def ordering = [version, name]
 
       def semver = number[SEMVER]

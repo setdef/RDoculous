@@ -11,10 +11,10 @@ module RDoculous
     # The files of trunk.
     def head: () -> _Revision
 
-    # The releases that the site has docs for, whose docs are built from the
-    # files that +sources+ select, where the latest folder of the site is
-    # +latest_folder+.
-    def releases: (Sources sources, SiteFolder latest_folder) -> _Releases[Release]
+    # The releases that the site has docs for, one for each of +series+,
+    # whose docs are built from the files that +sources+ select, where the
+    # latest folder of the site is +latest_folder+.
+    def releases: (Sources sources, SiteFolder latest_folder, Series series) -> _Releases[Release]
 
     # The paths of the files that every version's docs are built from,
     # whatever the settings say.
@@ -51,9 +51,10 @@ module RDoculous
     def announce: (IO | StringIO err) -> nil
 
     # The releases among the repository's tags that the site has docs for,
-    # whose docs are built from the files that +sources+ select, where the
-    # latest folder of the site is +latest_folder+.
-    def releases: (Sources sources, SiteFolder latest_folder) -> Releases[Release]
+    # one for each of +series+, whose docs are built from the files that
+    # +sources+ select, where the latest folder of the site is
+    # +latest_folder+.
+    def releases: (Sources sources, SiteFolder latest_folder, Series series) -> Releases[Release]
 
     # The paths of the files that every version's docs are built from,
     # whatever the settings say: Sources::DOCUMENTED.

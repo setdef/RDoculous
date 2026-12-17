@@ -5,8 +5,6 @@ require_relative "support/counting_git"
 require_relative "support/shop"
 
 class ReleaseTest < Minitest::Test
-  def test_names_its_folder_for_its_tag_s_minor_version = assert_equal RDoculous::SiteFolder.new(["v1.10"]), release("v1.10.3").folder
-
   def test_sits_in_the_folder_it_s_given = assert_equal RDoculous::SiteFolder.new(["latest"]), release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new("v1.1.0"), folder: RDoculous::SiteFolder.new(["latest"])).folder
 
   def test_is_labeled_with_its_tag = assert_equal "v1.10.3", release("v1.10.3").label
@@ -46,5 +44,5 @@ class ReleaseTest < Minitest::Test
 
   private def release(tag, main_page: nil) = release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new(tag), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
 
-  private def release_at(git, tag, **) = RDoculous::Release.new(revision: RDoculous::GitCheckout.new(root: Shop.repository.root, git:).tagged(tag), tag:, **)
+  private def release_at(git, tag, folder: RDoculous::SiteFolder.new(["v1.1"]), **) = RDoculous::Release.new(revision: RDoculous::GitCheckout.new(root: Shop.repository.root, git:).tagged(tag), tag:, folder:, **)
 end

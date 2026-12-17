@@ -15,9 +15,8 @@ module RDoculous
 
     # The release of +tag+, with the files of +revision+, the commit that
     # +tag+ points to, whose docs are built from the files that +sources+
-    # select, in +folder+ of the site, or in the folder of its minor version,
-    # such as v1.2.
-    def initialize: (revision: _Revision, tag: Tag, ?sources: Sources, ?folder: SiteFolder) -> void
+    # select, in +folder+ of the site.
+    def initialize: (revision: _Revision, tag: Tag, folder: SiteFolder, ?sources: Sources) -> void
 
     # The tag's name, such as v1.2.3.
     def label: () -> String

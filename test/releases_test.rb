@@ -43,5 +43,5 @@ class ReleasesTest < Minitest::Test
 
   private def folders(tags) = releases(tags).to_a.to_h { [it.name, it.folder] }
 
-  private def releases(tags) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }, latest_folder: RDoculous::LatestFolder::FOLDER) { |tag, folder| Placed.new(tag.name, folder.path) }
+  private def releases(tags) = RDoculous::Releases.new(tags.map { RDoculous::Release::Tag.new(it) }, latest_folder: RDoculous::LatestFolder::FOLDER, series: RDoculous::Series.new(RDoculous::MinorVersion)) { |tag, folder| Placed.new(tag.name, folder.path) }
 end

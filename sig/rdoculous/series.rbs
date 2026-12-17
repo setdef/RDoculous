@@ -1,0 +1,41 @@
+module RDoculous
+  # The version that the releases of a series share, such as the minor
+  # version 1.2 of 1.2.0 and 1.2.3.rc1, which has a folder of the site.
+  # Two such versions are equal when the series is the same.
+  interface _SeriesVersion
+    include Hash::_Key
+
+    # The folder of the site for the docs of the series.
+    def folder: () -> SiteFolder
+  end
+
+  # A kind of version that releases share, such as MinorVersion.
+  interface _Level
+    # The version of this kind that +version+ belongs to, such as 1.2 for
+    # 1.2.3.
+    def of: (Gem::Version version) -> _SeriesVersion
+  end
+
+  # Releases that share a version of one kind, such as every release of the
+  # minor version 1.2, and so share a folder of the site, which has the docs
+  # of the highest of them.
+  class Series < Data
+    # The kind of version that the releases of a series share.
+    attr_reader level: _Level
+
+    # The series of the releases that share a version of +level+, such as
+    # MinorVersion.
+    def self.new: (level: _Level) -> instance
+                | (_Level level) -> instance
+
+    # The series of the releases that share a version of +level+, such as
+    # MinorVersion.
+    def initialize: (level: _Level) -> void
+                  | (_Level level) -> void
+
+    # The first of +tags+ in each series, with the series' folder. With tags
+    # highest first, that is the tag of each series' highest release, such
+    # as v1.2.3, not v1.2.2, in v1.2.
+    def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+  end
+end
