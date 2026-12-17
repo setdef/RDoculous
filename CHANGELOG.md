@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A build that reads RDoculous's record of the sites it built while another build writes it, or after a build stopped while writing it, reads the whole record, where before it could stop with a Ruby backtrace. A record that is cut short stops the build with a message that gives the record's path and says to delete it.
+
+## [0.8.1] - 2026-12-17
+
 ### Added
 
 - Choose your site's theme with the `theme` setting in `.config/rdoculous/config.kdl`. With `theme folio`, RDoculous sets each page as a sheet of a standards manual: a running head with the search, the versions, and a toggle between light and dark; the index in a left margin; and, on a class or module page, the class's ancestors in the order Ruby looks a method up, and each member's Ruby notation, such as `::new` or `#brew`, beside its signature and text. On folio's pages, one tint marks the version, page, and section you're reading, and nothing else. Without the setting, or with `theme aliki`, your site keeps the theme it has today. Every version of a site uses the one theme, and every page links your `style-sheet` after folio's style sheet, as after the default theme's. Your site has folio's style sheets, scripts, and fonts once, in a `theme/` folder beside the versions' folders, so with `root trunk` or `root latest`, a build stops when the docs at the root have a file or folder at `theme`. With folio, a class's comment that opens with a heading whose text is the class's name, such as `= Shop::Cart` or `= Cart`, shows without that heading, since the page's title is already the class's name.
@@ -16,10 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - With `versions latest-and-trunk`, the site has trunk's docs and the latest release's, in `latest/`, and no folder for another release or a prerelease. Before your first release, `latest/` has trunk's docs, as without the setting. With `root latest`, the latest release's docs are at the site's root, and trunk's in `trunk/`.
 - With `versions trunk`, the site has trunk's docs alone, in `trunk/` and again in `latest/`, and the front page lists trunk; with `root trunk`, trunk's docs are at the site's root. RDoculous stops a build with `versions trunk` and `root latest`, with a message that gives the line of `root`, since the site has no release to put at its root.
 - With `versions latest`, the site has the latest release's docs alone, in `latest/`, and the front page lists that release; with `root latest`, its docs are at the site's root. Before your first release, the site has trunk's docs, where `root` puts them and again in `latest/`. RDoculous stops a build with `versions latest` and `root trunk`, with a message that gives the line of `root`, since the site leaves trunk out once you tag a release.
-
-### Fixed
-
-- A build that reads RDoculous's record of the sites it built while another build writes it, or after a build stopped while writing it, reads the whole record, where before it could stop with a Ruby backtrace. A record that is cut short stops the build with a message that gives the record's path and says to delete it.
 
 ## [0.8.0] - 2026-12-16
 
@@ -329,7 +331,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/setdef/RDoculous/releases/tag/v0.8.1
 [0.8.0]: https://github.com/setdef/RDoculous/releases/tag/v0.8.0
 [0.7.3]: https://github.com/setdef/RDoculous/releases/tag/v0.7.3
 [0.7.2]: https://github.com/setdef/RDoculous/releases/tag/v0.7.2
