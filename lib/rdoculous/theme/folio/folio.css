@@ -104,7 +104,7 @@ body.folio {
   -webkit-text-size-adjust: 100%;
 }
 
-/* JetBrains Mono draws <=> and != as ligatures; Ruby's notation needs the characters. */
+/* JetBrains Mono draws <=> and != as ligatures; Ruby's notation needs the characters, so every rule that sets the monospace face turns ligatures off. */
 .folio :is(code, kbd, pre, samp, .folio-code, .folio-signature) {
   font-family: var(--folio-mono);
   font-variant-ligatures: none;
@@ -796,7 +796,9 @@ body.folio {
 .rdoculous-diagram svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 
 /*
- * Alerts are graded in ink, so their weight reads before their label does:
+ * GitHub tells its five alerts apart by color. Folio has one tint, kept for
+ * where the reader stands, so alerts are graded in ink, and their weight
+ * reads before their label does:
  * a note sits between two rules, a tip in a hairline box, an important note
  * in a heavy box, a warning under an inverted band, and a caution is inverted
  * whole.
@@ -850,7 +852,11 @@ body.folio {
 
 .folio-column .markdown-alert-warning > :not(.markdown-alert-title) { margin-inline: 20px; }
 
-/* A caution takes the opposite scheme, so its links and code invert with it. */
+/*
+ * A caution takes the opposite scheme, so its links and code invert with it.
+ * light-dark() resolves where a color is computed, so the caution sets its
+ * color and background again from the tokens, or it keeps its parent's.
+ */
 .folio-column .markdown-alert-caution {
   color-scheme: dark;
   padding: 16px 20px;

@@ -5,6 +5,10 @@
  * that CodeBlock writes, and of Aliki's C and shell highlighters, that mean
  * what its highlight.js token means. Only code in a page's main region takes
  * them, so a theme's search results and other chrome keep the theme's ink.
+ * RDoc writes one class, ruby-value, for both numbers and symbols, so both
+ * take the color of a number. A theme links this sheet before its own, so
+ * its own rules can override these, and installs the license notice beside
+ * the style sheets, so a copy of a version's folder keeps it.
  */
 
 /* SPDX-SnippetBegin */

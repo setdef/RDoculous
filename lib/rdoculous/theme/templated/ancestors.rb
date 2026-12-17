@@ -4,7 +4,18 @@ module RDoculous
   class Theme
     class Templated
       class Ancestors < Data.define(:klass)
-        def to_a = [own, *klass.ancestors.map { Ancestor.of(it, relation(it)) }]
+        def to_a
+          # RDoc's list of ancestors follows the order in which Ruby looks a
+          # method up, so it is never sorted or guessed: the class, the
+          # modules it includes with the latest first, then each superclass
+          # and its modules. RDoc lists a module or superclass it hasn't read,
+          # such as Comparable, as a String, which shows by its name; the
+          # first superclass it hasn't read, such as Object, ends the list. A
+          # module that a class and one of its superclasses both include
+          # shows twice, as in RDoc's list (RDoc 8.1.0's
+          # RDoc::NormalClass#ancestors), where Ruby looks it up once.
+          [own, *klass.ancestors.map { Ancestor.of(it, relation(it)) }]
+        end
 
         private def own = Ancestor.new(klass.full_name, nil, "this #{klass.type}")
 
