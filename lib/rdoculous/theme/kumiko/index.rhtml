@@ -1,0 +1,19 @@
+</head>
+<body class="kumiko kumiko-page">
+<%= render '_bar.rhtml' %>
+<div class="kumiko-frame">
+  <main id="content" class="kumiko-main">
+    <div class="kumiko-module kumiko-reading" data-headings>
+<%- if @main_page -%>
+<%= @main_page.description %>
+<%- else -%>
+      <p>This is the API documentation for <%= h @title %>.</p>
+<%- end -%>
+    </div>
+<%= render '_contents.rhtml' %>
+  </main>
+<%= render '_index.rhtml' %>
+</div>
+<%= render '_footer.rhtml' %>
+</body>
+</html>

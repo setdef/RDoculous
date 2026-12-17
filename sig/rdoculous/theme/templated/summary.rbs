@@ -1,0 +1,46 @@
+module RDoculous
+  class Theme
+    class Templated
+      # A member's text in one line: the first sentence of its description's
+      # first paragraph, as plain text.
+      class Summary < Data
+        # A paragraph of a description's HTML, and what it holds.
+        PARAGRAPH: Regexp
+
+        # The text up to the first period, question mark, or exclamation mark
+        # that ends a word.
+        SENTENCE: Regexp
+
+        # What the first paragraph of the member's description holds, as
+        # HTML, or an empty string when the member has no description.
+        attr_reader paragraph: String
+
+        # The path of the page that shows the member, which names it when its
+        # HTML can't be read.
+        attr_reader page: String
+
+        # The summary of +code_object+, a constant, attribute, or method.
+        def self.of: (untyped code_object) -> Summary
+
+        # The summary of +paragraph+, a paragraph's HTML on +page+.
+        def self.new: (String paragraph, String page) -> instance
+                    | (paragraph: String, page: String) -> instance
+
+        # The summary of +paragraph+, a paragraph's HTML on +page+.
+        def initialize: (paragraph: String, page: String) -> void
+
+        # The paragraph's first sentence, as plain text on one line, or the
+        # whole paragraph when no sentence in it ends.
+        def text: () -> String
+
+        private
+
+        # The paragraph's text on one line.
+        def prose: () -> String
+
+        # The paragraph as the text a browser shows of it.
+        def plain: () -> String
+      end
+    end
+  end
+end

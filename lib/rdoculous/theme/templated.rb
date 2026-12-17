@@ -11,7 +11,13 @@ module RDoculous
 
       ALIKI_SCRIPTS = %w[search_navigation.js search_ranker.js search_controller.js c_highlighter.js bash_highlighter.js].freeze
 
+      def self.folder = File.expand_path(basename, __dir__)
+
+      def self.style_sheets = [CodeColors::STYLE_SHEET, "#{folder}/#{basename}.css"]
+
       def self.linked_style_sheets = style_sheets.map { File.basename(it) }
+
+      def self.assets = ["#{folder}/fonts", CodeColors::NOTICE]
 
       def self.partials(_store) = Partials.new(changed: Hash.new)
 

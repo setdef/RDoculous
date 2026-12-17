@@ -1,0 +1,155 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+require_relative "support/cart_source"
+require_relative "theme_test"
+require_relative "templated_parts_test"
+
+class KumikoTest < Minitest::Test
+  FILES = ThemeTest::FILES.merge(
+    "lib/shop/cart.rb" => CartSource::RUBY,
+    "lib/shop/kettle.rb" => "module Shop\n  # = Shop::Kettle\n  #\n  # Boils water.\n  #\n  # == Kettle\n  class Kettle\n  end\nend\n"
+  ).freeze
+
+  NEWEST = ThemeTest::Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES)
+
+  PAGES = [*ThemeTest::PAGES, "Shop/Cart.html"].freeze
+
+  # The ids that kumiko's templates give a page, beside the ids of the
+  # content they show.
+  TEMPLATE_IDS = %w[content search-field search-results index kumiko-contents-heading kumiko-ancestors kumiko-constants kumiko-attributes kumiko-class-methods kumiko-instance-methods].freeze
+
+  def setup
+    @site = Dir.mktmpdir("rdoculous-kumiko-test-")
+    switcher = RDoculous::Switcher.new(versions: [ThemeTest::TRUNK, NEWEST, ThemeTest::OLDER], latest: NEWEST, current: NEWEST)
+    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style:, sidebar: ThemeTest::SIDEBAR), version: NEWEST).write(@site)
+  end
+
+  def teardown = FileUtils.rm_rf(@site)
+
+  def test_renders_every_page_in_kumiko_s_templates = PAGES.each { assert_includes read(it), '<header class="kumiko-bar">', it }
+
+  def test_names_the_project_in_the_bar = assert_includes read("doc/guide_md.html"), '<a class="kumiko-project" href="../index.html">Shop</a>'
+
+  def test_links_each_version_marking_the_current_and_the_latest = assert_equal(
+    [%w[../../trunk/index.html trunk], ['../../v1.2/index.html" aria-current="true', 'v1.2.1 <span class="kumiko-latest">latest</span>']],
+    read("doc/guide_md.html")[%r{<nav class="kumiko-versions".*?</nav>}m].scan(%r{<li><a href="([^>]+)">(.*?)</a></li>}).first(2)
+  )
+
+  def test_lists_every_version_under_all_versions_when_some_aren_t_shown = assert_includes read("index.html").delete("\n"), '<summary>All versions</summary>          <ul>            <li><a href="../trunk/index.html">trunk</a></li>'
+
+  def test_links_the_style_sheets_and_scripts_from_every_page_to_files_the_run_wrote = PAGES.each do |page|
+    read(page).scan(/(?:href|src)="([^"?]+\.(?:css|js))\?/).flatten.each do |asset|
+      assert_path_exists File.expand_path(asset, File.join(@site, "v1.2", File.dirname(page))), "#{page}: #{asset}"
+    end
+  end
+
+  def test_loads_kumiko_s_script_after_the_shared_one = assert_match(%r{js/theme\.js\?.*js/kumiko\.js\?}m, read("doc/guide_md.html"))
+
+  def test_links_the_code_colors_then_kumiko_s_style_sheet_and_none_of_aliki_s = assert_equal %w[code-colors.css kumiko.css], read("doc/guide_md.html").scan(/<link href="[^"]*?([\w.-]+\.css)\?/).flatten
+
+  def test_preloads_the_font_it_sets_text_in = assert_includes read("doc/guide_md.html"), '<link rel="preload" href="../fonts/zen-kaku-gothic-new-latin-400-normal.woff2" as="font"'
+
+  def test_writes_the_fonts_with_their_licenses = %w[
+    fonts/zen-kaku-gothic-new-latin-400-normal.woff2
+    fonts/zen-kaku-gothic-new-latin-ext-700-normal.woff2
+    fonts/iosevka-subset-400-normal.woff2
+    fonts/iosevka-subset-700-normal.woff2
+    fonts/noto-sans-latin-wght-normal.woff2
+    fonts/licenses/ZenKakuGothicNew-OFL.txt
+    fonts/licenses/Iosevka-OFL.txt
+    fonts/licenses/NotoSans-OFL.txt
+  ].each { assert_path_exists File.join(@site, "v1.2", it) }
+
+  def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes read("a11y-syntax-highlighting-license.txt"), "Copyright (c) 2017 Eric Bailey"
+
+  def test_marks_the_page_being_read_in_the_index = assert_includes read("doc/tour/start_md.html"), %(<a href="../../doc/tour/start_md.html" aria-current="page">Start here</a>)
+
+  def test_marks_the_class_being_read_in_the_index = assert_includes read("Shop/Cart.html"), %(<a href="../Shop/Cart.html" aria-current="page"><code>::Cart</code></a>)
+
+  def test_gives_a_class_page_every_id_that_rdoculous_notes_for_it
+    page = RDoculous::HtmlPage::Tag.all(read("Shop/Cart.html")).flat_map(&:anchors)
+
+    assert_equal @notes.anchors.fetch("v1.2/Shop/Cart.html").sort, (page - TEMPLATE_IDS).sort
+  end
+
+  def test_lists_each_member_at_a_glance_with_its_summary = assert_includes read("Shop/Cart.html"), '<div><dt><a href="#method-i-add"><code>#add(item)</code></a></dt><dd>Adds an item.</dd></div>'
+
+  def test_sets_each_member_in_a_row_of_its_own = assert_includes read("Shop/Cart.html"), '<article class="kumiko-row" id="method-c-empty">'
+
+  def test_opens_each_method_s_source_from_its_own_id = assert_includes read("Shop/Cart.html"), '<details class="kumiko-source" id="add-source"><summary>Source<span class="kumiko-hidden"> of #add</span></summary>'
+
+  def test_lists_the_class_s_sections_and_groups_on_the_page = assert_includes read("Shop/Cart.html"), '<li class="kumiko-chapter-name"><a href="#pricing">Pricing</a></li>'
+
+  def test_leaves_out_a_leading_heading_that_repeats_the_class_s_full_name
+    kettle = read("Shop/Kettle.html")
+
+    refute_includes kettle, ">Shop::Kettle</a></h1>"
+    assert_includes kettle, "<p>Boils water.</p>"
+  end
+
+  def test_hides_on_this_page_until_a_guide_s_headings_fill_it = assert_includes read("doc/guide_md.html"), '<details class="kumiko-module kumiko-fold kumiko-contents" open data-contents hidden>'
+
+  def test_names_the_version_in_the_footer = assert_includes read("doc/guide_md.html"), "<p>Shop v1.2.1, the latest release</p>"
+
+  private def style = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Kumiko, sheets: [])
+
+  private def read(path) = File.read(File.join(@site, "v1.2", path))
+end
+
+class KumikoOfOneVersionTest < Minitest::Test
+  # A version of guides alone, with no class or module.
+  VERSION = ThemeTest::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemeTest::FILES.reject { |path, _| path.end_with?(".rb") })
+
+  def setup
+    @site = Dir.mktmpdir("rdoculous-kumiko-test-")
+    switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
+    style = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Kumiko, sheets: [])
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style:), version: VERSION).write(@site)
+  end
+
+  def teardown = FileUtils.rm_rf(@site)
+
+  def test_offers_no_versions_when_there_is_no_other = %w[index.html doc/guide_md.html].each { refute_includes read(it), "kumiko-versions", it }
+
+  def test_lists_no_classes_when_the_docs_have_none = refute_includes read("doc/guide_md.html"), "Classes and modules"
+
+  private def read(path) = File.read(File.join(@site, "trunk", path))
+end
+
+class KumikoFrontPageTest < Minitest::Test
+  # A release as the front page lists it.
+  Release = Data.define(:label, :folder) do
+    def semver = label
+    def gem_version = label
+  end
+
+  LATEST = Release.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]))
+
+  def test_links_kumiko_s_style_sheets_from_the_latest_version_s_folder = Dir.mktmpdir do |site|
+    switcher = RDoculous::Switcher.new(versions: [LATEST], latest: LATEST, current: nil)
+    look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme::Kumiko, sheets: ["/sheets/custom.css"]))
+    RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT).write(site)
+
+    assert_equal %w[v1.2/code-colors.css v1.2/kumiko.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
+  end
+end
+
+class KumikoOverviewTest < Minitest::Test
+  def test_lists_the_constants_of_every_section = assert_equal %w[::MAX], overview.constants.map(&:code)
+
+  def test_lists_the_attributes_of_every_section = assert_equal %w[#capacity #leaf #temperature], overview.attributes.map(&:code)
+
+  def test_shelves_the_methods_of_a_type_by_visibility_public_first = assert_equal(
+    [["Public", %w[#<=> #brew #make_tea]], ["Protected", %w[#history]]],
+    overview.shelves("instance").map { [it.title, it.routines.map(&:code)] }
+  )
+
+  def test_shelves_the_methods_of_every_section_together = assert_equal %w[#<=> #brew #make_tea], overview.shelves("instance").first.routines.map(&:code)
+
+  def test_leaves_out_a_visibility_without_methods = assert_equal %w[Public], overview.shelves("class").map(&:title)
+
+  def test_has_no_shelf_of_a_type_without_methods = assert_empty RDoculous::Theme::Kumiko::Overview.new(RDoculous::Theme::Templated::Chapter.all(Parsed.store.find_class_named("Teapot::Cup"))).shelves("class")
+
+  private def overview = RDoculous::Theme::Kumiko::Overview.new(RDoculous::Theme::Templated::Chapter.all(Parsed.kettle))
+end

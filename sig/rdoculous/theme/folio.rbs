@@ -4,28 +4,8 @@ module RDoculous
     # the project's tint kept for where the reader stands, and each member of
     # a class set beside its Ruby notation, such as ::new or #brew.
     class Folio < Templated
-      # The folder of folio's templates, style sheet, script, and fonts.
-      FOLDER: String
-
-      # Folio's style sheet, which RDoc copies into each version's docs and
-      # links from each page before a project's.
-      STYLESHEET: String
-
-      # What the theme copies into each version's docs beside Aliki's files:
-      # the folder of the fonts folio's style sheet loads, with their
-      # licenses, and the notice that the license of the colors of code asks
-      # to accompany them.
-      ASSETS: Array[String]
-
-      # Folio's folder.
-      def self.folder: () -> String
-
-      # The colors of code, then folio's style sheet, so folio's rules come
-      # later in the cascade.
-      def self.style_sheets: () -> Array[String]
-
-      # The fonts and the notice of the code colors' license.
-      def self.assets: () -> Array[String]
+      # folio.
+      def self.basename: () -> String
 
       # Archivo's upright Latin face, which every page sets its text in.
       def self.preloaded_fonts: () -> Array[String]

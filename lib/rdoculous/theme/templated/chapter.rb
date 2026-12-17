@@ -12,7 +12,7 @@ module RDoculous
 
         private def listings = [Group.new(aref, Constant, constants), Group.new(aref, Attribute, attributes)]
 
-        private def method_groups = klass.methods_by_type(section).flat_map { |type, visibilities| typed(type, visibilities) }
+        def method_groups = klass.methods_by_type(section).flat_map { |type, visibilities| typed(type, visibilities) }
 
         private def typed(type, visibilities) = visibilities.map { |visibility, routines| MethodGroup.new(aref, type, visibility, routines) }
 

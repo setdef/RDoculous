@@ -1,0 +1,15 @@
+</head>
+<body class="kumiko kumiko-page">
+<%= render '_bar.rhtml' %>
+<div class="kumiko-frame">
+  <main id="content" class="kumiko-main" aria-label="Page <%= h current.full_name %>">
+    <div class="kumiko-module kumiko-reading" data-headings>
+<%= current.description %>
+    </div>
+<%= render '_contents.rhtml' %>
+  </main>
+<%= render '_index.rhtml' %>
+</div>
+<%= render '_footer.rhtml' %>
+</body>
+</html>

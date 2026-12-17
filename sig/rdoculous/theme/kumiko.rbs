@@ -1,0 +1,17 @@
+module RDoculous
+  class Theme
+    # The kumiko theme: a class page is a mosaic of hairline-ruled modules,
+    # so its description, its ancestors, and every member at a glance share
+    # the first screen, and each member below is one row of its signature
+    # beside its text; a guide or a source page reads in one calm module in
+    # a frame that packs and centers.
+    class Kumiko < Templated
+      # kumiko.
+      def self.basename: () -> String
+
+      # Zen Kaku Gothic New's regular Latin face, which every page sets its
+      # text in.
+      def self.preloaded_fonts: () -> Array[String]
+    end
+  end
+end

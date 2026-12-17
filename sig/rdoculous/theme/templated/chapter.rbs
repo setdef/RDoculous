@@ -35,13 +35,14 @@ module RDoculous
         # title, or members.
         def listed?: () -> bool
 
+        # A group of its methods for each type and visibility, in the page's
+        # order, those without members included.
+        def method_groups: () -> Array[MethodGroup]
+
         private
 
         # The groups of its constants and its attributes.
         def listings: () -> Array[Group]
-
-        # A group of its methods for each type and visibility.
-        def method_groups: () -> Array[MethodGroup]
 
         # A group of its methods of +type+ for each visibility in
         # +visibilities+.

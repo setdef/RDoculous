@@ -267,3 +267,22 @@ class TemplatedAncestorsTest < Minitest::Test
     RDoculous::Theme::Templated::Ancestors.new(store.find_class_or_module(name)).to_a
   end
 end
+
+class TemplatedSummaryTest < Minitest::Test
+  def test_gives_the_first_sentence_of_the_first_paragraph = assert_equal "Brews a cup.", summary("# Brews a cup. Then pours it.\n#\n# Raises.\n")
+
+  def test_gives_the_text_without_its_markup = assert_equal "Adds a leaf to the pot.", summary("# Adds a +leaf+ to the <b>pot</b>.\n")
+
+  def test_gives_a_paragraph_without_a_sentence_s_end_whole = assert_equal "Brews a cup of tea", summary("# Brews a cup\n# of tea\n")
+
+  def test_keeps_a_period_inside_a_word = assert_equal "Reads v1.2 notes.", summary("# Reads v1.2 notes. Then stops.\n")
+
+  def test_gives_an_empty_string_for_a_method_without_a_description = assert_equal "", summary("")
+
+  private def summary(comment)
+    options = RDoc::Options.new
+    store = RDoc::Store.new(options)
+    RDoc::Parser::Ruby.new(store.add_file("lib/teapot.rb"), "class Kettle\n#{comment}def brew = 1\nend\n", options, RDoc::Stats.new(store, 0)).scan
+    RDoculous::Theme::Templated::Summary.of(store.find_class_named("Kettle").method_list.first).text
+  end
+end

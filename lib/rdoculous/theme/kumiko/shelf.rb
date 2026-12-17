@@ -1,0 +1,15 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class Theme
+    class Kumiko
+      class Shelf < Data.define(:visibility, :groups)
+        def title = visibility.to_s.capitalize
+
+        def routines = Templated::Routine.all(groups.flat_map(&:code_objects))
+
+        def empty? = groups.all?(&:empty?)
+      end
+    end
+  end
+end

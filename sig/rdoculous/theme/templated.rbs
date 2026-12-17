@@ -26,10 +26,21 @@ module RDoculous
       @scripts: Array[String]
       @template_dir: Pathname
 
+      # The base name of the theme's folder, beside this class's file, and
+      # of its style sheet in that folder: folio for the folio theme.
+      def self.basename: () -> String
+
       # The folder of the theme's templates, style sheet, script, and fonts.
       def self.folder: () -> String
 
-      # What the theme copies into each version's docs beside Aliki's files.
+      # The colors of code, then the theme's style sheet, so the theme's
+      # rules come later in the cascade.
+      def self.style_sheets: () -> Array[String]
+
+      # What the theme copies into each version's docs beside Aliki's files:
+      # the folder of the fonts its style sheet loads, with their licenses,
+      # and the notice that the license of the colors of code asks to
+      # accompany them.
       def self.assets: () -> Array[String]
 
       # The paths in a version's folder of the fonts that each page has the

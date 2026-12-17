@@ -1,0 +1,15 @@
+<%- kumiko_contents = contents(rel_prefix, defined?(current) ? current : nil) -%>
+<nav class="kumiko-index" id="index" aria-label="Index">
+<%- kumiko_contents.roots.each do |kumiko_root| -%>
+  <details class="kumiko-module kumiko-fold"<%= " open" if kumiko_contents.open_section?(kumiko_root) %>>
+    <summary class="kumiko-tab"><h2><%= h kumiko_root.anchor_text %></h2></summary>
+    <%= kumiko_contents.list(kumiko_root, "kumiko-tree") %>
+  </details>
+<%- end -%>
+<%- unless @classes.empty? -%>
+  <details class="kumiko-module kumiko-fold"<%= " open" unless kumiko_contents.closes_other_sections? %>>
+    <summary class="kumiko-tab"><h2>Classes and modules</h2></summary>
+    <div class="kumiko-tree"><%= class_index(rel_prefix, defined?(klass) ? klass : nil).html %></div>
+  </details>
+<%- end -%>
+</nav>

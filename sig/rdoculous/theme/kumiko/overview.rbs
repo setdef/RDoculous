@@ -1,0 +1,45 @@
+module RDoculous
+  class Theme
+    class Kumiko
+      # A class's members at a glance, as the first screen of its page lists
+      # them: its constants, its attributes, and its methods of each type by
+      # visibility, from every section of the page.
+      class Overview < Data
+        # The order of the visibilities: public, protected, then private.
+        VISIBILITIES: Array[Symbol]
+
+        # The sections of the class's page.
+        attr_reader chapters: Array[Templated::Chapter]
+
+        # The members of the class whose page's sections are +chapters+.
+        def self.new: (Array[Templated::Chapter] chapters) -> instance
+                    | (chapters: Array[Templated::Chapter]) -> instance
+
+        # The members of the class whose page's sections are +chapters+.
+        def initialize: (chapters: Array[Templated::Chapter]) -> void
+
+        # Its constants, in the page's order.
+        def constants: () -> Array[Templated::Constant]
+
+        # Its attributes, in the page's order.
+        def attributes: () -> Array[Templated::Attribute]
+
+        # Its methods of +type+, class or instance, on a shelf for each
+        # visibility that has any, public first; none when it has no methods
+        # of +type+.
+        def shelves: (String type) -> Array[Shelf]
+
+        private
+
+        # The groups of methods of +type+ and +visibility+ from every section.
+        def groups_of: (String type, Symbol visibility) -> Array[Templated::MethodGroup]
+
+        # The groups of methods of every section, by their type and visibility.
+        def shelved: () -> Hash[[String, Symbol], Array[Templated::MethodGroup]]
+
+        # The groups of methods of every section.
+        def method_groups: () -> Array[Templated::MethodGroup]
+      end
+    end
+  end
+end
