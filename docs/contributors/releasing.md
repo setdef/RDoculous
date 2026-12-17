@@ -38,12 +38,12 @@ A release ships an app only for a platform on which CI runs the gate, so every a
 
 ## RDoculous's docs site
 
-After each release from trunk, CI's last job, **Docs site**, calls `github-pages.yml` by its path, so RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built as every project's is: by the release just published. `.config/rdoculous/config.kdl` holds the site's settings.
+RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release from trunk, as every project's is: by the release just published. `.config/rdoculous/config.kdl` holds the site's settings.
 
-- **The path pins the release.** GitHub takes a workflow that a job calls by its path from the caller's commit, so the workflow looks for the tag on the commit that the CI run tested, which is the commit Cutter tags when it releases. A pin by tag or branch can't follow the release: GitHub reads a `uses:` line without expressions, and a branch's tip when the run starts may be a newer commit than the one released.
-- **The job runs in CI, after the release job.** Cutter tags and publishes with the run's token, and GitHub doesn't start a workflow for a tag or a release made with that token, so a workflow that runs on a pushed tag or a published release would never run. Nor does GitHub send a `workflow_run` event when a run that Cutter started with `workflow_dispatch` ends, as the run of each version commit is.
+- **CI calls the workflow by its path, which pins the release.** GitHub takes a workflow that a job calls by its path from the caller's commit, so the workflow looks for the tag on the commit that the CI run tested, which is the commit Cutter tags when it releases. A pin by tag or branch can't follow the release: GitHub reads a `uses:` line without expressions, and a branch's tip when the run starts may be a newer commit than the one released.
+- **The docs build is a job of CI, not a workflow of its own.** Cutter tags and publishes with the run's token, and GitHub doesn't start a workflow for a tag or a release made with that token, so a workflow that runs on a pushed tag or a published release would never run. A workflow that a `workflow_run` event starts runs from the last commit on the default branch, and a `./` call takes its workflow from the caller's commit, so that workflow would call `github-pages.yml` at trunk's tip, which may be newer than the commit Cutter tagged.
 - **Only a release from trunk deploys.** The repository's settings let only trunk deploy to the `github-pages` environment. A release from a `release/X.Y` branch is older than trunk's newest, and would replace the site with one built by an older RDoculous. A release of a tag that a person pushed doesn't deploy either; the next release from trunk does.
-- **The site leaves out what only contributors read:** the reference of `lib/` and `sig/`, this folder, and the files at the root for contributors and their agents. RDoculous ships as an app, so no reader calls its classes, and `sig/external` holds the signatures of other projects' gems.
+- **The site leaves out what only contributors read,** such as the reference of `lib/` and `sig/`. RDoculous ships as an app, so no reader calls its classes, and `sig/external` holds the signatures of other projects' gems.
 
 ### Traps
 
