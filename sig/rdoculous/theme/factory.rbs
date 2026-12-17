@@ -4,21 +4,28 @@ module RDoculous
     # options.generator.new(store, options), as it would make one from a
     # generator's class.
     class Factory < Data
+      # The class of the themes this factory makes: Theme, or a subclass of it
+      # that renders its own templates.
+      attr_reader theme: singleton(Theme)
+
       # How each page of the run looks.
       attr_reader look: Look
 
       # What the run renders.
       attr_reader part: _Part
 
-      # The factory of themes that render +part+ as +look+ says.
-      def self.new: (Look look, _Part part) -> instance
-                  | (look: Look, part: _Part) -> instance
+      # The factory of the +theme+ class's themes, which render +part+ as +look+
+      # says.
+      def self.new: (singleton(Theme) theme, Look look, _Part part) -> instance
+                  | (theme: singleton(Theme), look: Look, part: _Part) -> instance
 
-      # The factory of themes that render +part+ as +look+ says.
-      def initialize: (look: Look, part: _Part) -> void
+      # The factory of the +theme+ class's themes, which render +part+ as +look+
+      # says.
+      def initialize: (theme: singleton(Theme), look: Look, part: _Part) -> void
 
-      # The theme that renders the part, whose files +store+ holds, as
-      # +options+ say, with the look's switcher on each page.
+      # The theme, of the factory's theme class, that renders the part, whose
+      # files +store+ holds, as +options+ say, with the look's switcher on each
+      # page.
       def new: (RDoc::Store store, RDoc::Options options) -> Theme
 
       # Runs RDoc on its command line +arguments+, with this factory as the

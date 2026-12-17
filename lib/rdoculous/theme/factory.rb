@@ -2,8 +2,8 @@
 
 module RDoculous
   class Theme
-    class Factory < Data.define(:look, :part)
-      def new(store, options) = Theme.new(store, options, look, part)
+    class Factory < Data.define(:theme, :look, :part)
+      def new(store, options) = theme.new(store, options, look, part)
 
       def run(arguments)
         written(arguments)
