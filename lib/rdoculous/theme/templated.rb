@@ -9,6 +9,8 @@ module RDoculous
 
       CODE_COLORS_LICENSE = "#{FOLDER}/a11y-syntax-highlighting-license.txt"
 
+      THEME_SCRIPT = "#{FOLDER}/theme.js"
+
       ALIKI_SCRIPTS = %w[search_navigation.js search_ranker.js search_controller.js c_highlighter.js bash_highlighter.js].freeze
 
       def self.linked_style_sheets = style_sheets.map { File.basename(it) }
@@ -17,14 +19,16 @@ module RDoculous
 
       def initialize(store, options, look, part)
         super
-        @aliki_scripts = ALIKI_SCRIPTS.map { "#{@template_dir}/js/#{it}" }
+        # Aliki's scripts come from Aliki's folder, so they're found before the
+        # theme's folder takes its place.
+        @scripts = [*ALIKI_SCRIPTS.map { "#{@template_dir}/js/#{it}" }, THEME_SCRIPT]
         @template_dir = Pathname(self.class.folder)
       end
 
       def write_style_sheet
         super
-        FileUtils.cp(@aliki_scripts, "js", noop: dry_run)
-        FileUtils.cp_r(self.class.assets, ".", noop: dry_run)
+        install(@scripts, "js")
+        install(self.class.assets, ".")
       end
 
       def project = look.name
@@ -32,6 +36,11 @@ module RDoculous
       def versions = Versions.new(switcher)
 
       def class_index(prefix, current) = ClassIndex.new(grouped: group_classes_by_namespace_for_sidebar(classes), prefix:, current: current&.full_name.to_s)
+
+      private def install(files, folder)
+        FileUtils.mkdir_p(folder, noop: dry_run)
+        FileUtils.cp_r(files, folder, noop: dry_run)
+      end
     end
   end
 end

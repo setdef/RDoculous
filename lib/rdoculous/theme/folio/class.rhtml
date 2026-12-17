@@ -9,7 +9,7 @@
     <p class="folio-kind"><%= klass.type %></p>
   </div>
   <main id="content" class="folio-column folio-class" aria-labelledby="<%= h klass.aref %>">
-    <section class="folio-description" data-folio-headings aria-label="Description">
+    <section class="folio-description" data-headings aria-label="Description">
 <%= RDoculous::Theme::Templated::Description.new(klass).html %>
     </section>
     <div class="folio-side">
@@ -38,7 +38,7 @@
           </ul></dd></div>
         </dl>
       </section>
-      <nav class="folio-contents" aria-labelledby="folio-contents-heading" data-folio-contents<%= " hidden" unless folio_chapters.any?(&:listed?) %>>
+      <nav class="folio-contents" aria-labelledby="folio-contents-heading" data-contents<%= " hidden" unless folio_chapters.any?(&:listed?) %>>
         <h2 id="folio-contents-heading">On this page</h2>
         <ol>
 <%- folio_chapters.each do |chapter| -%>

@@ -60,7 +60,7 @@
 
 /*
  * The scheme follows the reader's system until they press the toggle, which
- * folio.js records in the color-scheme meta element; these rules carry that
+ * theme.js records in the color-scheme meta element; these rules carry that
  * record into the cascade, so every light-dark() color follows it.
  */
 :root {
@@ -558,7 +558,7 @@ body.folio {
 
 .folio-contents > ol > li { padding: 4px 0; line-height: 1.4; }
 
-.folio-contents > ol > li.folio-subheading > a { padding-left: 16px; }
+.folio-contents > ol > li.rdoculous-subheading > a { padding-left: 16px; }
 
 .folio-contents a { text-decoration: none; }
 
@@ -699,7 +699,7 @@ body.folio {
 
 .folio-column details[open] > summary { margin-bottom: var(--folio-unit); }
 
-.folio-table {
+.rdoculous-table {
   max-width: 100%;
   margin: 24px 0;
   overflow-x: auto;

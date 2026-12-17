@@ -17,11 +17,16 @@ module RDoculous
       # them, which a theme that links them copies beside its style sheets.
       CODE_COLORS_LICENSE: String
 
+      # The script that every such theme's pages load: the scheme toggle, the
+      # search, the prose's headings in "On this page", the mark on the
+      # reader's section, and a scrolling region around each table.
+      THEME_SCRIPT: String
+
       # The scripts of Aliki's that each page loads, from Aliki's folder: its
       # search, and its highlighters of C and shell.
       ALIKI_SCRIPTS: Array[String]
 
-      @aliki_scripts: Array[String]
+      @scripts: Array[String]
       @template_dir: Pathname
 
       # The folder of the theme's templates, style sheet, script, and fonts.
@@ -44,9 +49,10 @@ module RDoculous
       def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
 
       # Writes what Aliki's theme writes from the theme's folder, the theme's
-      # style sheet and a project's, and the theme's script, then Aliki's
-      # scripts of search and highlighting, the theme's assets, RDoculous'
-      # script, and the notice of Aliki's license into the docs' folder.
+      # style sheets and a project's, then Aliki's scripts of search and
+      # highlighting, the script of every such theme, the theme's assets,
+      # RDoculous' script, and the notice of Aliki's license into the docs'
+      # folder.
       def write_style_sheet: () -> void
 
       # The project's name, which each page shows.
@@ -59,6 +65,12 @@ module RDoculous
       # the root of the docs is +prefix+, which marks +current+ when it is
       # one of them.
       def class_index: (Pathname prefix, RDoc::ClassModule? current) -> ClassIndex
+
+      private
+
+      # Copies +files+ into +folder+ of the docs, which it makes when it is
+      # missing.
+      def install: (Array[String] files, String folder) -> void
     end
   end
 end

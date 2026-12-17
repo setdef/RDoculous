@@ -3,7 +3,7 @@
 <%= render '_running_head.rhtml' %>
 <div class="folio-sheet">
   <div class="folio-mast"><p><code><%= h current.full_name %></code></p></div>
-  <main id="content" class="folio-column" data-folio-headings aria-label="Page <%= h current.full_name %>">
+  <main id="content" class="folio-column" data-headings aria-label="Page <%= h current.full_name %>">
 <%= current.description %>
   </main>
   <aside class="folio-side"><%= render '_contents.rhtml' %></aside>

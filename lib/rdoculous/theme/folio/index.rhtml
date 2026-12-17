@@ -3,7 +3,7 @@
 <%= render '_running_head.rhtml' %>
 <div class="folio-sheet">
   <div class="folio-mast"><%- if @main_page -%><p><code><%= h @main_page.full_name %></code></p><%- end -%></div>
-  <main id="content" class="folio-column" data-folio-headings>
+  <main id="content" class="folio-column" data-headings>
 <%- if @main_page -%>
 <%= @main_page.description %>
 <%- else -%>
