@@ -1,6 +1,6 @@
 module RDoculous
-  # What a site's releases must answer, to say which of them the site has
-  # docs for by their versions: the oldest-version setting.
+  # An oldest version, which says for each release whether the site has docs
+  # for it: OldestVersion, or NoOldestVersion when the site has no setting.
   interface _Oldest
     # Whether the site has docs for the release that +tag+ names.
     def admits?: (Release::Tag tag) -> bool
