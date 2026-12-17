@@ -65,7 +65,7 @@ class ListingTest < Minitest::Test
 
   def test_shows_the_leading_comment = assert_includes html, "<p>Run it with <code>ruby examples/cart/app.rb</code>.</p>"
 
-  def test_shows_the_source_under_its_heading = assert_equal ["<code>app.rb</code>", "Source"], headings
+  def test_shows_the_source_under_its_heading = assert_equal [[1, "<code>app.rb</code>"], [2, "Source"]], document.table_of_contents.map { [it.level, it.plain_html] }
 
   def test_shows_the_whole_source_as_ruby = assert_equal [[:ruby, SOURCE]], verbatims.map { [it.format, it.text] }
 
