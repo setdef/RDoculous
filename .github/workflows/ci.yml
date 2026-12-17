@@ -251,11 +251,22 @@ jobs:
   # Poka-Yoke Mutation runs the tests once for each defect it puts into the
   # code, far longer than the gate takes, so it runs apart from the gate, on
   # Linux alone. `rake pym` fails when the miss rate is over andon in
-  # .config/pym/config.kdl, and the release waits for it.
+  # .config/pym/config.kdl, and the release waits for it. pym already runs
+  # as many processes as a runner has processors, so each job verifies one
+  # shard of the scope (tasks/pym/shard.rb), and the jobs run at once. To
+  # split the scope further, add a shard to the list. The shards are there
+  # because pym 0.2.0 can't verify the whole scope within the job's 60
+  # minutes (setdef/PokaYokeMutation#170); once a release of pym that can
+  # is in mise.toml, go back to one job that runs `rake pym`, and delete
+  # tasks/pym/shard.rb and its test.
   pym:
-    name: Poka-Yoke Mutation
+    name: Poka-Yoke Mutation (shard ${{ matrix.shard }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -275,14 +286,17 @@ jobs:
         run: bin/setup
 
       - name: Verify the tests
-        run: mise x -- bundle exec rake pym
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: mise x -- bundle exec rake "pym[${SHARD},${SHARDS}]"
 
       # The log lists each defect that no test rejected, for whoever
       # answers a failed run.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
         with:
-          name: poka-yoke-mutation-log
+          name: poka-yoke-mutation-log-${{ matrix.shard }}
           path: reports/mutation/
           if-no-files-found: ignore
 

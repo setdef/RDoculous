@@ -85,12 +85,23 @@ task :alibi do
   sh "alibi"
 end
 
+# With a shard and a count of shards, as in `rake "pym[2,4]"`, which CI's jobs
+# run, pym verifies only that shard's files of the scope (tasks/pym/shard.rb),
+# until a release of pym can verify the whole scope in CI
+# (setdef/PokaYokeMutation#170).
 desc "Fail when Poka-Yoke Mutation's miss rate is over andon in .config/pym/config.kdl"
-task :pym do
+task :pym, %i[shard shards] do |_, args|
+  require_relative "pym/shard"
+  scope = []
+  if args.shard
+    scope = PymShard.new(number: args.shard, count: args.shards).files(Dir[PymShard::SCOPE])
+    # pym reads its whole scope from its settings when -s names no file.
+    next puts "Shard #{args.shard} of #{args.shards} holds no file of #{PymShard::SCOPE}" if scope.empty?
+  end
   # pym starts the project's Ruby and sets up the project's bundle itself, so
   # it runs outside the bundle that runs this task (its documentation:
   # "Run pym by name ... not through bundle exec").
-  Bundler.with_unbundled_env { sh "pym", "verify" }
+  Bundler.with_unbundled_env { sh "pym", "verify", *(["-s", *scope] unless scope.empty?) }
 end
 
 namespace :rbs do

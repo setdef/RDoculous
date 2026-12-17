@@ -12,6 +12,20 @@ Gate is separate from CI so that each push gets its own verdict within minutes, 
 
 Poka-Yoke Mutation takes far longer than the gate, so it runs only in CI, and the release waits for it.
 
+### Shards of Poka-Yoke Mutation
+
+CI splits Poka-Yoke Mutation's scope into shards, and runs each in a job of its own, at once. The split is there because pym 0.2.0 can't verify the whole scope within the job's 60 minutes ([setdef/PokaYokeMutation#170](https://github.com/setdef/PokaYokeMutation/issues/170)). Once a release of pym that can is in `mise.toml`, go back to one job that runs `rake pym`, and delete this section, `tasks/pym/`, and `test/gate/pym_shard_test.rb`. `rake "pym[2,4]"` verifies the second of four shards, and `rake pym` verifies the whole scope. These choices shape the split:
+
+- **Shards, not more processes, or stored results.** pym already starts one process for each of a runner's processors, and more processes than processors only slow each red rabbit toward its time limit. pym's stored results hold only while no file in scope changes, so most pushes would run every red rabbit anyway.
+- **Each shard is a set of files.** A file's shard comes from a CRC-32 of its path, so a new file leaves every other file in its shard, and each shard's time changes only with its own files. The split doesn't read measured times, so it can't go stale, and the shards' times can differ by a quarter or more.
+- **The shards' jobs together pass only what one verification would.** A miss fails its shard's job, since `andon` is 0. With a higher `andon`, each shard would have to stay at or below it, which is as strict as one verification or stricter, because the whole scope's miss rate is an average of the shards'.
+- **Every shard repeats the setup and the green rabbit test,** about a minute of tests and a few of setup, so splitting further saves less each time.
+
+#### Traps
+
+- **`test/gate/pym_shard_test.rb` checks that CI runs every shard,** numbered from 1, and that `PymShard::SCOPE` is the `scope` in `.config/pym/config.kdl`. A shard missing from the list would leave its files unverified.
+- **A shard's job name holds its number,** so adding a shard adds a name. Add one only while trunk is green, for the reason in the traps at the end of this page.
+
 ## Releases
 
 Nobody tags or publishes by hand. Cutter releases a passing CI run on trunk when `CHANGELOG.md` lists something new under `## [Unreleased]`, so an entry there is a request to release. To land a change that shouldn't release yet, land it without its entry, or behind a flag. `.config/cutter.yml` lists the files that contain RDoculous's version, so that each app's `rdoculous --version` states the release.
