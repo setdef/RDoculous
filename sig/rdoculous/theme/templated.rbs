@@ -9,6 +9,11 @@ module RDoculous
       # The folder of what every theme of its own templates may share.
       FOLDER: String
 
+      # The page head that every such theme's _head.rhtml renders: the
+      # page's metadata, its style sheets and scripts, and a preload of each
+      # font the theme names.
+      HEAD: String
+
       # The script that every such theme's pages load: the scheme toggle, the
       # search, the prose's headings in "On this page", the mark on the
       # reader's section, and a scrolling region around each table.
@@ -26,6 +31,10 @@ module RDoculous
 
       # What the theme copies into each version's docs beside Aliki's files.
       def self.assets: () -> Array[String]
+
+      # The paths in a version's folder of the fonts that each page has the
+      # browser fetch before its style sheets ask for them.
+      def self.preloaded_fonts: () -> Array[String]
 
       # The paths of the theme's style sheets in a version's folder, the
       # style sheets of the theme's that each page links, in order.

@@ -47,6 +47,8 @@ class FolioTest < Minitest::Test
 
   def test_links_the_code_colors_then_folio_s_style_sheet_and_none_of_aliki_s = assert_equal %w[code-colors.css folio.css], read("doc/guide_md.html").scan(/<link href="[^"]*?([\w.-]+\.css)\?/).flatten
 
+  def test_preloads_the_font_it_sets_text_in = assert_includes read("doc/guide_md.html"), '<link rel="preload" href="../fonts/archivo-latin-wght-normal.woff2" as="font"'
+
   def test_leads_rdoculous_s_script_to_the_site_s_libraries_from_the_page = assert_includes read("doc/tour/start_md.html"), %(data-libraries="../../../libraries")
 
   def test_writes_aliki_s_search_and_its_index = %w[js/search_controller.js js/search_ranker.js js/search_navigation.js js/search_data.js aliki-license.txt].each { assert_path_exists File.join(@site, "v1.2", it) }

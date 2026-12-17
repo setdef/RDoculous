@@ -26,6 +26,9 @@ module RDoculous
 
       # The fonts and the notice of the code colors' license.
       def self.assets: () -> Array[String]
+
+      # Archivo's upright Latin face, which every page sets its text in.
+      def self.preloaded_fonts: () -> Array[String]
     end
   end
 end

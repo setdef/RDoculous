@@ -14,6 +14,8 @@ module RDoculous
       def self.style_sheets = [CodeColors::STYLE_SHEET, STYLESHEET]
 
       def self.assets = ASSETS
+
+      def self.preloaded_fonts = %w[fonts/archivo-latin-wght-normal.woff2]
     end
   end
 end
