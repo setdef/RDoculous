@@ -44,6 +44,12 @@ module RDoculous
     # can't check.
     def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
+    # The faults of +document+, a file whose shape matches the schema, that
+    # KDL Schema can't describe: a file that a setting gives and HEAD lacks,
+    # a call's regular expression, an oldest version, and a root setting that
+    # the versions setting leaves nothing to mean.
+    def beyond_schema: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+
     # The KDL document +text+ is.
     def parse: (String text) -> Ferro::Kdl::KdlDocument
 

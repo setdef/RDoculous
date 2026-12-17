@@ -24,7 +24,11 @@ module RDoculous
       Settings.of(document)
     end
 
-    private def faults(document) = @schema.faults(document).then { it.empty? ? [*CommittedFile.faults(document, @head), *Call.faults(document), *OldestVersion.faults(document)] : it }
+    private def faults(document) = @schema.faults(document).then { it.empty? ? beyond_schema(document) : it }
+
+    # KDL Schema describes a file's shape, so these faults of a file of the
+    # right shape are found apart from it.
+    private def beyond_schema(document) = [*CommittedFile.faults(document, @head), *Call.faults(document), *OldestVersion.faults(document), *RootClash.faults(document)]
 
     private def parse(text)
       Ferro::Kdl::KdlDocument.parse(text)

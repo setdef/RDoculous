@@ -1,0 +1,19 @@
+module RDoculous
+  # A root setting that the versions setting leaves nothing to mean, such as
+  # root latest with versions trunk, which builds no release to put at the
+  # site's root.
+  module RootClash
+    # The value of versions and the value of root, in that order, of each
+    # pair that leaves root nothing to mean, with the fault's message.
+    MESSAGES: Hash[Array[String?], String]
+
+    # The fault at the line of the root setting of +document+, a settings
+    # file that matches Schema::SETTINGS, when its versions setting leaves
+    # the root nothing to mean, or none.
+    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+
+    # The fault at +root+'s line when +versions+, or the default without a
+    # versions setting, leaves +root+ nothing to mean, or nil.
+    def self.fault: (Setting root, Setting? versions) -> Fault?
+  end
+end

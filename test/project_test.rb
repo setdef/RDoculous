@@ -31,6 +31,16 @@ class ProjectTest < Minitest::Test
     repository&.delete
   end
 
+  def test_has_only_trunk_as_its_latest_version_with_versions_trunk
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions trunk\n").commit(tag: "v1.0.0")
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+
+    assert_equal [%w[trunk trunk]], project.versions.map { [it.label, it.folder.path] }
+    assert_same project.versions.first, project.latest
+  ensure
+    repository&.delete
+  end
+
   def test_s_latest_release_is_one_of_its_versions
     project = self.project
 

@@ -61,6 +61,6 @@ module RDoculous
 
     # Which releases the site has docs for: those the oldest version admits,
     # as the lineup chooses them (_Lineup#selection).
-    def selection: () -> Selection
+    def selection: () -> _Selection
   end
 end

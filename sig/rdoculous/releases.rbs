@@ -19,7 +19,7 @@ module RDoculous
   class Releases[R < _Prerelease]
     @tags: Array[Release::Tag]
     @latest_folder: SiteFolder
-    @selection: Selection
+    @selection: _Selection
     @release: ^(Release::Tag, SiteFolder) -> R
     @to_a: Array[R]?
 
@@ -27,7 +27,7 @@ module RDoculous
     # as +selection+ chooses them, where the latest folder of the site is
     # +latest_folder+, each made by the block from its tag and the folder of
     # its docs.
-    def initialize: (Array[Release::Tag] tags, latest_folder: SiteFolder, selection: Selection) { (Release::Tag tag, SiteFolder folder) -> R } -> void
+    def initialize: (Array[Release::Tag] tags, latest_folder: SiteFolder, selection: _Selection) { (Release::Tag tag, SiteFolder folder) -> R } -> void
 
     # Each release the site has docs for, highest first, made once: of the
     # releases that the selection's oldest version admits, the release of

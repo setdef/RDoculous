@@ -14,7 +14,7 @@ module RDoculous
     # The releases that the site has docs for, as +selection+ chooses them,
     # whose docs are built from the files that +sources+ select, where the
     # latest folder of the site is +latest_folder+.
-    def releases: (Sources sources, SiteFolder latest_folder, Selection selection) -> _Releases[Release]
+    def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> _Releases[Release]
 
     # The paths of the files that every version's docs are built from,
     # whatever the settings say.
@@ -54,7 +54,7 @@ module RDoculous
     # as +selection+ chooses them, whose docs are built from the files that
     # +sources+ select, where the latest folder of the site is
     # +latest_folder+.
-    def releases: (Sources sources, SiteFolder latest_folder, Selection selection) -> Releases[Release]
+    def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> Releases[Release]
 
     # The paths of the files that every version's docs are built from,
     # whatever the settings say: Sources::DOCUMENTED.

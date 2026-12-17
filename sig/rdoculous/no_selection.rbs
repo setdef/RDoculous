@@ -1,0 +1,14 @@
+module RDoculous
+  # The selection of no release: a site with docs for trunk alone, as for a
+  # project without releases.
+  class NoSelection
+    # The one value of the class.
+    NONE: NoSelection
+
+    # None, whatever +tags+ are.
+    def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
+
+    # None, whatever +tags+ are.
+    def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+  end
+end

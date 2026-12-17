@@ -1,0 +1,9 @@
+module RDoculous
+  module Lineup
+    # A site with docs for trunk alone, whatever releases the project has.
+    class TrunkAlone
+      # NoSelection, whatever +oldest+ is.
+      def selection: (_Oldest oldest) -> NoSelection
+    end
+  end
+end

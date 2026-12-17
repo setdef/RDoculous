@@ -3,7 +3,7 @@ module RDoculous
   interface _Lineup
     # Which releases the site has docs for, among those that +oldest+, the
     # oldest version, admits.
-    def selection: (_Oldest oldest) -> Selection
+    def selection: (_Oldest oldest) -> _Selection
   end
 
   # Which versions a site has docs for, by the value of the versions setting.
@@ -11,7 +11,7 @@ module RDoculous
     # The Lineup of each value of the versions setting, by the value: a
     # TrunkAndReleases with a Series of MajorVersion for major, of
     # MinorVersion for minor, of PatchVersion for patch, and with NoSeries
-    # for latest-and-trunk.
+    # for latest-and-trunk; and TrunkAlone for trunk.
     NAMED: Hash[String, _Lineup]
   end
 end

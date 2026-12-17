@@ -1,4 +1,14 @@
 module RDoculous
+  # Which releases of a project a site has docs for, such as a Selection.
+  interface _Selection
+    # The tags among +tags+ whose releases may have docs, in their order.
+    def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
+
+    # The first of +tags+ that has a folder for the releases it shares a
+    # version with, with that folder (_Series#folders).
+    def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+  end
+
   # Which releases of a project a site has docs for: those no older than the
   # oldest version, one for each series that shares a folder.
   class Selection < Data

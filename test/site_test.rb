@@ -162,6 +162,19 @@ class SiteTest < Minitest::Test
     repository&.delete
   end
 
+  def test_has_trunk_alone_in_trunk_and_latest_with_versions_trunk = in_folder do |public|
+    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions trunk\n", "README.md" => "# Cart\n\nRelease 1.0.0.\n").commit(tag: "v1.0.0")
+    repository.write("README.md" => "# Cart\n\nOn trunk.\n").commit
+    SiteTest.build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
+
+    assert_equal %w[index.html latest libraries trunk], Dir.children(public).sort
+    assert_equal File.read(File.join(public, "trunk", "index.html")), File.read(File.join(public, "latest", "index.html"))
+    refute_includes File.read(File.join(public, "trunk", "index.html")), "rdoculous-versions"
+    assert_equal [["trunk/index.html", "trunk (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
+  ensure
+    repository&.delete
+  end
+
   def test_makes_a_page_of_each_example_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
     assert_includes read("#{folder}/examples/README_md.html"), "<h1 id=\"user-content-examples\">"
     assert_includes read("#{folder}/examples/cart/app_rb.html"), "<p>Prints the cart.</p>"
