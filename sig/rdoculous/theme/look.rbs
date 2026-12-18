@@ -53,6 +53,12 @@ module RDoculous
       # theme of the style's class, which renders the part with this look.
       def factory: (_Part part) -> Factory
 
+      # The title that the partials of a page show, given +title+, which RDoc
+      # takes for the page's <title> too: the project's name when the
+      # switcher offers a choice of versions, since the switcher shows the
+      # version, and +title+, name and version, when the site has one version.
+      def brand: (String title) -> String
+
       # RDoc's arguments for the title of +part+'s pages, then the style's.
       def arguments: (_Part part) -> Array[String]
     end

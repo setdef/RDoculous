@@ -38,6 +38,10 @@ module RDoc
     # settings.
     def self.load_options: () -> Options
 
+    # The title of the docs: RDoc's pages show it in their <title> and in
+    # Aliki's header.
+    attr_accessor title: String
+
     # The folders that RDoc looks in for the file given in an :include:
     # directive, after the folder of the file that holds the directive.
     def rdoc_include: () -> Array[String]

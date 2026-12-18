@@ -81,6 +81,8 @@ module RDoculous
     @look: Look
     @part: _Part
     @partials: Partials
+
+    @branding: Branding
     @listed: Array[Folder]?
 
     # The theme that renders +part+, whose files +store+ holds, as +options+

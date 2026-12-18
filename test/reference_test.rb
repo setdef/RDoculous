@@ -231,6 +231,12 @@ class ReferenceTest < Minitest::Test
     assert_match(%r{\Ardoculous: v1\.2\.3: leaving out sig/shop\.rbs}, err.string)
   end
 
+  def test_shows_the_version_in_the_header_of_a_site_with_one_version = in_folder do |site, folder|
+    write({ "README.md" => "# Shop\n" }, site)
+
+    assert_match(%r{class="navbar-brand">\s*Shop v1\.2\.3\s*</a>}, File.read(File.join(folder, "index.html")))
+  end
+
   def test_notes_the_links_and_anchors_of_the_docs_pages_under_the_version_s_folder = in_folder do |site, _folder|
     docs = write({ "README.md" => "# Shop\n\nRead [the guide](doc/guide.md#start).\n", "doc/guide.md" => "# Guide\n\n## Start\n" }, site)
 

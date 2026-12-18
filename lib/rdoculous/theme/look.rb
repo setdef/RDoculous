@@ -15,6 +15,8 @@ module RDoculous
 
       def factory(part) = Factory.new(style.theme, self, part)
 
+      def brand(title) = switcher.offers_choice? ? name : title
+
       def arguments(part) = ["--title", part.title(name), *style.arguments]
     end
   end

@@ -29,6 +29,7 @@ module RDoculous
       super(store, options)
       @look = look
       @partials = self.class.partials(store)
+      @branding = Branding.new(options:, look:)
       @part = part
     end
 
@@ -37,7 +38,7 @@ module RDoculous
       write_rdoculous_files
     end
 
-    def render(file_name) = @partials.rendering(file_name).map { super(it) }.join
+    def render(file_name) = @partials.rendering(file_name).map { |partial| @branding.titled { super(partial) } }.join
 
     def switcher = @look.switcher
 

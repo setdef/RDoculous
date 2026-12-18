@@ -80,9 +80,32 @@
   font-weight: var(--font-weight-semibold);
 }
 
+/*
+ * The header's title is the project's name, in the sidebar's column on a
+ * desktop and between the hamburger and the search on a narrower screen.
+ * Aliki keeps it on one line and cuts it short on a narrow screen or lets it
+ * run under the search on a desktop, so it wraps, up to three lines, at every
+ * width instead of being cut off.
+ */
+header.top-navbar .navbar-brand {
+  display: -webkit-box;
+  font-size: var(--font-size-lg);
+  line-height: 1.15;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
 @media (width <= 1023px) {
   .rdoculous-versions {
     right: var(--space-4);
+  }
+
+  header.top-navbar .navbar-brand {
+    font-size: 0.9375rem;
   }
 
   header.top-navbar:has(+ .rdoculous-versions) {
@@ -98,8 +121,7 @@
  * sidebar, its toggle, and every anchor's scroll margin from
  * --layout-header-height, so growing that variable moves them all.
  * --rdoculous-header-row repeats Aliki's 64px, and a test fails when Aliki's
- * header height moves. The title wraps, up to three lines, instead of being
- * cut off, because the title is the project's name and the version's label.
+ * header height moves.
  */
 @media (width <= 479px) {
   :root:has(.rdoculous-versions) {
@@ -115,15 +137,7 @@
   }
 
   header.top-navbar:has(+ .rdoculous-versions) .navbar-brand {
-    display: -webkit-box;
     margin-left: var(--space-8);
-    font-size: 0.9375rem;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-    white-space: normal;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
   }
 
   :root:has(.rdoculous-versions) #sidebar-navigation-toggle {

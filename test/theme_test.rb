@@ -47,6 +47,10 @@ class ThemeTest < Minitest::Test
 
   def test_puts_the_switcher_right_after_the_header_outside_the_sidebar = PAGES.each { assert_match %r{</header>\s*<nav class="rdoculous-versions"}, read(it), it }
 
+  def test_shows_the_project_s_name_without_a_version_in_the_header_beside_the_switcher = PAGES.each { assert_match %r{class="navbar-brand">\s*Shop\s*</a>}, read(it), it }
+
+  def test_keeps_the_version_in_the_title_of_each_page = PAGES.each { assert_match(%r{<title>(.* - )?Shop v1\.2\.1</title>}, read(it), it) }
+
   def test_keeps_aliki_s_partials_it_doesn_t_change = PAGES.each { assert_includes read(it), '<footer class="site-footer">', it }
 
   def test_shows_the_version_of_the_page_in_the_switcher = assert_includes read("doc/guide_md.html"), "<summary>v1.2.1</summary>"
@@ -177,6 +181,15 @@ class ThemeTest < Minitest::Test
   def test_repeats_aliki_s_header_height_in_the_phone_layout
     aliki = read("css/rdoc.css")[/--layout-header-height:\s*([^;]+);/, 1]
     assert_equal aliki, read("rdoculous.css")[/--rdoculous-header-row:\s*([^;]+);/, 1]
+  end
+
+  # The header's title sits in the sidebar's column, which is 300 pixels wide
+  # on a desktop, so a long name wraps there as it does on a phone.
+  def test_wraps_the_title_in_the_header_at_every_width
+    brand = read("rdoculous.css")[/^header\.top-navbar \.navbar-brand\s*\{[^}]*\}/]
+
+    assert_match(/white-space:\s*normal/, brand)
+    assert_match(/line-clamp:\s*3/, brand)
   end
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))
