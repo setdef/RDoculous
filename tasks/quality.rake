@@ -80,9 +80,18 @@ end
 
 # Each file in .config/alibi/ bans one way to switch a check off, and holds an
 # alibi for each place the project keeps; alibi fails at a place without one.
+#
+# Alibi finds the project by running git in .config/alibi/. Git sets GIT_DIR
+# for a commit hook in a linked worktree, and with GIT_DIR set and no
+# GIT_WORK_TREE, git takes the folder it runs in as the top of the work tree,
+# so alibi would check .config/alibi/ alone. The task unsets git's variables,
+# and alibi then checks what it checks outside the hook. It reads each file's
+# text from the work tree, never from the index being committed, so the
+# hook's index has nothing to add.
 desc "Fail at each place in .config/alibi/'s bans that has no alibi"
 task :alibi do
-  sh "alibi"
+  require_relative "git_local_variables"
+  sh GitLocalVariables.unset, "alibi"
 end
 
 # With a shard and a count of shards, as in `rake "pym[2,4]"`, which CI's jobs
