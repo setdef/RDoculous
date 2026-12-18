@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "open3"
+require_relative "../git_local_variables"
 
 # A clone of a repository whose HEAD is the commit that git would make from
 # the repository's index: the files about to be committed, without unstaged
@@ -26,10 +27,8 @@ class StagedCheckout
     @folder = folder
   end
 
-  # The variables of a command run in the checkout: those of git's variables
-  # local to a repository (`git rev-parse --local-env-vars`) that this process
-  # has, unset.
-  def environment = @environment ||= git({}, "rev-parse", "--local-env-vars").split.filter_map { [it, nil] if ENV.key?(it) }.to_h
+  # The variables of a command run in the checkout.
+  def environment = @environment ||= GitLocalVariables.unset
 
   def write
     git(environment, "clone", "--quiet", "--shared", "--no-checkout", "--no-tags", "--single-branch", @repository, folder)

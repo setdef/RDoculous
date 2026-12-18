@@ -9,7 +9,8 @@ require "minitest/error_on_warning"
 # The commit hook runs the suite with git's variables for the repository being
 # committed, such as GIT_DIR in a linked worktree, and a test's git would read
 # and write that repository in place of the test's.
-IO.popen(%w[git rev-parse --local-env-vars], &:read).split.each { ENV.delete(it) }
+require_relative "../tasks/git_local_variables"
+ENV.update(GitLocalVariables.unset)
 
 require "simplecov"
 SimpleCov.start do
