@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "fileutils"
 require "tmpdir"
 
 module RDoculous
@@ -15,10 +14,7 @@ module RDoculous
     def write(&)
       started = Time.now
       @rdoc.admit
-      # Not Dir.mktmpdir's block form, which raised on Ruby 4.0.10 when its
-      # folder was gone at the end of the block. Ruby 4.1.0-preview2 doesn't
-      # raise (checked 2026-12-13).
-      fill(Dir.mktmpdir(".rdoculous-", File.dirname(@path)), started, &)
+      Dir.mktmpdir(".rdoculous-", File.dirname(@path)) { fill(it, started, &) }
     end
 
     private def fill(stage, started)
@@ -29,8 +25,6 @@ module RDoculous
         move(stage)
         @rdoc.mark(started)
       end
-    ensure
-      FileUtils.rm_rf(stage)
     end
 
     private def move(stage)

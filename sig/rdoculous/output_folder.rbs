@@ -28,9 +28,9 @@ module RDoculous
     private
 
     # Yields +stage+, a new folder beside this one, then moves what it holds
-    # into this folder and writes created.rid with the time +started+, and
-    # deletes +stage+. A signal, Ctrl-C included, that arrives while the
-    # files move waits until they have.
+    # into this folder and writes created.rid with the time +started+. A
+    # signal, Ctrl-C included, that arrives while the files move waits until
+    # they have.
     def fill: (String stage, Time started) { (String folder) -> void } -> void
 
     # Moves what +stage+ holds into this folder, as #merge does. Raises Error
