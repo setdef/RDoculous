@@ -20,9 +20,11 @@ module RDoculous
     # it, then puts the files the block wrote there into this folder, and
     # writes created.rid into it, as RDoc does at the end of a run. Raises
     # Error, and leaves this folder as it was, when RDoc would refuse it as
-    # its output folder, or when the block raises. Raises Error when a file of
-    # the new site can't take its place, such as a file where this folder
-    # holds a folder of the same name.
+    # its output folder. When the block raises, raises the same exception and
+    # leaves this folder as it was, or, when it was missing, with only an
+    # empty created.rid, as a run of RDoc that fails leaves it. Raises Error
+    # when a file of the new site can't take its place, such as a file where
+    # this folder holds a folder of the same name.
     def write: () { (String folder) -> void } -> void
 
     private

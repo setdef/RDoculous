@@ -24,11 +24,12 @@ module RDoculous
     # Builds every version's docs in a new folder, then puts its files in the
     # output folder, as OutputFolder#write does. Raises Error, and leaves the
     # output folder as it was, when RDoc would refuse it as its output
-    # folder, when a
-    # version fails to build, when the docs at the site's root have a file
-    # or folder where the site puts one of its own, such as latest, libraries,
-    # or a version's folder, or when a link leads nowhere and the project's
-    # settings file doesn't have check-links as false.
+    # folder. Raises Error, and leaves the output folder as it was, or, when
+    # it was missing, with only an empty created.rid, when a version fails to
+    # build, when the docs at the site's root have a file or folder where the
+    # site puts one of its own, such as latest, libraries, or a version's
+    # folder, or when a link leads nowhere and the project's settings file
+    # doesn't have check-links as false.
     def build: () -> void
 
     private

@@ -35,8 +35,8 @@ module RDoculous
 
     # Moved, not copied, so that a reader never finds a page half written:
     # a folder the output folder lacks moves whole, and a file replaces the
-    # one of the same name. RDoc writes into an output folder that way too,
-    # and leaves the rest.
+    # one of the same name. RDoc, too, replaces the files of the same name in
+    # its output folder and leaves the rest, though it writes over each.
     private def merge(from, into) = Dir.each_child(from) { place(File.join(from, it), File.join(into, it)) }
 
     private def place(source, target) = folders?(source, target) ? merge(source, target) : File.rename(source, target)
