@@ -1,0 +1,50 @@
+module RDoculous
+  class GitHubMarkdown
+    class FrontMatter
+      # The text of a front matter node, delimiters included.
+      class Text < Data
+        # The text of the node, from its opening delimiter on.
+        attr_reader literal: String
+
+        # The text +literal+.
+        def self.new: (literal: String) -> instance
+
+        # The text +literal+.
+        def initialize: (literal: String) -> void
+
+        # The HTML that shows the text: a table when it is a YAML mapping,
+        # its text in a block of code when it is anything else, and an empty
+        # string when it holds nothing.
+        def html: () -> String
+
+        private
+
+        # Whether nothing is between the delimiters.
+        def blank?: () -> bool
+
+        # The mapping that the text is, or nil when it is another kind of
+        # YAML or isn't YAML.
+        def mapped: () -> Mapped?
+
+        # The YAML node that holds the text's content, read as a syntax
+        # tree and never built into objects, so a tag loads no class and an
+        # alias expands nothing. Nil for text that isn't YAML or holds only
+        # comments.
+        def root: () -> Psych::Nodes::Node?
+
+        # The YAML documents of the text, read as syntax trees: none for
+        # text that isn't YAML or holds only comments.
+        def documents: () -> Array[Psych::Nodes::Node]
+
+        # The text in a block of code.
+        def code: () -> String
+
+        # The text between the delimiters.
+        def body: () -> String
+
+        # The lines of the text after its opening delimiter.
+        def lines: () -> Array[String]
+      end
+    end
+  end
+end

@@ -1,0 +1,43 @@
+module RDoculous
+  class GitHubMarkdown
+    # The YAML front matter that opens a Markdown file, between two lines of
+    # +---+. GitHub shows it as a table above the page, a row for each key,
+    # and not as a thematic break and a heading, so a page with front matter
+    # keeps its own first heading as its title. A mapping is a table with a
+    # row for each key and its value, a sequence is a table of one row with
+    # a cell for each item, and a scalar is the text as written. Front matter
+    # that isn't a mapping, or isn't YAML, shows as a block of code with its
+    # text, and empty front matter shows as nothing.
+    class FrontMatter < Data
+      # The line that opens and closes front matter.
+      DELIMITER: String
+
+      # The front matter's node in its document.
+      attr_reader node: Commonmarker::Node
+
+      # Replaces each front matter node in the document of +root+ with the
+      # HTML of its table.
+      def self.show: (Commonmarker::Node root) -> untyped
+
+      # The front matter in the document of +root+, which is one at most.
+      def self.all: (Commonmarker::Node root) -> Array[instance]
+
+      # The front matter of +node+, a :frontmatter node.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      # The front matter of +node+, a :frontmatter node.
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Replaces the front matter's node with its HTML.
+      def show: () -> void
+
+      private
+
+      # The node of the front matter's HTML.
+      def shown: () -> Commonmarker::Node
+
+      # The HTML that shows the front matter.
+      def html: () -> String
+    end
+  end
+end

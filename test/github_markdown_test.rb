@@ -126,6 +126,38 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_reads_a_byte_that_isn_t_utf_8_as_a_replacement = assert_equal "Caf\uFFFD", document("# Caf\xE9\n".b).title
 
+  FRONT_MATTER = "---\nstatus: accepted\ndate: 2026-12-17\n---\n\n# Use a kettle\n"
+
+  def test_shows_front_matter_as_a_row_for_each_key = assert_includes html(FRONT_MATTER), "<tr><th>status</th><td>accepted</td></tr><tr><th>date</th><td>2026-12-17</td></tr>"
+
+  def test_shows_no_heading_for_front_matter = assert_equal ["Use a kettle"], document(FRONT_MATTER).headings.map(&:html)
+
+  def test_titles_a_page_with_front_matter_by_its_first_heading = assert_equal "Use a kettle", document(FRONT_MATTER).title
+
+  def test_shows_a_list_in_front_matter_as_a_row_of_cells = assert_includes html("---\ntags:\n  - a\n  - b\n---\n"), "<tr><th>tags</th><td><table><tbody><tr><td>a</td><td>b</td></tr></tbody></table></td></tr>"
+
+  def test_shows_a_mapping_in_front_matter_as_a_table_of_its_own = assert_includes html("---\nowner:\n  name: Ada\n---\n"), "<tr><th>owner</th><td><table><tbody><tr><th>name</th><td>Ada</td></tr></tbody></table></td></tr>"
+
+  def test_escapes_front_matter = assert_includes html("---\ntitle: <b>&</b>\n---\n"), "<td>&lt;b&gt;&amp;&lt;/b&gt;</td>"
+
+  def test_shows_a_date_as_written = assert_includes html("---\nwhen: 2026-12-17 08:00:00 +01:00\n---\n"), "<td>2026-12-17 08:00:00 +01:00</td>"
+
+  def test_shows_an_empty_value_as_an_empty_cell = assert_includes html("---\nsummary:\n---\n"), "<tr><th>summary</th><td></td></tr>"
+
+  def test_shows_empty_front_matter_as_nothing = assert_equal "<!-- cleaned --><p>Text.</p>\n", html("---\n\n---\n\nText.\n")
+
+  def test_shows_front_matter_that_isn_t_a_mapping_as_its_text = assert_includes html("---\n- a\n- b\n---\n"), "<pre><code>- a\n- b\n</code></pre>"
+
+  def test_shows_front_matter_of_a_comment_as_its_text = assert_includes html("---\n# draft\n---\n"), "<pre><code># draft\n</code></pre>"
+
+  def test_shows_front_matter_that_isn_t_yaml_as_its_text = assert_includes html("---\na: [\n---\n"), "<pre><code>a: [\n</code></pre>"
+
+  def test_shows_a_reference_in_front_matter_as_written = assert_includes html("---\na: &x 1\nb: *x\n---\n"), "<th>b</th><td>*x</td>"
+
+  def test_shows_front_matter_with_windows_line_endings_as_a_table = assert_includes html("---\r\na: 1\r\n---\r\n"), "<tr><th>a</th><td>1</td></tr>"
+
+  def test_leaves_a_thematic_break_that_doesn_t_open_the_file_alone = assert_includes html("Text.\n\n---\nkey: value\n---\n"), "<hr />"
+
   private def markdown = RDoculous::GitHubMarkdown.new(sanitizer: Marking.new)
 
   private def document(text) = markdown.document(text, file: "README.md")

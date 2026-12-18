@@ -1,0 +1,28 @@
+module RDoculous
+  class GitHubMarkdown
+    class FrontMatter
+      # A mapping of front matter.
+      class Mapped < Data
+        # The YAML node of the mapping.
+        attr_reader node: Psych::Nodes::Mapping
+
+        # The mapping of +node+.
+        def self.new: (node: Psych::Nodes::Mapping) -> instance
+
+        # The mapping of +node+.
+        def initialize: (node: Psych::Nodes::Mapping) -> void
+
+        # A table with a row for each key and its value.
+        def html: () -> String
+
+        private
+
+        # The HTML of each row.
+        def rows: () -> Array[String]
+
+        # The key and the value of each entry.
+        def pairs: () -> Enumerator[Array[Psych::Nodes::Node], void]
+      end
+    end
+  end
+end

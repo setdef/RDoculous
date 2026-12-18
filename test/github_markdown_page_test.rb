@@ -26,6 +26,8 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_shows_rdoc_s_other_formatters_an_empty_page = assert_equal "", file("doc/guide.md", "Read this.\n").search_snippet
 
+  def test_keeps_front_matter_s_table_through_the_sanitizer = assert_includes html("---\nstatus: accepted\n---\n\n# Use a kettle\n"), "<th>status</th>"
+
   def test_sends_a_link_to_a_markdown_file_to_its_page = assert_includes html("[the tour](tour/start.md#top)", others: { "doc/tour/start.md" => "# Start\n" }), 'href="tour/start_md.html#top"'
 
   def test_sends_a_link_to_an_rdoc_file_to_its_page = assert_includes html("[the FAQ](faq.rdoc)", others: { "doc/faq.rdoc" => "= FAQ\n" }), 'href="./faq_rdoc.html"'

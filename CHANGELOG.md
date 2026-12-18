@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A Markdown page that opens with YAML front matter, between two lines of `---`, shows it as GitHub shows it, as a table with a row for each key, and the page's title in the sidebar is its first heading. Before, the front matter showed as a rule and a heading, and the sidebar titled the page with the front matter's text, such as `status: accepted date: 2026-12-17`.
 - A Ruby example's page shows its leading comment in the markup that a `:markup:` directive names, such as `# :markup: markdown`, in that comment or in the first comment of the file, where before it showed every leading comment as RDoc markup.
 - With the default theme, the header of a page shows the whole project name at every window width from 320 pixels up, wrapping a long name onto up to three lines. Before, a name was cut short between 480 and 599 pixels, and at 1024 pixels and wider a long name ran under the search box. On a site with more than one version, the header shows the version once, in the version switcher, where it showed there and again after the name. The page's `<title>` still has the name and the version.
 

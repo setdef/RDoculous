@@ -13,6 +13,7 @@ module RDoculous
 
     OPTIONS = {
       extension: {
+        front_matter_delimiter: FrontMatter::DELIMITER,
         strikethrough: true,
         table: true,
         autolink: true,
@@ -33,7 +34,9 @@ module RDoculous
 
     def document(text, file:) = parsed(GitHubMarkdown.unicode(text), Origin.new(markdown: self, file:))
 
-    private def parsed(text, origin) = Document.new(CONVERTER.parse(text).tap { CodeBlock.highlight(it) }, origin)
+    private def parsed(text, origin) = Document.new(rewritten(CONVERTER.parse(text)), origin)
+
+    private def rewritten(root) = root.tap { FrontMatter.show(it) }.tap { CodeBlock.highlight(it) }
 
     def self.unicode(text) = String.new(text, encoding: Encoding::UTF_8).scrub
 

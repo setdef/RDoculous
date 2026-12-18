@@ -70,6 +70,14 @@ A reader who knows a project from GitHub expects its Markdown files to read the 
 - **Each file is parsed once, and its links are led on each rendering.** RDoc renders the main page twice, at two paths, and a link's fragment leads to an id of the page it reaches, which RDoculous has only once RDoc has parsed that page's file.
 - **Headings keep GitHub's ids, with GitHub's `user-content-` prefix,** so no heading can take an id that RDoc's theme uses, today or after it adds one. A link to a heading leads to its prefixed id. A heading's id comes from a render of its page, because commonmarker's nodes don't expose ids and a repeated heading's number follows render order; that render is kept for every later link to the page. `rdoculous.js` scrolls to the prefixed place for a URL copied from GitHub, whose fragment is a heading's id without the prefix.
 
+### Front matter is a table, as on GitHub
+
+GitHub's view of a Markdown file in a repository shows YAML front matter as a table above the page, a row for each key with the key in a `<th>` and its value in a `<td>`, and a list value as a nested table of one row (checked 2026-12-17 on a file of setdef/CrossLint's ADRs and a file of github/docs). GitHub's Markdown API renders the same text as a thematic break and a heading, as GFM does, so the table comes from GitHub's file view and no document of GitHub's describes it. The sidebar titles a page by its first heading, so front matter parsed as Markdown would title every ADR with its `status` and `date`.
+
+- **commonmarker finds the front matter, and `FrontMatter` writes the table.** With `front_matter_delimiter`, comrak parses the opening block into a node that writes no HTML, which `FrontMatter` replaces with a table before the page's headings are read, as `CodeBlock` replaces a fenced block.
+- **The YAML is read as a syntax tree, never built into objects.** `FrontMatter::Text` reads Psych's nodes, so a tag in a project's front matter loads no class, an alias expands nothing, and a date shows as its text, such as `2026-12-17`, with no change of format. A nested mapping is a table of its own.
+- **Front matter that isn't a mapping, or isn't YAML, shows as its text in a block of code,** so it isn't lost. How GitHub shows it hasn't been checked.
+
 ### Fenced blocks are colored before the page is sanitized
 
 `CodeBlock` replaces with colored HTML each fenced block that has a language in its info string, except a block of Mermaid, once, when the file is parsed, so the page's two renderings, one for its links and one for its ids, share it. GitHub colors a block by the first word of its info string, for the languages Linguist lists.

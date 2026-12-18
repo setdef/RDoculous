@@ -1,0 +1,20 @@
+module RDoculous
+  class GitHubMarkdown
+    class FrontMatter
+      # A table of front matter, the way GitHub writes one.
+      class Table < Data
+        # The HTML of each row.
+        attr_reader rows: Array[String]
+
+        # The table of +rows+.
+        def self.new: (rows: Array[String]) -> instance
+
+        # The table of +rows+.
+        def initialize: (rows: Array[String]) -> void
+
+        # The table's HTML.
+        def html: () -> String
+      end
+    end
+  end
+end

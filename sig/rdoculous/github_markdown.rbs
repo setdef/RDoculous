@@ -48,5 +48,9 @@ module RDoculous
     # The document of +text+, the text of the file that +origin+ gives,
     # parsed.
     def parsed: (String text, Origin origin) -> Document
+
+    # +root+, a parsed document, with its front matter and its fenced code
+    # blocks replaced by their HTML.
+    def rewritten: (Commonmarker::Node root) -> Commonmarker::Node
   end
 end
