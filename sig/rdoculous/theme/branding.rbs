@@ -1,11 +1,8 @@
 module RDoculous
   class Theme
-    # The title that the partials of a page show, apart from the title that
-    # RDoc gives the page's <title>. RDoc reads the options' title for the
-    # page's <title>, where it holds the version for crawlers, before it
-    # renders the partials, and Aliki's header reads it as each partial
-    # renders, so a partial renders while the options hold the title that the
-    # look gives the partials.
+    # The title that the partials of a page show, which the look gives them,
+    # while the page's <title> is still RDoc's title, with the version that
+    # crawlers read.
     class Branding < Data
       # The options that RDoc gave the run.
       attr_reader options: RDoc::Options

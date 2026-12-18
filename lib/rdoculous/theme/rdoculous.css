@@ -83,9 +83,9 @@
 /*
  * The header's title is the project's name, in the sidebar's column on a
  * desktop and between the hamburger and the search on a narrower screen.
- * Aliki keeps it on one line and cuts it short on a narrow screen or lets it
- * run under the search on a desktop, so it wraps, up to three lines, at every
- * width instead of being cut off.
+ * Under Aliki's rules it stays on one line, cut short on a narrow screen and
+ * running under the search on a desktop, so here it wraps, up to three lines,
+ * at every width.
  */
 header.top-navbar .navbar-brand {
   display: -webkit-box;
