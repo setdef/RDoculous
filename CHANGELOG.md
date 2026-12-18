@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `rdoculous build` takes or refuses its output folder as `rdoc` does: it makes a missing folder, writes into a folder that holds RDoc's `created.rid`, and refuses any other, an empty folder included, with RDoc's reason. Each build writes `created.rid` at the site's root, so the next build, or a run of `rdoc`, writes into the folder, even after a build that Ctrl-C stopped. A site that an earlier RDoculous built has no `created.rid`, so the first build refuses it: delete the folder once, or name another with `--output`.
+- A build writes the site's files into the output folder, each in place of the file of the same name, and leaves the folder's other files, as `rdoc` does. A file you add to the site, such as a `CNAME`, stays, where before the build refused the site. A folder that the site no longer has, such as a release's after you change `versions` or `oldest-version`, stays too, until you delete it.
+
+### Removed
+
+- RDoculous doesn't keep a record of the sites it built. You can delete the folder that held it: `~/.local/state/rdoculous` (or `$XDG_STATE_HOME/rdoculous`) on Linux and macOS, and `%APPDATA%\setdef\RDoculous\data` on Windows.
+
 ### Fixed
 
 - A Ruby example's page shows its leading comment in the markup that a `:markup:` directive names, such as `# :markup: markdown`, in that comment or in the first comment of the file, where before it showed every leading comment as RDoc markup.

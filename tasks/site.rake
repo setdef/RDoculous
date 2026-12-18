@@ -16,10 +16,6 @@ task :site do
   Dir.mktmpdir("rdoculous-site-") do |folder|
     checkout = StagedCheckout.new(Dir.pwd, File.join(folder, "checkout"))
     checkout.write
-    # RDoculous records each site it builds in the user's state folder, which
-    # etcetera finds by XDG_STATE_HOME, or by APPDATA on Windows, so the build
-    # records this one in the temporary folder instead.
-    state = File.join(folder, "state")
-    sh checkout.environment.merge("XDG_STATE_HOME" => state, "APPDATA" => state), Gem.ruby, File.join(checkout.folder, "exe", "rdoculous"), "build", "--output", File.join(folder, "site"), chdir: checkout.folder
+    sh checkout.environment, Gem.ruby, File.join(checkout.folder, "exe", "rdoculous"), "build", "--output", File.join(folder, "site"), chdir: checkout.folder
   end
 end

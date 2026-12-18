@@ -27,6 +27,19 @@ module RDoc
     # The path of created.rid, RDoc's record of when it wrote the folder
     # +op_dir+.
     def output_flag_file: (String op_dir) -> String
+
+    # The settings that the run follows.
+    def options: () -> Options
+
+    # Makes the folder +dir+, with an empty created.rid, when it's missing,
+    # and returns when each file was last written, as created.rid says
+    # unless +force+. Raises Error when +dir+ isn't a folder, or is one
+    # without created.rid, unless the settings force the output.
+    def setup_output_dir: (String dir, bool force) -> Hash[String, Time]
+
+    # Writes created.rid into +op_dir+, with +time+ and when each of +last+
+    # was written.
+    def update_output_dir: (String op_dir, Time time, ?Hash[String, Time] last) -> void
   end
 
   # The settings of one run of RDoc.
@@ -61,6 +74,10 @@ module RDoc
 
     # The folder RDoc writes the docs into.
     def op_dir: () -> String
+
+    # Whether RDoc writes every file again, whatever created.rid says of when
+    # it last wrote each.
+    def force_update: () -> bool
 
     # The paths of the style sheets that the theme copies into the docs and
     # links from each page after its own.

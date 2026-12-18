@@ -4,14 +4,14 @@ require "tmpdir"
 
 module RDoculous
   class Site
-    def initialize(project:, output:, err:, built_sites:)
+    def initialize(project:, output:, err:)
       @project = project
-      @output = OutputFolder.new(output, built_sites)
+      @output = OutputFolder.new(output)
       @err = err
     end
 
     def build
-      Dir.mktmpdir { |sheets| @output.replace { write(it, sheets) } }
+      Dir.mktmpdir { |sheets| @output.write { write(it, sheets) } }
       @err.puts "rdoculous: wrote the site to #{@output}"
     end
 

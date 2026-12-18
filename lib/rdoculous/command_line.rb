@@ -4,11 +4,10 @@ module RDoculous
   class CommandLine
     STOPPED = 130
 
-    def initialize(out:, err:, folder:, built_sites:)
+    def initialize(out:, err:, folder:)
       @out = out
       @err = err
       @folder = folder
-      @built_sites = built_sites
     end
 
     def run(arguments)
@@ -37,7 +36,7 @@ module RDoculous
 
     private def site(request)
       folder = File.expand_path(request.output, @folder)
-      Site.new(project: project(folder, request.config), output: folder, err: @err, built_sites: @built_sites)
+      Site.new(project: project(folder, request.config), output: folder, err: @err)
     end
 
     private def project(output, config)

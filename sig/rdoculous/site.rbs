@@ -18,13 +18,13 @@ module RDoculous
     @err: IO
 
     # The site of +project+, in the folder +output+, which tells its progress
-    # on +err+, and replaces +output+ only when it is empty or missing, or
-    # holds what +built_sites+ lists as the site RDoculous built there.
-    def initialize: (project: Project, output: String, err: IO, built_sites: BuiltSites) -> void
+    # on +err+.
+    def initialize: (project: Project, output: String, err: IO) -> void
 
-    # Builds every version's docs in a new folder, then puts it in the output
-    # folder's place. Raises Error, and leaves the output folder as it was,
-    # when the output folder holds files RDoculous didn't write, when a
+    # Builds every version's docs in a new folder, then puts its files in the
+    # output folder, as OutputFolder#write does. Raises Error, and leaves the
+    # output folder as it was, when RDoc would refuse it as its output
+    # folder, when a
     # version fails to build, when the docs at the site's root have a file
     # or folder where the site puts one of its own, such as latest, libraries,
     # or a version's folder, or when a link leads nowhere and the project's

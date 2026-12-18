@@ -2,12 +2,9 @@
 
 require "stringio"
 require_relative "test_helper"
-require_relative "support/built_sites_record"
 require_relative "support/repository"
 
 class AmbiguousHtmlTest < Minitest::Test
-  include BuiltSitesRecord
-
   AMBIGUOUS = "<frameset><script>1</script></frameset>"
 
   SELMA = %(ParsingAmbiguity(ParsingAmbiguityError { on_tag_name: "script" }))
@@ -44,7 +41,7 @@ class AmbiguousHtmlTest < Minitest::Test
 
   private def build
     err = StringIO.new
-    status = RDoculous::CommandLine.new(out: StringIO.new, err:, folder: @repository.root, built_sites:).run(["build"])
+    status = RDoculous::CommandLine.new(out: StringIO.new, err:, folder: @repository.root).run(["build"])
     [status, err.string]
   end
 end

@@ -2,13 +2,10 @@
 
 require "stringio"
 require_relative "test_helper"
-require_relative "support/built_sites_record"
 require_relative "support/cart_source"
 require_relative "support/repository"
 
 class CheckLinksTest < Minitest::Test
-  include BuiltSitesRecord
-
   BROKEN = { "README.md" => "# Shop\n\nRead [the guide](doc/gide.md) and [the install](doc/guide.md#instal).\n", "doc/guide.md" => "# Guide\n\n## Install\n" }.freeze
 
   TEST_LINK = { "README.md" => "# Shop\n", "doc/contributors/e2e.md" => "# End to end\n\nSee [the test](../../test/cli/new_test.rb).\n", "test/cli/new_test.rb" => "puts 1\n" }.freeze
@@ -144,7 +141,7 @@ class CheckLinksTest < Minitest::Test
 
   private def build
     err = StringIO.new
-    status = RDoculous::CommandLine.new(out: StringIO.new, err:, folder: @repository.root, built_sites:).run(["build"])
+    status = RDoculous::CommandLine.new(out: StringIO.new, err:, folder: @repository.root).run(["build"])
     [status, err.string]
   end
 end

@@ -9,49 +9,119 @@ class OutputFolderTest < Minitest::Test
     @parent = Dir.mktmpdir("rdoculous-output-folder-test-")
     @path = File.join(@parent, "public")
     @signals = []
-    @state = Dir.mktmpdir("rdoculous-output-folder-state-")
-    @built_sites = RDoculous::BuiltSites.in(@state)
   end
 
   def teardown
     @signals.each(&:disarm)
-    FileUtils.rm_rf([@parent, @state])
+    FileUtils.rm_rf(@parent)
   end
 
-  def test_puts_what_the_block_wrote_in_its_place_and_leaves_nothing_beside_it
-    RDoculous::OutputFolder.new(@path, @built_sites).replace { File.write(File.join(it, "index.html"), "The site.") }
+  def test_makes_a_missing_folder_and_puts_what_the_block_wrote_in_it_and_nothing_beside_it
+    write("The site.")
 
     assert_equal "The site.", File.read(File.join(@path, "index.html"))
     assert_equal %w[public], Dir.children(@parent)
   end
 
-  def test_leaves_nothing_beside_it_when_the_block_raises
-    assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path, @built_sites).replace { raise RDoculous::Error, "RDoc failed" } }
-
-    assert_empty Dir.children(@parent)
-  end
-
-  def test_records_the_site_it_put_in_place
-    RDoculous::OutputFolder.new(@path, @built_sites).replace { File.write(File.join(it, "index.html"), "The site.") }
-
-    assert @built_sites.built?(@path)
-  end
-
-  def test_says_it_left_the_site_unrecorded_when_it_can_t_write_the_record
-    File.write(File.join(@state, "file"), "")
-    unwritable = RDoculous::BuiltSites.in(File.join(@state, "file"))
-    error = assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path, unwritable).replace { File.write(File.join(it, "index.html"), "New.") } }
+  def test_writes_again_into_a_folder_it_wrote
+    write("Old.")
+    write("New.")
 
     assert_equal "New.", File.read(File.join(@path, "index.html"))
-    assert_match(/\Awrote the site to #{Regexp.escape(@path)}, but couldn't record it, so the next build refuses it: /, error.message)
   end
 
-  def test_replaces_a_folder_that_an_older_rdoculous_marked_and_leaves_out_the_mark
-    Dir.mkdir(@path)
-    File.write(File.join(@path, ".rdoculous-site"), "RDoculous wrote this folder, and replaces all of it on its next build.\n")
-    RDoculous::OutputFolder.new(@path, @built_sites).replace { File.write(File.join(it, "index.html"), "New.") }
+  def test_leaves_the_files_it_didn_t_write_in_a_folder_it_writes_into
+    write("Old.")
+    File.write(File.join(@path, "CNAME"), "docs.example.com")
+    write("New.")
 
-    assert_equal %w[index.html], Dir.children(@path)
+    assert_equal "docs.example.com", File.read(File.join(@path, "CNAME"))
+  end
+
+  def test_replaces_a_file_inside_a_folder_and_leaves_the_folder_s_other_files
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/old.html", "Old.") }
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/index.html", "New.") }
+
+    assert_equal %w[index.html old.html], Dir.children(File.join(@path, "trunk")).sort
+  end
+
+  def test_refuses_an_empty_folder_as_rdoc_does
+    Dir.mkdir(@path)
+    error = assert_raises(RDoculous::Error) { write("New.") }
+
+    assert_equal "Directory #{@path} already exists, but it looks like it isn't an RDoc directory. Name another folder with --output.", error.message
+    assert_empty Dir.children(@path)
+  end
+
+  def test_refuses_a_folder_of_someone_else_s_files_and_leaves_them
+    Dir.mkdir(@path)
+    File.write(File.join(@path, "keep.txt"), "mine")
+
+    assert_raises(RDoculous::Error) { write("New.") }
+    assert_equal %w[keep.txt], Dir.children(@path)
+  end
+
+  def test_refuses_a_file
+    File.write(@path, "mine")
+    error = assert_raises(RDoculous::Error) { write("New.") }
+
+    assert_equal "#{@path} exists and is not a directory. Name another folder with --output.", error.message
+    assert_equal "mine", File.read(@path)
+  end
+
+  def test_writes_into_a_folder_that_rdoc_wrote
+    rdoc(@path)
+    write("New.")
+
+    assert_equal "New.", File.read(File.join(@path, "index.html"))
+  end
+
+  def test_leaves_a_folder_rdoc_writes_into
+    write("Old.")
+    rdoc(@path)
+
+    assert_path_exists File.join(@path, "Cart.html")
+  end
+
+  def test_leaves_the_folder_as_it_was_and_nothing_beside_it_when_the_block_raises
+    write("Old.")
+
+    assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path).write { raise RDoculous::Error, "RDoc failed" } }
+    assert_equal "Old.", File.read(File.join(@path, "index.html"))
+    assert_equal %w[public], Dir.children(@parent)
+  end
+
+  def test_writes_into_the_folder_after_a_build_that_ctrl_c_stopped
+    write("Old.")
+    assert_raises(Interrupt) { RDoculous::OutputFolder.new(@path).write { raise Interrupt } }
+    write("New.")
+
+    assert_equal "New.", File.read(File.join(@path, "index.html"))
+  end
+
+  def test_writes_into_the_folder_after_a_first_build_that_ctrl_c_stopped
+    assert_raises(Interrupt) { RDoculous::OutputFolder.new(@path).write { raise Interrupt } }
+    write("New.")
+
+    assert_equal "New.", File.read(File.join(@path, "index.html"))
+  end
+
+  def test_says_what_it_couldn_t_put_in_place
+    write("Old.")
+    Dir.mkdir(File.join(@path, "index.html.d"))
+    error = assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path).write { write_file(it, "index.html.d", "New.") } }
+
+    assert_match(/\A#{Regexp.escape(@path)}: couldn't put the site in place: /, error.message)
+  end
+
+  def test_writes_into_a_folder_inside_the_output_folder_not_through_a_link_to_another
+    elsewhere = File.join(@parent, "elsewhere")
+    Dir.mkdir(elsewhere)
+    write("Old.")
+    File.symlink(elsewhere, File.join(@path, "trunk"))
+
+    assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/index.html", "New.") } }
+    assert_empty Dir.children(elsewhere)
   end
 
   # A signal reaches the main thread at any instant. This makes it arrive just
@@ -77,24 +147,42 @@ class OutputFolderTest < Minitest::Test
 
   SIGNALS = { ctrl_c: [Interrupt, []], sigterm: [SignalException, ["TERM"]] }.freeze
   STEPS = {
-    the_old_site_moves_aside: [File.singleton_class, :rename, 1],
-    the_new_site_moves_into_place: [File.singleton_class, :rename, 2],
-    the_old_site_is_deleted: [FileUtils.singleton_class, :rm_rf, 1],
+    the_first_file_moves_into_place: [File.singleton_class, :rename, 1],
+    the_second_file_moves_into_place: [File.singleton_class, :rename, 2],
   }.freeze
 
   SIGNALS.each do |name, (signal, message)|
     STEPS.each do |step, (owner, method, nth)|
-      define_method(:"test_leaves_a_whole_site_when_#{name}_arrives_before_#{step}") do
-        RDoculous::OutputFolder.new(@path, @built_sites).replace { File.write(File.join(it, "index.html"), "Old.") }
+      define_method(:"test_puts_the_whole_site_in_place_when_#{name}_arrives_before_#{step}") do
+        write("Old.")
         @signals << Signal.new(method, nth, signal, message)
         owner.prepend(@signals.last)
-        RDoculous::OutputFolder.new(@path, @built_sites).replace { File.write(File.join(it, "index.html"), "New.") }
+        RDoculous::OutputFolder.new(@path).write do
+          write_file(it, "index.html", "New.")
+          write_file(it, "trunk/index.html", "New.")
+        end
       rescue signal
-        assert_includes %w[Old. New.], File.read(File.join(@path, "index.html"))
+        assert_equal %w[New. New.], %w[index.html trunk/index.html].map { File.read(File.join(@path, it)) }
         assert_equal %w[public], Dir.children(@parent)
       else
         flunk "#{name} didn't arrive"
       end
     end
+  end
+
+  private def write(text) = RDoculous::OutputFolder.new(@path).write { write_file(it, "index.html", text) }
+
+  private def write_file(folder, path, text)
+    FileUtils.mkdir_p(File.dirname(File.join(folder, path)))
+    File.write(File.join(folder, path), text)
+  end
+
+  # Runs RDoc, as `rdoc --output` does, on one file, into +folder+. RDoculous
+  # prepends FlaglessOutput to RDoc's runner, so this calls the method it
+  # wraps, which keeps created.rid as `rdoc` does.
+  private def rdoc(folder) = Dir.mktmpdir do |project|
+    File.write(File.join(project, "cart.rb"), "# A cart.\nclass Cart; end\n")
+    document = RDoc::RDoc.instance_method(:document).super_method
+    Dir.chdir(project) { document.bind_call(RDoc::RDoc.new, ["--quiet", "--output", folder, "cart.rb"]) }
   end
 end

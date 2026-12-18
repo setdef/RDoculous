@@ -2,12 +2,9 @@
 
 require "stringio"
 require_relative "test_helper"
-require_relative "support/built_sites_record"
 require_relative "support/repository"
 
 class CommandLineTest < Minitest::Test
-  include BuiltSitesRecord
-
   def setup = @folder = Dir.mktmpdir("rdoculous-command-line-test-")
 
   def teardown = FileUtils.rm_rf(@folder)
@@ -112,7 +109,7 @@ class CommandLineTest < Minitest::Test
     capture_io { result = run_with("build", folder: repository.root) }
 
     assert_equal [1, "", "rdoculous: building trunk\nrdoculous: doc/guide.rdoc includes #{outside}, which is outside the version's files\n"], result
-    refute_path_exists File.join(repository.root, "tmp", "site")
+    assert_equal %w[created.rid], Dir.children(File.join(repository.root, "tmp", "site"))
   ensure
     repository&.delete
   end
@@ -164,7 +161,7 @@ class CommandLineTest < Minitest::Test
 
   private def run_with(*arguments, folder: @folder, err: StringIO.new)
     out = StringIO.new
-    status = RDoculous::CommandLine.new(out:, err:, folder:, built_sites:).run(arguments)
+    status = RDoculous::CommandLine.new(out:, err:, folder:).run(arguments)
     [status, out.string, err.string]
   end
 end

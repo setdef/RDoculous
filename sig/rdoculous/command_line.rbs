@@ -8,12 +8,10 @@ module RDoculous
     @out: IO
     @err: IO
     @folder: String
-    @built_sites: BuiltSites
 
     # The command run in +folder+, writing its output on +out+ and its
-    # messages on +err+, which keeps its record of the sites it built in
-    # +built_sites+.
-    def initialize: (out: IO, err: IO, folder: String, built_sites: BuiltSites) -> void
+    # messages on +err+.
+    def initialize: (out: IO, err: IO, folder: String) -> void
 
     # Runs the command with +arguments+, and returns its exit status: 0 when
     # it did what it was asked, 1 when a build failed, and 2 for a mistake in

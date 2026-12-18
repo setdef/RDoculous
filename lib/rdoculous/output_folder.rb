@@ -5,62 +5,50 @@ require "tmpdir"
 
 module RDoculous
   class OutputFolder
-    READABLE = 0o777 & ~File.umask
-
-    def initialize(path, built_sites)
+    def initialize(path)
       @path = File.expand_path(path)
-      @built_sites = built_sites
+      @rdoc = RDocFolder.new(@path)
     end
 
     def to_s = @path
 
-    def replace(&)
-      refuse_foreign_folder
-      FileUtils.mkdir_p(parent)
+    def write(&)
+      started = Time.now
+      @rdoc.admit
       # Not Dir.mktmpdir's block form, which raised on Ruby 4.0.10 when its
-      # folder was gone at the end of the block, as it is once swap has moved
-      # it into place. Ruby 4.1.0-preview2 doesn't raise (checked 2026-12-13).
-      build(Dir.mktmpdir(".rdoculous-", parent), &)
+      # folder was gone at the end of the block. Ruby 4.1.0-preview2 doesn't
+      # raise (checked 2026-12-13).
+      fill(Dir.mktmpdir(".rdoculous-", File.dirname(@path)), started, &)
     end
 
-    private def build(folder)
-      yield folder
-      swap(folder)
-    ensure
-      FileUtils.rm_rf(folder)
-    end
-
-    private def swap(folder)
-      # Dir.mktmpdir makes a folder that only its owner can read, and a web
-      # server that serves the site may run as another user.
-      File.chmod(READABLE, folder)
-      # A signal between renaming the old site aside and renaming the new one
-      # into its place would leave the output folder missing, one during the
-      # old site's deletion would leave half of it beside the output folder,
-      # and one before the record would leave the new site unrecorded.
+    private def fill(stage, started)
+      yield stage
+      # A signal while the site moves in would leave part of the old site
+      # and part of the new.
       Thread.handle_interrupt(SignalException => :never) do
-        put_in_place(folder)
-        # Recorded once in place, so that the record lists the site as a
-        # reader finds it.
-        @built_sites.record(@path)
+        move(stage)
+        @rdoc.mark(started)
       end
+    ensure
+      FileUtils.rm_rf(stage)
     end
 
-    private def put_in_place(folder)
-      # Renamed aside, not deleted first, so that the output folder is never
-      # missing; its deletion is the last step.
-      retired = "#{folder}.retired"
-      File.rename(@path, retired) if File.exist?(@path)
-      File.rename(folder, @path)
-      FileUtils.rm_rf(retired)
+    private def move(stage)
+      merge(stage, @path)
+    rescue SystemCallError => error
+      raise Error, "#{@path}: couldn't put the site in place: #{error.message}"
     end
 
-    private def parent = File.dirname(@path)
+    # Moved, not copied, so that a reader never finds a page half written:
+    # a folder the output folder lacks moves whole, and a file replaces the
+    # one of the same name. RDoc writes into an output folder that way too,
+    # and leaves the rest.
+    private def merge(from, into) = Dir.each_child(from) { place(File.join(from, it), File.join(into, it)) }
 
-    private def refuse_foreign_folder
-      raise Error, "#{@path} holds files that RDoculous didn't write; name an empty folder, or one RDoculous built, with --output" if File.exist?(@path) && !ours?
-    end
+    private def place(source, target) = folders?(source, target) ? merge(source, target) : File.rename(source, target)
 
-    private def ours? = File.directory?(@path) && (Dir.empty?(@path) || @built_sites.built?(@path))
+    # A link is never a folder here, so the site never reaches through one
+    # to a folder outside the output folder.
+    private def folders?(*paths) = paths.all? { File.directory?(it) && !File.symlink?(it) }
   end
 end

@@ -1,0 +1,27 @@
+module RDoculous
+  class RDocFolder
+    # RDoc's refusal of a folder as its output folder, and what RDoc said
+    # of it.
+    class Refusal < Data
+      # What RDoc's error said.
+      attr_reader said: String
+
+      # RDoc's refusal, saying +said+.
+      def self.new: (said: String) -> instance
+                  | (String said) -> instance
+
+      # RDoc's refusal, saying +said+.
+      def initialize: (said: String) -> void
+                    | (String said) -> void
+
+      # The error to raise: RDoc's reason, the first line of what it said,
+      # and the advice to name another folder with --output.
+      def error: () -> Error
+
+      private
+
+      # The first line of what RDoc said, without its period.
+      def reason: () -> String
+    end
+  end
+end
