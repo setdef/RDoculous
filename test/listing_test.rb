@@ -78,6 +78,10 @@ class ListingTest < Minitest::Test
     assert_equal 1, verbatims("puts 1\n").size
   end
 
+  def test_shows_the_leading_comment_in_the_markup_its_directive_gives = assert_includes html_of("# :markup: markdown\n#\n# Run [it](https://example.com/run).\nputs 1\n"), "<p>Run <a href=\"https://example.com/run\">it</a>.</p>"
+
+  def test_shows_the_leading_comment_in_the_markup_the_first_comment_of_the_file_gives = assert_includes html_of("# :markup: markdown\n\nrequire \"shop\"\n\n# Run [it](https://example.com/run).\n\nputs 1\n"), "<p>Run <a href=\"https://example.com/run\">it</a>.</p>"
+
   def test_names_the_example_in_a_warning_about_its_comment
     warning = assert_raises(Minitest::UnexpectedWarning) { file("# The cart.\n# :call-seq:\n#   cart.total\n# Totals it.\nputs 1\n") }
 

@@ -2,7 +2,7 @@
 
 module RDoculous
   class RubySource < Data.define(:text, :path, :including)
-    def leading_comment = LeadingComment.new(text, path, including).text
+    def leading_comment = LeadingComment.new(text, path, including)
 
     def format = :ruby
   end

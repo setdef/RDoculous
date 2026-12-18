@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A Ruby example's page shows its leading comment in the markup that a `:markup:` directive names, such as `# :markup: markdown`, in that comment or in the first comment of the file, where before it showed every leading comment as RDoc markup.
+
 ## [0.8.2] - 2026-12-17
 
 ### Fixed

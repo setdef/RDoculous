@@ -21,9 +21,8 @@ module RDoculous
     # :include: directives +including+ answers.
     def initialize: (text: String, path: String, including: _Including) -> void
 
-    # The text of the source's LeadingComment, or an empty string when it
-    # has none.
-    def leading_comment: () -> String
+    # The source's LeadingComment, which is empty when the source has none.
+    def leading_comment: () -> LeadingComment
 
     # :ruby, so RDoc colors the source as Ruby.
     def format: () -> Symbol

@@ -4,7 +4,9 @@ module RDoculous
   class CommentBlock < Data.define(:lines, :run, :path)
     def leads? = RubyLine::BEFORE_CODE.match?(head.join) || apart? || RubyLine::DEFINITION.match?(after)
 
-    def text(&including) = RDoc::Comment.parse(unindented, path, line, :ruby, &including).first
+    def opens? = lines.take(line - 1).all? { RubyLine::BLANK_LINE.match?(it) }
+
+    def read(&including) = RDoc::Comment.parse(unindented, path, line, :ruby, &including).then { |text, directives| ReadComment.of(text, directives) }
 
     private def apart? = RubyLine::UNINDENTED.match?(comment) && RubyLine::BLANK_LINE.match?(after)
 

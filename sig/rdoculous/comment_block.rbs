@@ -25,13 +25,19 @@ module RDoculous
     # constant, blank lines aside.
     def leads?: () -> bool
 
-    # The block's text in RDoc's markup, as RDoc reads a comment: without the
-    # # marks, the directives, and the lines between <tt>#--</tt> and
+    # Whether only blank lines come before the block, so that its :markup:
+    # directive gives the markup of the file's other comments, as RDoc reads
+    # the first comment of a file.
+    def opens?: () -> bool
+
+    # What the block says, as RDoc reads a comment: its text without the #
+    # marks, the directives, and the lines between <tt>#--</tt> and
     # <tt>#++</tt>, and with the text that the block gives, called with the
     # file's name and the directive's indent, where an :include: directive
-    # was. A warning that RDoc prints about a directive gives the example's
-    # path and the directive's line.
-    def text: () { (String file, String indent) -> String } -> String
+    # was; and the markup its :markup: directive names. A warning that RDoc
+    # prints about a directive gives the example's path and the directive's
+    # line.
+    def read: () { (String file, String indent) -> String } -> ReadComment
 
     private
 

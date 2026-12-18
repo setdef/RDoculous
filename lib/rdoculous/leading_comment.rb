@@ -2,14 +2,29 @@
 
 module RDoculous
   class LeadingComment
+    RDOC = "rdoc"
+
     def initialize(source, path, including)
       @including = including
       @comments = RubyComments.new(source: RDoc::Encoding.remove_magic_comment(source))
       @path = path
+      @readings = {}
     end
 
-    def text = texts.grep(/\S/).first.to_s
+    def text = chosen.text
 
-    private def texts = @comments.blocks(@path).select(&:leads?).map { it.text(&@including) }
+    def markup = chosen.markup || opening.markup || RDOC
+
+    private def chosen = @chosen ||= leading.find(&:text?) || ReadComment::NONE
+
+    private def leading = blocks.select(&:leads?).map { read(it) }
+
+    private def opening = blocks.first.then { it&.opens? ? read(it) : ReadComment::NONE }
+
+    private def read(block) = @readings[block] ||= block.read(&@including)
+
+    private def blocks = @blocks ||= @comments.blocks(@path)
+
+    NONE = new("", "", -> (_file, _indent) { "" })
   end
 end

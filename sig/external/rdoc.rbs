@@ -164,6 +164,10 @@ module RDoc
     # The text, parsed into RDoc's markup, or the document it was given.
     def parse: () -> Markup::Document
 
+    # Gives the comment +format+ as its markup, such as "markdown", where it
+    # is "rdoc" until then.
+    def format=: (String format) -> String
+
     # Gives the comment +document+ as what it parses into.
     def document=: (Markup::Document document) -> Markup::Document
 

@@ -1,4 +1,16 @@
 module RDoculous
+  # The comment that leads a file, as ListingPage shows it before the file's
+  # source.
+  interface _LeadingComment
+    # The comment's text, in the markup that #markup names, or an empty
+    # string.
+    def text: () -> String
+
+    # The name of the markup the text is in, such as "rdoc" or "markdown", as
+    # RDoc's :markup: directive spells it, in lowercase.
+    def markup: () -> String
+  end
+
   # What a page that shows a file's source, as ListingPage makes it, shows
   # of the file: its source, the comment before it, and the format RDoc
   # renders the source in.
@@ -6,9 +18,9 @@ module RDoculous
     # The file's source.
     def text: () -> String
 
-    # The comment the page shows before the source, in RDoc's markup, or an
-    # empty string.
-    def leading_comment: () -> String
+    # The comment the page shows before the source: empty when the file has
+    # none.
+    def leading_comment: () -> _LeadingComment
 
     # The format of RDoc's verbatim block that shows the source.
     def format: () -> Symbol
@@ -46,8 +58,8 @@ module RDoculous
 
     private
 
-    # The source's leading comment.
-    def description: () -> RDoc::Comment
+    # +leading+, the source's leading comment, in its markup.
+    def description: (_LeadingComment leading) -> RDoc::Comment
 
     # The page, with +comment+, the leading comment, between the title and
     # the source.

@@ -208,6 +208,8 @@ A project's examples are pages of their version like any other, each at its path
 
 RDoc keeps a comment only with the code below it, never with the file, so RDoculous finds an example's leading comment itself. Prism, the parser that Ruby and RDoc run, lists the comments as Ruby reads the source, so a line in a heredoc that starts with `#` is part of a string, and only Prism decides which lines are comments. Ripper would add a second grammar, and masking the lines of strings out of the source for a scan by patterns would leave two readings of what a comment is. RDoculous then matches line patterns against each run of comment lines to tell where it sits: before the code, apart from it, or above a class, a module, or a constant. RDoculous gives the comment the example's path in the version, since RDoc names that file in its warning about a directive.
 
+The comment's markup comes from the same directives as RDoc's, so a page shows it as RDoc's Ruby parser would show the comment on a class: the comment's own `:markup:` directive, else the one in the file's first comment when only blank lines come before it, else RDoc's markup. RDoc keeps the directive out of the text it gives, so `LeadingComment` carries the markup beside the text. It reads each block once, because a second read would repeat a warning about a directive.
+
 RDoculous reads the file given in an `:include:` in that comment with RDoc's preprocessor, as RDoc's parsers read it on every other page, so it finds the file beside the example and then in the version's root, and `IncludedFiles` stops the build at a file outside the version.
 
 ## Pages RDoc doesn't write
