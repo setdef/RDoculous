@@ -17,7 +17,7 @@ module RDoculous
 
       # Replaces each front matter node in the document of +root+ with the
       # HTML of its table.
-      def self.show: (Commonmarker::Node root) -> untyped
+      def self.show: (Commonmarker::Node root) -> void
 
       # The front matter in the document of +root+, which is one at most.
       def self.all: (Commonmarker::Node root) -> Array[instance]
