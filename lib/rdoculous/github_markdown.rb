@@ -32,11 +32,7 @@ module RDoculous
 
     CONVERTER = Commonmarker.new(options: OPTIONS)
 
-    def document(text, file:) = parsed(GitHubMarkdown.unicode(text), Origin.new(markdown: self, file:))
-
-    private def parsed(text, origin) = Document.new(rewritten(CONVERTER.parse(text)), origin)
-
-    private def rewritten(root) = root.tap { FrontMatter.show(it) }.tap { CodeBlock.highlight(it) }
+    def document(text, file:) = Document.of(GitHubMarkdown.unicode(text), Origin.new(markdown: self, file:))
 
     def self.unicode(text) = String.new(text, encoding: Encoding::UTF_8).scrub
 

@@ -8,6 +8,8 @@ module RDoculous
 
       attr_reader :root, :origin, :targets
 
+      def self.of(text, origin) = new(Rewrites.rewrite(CONVERTER.parse(text)), origin)
+
       def initialize(root, origin)
         super()
         @root = root

@@ -5,7 +5,7 @@ module RDoculous
     class FrontMatter < Data.define(:node)
       DELIMITER = "---"
 
-      def self.show(root) = all(root).each(&:show)
+      def self.rewrite(root) = all(root).each(&:show)
 
       def self.all(root) = root.walk.select { it.type == :frontmatter }.map { new(node: it) }
 

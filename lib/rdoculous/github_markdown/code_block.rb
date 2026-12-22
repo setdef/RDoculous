@@ -3,7 +3,7 @@
 module RDoculous
   class GitHubMarkdown
     class CodeBlock < Data.define(:node)
-      def self.highlight(root) = all(root).each(&:highlight)
+      def self.rewrite(root) = all(root).each(&:highlight)
 
       def self.all(root) = blocks(root).map { new(node: it) }
 

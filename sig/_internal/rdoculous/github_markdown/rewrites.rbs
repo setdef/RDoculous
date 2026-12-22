@@ -1,0 +1,21 @@
+module RDoculous
+  class GitHubMarkdown
+    # The rewrites of a parsed document, which give each kind of node that
+    # GitHub shows with other HTML than commonmarker writes that HTML.
+    module Rewrites
+      # A kind of node that a parsed document shows with other HTML than
+      # commonmarker writes for it.
+      interface _Rewrite
+        # Replaces each such node in the document of +root+.
+        def rewrite: (Commonmarker::Node root) -> void
+      end
+
+      # The kinds of node that are rewritten, in the order they are.
+      KINDS: Array[_Rewrite]
+
+      # +root+, a parsed document, with the nodes of each of KINDS replaced by
+      # their HTML.
+      def self.rewrite: (Commonmarker::Node root) -> Commonmarker::Node
+    end
+  end
+end

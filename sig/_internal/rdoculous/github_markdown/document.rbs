@@ -33,6 +33,10 @@ module RDoculous
       # the file gives it.
       attr_reader targets: Array[_Target]
 
+      # The page that +text+, the UTF-8 text of the file that +origin+ gives,
+      # parses to, with its nodes rewritten as Rewrites rewrites them.
+      def self.of: (String text, Origin origin) -> instance
+
       # The page that +root+, which was parsed from the file +origin+ gives,
       # is.
       def initialize: (Commonmarker::Node root, Origin origin) -> void

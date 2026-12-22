@@ -14,7 +14,7 @@ module RDoculous
 
       # Replaces each block in the document of +root+ that names a language
       # with its highlighted HTML.
-      def self.highlight: (Commonmarker::Node root) -> untyped
+      def self.rewrite: (Commonmarker::Node root) -> void
 
       # The blocks in the document of +root+, in document order.
       def self.all: (Commonmarker::Node root) -> Array[instance]
