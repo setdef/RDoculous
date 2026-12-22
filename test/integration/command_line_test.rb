@@ -39,7 +39,7 @@ class CommandLineTest < Minitest::Test
     status, out, err = run_with("build", folder: repository.root)
 
     assert_equal [1, ""], [status, out]
-    assert_match(/\Ardoculous: building trunk\nrdoculous: git ls-tree failed in #{Regexp.escape(repository.root)}: /, err)
+    assert_match(/\Ardoculous: building trunk\nrdoculous: git rev-list failed in #{Regexp.escape(repository.root)}: /, err)
   ensure
     repository&.delete
   end

@@ -6,7 +6,7 @@ module RDoculous
 
     def initialize(root:, git: Git.new(root)) = super
 
-    def head = Revision.new(git:, name: "HEAD")
+    def head = Revision.new(git:, point: Head.new(git))
 
     # pym permit next-line NullLiteral: CommandLine calls announce on whichever checkout it has and reads nothing that announce returns, so a git checkout that returns another value than nil changes nothing a caller can see
     def announce(_err) = nil
@@ -15,6 +15,6 @@ module RDoculous
 
     def documented = Sources::DOCUMENTED
 
-    def tagged(tag) = Revision.new(git:, name: "refs/tags/#{tag.name}")
+    def tagged(tag) = Revision.new(git:, point: tag)
   end
 end

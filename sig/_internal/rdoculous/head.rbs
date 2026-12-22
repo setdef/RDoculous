@@ -1,0 +1,17 @@
+module RDoculous
+  # The commit that HEAD points to. It satisfies Revision::_Point, and keeps to
+  # the commit that HEAD led to on first use.
+  class Head
+    @git: Git
+    @id: String?
+
+    # HEAD of the repository that +git+ reads.
+    def initialize: (Git git) -> void
+
+    # HEAD.
+    def name: () -> String
+
+    # The commit's full id. Raises Error in a repository without a commit.
+    def id: () -> String
+  end
+end

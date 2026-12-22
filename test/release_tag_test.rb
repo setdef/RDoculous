@@ -9,6 +9,8 @@ class ReleaseTagTest < Minitest::Test
 
   def test_is_ordered_after_a_tag_of_an_equal_version_whose_name_sorts_first = assert_equal 1, Tag.new("v1.0.0").ordering <=> Tag.new("v1.0").ordering
 
+  def test_has_an_id_that_no_branch_has = assert_equal "refs/tags/v1.0.0", Tag.new("v1.0.0").id
+
   def test_tells_a_prerelease_as_rubygems_does = assert_equal [true, true, false], %w[v1.0.0.rc1 v1.0.0-beta.1 v1.0.0].map { Tag.new(it).prerelease? }
 
   def test_gives_its_version_as_semver_writes_it = assert_equal "1.10.3", Tag.new("v1.10.3").semver

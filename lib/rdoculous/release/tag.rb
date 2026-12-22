@@ -16,6 +16,11 @@ module RDoculous
         git.run("tag", "--list", "v?*").split("\n").select { Gem::Version.correct?(it.delete_prefix("v")) }
       end
 
+      def id
+        # A branch can have the name of a tag.
+        "refs/tags/#{name}"
+      end
+
       def version = Gem::Version.new(number)
 
       def prerelease? = version.prerelease?

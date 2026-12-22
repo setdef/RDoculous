@@ -2,17 +2,17 @@
 
 module RDoculous
   class Revision
-    def initialize(git:, name:)
+    def initialize(git:, point:)
       @git = git
-      @name = name
+      @point = point
     end
 
-    def place = "the commit that #{@name} points to"
+    def place = "the commit that #{@point.name} points to"
 
     def listed = tree.paths
 
     def read(paths) = tree.where { paths.include?(it) }.read(@git)
 
-    private def tree = @tree ||= Tree.listed(@git.list(["ls-tree", "-r", "-z", @name]))
+    private def tree = @tree ||= Tree.listed(@git.list(["ls-tree", "-r", "-z", @point.id]))
   end
 end

@@ -13,15 +13,24 @@ module RDoculous
   end
 
   # The plain files of a commit, without symbolic links or submodules. It
-  # satisfies _Revision, and keeps to the commit that its name led to on first
+  # satisfies _Revision, and keeps to the commit that its point led to on first
   # use.
   class Revision
+    # What points to a commit.
+    interface _Point
+      # What a person calls it.
+      def name: () -> String
+
+      # What git reads as the commit, and as nothing else.
+      def id: () -> String
+    end
+
     @git: Git
-    @name: String
+    @point: _Point
     @tree: Tree?
 
-    # The files of the commit that +name+, a name git knows, points to.
-    def initialize: (git: Git, name: String) -> void
+    # The files of the commit that +point+ points to.
+    def initialize: (git: Git, point: _Point) -> void
 
     # The commit, as a phrase for a message.
     def place: () -> String

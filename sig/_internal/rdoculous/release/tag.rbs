@@ -1,6 +1,7 @@
 module RDoculous
   class Release
-    # The tag of a release: v and a version that RubyGems reads.
+    # The tag of a release: v and a version that RubyGems reads. It satisfies
+    # Revision::_Point.
     class Tag < Data
       # Matches a number in a SemVer version.
       NUMBER: Regexp
@@ -30,6 +31,9 @@ module RDoculous
 
       def initialize: (name: String) -> void
                     | (String name) -> void
+
+      # What git reads as the tag, even beside a branch of the same name.
+      def id: () -> String
 
       # The version.
       def version: () -> Gem::Version
