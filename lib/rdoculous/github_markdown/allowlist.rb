@@ -13,10 +13,11 @@ module RDoculous
       # html-pipeline's list is the nearest public one to GitHub's, which no
       # public source gives. RDoculous sanitizes the whole page after
       # commonmarker writes it, so the list also has to allow what commonmarker
-      # writes for alerts, footnotes, math, task lists, and heading anchors.
+      # writes for alerts, footnotes, math, task lists, and heading anchors,
+      # and the player of a video, which Video keeps only for an attachment.
       DEFAULT = HTMLPipeline::SanitizationFilter::DEFAULT_CONFIG
 
-      ELEMENTS = %w[input section].freeze
+      ELEMENTS = %w[input section video].freeze
 
       ATTRIBUTES = {
         "a" => %w[class data-heading-content data-footnote-ref data-footnote-backref data-footnote-backref-idx],
@@ -27,6 +28,7 @@ module RDoculous
         "span" => %w[class data-math-style],
         "code" => %w[data-math-style],
         "pre" => %w[class data-math-style],
+        "video" => %w[src controls muted],
       }.freeze
 
       # The classes commonmarker writes, and the ones that color a block of
@@ -42,10 +44,13 @@ module RDoculous
         "span" => [*Colors::RUBY, Colors::SCOPE],
       }.freeze
 
+      # selma removes a URL whose attribute lists no protocol, so the list
+      # gives the one a video's source may have.
       CONFIG = Selma::Sanitizer::Config.merge(
         DEFAULT,
         elements: [*DEFAULT[:elements], *ELEMENTS],
-        attributes: ATTRIBUTES.to_h { |element, names| [element, [*DEFAULT[:attributes][element], *names]] }
+        attributes: ATTRIBUTES.to_h { |element, names| [element, [*DEFAULT[:attributes][element], *names]] },
+        protocols: { "video" => { "src" => ["https"] } }
       )
     end
   end

@@ -102,6 +102,8 @@ class KumikoTest < Minitest::Test
 
   def test_names_the_version_in_the_footer = assert_includes read("doc/guide_md.html"), "<p>Shop v1.2.1, the latest release</p>"
 
+  def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "kumiko.css"))[/^  & video\s*\{[^}]*\}/], "max-width: min(100%, 72ch); height: auto;"
+
   private def style = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Kumiko, sheets: [])
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))

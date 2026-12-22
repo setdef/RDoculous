@@ -102,6 +102,8 @@ class FolioTest < Minitest::Test
   # README's badges, sit side by side, which a display on the images stops.
   def test_flows_a_page_s_images_in_a_line = refute_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column img\s*\{[^}]*\}/], "display"
 
+  def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column video\s*\{[^}]*\}/], "max-width: min(100%, var(--folio-measure)); height: auto;"
+
   private def style = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: [])
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))

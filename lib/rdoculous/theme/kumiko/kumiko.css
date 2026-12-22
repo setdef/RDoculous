@@ -639,6 +639,8 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
   & img { max-width: 100%; height: auto; }
 
+  & video { max-width: min(100%, 72ch); height: auto; }
+
   & hr { margin: 2em 0; border: 0; border-top: 1px solid var(--kumiko-hair); }
 
   & blockquote {

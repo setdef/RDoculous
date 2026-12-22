@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A `<video>` in a Markdown page's HTML whose `src` is a video that GitHub hosts, `https://github.com/user-attachments/assets/<id>`, stays in the page, with controls and no sound until the reader turns it on, as on GitHub. A browser loads the video from GitHub. Any other `<video>` is removed, and what it holds stays.
+
 ### Fixed
 
 - The link check judges a link whose URL has a `%` that no two hexadecimal digits follow, or an escape of a byte that isn't UTF-8, such as `%FF`, like any other. RDoc reads the comment `Reads row[i%size].` as such a link, to `i%size`. When it leads nowhere, the build stops with the page and the link, and with `check-links #false` the build goes on. Before, it stopped the build with either setting, with an error such as `invalid %-encoding (i%size)`.

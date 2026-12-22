@@ -83,6 +83,15 @@ Traps:
 - html-pipeline caps the sanitizer's memory at 5 MB for a page (#62).
 - selma 0.5.4 removes a relative URL without a slash, such as `chart.png` (#56), so RDoculous writes `./` before it. A URL that is only a query, such as `?plain=1`, is still lost.
 
+### Video players
+
+A raw `<video>` of a video attached on GitHub, `https://github.com/user-attachments/assets/<id>`, stays in a site's page, as GitHub's Markdown API keeps it (checked 2026-12-22). Reading such a page loads the video from GitHub: a request without a login for that URL redirects to the file.
+
+- **The video gets `controls` and is muted,** as GitHub's API gives it, so that a reader can start it and hears nothing before turning the sound on.
+- **The sanitizer keeps a video of an attachment only,** so that a project's raw HTML can't put a video from anywhere else on a page, as GitHub's API keeps none (checked 2026-12-22). GitHub also removes what such a video holds, which a site keeps, as it does for any element that the allowlist lacks.
+
+Trap: selma removes the `src` of a `<video>` unless the allowlist lists a protocol for it.
+
 ### Math and diagrams
 
 GitHub draws math with MathJax and diagrams with Mermaid in the reader's browser (#58), and so does a site. commonmarker marks both in the HTML, and `rdoculous.js` replaces each mark with a picture, so a page that the browser can't draw still shows the source.

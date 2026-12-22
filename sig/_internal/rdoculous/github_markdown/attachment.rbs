@@ -1,0 +1,15 @@
+module RDoculous
+  class GitHubMarkdown
+    # A file that a person attached to GitHub, such as a video dragged into
+    # an issue, which a Markdown file can show by its URL. The URL doesn't
+    # say whether the file is a video or an image, or whether it exists.
+    module Attachment
+      # An attachment's URL: https, github.com, +/user-attachments/assets/+,
+      # and a UUID in lowercase, with nothing after it.
+      URL: Regexp
+
+      # Whether +text+ is an attachment's URL and nothing else.
+      def self.url?: (String text) -> bool
+    end
+  end
+end

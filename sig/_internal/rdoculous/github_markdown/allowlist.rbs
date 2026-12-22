@@ -2,18 +2,18 @@ module RDoculous
   class GitHubMarkdown
     # The HTML that a page in GitHub's Markdown may hold once Sanitizer has
     # cleaned it: html-pipeline's allowlist, and what commonmarker writes
-    # for alerts, footnotes, math, task lists, and heading anchors, and the
-    # spans that color a block of code, which html-pipeline's allowlist
-    # removes.
+    # for alerts, footnotes, math, task lists, and heading anchors, the
+    # spans that color a block of code, and a video's player, which
+    # html-pipeline's allowlist removes.
     module Allowlist
       # html-pipeline's allowlist.
       DEFAULT: Hash[Symbol, untyped]
 
-      # The elements commonmarker writes that html-pipeline's allowlist
-      # lacks: a task's checkbox, and the footnotes' section.
+      # The elements of a rendered page that html-pipeline's allowlist lacks:
+      # a task's checkbox, the footnotes' section, and a video's player.
       ELEMENTS: Array[String]
 
-      # The attributes commonmarker writes that html-pipeline's allowlist
+      # The attributes of a rendered page that html-pipeline's allowlist
       # lacks, by element.
       ATTRIBUTES: Hash[String, Array[String]]
 
@@ -22,8 +22,8 @@ module RDoculous
       # a pattern that its words match.
       CLASSES: Hash[String, Array[String | Regexp]]
 
-      # selma's configuration of the allowlist: DEFAULT, with ELEMENTS and
-      # ATTRIBUTES.
+      # selma's configuration of the allowlist: DEFAULT, with ELEMENTS,
+      # ATTRIBUTES, and https for a video's source.
       CONFIG: Hash[Symbol, untyped]
 
     end

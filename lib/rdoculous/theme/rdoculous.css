@@ -307,6 +307,11 @@ main img {
   height: auto;
 }
 
+main video {
+  max-width: 100%;
+  height: auto;
+}
+
 /* rdoculous.js draws each Mermaid diagram as an SVG as wide as its content. */
 .rdoculous-diagram {
   margin: 1em 0;

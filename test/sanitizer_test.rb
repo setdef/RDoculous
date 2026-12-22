@@ -73,6 +73,19 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_frame = assert_equal "", clean(%(<iframe src="https://example.com"></iframe>))
 
+  # A video that GitHub hosts.
+  VIDEO = "https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef"
+
+  def test_keeps_the_player_of_a_video_attachment = assert_equal %(<video src="#{VIDEO}" controls muted><a href="#{VIDEO}">Demo</a></video>), clean(%(<video src="#{VIDEO}" controls muted><a href="#{VIDEO}">Demo</a></video>))
+
+  def test_gives_a_video_controls_and_no_sound_as_github_does_and_no_other_attribute_of_a_player = assert_equal %(<video src="#{VIDEO}" controls="" muted=""></video>), clean(%(<video src="#{VIDEO}" autoplay loop poster="https://example.com/a.png"></video>))
+
+  def test_removes_a_video_of_another_source_and_keeps_what_it_holds = ["demo.mp4", "/demo.mp4", "https://example.com/demo.mp4", "javascript:steal()", "#{VIDEO}?x"].each do |src|
+    assert_equal "Demo", clean(%(<video src="#{src}" controls>Demo</video>)), src
+  end
+
+  def test_removes_a_video_without_a_source_attribute = assert_equal "<source>Demo", clean(%(<video controls><source src="#{VIDEO}">Demo</video>))
+
   def test_removes_a_style_and_a_handler = assert_equal "<p>Text.</p>", clean(%(<p style="color: red" onclick="steal()">Text.</p>))
 
   def test_removes_a_class_of_the_project_s_own = assert_equal "<div>Text.</div>", clean(%(<div class="rdoculous-versions">Text.</div>))

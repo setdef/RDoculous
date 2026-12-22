@@ -91,6 +91,9 @@ module Selma
 
       # Removes the element.
       def remove: () -> void
+
+      # Removes the element and leaves what it holds in its place.
+      def remove_and_keep_content: () -> void
     end
   end
 end

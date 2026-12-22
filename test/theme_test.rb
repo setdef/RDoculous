@@ -172,6 +172,8 @@ class ThemeTest < Minitest::Test
 
   def test_fits_an_image_to_the_width_of_the_page = assert_match(/main img\s*\{[^}]*max-width:\s*100%[^}]*height:\s*auto/m, read("rdoculous.css"))
 
+  def test_fits_a_video_to_the_width_of_the_page = assert_match(/main video\s*\{[^}]*max-width:\s*100%[^}]*height:\s*auto/, read("rdoculous.css"))
+
   def test_fits_a_diagram_to_the_width_of_the_page = assert_match(/\.rdoculous-diagram svg\s*\{[^}]*max-width:\s*100%/, read("rdoculous.css"))
 
   def test_leaves_the_punctuation_of_a_highlighted_block_in_the_text_s_color = refute_match(/\.hl-punctuation/, read("rdoculous.css"))
