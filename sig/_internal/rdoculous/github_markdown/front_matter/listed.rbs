@@ -1,23 +1,21 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # A sequence of front matter.
+      # A sequence in front matter.
       class Listed < Data
-        # The YAML node of the sequence.
+        # The sequence's YAML node.
         attr_reader node: Psych::Nodes::Sequence
 
         # The sequence of +node+.
         def self.new: (node: Psych::Nodes::Sequence) -> instance
 
-        # The sequence of +node+.
         def initialize: (node: Psych::Nodes::Sequence) -> void
 
-        # A table of one row with a cell for each item.
+        # A table of one row, with a cell for each item.
         def html: () -> String
 
         private
 
-        # The HTML of each item's cell.
         def cells: () -> String
       end
     end

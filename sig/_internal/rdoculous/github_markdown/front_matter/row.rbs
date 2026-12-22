@@ -1,12 +1,12 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # A row of a front matter table, a key and its value.
+      # A row of a table, with a key and its value.
       class Row < Data
-        # The YAML node of the key.
+        # The key's YAML node.
         attr_reader key: Psych::Nodes::Node
 
-        # The YAML node of the value.
+        # The value's YAML node.
         attr_reader value: Psych::Nodes::Node
 
         # The row of +pair+, a key and its value.
@@ -15,10 +15,9 @@ module RDoculous
         # The row of +key+ and +value+.
         def self.new: (key: Psych::Nodes::Node, value: Psych::Nodes::Node) -> instance
 
-        # The row of +key+ and +value+.
         def initialize: (key: Psych::Nodes::Node, value: Psych::Nodes::Node) -> void
 
-        # The row's HTML, with the key in a header cell.
+        # The row as HTML.
         def html: () -> String
       end
     end

@@ -1,18 +1,17 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # An alias of front matter, a reference to a value that the file anchors.
+      # An alias in front matter.
       class Referenced < Data
-        # The YAML node of the alias.
+        # The alias's YAML node.
         attr_reader node: Psych::Nodes::Alias
 
         # The alias of +node+.
         def self.new: (node: Psych::Nodes::Alias) -> instance
 
-        # The alias of +node+.
         def initialize: (node: Psych::Nodes::Alias) -> void
 
-        # The reference as written, such as +*anchor+, escaped.
+        # The alias as written, escaped. Its value isn't looked up.
         def html: () -> String
       end
     end

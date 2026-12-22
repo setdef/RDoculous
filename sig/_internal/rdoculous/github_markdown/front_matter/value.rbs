@@ -1,13 +1,12 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # A value of front matter's YAML.
+      # Chooses how to show a YAML node of front matter.
       module Value
-        # What shows each kind of YAML node.
+        # What shows each kind of node.
         KINDS: Hash[Class, Class]
 
-        # What shows +node+: a table for a mapping or a sequence, and the
-        # escaped text for a scalar or an alias.
+        # What shows +node+. Its #html is ready to put in a page.
         def self.of: (Psych::Nodes::Node node) -> (Mapped | Listed | Referenced | Written)
       end
     end

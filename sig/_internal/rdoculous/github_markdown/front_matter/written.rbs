@@ -1,15 +1,14 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # A scalar of front matter.
+      # A scalar in front matter.
       class Written < Data
-        # The YAML node of the scalar.
+        # The scalar's YAML node.
         attr_reader node: Psych::Nodes::Scalar
 
         # The scalar of +node+.
         def self.new: (node: Psych::Nodes::Scalar) -> instance
 
-        # The scalar of +node+.
         def initialize: (node: Psych::Nodes::Scalar) -> void
 
         # The scalar's text as written, escaped.

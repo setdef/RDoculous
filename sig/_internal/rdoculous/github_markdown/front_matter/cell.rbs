@@ -1,18 +1,17 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # A cell of a front matter table, which holds a value.
+      # A cell of a table, with a value.
       class Cell < Data
-        # The YAML node of the cell's value.
+        # The value's YAML node.
         attr_reader node: Psych::Nodes::Node
 
-        # The cell of +node+'s value.
+        # The cell of +node+.
         def self.new: (node: Psych::Nodes::Node) -> instance
 
-        # The cell of +node+'s value.
         def initialize: (node: Psych::Nodes::Node) -> void
 
-        # The cell's HTML.
+        # The cell as HTML.
         def html: () -> String
       end
     end

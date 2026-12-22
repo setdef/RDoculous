@@ -1,52 +1,39 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # The text of a front matter node, delimiters included.
+      # The text of a document's front matter.
       class Text < Data
-        # The text of the node, from its opening delimiter on.
+        # The text, from its opening delimiter on.
         attr_reader literal: String
 
         # The text +literal+.
         def self.new: (literal: String) -> instance
 
-        # The text +literal+.
         def initialize: (literal: String) -> void
 
-        # The HTML that shows the text: a table when it is one YAML document
-        # that is a mapping, its text in a block of code when it is anything
-        # else, and an empty string when it holds nothing.
+        # The front matter as HTML: a table when it is one YAML document that
+        # is a mapping, an empty string when it is blank, and a block of code
+        # for anything else.
         def html: () -> String
 
-        # The text as YAML that a program reads, with the values that the page
-        # shows and without comments. When the text is anything but one mapping,
-        # the page shows it as it is, and so it is here.
+        # The YAML between the delimiters, without the comments of a mapping.
+        # Text that isn't a mapping is as written.
         def yaml: () -> String
 
         private
 
-        # The mapping that the text is, written anew.
         def emitted: () -> String
 
-        # Whether nothing is between the delimiters.
         def blank?: () -> bool
 
-        # The mapping that the text is, or nil when it is anything else.
         def mapped: () -> Mapped?
 
-        # The node at the root of the text's one YAML document, read as a
-        # syntax tree and never built into objects, so a tag loads no class and
-        # an alias expands nothing. Nil when the text holds more than one
-        # document or only comments. Raises Psych::SyntaxError when the text
-        # isn't YAML.
         def root: () -> Psych::Nodes::Node?
 
-        # The text in a block of code.
         def code: () -> String
 
-        # The text between the delimiters.
         def body: () -> String
 
-        # The lines of the text after its opening delimiter.
         def lines: () -> Array[String]
       end
     end
