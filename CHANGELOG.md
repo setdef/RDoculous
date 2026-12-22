@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - With `theme folio`, images that follow each other in a paragraph, such as a README's row of badges, sit side by side while they fit, as on GitHub. Before, each image started a line.
 - The link check judges a link whose URL has a `%` that no two hexadecimal digits follow, or an escape of a byte that isn't UTF-8, such as `%FF`, like any other. RDoc reads the comment `Reads row[i%size].` as such a link, to `i%size`. When it leads nowhere, the build stops with the page and the link, and with `check-links #false` the build goes on. Before, it stopped the build with either setting, with an error such as `invalid %-encoding (i%size)`.
+- When a page repeats a link that leads nowhere, the link check reports it once, not once for each time the page has it.
 
 ## [0.9.0] - 2026-12-22
 

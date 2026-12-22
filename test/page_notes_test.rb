@@ -9,6 +9,12 @@ class PageNotesTest < Minitest::Test
     assert_equal [["doc/guide.html", "a.html"], ["doc/guide.html", "b.html#c"]], notes.links.map { [it.page, it.href] }
   end
 
+  def test_notes_a_link_that_a_page_repeats_once
+    notes = RDoculous::PageNotes.new.tap { |all| %w[b.html a.html b.html].each { all.html("index.html", %(<a href="#{it}">X</a>)) } }
+
+    assert_equal %w[b.html a.html], notes.links.map(&:href)
+  end
+
   def test_notes_no_link_for_a_tag_without_an_href = assert_empty RDoculous::PageNotes.new.tap { it.html("a.html", %(<a id="x">X</a><img src="x.png"><link href="style.css">)) }.links
 
   def test_notes_the_id_of_each_tag_and_the_name_of_each_link_as_anchors_of_the_page

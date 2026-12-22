@@ -3,17 +3,18 @@ module RDoculous
   # them that a link can lead to. A run of RDoc keeps one in its store, and
   # the link check reads it, so the pages never need reading again.
   class PageNotes
-    @links: Array[Link]
+    @links: Set[Link]
     @anchors: Hash[String, Set[String]]
-
-    # Each link noted, in the order noted, with the path of its page.
-    attr_reader links: Array[Link]
 
     # The anchors noted for each page, by the page's path.
     attr_reader anchors: Hash[String, Set[String]]
 
     # Notes of a run that has written no page.
     def initialize: () -> void
+
+    # Each link noted, once however often its page has it, in the order noted,
+    # with the path of its page.
+    def links: () -> Array[Link]
 
     # Notes each link in +text+, the HTML of a page or a part of one, as a
     # link on +page+, and each id and each link's name in it as an anchor of
@@ -33,6 +34,6 @@ module RDoculous
     def note: (String page, HtmlPage::Tag tag) -> Set[String]
 
     # Notes a link to +href+ on +page+, unless +href+ is nil.
-    def link: (String page, String? href) -> Array[Link]?
+    def link: (String page, String? href) -> Set[Link]?
   end
 end

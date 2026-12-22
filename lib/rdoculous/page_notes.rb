@@ -2,12 +2,14 @@
 
 module RDoculous
   class PageNotes
-    attr_reader :links, :anchors
+    attr_reader :anchors
 
     def initialize
-      @links = []
+      @links = Set.new
       @anchors = Hash.new { |all, page| all[page] = Set.new }
     end
+
+    def links = @links.to_a
 
     def html(page, text) = text.tap { HtmlPage::Tag.all(it).each { |tag| note(page, tag) } }
 
@@ -17,6 +19,6 @@ module RDoculous
 
     private def note(page, tag) = anchor(page, *tag.anchors).tap { link(page, tag.href) }
 
-    private def link(page, href) = (links << Link.new(page:, href:) if href)
+    private def link(page, href) = (@links << Link.new(page:, href:) if href)
   end
 end
