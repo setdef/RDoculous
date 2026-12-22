@@ -1,0 +1,30 @@
+module RDoculous
+  module MarkdownFiles
+    # The Markdown file of the first page of a version's docs, in a built site.
+    class FirstFile < Data
+      # The file's path in the version's docs.
+      FILE: String
+
+      # The version.
+      attr_reader version: _Version
+
+      # The folder of the site.
+      attr_reader site: String
+
+      # The file of +version+ in the site in the folder +site+.
+      def self.new: (version: _Version, site: String) -> instance
+
+      def initialize: (version: _Version, site: String) -> void
+
+      # The file's path in the site.
+      def path: () -> String
+
+      # Whether the site has a file of the project's in the file's place.
+      def taken?: () -> bool
+
+      private
+
+      def projects: () -> Array[String]
+    end
+  end
+end

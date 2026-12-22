@@ -1,0 +1,24 @@
+module RDoculous
+  module MarkdownFiles
+    # A page that only leads to others.
+    class LinkList < Data
+      # The page's title.
+      attr_reader title: String
+
+      # What to call each page it leads to, by its URL.
+      attr_reader links: Hash[String, String]
+
+      # The page +title+ that leads to +links+.
+      def self.new: (title: String, links: Hash[String, String]) -> instance
+
+      def initialize: (title: String, links: Hash[String, String]) -> void
+
+      # The title as a heading, then a list of the links.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def items: () -> Array[Array[Commonmarker::Node]]
+    end
+  end
+end

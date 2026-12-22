@@ -23,7 +23,7 @@ module RDoculous
 
     def version_index = committed(@settings.version_index).first&.then { |path, text| IndexTemplate.of(path, text) } || IndexTemplate::DEFAULT
 
-    def front_pages(look) = @settings.root.front_pages { Index.of(look, version_index) }
+    def front_pages(look) = @settings.root.front_pages { Index.parts(look, version_index) }
 
     def versions = all_versions.to_a
 

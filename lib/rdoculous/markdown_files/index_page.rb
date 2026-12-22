@@ -5,11 +5,9 @@ module RDoculous
     class IndexPage < Data.define(:index, :counterpart)
       def path = index.path
 
-      def blocks = Outline.titled(index.full_name, [list])
+      def blocks = LinkList.new(title: index.full_name, links:).blocks
 
-      private def list = ItemList.new(type: :bullet, items:).node
-
-      private def items = index.entries.map { [Nodes.reference(url(it), it.plain_title)] }
+      private def links = index.entries.to_h { [url(it), it.plain_title] }
 
       private def url(entry) = counterpart.of(index.href(entry.path))
     end

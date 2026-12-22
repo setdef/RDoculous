@@ -145,7 +145,7 @@ class KumikoFrontPageTest < Minitest::Test
   def test_links_kumiko_s_style_sheets_from_the_theme_s_folder_and_the_project_s_from_the_latest_version_s = Dir.mktmpdir do |site|
     switcher = RDoculous::Switcher.new(versions: [LATEST], latest: LATEST, current: nil)
     look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme::Kumiko, sheets: ["/sheets/custom.css"]))
-    RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT).write(site)
+    RDoculous::Index.new(look:, template: RDoculous::IndexTemplate::DEFAULT).write(site)
 
     assert_equal %w[theme/code-colors.css theme/kumiko.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten
   end

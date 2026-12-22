@@ -1,0 +1,35 @@
+module RDoculous
+  module MarkdownFiles
+    # The Markdown file of the site's front page, which leads to the first page
+    # of each version's docs. It satisfies _SitePart.
+    class FrontPage < Data
+      # Where the file is in the site.
+      FOLDER: SiteFolder
+
+      # How the site's pages look.
+      attr_reader look: Theme::Look
+
+      # The file for a site whose pages have +look+.
+      def self.new: (look: Theme::Look) -> instance
+
+      def initialize: (look: Theme::Look) -> void
+
+      # FOLDER.
+      def folder: () -> SiteFolder
+
+      # Writes the file into the site in the folder +site+, which must have the
+      # docs of every version.
+      def write: (String site) -> void
+
+      private
+
+      def text: (Hash[String, String] links) -> String
+
+      def title: () -> String
+
+      def links: (String site) -> Hash[String, String]
+
+      def first_page: (_Version version, String site) -> FirstPage
+    end
+  end
+end

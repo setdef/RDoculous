@@ -4,9 +4,9 @@ module RDoculous
     # The site's folder for trunk's docs.
     def trunk_folder: () -> SiteFolder
 
-    # The front page that the block makes, in an array. An empty array, without
-    # a call of the block, when a version's docs are at the root.
-    def front_pages: () { () -> Index } -> Array[Index]
+    # The parts of the site that the block makes for its front page. An empty
+    # array, without a call of the block, when a version's docs are at the root.
+    def front_pages: () { () -> Array[_SitePart] } -> Array[_SitePart]
 
     # The site's folder for a second copy of the latest version's docs.
     def latest_folder: () -> SiteFolder

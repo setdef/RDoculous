@@ -1,7 +1,8 @@
 module RDoculous
   # One thing that a site holds, which writes itself.
   interface _SitePart
-    # The folder of the site that the part takes up.
+    # The folder of the site that the part takes up, or its file, for a part of
+    # one file.
     def folder: () -> SiteFolder
 
     # Writes the part into the site in the folder +site+.

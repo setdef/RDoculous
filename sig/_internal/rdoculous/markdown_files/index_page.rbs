@@ -22,9 +22,7 @@ module RDoculous
 
       private
 
-      def list: () -> Commonmarker::Node
-
-      def items: () -> Array[Array[Commonmarker::Node]]
+      def links: () -> Hash[String, String]
 
       def url: (Page | FolderIndex entry) -> String
     end

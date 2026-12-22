@@ -1,8 +1,9 @@
 module RDoculous
   # The site's front page, which links to the docs of each version.
   class Index < Data
-    # The front page of a site whose pages have +look+, rendered by +template+.
-    def self.of: (Theme::Look look, IndexTemplate template) -> Index
+    # The front page of a site whose pages have +look+, rendered by +template+,
+    # and the page's Markdown file.
+    def self.parts: (Theme::Look look, IndexTemplate template) -> Array[_SitePart]
 
     # How the site's pages look.
     attr_reader look: Theme::Look

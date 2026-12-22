@@ -1,0 +1,26 @@
+module RDoculous
+  module MarkdownFiles
+    # The first page of a version's docs, as the site's front page lists it.
+    class FirstPage < Data
+      # The version, as the switcher has it.
+      attr_reader link: Switcher::Link
+
+      # The page's Markdown file.
+      attr_reader file: FirstFile
+
+      # The first page that +link+ leads to, with the Markdown file +file+.
+      def self.new: (link: Switcher::Link, file: FirstFile) -> instance
+
+      def initialize: (link: Switcher::Link, file: FirstFile) -> void
+
+      # The URL of the Markdown file from the front page, or of the page when the
+      # site has a file of the project's in the file's place, then what the
+      # switcher calls the version.
+      def entry: () -> [String, String]
+
+      private
+
+      def url: () -> String
+    end
+  end
+end

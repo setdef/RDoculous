@@ -8,6 +8,8 @@ module RDoculous
 
     def offers_choice? = versions.size > 1
 
-    def links = versions.map { Link.to(it, latest:, current:) }
+    def links = versions.map { link_to(it) }
+
+    def link_to(version) = Link.to(version, latest:, current:)
   end
 end

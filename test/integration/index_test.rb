@@ -13,9 +13,11 @@ class IndexTest < Minitest::Test
 
   def test_names_the_project = assert_includes front_page, "<title>#{File.basename(Shop.repository.root)} documentation</title>"
 
+  def test_leads_to_its_markdown_file = assert_includes front_page, '<link rel="alternate" type="text/markdown" href="index.md">'
+
   private def front_page = Dir.mktmpdir do |site|
     project = RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: nil))
-    project.front_pages(RDoculous::Theme::Look.of(project, nil)).each { it.write(site) }
+    project.front_pages(RDoculous::Theme::Look.of(project, nil)).first.write(site)
     File.read(File.join(site, "index.html"))
   end
 end

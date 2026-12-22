@@ -29,5 +29,8 @@ module RDoculous
 
     # A link to each version, in order.
     def links: () -> Array[Link]
+
+    # A link to +version+.
+    def link_to: (_Version version) -> Link
   end
 end

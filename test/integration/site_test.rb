@@ -14,7 +14,7 @@ class SiteTest < Minitest::Test
     def style(_folder) = RDoculous::Theme::Style::DEFAULT
   end
 
-  def test_has_trunk_the_highest_release_of_each_minor_version_latest_and_the_libraries = assert_equal %w[created.rid index.html latest libraries trunk v1.1 v1.2 v1.3], Dir.children(output).sort
+  def test_has_trunk_the_highest_release_of_each_minor_version_latest_and_the_libraries = assert_equal %w[created.rid index.html index.md latest libraries trunk v1.1 v1.2 v1.3], Dir.children(output).sort
 
   def test_leaves_out_the_record_rdoc_keeps_of_when_it_wrote_each_version_s_folder = assert_equal %w[created.rid], Dir.glob("**/created.rid", base: output)
 
@@ -109,7 +109,7 @@ class SiteTest < Minitest::Test
     repository.write(RDoculous::SettingsFile::PATH => "versions major\n", "README.md" => "# Cart\n\nRelease 1.1.0.\n").commit(tag: "v1.1.0")
     build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
-    assert_equal %w[created.rid index.html latest libraries trunk v1], Dir.children(public).sort
+    assert_equal %w[created.rid index.html index.md latest libraries trunk v1], Dir.children(public).sort
     assert_includes File.read(File.join(public, "v1", "index.html")), "Release 1.1.0."
     assert_equal [%w[trunk/index.html trunk], ["v1/index.html", "v1.1.0 (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
   ensure
@@ -122,7 +122,7 @@ class SiteTest < Minitest::Test
     repository.write("README.md" => "# Cart\n\nRelease 1.2.0.rc1.\n").commit(tag: "v1.2.0.rc1")
     build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
-    assert_equal %w[created.rid index.html latest libraries trunk], Dir.children(public).sort
+    assert_equal %w[created.rid index.html index.md latest libraries trunk], Dir.children(public).sort
     assert_includes File.read(File.join(public, "latest", "index.html")), "Release 1.1.0."
     assert_includes File.read(File.join(public, "trunk", "index.html")), '<a href="../latest/index.html" aria-current="false">v1.1.0 (latest)</a>'
     assert_equal [%w[trunk/index.html trunk], ["latest/index.html", "v1.1.0 (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
@@ -146,7 +146,7 @@ class SiteTest < Minitest::Test
     repository.write("README.md" => "# Cart\n\nOn trunk.\n").commit
     build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
-    assert_equal %w[created.rid index.html latest libraries trunk], Dir.children(public).sort
+    assert_equal %w[created.rid index.html index.md latest libraries trunk], Dir.children(public).sort
     assert_equal File.read(File.join(public, "trunk", "index.html")), File.read(File.join(public, "latest", "index.html"))
     refute_includes File.read(File.join(public, "trunk", "index.html")), "rdoculous-versions"
     assert_equal [["trunk/index.html", "trunk (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
@@ -159,7 +159,7 @@ class SiteTest < Minitest::Test
     repository.write("README.md" => "# Cart\n\nOn trunk.\n").commit
     build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
-    assert_equal %w[created.rid index.html latest libraries], Dir.children(public).sort
+    assert_equal %w[created.rid index.html index.md latest libraries], Dir.children(public).sort
     assert_includes File.read(File.join(public, "latest", "index.html")), "Release 1.0.0."
     refute_includes File.read(File.join(public, "latest", "index.html")), "rdoculous-versions"
     assert_equal [["latest/index.html", "v1.0.0 (latest)"]], File.read(File.join(public, "index.html")).scan(%r{<a href="([^"]+)">([^<]+)</a>})
@@ -224,7 +224,7 @@ class SiteTest < Minitest::Test
     def style(_folder) = RDoculous::Theme::Style::DEFAULT
     def sidebar = RDoculous::Sidebar::DEFAULT
     def canonical_root = RDoculous::NoCanonicalRoot::NONE
-    def front_pages(look) = [RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT)]
+    def front_pages(look) = RDoculous::Index.parts(look, RDoculous::IndexTemplate::DEFAULT)
   end
 
   class RootedProject < Project
@@ -279,7 +279,7 @@ class SiteTest < Minitest::Test
   def test_marks_the_folder_as_rdoc_marks_its_output_folder = in_folder do |public|
     build_into(public, project: cart)
 
-    assert_equal %w[created.rid index.html latest libraries trunk], Dir.children(public).sort
+    assert_equal %w[created.rid index.html index.md latest libraries trunk], Dir.children(public).sort
   end
 
   def test_writes_into_a_folder_it_built_and_leaves_what_the_new_site_lacks = in_folder do |public|
@@ -467,7 +467,7 @@ puts 1
   def test_keeps_one_copy_of_a_templated_theme_s_files_beside_the_versions = in_folder do |public|
     build_into(public, project: folio(Project).new("Cart", [TRUNK, RELEASE]))
 
-    assert_equal %w[created.rid index.html latest libraries theme trunk v0.1], Dir.children(public).sort
+    assert_equal %w[created.rid index.html index.md latest libraries theme trunk v0.1], Dir.children(public).sort
     assert_empty Dir.glob("{latest,trunk,v0.1}/**/{fonts,folio.css,code-colors.css,theme.js}", base: public)
   end
 

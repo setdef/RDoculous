@@ -2,7 +2,7 @@
 
 module RDoculous
   class Index < Data.define(:look, :template)
-    def self.of(look, template) = new(look:, template:)
+    def self.parts(look, template) = [new(look:, template:), MarkdownFiles::FrontPage.new(look:)]
 
     def folder = SiteFolder::ROOT
 
