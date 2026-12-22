@@ -1,23 +1,15 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class CommentBlock < Data.define(:lines, :run, :path)
-    def leads? = RubyLine::BEFORE_CODE.match?(head.join) || apart? || RubyLine::DEFINITION.match?(after)
+  class CommentBlock < Data.define(:place, :path)
+    def leads? = place.leads?
 
-    def opens? = lines.take(line - 1).all? { RubyLine::BLANK_LINE.match?(it) }
+    def opens? = place.opens?
 
-    def read(&including) = RDoc::Comment.parse(unindented, path, line, :ruby, &including).then { |text, directives| ReadComment.of(text, directives) }
+    def read(&) = parsed(&).then { |text, directives| ReadComment.of(text, directives) }
 
-    private def apart? = RubyLine::UNINDENTED.match?(comment) && RubyLine::BLANK_LINE.match?(after)
+    private def parsed(&) = RDoc::Comment.parse(unindented, path, place.line, :ruby, &)
 
-    private def unindented = comment.gsub(/^[ \t]+/, "")
-
-    private def comment = head.last(run.size).join
-
-    private def head = lines.take(run.last)
-
-    private def after = lines.drop(run.last).join
-
-    private def line = run.first
+    private def unindented = place.text.gsub(/^[ \t]+/, "")
   end
 end

@@ -1,23 +1,18 @@
 module RDoculous
-  # Lines of a Ruby file, one after another, that each hold only a comment.
+  # A block of comments in a Ruby file.
   class CommentBlock < Data
-    # Every line of the file, each with its line break.
-    attr_reader lines: Array[String]
-
-    # The numbers of the block's lines, from 1.
-    attr_reader run: Array[Integer]
+    # Where it stands in the file.
+    attr_reader place: CommentPlace
 
     # The file's path in the version, for warnings.
     attr_reader path: String
 
-    # The block of the lines numbered +run+ among +lines+.
-    def self.new: (lines: Array[String], run: Array[Integer], path: String) -> instance
+    # The block at +place+ in the file at +path+.
+    def self.new: (place: CommentPlace, path: String) -> instance
 
-    def initialize: (lines: Array[String], run: Array[Integer], path: String) -> void
+    def initialize: (place: CommentPlace, path: String) -> void
 
-    # Whether the block may be the file's leading comment: it comes before any
-    # code, it stands apart from the code at the margin, or a class, module, or
-    # constant follows it.
+    # Whether CommentPlace#leads? holds for its place.
     def leads?: () -> bool
 
     # Whether only blank lines come before the block.
@@ -30,16 +25,8 @@ module RDoculous
 
     private
 
-    def apart?: () -> bool
+    def parsed: () { (String file, String indent) -> String } -> [String, Hash[String, untyped]]
 
     def unindented: () -> String
-
-    def comment: () -> String
-
-    def head: () -> Array[String]
-
-    def after: () -> String
-
-    def line: () -> Integer
   end
 end

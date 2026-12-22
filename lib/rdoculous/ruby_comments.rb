@@ -4,7 +4,7 @@ require "prism"
 
 module RDoculous
   class RubyComments < Data.define(:source)
-    def blocks(path) = runs.map { CommentBlock.new(lines:, run: it, path:) }
+    def blocks(path) = runs.map { CommentBlock.new(place: CommentPlace.new(lines:, run: it), path:) }
 
     private def runs = numbers.slice_when { |number, following| following != number + 1 }
 
