@@ -1,18 +1,17 @@
 module RDoculous
   module MarkdownFiles
     module Block
-      # An element without text: a blank line, or a line across the page.
+      # A blank line, or a line across the page. It satisfies _Block.
       class Mark < Data
-        # The types of the nodes of each class of such an element.
+        # The types of nodes for each class of element.
         TYPES: Hash[Class, Array[Symbol]]
 
         # The element.
         attr_reader element: RDoc::Markup::BlankLine | RDoc::Markup::Rule
 
-        # The block that +element+ is.
+        # The mark +element+.
         def self.new: (element: RDoc::Markup::BlankLine | RDoc::Markup::Rule) -> instance
 
-        # The block that +element+ is.
         def initialize: (element: RDoc::Markup::BlankLine | RDoc::Markup::Rule) -> void
 
         # A line across the page, or an empty array for a blank line.

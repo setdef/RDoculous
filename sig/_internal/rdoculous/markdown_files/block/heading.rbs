@@ -1,15 +1,14 @@
 module RDoculous
   module MarkdownFiles
     module Block
-      # A heading.
+      # A heading. It satisfies _Block.
       class Heading < Data
         # The element.
         attr_reader element: RDoc::Markup::Heading
 
-        # The block that +element+ is.
+        # The heading +element+.
         def self.new: (element: RDoc::Markup::Heading) -> instance
 
-        # The block that +element+ is.
         def initialize: (element: RDoc::Markup::Heading) -> void
 
         # The heading, at the level that +prose+ gives it.

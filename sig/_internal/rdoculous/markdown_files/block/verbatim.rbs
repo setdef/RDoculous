@@ -1,26 +1,24 @@
 module RDoculous
   module MarkdownFiles
     module Block
-      # A block of code.
+      # A block of code. It satisfies _Block.
       class Verbatim < Data
         # The element.
         attr_reader element: RDoc::Markup::Verbatim
 
-        # The block that +element+ is.
+        # The code +element+.
         def self.new: (element: RDoc::Markup::Verbatim) -> instance
 
-        # The block that +element+ is.
         def initialize: (element: RDoc::Markup::Verbatim) -> void
 
-        # The code, in the language its author named or the one it parses as.
+        # The code, in the language that its author gave, or else that of
+        # Prose#language.
         def nodes: (Prose prose) -> Array[Commonmarker::Node]
 
         private
 
-        # The language of the code.
         def language: (Prose prose) -> (Symbol | String)
 
-        # The code, without the lines and spaces that end it.
         def code: () -> String
       end
     end

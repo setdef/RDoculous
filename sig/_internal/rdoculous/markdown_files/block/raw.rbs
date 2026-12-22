@@ -1,19 +1,18 @@
 module RDoculous
   module MarkdownFiles
     module Block
-      # Raw HTML, which a comment in Markdown can have.
+      # Raw HTML. It satisfies _Block.
       class Raw < Data
         # The element.
         attr_reader element: RDoc::Markup::Raw
 
-        # The block that +element+ is.
+        # The raw HTML +element+.
         def self.new: (element: RDoc::Markup::Raw) -> instance
 
-        # The block that +element+ is.
         def initialize: (element: RDoc::Markup::Raw) -> void
 
-        # The HTML, without what the page hides from its reader; an empty array
-        # when nothing else is in it.
+        # The HTML, cleaned as Prose#raw cleans it, or an empty array when
+        # nothing is left.
         def nodes: (Prose prose) -> Array[Commonmarker::Node]
       end
     end
