@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-22
+
 ### Changed
 
 - **Breaking:** `rdoculous build` takes or refuses its output folder as `rdoc` does: it makes a missing folder, writes into a folder that holds RDoc's `created.rid`, and refuses any other, an empty folder included, with RDoc's reason. Each build writes `created.rid` at the site's root, so the next build, or a run of `rdoc`, writes into the folder, even after a build that Ctrl-C stopped. A site that an earlier RDoculous built has no `created.rid`, so the first build refuses it: delete the folder once, or name another with `--output`.
@@ -348,7 +350,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/setdef/RDoculous/releases/tag/v0.9.0
 [0.8.2]: https://github.com/setdef/RDoculous/releases/tag/v0.8.2
 [0.8.1]: https://github.com/setdef/RDoculous/releases/tag/v0.8.1
 [0.8.0]: https://github.com/setdef/RDoculous/releases/tag/v0.8.0
