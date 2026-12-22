@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- With `theme folio`, images that follow each other in a paragraph, such as a README's row of badges, sit side by side while they fit, as on GitHub. Before, each image started a line.
+
 ## [0.9.0] - 2026-12-22
 
 ### Changed

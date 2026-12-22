@@ -708,7 +708,7 @@ body.folio {
 
 .folio-column pre code { padding: 0; background: none; font-size: inherit; }
 
-.folio-column img { display: block; max-width: 100%; height: auto; }
+.folio-column img { max-width: 100%; height: auto; }
 
 .folio-column hr { margin: 40px 0; border: 0; border-top: 1px solid var(--folio-rule-strong); }
 

@@ -98,6 +98,10 @@ class FolioTest < Minitest::Test
 
   def test_names_the_version_in_the_colophon = assert_includes read("doc/guide_md.html"), "<p><b>Shop</b> v1.2.1, the latest release</p>"
 
+  # On GitHub, images that follow each other in a paragraph, such as a
+  # README's badges, sit side by side, which a display on the images stops.
+  def test_flows_a_page_s_images_in_a_line = refute_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column img\s*\{[^}]*\}/], "display"
+
   private def style = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: [])
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))
