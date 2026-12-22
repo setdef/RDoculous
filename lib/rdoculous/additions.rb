@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Additions < Data.define(:run, :version, :look)
-    def files = markdown.files.merge(linked)
+  class Additions < Data.define(:run, :version)
+    def files = linked.merge(markdown.files)
 
     def left_out = [*unparsed, *markdown.left_out]
 
@@ -10,6 +10,6 @@ module RDoculous
 
     private def unparsed = run.store.left_out_files.map { |file, reason| "leaving out #{file}, which RDoc can't parse: #{reason}" }
 
-    private def markdown = MarkdownFiles::Delivery.new(run:, version:, look:)
+    private def markdown = MarkdownFiles::Delivery.new(run:, version:)
   end
 end

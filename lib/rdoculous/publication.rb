@@ -9,7 +9,7 @@ module RDoculous
       notes(store)
     end
 
-    private def additions(store) = Additions.new(run: look.pages(store), version:, look:)
+    private def additions(store) = Additions.new(run: look.pages(store), version:)
 
     private def notes(store) = LedNotes.of(store, version.folder)
 

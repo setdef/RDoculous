@@ -12,8 +12,6 @@ module RDoculous
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })
 
-    def summary = Gemspecs.new(version: self).summary
-
     def main_page = sources.main_page
   end
 end

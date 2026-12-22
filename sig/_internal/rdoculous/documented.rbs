@@ -28,9 +28,6 @@ module RDoculous
     # don't exclude, by its path.
     def copies: (Array[String] paths) -> Hash[String, String]
 
-    # Gemspecs#summary of the version.
-    def summary: () -> String?
-
     # The version's choice of a main page.
     def main_page: () -> MainPage
   end

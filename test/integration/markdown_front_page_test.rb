@@ -10,7 +10,6 @@ class MarkdownFrontPageTest < Minitest::Test
   Version = Data.define(:label, :minor, :written, :file) do
     def folder = RDoculous::SiteFolder.new([minor])
     def copies(paths) = file ? paths.to_h { [it, file] } : {}
-    def summary = nil
   end
 
   def setup = @site = Dir.mktmpdir("rdoculous-markdown-front-page-test-")

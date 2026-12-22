@@ -24,9 +24,6 @@ module RDoculous
     # A copy with +version+ as the current one.
     def showing: (_Version version) -> Switcher
 
-    # The current version, or the latest on the front page.
-    def shown: () -> _Version
-
     # Whether there is more than one version.
     def offers_choice?: () -> bool
 

@@ -3,7 +3,7 @@ module RDoculous
     # The path of a page's template, which RDoc reads to make the page's whole
     # template.
     class BodyTemplate < SimpleDelegator
-      # What leads the page's head to its Markdown file and the llms.txt.
+      # What leads the page's head to its Markdown file.
       HEAD: String
 
       # HEAD, then the template's text.

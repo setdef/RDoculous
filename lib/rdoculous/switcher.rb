@@ -6,8 +6,6 @@ module RDoculous
 
     def showing(version) = with(current: version)
 
-    def shown = current || latest
-
     def offers_choice? = versions.size > 1
 
     def links = versions.map { link_to(it) }

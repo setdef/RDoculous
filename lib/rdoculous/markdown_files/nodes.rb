@@ -19,8 +19,6 @@ module RDoculous
 
       def self.sentence(string) = paragraph([text(string)])
 
-      def self.quotation(string) = holding(:block_quote, [sentence(string)])
-
       def self.heading(level, nodes) = holding(:heading, nodes, level:)
 
       def self.link(url, nodes) = holding(:link, nodes, url:)

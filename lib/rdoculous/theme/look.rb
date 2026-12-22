@@ -9,10 +9,6 @@ module RDoculous
 
       def versions = switcher.versions
 
-      def summary = switcher.shown.summary
-
-      def neighbors = folder.root? ? switcher.links.reject(&:current) : []
-
       def folder = location.folder
 
       def address(page = "") = location.address(page)
