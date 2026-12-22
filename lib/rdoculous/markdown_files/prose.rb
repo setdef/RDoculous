@@ -2,20 +2,12 @@
 
 module RDoculous
   module MarkdownFiles
-    class Prose < Data.define(:formatter, :counterpart, :depth)
-      DEEPEST = 6
-
-      def self.of(path, context, pages)
+    class Prose < Data.define(:formatter, :counterpart)
+      def self.of(context, counterpart)
         # RDoc has warned of each reference that leads nowhere, when it wrote
         # the page.
-        new(formatter: RDoc::Markup::ToHtmlCrossref.new(path, context, warn_missing_rdoc_ref: false), counterpart: Counterpart.new(page: path, pages:))
+        new(formatter: RDoc::Markup::ToHtmlCrossref.new(counterpart.page, context, warn_missing_rdoc_ref: false), counterpart:)
       end
-
-      def initialize(formatter:, counterpart:, depth: 0) = super
-
-      def self.depth(level, levels) = level - levels.min.to_i
-
-      def under(level, document) = with(depth: Prose.depth(level, document.table_of_contents.map(&:level))).blocks([document])
 
       def blocks(parts) = parts.flat_map { Block.of(it).nodes(self) }
 
@@ -25,7 +17,7 @@ module RDoculous
 
       def language(code) = formatter.parseable?(code) ? "ruby" : ""
 
-      def heading(level, text) = Nodes.heading([level + depth, DEEPEST].min, phrase(text))
+      def heading(level, text) = Nodes.heading(level.clamp(Headings::LEVELS), phrase(text))
 
       private def inline(html) = InlineHtml.nodes(html, counterpart)
     end

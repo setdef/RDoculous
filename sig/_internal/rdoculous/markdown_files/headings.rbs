@@ -1,0 +1,39 @@
+module RDoculous
+  module MarkdownFiles
+    # The headings of blocks of a Markdown file.
+    class Headings < Data
+      # The first level.
+      HIGHEST: Integer
+
+      # The levels that a heading can have.
+      LEVELS: Range[Integer]
+
+      # The types of blocks that can have a heading inside.
+      HOLDERS: Array[Symbol]
+
+      # The blocks.
+      attr_reader blocks: Array[Commonmarker::Node]
+
+      # +block+, and when it can have a heading inside, each node in it.
+      def self.opened: (Commonmarker::Node block) -> Array[Commonmarker::Node]
+
+      # The headings of +blocks+.
+      def self.new: (blocks: Array[Commonmarker::Node]) -> instance
+
+      def initialize: (blocks: Array[Commonmarker::Node]) -> void
+
+      # Moves each heading down by +levels+, or up when that is negative, but
+      # never out of LEVELS.
+      def move: (Integer levels) -> void
+
+      # Moves the headings so that the highest is at the first level.
+      def top: () -> void
+
+      private
+
+      def highest: () -> Integer
+
+      def all: () -> Array[Commonmarker::Node]
+    end
+  end
+end

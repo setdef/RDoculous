@@ -5,13 +5,13 @@ module RDoculous
       # The index.
       attr_reader index: FolderIndex
 
-      # The path of each page that has a Markdown file, in the version.
-      attr_reader pages: Set[String]
+      # Where the page's links lead from its Markdown file.
+      attr_reader counterpart: Counterpart
 
-      # The page of +index+, where +pages+ have Markdown files.
-      def self.new: (index: FolderIndex, pages: Set[String]) -> instance
+      # The page of +index+, whose links +counterpart+ leads.
+      def self.new: (index: FolderIndex, counterpart: Counterpart) -> instance
 
-      def initialize: (index: FolderIndex, pages: Set[String]) -> void
+      def initialize: (index: FolderIndex, counterpart: Counterpart) -> void
 
       # The index's path in the version.
       def path: () -> String

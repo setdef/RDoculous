@@ -30,13 +30,9 @@ class MarkdownProseTest < Minitest::Test
 
   def test_links_a_footnote_by_its_number = assert_equal "Tea[1](#foottext-1).\n\n-----\n\n[1](#footmark-1) Hot.\n", markdown("Tea[^1].\n\n[^1]: Hot.\n", parser: RDoc::Markdown)
 
-  def test_puts_the_highest_heading_at_the_level_it_is_given = assert_equal "### A\n\n#### B\n\n### C\n", markdown("= A\n== B\n= C", under: 3)
-
-  def test_puts_no_heading_below_the_sixth_level = assert_equal "##### A\n\n###### B\n\n###### C\n", markdown("= A\n== B\n=== C", under: 5)
+  def test_puts_no_heading_below_the_sixth_level = assert_equal "###### A\n", written(RDoc::Markup::Heading.new(7, "A"))
 
   def test_marks_a_heading_s_text = assert_equal "# The *cup*\n", markdown("= The _cup_")
-
-  def test_keeps_text_without_a_heading_where_it_is = assert_equal "Tea.\n", markdown("Tea.", under: 4)
 
   def test_names_code_that_parses_as_ruby_ruby = assert_equal "```ruby\nputs 1\n\nputs 2\n```\n", markdown("  puts 1\n\n  puts 2\n")
 
@@ -87,6 +83,24 @@ class MarkdownProseTest < Minitest::Test
   private def markdown(...) = Markup.markdown(...)
 
   private def written(element) = Markup.written(Markup.prose.blocks([element]))
+end
+
+class MarkdownOutlineTest < Minitest::Test
+  def test_puts_the_highest_heading_at_the_first_level = assert_equal "# A\n\n## B\n\n# C\n", topped("== A\n=== B\n== C")
+
+  def test_leaves_text_without_a_heading_as_it_is = assert_equal "Tea.\n", topped("Tea.")
+
+  def test_puts_a_title_above_every_heading = assert_equal "# Tea\n\n## A\n\n### B\n", titled("= A\n== B")
+
+  def test_moves_a_heading_inside_a_list_or_a_quotation = assert_equal "# Tea\n\n- ## A\n\n> ## B\n", titled("* = A\n\n>>>\n  = B")
+
+  def test_puts_no_heading_below_the_sixth_level = assert_equal "# Tea\n\n###### A\n\n###### B\n", titled("===== A\n====== B")
+
+  private def topped(text) = Markup.written(blocks(text).tap { RDoculous::MarkdownFiles::Headings.new(blocks: it).top })
+
+  private def titled(text) = Markup.written(RDoculous::MarkdownFiles::Outline.titled("Tea", blocks(text)))
+
+  private def blocks(text) = Markup.prose.blocks([RDoc::Markup::Parser.parse(text)])
 end
 
 class MarkdownCounterpartTest < Minitest::Test

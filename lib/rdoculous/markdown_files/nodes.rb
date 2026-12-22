@@ -17,6 +17,8 @@ module RDoculous
 
       def self.paragraph(nodes) = holding(:paragraph, nodes)
 
+      def self.sentence(string) = paragraph([text(string)])
+
       def self.heading(level, nodes) = holding(:heading, nodes, level:)
 
       def self.link(url, nodes) = holding(:link, nodes, url:)

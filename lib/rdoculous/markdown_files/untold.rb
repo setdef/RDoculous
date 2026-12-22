@@ -5,7 +5,7 @@ module RDoculous
     class Untold < Data.define(:title)
       def path = Page::MAIN
 
-      def blocks = [Nodes.paragraph([Nodes.text("This is the API documentation for #{title}.")])]
+      def blocks = [Nodes.sentence("This is the API documentation for #{title}.")]
     end
   end
 end

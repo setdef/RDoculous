@@ -1,0 +1,35 @@
+module RDoculous
+  module MarkdownFiles
+    class InlineHtml
+      # An element that marks the text in it.
+      class Span < Data
+        # The type of node for each element but a link.
+        TYPES: Hash[String, Symbol]
+
+        # The element's name.
+        attr_reader name: String
+
+        # Where the element leads, or nil for any but a link.
+        attr_reader href: String?
+
+        # The element that selma gives as +element+.
+        def self.of: (Selma::HTML::Element element) -> Span
+
+        # The element +name+, which leads to +href+.
+        def self.new: (name: String, href: String?) -> instance
+
+        def initialize: (name: String, href: String?) -> void
+
+        # An empty node for the element's text, with a link led by
+        # +counterpart+, or nil when Markdown has no node for the element.
+        def node: (Counterpart counterpart) -> Commonmarker::Node?
+
+        private
+
+        def link: (Counterpart counterpart) -> Commonmarker::Node?
+
+        def marked: () -> Commonmarker::Node?
+      end
+    end
+  end
+end

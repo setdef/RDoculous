@@ -6,9 +6,6 @@ module RDoculous
       # The elements to read, and their text.
       SELECTOR: Selma::Selector
 
-      # The type of node for each element that marks text.
-      TYPES: Hash[String, Symbol]
-
       @open: OpenNodes
       @counterpart: Counterpart
 
@@ -33,14 +30,6 @@ module RDoculous
 
       # Adds the text of +chunk+.
       def handle_text_chunk: (Selma::HTML::TextChunk chunk) -> void
-
-      private
-
-      def start: (String name, String? href) -> void
-
-      def link: (String? href) -> Commonmarker::Node?
-
-      def marked: (String name) -> Commonmarker::Node?
     end
   end
 end

@@ -41,6 +41,9 @@ class Commonmarker
     # Sets the text that a code, math, or raw HTML node holds to +text+.
     def literal=: (String text) -> String
 
+    # Sets the level of a heading, from 1 to 6.
+    def header_level=: (Integer level) -> Integer
+
     # The info string of a fenced code block, such as +ruby+ or +ruby title=a+,
     # and an empty string for an indented one.
     def fence_info: () -> String

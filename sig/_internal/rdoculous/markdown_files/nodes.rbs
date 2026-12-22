@@ -22,6 +22,9 @@ module RDoculous
       # A paragraph of +nodes+.
       def self.paragraph: (Array[Commonmarker::Node] nodes) -> Commonmarker::Node
 
+      # A paragraph of the text +string+.
+      def self.sentence: (String string) -> Commonmarker::Node
+
       # A heading of +nodes+, at +level+, from 1 to 6.
       def self.heading: (Integer level, Array[Commonmarker::Node] nodes) -> Commonmarker::Node
 

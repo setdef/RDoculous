@@ -1,0 +1,14 @@
+module RDoculous
+  module MarkdownFiles
+    # Puts blocks of a Markdown file under headings. Each part of a file starts
+    # at the first level, and what holds the part moves its headings down.
+    module Outline
+      # +blocks+ after a heading of the text +string+ at the first level, with
+      # their headings one level down.
+      def self.titled: (String string, Array[Commonmarker::Node] blocks) -> Array[Commonmarker::Node]
+
+      # As #titled, but after a heading of +nodes+.
+      def self.headed: (Array[Commonmarker::Node] nodes, Array[Commonmarker::Node] blocks) -> Array[Commonmarker::Node]
+    end
+  end
+end

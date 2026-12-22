@@ -8,10 +8,6 @@ module RDoculous
     class InlineHtml
       SELECTOR = Selma::Selector.new(match_element: "a, code, del, em, strong, sup", match_text_within: "p")
 
-      # RDoc writes a <sup> around a link to a footnote, and Markdown has no
-      # mark for one.
-      TYPES = { "code" => :code, "del" => :strikethrough, "em" => :emph, "strong" => :strong }.freeze
-
       def self.nodes(html, counterpart) = OpenNodes.new.tap { |open| rewriter(open, counterpart).rewrite(html) }.nodes
 
       def self.rewriter(open, counterpart) = Selma::Rewriter.new(sanitizer: nil, handlers: [new(open, counterpart), Voids.new(open:)])
@@ -23,17 +19,11 @@ module RDoculous
 
       def selector = SELECTOR
 
-      def handle_element(element) = HtmlPage::Tag.of(element).then { start(it.name, it.href) }
+      def handle_element(element) = @open.open(Span.of(element).node(@counterpart))
 
       def on_end_tag(_end_tag) = @open.close
 
       def handle_text_chunk(chunk) = @open.write(CGI.unescapeHTML(chunk.to_s))
-
-      private def start(name, href) = @open.open(link(href) || marked(name))
-
-      private def link(href) = href&.then { Nodes.link(@counterpart.of(it), []) }
-
-      private def marked(name) = TYPES[name]&.then { Commonmarker::Node.new(it) }
     end
   end
 end
