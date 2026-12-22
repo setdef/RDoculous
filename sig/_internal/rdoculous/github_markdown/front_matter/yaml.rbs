@@ -1,0 +1,30 @@
+module RDoculous
+  class GitHubMarkdown
+    class FrontMatter
+      # YAML, read as a syntax tree and never built into objects.
+      class Yaml < Data
+        # The text, which may be no YAML at all.
+        attr_reader text: String
+
+        # The YAML +text+.
+        def self.new: (text: String) -> instance
+
+        def initialize: (text: String) -> void
+
+        # The mapping that the text is, or nil when it is anything but one
+        # document with a mapping at its root.
+        def mapping: () -> Mapped?
+
+        # The text for a program to read: a mapping without its comments, which
+        # the page doesn't show, or any other text as it is.
+        def to_s: () -> String
+
+        private
+
+        def emitted: () -> String
+
+        def root: () -> Psych::Nodes::Node?
+      end
+    end
+  end
+end

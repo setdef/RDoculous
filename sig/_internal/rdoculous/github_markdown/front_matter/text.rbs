@@ -1,34 +1,26 @@
 module RDoculous
   class GitHubMarkdown
     class FrontMatter
-      # The text of a document's front matter.
+      # The text of a file's front matter.
       class Text < Data
         # The text, from its opening delimiter on.
         attr_reader literal: String
 
-        # The text +literal+.
+        # The front matter +literal+.
         def self.new: (literal: String) -> instance
 
         def initialize: (literal: String) -> void
 
-        # The front matter as HTML: a table when it is one YAML document that
-        # is a mapping, an empty string when it is blank, and a block of code
-        # for anything else.
+        # The HTML that shows it: a table for one mapping in YAML, its text for
+        # anything else, or an empty string when it holds nothing.
         def html: () -> String
 
-        # The YAML between the delimiters, without the comments of a mapping.
-        # Text that isn't a mapping is as written.
-        def yaml: () -> String
+        # What is between the delimiters.
+        def yaml: () -> Yaml
 
         private
 
-        def emitted: () -> String
-
-        def blank?: () -> bool
-
-        def mapped: () -> Mapped?
-
-        def root: () -> Psych::Nodes::Node?
+        def table: () -> String?
 
         def code: () -> String
 

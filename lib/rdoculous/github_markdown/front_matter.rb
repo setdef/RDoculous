@@ -21,7 +21,7 @@ module RDoculous
 
       private def quotation = MarkdownFiles::Nodes.fence("yaml", yaml)
 
-      private def yaml = text.yaml
+      private def yaml = text.yaml.to_s
 
       private def text = Text.new(literal: node.literal)
     end
