@@ -160,6 +160,66 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_leaves_a_thematic_break_that_doesn_t_open_the_file_alone = assert_includes html("Text.\n\n---\nkey: value\n---\n"), "<hr />"
 
+  # A video that GitHub hosts.
+  VIDEO = "https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef"
+
+  # The player for VIDEO whose link a page wrote as +text+.
+  def self.player(text = VIDEO) = %(<video src="#{VIDEO}" controls muted><a href="#{VIDEO}">#{text}</a></video>)
+
+  def test_shows_a_video_attachment_alone_in_a_paragraph_as_a_player = assert_includes html("#{VIDEO}\n"), self.class.player
+
+  def test_shows_a_video_attachment_in_angle_brackets_as_a_player = assert_includes html("<#{VIDEO}>\n"), self.class.player
+
+  def test_keeps_the_link_s_text_inside_the_player = assert_includes html("[The *demo*](#{VIDEO})\n"), self.class.player("The <em>demo</em>")
+
+  def test_keeps_a_linked_image_inside_the_player = assert_includes html("[![Demo](thumbnail.png)](#{VIDEO})\n"), self.class.player(%(<img src="thumbnail.png" alt="Demo" />))
+
+  def test_shows_a_video_in_a_block_quote_as_a_player = assert_includes html("> #{VIDEO}\n"), self.class.player
+
+  def test_shows_a_video_in_an_alert_as_a_player = assert_includes html("> [!NOTE]\n> #{VIDEO}\n"), self.class.player
+
+  def test_shows_a_video_in_a_loose_list_item_as_a_player = assert_includes html("- #{VIDEO}\n\n- Other\n"), self.class.player
+
+  def test_shows_a_video_quoted_in_a_tight_list_item_as_a_player = assert_includes html("- > #{VIDEO}\n- Other\n"), self.class.player
+
+  def test_shows_a_video_below_a_task_item_s_text_as_a_player = assert_includes html("- [ ] Watch:\n\n  #{VIDEO}\n"), self.class.player
+
+  def test_shows_a_video_above_the_end_of_a_footnote_as_a_player = assert_includes html("A claim.[^1]\n\n[^1]: #{VIDEO}\n\n    The source.\n"), self.class.player
+
+  def test_links_a_video_with_text_beside_it = refute_includes html("Watch #{VIDEO}\n"), "<video"
+
+  def test_links_a_video_with_text_on_the_next_line = refute_includes html("#{VIDEO}\nA demo.\n"), "<video"
+
+  def test_links_a_video_in_a_heading = refute_includes html("## #{VIDEO}\n"), "<video"
+
+  def test_links_a_video_in_emphasis = refute_includes html("**[Demo](#{VIDEO})**\n"), "<video"
+
+  def test_links_a_video_that_is_the_text_of_a_tight_list_item = refute_includes html("- #{VIDEO}\n- Other\n"), "<video"
+
+  def test_links_a_video_that_is_the_text_of_a_tight_task_item = refute_includes html("- [x] #{VIDEO}\n"), "<video"
+
+  def test_links_a_video_below_other_blocks_of_a_tight_task_item = refute_includes html("- [ ] Watch:\n  ```\n  x\n  ```\n  #{VIDEO}\n"), "<video"
+
+  def test_links_a_video_beside_a_loose_task_item_s_checkbox = refute_includes html("- [x] #{VIDEO}\n\n- [ ] Other\n"), "<video"
+
+  def test_links_a_video_beside_a_footnote_s_way_back = refute_includes html("A claim.[^1]\n\n[^1]: #{VIDEO}\n"), "<video"
+
+  def test_shows_an_image_of_a_video_attachment_as_an_image = refute_includes html("![Demo](#{VIDEO})\n"), "<video"
+
+  def test_links_an_attachment_whose_url_goes_on = %w[/ ?raw=1 #t=1 0].each { refute_includes html("#{VIDEO}#{it}\n"), "<video", it }
+
+  # URLs that differ from an attachment's in one part each.
+  NO_VIDEOS = [
+    VIDEO.sub("https:", "http:"),
+    VIDEO.sub("github.com", "example.com"),
+    VIDEO.sub("assets", "files"),
+    VIDEO.sub("abcdef", "ABCDEF"),
+    VIDEO.delete_suffix("f"),
+    "https://example.com/#{VIDEO}",
+  ].freeze
+
+  def test_links_a_url_that_is_no_attachment = NO_VIDEOS.each { refute_includes html("#{it}\n"), "<video", it }
+
   private def markdown = RDoculous::GitHubMarkdown.new(sanitizer: Marking.new)
 
   private def document(text) = markdown.document(text, file: "README.md")

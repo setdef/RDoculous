@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- On a Markdown page, a link to a video that GitHub hosts, `https://github.com/user-attachments/assets/<id>`, alone in its paragraph is a video player, as on GitHub. The link can be the URL, the URL in angle brackets, or a link with any text, which a browser without video shows. Where GitHub shows a link, such as beside other text or as the text of a list item without blank lines around it, the page shows a link too. A browser loads the video from GitHub as a reader opens the page. RDoculous can't tell a video's URL from an image's or a missing file's, so a page shows a player for those too.
 - A `<video>` in a Markdown page's HTML whose `src` is a video that GitHub hosts, `https://github.com/user-attachments/assets/<id>`, stays in the page, with controls and no sound until the reader turns it on, as on GitHub. A browser loads the video from GitHub. Any other `<video>` is removed, and what it holds stays.
 
 ### Fixed

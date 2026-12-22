@@ -34,6 +34,22 @@ class Commonmarker
     # and an empty string for an indented one.
     def fence_info: () -> String
 
+    # The node that holds this one, which every node but a document has.
+    def parent: () -> Node
+
+    # The first node inside this one, which every paragraph has.
+    def first_child: () -> Node
+
+    # The node after this one in the node that holds them, or nil.
+    def next_sibling: () -> Node?
+
+    # The node before this one in the node that holds them, or nil.
+    def previous_sibling: () -> Node?
+
+    # Whether a list's items have no blank line between them, so that their
+    # paragraphs have no <p> in HTML.
+    def list_tight: () -> bool
+
     # Puts +other+ where this node stands in its document, and takes this
     # node out.
     def replace: (Node other) -> void

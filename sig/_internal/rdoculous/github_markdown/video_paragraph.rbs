@@ -1,0 +1,69 @@
+module RDoculous
+  class GitHubMarkdown
+    # A paragraph of a Markdown file that may hold only a link to a video
+    # attachment, which GitHub shows as a video player: the URL alone, in
+    # angle brackets, or behind a link with any text. A link to an attachment
+    # with text beside it, in a heading, or as the text of a tight list item
+    # stays a link, and so does one beside a task's checkbox or a footnote's
+    # way back.
+    class VideoParagraph < Data
+      # The paragraph's node in its document.
+      attr_reader node: Commonmarker::Node
+
+      # The types of the nodes of a list's items.
+      ITEMS: Array[Symbol]
+
+      # Replaces each such paragraph in the document of +root+ with a video
+      # player, whose video is the attachment and whose content is the link
+      # as the page wrote it.
+      def self.rewrite: (Commonmarker::Node root) -> void
+
+      # The paragraphs in the document of +root+ that are a video.
+      def self.all: (Commonmarker::Node root) -> Array[instance]
+
+      # The :paragraph nodes in the document of +root+.
+      def self.paragraphs: (Commonmarker::Node root) -> Array[Commonmarker::Node]
+
+      # The paragraph of +node+, a :paragraph node.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      # The paragraph of +node+, a :paragraph node.
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Whether GitHub shows this paragraph as a video player.
+      def video?: () -> bool
+
+      # Replaces the paragraph's node with its player.
+      def show: () -> void
+
+      private
+
+      # Whether the paragraph holds a link and nothing else.
+      def link_alone?: () -> bool
+
+      # The paragraph's first node.
+      def link: () -> Commonmarker::Node
+
+      # Whether the link shares what holds it in the page's HTML.
+      def joined?: () -> bool
+
+      # Whether the paragraph is the text of an item of a tight list.
+      def tight_item?: () -> bool
+
+      # Whether a task's checkbox stands before the paragraph's text.
+      def checkbox?: () -> bool
+
+      # Whether a footnote's way back stands after the paragraph's text.
+      def backref?: () -> bool
+
+      # The node that holds the paragraph.
+      def parent: () -> Commonmarker::Node
+
+      # The node of the paragraph's player.
+      def player: () -> Commonmarker::Node
+
+      # The player as HTML.
+      def html: () -> String
+    end
+  end
+end

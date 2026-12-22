@@ -85,12 +85,20 @@ Traps:
 
 ### Video players
 
-A raw `<video>` of a video attached on GitHub, `https://github.com/user-attachments/assets/<id>`, stays in a site's page, as GitHub's Markdown API keeps it (checked 2026-12-22). Reading such a page loads the video from GitHub: a request without a login for that URL redirects to the file.
+GitHub shows a paragraph that holds only a link to an attached video, `https://github.com/user-attachments/assets/<id>`, as a video player, and so does a site. Which paragraphs count follows GitHub's Markdown API (checked 2026-12-22): the link must be all that the paragraph's HTML holds, so a paragraph of a tight list, which has no `<p>`, and one with a task's checkbox or a footnote's way back beside the link keep their links.
 
-- **The video gets `controls` and is muted,** as GitHub's API gives it, so that a reader can start it and hears nothing before turning the sound on.
+- **The player's source is that `github.com` URL,** so reading such a page loads the video from GitHub. The source that GitHub's API gives is on `private-user-images.githubusercontent.com` and holds a token, so a published page can't keep it. A request without a login for the `github.com` URL redirects to the file.
+- **A build asks GitHub nothing,** so RDoculous can't tell an image's attachment, or a missing one, from a video: the URL says neither. Each of them, alone in its paragraph, is a player that plays nothing.
+- **The player has no `<details>` around it,** as GitHub's has, because GitHub titles that box with the file's name, which the URL doesn't hold.
+- **A raw `<video>` of an attachment gets `controls` and is muted,** as GitHub's API gives it, so that a reader can start it and hears nothing before turning the sound on (checked 2026-12-22).
 - **The sanitizer keeps a video of an attachment only,** so that a project's raw HTML can't put a video from anywhere else on a page, as GitHub's API keeps none (checked 2026-12-22). GitHub also removes what such a video holds, which a site keeps, as it does for any element that the allowlist lacks.
 
-Trap: selma removes the `src` of a `<video>` unless the allowlist lists a protocol for it.
+GitHub also makes a player of a link in raw HTML, such as `<p><a href="…">`, and of a URL with a slash, a query, or a fragment after the id. A site keeps those as links.
+
+Traps:
+
+- selma removes the `src` of a `<video>` unless the allowlist lists a protocol for it.
+- The player is raw HTML, so a linked thumbnail inside it keeps its relative URL, which on a main page in a folder leads from the root on `index.html`, and the link check passes it (checked 2026-12-22).
 
 ### Math and diagrams
 
