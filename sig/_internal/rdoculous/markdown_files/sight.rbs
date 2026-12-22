@@ -1,0 +1,20 @@
+module RDoculous
+  module MarkdownFiles
+    # What a reader of a page sees of its Markdown: all of it, but what raw
+    # HTML hides, such as a comment, or the text of a script.
+    class Sight < Data
+      # What the page shows of its raw HTML.
+      attr_reader html: VisibleHtml
+
+      # The sight of a page whose raw HTML is +html+.
+      def self.new: (html: VisibleHtml) -> instance
+
+      # The sight of a page whose raw HTML is +html+.
+      def initialize: (html: VisibleHtml) -> void
+
+      # The blocks of the document +root+, once what the page hides is taken
+      # out of it.
+      def of: (Commonmarker::Node root) -> Array[Commonmarker::Node]
+    end
+  end
+end

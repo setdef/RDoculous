@@ -4,6 +4,7 @@ module RDoculous
     # site needs of the page (its headings, its title, and the URLs it
     # holds) comes from one walk of the parsed document.
     class Document < RDoc::Markup::Document
+      @text: String
       @shown: Tree
       @page_ids: PageIds?
 
@@ -12,17 +13,17 @@ module RDoculous
 
       # The page that +text+, the UTF-8 text of the file that +origin+ gives,
       # parses to, with its nodes rewritten as Rewrites rewrites them.
-      def self.of: (String text, Origin origin) -> instance
+      def initialize: (String text, Origin origin) -> void
 
-      # The page that shows the tree +shown+, which the file +origin+ gives
-      # parsed to.
-      def initialize: (Tree shown, Origin origin) -> void
+      # The file as its author wrote it, parsed anew: its code as code, and its
+      # front matter as a block of YAML.
+      def written: () -> Tree
 
       # Leads the URLs of each of the page's targets from the page that
       # +rendering+ renders. Stops the build with a message that gives the
       # file's path when a browser could read the HTML of a target in more
       # than one way.
-      def lead_from: (Rendering rendering) -> Array[_Target]
+      def lead_from: (_Leading rendering) -> Array[_Target]
 
       # The page as +visitor+ renders it: the page's HTML for RDoc's
       # formatter of a page, which leads each link from where the page

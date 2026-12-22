@@ -65,6 +65,9 @@ class Commonmarker
     # node out.
     def replace: (Node other) -> void
 
+    # Takes this node out of its document.
+    def delete: () -> void
+
     # The HTML of this node and the nodes inside it, as a converter with
     # +options+ and +plugins+ writes it.
     def to_html: (options: Hash[Symbol, Hash[Symbol, bool | String]], plugins: Hash[Symbol, Hash[Symbol, String]]) -> String

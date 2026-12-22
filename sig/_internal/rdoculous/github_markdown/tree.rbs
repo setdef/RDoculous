@@ -1,10 +1,27 @@
 module RDoculous
   class GitHubMarkdown
+    # What leads the URLs of a page's links, images, and raw HTML from where the
+    # page is written: a rendering of it as HTML, or as a Markdown file.
+    interface _Leading
+      # The URL that a link to +url+ has.
+      def href: (String url) -> String
+
+      # The URL that an image at +url+ has.
+      def lead: (String url) -> String
+
+      # +url+, in raw HTML, led from the root of the version when it starts
+      # with one slash.
+      def root: (String url) -> String
+
+      # Notes the file of the version that +url+ leads to, if any.
+      def note: (String url) -> Set[String]?
+    end
+
     # What a rendering needs of each link, image, and piece of raw HTML of a
     # page.
     interface _Target
       # Leads the target's URLs from the page that +rendering+ renders.
-      def lead_from: (Rendering rendering) -> untyped
+      def lead_from: (_Leading rendering) -> untyped
     end
 
     # What makes a target of a node.
@@ -37,7 +54,7 @@ module RDoculous
 
       # Leads the URLs of each of the targets from the page that +rendering+
       # renders.
-      def lead_from: (Rendering rendering) -> Array[_Target]
+      def lead_from: (_Leading rendering) -> Array[_Target]
 
       private
 

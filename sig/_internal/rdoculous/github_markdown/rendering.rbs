@@ -35,6 +35,10 @@ module RDoculous
       # leads it, then as Href sends it.
       def href: (String url) -> String
 
+      # The URL a link to +url+ would have on the page if headings had the ids
+      # that the author of the file links to.
+      def link: (String url) -> String
+
       # +url+ led from the page, as PageUrl leads it, once its file, if any,
       # is noted.
       def lead: (String url) -> String
@@ -48,6 +52,9 @@ module RDoculous
       def note: (String url) -> Set[String]?
 
       private
+
+      # The link to +url+, led from the page.
+      def led: (String url) -> Href
 
       # What RDoc knows of the run.
       def store: () -> RDoc::Store

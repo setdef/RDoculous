@@ -35,11 +35,11 @@ module RDoculous
       # heading's id.
       def to_s: () -> String
 
-      private
-
       # The URL before the fragment is led to the heading's id: the URL of
       # the page the link leads to in place of its file, or the URL as it is.
       def link: () -> String
+
+      private
 
       # The link to +url+ from +page+, as FileLink reads it.
       def file_link: () -> FileLink

@@ -9,6 +9,12 @@ module RDoculous
       class Text < Data.define(:literal)
         def html = blank? ? "" : "#{mapped&.html || code}\n"
 
+        def yaml = (mapped ? emitted : body).rstrip
+
+        # Psych leaves out the comments, which the page doesn't show either. It
+        # folds a long value unless its lines may have any width.
+        private def emitted = Psych.parse_stream(body).yaml(nil, { line_width: -1 })
+
         private def blank? = body.strip.empty?
 
         private def mapped

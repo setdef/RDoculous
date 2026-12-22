@@ -1,0 +1,24 @@
+module RDoculous
+  module MarkdownFiles
+    # A piece of raw HTML: a block, or a tag in a line of text.
+    class RawPiece < Data
+      # The piece's node.
+      attr_reader node: Commonmarker::Node
+
+      # The piece that +node+ is.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      # The piece that +node+ is.
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Has +html+ read the piece, and leaves in it what the page shows.
+      def show: (VisibleHtml html) -> void
+
+      private
+
+      # Makes +text+ all that the piece holds, or takes the piece out when
+      # +text+ is blank.
+      def keep: (String text) -> void
+    end
+  end
+end

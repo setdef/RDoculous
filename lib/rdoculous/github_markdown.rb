@@ -32,7 +32,7 @@ module RDoculous
 
     CONVERTER = Commonmarker.new(options: OPTIONS)
 
-    def document(text, file:) = Document.of(GitHubMarkdown.unicode(text), Origin.new(markdown: self, file:))
+    def document(text, file:) = Document.new(GitHubMarkdown.unicode(text), Origin.new(markdown: self, file:))
 
     def self.unicode(text) = String.new(text, encoding: Encoding::UTF_8).scrub
 

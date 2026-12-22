@@ -17,7 +17,15 @@ module RDoculous
         # else, and an empty string when it holds nothing.
         def html: () -> String
 
+        # The text as YAML that a program reads, with the values that the page
+        # shows and without comments. When the text is anything but one mapping,
+        # the page shows it as it is, and so it is here.
+        def yaml: () -> String
+
         private
+
+        # The mapping that the text is, written anew.
+        def emitted: () -> String
 
         # Whether nothing is between the delimiters.
         def blank?: () -> bool

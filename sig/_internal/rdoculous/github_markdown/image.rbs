@@ -3,7 +3,7 @@ module RDoculous
     # An image of a Markdown page.
     class Image < Target
       # Gives the node its URL led from the page that +rendering+ renders.
-      def lead_from: (Rendering rendering) -> String
+      def lead_from: (_Leading rendering) -> String
     end
   end
 end

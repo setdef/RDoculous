@@ -20,6 +20,10 @@ module RDoculous
       # HTML of its table.
       def self.rewrite: (Commonmarker::Node root) -> void
 
+      # Replaces the front matter in the document of +root+ with a block of its
+      # YAML.
+      def self.quote: (Commonmarker::Node root) -> void
+
       # The front matter in the document of +root+, which is one at most.
       def self.all: (Commonmarker::Node root) -> Array[instance]
 
@@ -32,6 +36,10 @@ module RDoculous
       # Replaces the front matter's node with its HTML.
       def show: () -> void
 
+      # Replaces the front matter's node with a block of its YAML, or takes it
+      # out when it holds nothing.
+      def quote: () -> void
+
       private
 
       # The node of the front matter's HTML.
@@ -39,6 +47,15 @@ module RDoculous
 
       # The HTML that shows the front matter.
       def html: () -> String
+
+      # The block of the front matter's YAML.
+      def quotation: () -> Commonmarker::Node
+
+      # The YAML of the front matter, as Text#yaml gives it.
+      def yaml: () -> String
+
+      # The front matter's text.
+      def text: () -> Text
     end
   end
 end

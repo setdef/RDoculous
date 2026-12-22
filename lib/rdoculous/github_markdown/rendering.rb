@@ -10,13 +10,17 @@ module RDoculous
         document.html(page: path)
       end
 
-      def href(url) = Href.new(url: lead(url), page: path, store:, own: document).to_s
+      def href(url) = led(url).to_s
+
+      def link(url) = led(url).link
 
       def lead(url) = PageUrl.new(text: url, path:, file:).from_page.tap { note(it) }
 
       def root(url) = RootUrl.new(text: url, page: path).relative
 
       def note(url) = store.note_file(FileLink.new(url:, page: path))
+
+      private def led(url) = Href.new(url: lead(url), page: path, store:, own: document)
 
       private def store = file.store
     end

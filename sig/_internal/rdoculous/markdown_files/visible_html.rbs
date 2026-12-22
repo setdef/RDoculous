@@ -1,0 +1,40 @@
+module RDoculous
+  module MarkdownFiles
+    # What a reader of a page sees of the raw HTML in its Markdown, which comes
+    # in pieces: a tag may be in one, and the end of its element in another.
+    class VisibleHtml
+      # The text that tells whether text after a piece shows.
+      TEXT: String
+
+      # The end tags that tell whether an element is open whose start tag the
+      # page doesn't show.
+      ENDS: Array[String]
+
+      @sanitizer: GitHubMarkdown::Sanitizer
+      @context: Hash[Symbol, untyped]
+      @open: String
+
+      # The raw HTML of a page that +sanitizer+ cleans in +context+.
+      def initialize: (GitHubMarkdown::Sanitizer sanitizer, **untyped context) -> void
+
+      # Whether an element is open that hides what it holds, such as a script,
+      # so that the page doesn't show the text after the pieces read.
+      def hides?: () -> bool
+
+      # What the page shows of +html+, the next piece.
+      def read: (String html) -> String
+
+      private
+
+      # Whether an element is open in +text+ that changes what the page shows
+      # of the pieces after it.
+      def unfinished?: (String text) -> bool
+
+      # Whether the page doesn't show +probe+ after +text+.
+      def swallows?: (String text, String probe) -> bool
+
+      # +html+ as the sanitizer cleans it.
+      def clean: (String html) -> String
+    end
+  end
+end

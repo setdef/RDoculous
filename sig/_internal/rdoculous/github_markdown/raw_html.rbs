@@ -18,7 +18,7 @@ module RDoculous
 
       # Notes, in +rendering+, each file of the version that an image's or a
       # link's tag in the HTML leads to, and returns the URLs.
-      def lead_from: (Rendering rendering) -> Array[String]
+      def lead_from: (_Leading rendering) -> Array[String]
     end
   end
 end

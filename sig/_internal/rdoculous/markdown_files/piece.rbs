@@ -1,0 +1,25 @@
+module RDoculous
+  module MarkdownFiles
+    # A piece of a Markdown page, which raw HTML before it may hide.
+    module Piece
+      # A piece of either kind.
+      interface _Piece
+        # Takes out of the page what the reader doesn't see of the piece, where
+        # +html+ has read the raw HTML before it.
+        def show: (VisibleHtml html) -> void
+      end
+
+      # The types of the nodes of raw HTML.
+      RAW: Array[Symbol]
+
+      # Whether +node+ is raw HTML.
+      def self.raw?: (Commonmarker::Node node) -> bool
+
+      # The pieces of the document +root+, in order, each before those in it.
+      def self.all: (Commonmarker::Node root) -> Array[_Piece]
+
+      # The piece that +node+ is.
+      def self.of: (Commonmarker::Node node) -> _Piece
+    end
+  end
+end
