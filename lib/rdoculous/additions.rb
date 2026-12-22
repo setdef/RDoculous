@@ -2,10 +2,7 @@
 
 module RDoculous
   class Additions < Data.define(:run, :version)
-    def files
-      # A link to the path leads to the project's file, so that file keeps it.
-      linked.merge(markdown.files) { |_path, project, _page| project }
-    end
+    def files = linked.merge(markdown.files)
 
     def left_out = [*unparsed, *markdown.left_out]
 
