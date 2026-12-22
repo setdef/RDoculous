@@ -1,0 +1,43 @@
+module RDoculous
+  class Theme
+    # What a theme does to lead the head of each page to the page's Markdown
+    # file.
+    module AlternateLinks : RDoc::Generator::Darkfish, _Leading
+      # What the module needs of a theme.
+      interface _Leading
+        # The links of the run's pages, before any page is written.
+        def alternates: () -> Alternates
+      end
+
+      @links: Alternates?
+
+      # The partial that writes the link.
+      PARTIAL: String
+
+      # Writes the docs. A page has the link unless a file of the project's takes
+      # the path of its Markdown file.
+      def generate: () -> void
+
+      # Writes index.html.
+      def generate_index: () -> void
+
+      # Writes the page of +klass+.
+      def generate_class: (RDoc::ClassModule klass, ?Pathname template_file) -> void
+
+      # Writes the page of +file+.
+      def generate_page: (_PageFile file) -> void
+
+      # RDoc's template of a page, from that of its body at +body_file+, with the
+      # link.
+      def assemble_template: (RDoc::Generator::Darkfish::_Template body_file) -> String
+
+      # The URL of the Markdown file of the page that RDoc writes to +out_file+,
+      # from that page, or nil when the page has none.
+      def alternate: (Pathname out_file) -> String?
+
+      private
+
+      def links: () -> Alternates
+    end
+  end
+end
