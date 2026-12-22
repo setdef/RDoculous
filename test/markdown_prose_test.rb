@@ -52,6 +52,8 @@ class MarkdownProseTest < Minitest::Test
 
   def test_puts_a_term_before_anything_but_a_paragraph_on_a_line_of_its_own = assert_equal "- hot\n  - one\n", markdown("hot::\n  * one")
 
+  def test_puts_a_term_on_the_line_of_a_first_paragraph_that_other_blocks_follow = assert_equal "- hot: Yes.\n  - one\n", markdown("hot::\n  Yes.\n\n  * one")
+
   def test_keeps_a_term_without_a_meaning = assert_equal "- hot\n", markdown("[hot]")
 
   def test_leaves_a_line_between_items_of_several_blocks = assert_equal "- one\n  \n  more\n\n- two\n", markdown("* one\n\n  more\n\n* two")
