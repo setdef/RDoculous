@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "uri"
-
 module RDoculous
   class Fragment < Data.define(:text)
     # The fragments that lead to the top of any page, in the HTML standard's
@@ -12,6 +10,6 @@ module RDoculous
 
     def reaches?(anchors) = TOP.match?(text) || names.intersect?(anchors.to_a)
 
-    private def names = [text, URI.decode_uri_component(text)]
+    private def names = [text, PercentEscapes.read(text)]
   end
 end

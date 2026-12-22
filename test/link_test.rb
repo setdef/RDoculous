@@ -25,6 +25,8 @@ class LinkTest < Minitest::Test
 
   def test_reaches_an_anchor_by_its_escaped_name = assert link("a.html#caf%C3%A9").reaches?(Set["café"])
 
+  def test_reaches_an_anchor_by_a_name_whose_percent_sign_starts_no_escape = assert link("a.html#50%25-50%").reaches?(Set["50%-50%"])
+
   def test_doesn_t_reach_an_anchor_the_page_lacks = refute link("a.html#instal").reaches?(Set["install"])
 
   private def link(href) = RDoculous::Link.new(page: "doc/tour.html", href:)

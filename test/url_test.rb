@@ -25,5 +25,11 @@ class UrlTest < Minitest::Test
 
   def test_targets_the_page_itself_for_a_query_alone = assert_equal "a.html", url("?x=1#y", page: "a.html").target
 
+  def test_targets_a_path_whose_percent_signs_start_no_escape_as_written = assert_equal %w[i%size 50% a%2-%zz], %w[i%size 50% a%2-%zz].map { url(it).target }
+
+  def test_reads_an_escape_beside_a_percent_sign_that_starts_none = assert_equal "50% café", url("50%%20caf%C3%a9").target
+
+  def test_reads_an_escape_that_isn_t_utf_8_as_a_replacement_character = assert_equal "a\u{FFFD}.png", url("a%FF.png").target
+
   private def url(text, page: "a.html") = RDoculous::Url.new(text:, page:)
 end

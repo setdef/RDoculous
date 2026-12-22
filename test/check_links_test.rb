@@ -50,6 +50,12 @@ class CheckLinksTest < Minitest::Test
     assert_equal 0, build.first
   end
 
+  def test_finds_a_link_whose_percent_sign_starts_no_escape
+    @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads row[i%size].\nmodule Shop\nend\n").commit
+
+    assert_equal ["rdoculous: trunk/Shop.html links to i%size, which leads nowhere"], broken_links
+  end
+
   def test_finds_a_link_to_an_id_a_class_page_doesn_t_have
     @repository.write("README.md" => "# Shop\n\nSee [the price](Shop/Cart.html#method-i-price) and [the cost](Shop/Cart.html#method-i-cost).\n", "lib/shop/cart.rb" => CartSource::RUBY).commit
 

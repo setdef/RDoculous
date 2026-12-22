@@ -1,0 +1,13 @@
+module RDoculous
+  # The percent escapes of a URL, such as the %20 of my%20chart.png.
+  module PercentEscapes
+    # A % that starts no escape, such as the one of 50%.
+    LONE: Regexp
+
+    # The part +text+ of a URL with its escapes read, and each % that starts
+    # no escape as it is: "my chart.png" for my%20chart.png, and "i%size" for
+    # i%size. Escapes of bytes that aren't UTF-8, such as %FF, read as
+    # replacement characters.
+    def self.read: (String text) -> String
+  end
+end

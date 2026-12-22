@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "uri"
-
 module RDoculous
   class GitHubMarkdown
     class PageIds < Data.define(:names)
@@ -10,11 +8,7 @@ module RDoculous
 
       def self.of(html) = new(names: html.scan(ATTRIBUTE).flatten)
 
-      def anchor(fragment)
-        names.include?(URI.decode_uri_component(fragment)) ? "#{ID_PREFIX}#{fragment}" : fragment
-      rescue ArgumentError
-        fragment
-      end
+      def anchor(fragment) = names.include?(PercentEscapes.read(fragment)) ? "#{ID_PREFIX}#{fragment}" : fragment
     end
   end
 end

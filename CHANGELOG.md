@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - With `theme folio`, images that follow each other in a paragraph, such as a README's row of badges, sit side by side while they fit, as on GitHub. Before, each image started a line.
+- A comment such as `Reads row[i%size].` doesn't stop the build. RDoc takes text with brackets after it for a link, and a `%` in a link's URL that no two hexadecimal digits follow stopped it with `invalid %-encoding`. Such a `%` now stands for itself, an escape of a byte that isn't UTF-8, such as `%FF`, no longer stops the build either, and the link check reports the link when it leads nowhere.
 
 ## [0.9.0] - 2026-12-22
 

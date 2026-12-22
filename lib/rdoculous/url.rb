@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "uri"
-
 module RDoculous
   class Url < Data.define(:text, :page)
     # A URL with a scheme, such as https: or mailto:, or one that starts
@@ -16,7 +14,7 @@ module RDoculous
 
     def from_root = "#{folder.join(written).cleanpath}#{text.delete_prefix(written)}"
 
-    private def path = URI.decode_uri_component(written)
+    private def path = PercentEscapes.read(written)
 
     private def written = text.partition(/[?#]/).first
 
