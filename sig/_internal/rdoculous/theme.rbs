@@ -1,81 +1,66 @@
 module RDoculous
-  # What a page of RDoc's must have for the theme to find it in the sidebar.
+  # A page that the sidebar can mark as the one being read.
   interface _Linked
-    # The page's path in the version's docs.
+    # The page's path in the version's docs, which is index.html for the main
+    # page.
     def path: () -> String
 
-    # The path of the page of the file the page shows, which differs from
-    # +path+ on the main page, where RDoc writes +index.html+ for the file.
+    # The path of the page of the file itself, which differs from #path on the
+    # main page.
     def http_url: () -> String
   end
 
-  # What Aliki's page template reads of the file whose page it renders.
+  # What Aliki's template reads of a page.
   interface _PageFile
     # The page's path in the version's docs.
     def path: () -> String
 
-    # The file's path, relative to the root.
+    # The path in the version of what the page shows.
     def full_name: () -> String
 
-    # The name the page's title shows.
+    # The name in the page's title.
     def page_name: () -> String
 
-    # The file's text, from which Aliki takes the page's description.
+    # The text that Aliki takes the page's description from.
     def comment: () -> (RDoc::Comment | String)
 
     # The page's text, as HTML.
     def description: () -> String
   end
 
-  # RDoc's Aliki theme, with RDoculous' changes to the pages it renders: a
-  # version switcher right after Aliki's header, and a sidebar that lists
-  # each page by its title, nested by folder, in the sections
-  # the part takes from the project's settings, but the pages the settings
-  # hide, in place of Aliki's, which lists each by its file's name. Each change renders a partial of RDoculous' own
-  # through RDoc's partials, in the order Aliki's templates render theirs, so
-  # RDoculous never changes a page that RDoc wrote. A part whose run holds no
-  # classes or modules shows no list of them. Its search is Aliki's, which
-  # finds only the run's classes, modules, constants, and methods.
-  # It renders two kinds of page that RDoc doesn't: the main
-  # page again at the path of its file's page, and an index page of each
-  # folder of pages. A theme renders one part of a version: its docs.
+  # The generator of a version's docs: RDoc's Aliki theme with a version
+  # switcher, a sidebar of pages by section and folder, and the pages in
+  # RunPages#added. For a theme with templates of its own, subclass Templated.
   class Theme < RDoc::Generator::Aliki
-    # The folder of RDoculous' partials and style sheet.
+    # The folder of RDoculous' partials, style sheet, and script.
     FOLDER: String
 
-    # RDoculous' style sheet, which RDoc copies into each version's docs and
-    # links from each page, after Aliki's.
+    # RDoculous' style sheet.
     STYLESHEET: String
 
-    # RDoculous' script, which RDoc's template can't link in a page's head, so
-    # the theme copies it into each version's docs and links it after the
-    # header, on every page.
+    # RDoculous' script, which every page loads.
     SCRIPT: String
 
-    # The notice that Aliki's MIT license asks to accompany its files, which
-    # the theme copies beside the style sheet and scripts that RDoc copies
-    # from Aliki into each version's docs.
+    # The notice of Aliki's license. Anything that holds Aliki's files needs a
+    # copy.
     ALIKI_LICENSE: String
 
-    # The path of Aliki's style sheet in each version's folder.
+    # The path in a version's docs of Aliki's style sheet.
     ALIKI_STYLE_SHEET: String
 
-    # The style sheets that RDoc copies into each version's docs for a theme
-    # of this class, and that each page links, in order, after the theme's
-    # others: RDoculous' style sheet.
+    # The style sheets for RDoc to copy into each version's docs, in the order
+    # pages link them.
     def self.style_sheets: () -> Array[String]
 
-    # The paths from the site's root of the style sheets that each page of a
-    # theme of this class in the folder +docs+ links before a project's, in
-    # order: Aliki's, then RDoculous'.
+    # The paths in the site of the theme's style sheets, in the order that the
+    # pages in the folder +docs+ link them.
     def self.linked_style_sheets: (SiteFolder docs) -> Array[String]
 
-    # What a site of a theme of this class has beside the versions for the
-    # theme: nothing.
+    # What a site of the theme holds besides its versions' docs.
     def self.beside_versions: () -> Array[_SitePart]
 
-    # The partials that a theme of this class renders in place of Aliki's,
-    # for the run whose files +store+ holds.
+    # The partials that the theme renders in place of Aliki's, in the run of
+    # +store+.
     def self.partials: (RDoc::Store store) -> Partials
 
     @part: _Part
@@ -85,64 +70,45 @@ module RDoculous
     @addresses: Addresses
     @listed: Array[Folder]?
 
-    # The theme that renders +part+, whose files +store+ holds, as +options+
-    # say, with +look+'s switcher on each page and the pages +look+'s sidebar
-    # shows in its sidebar.
+    # The theme for the run of +store+ and +options+, which renders +part+ with
+    # +look+. RDoc makes it through a Factory.
     def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
 
-    # Renders the index, as Aliki does, which gives the address of
-    # index.html in the folder as canonical with a main page or without one.
+    # Writes index.html as Aliki does, with its canonical address.
     def generate_index: () -> void
 
-    # The switcher that each page shows.
+    # The versions that the page being rendered offers.
     def switcher: () -> Switcher
 
     # The path to the site's root from a page whose path to the root of the
     # docs is +prefix+.
     def site_root: (Pathname prefix) -> Pathname
 
-    # Writes Aliki's style sheets and scripts, then RDoculous' script and the
-    # notice of Aliki's license, into the docs' folder.
+    # Writes the theme's files into the folder of the docs, which must be the
+    # current folder.
     def write_style_sheet: () -> void
 
-    # Renders the partial named +file_name+, for the page being rendered, as
-    # +Partials+ say: Aliki's header, then the switcher, then the link to RDoculous' script; RDoculous' lists of
-    # pages in place of Aliki's; RDoculous' list of classes and modules, in
-    # Aliki's markup, in place of Aliki's; any other partial as Aliki has
-    # it. A run whose store holds no classes or modules renders nothing for
-    # the list of them.
+    # The HTML of the partial +file_name+, or of those that replace it, for the
+    # page being rendered. In a partial, the options' title is Look#brand's.
     def render: (String file_name) -> String
 
-    # The sidebar's lists of the pages the look's sidebar shows, one for each
-    # of the part's sections that lists any, on the page whose path to the
-    # root of the version's docs is +prefix+, which mark +current+ when it is
-    # one of them.
+    # The sidebar's lists, on the page whose path to the root of the docs is
+    # +prefix+. +current+ is the page being read, or nil.
     def contents: (Pathname prefix, _Linked? current) -> Contents
 
-    # Renders the page of each file, as Aliki does, then two kinds of page
-    # that RDoc doesn't render by itself: the main page again at the path of
-    # its file's page, such as README_md.html, and an index page of each
-    # folder of pages.
+    # Writes the page of each file, and those in RunPages#added.
     def generate_file_files: () -> void
 
     private
 
-    # How each page of the run looks.
     def look: () -> Look
 
-    # Writes RDoculous' script and the notice of Aliki's license into the
-    # docs' folder.
     def write_rdoculous_files: () -> void
 
-    # The pages that RDoc doesn't render by itself, as RunPages gives them,
-    # each with its canonical address.
     def added_pages: () -> Array[AddressedPage]
 
-    # The folder of each of the part's sections that lists any of the pages
-    # the look's sidebar shows, made once.
     def listed: () -> Array[Folder]
 
-    # The pages of the run.
     def run: () -> RunPages
   end
 end

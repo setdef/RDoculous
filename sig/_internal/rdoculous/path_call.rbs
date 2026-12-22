@@ -1,36 +1,31 @@
 module RDoculous
-  # A call setting whose first argument is a path pattern, such as
-  # call "docs/reference" "Detailed Info": the folder or page whose path it
-  # matches has the second argument as its anchor text, as written.
+  # A call that gives an anchor text to the folders and pages whose paths it
+  # matches. It satisfies _Call.
   class PathCall < Data
-    # The call that +strings+, a call node's pattern and anchor text, give,
-    # from +place+ in the settings file.
+    # The call of +strings+, its pattern and anchor text, at the byte offset
+    # +place+ in the settings file.
     def self.from: (Array[String] strings, place: Integer) -> PathCall
 
-    # The pattern, matched as Glob matches, against the folder's or page's
-    # own path, not the folders around it.
+    # The pattern, matched as Glob matches, against a whole path in the
+    # version.
     attr_reader pattern: String
 
-    # The anchor text the call gives.
+    # The anchor text, as plain text.
     attr_reader text: String
 
-    # The call's place in the settings file, as a byte offset, which orders
-    # the calls in scope.
+    # The call's byte offset in the settings file.
     attr_reader place: Integer
 
     # The call that gives +text+ to what +pattern+ matches.
     def self.new: (pattern: String, text: String, place: Integer) -> instance
 
-    # The call that gives +text+ to what +pattern+ matches.
     def initialize: (pattern: String, text: String, place: Integer) -> void
 
-    # The call with its pattern read as a path from +folders+, the folder
-    # names that lead to a folder from the repository's root, outermost
-    # first: app_* under examples gives examples/app_*.
+    # The call with its pattern read as a path from +folders+.
     def under: (Array[String] folders) -> PathCall
 
-    # +anchor+ with the call's text, when the pattern matches its path and
-    # no earlier path call gave it one; else +anchor+ as it is.
+    # +anchor+ with the call's text, unless the pattern doesn't match its path
+    # or an earlier path call gave it a text.
     def apply: (AnchorText anchor) -> AnchorText
   end
 end

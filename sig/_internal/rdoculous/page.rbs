@@ -1,57 +1,48 @@
 module RDoculous
-  # A page of a version's docs, made from a Markdown or RDoc file or, as a
-  # SourcePage, from a source file's source, as the sidebar lists it.
+  # A page of a version's docs, as the sidebar lists it.
   class Page < Data
-    # The path of the main page, which RDoc renders as the version's
-    # index.html.
+    # The path in the version's docs of the main page.
     MAIN: String
 
-    # The page made from +file+, which RDoc has parsed, at the path of the
-    # file's page, such as README_md.html for README.md, even when the file
-    # is the main page, which RDoc renders as the version's index.html too.
+    # The page of +file+, which RDoc has parsed. The main page's file gives the
+    # page at its own path, such as README_md.html, not MAIN.
     def self.of: (RDoc::TopLevel file) -> Page
 
-    # The text of +file+'s first heading, of any level, as HTML, such as
-    # The <code>guide</code>; or the file's name without its extension, as
-    # escaped HTML, when the file has no heading.
+    # The title of the page of +file+, as HTML: its first heading, of any
+    # level, or else its name without the extension.
     def self.title: (RDoc::TopLevel file) -> String
 
-    # The page's path in the version's docs, such as doc/guide_md.html.
+    # The page's path in the version's docs.
     attr_reader path: String
 
     # The page's title, as HTML.
     attr_reader title: String
 
-    # The path of the page's file from the root of its run of RDoc, such as
-    # doc/tour/start.md.
+    # The path in the version of the page's file.
     attr_reader file: String
 
-    # The page at +path+, with +title+, made from +file+.
+    # The page at +path+, made from +file+.
     def self.new: (path: String, title: String, file: String) -> instance
 
-    # The page at +path+, with +title+, made from +file+.
     def initialize: (path: String, title: String, file: String) -> void
 
-    # The page's anchor text derived from its file's name, such as start.md
-    # for doc/tour/start.md, before any call applies to it.
+    # The anchor text derived from the file's name, extension included, before
+    # any call applies.
     def named: () -> AnchorText
 
-    # The folders that hold the page's file, outermost first, such as doc and
-    # tour for doc/tour/start.md; none for a file at the root.
+    # The names of the folders that hold the page's file, outermost first.
     def folders: () -> Array[String]
 
-    # The page's title as text, without the tags of its formatting and with
-    # each character as the title's HTML escapes it, such as The guide for
-    # The <code>guide</code>.
+    # The title as plain text. Raises HtmlPage::Ambiguity for HTML that a
+    # browser could read in more than one way.
     def plain_title: () -> String
 
-    # The page's anchor text in a sidebar, as HTML: the one +calls+ give,
-    # matched against its file's path and rewriting the text of its title.
-    # A title that no call changes stays as RDoc wrote it.
+    # The anchor text, as HTML: the title, as +calls+ change it. A title that
+    # no call changes keeps its formatting.
     def anchor_text: (Calls calls) -> String
 
-    # The name of the folder at +depth+ among those that hold the page,
-    # counting from 0 at the outermost, or nil when the page is less deep.
+    # The name of the folder at +depth+ in #folders, from 0, or nil when the
+    # page isn't that deep.
     def folder_at: (Integer depth) -> String?
   end
 end

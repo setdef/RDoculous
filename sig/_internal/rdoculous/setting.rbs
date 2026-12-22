@@ -1,39 +1,40 @@
 module RDoculous
-  # A node of a settings file, such as name "Shop".
+  # A node of a settings file.
   class Setting
     @node: Ferro::Kdl::KdlNode
 
-    # The settings of +document+, grouped by their names, in the order of
-    # their first appearance.
+    # The top nodes of +document+, by name, in the order of each name's first
+    # node.
     def self.by_name: (Ferro::Kdl::KdlDocument document) -> Hash[String, Array[Setting]]
 
-    # The setting that +node+ is.
+    # The setting of +node+.
     def initialize: (Ferro::Kdl::KdlNode node) -> void
 
-    # The setting's name, such as check-links.
+    # The setting's name.
     def name: () -> String
 
-    # The setting's place in the file's text, as a Range of byte offsets.
+    # The node's place in the text, in byte offsets.
     def span: () -> Range[Integer]
 
-    # The node's arguments, its entries without a name.
+    # The node's arguments, in order.
     def arguments: () -> Array[Ferro::Kdl::KdlEntry]
 
-    # The text of the node's first argument, which must be a string.
+    # The text of the first argument, which must be a string. Raises IndexError
+    # when there is none.
     def string: () -> String
 
-    # The type annotation of the node's first argument, such as regex for
-    # (regex)"^a", if any. A node without arguments raises IndexError.
+    # The type annotation of the first argument, or nil. Raises IndexError when
+    # there is no argument.
     def annotation: () -> String?
 
-    # The text of each of the node's arguments, which must be strings.
+    # The text of each argument. All must be strings.
     def strings: () -> Array[String]
 
-    # The node's properties, its entries with a name, each with its key.
+    # Each property's key and entry, in order.
     def properties: () -> Array[[String, Ferro::Kdl::KdlEntry]]
 
-    # The text of the node's property +key+, which must be a string, or nil
-    # when the node doesn't have it.
+    # The text of the property +key+, which must be a string, or nil when the
+    # node lacks it.
     def property: (String key) -> String?
 
     # Whether the node has the property +key+, whatever its value.
@@ -42,8 +43,7 @@ module RDoculous
     # Whether the node has child nodes.
     def children?: () -> bool
 
-    # The node's child nodes, as settings grouped by their names, in the
-    # order of their first appearance: empty when it has none.
+    # The child nodes, by name; empty when there are none.
     def children: () -> Hash[String, Array[Setting]]
   end
 end

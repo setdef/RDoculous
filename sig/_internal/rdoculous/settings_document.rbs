@@ -1,66 +1,53 @@
 module RDoculous
-  # A settings file's KDL document, read setting by setting into Settings.
-  # Each setting the document leaves out reads as its default.
+  # The settings in a KDL document that has no fault a SettingsFile finds. Each
+  # method answers for a setting that the document doesn't give, too.
   class SettingsDocument
     @document: Ferro::Kdl::KdlDocument
 
-    # The settings that +document+, which matches Schema::SETTINGS, gives.
+    # The settings in +document+.
     def initialize: (Ferro::Kdl::KdlDocument document) -> void
 
-    # The settings the document gives.
+    # Every setting together.
     def settings: () -> Settings
 
-    # The project's name, or nil when the document doesn't give one.
+    # The project's name, or nil.
     def name: () -> String?
 
-    # Whether a build fails on a link that leads nowhere: false when the
-    # document has check-links as false, and true otherwise.
+    # Whether a broken link stops a build, by default true.
     def check_links: () -> bool
 
-    # The theme that the theme setting names, or RDoculous' Aliki-based theme
-    # without one, with the path of the style sheet that the style-sheet
-    # setting gives, if any.
+    # The theme, by default aliki, and the path of the project's style sheet,
+    # if any.
     def style: () -> Theme::Style
 
-    # The path of the ERB template of the site's front page, or nil when the
-    # document doesn't give one.
+    # The path of the front page's template, or nil.
     def version_index: () -> String?
 
-    # The main page each version takes, by the main-page setting, or else
-    # its README.
+    # The choice of a main page for every version.
     def main_page: () -> MainPage
 
-    # The patterns of every exclude setting, in their order.
+    # The patterns of every exclude setting, in order.
     def excluded: () -> Array[PathPattern]
 
-    # The sidebar that the hide settings give.
+    # The patterns of the hide settings, and the sections.
     def sidebar: () -> Sidebar
 
-    # Which pages a reader gets at the site's root, by the value of the root
-    # setting, or the front page when the document doesn't have the setting.
+    # What the site has at its root, by default the front page.
     def root: () -> _Root
 
-    # Which versions the site has docs for: the Lineup that the versions
-    # setting names, or that of minor without one.
+    # Which versions the site has docs for, by default trunk and a release of
+    # each minor version.
     def lineup: () -> _Lineup
 
-    # The oldest version whose release the site has docs for, by the
-    # oldest-version setting, or none when the document doesn't give one.
+    # The limit on releases, by default NoOldestVersion::NONE.
     def oldest_version: () -> _Oldest
-
 
     private
 
-    # The text of the setting +name+, or nil when the document doesn't give
-    # it.
     def string: (String name) -> String?
 
-    # The patterns that every setting +name+ gives, in their order: none
-    # when the document gives no such setting.
     def patterns: (String name) -> Array[PathPattern]
 
-    # Every setting +name+, in its order: none when the document gives no
-    # such setting.
     def all: (String name) -> Array[Setting]
   end
 end

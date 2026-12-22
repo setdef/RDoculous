@@ -1,42 +1,35 @@
 module RDoculous
-  # A file of the project whose path a setting gives, such as a style sheet,
-  # and what makes it unfit.
+  # A setting that gives the path of a file of the project.
   class CommittedFile < Data
-    # The settings that each give the path of a file of the project.
+    # The names of the settings that give such a path.
     NAMES: Array[String]
 
-    # The faults of the files that +document+, a settings file that
-    # matches Schema::SETTINGS, gives, as the line of each setting, among the
-    # files of +head+, the project's trunk. None when it gives none, or when
-    # each is fit.
+    # The fault of each such setting in +document+ whose file +head+ lacks.
+    # +document+ must match Schema::SETTINGS.
     def self.faults: (Ferro::Kdl::KdlDocument document, _Revision head) -> Array[Fault]
 
-    # Each setting of +document+ whose name is one of NAMES.
+    # Each setting in +document+ that gives such a path.
     def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
 
-    # The setting that gives the file's path.
+    # The setting.
     attr_reader setting: Setting
 
-    # The files of the project's trunk, such as the commit that HEAD points
-    # to.
+    # Trunk's files.
     attr_reader head: _Revision
 
-    # The file that +setting+ gives, among the files of +head+.
+    # The file that +setting+ gives, looked for in +head+.
     def self.new: (setting: Setting, head: _Revision) -> instance
 
-    # The file that +setting+ gives, among the files of +head+.
     def initialize: (setting: Setting, head: _Revision) -> void
 
-    # The fault at the setting's line when +head+ has no file at the path as
-    # written, or nil.
+    # The fault at the setting when +head+ has no plain file at the path, or
+    # nil.
     def fault: () -> Fault?
 
     private
 
-    # What the fault says: what the setting takes, and which path isn't it.
     def complaint: () -> String
 
-    # The path the setting gives.
     def path: () -> String
   end
 end

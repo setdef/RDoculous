@@ -1,31 +1,30 @@
 module RDoculous
-  # The ERB template of the site's front page, which renders it from the
-  # project's name, its versions, the style sheets of the latest version's
-  # pages, and the page's canonical address, or nil without one.
+  # An ERB template of the site's front page. Its locals are name, the
+  # project's; versions, each an Index::Entry; style_sheets, paths from the
+  # root; and canonical_url, or nil.
   class IndexTemplate < Data
-    # RDoculous' own template, which lists each version, linked to its docs.
+    # RDoculous' template, for a project that doesn't give one.
     DEFAULT: IndexTemplate
 
-    # The template whose text is +text+, a file of the project at +path+.
+    # The template +text+, from the project's file at +path+.
     def self.of: (String path, String text) -> IndexTemplate
 
-    # The path of the project's template, or nil for RDoculous' own.
+    # The path of the project's file, or nil for DEFAULT.
     attr_reader path: String?
 
     # The compiled template.
     attr_reader erb: ERB
 
-    # The template at +path+ that +erb+ compiled.
+    # The template +erb+, from the project's file at +path+.
     def self.new: (String? path, ERB erb) -> instance
                 | (path: String?, erb: ERB) -> instance
 
-    # The template at +path+ that +erb+ compiled.
     def initialize: (String? path, ERB erb) -> void
                   | (path: String?, erb: ERB) -> void
 
-    # The page that the template renders with +locals+ as its local
-    # variables. Raises Error, which gives the template's path and line,
-    # when the template raises any error or isn't Ruby that parses.
+    # The page, with +locals+, which must have every local that a template can
+    # use. Raises Error, with the template's path and line where there is one,
+    # when the template raises or doesn't parse.
     def render: (Hash[Symbol, untyped] locals) -> String
   end
 end

@@ -1,33 +1,25 @@
 module RDoculous
-  # The docs of one version, which the RDoc that RDoculous carries renders
-  # from the version's files.
+  # The docs of one version in one folder of the site.
   class Reference
     @look: Theme::Look
     @run: Run
     @version: _Version
     @publication: Publication
 
-    # The docs of +version+, in +folder+ of the site, or in the version's
-    # folder, whose pages look as +look+ says: with the project's name, the
-    # switcher, which shows +version+ as the current version, the project's
-    # style sheets, and the sidebar's sections. It says on +err+ each file of
-    # the version that RDoc can't parse and so leaves out.
+    # The docs of +version+, with +look+, in +folder+ of the site, by default
+    # the version's. Files that RDoc can't parse are reported on +err+.
     def initialize: (look: Theme::Look, version: _Version, ?err: IO | StringIO, ?folder: SiteFolder) -> void
 
     # The folder of the site that holds the docs.
     def folder: () -> SiteFolder
 
-    # Writes the docs, examples and all, into their folder in +site+, with
-    # the project's name and the version's label on each page, and
-    # RDoculous' theme, and the version's files that the pages show or link
-    # to, at their paths. No page's parsed Markdown outlives the call.
-    # Returns what the pages say about links, for the link check.
+    # Builds the docs into the site in the folder +site+, with the files that
+    # the pages show or link to, and returns the pages' links and anchors, by
+    # paths in the version's own folder. Raises Error for a fault in a page.
     def write: (String site) -> LedNotes
 
     private
 
-    # The docs of the version, built from its files, with the sidebar's
-    # sections that the look says.
     def docs: () -> Docs
   end
 end

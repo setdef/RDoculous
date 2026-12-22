@@ -1,26 +1,23 @@
 module RDoculous
-  # What a comment says, as RDoc reads it: its text and the markup its
-  # :markup: directive names, which RDoc keeps apart from the text. +Markup+
-  # is String for a comment that is sure to give its markup.
+  # The text of a comment and the markup it's in. +Markup+ is String when the
+  # markup is sure to be known.
   class ReadComment[out Markup < String? = String?] < Data
-    # The comment that says nothing, in no markup.
+    # A comment without text or markup.
     NONE: ReadComment
 
-    # The text, in RDoc's markup or the markup that #markup names.
+    # The text, without comment marks and directives.
     attr_reader text: String
 
-    # The markup that the comment's :markup: directive names, in lowercase,
-    # or nil when the comment has no such directive.
+    # The markup that the comment's :markup: directive gives, in lowercase, or
+    # nil without one.
     attr_reader markup: Markup
 
-    # What a comment says: +text+, in +markup+.
+    # A comment that says +text+, in +markup+.
     def self.new: [M < String?] (text: String, markup: M) -> ReadComment[M]
 
-    # What a comment says: +text+, in +markup+.
     def initialize: (text: String, markup: String?) -> void
 
-    # The comment that says +text+ and has +directives+, the two parts of
-    # what RDoc::Comment.parse gives.
+    # A comment from what RDoc::Comment.parse returns: +text+ and +directives+.
     def self.of: (String text, Hash[String, [String?, Integer]] directives) -> ReadComment
 
     # Whether the text has anything but whitespace.

@@ -1,22 +1,19 @@
 module RDoculous
-  # An error that a parser of RDoc's raised for a file it couldn't parse.
+  # An error that one of RDoc's parsers raised for a file.
   class ParseFailure < Data
-    # The name that RBS gives the buffer of a signature that RDoc passes it as
-    # text, which starts RBS's message.
+    # The file name that RBS puts before its message, which isn't the file's.
     BUFFER_NAME: String
 
-    # The failure of the parser that raised +error+.
+    # The failure that raised +error+.
     def self.new: (error: StandardError) -> instance
 
-    # The failure of the parser that raised +error+.
     def initialize: (error: StandardError) -> void
 
     # What the parser raised.
     attr_reader error: StandardError
 
-    # Why the parser couldn't parse the file: the first line of the error's
-    # message, with the file name "a.rbs" that RBS gives a signature taken as
-    # text left off its start. The line and column that follow are the file's.
+    # The reason in one line, without a file name. It starts with the line and
+    # column when RBS gives them.
     def reason: () -> String
   end
 end

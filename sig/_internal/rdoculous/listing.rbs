@@ -1,9 +1,5 @@
 module RDoculous
-  # RDoc's parser of a file that gets a page showing its source, a file
-  # whose type is in the with-files of the section that holds it, which
-  # makes the file a page of the docs, as a Markdown file is. It adds to the
-  # reference only the classes and modules of a file of the reference, which
-  # +reference+ reads.
+  # RDoc's parser of a file that gets a page showing its source.
   class Listing < RDoc::Parser
     include RDoc::Parser::Text
 
@@ -11,14 +7,13 @@ module RDoculous
 
     @page: ListingPage
 
-    # The parser of +content+, the source of the file that +top_level+
-    # stands for, as RDoc makes each parser. +reference+ is RDoc's parser
-    # of a file of the reference, which reads its classes and modules into
-    # the reference, and nil for any other file.
+    # The parser of +content+, the text of +top_level+. +reference+ is RDoc's
+    # parser of a file whose classes and modules go in the reference, or nil
+    # for any other file.
     def initialize: (RDoc::TopLevel top_level, String content, RDoc::Options options, RDoc::Stats stats, reference: RDoc::Parser?) -> void
 
-    # Reads a file of the reference into the reference, gives the file the
-    # comment that its page shows, and returns the file.
+    # Gives the file the comment that its page shows, after +reference+ reads
+    # it, and returns the file.
     def scan: () -> RDoc::TopLevel
   end
 end

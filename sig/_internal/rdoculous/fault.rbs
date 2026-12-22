@@ -1,45 +1,40 @@
 module RDoculous
-  # A part of a KDL document that has a place in its text, as a node, an
-  # entry, a diagnostic, and a Setting do.
+  # Part of a KDL document.
   interface _Placed
-    # The part's place in the document's text, as a Range of byte offsets.
+    # The part's place in the text, in byte offsets.
     def span: () -> Range[Integer]
   end
 
-  # What is wrong with a part of a settings file, and where the part is.
+  # A fault in a settings file, with its place.
   class Fault < Data
-    # The fault of +part+, described by +message+.
+    # The fault that +message+ describes, at +part+.
     def self.at: (_Placed part, String message) -> Fault
 
-    # The fault that +diagnostic+, from a text that isn't KDL, describes.
+    # The fault that +diagnostic+ describes.
     def self.of: (Ferro::Kdl::KdlDiagnostic diagnostic) -> Fault
 
-    # The part's place in the file's text, as a Range of byte offsets.
+    # The faulty part's place in the text, in byte offsets.
     attr_reader span: Range[Integer]
 
-    # What is wrong, such as "name takes a string, not 7".
+    # What is wrong, without the place.
     attr_reader message: String
 
-    # The fault at +span+, described by +message+.
+    # The fault that +message+ describes, at +span+.
     def self.new: (span: Range[Integer], message: String) -> instance
 
-    # The fault at +span+, described by +message+.
     def initialize: (span: Range[Integer], message: String) -> void
 
-    # The byte offset in the file's text where the part starts.
+    # The byte offset where the faulty part starts.
     def place: () -> Integer
 
-    # The fault as one line with +path+ and the number of the line of +text+,
-    # the file's text, that the part starts on, such as
-    # ".config/rdoculous/config.kdl:2: name takes a string, not 7".
+    # The fault on one line, as path:line: message. +text+ is the text of the
+    # whole file, which is at +path+.
     def report: (String path, String text) -> String
 
     private
 
-    # The number of the line of +text+ that the part starts on, from 1.
     def line: (String text) -> Integer
 
-    # The text before the part.
     def before: (String text) -> String
   end
 end

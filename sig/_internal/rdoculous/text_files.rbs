@@ -1,36 +1,32 @@
 module RDoculous
-  # The files of a run of RDoc that get pages a reader browses: its Markdown
-  # and RDoc files, and the source files whose types are in the with-files
-  # of the sections that hold them, each a page that shows its source.
+  # The files of a run that get pages of their own: Markdown and RDoc files,
+  # and those with a page showing their source.
   class TextFiles < Data
-    # The text files among +files+, a run's, listed as +sidebar+ says.
+    # The files among +files+, a run's, that get such pages. +sidebar+ is the
+    # version's.
     def self.of: (Array[RDoc::TopLevel] files, Sidebar sidebar) -> TextFiles
 
-    # The text files, in the order RDoc sorts them, which is by path.
+    # The files, in RDoc's order.
     attr_reader files: Array[RDoc::TopLevel]
 
-    # Which of the files the sidebar lists.
+    # The version's sidebar.
     attr_reader sidebar: Sidebar
 
-    # The text files +files+ of a run, listed as +sidebar+ says.
+    # The files +files+, all of which get such pages.
     def self.new: (files: Array[RDoc::TopLevel], sidebar: Sidebar) -> instance
 
-    # The text files +files+ of a run, listed as +sidebar+ says.
     def initialize: (files: Array[RDoc::TopLevel], sidebar: Sidebar) -> void
 
-    # The folder that holds a page of each file.
+    # The root folder, with a page of every file.
     def pages: () -> Folder
 
-    # A page of each file that the sidebar shows, by its path in the version.
+    # A page of each file that the sidebar lists.
     def shown: () -> Array[Page]
 
     private
 
-    # A page of each file.
     def all: () -> Array[Page]
 
-    # The page of +file+: a SourcePage when the file's type is in the
-    # with-files of the section of the sidebar that holds it, else a Page.
     def page_of: (RDoc::TopLevel file) -> Page
   end
 end

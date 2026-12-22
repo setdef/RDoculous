@@ -1,42 +1,37 @@
 module RDoculous
-  # The project as the commit that HEAD points to holds it, read from git, never
-  # from the checkout, so a file that git doesn't track, and a change that
-  # isn't committed, never reach the site; or, for a project that git can't
-  # read, as its folder holds it.
+  # Trunk, with the files of the commit that HEAD points to, or of the folder
+  # of a project that git can't read. It satisfies _Version.
   class Trunk
     include Documented
 
-    # The folder of trunk's docs in the site.
+    # The site's folder for trunk's docs, unless the root setting gives
+    # another.
     FOLDER: SiteFolder
 
     @revision: _Revision
 
-    # Which of the repository's files the docs are built from.
+    # Which files the docs are built from.
     attr_reader sources: Sources
 
-    # Trunk with the files of +revision+, such as the commit that HEAD points
-    # to, whose docs are built from the files that +sources+ select, in
-    # +folder+ of the site, or in FOLDER.
+    # Trunk with the files of +revision+, with docs in +folder+.
     def initialize: (revision: _Revision, ?sources: Sources, ?folder: SiteFolder) -> void
 
-    # The folder of the site that holds trunk's docs: FOLDER, or the site's
-    # root when the root setting is trunk.
+    # The site's folder for trunk's docs.
     attr_reader folder: SiteFolder
 
-    # Always trunk.
+    # The word trunk.
     def label: () -> String
 
-    # The path of each of trunk's files, such as each plain file of the commit
-    # that HEAD points to.
+    # The path of each of trunk's files.
     def listed: () -> Array[String]
 
-    # The contents of each of +paths+ that is one of trunk's files.
+    # The contents, as bytes, of each of +paths+ that trunk has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
 
-    # Always nil: trunk has no version number.
+    # Nil.
     def semver: () -> nil
 
-    # Always nil: trunk has no version number.
+    # Nil.
     def gem_version: () -> nil
   end
 end

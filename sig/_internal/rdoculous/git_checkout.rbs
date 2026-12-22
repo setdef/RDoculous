@@ -1,66 +1,59 @@
 module RDoculous
-  # Where a project's versions read their files from.
+  # Where the files of a project's versions come from.
   interface _Checkout
-    # The folder at the root of the project.
+    # The project's folder, as a full path.
     def root: () -> String
 
-    # Says on +err+ where the files are read from, and why, when they aren't
-    # read from git.
+    # Says on +err+ where the files are read from, unless that is git.
     def announce: (IO | StringIO err) -> void
 
-    # The files of trunk.
+    # Trunk's files.
     def head: () -> _Revision
 
-    # The releases that the site has docs for, as +selection+ chooses them,
-    # whose docs are built from the files that +sources+ select, where the
-    # latest folder of the site is +latest_folder+.
+    # The releases that +selection+ chooses, whose docs are built from what
+    # +sources+ select. +latest_folder+ is the site's folder for the latest
+    # release when its series has none for it.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> _Releases[Release]
 
-    # The paths of the files that every version's docs are built from,
-    # whatever the settings say.
+    # The paths of the files that every version's docs are built from, whatever
+    # the settings say.
     def documented: () -> _PathSet
   end
 
-  # A project's files as its git repository holds them: trunk at the commit
-  # that HEAD points to, and each release at its tag.
+  # The files of a project's git repository, without uncommitted changes. It
+  # satisfies _Checkout.
   class GitCheckout < Data
-    # The checkout of the repository that holds +folder+. Raises Error when
-    # no repository holds it.
+    # The repository that holds +folder+. Raises Git::Unavailable when git
+    # isn't on PATH or no repository holds the folder, and Error when git fails
+    # otherwise.
     def self.at: (String folder) -> GitCheckout
 
-    # The folder at the root of the repository.
+    # The top folder of the repository.
     attr_reader root: String
 
-    # The git command, run at the root of the repository.
+    # git, run at the root.
     attr_reader git: Git
 
-    # The repository whose root is +root+, read with +git+, by default git
-    # run at +root+.
+    # The repository at +root+, read with +git+, by default one that runs
+    # there.
     def self.new: (root: String, ?git: Git) -> instance
                 | (String root, ?Git git) -> instance
 
-    # The repository whose root is +root+, read with +git+, by default git
-    # run at +root+.
     def initialize: (root: String, ?git: Git) -> void
 
-    # The commit that HEAD points to.
+    # The files of the commit that HEAD points to.
     def head: () -> Revision
 
-    # Says nothing: a repository's files are read from git, as RDoculous
-    # reads them unless git can't.
+    # Says nothing.
     def announce: (IO | StringIO err) -> nil
 
-    # The releases among the repository's tags that the site has docs for,
-    # as +selection+ chooses them, whose docs are built from the files that
-    # +sources+ select, where the latest folder of the site is
-    # +latest_folder+.
+    # The releases among the repository's tags that +selection+ chooses.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> Releases[Release]
 
-    # The paths of the files that every version's docs are built from,
-    # whatever the settings say: Sources::DOCUMENTED.
+    # Sources::DOCUMENTED.
     def documented: () -> GlobPattern
 
-    # The commit that +tag+ points to.
+    # The files of the commit that +tag+ points to.
     def tagged: (Release::Tag tag) -> Revision
   end
 end

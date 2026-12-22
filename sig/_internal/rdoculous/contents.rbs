@@ -1,65 +1,46 @@
 module RDoculous
-  # The sidebar's lists of a version's pages, one for each section, as one
-  # page shows them: each page by its title, and each folder nested in the
-  # folder that holds it, by its name, which isn't a link, so a reader opens
-  # or closes the folder's list by clicking it. The page being read is
-  # marked, and each folder that holds it is open. On a page that a section
-  # in files mode lists, that section is the only one open; on every other
-  # page, every section is.
+  # The sidebar's lists of a version's pages, as one page shows them.
   class Contents < Data
-    # The template of the list of one folder, which renders the list of each
-    # folder in it.
+    # The template of the list of one folder.
     LIST: ERB
 
-    # The folder of each section of the sidebar, each called by its
-    # section's anchor text.
+    # The folder of each section, in order.
     attr_reader roots: Array[Folder]
 
-    # The path from the page being read to the root of the version's docs.
+    # The path to the root of the version's docs from the page being read.
     attr_reader prefix: Pathname
 
-    # The path of the page being read in the version's docs, if any.
+    # The path in the version's docs of the page being read, or nil.
     attr_reader current: String?
 
-    # The lists of the pages in each of +roots+, the sections' folders, on
-    # the page whose path to the root of the version's docs is +prefix+, and
-    # whose own path is +current+; nil, or a path no page has, marks no
-    # page.
+    # The lists of +roots+ on the page at +current+, whose path to the root of
+    # the docs is +prefix+. No page is marked when +current+ isn't listed.
     def self.new: (roots: Array[Folder], prefix: Pathname, current: String?) -> instance
 
-    # The lists of the pages in each of +roots+, the sections' folders, on
-    # the page whose path to the root of the version's docs is +prefix+, and
-    # whose own path is +current+; nil, or a path no page has, marks no
-    # page.
     def initialize: (roots: Array[Folder], prefix: Pathname, current: String?) -> void
 
-    # The list of +folder+ as HTML, in a list of the class +kind+.
+    # The list of +folder+ as HTML, whose list element has the class +kind+.
     def list: (Folder folder, String kind) -> String
 
-    # The path to +page+ from the page being read.
+    # The URL of +page+ from the page being read, not escaped for HTML.
     def href: (Page page) -> String
 
     # Whether +page+ is the page being read.
     def current?: (Page page) -> bool
 
-    # Whether +folder+, or one of its groups, holds the page being read.
+    # Whether +folder+ holds the page being read, in its groups or at any
+    # depth.
     def open?: (Folder folder) -> bool
 
-    # Whether the section whose folder is +root+, one of the roots, is
-    # open: when it holds the page being read, or when no section whose
-    # naming says to close the others on its pages holds it.
+    # Whether the section whose folder is +root+, one of the roots, shows open.
     def open_section?: (Folder root) -> bool
 
-    # Whether the page being read is in a section whose naming says to close
-    # the sidebar's other sections on its pages, as files mode does, so that
-    # every section that doesn't hold it, the list of classes and modules
-    # included, is closed.
+    # Whether only the section that holds the page being read is open. A list
+    # of classes is then closed too.
     def closes_other_sections?: () -> bool
 
     private
 
-    # The path to +path+, a path in the version's docs, from the page being
-    # read.
     def link: (String path) -> String
   end
 end

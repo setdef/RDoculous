@@ -1,7 +1,6 @@
 module RDoculous
-  # The comments of a Ruby source as Ruby reads it, in blocks of lines that
-  # each hold only a comment. A line of a heredoc or another string that
-  # starts with # is part of the string, so no block holds it.
+  # The comments of a Ruby source that have lines to themselves. Text in a
+  # string or a heredoc never counts as one, nor does an =begin block.
   class RubyComments < Data
     # The Ruby source.
     attr_reader source: String
@@ -9,25 +8,20 @@ module RDoculous
     # The comments of +source+.
     def self.new: (source: String) -> instance
 
-    # The comments of +source+.
     def initialize: (source: String) -> void
 
-    # Each block of comment lines in the source, in order, in the example at
-    # +path+, relative to the root of the version's files.
+    # Each run of comment lines, in order. +path+ is the file's path in the
+    # version, for warnings.
     def blocks: (String path) -> Array[CommentBlock]
 
     private
 
-    # The numbers of the lines of each block, in order.
     def runs: () -> Enumerator[Array[Integer], void]
 
-    # The number of the line of each of #comments, counting from 1.
     def numbers: () -> Array[Integer]
 
-    # Each comment that starts with # and has no code before it on its line.
     def comments: () -> Array[Prism::Comment]
 
-    # The source's lines, each with its line break.
     def lines: () -> Array[String]
   end
 end

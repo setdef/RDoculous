@@ -1,41 +1,33 @@
 module RDoculous
-  # The site's versions, as a reader picks one: on each page, in the switcher
-  # that RDoculous' theme puts after RDoc's header, and on the site's index
-  # page, which lists them all.
+  # The versions that a reader can switch between.
   class Switcher < Data
-    # Every version the site has docs for, in the order the switcher lists
-    # them.
+    # Every version, in the order to show them.
     attr_reader versions: Array[_Version]
 
-    # The latest version, which the switcher marks.
+    # The latest version.
     attr_reader latest: _Version
 
-    # The version whose docs the page is part of, or nil on the site's index
-    # page.
+    # The version whose docs the page is in, or nil on the front page.
     attr_reader current: _Version?
 
-    # The switcher of +project+'s versions, which marks its latest version,
-    # as the site's index page shows it.
+    # The switcher of +project+'s versions, without a current one.
     def self.of: (Project project) -> Switcher
 
-    # The switcher of +versions+, which marks +latest+ and +current+.
+    # The switcher of +versions+.
     def self.new: (versions: Array[_Version], latest: _Version, current: _Version?) -> instance
 
-    # The switcher of +versions+, which marks +latest+ and +current+.
     def initialize: (versions: Array[_Version], latest: _Version, current: _Version?) -> void
 
-    # A copy of the switcher with other values.
+    # A copy with other values.
     def with: (?versions: Array[_Version], ?latest: _Version, ?current: _Version?) -> instance
 
-    # The switcher as the pages of +version+ show it.
+    # A copy with +version+ as the current one.
     def showing: (_Version version) -> Switcher
 
-    # Whether a reader has a choice of version, which is so when there are
-    # two or more.
+    # Whether there is more than one version.
     def offers_choice?: () -> bool
 
-    # A link to each version, in order. Two versions are the same when they
-    # have the same folder.
+    # A link to each version, in order.
     def links: () -> Array[Link]
   end
 end

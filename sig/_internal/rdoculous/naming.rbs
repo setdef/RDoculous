@@ -1,10 +1,8 @@
 module RDoculous
-  # How a section of the docs' sidebar names its folders and pages, and
-  # whether the sidebar's other sections are closed on a page in it: by the
-  # section's mode, with the calls that apply in the section.
+  # How a section of the docs' sidebar names its folders and pages, by the
+  # section's mode.
   module Naming
-    # What a naming must have for a folder of the sidebar to name the
-    # folders in it and its pages by it.
+    # A section's way of naming its folders and pages.
     interface _Naming
       # The calls that apply in the section.
       def calls: () -> Calls
@@ -13,25 +11,23 @@ module RDoculous
       # section lists.
       def closes_other_sections?: () -> bool
 
-      # The anchor text of the folder at +path+, the folder names that lead
-      # to it from the repository's root. A +path+ without names raises
-      # IndexError.
+      # The anchor text, as plain text, of the folder at +path+, the names of
+      # the folders that lead to it from the project's root. Raises IndexError
+      # when +path+ is empty.
       def folder: (Array[String] path) -> String
 
       # The anchor text of +page+, as HTML.
       def page: (Page page) -> String
     end
 
-    # The naming of a section without calls that lists its pages as a
-    # website does.
+    # The naming of a section without a mode or calls.
     PAGES: Pages
 
-    # The namings of the modes a section setting can give, other than
-    # pages, by the mode's word, such as files.
+    # The naming of each mode but pages, by the mode.
     MODES: Hash[String, singleton(Files)]
 
-    # The naming of a section whose mode is +mode+, such as files, to which
-    # +calls+ apply: Naming::Pages for pages or no mode.
+    # The naming for +mode+, with +calls+. Nil, or a mode that MODES lacks,
+    # gives Naming::Pages.
     def self.of: (String? mode, Calls calls) -> (Pages | Files)
   end
 end

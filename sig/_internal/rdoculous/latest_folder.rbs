@@ -1,53 +1,41 @@
 module RDoculous
-  # The folder of a site whose path always leads to the docs of the latest
-  # version, so that nobody has to edit a link to it when a release comes out.
+  # A second copy of the latest version's docs, at a path that doesn't change
+  # with each release. It satisfies _SitePart.
   class LatestFolder
-    # The name of the folder, which a link to the site can lead to.
+    # The folder's name.
     NAME: String
 
-    # The folder in the site.
+    # The folder, unless the root setting gives another.
     FOLDER: SiteFolder
 
     @version: _Version
     @look: Theme::Look
 
-    # The folder of +version+'s docs, the latest version of a project, whose
-    # pages look as +look+ says, in +folder+ of the site, or in FOLDER, as a
-    # part of the site, in an array, or none when +folder+ is the version's
-    # own folder, which holds its docs already.
+    # The copy of +version+'s docs in +folder+, in an array, or an empty array
+    # when +folder+ is the version's folder already.
     def self.parts: (_Version version, look: Theme::Look, ?folder: SiteFolder) -> Array[LatestFolder]
 
-    # The docs of +version+, the latest version of a project, whose pages
-    # look as +look+ says, in +folder+ of the site, or in FOLDER.
+    # A copy of the docs of +version+, the latest, with +look+, in +folder+,
+    # which must not be the version's folder.
     def initialize: (_Version version, look: Theme::Look, ?folder: SiteFolder) -> void
 
-    # The folder of the site that holds the latest version's docs, besides
-    # the version's own folder: FOLDER, unless the root setting says
-    # otherwise.
+    # The folder of the site that holds the copy.
     attr_reader folder: SiteFolder
 
-    # Writes the latest version's docs into the folder, in the site in
-    # +site+: a copy of the folder of +version+'s docs, which the site holds
-    # already, when neither that folder nor this one is the site's root and
-    # pages give no canonical address, or else the version's docs written
-    # again. A page in the folder shows
-    # +version+ as its version, and leads each link to the same place as the
-    # page in +version+'s folder does.
+    # Writes the copy into the site in the folder +site+, which must have the
+    # version's docs already and nothing at #folder. Takes as long as building
+    # the version again when either folder is the site's root, or when pages
+    # give canonical addresses.
     def write: (String site) -> void
 
     private
 
-    # Whether a copy of the version's folder is what the folder should hold.
     def copyable?: () -> bool
 
-    # Whether the folder or the version's own folder is the site's root.
     def at_root?: () -> bool
 
-    # Copies the folder of the version's docs into the folder.
     def copy: (String site) -> void
 
-    # Writes the version's docs into the folder, as for its own folder, and
-    # says nothing of the files that RDoc can't parse.
     def rewrite: (String site) -> LedNotes
   end
 end

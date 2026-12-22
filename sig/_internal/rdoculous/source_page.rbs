@@ -1,14 +1,8 @@
 module RDoculous
-  # The page of a source file whose type is in the with-files of the section
-  # that holds it, such as test/cart_test.rb in a section with
-  # with-files="rb", as the sidebar lists it.
+  # A page that shows a file's source, as the sidebar lists it.
   class SourcePage < Page
-    # The page's anchor text in a sidebar that lists pages by their titles,
-    # as escaped HTML: the text of the first call in +calls+ whose path
-    # pattern matches the page's file; else its file's name without its
-    # extension, rewritten by each regular expression in +calls+, then
-    # humanized as a folder's name is, such as Cart Test for
-    # test/cart_test.rb. The classes the file defines don't change it.
+    # The anchor text, as HTML: that of a path call in +calls+, or else the
+    # file's name without its extension, rewritten and humanized.
     def anchor_text: (Calls calls) -> String
   end
 end

@@ -1,54 +1,44 @@
 module RDoculous
-  # A link on a page of a built site, read as a browser reads a URL relative
-  # to the page.
+  # A link on a page of a built site.
   class Link < Data
-    # The path of the page in the site, such as trunk/doc/guide_md.html.
+    # The page's path in the site.
     attr_reader page: String
 
-    # The link's href, such as ../README_md.html#install.
+    # The link's href, not escaped for HTML.
     attr_reader href: String
 
     # The link to +href+ on +page+.
     def self.new: (page: String, href: String) -> instance
 
-    # The link to +href+ on +page+.
     def initialize: (page: String, href: String) -> void
 
-    # +links+ in the order of their pages' paths, and in the order they were
-    # given within a page.
+    # +links+ by their pages' paths, and in the order given within a page.
     def self.ordered: (Array[Link] links) -> Array[Link]
 
-    # Whether the link leads off the site's folder: with a scheme, or from the
-    # root of the server.
+    # Whether the link leads off the site, by a scheme or from the root of the
+    # server.
     def elsewhere?: () -> bool
 
-    # The path in the site that the link leads to, without its query and
-    # fragment and with its escapes read: the page itself for a link to a
-    # fragment alone, and a path that starts with .. for one that leads out
-    # of the site.
+    # The path in the site that the link leads to, unescaped, without a query
+    # or fragment. The page itself for a fragment alone, and a path that starts
+    # with .. for a link out of the site's folder.
     def target: () -> String
 
-    # Whether the link leads off the site, or to a page of +pages+ and its
-    # place on it, or to another of its files.
+    # Whether the link leads somewhere, as far as +pages+, the site's, can
+    # tell: true for a link off the site.
     def leads_within?: (Pages pages) -> bool
 
-    # Whether the link reaches its place on a page with +anchors+: the top,
-    # when it has no fragment, an empty one, or top; otherwise the anchor
-    # that matches its fragment, with or without its escapes read.
+    # Whether the link's fragment leads to a place on a page with +anchors+
+    # (Fragment#reaches?).
     def reaches?: (Set[String] anchors) -> bool
 
-    # The line that says where the link leads nowhere from, such as
-    # "doc/tour.html links to gide.html, which leads nowhere".
+    # A message that the link leads nowhere, with its page and href.
     def to_s: () -> String
 
     private
 
-    # Whether the link reaches its place on a page with +anchors+, or, when
-    # +anchors+ is nil because the target is no page, leads to a file of
-    # +pages+.
     def lands?: (Set[String]? anchors, Pages pages) -> bool
 
-    # The link's href, read relative to its page.
     def url: () -> Url
   end
 end

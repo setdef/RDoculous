@@ -1,30 +1,23 @@
 module RDoculous
-  # The anchor text of the sidebar's folders, and the titles that sections
-  # and groups take from their patterns, humanized by dry-inflector's
-  # inflector.
+  # Turns the names of folders into words.
   module Inflection
-    # The separators that may end a name, such as the _ that a group's
-    # pattern app_* gives, which the anchor text leaves out.
+    # What humanizing drops from the end of a name.
     SEPARATORS: Array[String]
 
-    # The inflector of every anchor text.
+    # The inflector that humanizes names.
     INFLECTOR: Dry::Inflector
 
-    # The first letter of each word, a letter after a space or at the start.
+    # Matches a lowercase letter that starts a word.
     WORD_START: Regexp
 
-    # The anchor text of a folder named +name+ in the sidebar: the name
-    # humanized, with the first letter of each word capitalized, such as For
-    # Contributors for for_contributors, and How To for how-to.
+    # +name+ humanized, with each word capitalized: "For Contributors" for
+    # for_contributors.
     def self.anchor_text: (String name) -> String
 
-    # +name+ without its trailing separators, split into words at each _ and
-    # -, humanized, such as App for app_, How to for how-to, and Order id for
-    # order_id.
+    # +name+ as words, without separators at its end: "How to" for how-to.
     def self.humanized: (String name) -> String
 
-    # +name+ without the separators at its end, such as widgets for
-    # widgets/.
+    # +name+ without any separators at its end.
     def self.trimmed: (String name) -> String
   end
 end

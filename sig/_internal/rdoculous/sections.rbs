@@ -1,67 +1,48 @@
 module RDoculous
-  # The sections of the docs' sidebar that a project's settings give, in
-  # the order the settings give them.
+  # The sections of the docs' sidebar. The first whose pattern covers a file
+  # holds it, or else the catch-all section does.
   class Sections < Data
-    # No sections, so the sidebar lists every page in one Pages section.
+    # No sections but the catch-all one.
     DEFAULT: Sections
 
-    # The sections that +settings+, section nodes, give, in their order,
-    # each with +calls+, from the top of the settings file, and the calls
-    # inside it. The Pages section after them, when none lacks a pattern,
-    # has +calls+.
+    # The sections that +settings+, section nodes, give, with +calls+, those at
+    # the top of the settings file. The calls apply to a catch-all section that
+    # the settings don't give, too.
     def self.of: (Array[Setting] settings, Calls calls) -> Sections
 
-    # The sections +all+, whose pages that no section with a pattern lists
-    # go to the first of them without a pattern, else to +pages+.
+    # The sections +all+, with +pages+ as the catch-all section when none of
+    # them is one.
     def self.with_pages: (Array[_Section] all, CatchAllSection pages) -> Sections
 
-    # The sections, in the order the settings give them.
+    # The sections that the settings give, in order.
     attr_reader all: Array[_Section]
 
-    # The section that lists the pages no section with a pattern lists: the
-    # first section without one, else the Pages section after the others.
+    # The section that holds the files no pattern covers. It isn't among #all
+    # when the settings don't give one.
     attr_reader catch_all: _Section
 
-    # The sections +all+, whose pages that no section with a pattern lists
-    # go to +catch_all+, by default the first of +all+ without a pattern,
-    # else the Pages section.
+    # The sections +all+. By default, the catch-all section is the first of
+    # them that is one, or else CatchAllSection::PAGES.
     def self.new: (all: Array[_Section], ?catch_all: _Section) -> instance
 
-    # The sections +all+, whose pages that no section with a pattern lists
-    # go to +catch_all+, by default the first of +all+ without a pattern,
-    # else the Pages section.
     def initialize: (all: Array[_Section], ?catch_all: _Section) -> void
 
-    # The folder of each section that lists any of +pages+, in the order the
-    # settings give the sections, each called by its section's anchor text.
-    # Each page goes to the first section whose pattern covers it, else to
-    # the first section without a pattern, else to a Pages section after
-    # the others. A section given twice shows once.
+    # The folder of each section that holds any of +pages+, in the settings'
+    # order, with a catch-all section that they don't give last.
     def folders: (Array[Page] pages) -> Array[Folder]
 
-    # Whether the sections bring the file at +path+, from the repository's
-    # root, into the docs: whether the section that holds it, the first
-    # whose pattern covers it, else the catch-all section, selects it. A
-    # section with a pattern selects each Markdown or RDoc file it covers,
-    # wherever the file is, and each file of its types; the catch-all
-    # section selects the files of its types and the Markdown or RDoc files
-    # that its groups cover.
+    # Whether the docs have a page of the file at +path+, a path in the
+    # version, by the rule of the section that holds it.
     def selects?: (String path) -> bool
 
-    # Whether the file at +path+, from the repository's root, gets a page
-    # that shows its source: whether its type is one of the file types of
-    # the section that holds it, the first whose pattern covers it, else
-    # the catch-all section. Never for a Markdown or RDoc file, which stays
-    # a page.
+    # Whether the file at +path+, a path in the version, gets a page showing
+    # its source. Never true for a Markdown or RDoc file.
     def lists_file?: (String path) -> bool
 
     private
 
-    # The section that holds the file at +path+: the first whose pattern
-    # covers it, else the catch-all section.
     def holder: (String path) -> _Section
 
-    # The sections, as holders of the pages their patterns cover.
     def holders: () -> Holders
   end
 end

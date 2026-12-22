@@ -1,49 +1,31 @@
 module RDoculous
-  # What a run of RDoc over a part of a version adds to the site once its
-  # pages are written: the files of the version that its pages show or link
-  # to, and a line for each file it left out. It also says what the run's
-  # pages say about links, with the ids of the class pages.
+  # Finishes a version's docs once RDoc has written their pages.
   class Publication < Data
     # The version.
     attr_reader version: _Version
 
-    # Where to say which files a run left out.
+    # Where to report files left out.
     attr_reader err: IO | StringIO
 
-    # The publication of +version+'s runs, which says on +err+ which files
-    # each left out.
+    # The publication of +version+, which reports on +err+.
     def self.new: (version: _Version, err: IO | StringIO) -> instance
 
-    # The publication of +version+'s runs, which says on +err+ which files
-    # each left out.
     def initialize: (version: _Version, err: IO | StringIO) -> void
 
-    # Says what +store+, a run's, left out, then copies the files its pages
-    # show or link to into +folder+, the version's folder in the site.
-    # Returns what the run's pages say about links, with each page's path
-    # led by the version's folder.
+    # Copies the files that the pages of +store+, a run's, show or link to into
+    # +folder+, the folder of the docs, except where a file is already there.
+    # Reports each file that the run left out. Returns the pages' links and
+    # anchors, by paths in the version's own folder of the site.
     def publish: (RDoc::Store store, Pathname folder) -> LedNotes
 
     private
 
-    # What the pages of +store+ say about links and anchors, with the ids of
-    # each class page added, and each page's path led by the version's
-    # folder.
     def notes: (RDoc::Store store) -> LedNotes
 
-    # Copies each file that the pages in +store+ show or link to from the
-    # version into +folder+, the version's folder in the site, at its path in
-    # the version, but a file whose path RDoc already wrote, such as the main
-    # page's index.html.
     def copy: (RDoc::Store store, Pathname folder) -> Array[String]
 
-    # The contents of each file of the version that the pages in +store+
-    # show or link to, by its path in the version.
     def linked: (RDoc::Store store) -> Hash[String, String]
 
-    # Says on the error stream, for each file that +store+ left out (its path
-    # in the version, and why RDoc couldn't parse it), that the version's
-    # docs leave it out.
     def report: (RDoc::Store store) -> Hash[String, String]
   end
 end

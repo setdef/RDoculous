@@ -1,108 +1,85 @@
 module RDoculous
   # A version of a project that the site has docs for.
   interface _Version
-    # The folder of the version's docs in the site, such as trunk or v1.2.
+    # The site's folder for the version's docs.
     def folder: () -> SiteFolder
 
-    # The version's name, as each of its pages shows it, such as trunk or
-    # v1.2.3.
+    # The version's name, such as trunk or v1.2.3.
     def label: () -> String
 
-    # Which file is the version's main page.
+    # The choice of a main page.
     def main_page: () -> MainPage
 
-    # The contents of each file the docs are built from, and of the file at
-    # the path of the main page, by its path relative to the root of the
-    # repository.
+    # The contents of each file the docs are built from, by its path in the
+    # version.
     def files: () -> Hash[String, String]
 
-    # The contents of each of +paths+, relative to the root of the
-    # repository, that is one of the version's plain files and that the
-    # settings don't exclude, by its path. A path of no such file is left
-    # out.
+    # The contents of each of +paths+ that the version has and the settings
+    # don't exclude, by its path.
     def copies: (Array[String] paths) -> Hash[String, String]
 
-    # The release's version as SemVer 2.0.0 writes it, or nil for trunk and
-    # for a release whose tag isn't a SemVer version after its v.
+    # The version in SemVer's form, or nil for trunk or a tag that isn't in it.
     def semver: () -> String?
 
-    # The release's version as RubyGems writes it, or nil for trunk.
+    # The version in RubyGems' form, or nil for trunk.
     def gem_version: () -> String?
   end
 
-  # A Ruby project, whose docs the site holds: the files of its git
-  # repository, or, without one, the files of its folder.
+  # A Ruby project, with its files, its settings, and its versions.
   class Project
     @checkout: _Checkout
     @all_versions: Versions?
     @settings: Settings
 
-    # The project with the files of +checkout+ and the settings of
-    # +settings_file+, by default the settings file in its repository.
-    # Raises Error when the settings file is wrong.
+    # The project of +checkout+, with the settings in +settings_file+, by
+    # default the project's. Raises Error when the settings are wrong.
     def self.of: (_Checkout checkout, ?_SettingsFile settings_file) -> Project
 
-    # The project with the files of +checkout+, and +settings+.
+    # The project of +checkout+, with +settings+.
     def initialize: (_Checkout checkout, ?settings: Settings) -> void
 
-    # The folder at the root of the repository.
+    # The project's folder.
     def root: () -> String
 
-    # The project's name: the one its settings give, or else the name of the
-    # repository's folder.
+    # The name in the settings, or else that of the project's folder.
     def name: () -> String
 
-    # Whether a build fails on a link that leads nowhere: false when the
-    # project's settings file has check-links as false, and true otherwise.
+    # Whether a broken link stops a build.
     def check_links?: () -> bool
 
-    # Which pages each version's sidebars list, as the project's settings
-    # say.
+    # What every version's sidebar lists.
     def sidebar: () -> Sidebar
 
-    # The address of the site that pages give as canonical, as the project's
-    # settings say.
+    # Which site the pages give as canonical.
     def canonical_root: () -> _Canonical
 
-    # How every page is styled: the theme the settings name, and each CSS
-    # file that the settings give for every page to link, as trunk has it,
-    # such as the commit that HEAD points to, written into +folder+ at its
-    # path from the root of the project, by its full path there.
+    # How every page is styled. Writes the project's style sheet, as trunk has
+    # it, into +folder+, and gives its full path there.
     def style: (String folder) -> Theme::Style
 
-    # The template of the site's front page: the ERB file that the
-    # project's settings give, as trunk has it, or else RDoculous' own list
-    # of the versions.
+    # The template of the front page, as trunk has it, or else RDoculous'.
     def version_index: () -> IndexTemplate
 
-    # The site's front page, which lists the versions as +look+ shows them,
-    # in an array, or none when the root setting is trunk.
+    # The front page for +look+, in an array, or an empty array when a
+    # version's docs are at the site's root.
     def front_pages: (Theme::Look look) -> Array[Index]
 
-    # Trunk, then each release, newest first (Versions#to_a).
+    # Every version the site has docs for, trunk first, then the releases,
+    # highest first.
     def versions: () -> Array[_Version]
 
-    # The latest version, which is one of #versions (Versions#latest).
+    # The latest of #versions.
     def latest: () -> (Release | Trunk)
 
-    # The folder of the site that holds the docs of the latest version,
-    # besides the version's own folder, as the root setting gives it
-    # (Versions#latest_folder).
+    # The site's folder for a second copy of the latest version's docs.
     def latest_folder: () -> SiteFolder
 
     private
 
-    # The text of each of +paths+, relative to the project's root, as trunk
-    # has it, by its path, leaving out nil, and read without git when that
-    # leaves none.
     def committed: (*String? paths) -> Hash[String, String]
 
-    # Which of the repository's files each version's docs are built from, as
-    # the project's settings say.
     def sources: () -> Sources
 
-    # The project's versions, as its settings place them, read from git
-    # once.
     def all_versions: () -> Versions
   end
 end

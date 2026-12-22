@@ -1,22 +1,19 @@
 module RDoculous
-  # A folder as RDoc's runner sees an output folder: one it makes when it's
-  # missing, writes into when it holds created.rid, and refuses otherwise.
+  # A folder as RDoc treats its output folder.
   class RDocFolder
     @path: String
     @options: RDoc::Options
     @rdoc: RDoc::RDoc
 
-    # The folder at the full path +path+.
+    # The folder at +path+, a full path.
     def initialize: (String path) -> void
 
-    # Makes the folder, with an empty created.rid, when it's missing, as a
-    # run of RDoc does at its start. Raises Error, with RDoc's reason, when
-    # RDoc would refuse the folder as its output folder: when it isn't a
-    # folder, or is one without created.rid, an empty folder included.
+    # Makes the folder when it's missing, with an empty created.rid. Raises
+    # Error when RDoc would refuse it: when it isn't a folder, or has no
+    # created.rid.
     def admit: () -> void
 
-    # Writes created.rid into the folder, with +time+ as when RDoc wrote it,
-    # as a run of RDoc does at its end.
+    # Writes created.rid, with +time+ as the time of the run.
     def mark: (Time time) -> void
   end
 end

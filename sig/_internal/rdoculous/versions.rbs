@@ -1,51 +1,37 @@
 module RDoculous
-  # A project's versions that its site has docs for: trunk and the releases,
-  # and which of them is the latest.
+  # The versions of a project that its site has docs for.
   class Versions < Data
-    # Trunk.
+    # Trunk, whether or not the site has docs for it.
     attr_reader trunk: Trunk
 
-    # The releases the site has docs for.
+    # The releases that the site has docs for.
     attr_reader releases: _Releases[Release]
 
-    # The folder of the site that holds the docs of the latest version,
-    # besides the version's own folder.
+    # The site's folder for a second copy of the latest version's docs.
     attr_reader latest_folder: SiteFolder
 
-    # The versions of +checkout+, whose docs are built from the files that
-    # +sources+ select, in the folders that the root setting of +settings+
-    # gives: trunk at the checkout's head, and the releases at their tags,
-    # but those that the oldest-version setting leaves out, as the kind of
-    # Versions that the lineup of +settings+ lists (_Lineup#listing).
+    # The versions of +checkout+ that +settings+ choose, in the folders that
+    # +settings+ give, with docs built from what +sources+ select. The class is
+    # the one that the settings' lineup lists by.
     def self.of: (checkout: _Checkout, sources: Sources, settings: Settings) -> Versions
 
-    # The versions +trunk+ and +releases+, with the latest version's docs
-    # also in +latest_folder+.
+    # The versions +trunk+ and +releases+.
     def self.new: (trunk: Trunk, releases: _Releases[Release], latest_folder: SiteFolder) -> instance
                 | (Trunk trunk, _Releases[Release] releases, SiteFolder latest_folder) -> instance
 
-    # The versions +trunk+ and +releases+, with the latest version's docs
-    # also in +latest_folder+.
     def initialize: (trunk: Trunk, releases: _Releases[Release], latest_folder: SiteFolder) -> void
                   | (Trunk trunk, _Releases[Release] releases, SiteFolder latest_folder) -> void
 
-    # Trunk at the checkout's head, whose docs are built from the files that
-    # +sources+ select, in the folder that the root setting of +settings+
-    # gives.
     def self.trunk: (_Checkout checkout, Sources sources, Settings settings) -> Trunk
 
-    # The releases of +checkout+ that the selection of +settings+ chooses,
-    # whose docs are built from the files that +sources+ select, where the
-    # root setting of +settings+ gives the latest folder.
     def self.releases: (_Checkout checkout, Sources sources, Settings settings) -> _Releases[Release]
 
-    # Trunk, then each release the site has docs for, highest first.
+    # Every version the site has docs for, trunk first, then the releases,
+    # highest first.
     def to_a: () -> Array[_Version]
 
-    # The latest version, which is one of #to_a: the latest release
-    # (Releases#latest), the release of the highest version that isn't a
-    # prerelease, as gem install chooses a version without --prerelease, or
-    # trunk when the project has no such release.
+    # The latest version: the highest release that isn't a prerelease, or trunk
+    # when there is none.
     def latest: () -> (Release | Trunk)
   end
 end

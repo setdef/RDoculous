@@ -1,63 +1,43 @@
 module RDoculous
-  # What Placement asks of the part a run renders.
+  # Which files get listings, pages that show a file's source.
   interface _Placing
-    # Whether the file at +path+ in the version gets a page that shows its
-    # source, as Listing makes it, rather than what RDoc's parser of its
-    # type makes of it.
+    # Whether the file at +path+, a path in the version, gets a listing.
     def listing?: (String path) -> bool
   end
 
-  # The part of a run that nothing places.
+  # A run that wasn't given a part, where no file gets a listing.
   module Unplaced
-    # False: RDoc's parsers read every file of a run that nothing places.
+    # False.
     def self.listing?: (String _path) -> bool
   end
 
-  # The part of a version that one run of RDoc renders, kept in RDoc's
-  # options, which RDoc reads before it parses a file, so that the run's
-  # parsers and pages can ask it which files get listings. A run's root is
-  # the version's root, so a file's path in the run is its path in the
-  # version.
+  # Keeps, in a run's options, the part of a version that the run renders.
   module Placement
     @part: _Placing?
 
-    # Places the run at +part+, the part of the version it renders.
+    # Sets the part that the run renders.
     def place: (_Placing part) -> _Placing
 
-    # Whether the file at +path+ in the version, such as
-    # examples/cart/app.rb, gets a page that shows its source, as Listing
-    # makes it, as the part the run renders says.
+    # Whether the file at +path+, a path in the version, gets a listing.
     def listing?: (String path) -> bool
 
-    # Whether +file+, a file of the run, gets a page that shows its source,
-    # as Listing makes it, as the part the run renders says by the file's
-    # path.
+    # Whether +file+, a file of the run, gets a listing.
     def listing_for?: (RDoc::TopLevel file) -> bool
 
     private
 
-    # The part the run renders, or Unplaced when nothing placed it.
     def part: () -> _Placing
   end
 
-  # The pages that a link to a file of the version leads to, as the store
-  # of a run that Placement placed answers them. A link leads to the page
-  # of its file whatever the file's type and folder, lib/ and sig/
-  # included, and never to the page of a class the file defines.
+  # Finds, in a run's store, the page that a link to a file leads to.
   module PlacedStore : FilePage::_TextPages
-    # The URL, from the link's page, of the page that +link+ leads to in
-    # place of its file, the page FilePage gives it, with the link's query
-    # and fragment, such as ../index.html#install for ../README.md#install,
-    # or ../test/cart_test_rb.html#L3 for ../test/cart_test.rb#L3 when the
-    # run gives that file a listing. Nil when the run writes no page of the
-    # file, as of a Ruby file without a listing or a Markdown file it
-    # doesn't read, and when the link leads off the version or out of its
-    # root.
+    # The URL, from the link's page, of the page that the run writes of the
+    # file +link+ leads to, with the link's query and fragment. Nil when the
+    # run doesn't write a page of it, or the link leads off the version.
     def linked_page: (FileLink link) -> String?
 
-    # The path in the version of the page FilePage gives +file+, a path in
-    # the version, such as test/cart_test_rb.html; nil when the run writes
-    # no page of it.
+    # The path in the version's docs of the page that the run writes of +file+,
+    # a path in the version, or nil.
     def page_path: (String file) -> String?
   end
 end

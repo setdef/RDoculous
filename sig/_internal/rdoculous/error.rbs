@@ -1,21 +1,19 @@
 module RDoculous
-  # A build that can't go on, for a reason its message gives, such as a git
-  # command that failed or an output folder that holds others' files.
+  # A fault that stops a build, with a message for the person who runs it.
   class Error < StandardError
-    # The exit status of a run that stops on it: 1.
+    # The exit status: 1.
     def status: () -> Integer
 
-    # Prints the message on +stream+, each line after rdoculous:, and returns
-    # the status.
+    # Prints #report on +stream+ and returns the exit status.
     def report_to: (IO stream) -> Integer
 
-    # The message, each line after rdoculous:.
+    # The message, with rdoculous: before each line.
     def report: () -> String
   end
 
-  # A mistake in the command line, whose message says how to get help.
+  # A mistake in the command line.
   class Mistake < Error
-    # The exit status of a run that stops on it: 2.
+    # The exit status: 2.
     def status: () -> Integer
   end
 end

@@ -1,43 +1,37 @@
 module RDoculous
-  # A folder of the site that holds a version's docs, such as trunk, v1.2, or
-  # latest, or the site's root itself.
+  # A folder of the site, by the names that lead to it from the site's root.
   class SiteFolder < Data
     # The site's root.
     ROOT: SiteFolder
 
-    # The name of each folder on the way from the site's root to the folder,
-    # none for the root itself.
+    # The names that lead to the folder, outermost first; empty for the root.
     attr_reader names: Array[String]
 
-    # The folder that +names+ lead to from the site's root.
+    # The folder that +names+ lead to.
     def self.new: (names: Array[String]) -> instance
                 | (Array[String] names) -> instance
 
-    # The folder that +names+ lead to from the site's root.
     def initialize: (names: Array[String]) -> void
                   | (Array[String] names) -> void
 
-    # The folder's path from the site's root, such as v1.2, or an empty
-    # string for the root itself.
+    # The folder's path in the site, or an empty string for the root.
     def path: () -> String
 
     # Whether the folder is the site's root.
     def root?: () -> bool
 
-    # The folder in the site in the folder +site+.
+    # The folder's path when the site is in the folder +site+.
     def in: (String | Pathname site) -> Pathname
 
-    # Whether the site in the folder +site+ has a file or folder at the
-    # folder already, which the root never is.
+    # Whether the site in the folder +site+ already has a file or folder here.
+    # Always false for the root.
     def occupied?: (String | Pathname site) -> bool
 
-    # The path from the site's root of +page+, a path in the folder:
-    # v1.2/doc/guide_md.html for doc/guide_md.html in v1.2, and
-    # doc/guide_md.html in the root.
+    # The path in the site of +page+, a path in the folder.
     def join: (String page) -> String
 
-    # The path to the site's root from a page in the folder whose path to
-    # the folder is +prefix+: ../.. for .. in v1.2, and .. for .. in the root.
+    # The path to the site's root from a page whose path to this folder is
+    # +prefix+: ../.. for .. in v1.2.
     def root_from: (Pathname | String prefix) -> Pathname
   end
 end

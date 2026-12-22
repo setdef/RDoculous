@@ -1,7 +1,5 @@
 module RDoculous
-  # What the page of a class or a module holds, whatever theme shows it: the
-  # class's description, its ancestors, and its members, each with its
-  # signatures, in sections and groups.
+  # What the page of a class or module holds, whatever theme shows it.
   module ClassPage
   end
 end

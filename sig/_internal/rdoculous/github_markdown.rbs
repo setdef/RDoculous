@@ -1,46 +1,41 @@
 module RDoculous
-  # The converter that renders a version's Markdown files as GitHub renders a
-  # repository's: GitHub Flavored Markdown with the features GitHub documents,
-  # raw HTML included, through a sanitizer.
+  # Renders Markdown files as GitHub renders a repository's.
   class GitHubMarkdown < Data
-    # What cleans a rendered page of the HTML that GitHub strips.
+    # Removes the HTML that a page may not have.
     interface _Sanitizer
-      # +html+ without the elements and attributes that the sanitizer doesn't
-      # allow.
+      # +html+ without what the sanitizer doesn't allow. +page+ is the path in
+      # the version's docs of the page that holds it.
       def clean: (String html, page: String) -> String
     end
 
-    # The prefix that GitHub gives each heading's id, so that no id of a
-    # page's own can be the id of the theme's elements.
+    # The prefix of each id that a page's text gives.
     ID_PREFIX: String
 
-    # comrak's options for GitHub's features.
+    # commonmarker's options for the Markdown that GitHub documents.
     OPTIONS: Hash[Symbol, Hash[Symbol, bool | String]]
 
-    # The converter, which holds OPTIONS.
+    # commonmarker with OPTIONS.
     CONVERTER: Commonmarker
 
     # What cleans each rendered page.
     attr_reader sanitizer: _Sanitizer
 
-    # The converter whose pages +sanitizer+ cleans.
+    # A renderer whose pages +sanitizer+ cleans.
     def self.new: (sanitizer: _Sanitizer) -> instance
 
-    # The converter whose pages +sanitizer+ cleans.
     def initialize: (sanitizer: _Sanitizer) -> void
 
-    # The document that +text+, a Markdown file's UTF-8 text, parses to, a
-    # new one that nothing but its file holds. +file+ is the file's path in
+    # A Document parsed from +text+, the bytes of the file at +file+, a path in
     # the version.
     def document: (String text, file: String) -> Document
 
-    # +text+, a file's bytes, as UTF-8, with a replacement character for each
-    # byte that isn't.
+    # The bytes +text+ as UTF-8, with a replacement character for each that
+    # isn't.
     def self.unicode: (String text) -> String
 
-    # The cleaned HTML of +root+, a parsed document, as it stands, with each
-    # URL in raw HTML that starts with one slash led from the root of the
-    # version's docs, as a browser reads it from +page+.
+    # The cleaned HTML of +root+, a parsed document, for the page at +page+, a
+    # path in the version's docs. Raises RuntimeError for HTML that a browser
+    # could read in more than one way, unlike Origin#html.
     def html: (Commonmarker::Node root, page: String) -> String
   end
 end

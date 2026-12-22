@@ -1,38 +1,36 @@
 module RDoculous
-  # Which releases of a project a site has docs for, such as a Selection.
+  # Which releases a site has docs for.
   interface _Selection
     # The tags among +tags+ whose releases may have docs, in their order.
     def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
 
-    # The first of +tags+ that has a folder for the releases it shares a
-    # version with, with that folder (_Series#folders).
+    # The folder of the site for each series of +tags+, by the first tag of the
+    # series. Give the tags highest first.
     def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
   end
 
-  # Which releases of a project a site has docs for: those no older than the
-  # oldest version, one for each series that shares a folder.
+  # The releases that an oldest version admits, one for each series. It
+  # satisfies _Selection.
   class Selection < Data
     # How releases share folders.
     attr_reader series: _Series
 
-    # The oldest version a site has docs for.
+    # The limit on releases.
     attr_reader oldest: _Oldest
 
-    # The selection of one release of each of +series+ among the releases
-    # that +oldest+ admits.
+    # The selection of one release of each of +series+, among those that
+    # +oldest+ admits.
     def self.new: (series: _Series, oldest: _Oldest) -> instance
                 | (_Series series, _Oldest oldest) -> instance
 
-    # The selection of one release of each of +series+ among the releases
-    # that +oldest+ admits.
     def initialize: (series: _Series, oldest: _Oldest) -> void
                   | (_Series series, _Oldest oldest) -> void
 
     # The tags among +tags+ that the oldest version admits, in their order.
     def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
 
-    # The first of +tags+ in each series, with the series' folder
-    # (_Series#folders).
+    # The folder of the site for each series of +tags+, by the first tag of the
+    # series.
     def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
   end
 end

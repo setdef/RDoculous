@@ -1,44 +1,35 @@
 module RDoculous
-  # A URL on a page of the docs, as a browser reads it from the page: GitHub
-  # leads a path that starts with one slash from the root of the repository,
-  # and the main page, which RDoc renders as the version's index.html, leads
-  # a relative URL from its file's folder.
+  # A URL as GitHub reads it in a page's file, and the URL that leads there
+  # from the page.
   class PageUrl < Data
-    # What a page is rendered for: a file, or a class or a module in a
-    # comment.
+    # What a page is rendered for: a file, or a class or module.
     interface _File
-      # The name of the file, its path in the version, or of the class or
-      # the module.
+      # The path in the version of the file, or the name of the class or
+      # module.
       def full_name: () -> String
     end
 
-    # The URL as the page gives it, such as /doc/images/chart.png.
+    # The URL as the file gives it, not escaped for HTML.
     attr_reader text: String
 
-    # The path of the page in the version, such as
-    # doc/guide_md.html.
+    # The page's path in the version's docs.
     attr_reader path: String
 
     # What the page is rendered for.
     attr_reader file: _File
 
-    # The URL +text+ on the page at +path+, rendered for +file+.
+    # The URL +text+ on the page at +path+.
     def self.new: (text: String, path: String, file: _File) -> instance
 
-    # The URL +text+ on the page at +path+, rendered for +file+.
     def initialize: (text: String, path: String, file: _File) -> void
 
-    # The URL led from the page, keeping its query and fragment, such as
-    # images/chart.png for /doc/images/chart.png on doc/guide_md.html, and
-    # profile/images/logo.png for images/logo.png on index.html when the
-    # main page's file is profile/README.md; the URL as it is when the page
-    # leads it so already.
+    # The URL from the page, with its query and fragment. A leading slash leads
+    # from the root of the version. On the main page, a relative URL leads from
+    # its file's folder.
     def from_page: () -> String
 
     private
 
-    # The folder that a relative URL on the page leads from: the main page's
-    # file's folder on index.html, where the file is not, and . elsewhere.
     def folder: () -> String
   end
 end

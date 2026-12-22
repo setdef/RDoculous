@@ -1,30 +1,29 @@
 module RDoculous
-  # The pages that a run of RDoc writes with RDoculous' theme, whatever the
-  # theme is.
+  # The pages that a run writes, whatever its theme.
   class RunPages < Data
-    # What RDoc knows of the run.
+    # The run's store.
     attr_reader store: RDoc::Store
 
-    # Which pages the docs list, and how.
+    # The version's sidebar.
     attr_reader sidebar: Sidebar
 
-    # The pages of the run that +store+ holds, listed as +sidebar+ says.
+    # The pages of the run of +store+, with +sidebar+.
     def self.new: (store: RDoc::Store, sidebar: Sidebar) -> instance
 
-    # The pages of the run that +store+ holds, listed as +sidebar+ says.
     def initialize: (store: RDoc::Store, sidebar: Sidebar) -> void
 
-    # The classes and modules that get a page: all but another name of one.
+    # The classes and modules that get a page: each but once, whatever other
+    # names it has.
     def classes: () -> Array[RDoc::ClassModule]
 
-    # The files that get pages a reader browses.
+    # The files that get pages of their own.
     def text: () -> TextFiles
 
     # The files of #text, by path.
     def files: () -> Array[RDoc::TopLevel]
 
-    # The main page at the path of its file's page, such as README_md.html;
-    # none when no file is the main page.
+    # The main page at the path of its file's page, in an array, which is empty
+    # without a main page.
     def copies: () -> Array[MainPageCopy]
 
     # The index of each folder of pages.
@@ -33,7 +32,7 @@ module RDoculous
     # The pages that RDoc doesn't write by itself: #copies, then #indexes.
     def added: () -> Array[MainPageCopy | FolderIndex]
 
-    # The path of every page of the run, in the version.
+    # The path in the version's docs of every page.
     def paths: () -> Set[String]
   end
 end

@@ -1,35 +1,27 @@
 module RDoculous
-  # A URL in the text of a file in a folder of the version, which GitHub leads
-  # from the file's folder.
+  # A URL in a file of the version, relative to the file's folder.
   class FileUrl < Data
-    # The URL as the file gives it, such as ../LICENSE.txt#license.
+    # The URL as written.
     attr_reader text: String
 
-    # The folder of the file, relative to the root of the version, or . for
-    # a file at the root.
+    # The file's folder in the version, or . for the root.
     attr_reader folder: String
 
     # The URL +text+ in a file in +folder+.
     def self.new: (text: String, folder: String) -> instance
 
-    # The URL +text+ in a file in +folder+.
     def initialize: (text: String, folder: String) -> void
 
-    # A URL that leads to no path: one that leads elsewhere, as Url::ELSEWHERE
-    # says, one of a query or a fragment alone, and an empty one.
+    # Matches a URL that doesn't lead to a path in the version.
     NO_PATH: Regexp
 
-    # The URL as a path from the root of the version, such as
-    # /profile/images/logo.png, when the URL leads from the file's folder to
-    # a path, with its query and fragment, and any .. in it as it is; the URL
-    # itself when it leads elsewhere, to a fragment or query alone, or from a
-    # file at the root.
+    # The URL with a leading slash, led from the root of the version, with any
+    # .. kept. Unchanged when it isn't a relative path, or when the file is at
+    # the root.
     def from_root: () -> String
 
     private
 
-    # Whether the URL is a path that leads from the folder of a file below
-    # the root.
     def from_folder?: () -> bool
   end
 end

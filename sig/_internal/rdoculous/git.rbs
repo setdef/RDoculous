@@ -1,47 +1,39 @@
 module RDoculous
-  # The git command, run in one folder of a repository. It reads; it never
-  # changes the repository.
+  # Runs git in one folder.
   class Git
     @folder: String
     @program: String
 
-    # Raised when git can't read a project at all: it isn't on PATH, or no
-    # repository holds the folder.
+    # git isn't on PATH, or no repository holds the folder.
     class Unavailable < Error
     end
 
-    # The environment git runs in, in which it writes its messages in
+    # The environment variables that git runs with. git's messages are in
     # English.
     ENVIRONMENT: Hash[String, String]
 
-    # Runs +program+, by default git, in +folder+.
+    # git, run as +program+, in +folder+.
     def initialize: (String folder, ?program: String) -> void
 
-    # Runs git with +arguments+, and +input+ on its standard input, and
-    # returns what it printed, as bytes. Raises Unavailable when git isn't on
-    # PATH, or when no repository holds the folder, and Error, with what git
-    # printed on standard error, when git fails otherwise.
+    # Runs git with +arguments+ and +input+ on its standard input, and returns
+    # its output, as bytes. Raises Unavailable when git isn't on PATH or no
+    # repository holds the folder, and Error for any other failure.
     def run: (*String arguments, ?input: String) -> String
 
-    # Runs git with +arguments+, which ask for a listing separated by NUL
-    # bytes, such as ls-files -z, and returns its items.
+    # Runs git with +arguments+, which must make it separate items with NUL
+    # bytes, and returns the items. Raises as #run does.
     def list: (Array[String] arguments) -> Array[String]
 
-    # The contents of the blobs that +ids+ name, in the order of +ids+, read
-    # with one git cat-file.
+    # The contents, as bytes, of the blobs named +ids+, in that order, read by
+    # one run of git. Each must exist.
     def blobs: (Array[String] ids) -> Array[String]
 
     private
 
-    # What git prints, on standard output and standard error, and how it
-    # ends, run with +arguments+ and +input+ on its standard input.
     def capture: (Array[String] arguments, String input) -> [String, String, Process::Status]
 
-    # The error that a failed run of git with +arguments+ raises, by what git
-    # +said+ on standard error (Failure#error).
     def failure: (Array[String] arguments, String said) -> Error
 
-    # +ids+, each on a line of its own, as git cat-file --batch reads them.
     def lines: (Array[String] ids) -> String
   end
 end

@@ -1,31 +1,26 @@
 module RDoculous
-  # A KDL Schema 1.0.0 of a settings file, which finds each part of a
-  # settings file that doesn't match it. It reads only the rules it needs:
-  # each node node's name, its +max+, its +value+, with the value's +min+,
-  # +max+, and +type+ of +string+ or +boolean+, its +prop+ nodes, each with a
-  # key and a +type+, and its +children+, whose node nodes it reads the same
-  # way. It takes a node, a property, an argument, or a child node that the
-  # schema doesn't give as a fault, as KDL Schema does.
+  # A KDL Schema 1.0.0 of a settings file. What it doesn't allow is a fault. It
+  # supports only the rules that rdoculous.schema.kdl uses, and ignores any
+  # other.
   class Schema
     @settings: Children
 
-    # rdoculous.schema.kdl, the schema of a project's settings file, which
-    # each release of RDoculous publishes.
+    # The full path of rdoculous.schema.kdl.
     FILE: String
 
-    # The schema in FILE.
+    # The schema of a project's settings file.
     SETTINGS: Schema
 
     # The schema that +text+, a KDL Schema document, gives. Raises
-    # Ferro::Kdl::KdlError when +text+ isn't KDL, and IndexError or KeyError
-    # when it lacks a rule that Schema reads.
+    # Ferro::Kdl::KdlError when it isn't KDL, and IndexError when a rule lacks
+    # a part that it needs.
     def self.parse: (String text) -> Schema
 
-    # The schema whose document node is +document+.
+    # The schema of +document+, the document node. Raises IndexError when a
+    # rule lacks a part that it needs.
     def initialize: (Rule document) -> void
 
-    # Each fault of +document+, a settings file, in the order of its place in
-    # the file: empty when +document+ matches the schema.
+    # Each fault of +document+, a settings file, in the order of their places.
     def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
   end
 end

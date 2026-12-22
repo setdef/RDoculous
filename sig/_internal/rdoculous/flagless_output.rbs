@@ -1,23 +1,18 @@
 module RDoculous
-  # What RDoc's runner must have for FlaglessOutput to wrap it.
+  # The methods of RDoc's runner that write a run's output.
   interface _FlaggingOutput
-    # Parses the files that +options+ name, and writes their docs as +options+
-    # say.
+    # Parses the files that +options+ give, and writes their docs.
     def document: (RDoc::Options options) -> void
 
-    # The path of created.rid, RDoc's record of when it wrote the folder
-    # +op_dir+.
+    # The path of created.rid in the folder +op_dir+.
     def output_flag_file: (String op_dir) -> String
   end
 
-  # RDoc writes created.rid into the folder it writes the docs into, and a
-  # site has no use for it, so this deletes it once RDoc has written the
-  # docs.
+  # Keeps RDoc's created.rid out of the docs that a run writes.
   module FlaglessOutput : _FlaggingOutput
     @options: RDoc::Options
 
-    # Writes the docs as RDoc does, then deletes created.rid from the folder
-    # it wrote them into.
+    # Writes the docs as RDoc does, without created.rid.
     def document: (RDoc::Options options) -> void
   end
 end

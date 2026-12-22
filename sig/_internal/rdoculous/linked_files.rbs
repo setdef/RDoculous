@@ -1,27 +1,20 @@
 module RDoculous
-  # What RDoc's store must have for LinkedFiles to extend it.
+  # What LinkedFiles needs of a run's store.
   interface _PlacedOptions
-    # The path in the version of the page that the run gives +file+, a path
-    # in the version, as PlacedStore#page_path gives it.
+    # The path of the page that the run writes of +file+, a path in the
+    # version, or nil.
     def page_path: (String file) -> String?
   end
 
-  # The files that a run of RDoc's pages show or link to, kept in RDoc's
-  # store, which RDoc makes anew for each run.
+  # Keeps, in a run's store, the files that its pages show or link to.
   module LinkedFiles : _PlacedOptions
     @linked_files: Set[String]?
 
-    # The path of each file that a page shows or links to, from the root of
-    # the version, as note_file notes it.
+    # The path in the version of each file noted. The version may lack some.
     def linked_files: () -> Set[String]
 
-    # Adds to the linked files the file of the version that +link+ leads
-    # to, and returns them, or nil when the link leads off the version or
-    # out of its root. A file that the run writes a page of, such as a
-    # Markdown file it reads or a file with a listing, isn't added, since a
-    # link to it leads to the page; a Ruby file without a listing is, in
-    # lib/ and sig/ as anywhere else, and so is a Markdown file the run
-    # doesn't read.
+    # Notes the file that +link+ leads to, unless the run writes a page of it.
+    # Returns nil when the link leads off the version.
     def note_file: (FileLink link) -> Set[String]?
   end
 end

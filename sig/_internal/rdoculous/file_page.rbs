@@ -1,46 +1,37 @@
 module RDoculous
-  # The page that a run writes of a file of the version that a link leads
-  # to: index.html for the main page's file, and for any other file, the
-  # page of it that the run writes, such as a Markdown file's or a listing,
-  # whatever the file's type and folder. A file that the run doesn't read,
-  # or reads into the reference alone, as a Ruby file in lib/, has none.
+  # The page that a run writes of one file.
   class FilePage < Data
-    # What the store of the run that renders the link must have.
+    # What FilePage needs of a run's store.
     interface _TextPages
-      # The settings of the run that made the store.
+      # The run's options.
       def options: () -> RDoc::Options
 
-      # The page of the file whose path relative to the root is +file_name+,
-      # or nil when the run writes no page of it.
+      # The page of the file at +file_name+, a path in the version, or nil when
+      # the run doesn't write one.
       def find_text_page: (String file_name) -> RDoc::TopLevel?
     end
 
-    # The path at which the sidebar lists the page that +current+ renders: its
-    # path, but for the main page, where RDoc writes index.html for the file,
-    # its file's own page, such as README_md.html, which is where the sidebar
-    # lists that file.
+    # The path at which the sidebar lists the page +current+. It differs from
+    # the page's path on the main page, which is listed at its file's own page.
     def self.located: (_Linked current) -> String
 
-    # The file's path in the version, such as doc/v1.0/guide.md.
+    # The file's path in the version.
     attr_reader file: String
 
-    # The store of the run that renders the link's page.
+    # The run's store.
     attr_reader store: _TextPages
 
-    # The page of +file+ in the run whose store is +store+.
+    # The page of +file+ in the run of +store+.
     def self.new: (file: String, store: _TextPages) -> instance
 
-    # The page of +file+ in the run whose store is +store+.
     def initialize: (file: String, store: _TextPages) -> void
 
-    # The page's path in the version, such as index.html, or
-    # doc/v1_0/guide_md.html, which names a folder's dots as RDoc names
-    # its pages' folders; nil for a file that has no page of its own.
+    # The page's path in the version's docs, or nil when the run doesn't write
+    # a page of the file.
     def path: () -> String?
 
     private
 
-    # Whether the file is the main page's.
     def main?: () -> bool
   end
 end

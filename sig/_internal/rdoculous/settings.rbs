@@ -1,70 +1,57 @@
 module RDoculous
-  # A project's settings for RDoculous, as its settings file gives them.
+  # A project's settings, defaults included.
   class Settings < Data
     # The settings of a project without a settings file.
     DEFAULT: Settings
 
-    # The project's name, which every page's title holds, or nil when the
-    # settings don't give one.
+    # The project's name, or nil to use that of its folder.
     attr_reader name: String?
 
-    # Whether a build fails on a link that leads nowhere.
+    # Whether a broken link stops a build.
     attr_reader check_links: bool
 
-    # The theme that renders every page, and the paths, relative to the
-    # project's root, of the CSS files that every page links after the
-    # theme's style sheets: none, or the one the style-sheet setting gives.
+    # The theme, and the paths of the project's style sheets, from the
+    # project's root.
     attr_reader style: Theme::Style
 
-    # The path, relative to the project's root, of the ERB template of the
-    # site's front page, or nil when the settings don't give one.
+    # The path of the front page's template, from the project's root, or nil.
     attr_reader version_index: String?
 
-    # The main page that each version takes: the file that the settings
-    # name, when the version has it, or else its README.
+    # The choice of a main page for every version.
     attr_reader main_page: MainPage
 
-    # The patterns of the files the site leaves out, from every exclude
-    # setting, in their order.
+    # The patterns of the files that the site leaves out.
     attr_reader excluded: Array[PathPattern]
 
-    # Which pages the sidebars list.
+    # What the sidebars list.
     attr_reader sidebar: Sidebar
 
-    # Which pages a reader gets at the site's root.
+    # What the site has at its root.
     attr_reader root: _Root
 
     # Which versions the site has docs for.
     attr_reader lineup: _Lineup
 
-    # The oldest version whose release the site has docs for.
+    # The limit on the releases that the site has docs for.
     attr_reader oldest_version: _Oldest
 
-    # The address of the site that pages give as canonical.
+    # Which site the pages give as canonical.
     attr_reader canonical_root: _Canonical
 
-    # The settings that +document+, a settings file that matches
-    # Schema::SETTINGS, gives, with each setting it leaves out at its
-    # default.
+    # The settings in +document+, with the default of each that it doesn't
+    # give. +document+ must have no fault that a SettingsFile finds.
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
-    # The settings with +name+, +check_links+, +style+,
-    # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
-    # +lineup+, +oldest_version+,
-    # and +canonical_root+.
+    # Settings with these values.
     def self.new: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
 
-    # The settings with +name+, +check_links+, +style+,
-    # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
-    # +lineup+, +oldest_version+,
-    # and +canonical_root+.
     def initialize: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest, canonical_root: _Canonical) -> void
 
-    # Whether a build fails on a link that leads nowhere.
+    # Whether a broken link stops a build.
     def check_links?: () -> bool
 
-    # Which releases the site has docs for: those the oldest version admits,
-    # as the lineup chooses them (_Lineup#selection).
+    # Which releases the site has docs for, by the lineup and the oldest
+    # version.
     def selection: () -> _Selection
   end
 end

@@ -1,59 +1,50 @@
 module RDoculous
-  # A URL on a page, read as a browser reads it relative to the page: a link
-  # on a page of a built site, or a link or an image on a page of a version's
-  # docs as RDoc writes it.
+  # A URL on a page, read as a browser reads it. Paths are in the folder of the
+  # pages: a built site, or a version's docs.
   class Url < Data
-    # A URL that leads off the folder of the pages: one with a scheme, or one
-    # from the root of the server.
+    # Matches a URL that leads off the folder: with a scheme, or a leading
+    # slash.
     ELSEWHERE: Regexp
 
-    # A target that leads out of the folder of the pages.
+    # Matches a target out of the folder.
     OUTSIDE: Regexp
 
-    # The URL as the page gives it, such as ../README_md.html#install.
+    # The URL as written, not escaped for HTML.
     attr_reader text: String
 
-    # The path of the page in the folder of the pages, such as
-    # trunk/doc/guide_md.html in a site, or doc/guide_md.html in a version's
-    # docs.
+    # The page's path.
     attr_reader page: String
 
     # The URL +text+ on +page+.
     def self.new: (text: String, page: String) -> instance
 
-    # The URL +text+ on +page+.
     def initialize: (text: String, page: String) -> void
 
-    # Whether the URL leads off the folder of the pages.
+    # Whether the URL has a scheme or a leading slash. One that climbs out of
+    # the folder doesn't count.
     def elsewhere?: () -> bool
 
-    # The path in the folder of the pages that the URL leads to, without its
-    # query and fragment and with its escapes read: the page itself for a URL
-    # of a fragment alone, and a path that starts with .. for one that leads
-    # out of the folder.
+    # The path that the URL leads to, unescaped, without a query or fragment.
+    # The page itself for a URL without a path, and a path that starts with ..
+    # for one that climbs out of the folder. Has no meaning when #elsewhere? is
+    # true.
     def target: () -> String
 
-    # Whether the URL leads to one of +paths+, paths in the folder of the
-    # pages.
+    # Whether the URL leads to one of +paths+.
     def leads_to?: (Set[String] paths) -> bool
 
-    # The URL from the root of the folder of the pages, with its query,
-    # fragment, and escapes as written, such as test/cart%20test.rb#L3 for
-    # ../test/cart%20test.rb#L3 on doc/guide_md.html.
+    # The URL as led from the root of the folder, with its query, fragment, and
+    # escapes as written.
     def from_root: () -> String
 
     private
 
-    # The URL without its query and fragment, with its escapes read.
     def path: () -> String
 
-    # The URL without its query and fragment, as written.
     def written: () -> String
 
-    # The path that #path leads to from the page's folder.
     def resolved: () -> String
 
-    # The folder of the page.
     def folder: () -> Pathname
   end
 end

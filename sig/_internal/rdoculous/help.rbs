@@ -1,22 +1,21 @@
 module RDoculous
-  # The help pages of rdoculous and its commands, which ferro-usage_lib writes
-  # from rdoculous.usage.kdl.
+  # The help pages of the command line.
   module Help
-    # rdoculous.usage.kdl, the spec of the command line.
+    # The spec of the command line.
     SPEC: Ferro::UsageLib::Spec
 
-    # The spec's top command, rdoculous itself.
+    # The spec's command for rdoculous itself.
     ROOT: Ferro::UsageLib::SpecCommand
 
-    # Whether +arguments+ ask for help: whether --help is among them, before
-    # any --.
+    # Whether --help is among +arguments+, before any --.
     def self.asked?: (Array[String] arguments) -> bool
 
-    # The help page of the command named +name+, or of rdoculous when no
-    # command has that name; whole when +long+.
+    # The help page of the command +name+, or of rdoculous when there is no
+    # such command. +long+ gives the whole page, and not the summary.
     def self.page: (String? name, long: bool) -> String
 
-    # The help page of rdoculous itself; whole when +long+.
+    # The help page of rdoculous. +long+ gives the whole page, and not the
+    # summary.
     def self.overview: (long: bool) -> String
 
     def self.render: (Ferro::UsageLib::SpecCommand command, bool long) -> String

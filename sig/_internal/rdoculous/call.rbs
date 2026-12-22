@@ -1,48 +1,44 @@
 module RDoculous
-  # The call settings of a project's settings file, which set the anchor
-  # text of the docs' sidebar.
+  # Reads the call settings, which change anchor texts in the docs' sidebar.
   module Call
-    # The type annotation, written before a call's first string, that makes
-    # it a regular expression.
+    # The type annotation that marks a call's first string as a regular
+    # expression.
     REGEX: String
 
-    # The call that +setting+, a call node, gives: a RegexCall when its first
-    # string has the annotation (regex), else a PathCall.
+    # The call that +setting+, a call node, gives. Raises RegexpError when its
+    # regular expression doesn't compile.
     def self.of: (Setting setting) -> (PathCall | RegexCall)
 
-    # The class of the call that +setting+ gives.
+    # The class of the call that +setting+, a call node, gives.
     def self.kind: (Setting setting) -> (singleton(PathCall) | singleton(RegexCall))
 
-    # The fault of each call in +document+, at its top or inside a section
-    # or a group, whose regular expression doesn't compile.
+    # The fault of each call in +document+, at any depth, whose regular
+    # expression doesn't compile.
     def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-    # Every call node in +document+, at its top and inside each section and
-    # each group.
+    # Every call node in +document+, at any depth.
     def self.everywhere: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
 
-    # Every call node among +named+, settings by name, and among the child
-    # nodes of the others, at any depth.
+    # Every call node among +named+, settings by name, and their child nodes,
+    # at any depth.
     def self.within: (Hash[String, Array[Setting]] named) -> Array[Setting]
 
-    # The calls that the call nodes inside +setting+, a section or group
-    # node, give, in their order, each with a path that it matches read as a
-    # path from +folders+, the folder names that lead to the section's folder
-    # from the repository's root, outermost first.
+    # The calls right inside +setting+, a section or group node, in order. A
+    # path call's pattern is read as a path from +folders+.
     def self.inside: (Setting setting, Array[String] folders) -> Array[PathCall | RegexCall]
 
-    # Whether +setting+'s first string is a regular expression.
+    # Whether the first string of +setting+, a call node, is marked as a
+    # regular expression.
     def self.regex?: (Setting setting) -> bool
   end
 
-  # What a call must do for Calls to apply it.
+  # What Calls applies to an anchor text.
   interface _Call
-    # The call's place in the settings file, as a byte offset.
+    # The call's byte offset in the settings file. Calls apply in this order.
     def place: () -> Integer
 
-    # The call, with a path that it matches read as a path from +folders+,
-    # the folder names that lead to a folder from the repository's root,
-    # outermost first.
+    # The call, with any path it matches read as a path from +folders+, the
+    # names of the folders that lead there from the project's root.
     def under: (Array[String] folders) -> _Call
 
     # +anchor+ as the call leaves it.

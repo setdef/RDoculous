@@ -1,14 +1,11 @@
 module RDoculous
-  # ERB templates, whose lines of Ruby start with <%- and end with -%>, so
-  # that ERB leaves those lines out of the page, line breaks and all.
+  # Reads ERB templates.
   module Template
-    # RDoculous' template at +name+, a path from lib/rdoculous/, such as
-    # theme/list.html.erb.
+    # RDoculous' template at +name+, a path in lib/rdoculous/.
     def self.read: (String name) -> ERB
 
-    # The template whose text is +text+, read as UTF-8 with ERB's - trim
-    # mode, without which ERB raises SyntaxError on such a line, and whose
-    # lines show in a backtrace as lines of the file at +path+.
+    # The template +text+, read as UTF-8, whose backtraces show +path+. A line
+    # from <%- to -%> leaves nothing in the output.
     def self.of: (String path, String text) -> ERB
   end
 end

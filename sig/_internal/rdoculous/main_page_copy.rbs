@@ -1,35 +1,31 @@
 module RDoculous
-  # The main page at the path RDoc gives the page of any other file, such as
-  # README_md.html for README.md, where RDoc renders the main page only as
-  # the version's index.html. Aliki's page template reads all else of it from
-  # the main page's file, as it is.
+  # The main page's file as a page at its own path, such as README_md.html,
+  # besides index.html. It satisfies _PageFile.
   class MainPageCopy < SimpleDelegator
-    # The copy of the main page among +files+, the file whose page RDoc
-    # renders as index.html; none when no file is the main page.
+    # The copy of the main page among +files+, or an empty array when none of
+    # them is it.
     def self.of: (Array[RDoc::TopLevel] files) -> Array[MainPageCopy]
 
-    # The copy of +file+'s page.
+    # The copy of +file+, the main page's.
     def initialize: (RDoc::TopLevel file) -> void
 
-    # The path of the copy, the page's path were the file not the main page.
+    # The copy's path in the version's docs.
     def path: () -> String
 
-    # The file's path, relative to the root.
+    # The file's path in the version.
     def full_name: () -> String
 
-    # The file's name, without its extension.
+    # The file's name without its extension.
     def page_name: () -> String
 
     # The file's text.
     def comment: () -> RDoc::Comment
 
-    # The main page's text, as HTML, with each link as it leads from the
-    # copy's own page, as RDoc writes the page of any other file.
+    # The page's text as HTML, with its links led from the copy's path.
     def description: () -> String
 
     private
 
-    # The formatter that writes the text's HTML for the copy's page.
     def formatter: () -> RDoc::Markup::ToHtmlCrossref
   end
 end

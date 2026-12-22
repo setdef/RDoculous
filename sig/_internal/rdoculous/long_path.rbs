@@ -1,20 +1,14 @@
 module RDoculous
-  # A path with each folder named by its long name. On Windows a folder can
-  # also have a short 8.3 name, such as RUNNER~1, the name a GitHub runner's TMP
-  # gives its user's folder, which File.realpath keeps and Dir.glob doesn't.
+  # Paths without Windows' short 8.3 names.
   module LongPath
-    # Something that names a file or folder in a folder by its full path,
-    # as File.absolute_path does.
+    # Makes a full path of a name and a folder, as File.absolute_path does.
     interface _Absolute
-      # The full path of +name+ in +folder+, with +name+ as its long name,
-      # as File.absolute_path gives it on Windows.
+      # The full path of +name+ in +folder+, with the long form of +name+.
       def call: (String name, String folder) -> String
     end
 
-    # +path+, an absolute path to a file or folder that exists, with each
-    # folder named by its long name, as +absolute+ names it. With
-    # File.absolute_path, the default, +path+ itself elsewhere than on
-    # Windows.
+    # +path+, a full path of something that exists, with each folder's long
+    # name. Unchanged elsewhere than on Windows.
     def self.of: (String path, ?absolute: _Absolute) -> String
   end
 end

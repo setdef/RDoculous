@@ -1,66 +1,58 @@
 module RDoculous
-  # The address of the site that a project's maintainers choose to show for
-  # its docs, which says for each page which address it gives as canonical:
-  # CanonicalRoot, or NoCanonicalRoot when the site has no setting.
+  # Which site the pages give as canonical.
   interface _Canonical
-    # The address of +page+, a path in +folder+ of the site, or of the folder
-    # itself; nil when pages give no address.
+    # The canonical address of +page+, a path in +folder+ of the site, or of
+    # the folder itself. Nil when pages don't give one.
     def address: (SiteFolder folder, ?String page) -> String?
 
-    # Whether the pages of each folder give their own addresses, so that
-    # pages in two folders can't be alike.
+    # Whether pages give canonical addresses. Copies of one page in two folders
+    # then differ.
     def addressed?: () -> bool
   end
 
-  # The canonical root of a site, as the canonical-root setting gives it.
+  # The site that the canonical-root setting gives. It satisfies _Canonical.
   class CanonicalRoot < Data
-    # The name of the setting.
+    # The setting's name.
     NAME: String
 
-    # The address of the site's root, with or without its final slash.
+    # The address of the site's root, with or without a slash at its end.
     attr_reader url: String
 
-    # The canonical root at +url+, or none when +url+ is nil.
+    # The site at +url+, or NoCanonicalRoot::NONE when +url+ is nil.
     def self.of: (String? url) -> _Canonical
 
-    # The fault at the line of each canonical-root setting of +document+, a
-    # settings file that matches Schema::SETTINGS, whose text isn't an
-    # address (.address?). None when there is none.
+    # The fault of each canonical-root setting in +document+ that isn't an
+    # address. +document+ must match Schema::SETTINGS.
     def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-    # Each canonical-root setting of +document+.
+    # Each canonical-root setting in +document+.
     def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
 
-    # The fault at the line of +setting+, a canonical-root setting whose text
-    # isn't an address, which says what the setting takes and which text
-    # isn't it.
+    # The fault to report at +setting+, whose text isn't an address.
     def self.fault: (Setting setting) -> Fault
 
-    # Whether +text+ is the address of a folder on the web: absolute, http or
-    # https, with a host, and with neither a query nor a fragment. A
-    # character that a URL can't hold, such as a space, makes it false.
+    # Whether +text+ is an http or https address with a host, and without a
+    # query or fragment.
     def self.address?: (String text) -> bool
 
-    # Whether +uri+ is the address of a folder on the web: one of .web?, with
-    # neither a query nor a fragment.
+    # Whether +uri+ is such an address.
     def self.folder?: (URI::Generic uri) -> bool
 
-    # Whether +uri+ is absolute, http or https, with a host.
+    # Whether +uri+ is an http or https address with a host.
     def self.web?: (URI::Generic uri) -> bool
 
-    # The canonical root at +url+.
+    # The site at +url+, which must be an address (.address?).
     def self.new: (url: String) -> instance
                 | (String url) -> instance
 
-    # The canonical root at +url+.
     def initialize: (url: String) -> void
                   | (String url) -> void
 
-    # The address of +page+, a path in +folder+ of the site, or of the folder
-    # itself, with a final slash.
+    # The canonical address of +page+, a path in +folder+ of the site, or of
+    # the folder itself, with a slash at its end.
     def address: (SiteFolder folder, ?String page) -> String
 
-    # Always true.
+    # True.
     def addressed?: () -> true
   end
 end

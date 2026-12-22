@@ -1,89 +1,58 @@
 module RDoculous
-  # Which of a version's files its docs are built from: the README, the
-  # Markdown and RDoc files at the root, the pages in doc/ and docs/, the
-  # Ruby files in lib/, the signatures in sig/, the main page's file, the
-  # Markdown and RDoc files that the pattern of a section of the sidebar
-  # covers, wherever they are, such as those in examples/ for a section of
-  # examples/**, or that the pattern of a group in a section without one
-  # covers, and the files that the sidebar's sections give pages by their
-  # types, such as the examples' Ruby files, but a file that one of the
-  # settings' exclude patterns covers.
+  # Which files of a version its docs are built from.
   class Sources < Data
-    # The pattern of the guides' paths: the Markdown and RDoc files in doc/
-    # and docs/, at any depth.
+    # The pattern of the guides.
     GUIDES: String
 
-    # The pattern of the paths of the reference's files: the Ruby files in
-    # lib/ and the signatures in sig/, at any depth.
+    # The pattern of the files that classes and modules are read from.
     REFERENCE: String
 
-    # The pattern of the paths of pages by their type: the Markdown and RDoc
-    # files, anywhere.
+    # The pattern of Markdown and RDoc files, in any folder.
     PAGES: String
 
-    # The pattern of the paths the docs are built from whatever the settings
-    # say, relative to the root of the repository: the README, the Markdown
-    # and RDoc files at the root, the guides, and the reference's files.
+    # The files of a git repository that the docs are built from whatever the
+    # settings say.
     DOCUMENTED: GlobPattern
 
-    # The sources of a project whose settings name no main page and exclude
-    # nothing.
+    # The sources of a project without settings.
     DEFAULT: Sources
 
-    # Whether the file at +path+, relative to the root of the repository, is
-    # a page by its type: a Markdown or RDoc file.
+    # Whether the file at +path+, from the project's root, is Markdown or RDoc.
     def self.page?: (String path) -> bool
 
-    # Whether the file at +path+, relative to the root of the repository, is
-    # a file of the reference, which RDoc reads into the pages of the classes
-    # and modules it defines: a Ruby file in lib/, or a signature in sig/,
-    # in any of its folders.
+    # Whether the file at +path+, from the project's root, is one that classes
+    # and modules are read from.
     def self.reference?: (String path) -> bool
 
-    # Which file is the version's main page.
+    # The choice of a main page.
     attr_reader main_page: MainPage
 
-    # The patterns of the files that the site leaves out.
+    # The patterns of the files to leave out.
     attr_reader excluded: Array[PathPattern]
 
-    # The sections of the sidebar, which bring into the docs the Markdown
-    # and RDoc files that their patterns cover, or, in a section without a
-    # pattern, its groups' patterns, and the files of their types.
+    # The sidebar's sections, which can select more files.
     attr_reader sections: Sections
 
-    # The paths of the files the docs are built from whatever the settings
-    # say, relative to the root of the project.
+    # The files that the docs are built from unless the settings exclude them.
     attr_reader documented: _PathSet
 
-    # The sources of a version whose main page is +main_page+, with the
-    # files that +documented+ holds, by default DOCUMENTED, and the
-    # files that +sections+ bring into the docs, by default none, leaving
-    # out the files that +excluded+ cover, or none when it is empty.
+    # The sources with +main_page+. By default, nothing is excluded, sections
+    # don't select any files, and +documented+ is DOCUMENTED.
     def self.new: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections, ?documented: _PathSet) -> instance
 
-    # The sources of a version whose main page is +main_page+, with the
-    # files that +documented+ holds, by default DOCUMENTED, and the
-    # files that +sections+ bring into the docs, by default none, leaving
-    # out the files that +excluded+ cover, or none when it is empty.
     def initialize: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections, ?documented: _PathSet) -> void
 
-    # Whether the docs are built from the file at +path+, relative to the
-    # root of the repository, with / between folders: a documented file,
-    # the main page, which can be anywhere, a Markdown
-    # or RDoc file that the pattern of a section, or of a group in a section
-    # without one, covers, wherever it is, or a file that a section gives a
-    # page by its type, unless one of the excluded patterns covers it.
+    # Whether the docs are built from the file at +path+, from the project's
+    # root. A file that both a setting selects and a pattern excludes is left
+    # out.
     def include?: (String path) -> bool
 
-    # Whether one of the excluded patterns covers the file at +path+, of any
-    # kind, so that RDoculous neither builds a page of it nor copies it into
-    # the site.
+    # Whether the site leaves out the file at +path+, of any kind, from the
+    # project's root.
     def excludes?: (String path) -> bool
 
     private
 
-    # Whether something selects the file at +path+ for the docs: the
-    # documented files, the main page, or the sidebar's sections.
     def selected?: (String path) -> bool
   end
 end

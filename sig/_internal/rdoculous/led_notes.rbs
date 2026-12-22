@@ -1,25 +1,22 @@
 module RDoculous
-  # What a run's pages say about links, with each page's path led by the
-  # folder of the version in the site, as the page is there.
+  # PageNotes with each page's path in the site, not in the version.
   class LedNotes < Data
-    # What the run noted, with the paths of its pages in the version.
+    # The notes, by paths in the version's docs.
     attr_reader notes: PageNotes
 
-    # The folder of the site that holds the run's pages, such as v1.2.
+    # The folder of the site that holds the pages.
     attr_reader folder: SiteFolder
 
-    # The notes of +store+'s run, with the ids of its class pages added, led by
-    # +folder+.
+    # The notes of the run that made +store+, with the ids of its class pages,
+    # for pages in +folder+. Adds those ids to the store's notes.
     def self.of: (RDoc::Store store, SiteFolder folder) -> LedNotes
 
-    # The +notes+ of a run, led by +folder+.
+    # The +notes+ of pages in +folder+.
     def self.new: (notes: PageNotes, folder: SiteFolder) -> instance
 
-    # The +notes+ of a run, led by +folder+.
     def initialize: (notes: PageNotes, folder: SiteFolder) -> void
 
-    # Each link noted, in the order noted, with the path of its page in the
-    # site.
+    # Each link noted, in order, with its page's path in the site.
     def links: () -> Array[Link]
 
     # The anchors noted for each page, by the page's path in the site.
@@ -27,7 +24,6 @@ module RDoculous
 
     private
 
-    # +page+, a page's path in the version, led by the folder.
     def led: (String page) -> String
   end
 end

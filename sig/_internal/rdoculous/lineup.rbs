@@ -1,21 +1,16 @@
 module RDoculous
-  # What a Lineup must answer, to say which versions a site has docs for.
+  # Which versions a site has docs for.
   interface _Lineup
-    # Which releases the site has docs for, among those that +oldest+, the
-    # oldest version, admits.
+    # Which releases the site has docs for, of those that +oldest+ admits.
     def selection: (_Oldest oldest) -> _Selection
 
-    # The kind of Versions the site lists: Versions, which lists trunk and
-    # each release, or LatestVersion, which lists the latest version alone.
+    # The class of Versions that lists the site's versions.
     def listing: () -> singleton(Versions)
   end
 
-  # Which versions a site has docs for, by the value of the versions setting.
+  # The values of the versions setting.
   module Lineup
-    # The Lineup of each value of the versions setting, by the value: a
-    # TrunkAndReleases with a Series of MajorVersion for major, of
-    # MinorVersion for minor, of PatchVersion for patch, and with NoSeries
-    # for latest-and-trunk; TrunkAlone for trunk; and LatestAlone for latest.
+    # The _Lineup of each value, by the value.
     NAMED: Hash[String, _Lineup]
   end
 end

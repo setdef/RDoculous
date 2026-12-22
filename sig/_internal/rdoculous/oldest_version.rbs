@@ -1,53 +1,45 @@
 module RDoculous
-  # An oldest version, which says for each release whether the site has docs
-  # for it: OldestVersion, or NoOldestVersion when the site has no setting.
+  # A limit on which releases a site has docs for.
   interface _Oldest
-    # Whether the site has docs for the release that +tag+ names.
+    # Whether the site may have docs for the release of +tag+.
     def admits?: (Release::Tag tag) -> bool
   end
 
-  # The oldest version that a site builds docs for, as the oldest-version
-  # setting gives it. A release whose version RubyGems orders below it is
-  # left out of the site.
+  # The oldest version a site has docs for, by the order of RubyGems' versions.
   class OldestVersion < Data
-    # The name of the setting.
+    # The setting's name.
     NAME: String
 
-    # The version, as RubyGems reads it.
+    # The version.
     attr_reader version: Gem::Version
 
-    # The oldest version +text+ names, a version as RubyGems reads it, such
-    # as 1.0.0. Raises ArgumentError when RubyGems can't read +text+.
+    # The oldest version +text+. Raises ArgumentError when RubyGems can't read
+    # it. Check it with .readable? first, since RubyGems takes an empty text
+    # for the version 0.
     def self.of: (String text) -> OldestVersion
 
-    # The fault at the line of each oldest-version setting of +document+, a
-    # settings file that matches Schema::SETTINGS, whose text RubyGems can't
-    # read as a version (.readable?). None when there is none.
+    # The fault of each oldest-version setting in +document+ that isn't a
+    # version. +document+ must match Schema::SETTINGS.
     def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-    # Each oldest-version setting of +document+.
+    # Each oldest-version setting in +document+.
     def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
 
-    # The fault at the line of +setting+, an oldest-version setting whose
-    # text RubyGems can't read as a version, which says what the setting
-    # takes and which text isn't it.
+    # The fault to report at +setting+, whose text isn't a version.
     def self.fault: (Setting setting) -> Fault
 
-    # Whether RubyGems reads +text+ as a version, other than an empty text or
-    # one of spaces, which it reads as 0.
+    # Whether +text+ is a version, and not empty or blank.
     def self.readable?: (String text) -> bool
 
     # The oldest version +version+.
     def self.new: (version: Gem::Version) -> instance
                 | (Gem::Version version) -> instance
 
-    # The oldest version +version+.
     def initialize: (version: Gem::Version) -> void
                   | (Gem::Version version) -> void
 
-    # Whether +tag+'s version is the oldest version or one RubyGems orders
-    # above it. A prerelease of the oldest version, such as 1.0.0.rc1 for
-    # 1.0.0, is below it.
+    # Whether +tag+'s version isn't below the oldest version. A prerelease of
+    # the oldest version is below it.
     def admits?: (Release::Tag tag) -> bool
   end
 end

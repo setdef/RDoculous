@@ -1,8 +1,7 @@
 module RDoculous
-  # The themes a project can name with the theme setting.
+  # The themes that the theme setting can give.
   module Themes
-    # Each theme's class by its name in the settings file: aliki, RDoculous'
-    # theme on RDoc's Aliki, folio, and kumiko.
+    # Each theme's class, by its name.
     NAMED: Hash[String, singleton(Theme)]
   end
 end

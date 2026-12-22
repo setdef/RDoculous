@@ -1,65 +1,45 @@
 module RDoculous
-  # Where a link or an image on a page of the docs leads, read as a browser
-  # reads a URL relative to the page, which is where GitHub leads it from the
-  # page's file, since each page of RDoc's keeps its file's folder.
+  # A link or an image on a page of a version's docs, and the file it leads to.
   class FileLink < Data
-    # The files whose links RDoc sends to the pages named after them,
-    # whether or not a run writes those pages.
+    # Matches the path of a file that RDoc links to by a page's name.
     PAGE: Regexp
 
-    # The query and the fragment of a URL.
+    # Matches the query and fragment of a URL.
     REST: Regexp
 
-    # The URL as the page gives it, such as ../images/chart.png.
+    # The URL as written, not escaped for HTML.
     attr_reader url: String
 
-    # The path of the page in the version's docs, such as doc/guide_md.html.
+    # The page's path in the version's docs.
     attr_reader page: String
 
     # The link to +url+ from +page+.
     def self.new: (url: String, page: String) -> instance
 
-    # The link to +url+ from +page+.
     def initialize: (url: String, page: String) -> void
 
-    # The path in the version that the link leads to, without the URL's
-    # fragment or query and with its escapes read, such as demos/app.js for
-    # ../demos/app.js#top, or doc/my chart.png for my%20chart.png, from
-    # doc/guide_md.html; nil when the link leads off the version's docs, with
-    # a scheme, RDoc's link: among them, or from the root of the server, to a
-    # place on its own page, or out of the root.
+    # The path in the version that the link leads to, unescaped, without a
+    # query or fragment. Nil when it leads off the version, or is only a
+    # fragment. The version may lack the file.
     def in_version: () -> String?
 
-    # The URL, from the page, of +path+, a path in the version, with the
-    # link's query and fragment, such as ../demos/app_js.html#top for
-    # demos/app_js.html and the link ../demos/app.js#top from
-    # doc/guide_md.html.
+    # The URL from the page of +path+, a path in the version's docs, with the
+    # link's query and fragment.
     def with_rest: (String path) -> String
 
-    # The link in RDoc's link: notation, which RDoc leads from the page and
-    # writes without sending it to a page, for a link to a Ruby, RDoc, or
-    # Markdown file of the version, such as
-    # <tt>link:test/cart_test.rb?plain=1#L3</tt> for
-    # ../test/cart_test.rb?plain=1#L3
-    # from doc/guide_md.html, with the URL's escapes as written; nil for a
-    # link to a file of any other type, and for one that leads off the
-    # version.
+    # The link in RDoc's link: scheme, which leads to the file itself, when
+    # RDoc would otherwise link to a page. Nil for a link off the version, and
+    # for one to a type of file that RDoc leaves alone.
     def unpaged: () -> String?
 
     private
 
-    # The URL, from the page, of +path+, a path in the version.
     def from_page: (String path) -> String
 
-    # Whether the link leads off the version's docs, or to a place on its own
-    # page.
     def elsewhere?: () -> bool
 
-    # The path, from the root of the version, that the link leads to, without
-    # the URL's fragment or query and with its escapes read.
     def target: () -> String
 
-    # The URL, read relative to the page.
     def address: () -> Url
   end
 end

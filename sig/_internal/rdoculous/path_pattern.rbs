@@ -1,48 +1,39 @@
 module RDoculous
-  # A pattern of paths in a project's settings, such as docs/drafts/** or
-  # AGENTS.md, matched against a path from the repository's root as
-  # File.fnmatch? matches with File::FNM_PATHNAME and File::FNM_EXTGLOB, so *
-  # never crosses a /.
+  # A path pattern in a project's settings, from the project's root, with
+  # Glob's wildcards.
   class PathPattern < Data
-    # The text before a pattern's first wildcard, if any.
+    # Matches the text before a pattern's first wildcard.
     FIXED: Regexp
 
-    # The text before a pattern's first wildcard, up to its last /.
+    # Matches the text before a pattern's first wildcard, up to its last slash.
     FOLDERS: Regexp
 
-    # The patterns that the arguments of +settings+ give, in their order.
+    # The patterns that the arguments of +settings+ give, in order.
     def self.all: (Array[Setting] settings) -> Array[PathPattern]
 
-    # The pattern, as the settings give it.
+    # The pattern as the settings give it.
     attr_reader text: String
 
     # The pattern +text+.
     def self.new: (text: String) -> instance
 
-    # The pattern +text+.
     def initialize: (text: String) -> void
 
-    # Whether the pattern covers the file at +path+, from the repository's
-    # root, with / between folders: whether it matches the path, or the
-    # path of a folder the file is in, so docs/drafts and docs/drafts/**
-    # both cover docs/drafts/old/a.md.
+    # Whether the pattern matches +path+, a path in the version, or any folder
+    # that it is in.
     def covers?: (String path) -> bool
 
-    # The names in the pattern before its first wildcard, outermost first,
-    # such as docs and contributors for docs/contributors/**, or demos and
-    # app_ for demos/app_*; each of the pattern's names when it starts with
-    # a wildcard.
+    # The names before the first wildcard, outermost first, the last of which
+    # may be only the start of a name. For a pattern that starts with a
+    # wildcard, every name in it.
     def base: () -> Array[String]
 
-    # The whole folder names in the pattern before its first wildcard,
-    # outermost first, such as docs and contributors for
-    # docs/contributors/**, and demos for demos/app_*. Every file the
-    # pattern covers is in them.
+    # The names of the folders that hold every file the pattern covers,
+    # outermost first: the whole names before the first wildcard.
     def folders: () -> Array[String]
 
     private
 
-    # Whether the pattern matches +path+ itself.
     def matches?: (Pathname path) -> bool
   end
 end

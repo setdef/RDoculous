@@ -1,8 +1,7 @@
 module RDoculous
   # The versions of a site with docs for the latest version alone.
   class LatestVersion < Versions
-    # The latest version alone (Versions#latest): the latest release, or
-    # trunk when the site has none.
+    # The latest version alone.
     def to_a: () -> Array[_Version]
   end
 end

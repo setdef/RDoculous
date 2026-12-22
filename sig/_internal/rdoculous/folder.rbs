@@ -1,79 +1,59 @@
 module RDoculous
-  # A folder of a version's pages, as the sidebar nests them: the pages in
-  # it, and the folders in it, each holding pages of its own. A section's
-  # folder also has the folders of its groups, which the sidebar lists first.
+  # A folder of pages, as the sidebar nests them.
   class Folder < Data
-    # The folder that holds +pages+, at the root of the version's docs.
+    # The folder at the root of the docs, which holds +pages+.
     def self.root: (Array[Page] pages) -> Folder
 
-    # The folder that +section+ shows +pages+ in, at +path+: called by the
-    # section's anchor text, with its naming, and with the folders of the
-    # section's groups, which take the pages they list out of +pages+.
+    # The folder of +section+ at +path+, with its anchor text and naming. Each
+    # of +pages+ that one of its groups holds is in that group's folder
+    # instead.
     def self.of: (_Section section, Array[String] path, Array[Page] pages) -> Folder
 
-    # The names of the folders that lead to it from the root, outermost
-    # first, such as doc and tour; none for the root.
+    # The names of the folders that lead to it from the root, outermost first.
     attr_reader path: Array[String]
 
-    # Every page in the folder or in a folder below it, in the order given.
+    # Every page in the folder, at any depth, but those of its groups.
     attr_reader pages: Array[Page]
 
-    # The anchor text given for the folder, if any, such as a section's
-    # title.
+    # The anchor text given for the folder, or nil.
     attr_reader called: String?
 
-    # How the folder names the folders in it and its pages, and itself
-    # without a given anchor text.
+    # How the folder names its folders, its pages, and itself.
     attr_reader naming: Naming::_Naming
 
-    # The folders of the groups of a section, in their order, whose pages
-    # aren't among +pages+; none for any other folder.
+    # The folders of a section's groups, which come before its pages.
     attr_reader groups: Array[Folder]
 
-    # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given, which names the folders in it and its pages by
-    # +naming+, by default Naming::PAGES, and which has the folders of
-    # +groups+, by default none.
+    # The folder at +path+, which holds +pages+. By default, it isn't called
+    # anything, is named by Naming::PAGES, and has no groups.
     def self.new: (path: Array[String], pages: Array[Page], ?called: String?, ?naming: Naming::_Naming, ?groups: Array[Folder]) -> instance
 
-    # The folder at +path+, which holds +pages+, whose anchor text is
-    # +called+ when given, which names the folders in it and its pages by
-    # +naming+, by default Naming::PAGES, and which has the folders of
-    # +groups+, by default none.
     def initialize: (path: Array[String], pages: Array[Page], ?called: String?, ?naming: Naming::_Naming, ?groups: Array[Folder]) -> void
 
-    # The folder's name. The root has none, so it raises IndexError.
+    # The folder's name. Raises IndexError for the root.
     def name: () -> String
 
-    # The folder's anchor text in the sidebar: the anchor text given, else
-    # the one its naming gives, by default its name humanized, such as For
-    # Contributors for docs/for_contributors. A root without a given anchor
-    # text has no name, so it raises IndexError.
+    # The folder's anchor text, as plain text: the one given, or else the one
+    # from its naming. Raises IndexError for a root without one.
     def anchor_text: () -> String
 
-    # The anchor text of +page+, a page in the folder, as HTML: the one the
-    # folder's naming gives, by default its title.
+    # The anchor text of +page+, as HTML.
     def anchor_text_of: (Page page) -> String
 
-    # Every page the folder lists: its pages, then the pages of each of its
-    # groups, in their order.
+    # The folder's pages, then those of each group.
     def listed_pages: () -> Array[Page]
 
-    # The pages right in the folder, not in a folder below it.
+    # The pages right in the folder, not in one below it.
     def own_pages: () -> Array[Page]
 
-    # The folders right in the folder, in the order their first pages come,
-    # each with the folder's naming.
+    # The folders right in the folder, in the order of their first pages.
     def folders: () -> Array[Folder]
 
-    # The folder, then each folder below it, each before the folders in it.
+    # The folder, then every folder below it, each before the folders in it.
     def with_folders_below: () -> Array[Folder]
 
     private
 
-    # The pages in the folder or below it, by the name of the folder right
-    # in this one that holds each, in the order the pages come; nil for the
-    # pages right in this one.
     def by_folder: () -> Hash[String?, Array[Page]]
   end
 end

@@ -1,63 +1,47 @@
 module RDoculous
-  # A section of the docs' sidebar that lists every page that isn't in a
-  # section with a path: one that a project's settings give without a path, such as
-  # section "Learn More", or the Pages section after the others.
+  # A section of the docs' sidebar without a path, which lists the pages that
+  # no section with a path holds. It satisfies _Section.
   class CatchAllSection < Data
     # The anchor text of a section without a title.
     PAGES_TITLE: String
 
-    # The Pages section, which lists every page that isn't in a section of
-    # the settings, without calls.
+    # The section of a sidebar whose settings don't give one.
     PAGES: CatchAllSection
 
-    # The title the settings give, if any.
+    # The title the settings give, or nil.
     attr_reader title: String?
 
-    # How the section names its folders and pages, with the calls that
-    # apply to them.
+    # How the section names its folders and pages.
     attr_reader naming: Naming::_Naming
 
-    # The groups inside the section, which list some of its pages in folders
-    # of their own.
+    # The groups inside the section.
     attr_reader groups: Holders
 
-    # The types of the files the section holds that get a page showing their
-    # source.
+    # The types of the files that get a page showing their source.
     attr_reader file_types: FileTypes
 
-    # The section titled +title+, which names its folders and pages by
-    # +naming+, by default Naming::PAGES, with +groups+, and which gives a
-    # page showing its source to each file it holds of +file_types+, by
-    # default none of any.
+    # The section titled +title+, named by Naming::PAGES, without groups or
+    # file types, unless they're given.
     def self.new: (title: String?, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> instance
 
-    # The section titled +title+, which names its folders and pages by
-    # +naming+, by default Naming::PAGES, with +groups+, and which gives a
-    # page showing its source to each file it holds of +file_types+, by
-    # default none of any.
     def initialize: (title: String?, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> void
 
-    # False: the section has no pattern.
+    # False.
     def covers?: (String _path) -> bool
 
-    # Whether RDoculous builds a page of the file at +path+, from the
-    # repository's root, which the section holds: true for a file whose type
-    # is one of the section's file types, and for a Markdown or RDoc file
-    # that one of its groups covers, such as proofs/README.md in a group of
-    # proofs/**, but for no other Markdown or RDoc file, since the section
-    # holds every file that no section with a pattern covers.
+    # Whether the docs have a page of the file at +path+, a path in the version
+    # that no section with a path covers. A Markdown or RDoc file needs a group
+    # that covers it.
     def selects?: (String path) -> bool
 
     # True.
     def catch_all?: () -> bool
 
-    # The section's anchor text in the sidebar: its title, as written, else
-    # Pages.
+    # The title, or else PAGES_TITLE.
     def anchor_text: () -> String
 
-    # The root, holding +pages+, called by the section's anchor text, with
-    # the section's naming. The section's groups gather the pages they list
-    # into folders of their own, ahead of its other pages.
+    # The root folder, which holds +pages+, with a folder of each group that
+    # holds any.
     def folder: (Array[Page] pages) -> Folder
   end
 end

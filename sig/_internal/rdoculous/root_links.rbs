@@ -1,34 +1,24 @@
 module RDoculous
-  # RDoc writes a link's or an image's URL as the page gives it, so a URL that
-  # starts with a slash, which GitHub leads from the root of the repository,
-  # leads from the root of the server on the site, to a place that holds
-  # nothing of the version. This gives RDoc the URL from the page instead, so
-  # that RDoc, and the other modules that read a URL, lead it as they lead any
-  # other URL from the page.
+  # Leads each link and image in RDoc's markup from the page, where GitHub
+  # would lead it from the root of the repository or from the main page's
+  # folder.
   module RootLinks : _LinkingAndShowing
     @from_path: String
 
     @context: PageUrl::_File
 
-    # RDoc's link for +url+, with +text+ as its label. Leads +url+ from the
-    # page when it starts with a slash.
+    # RDoc's link to +url+, led from the page.
     def gen_url: (String url, String text) -> String
 
-    # RDoc's HTML for +url+. Leads the source of an image from the page when
-    # it starts with a slash.
+    # RDoc's HTML for +url+, with the source of an image led from the page.
     def handle_RDOCLINK: (String url) -> String?
 
     private
 
-    # +url+ as an image's source, with its path led from the page, or nil when
-    # +url+ isn't an image's source.
     def rooted_image: (String url) -> String?
 
-    # +url+, an image's source, with +source+, the path in it, led from the
-    # page.
     def rooted_source: (String url, String source) -> String
 
-    # +url+, led from the page being rendered, as PageUrl leads it.
     def root: (String url) -> String
   end
 end

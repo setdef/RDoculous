@@ -1,42 +1,40 @@
 module RDoculous
-  # A version's files, as trunk and a release read them.
+  # The files of one version of a project.
   interface _Revision
-    # The path of each of the version's files, relative to the root of the
-    # project.
+    # The path of each file, from the project's root.
     def listed: () -> Array[String]
 
-    # The contents of each of +paths+ that is one of the version's files, by
+    # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
 
-    # Where the version's files are, in words for a message, such as the
-    # commit that HEAD points to.
+    # Where the files are, as a phrase for a message.
     def place: () -> String
   end
 
-  # The plain files that a revision of the repository holds, read from git,
-  # never from the checkout. A revision lists its tree from git once, and
-  # answers every later call from that listing.
+  # The plain files of a commit, without symbolic links or submodules. It
+  # satisfies _Revision, and keeps to the commit that its name led to on first
+  # use.
   class Revision
     @git: Git
     @name: String
     @tree: Tree?
 
-    # The revision that +name+ names, such as HEAD or refs/tags/v1.2.3.
+    # The files of the commit that +name+, a name git knows, points to.
     def initialize: (git: Git, name: String) -> void
 
-    # The commit that the revision's name points to, in words for a message.
+    # The commit, as a phrase for a message.
     def place: () -> String
 
-    # The path of each plain file of the revision.
+    # The path of each file.
     def listed: () -> Array[String]
 
-    # The contents of each of +paths+ that is a plain file of the revision.
+    # The contents, as bytes, of each of +paths+ that is one of the files, by
+    # its path.
     def read: (Array[String] paths) -> Hash[String, String]
 
     private
 
-    # The plain files of the revision, as git ls-tree -r -z lists them.
     def tree: () -> Tree
   end
 end

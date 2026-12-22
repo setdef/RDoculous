@@ -1,24 +1,22 @@
 module RDoculous
-  # The ids that a class's page has for one of its sections: the section's
-  # heading, and the constants, attributes, and methods in it.
+  # The ids that a class page has for one of its sections and the section's
+  # members.
   class SectionAnchors < Data
     # The section.
     attr_reader section: RDoc::Section
 
-    # The constants in the section that the page shows.
+    # The section's constants that the page shows.
     attr_reader constants: Array[RDoc::Constant]
 
-    # The attributes in the section that the page shows.
+    # The section's attributes that the page shows.
     attr_reader attributes: Array[RDoc::Attr]
 
-    # The methods in the section, by their type, class or instance, and then
-    # by their visibility.
+    # The section's methods, by type, class or instance, then by visibility.
     attr_reader methods: Hash[String, Hash[Symbol, Array[RDoc::AnyMethod]]]
 
-    # The ids of +section+ and what is in it.
+    # The ids of +section+ and its members.
     def self.new: (section: RDoc::Section, constants: Array[RDoc::Constant], attributes: Array[RDoc::Attr], methods: Hash[String, Hash[Symbol, Array[RDoc::AnyMethod]]]) -> instance
 
-    # The ids of +section+ and what is in it.
     def initialize: (section: RDoc::Section, constants: Array[RDoc::Constant], attributes: Array[RDoc::Attr], methods: Hash[String, Hash[Symbol, Array[RDoc::AnyMethod]]]) -> void
 
     # Each id, in the order of the page.
@@ -26,10 +24,8 @@ module RDoculous
 
     private
 
-    # The id of the section's title, or nil when it has no title.
     def title: () -> String?
 
-    # The ids of the constants and attributes, and of the methods.
     def lists: () -> Array[MemberAnchors | MethodAnchors]
   end
 end

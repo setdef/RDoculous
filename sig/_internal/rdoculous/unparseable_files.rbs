@@ -1,36 +1,29 @@
 module RDoculous
-  # What RDoc's choice of a parser must have for UnparseableFiles to wrap it.
+  # The method that chooses RDoc's parser of a file.
   interface _ChoosingParsersOfFiles
-    # The parser of +content+, the file that +top_level+ stands for, or nil
-    # when RDoc has none.
+    # The parser of a file, or nil when RDoc has none.
     def for: (*untyped) -> RDoc::Parser?
   end
 
-  # RDoc stops at a file whose parser raises, and so would stop the build of
-  # a version at a signature that its RBS parser can't read. This leaves such
-  # a file out of the version's docs and builds the rest.
+  # Makes a run leave out a file that RDoc can't parse, and go on.
   module UnparseableFiles : _ChoosingParsersOfFiles
-    # The parser of +content+, the file that +top_level+ stands for, as RDoc
-    # chooses it, but one that leaves the file out when it fails to parse the
-    # file, or nil when RDoc has none.
+    # RDoc's parser of a file, with Scanning, or nil when RDoc has none.
     def for: (*untyped) -> RDoc::Parser?
 
-    # What a parser of RDoc's must have for Scanning to wrap it.
+    # The method of RDoc's parsers that parses a file.
     interface _Scanning
-      # Parses the parser's file into the store.
+      # Parses the file into the store.
       def scan: () -> untyped
     end
 
-    # A parser's scan of its file, which leaves the file out when the scan
-    # raises an error other than RDoculous' own.
+    # A parser that leaves out a file it can't parse.
     module Scanning : _Scanning
       @top_level: RDoc::TopLevel
       @store: RDoc::Store
 
-      # Scans the file as the parser does. When RDoc can't parse the file,
-      # removes it from the store and notes why in LeftOutFiles. An Error,
-      # such as a file included from outside the version, goes up as it was
-      # raised.
+      # Parses the file into the store. When the parser fails, takes the file
+      # out of the store and notes why (LeftOutFiles). Raises only RDoculous'
+      # Error, for a file that must stop the build.
       def scan: () -> untyped
     end
   end

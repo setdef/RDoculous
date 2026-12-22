@@ -1,6 +1,5 @@
 module RDoculous
-  # What a section of the docs' sidebar must have for Sections to give it
-  # pages: equality by value too, so a section given twice shows once.
+  # A section of the docs' sidebar. Equal sections count as one.
   interface _Section
     include ::Hash::_Key
 
@@ -10,90 +9,68 @@ module RDoculous
     # The groups inside the section.
     def groups: () -> Holders
 
-    # Whether the section's pattern covers the file at +path+, from the
-    # repository's root: false for a section without a pattern.
+    # Whether the section's pattern covers the file at +path+, a path in the
+    # version. False without a pattern.
     def covers?: (String path) -> bool
 
-    # The types of the files the section holds that get a page showing
-    # their source.
+    # The types of the files that get a page showing their source.
     def file_types: () -> FileTypes
 
-    # Whether RDoculous builds a page of the file at +path+, from the
-    # repository's root, which the section holds.
+    # Whether the docs have a page of the file at +path+, a path in the
+    # version. Ask only the section that holds the file.
     def selects?: (String path) -> bool
 
-    # Whether the section lists every page that no section with a pattern
-    # lists.
+    # Whether the section holds the files that no pattern covers.
     def catch_all?: () -> bool
 
-    # The section's anchor text in the sidebar.
+    # The section's anchor text, as plain text.
     def anchor_text: () -> String
 
-    # The folder that the section shows +pages+ in, called by its anchor
-    # text.
+    # The folder that shows +pages+, those that the section holds.
     def folder: (Array[Page] pages) -> Folder
   end
 
-  # A section of the docs' sidebar that a project's settings give with a
-  # path, such as section "For Contributors" path="docs/contributors/**":
-  # its title, if any, and the pattern of the pages it lists.
+  # A section of the docs' sidebar with a path. It satisfies _Section.
   class Section < Data
-    # The title the settings give, if any.
+    # The title the settings give, or nil.
     attr_reader title: String?
 
-    # The pattern of the pages the section lists.
+    # The pattern of the files whose pages the section holds.
     attr_reader pattern: PathPattern
 
-    # How the section names its folders and pages, with the calls that
-    # apply to them and to the section's anchor text.
+    # How the section names its folders and pages.
     attr_reader naming: Naming::_Naming
 
-    # The groups inside the section, which list some of its pages in folders
-    # of their own.
+    # The groups inside the section.
     attr_reader groups: Holders
 
-    # The types of the files the section holds that get a page showing their
-    # source.
+    # The types of the files that get a page showing their source.
     attr_reader file_types: FileTypes
 
-    # The section titled +title+ that lists the pages +pattern+ covers, which
-    # names them by +naming+, by default Naming::PAGES, with +groups+, and
-    # which gives a page showing its source to each file it holds of
-    # +file_types+, by default none of any.
+    # The section titled +title+ of the pages that +pattern+ covers, named by
+    # Naming::PAGES, without groups or file types, unless they're given.
     def self.new: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> instance
 
-    # The section titled +title+ that lists the pages +pattern+ covers, which
-    # names them by +naming+, by default Naming::PAGES, with +groups+, and
-    # which gives a page showing its source to each file it holds of
-    # +file_types+, by default none of any.
     def initialize: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> void
 
-    # Whether the section's pattern covers the file at +path+, from the
-    # repository's root.
+    # Whether the section's pattern covers the file at +path+, a path in the
+    # version.
     def covers?: (String path) -> bool
 
-    # Whether RDoculous builds a page of the file at +path+, from the
-    # repository's root, which the section holds: true for a Markdown or
-    # RDoc file, wherever it is, and for a file whose type is one of the
+    # Whether the docs have a page of the file at +path+, a path in the version
+    # that the section holds: true for a Markdown or RDoc file, or one of the
     # section's file types.
     def selects?: (String path) -> bool
 
-    # False: the section lists only the pages its pattern covers.
+    # False.
     def catch_all?: () -> bool
 
-    # The section's anchor text in the sidebar: its title, as written, else
-    # the anchor text its naming's calls give the folder its pattern names
-    # before the first wildcard, by default the last name there humanized,
-    # with the first letter of each word capitalized, such as Contributors
-    # for docs/contributors/**.
+    # The title, or else the text that the naming's calls give the folder at
+    # PathPattern#base.
     def anchor_text: () -> String
 
-    # The folder that the section shows +pages+ in, called by the section's
-    # anchor text, with the section's naming: the folder that the
-    # whole folder names in the pattern before its first wildcard lead to,
-    # such as docs for docs/{how-to,reference}/**, which holds every page the
-    # pattern covers. The section's groups gather the pages they list into
-    # folders of their own, ahead of its other pages.
+    # The folder at PathPattern#folders, which holds +pages+, with a folder of
+    # each group that holds any.
     def folder: (Array[Page] pages) -> Folder
   end
 end

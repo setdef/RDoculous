@@ -1,27 +1,23 @@
 module RDoculous
-  # A run of the RDoc that RDoculous carries, with the theme its look names,
-  # over one part of a version.
+  # Runs RDoc on parts of a version.
   class Run < Data
-    # How each page of the run looks.
+    # How the pages look.
     attr_reader look: Theme::Look
 
-    # The runs whose pages look as +look+ says.
+    # Runs whose pages have +look+.
     def self.new: (Theme::Look look) -> instance
                 | (look: Theme::Look) -> instance
 
-    # The runs whose pages look as +look+ says.
     def initialize: (look: Theme::Look) -> void
 
-    # Runs RDoc on the files of +part+, which it first writes into a
-    # temporary folder, and writes the pages into +root+, the version's
-    # folder in the site. Returns what RDoc knew of the
-    # files once it had written them.
+    # Writes the pages of +part+ into +root+, the version's folder in the site,
+    # and returns the run's store. Raises Error, with the part's label, for a
+    # fault that RDoculous finds in a page, and RDoc::Error for any other. Not
+    # for use in threads: RDoc changes the current folder.
     def render: (_Part part, Pathname root) -> RDoc::Store
 
     private
 
-    # Runs RDoc on +stage+, the files of +part+, and writes the pages into the
-    # folder +into+.
     def document: (_Part part, Stage stage, Pathname into) -> RDoc::Store
   end
 end

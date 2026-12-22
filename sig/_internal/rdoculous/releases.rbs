@@ -1,21 +1,21 @@
 module RDoculous
-  # A version that can be a prerelease, such as a release or its tag.
+  # A version that can be a prerelease.
   interface _Prerelease
     # Whether the version is a prerelease.
     def prerelease?: () -> bool
   end
 
-  # The releases that a site has docs for, and the latest of them.
+  # The releases that a site has docs for.
   interface _Releases[R]
-    # Each release the site has docs for, highest first.
+    # Each release, highest first.
     def to_a: () -> Array[R]
 
-    # The latest release, one of #to_a, or nil when there is none.
+    # The latest release, one of #to_a, or nil when none of them is one.
     def latest: () -> R?
   end
 
-  # The releases of a project that its site has docs for, chosen from the
-  # tags of all of them, and the folder of the site for each one's docs.
+  # The releases that a selection chooses from a project's tags, each placed in
+  # a folder of the site.
   class Releases[R < _Prerelease]
     @tags: Array[Release::Tag]
     @latest_folder: SiteFolder
@@ -23,41 +23,27 @@ module RDoculous
     @release: ^(Release::Tag, SiteFolder) -> R
     @to_a: Array[R]?
 
-    # The releases among those that +tags+ name that the site has docs for,
-    # as +selection+ chooses them, where the latest folder of the site is
-    # +latest_folder+, each made by the block from its tag and the folder of
-    # its docs.
+    # The releases that +selection+ chooses among +tags+, given in any order.
+    # The block makes a release of its tag and the folder of its docs.
+    # +latest_folder+ is that of a latest release whose series has none for it.
     def initialize: (Array[Release::Tag] tags, latest_folder: SiteFolder, selection: _Selection) { (Release::Tag tag, SiteFolder folder) -> R } -> void
 
-    # Each release the site has docs for, highest first, made once: of the
-    # releases that the selection's oldest version admits, the release of
-    # the highest version of each series, prerelease or not, in
-    # the series' folder, and the release of the highest version that isn't
-    # a prerelease, the latest release, in the latest folder when a
-    # prerelease is the highest release of its series. With series of minor
-    # versions, v1.5.0, and v1.5.1.rc1, v1.5.1.rc1's docs are in v1.5, and
-    # v1.5.0's in the latest folder.
+    # Each release, highest first, made once. Besides the highest of each
+    # series, which may be a prerelease, it has the latest release.
     def to_a: () -> Array[R]
 
-    # The latest release, one of #to_a, or nil when every release the site
-    # has docs for is a prerelease.
+    # The highest release that isn't a prerelease, one of #to_a, or nil when
+    # every one is.
     def latest: () -> R?
 
     private
 
-    # The tag of each release the site has docs for, highest first, with the
-    # folder of its docs.
     def placed: () -> Hash[Release::Tag, SiteFolder]
 
-    # The folder of +tag+'s docs, or nil when the site has none of them.
     def folder: (Release::Tag tag) -> SiteFolder?
 
-    # The tag of the highest admitted release of each series, highest first,
-    # with the folder of the series.
     def series_folders: () -> Hash[Release::Tag, SiteFolder]
 
-    # The first of +versions+, which are highest first, that isn't a
-    # prerelease, or nil when every one is.
     def latest_of: [T < _Prerelease] (Array[T] versions) -> T?
   end
 end

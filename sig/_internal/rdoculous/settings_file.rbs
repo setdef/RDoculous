@@ -1,63 +1,49 @@
 module RDoculous
-  # A file that gives a project's settings.
+  # A source of a project's settings.
   interface _SettingsFile
-    # The settings the file gives. Raises Error when the file is wrong.
+    # The settings. Raises Error when they're wrong.
     def settings: () -> Settings
   end
 
-  # A file of a project's settings, by default .config/rdoculous/config.kdl
-  # in its repository, as the checkout holds it.
+  # A file of a project's settings. It satisfies _SettingsFile.
   class SettingsFile
     @file: String
     @head: _Revision
     @name: String
     @schema: Schema
 
-    # The path of the settings file in a project's repository.
+    # The path of a project's settings file, from the project's root.
     PATH: String
 
-    # The settings file in the repository of +checkout+, checked against the
-    # files of the project's trunk for the files its settings give.
+    # The settings file in the folder of +checkout+, as the folder has it,
+    # committed or not.
     def self.in: (_Checkout checkout) -> SettingsFile
 
-    # The settings file at +file+, a full path, checked against +schema+,
-    # and against +head+, the files of the project's trunk, for the files its
-    # settings give. Each fault it reports gives +name+ as the file's path.
+    # The settings file at +file+, a full path. +head+ is trunk's files, where
+    # the files that settings give must be, and +name+ is the path that faults
+    # show.
     def initialize: (String file, head: _Revision, ?name: String, ?schema: Schema) -> void
 
-    # The settings the file gives, or Settings::DEFAULT when the project has
-    # no settings file. Raises Error, with the path and the line of each
-    # fault, when the file isn't KDL in UTF-8 or doesn't match the schema.
+    # The settings, or Settings::DEFAULT when there is no file. Raises Error,
+    # with the line of each fault, when the file isn't KDL in UTF-8, or a
+    # setting is wrong.
     def settings: () -> Settings
 
-    # Whether a file is at the settings file's path.
+    # Whether the file exists.
     def present?: () -> bool
 
     private
 
-    # The settings that +text+, the file's text, gives. Raises Error when the
-    # text doesn't match the schema.
     def read: (String text) -> Settings
 
-    # The faults of +document+: those of the schema, or, when there are none,
-    # those of the project's style sheet and oldest version, which the schema
-    # can't check.
     def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-    # The faults of +document+, a file whose shape matches the schema, that
-    # KDL Schema can't describe: a file that a setting gives and HEAD lacks,
-    # a call's regular expression, an oldest version, and a root setting that
-    # the versions setting leaves nothing to mean.
     def beyond_schema: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-    # The KDL document +text+ is.
     def parse: (String text) -> Ferro::Kdl::KdlDocument
 
-    # The faults that +error+ describes.
     def diagnosed: (Ferro::Kdl::KdlError error) -> Array[Fault]
 
-    # Raises Error with +summary+, when there is one, then a line for each of
-    # +faults+ in +text+.
     def stop: (Array[Fault] faults, String text, *String summary) -> bot
   end
 end

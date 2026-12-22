@@ -1,70 +1,63 @@
 module RDoculous
-  # What a part must have for Part to stage its files, title its pages, and
-  # place its run.
+  # What Part needs of a class that includes it.
   interface _Staged
     include _Placing
 
     # The version the part is of.
     def version: () -> _Version
 
-    # The contents of each file the run reads, by its path from the run's
-    # root.
+    # The contents of each file the run reads, by its path in the version.
     def files: () -> Hash[String, String]
 
-    # Which of the files is the main page.
+    # The choice of a main page.
     def main_page: () -> MainPage
 
-    # The sections the sidebar lists the run's pages in.
+    # The sections that the sidebar lists the run's pages in.
     def sections: () -> Sections
   end
 
-  # What one run of RDoc renders of a version, at the root of the version's
-  # docs: its title, its files, its main page, and the sections its
-  # sidebar lists the pages in.
+  # What one run of RDoc renders of a version.
   interface _Part
-    # The version's label, such as v1.2.3.
+    # The version's label.
     def label: () -> String
 
-    # The title of each page, after the page's name, for the project named
-    # +name+.
+    # The title of the pages, for the project +name+.
     def title: (String name) -> String
 
-    # The contents of each file the run reads, by its path from the run's
-    # root.
+    # The contents of each file the run reads, by its path in the version.
     def files: () -> Hash[String, String]
 
-    # Which of the files is the main page.
+    # The choice of a main page.
     def main_page: () -> MainPage
 
-    # +options+, the run's, placed at the part.
+    # Places the run of +options+ at the part (Placement#place), and returns
+    # +options+.
     def place: (RDoc::Options options) -> RDoc::Options
 
-    # The copy of the files in +folder+, a temporary folder, for RDoc to
-    # read.
+    # The files, to be written into +folder+ for RDoc to read.
     def stage: (String folder) -> Stage
 
-    # The sections the sidebar lists the run's pages in.
+    # The sections that the sidebar lists the run's pages in.
     def sections: () -> Sections
   end
 
-  # What every part of a version does alike.
+  # What a _Part does the same way for every version.
   module Part : _Staged
-    # The version's label, such as v1.2.3.
+    # The version's label.
     def label: () -> String
 
-    # The copy of the part's files in +folder+, a temporary folder, for RDoc
-    # to read.
+    # The files, to be written into +folder+ for RDoc to read.
     def stage: (String folder) -> Stage
 
-    # The title of each page, after the page's name, for the project named
-    # +name+: the name and the version's label, such as Shop v1.2.3.
+    # The project's +name+, then the version's label.
     def title: (String name) -> String
 
-    # +options+, the run's, placed at the part.
+    # Places the run of +options+ at the part (Placement#place), and returns
+    # +options+.
     def place: (RDoc::Options options) -> RDoc::Options
 
-    # Whether the file at +path+ in the version gets a page that shows its
-    # source, as the part's sections say by the type of the file.
+    # Whether the file at +path+, a path in the version, gets a page showing
+    # its source.
     def listing?: (String path) -> bool
   end
 end

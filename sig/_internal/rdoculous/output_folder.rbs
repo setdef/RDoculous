@@ -1,11 +1,6 @@
 module RDoculous
-  # The folder a site is built into, which a build takes or refuses as a run
-  # of RDoc takes or refuses its output folder: a build makes the folder when
-  # it's missing, writes into it when it holds created.rid, and refuses it
-  # otherwise. A build writes the new site's files into the folder, replacing
-  # the files of the same name and leaving the rest, as RDoc does. When Ctrl-C
-  # or SIGTERM stops a build, the folder holds the old site's files or every
-  # one of the new site's.
+  # The folder that a site is built into. A build fills it with the site's
+  # files, replacing those of the same name and leaving the rest.
   class OutputFolder
     @path: String
     @rdoc: RDocFolder
@@ -16,38 +11,25 @@ module RDoculous
     # The folder's full path.
     def to_s: () -> String
 
-    # Makes this folder when it's missing, yields a new, empty folder beside
-    # it, then puts the files the block wrote there into this folder, and
-    # writes created.rid into it, as RDoc does at the end of a run. Raises
-    # Error, and leaves this folder as it was, when RDoc would refuse it as
-    # its output folder. When the block raises, raises the same exception and
-    # leaves this folder as it was, or, when it was missing, with only an
-    # empty created.rid, as a run of RDoc that fails leaves it. Raises Error
-    # when a file of the new site can't take its place, such as a file where
-    # this folder holds a folder of the same name.
+    # Yields an empty folder, then moves what the block put there into this
+    # one, which it makes when it's missing. Raises Error when RDoc would
+    # refuse this folder as its output folder, and leaves it as it was. When
+    # the block raises, or a signal arrives before the move, a folder that
+    # existed is as it was, and one that didn't holds only created.rid. A
+    # signal during the move waits for its end. Raises Error when a file can't
+    # take its place, which can leave part of the site moved.
     def write: () { (String folder) -> void } -> void
 
     private
 
-    # Yields +stage+, a new folder beside this one, then moves what it holds
-    # into this folder and writes created.rid with the time +started+. A
-    # signal, Ctrl-C included, that arrives while the files move waits until
-    # they have.
     def fill: (String stage, Time started) { (String folder) -> void } -> void
 
-    # Moves what +stage+ holds into this folder, as #merge does. Raises Error
-    # when a file or folder can't take its place.
     def move: (String stage) -> void
 
-    # Moves each file and folder in +from+ into +into+, as #place does.
     def merge: (String from, String into) -> void
 
-    # Moves the file or folder +source+ to +target+: a file in place of the
-    # one of the same name, a folder whole when +target+ is missing, and a
-    # folder's files into +target+ when +target+ is a folder.
     def place: (String source, String target) -> void
 
-    # Whether each of +paths+ is a folder, and not a link to one.
     def folders?: (*String paths) -> bool
   end
 end

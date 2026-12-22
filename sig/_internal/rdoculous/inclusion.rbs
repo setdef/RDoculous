@@ -1,36 +1,33 @@
 module RDoculous
-  # What turns into the block that gives RDoc the text of the file given in
-  # an :include: directive: an Inclusion, or a lambda that does the same.
+  # Gives the text of a file to include.
   interface _Including
-    # The block, given the name in the directive and the indent of its line.
+    # A proc that takes the file's name and the directive's indent, and returns
+    # the text.
     def to_proc: () -> ^(String name, String indent) -> String
   end
 
-  # The reader of the file given in an :include: directive in a comment of a
-  # file, which looks for it as RDoc does: beside the file, then in the
-  # folders of RDoc's options, the root of the version's files last. It
-  # raises Error for a file outside the version's files.
+  # Reads the files that the :include: directives of one file give, looking
+  # where RDoc looks.
   class Inclusion < Data
-    # RDoc's reader of the directives in the file.
+    # RDoc's reader of the file's directives.
     attr_reader preprocess: RDoc::Markup::PreProcess
 
-    # The encoding that an included file's text is read as.
+    # The encoding of the text it returns.
     attr_reader encoding: Encoding
 
-    # The inclusion that reads files as +preprocess+ does, as +encoding+.
+    # An inclusion that finds files as +preprocess+ does.
     def self.new: (preprocess: RDoc::Markup::PreProcess, encoding: Encoding) -> instance
 
-    # The inclusion that reads files as +preprocess+ does, as +encoding+.
     def initialize: (preprocess: RDoc::Markup::PreProcess, encoding: Encoding) -> void
 
-    # The inclusion for the directives in +file+, as +options+ say, whose
-    # text is read as +encoding+.
+    # The inclusion for the directives in +file+, with the include folders of
+    # +options+.
     def self.of: (RDoc::TopLevel file, RDoc::Options options, Encoding encoding) -> instance
 
-    # A block that is given the name in a directive and the indent of its
-    # line, and returns the text of the file, the whole of it with the indent
-    # before each line, or an empty string after a warning when RDoc finds no
-    # such file.
+    # A proc that takes a file's name and the directive's indent, and returns
+    # the file's text with the indent before each line, or an empty string,
+    # after a warning, when there is no such file. The proc raises Error for a
+    # file outside the version.
     def to_proc: () -> ^(String name, String indent) -> String
   end
 end

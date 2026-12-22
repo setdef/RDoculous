@@ -1,43 +1,37 @@
 module RDoculous
-  # A call setting whose first argument is a regular expression, written
-  # after (regex), such as call (regex)#"^verif(y|ies)_"# "": it rewrites
-  # the anchor text RDoculous derives.
+  # A call that rewrites the anchor text derived for each folder and page it
+  # applies to. It satisfies _Call.
   class RegexCall < Data
-    # The call that +strings+, a call node's regular expression and
-    # replacement, give, from +place+ in the settings file. It raises
-    # RegexpError when the first string isn't a regular expression.
+    # The call of +strings+, its regular expression and replacement, at the
+    # byte offset +place+ in the settings file. Raises RegexpError when the
+    # first doesn't compile.
     def self.from: (Array[String] strings, place: Integer) -> RegexCall
 
-    # The fault of +setting+, a call node, when its first string isn't a
-    # regular expression, else nil.
+    # The fault of +setting+, a call node whose regular expression doesn't
+    # compile, or nil.
     def self.fault: (Setting setting) -> Fault?
 
     # Whether +source+ is a regular expression.
     def self.compiles?: (String source) -> boolish
 
-    # What the call replaces.
+    # What the call replaces, at every match.
     attr_reader pattern: Regexp
 
-    # What the call replaces each match with, in which \1 stands for the
-    # first capture.
+    # The replacement, as String#gsub takes one.
     attr_reader replacement: String
 
-    # The call's place in the settings file, as a byte offset, which orders
-    # the calls in scope.
+    # The call's byte offset in the settings file.
     attr_reader place: Integer
 
     # The call that replaces +pattern+ with +replacement+.
     def self.new: (pattern: Regexp, replacement: String, place: Integer) -> instance
 
-    # The call that replaces +pattern+ with +replacement+.
     def initialize: (pattern: Regexp, replacement: String, place: Integer) -> void
 
-    # The call itself, whatever +_folders+ are, since it matches anchor
-    # text, not a path.
+    # The call itself.
     def under: (Array[String] _folders) -> RegexCall
 
-    # +anchor+ with its derived text rewritten, unless a path call already
-    # gave it its text.
+    # +anchor+ with its derived text rewritten.
     def apply: (AnchorText anchor) -> AnchorText
   end
 end

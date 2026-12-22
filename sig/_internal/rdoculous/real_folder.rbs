@@ -1,33 +1,29 @@
 module RDoculous
-  # A folder by its real path, with each symbolic link in the path followed.
+  # A folder by its real path, to compare other real paths with.
   class RealFolder < Data
-    # The folder at +folder+, a path that may lead through symbolic links,
-    # with each folder of its path named by its long name, as Dir.glob names
-    # it on Windows, where a folder can also have a short 8.3 name.
+    # The folder at +folder+, with links followed and Windows' short names made
+    # long. It must exist.
     def self.of: (String folder) -> RealFolder
 
     # The folder's real path.
     attr_reader path: String
 
-    # The folder whose real path is +path+.
+    # The folder at +path+, which must be real already. Use RealFolder.of for
+    # any other path.
     def self.new: (path: String) -> instance
                 | (String path) -> instance
 
-    # The folder whose real path is +path+.
     def initialize: (path: String) -> void
                   | (String path) -> void
 
-    # Whether +file+, a real path, is inside the folder.
+    # Whether +file+, a real path, is inside the folder, at any depth.
     def holds?: (String file) -> bool
 
-    # The path of +file+, a real path inside the folder, relative to the
-    # folder.
+    # The path in the folder of +file+, a real path inside it.
     def relative: (String file) -> String
 
     private
 
-    # The folder's real path, ending with a slash, which the real path of
-    # each file inside it starts with.
     def prefix: () -> String
   end
 end

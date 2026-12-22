@@ -1,26 +1,22 @@
 module RDoculous
-  # The ids that the page of a class or a module has for what the class holds:
-  # its heading, and each of its sections' ids, in the places and with the
-  # ids that RDoc's Aliki theme writes them. A link to the page can lead to
-  # any of them.
+  # The ids that the page of a class or module has, in every theme.
   class ClassAnchors < Data
-    # The class or the module.
+    # The class or module.
     attr_reader klass: RDoc::ClassModule
 
     # The ids of +klass+'s page.
     def self.new: (RDoc::ClassModule klass) -> instance
                 | (klass: RDoc::ClassModule) -> instance
 
-    # The ids of +klass+'s page.
     def initialize: (RDoc::ClassModule klass) -> void
                   | (klass: RDoc::ClassModule) -> void
 
-    # Each id, in the order of the page.
+    # Each id that a link can lead to, in the order of the page, but the ids in
+    # the text of its comments and those that only one theme gives.
     def to_a: () -> Array[String]
 
     private
 
-    # The ids of each section of the class.
     def sections: () -> Array[SectionAnchors]
   end
 end

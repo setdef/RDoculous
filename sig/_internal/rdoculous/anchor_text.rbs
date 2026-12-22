@@ -1,69 +1,59 @@
 module RDoculous
-  # The anchor text of a folder or page in the sidebar while the calls in
-  # scope apply to it: the path they match, the text RDoculous derives and
-  # they rewrite, and the text a path call gives, if any.
+  # The anchor text of a folder or a page in the sidebar, as calls change it.
+  # Each change returns another AnchorText.
   class AnchorText < Data
-    # The anchor text of the folder or page at +path+, from the repository's
-    # root, whose derived text is +derived+, before any call applies.
+    # The anchor text of the folder or page at +path+, a path in the version,
+    # before any call applies. +derived+ is plain text.
     def self.at: (String path, String derived) -> AnchorText
 
-    # The anchor text of the folder at +path+, the folder names that lead to
-    # it from the repository's root, derived from its name. A +path+ without
-    # names raises IndexError.
+    # The anchor text of the folder at +path+, the names of the folders that
+    # lead to it, derived from its own name. Raises IndexError when +path+ is
+    # empty.
     def self.folder: (Array[String] path) -> AnchorText
 
-    # The anchor text of the source file at +file+, its path from the
-    # repository's root, derived from its name without its extension, such
-    # as cart_test for test/cart_test.rb.
+    # The anchor text of the source file at +file+, a path in the version,
+    # derived from its name without the extension.
     def self.source: (String file) -> AnchorText
 
-    # The path of the folder or page from the repository's root, such as
-    # docs/reference.
+    # The path in the version of the folder or page.
     attr_reader path: String
 
-    # The derived text as the calls so far rewrote it: a folder's name, not
-    # yet humanized, or the text of a page's first heading.
+    # The derived text, as calls have rewritten it so far.
     attr_reader derived: String
 
     # The derived text before any call rewrote it.
     attr_reader from: String
 
-    # The anchor text a path call gives, as written, if one matched.
+    # The text a path call gave, or nil when none has.
     attr_reader written: String?
 
-    # The anchor text with these parts.
+    # The anchor text with these parts. Start from AnchorText.at, .folder, or
+    # .source instead.
     def self.new: (path: String, derived: String, from: String, written: String?) -> instance
 
-    # The anchor text with these parts.
     def initialize: (path: String, derived: String, from: String, written: String?) -> void
 
-    # The anchor text with +text+ as written, unless a path call already
-    # gave it one.
+    # The anchor text with +text+ as written. The first text given stays.
     def call: (String text) -> AnchorText
 
     # The anchor text with each match of +pattern+ in its derived text
-    # replaced by +replacement+, in which \1 stands for the first capture.
-    # Text a path call gave stays as written.
+    # replaced, as String#gsub replaces it. A text that a path call gave
+    # doesn't change.
     def rewrite: (Regexp pattern, String replacement) -> AnchorText
 
-    # A folder's anchor text: the text a path call gave, as written, else
-    # the derived text humanized, with the first letter of each word
-    # capitalized.
+    # The text a path call gave, or else the derived text as
+    # Inflection.anchor_text humanizes it. Plain text.
     def humanized: () -> String
 
-    # The anchor text of a folder or page in a section with mode="files":
-    # the text a path call gave, else the derived text as the regular
-    # expressions rewrote it, not humanized.
+    # The text a path call gave, or else the derived text as it is. Plain text.
     def verbatim: () -> String
 
-    # A page's anchor text, as HTML: +unchanged+, the title as RDoc wrote
-    # it, when no call changed the text; else the text the calls gave,
-    # escaped, without the title's formatting.
+    # The text as HTML: +unchanged+, HTML itself, when no call changed the
+    # text, or else the changed text, escaped.
     def html: (String unchanged) -> String
 
     private
 
-    # Whether a call gave the text or changed the derived text.
     def rewritten?: () -> boolish
   end
 end

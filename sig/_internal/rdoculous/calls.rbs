@@ -1,42 +1,36 @@
 module RDoculous
-  # The calls that apply to the folders and pages of one section of the
-  # docs' sidebar, in the order of the settings file.
+  # The calls that apply to the folders and pages of one section of the docs'
+  # sidebar.
   class Calls < Data
-    # No calls, so each folder's anchor text is its name humanized and each
-    # page's is its title.
+    # No calls.
     NONE: Calls
 
     # The calls that +settings+, call nodes, give.
     def self.of: (Array[Setting] settings) -> Calls
 
-    # The calls, ordered by their places in the settings file.
+    # The calls, in the order they apply.
     attr_reader all: Array[_Call]
 
-    # The calls +all+.
+    # The calls +all+, which must be in the order of their places.
     def self.new: (all: Array[_Call]) -> instance
 
-    # The calls +all+.
     def initialize: (all: Array[_Call]) -> void
 
-    # These calls and +calls+, those inside a section, in the order of the
-    # settings file.
+    # These calls and +calls+, in the order of their places in the settings
+    # file.
     def inside: (Array[_Call] calls) -> Calls
 
-    # The anchor text of the folder at +path+, the folder names that lead to
-    # it from the repository's root: the text of the first path call that
-    # matches it, else its name, as the regular expressions before that
-    # rewrite it, humanized, with the first letter of each word capitalized.
-    # A +path+ without names raises IndexError.
+    # The anchor text, as plain text, of the folder at +path+, the names of the
+    # folders that lead to it: a path call's text, or else the folder's name,
+    # rewritten and humanized. Raises IndexError when +path+ is empty.
     def folder: (Array[String] path) -> String
 
-    # The anchor text of the page of the source file at +file+, its path
-    # from the repository's root: the text of the first path call that
-    # matches it, else its name without its extension, as the regular
-    # expressions before that rewrite it, humanized as a folder's name is,
-    # such as Cart Test for test/cart_test.rb.
+    # The anchor text, as plain text, of the source file at +file+, a path in
+    # the version: a path call's text, or else the file's name without its
+    # extension, rewritten and humanized.
     def source: (String file) -> String
 
-    # +anchor+ as the calls leave it, each applied in turn.
+    # +anchor+ as the calls leave it.
     def apply: (AnchorText anchor) -> AnchorText
   end
 end

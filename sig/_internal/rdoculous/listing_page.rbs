@@ -1,45 +1,38 @@
 module RDoculous
-  # The comment that leads a file, as ListingPage shows it before the file's
-  # source.
+  # The comment that a ListingPage shows before a file's source.
   interface _LeadingComment
-    # The comment's text, in the markup that #markup names, or an empty
-    # string.
+    # The comment's text, or an empty string.
     def text: () -> String
 
-    # The name of the markup the text is in, such as "rdoc" or "markdown", as
-    # RDoc's :markup: directive spells it, in lowercase.
+    # The name of the text's markup, in lowercase, as the :markup: directive
+    # takes it.
     def markup: () -> String
   end
 
-  # What a page that shows a file's source, as ListingPage makes it, shows
-  # of the file: its source, the comment before it, and the format RDoc
-  # renders the source in.
+  # What a ListingPage shows of a file.
   interface _ListedSource
     # The file's source.
     def text: () -> String
 
-    # The comment the page shows before the source: empty when the file has
+    # The comment to show before the source. Its text is empty when there is
     # none.
     def leading_comment: () -> _LeadingComment
 
-    # The format of RDoc's verbatim block that shows the source.
+    # The language of the source, as RDoc's verbatim blocks take it.
     def format: () -> Symbol
   end
 
-  # The page that shows a file's source: the file's name as its title, then
-  # its leading comment when it is a Ruby file, then a Source heading and the
-  # whole source, colored when it is Ruby.
+  # The page that shows a file's source, after the file's name and, for Ruby,
+  # its leading comment.
   class ListingPage < Data
     # The heading of the source.
     SOURCE: String
 
-    # The page of +file+, whose source is +text+: a RubySource for a Ruby
-    # file, and a PlainSource for a file of any other type. +including+ reads
-    # the files given in :include: directives in a Ruby file's leading
-    # comment.
+    # The page of +file+, whose source is +text+. +including+ gives the text of
+    # files that a Ruby file includes.
     def self.of: (RDoc::TopLevel file, String text, Inclusion including) -> instance
 
-    # The file, as RDoc parsed it.
+    # The file, as RDoc keeps it.
     attr_reader file: RDoc::TopLevel
 
     # What the page shows of the file.
@@ -48,31 +41,22 @@ module RDoculous
     # The page of +file+, which shows +source+.
     def self.new: (file: RDoc::TopLevel, source: _ListedSource) -> instance
 
-    # The page of +file+, which shows +source+.
     def initialize: (file: RDoc::TopLevel, source: _ListedSource) -> void
 
-    # The comment that RDoc renders as the page: its document is the whole
-    # page, and its text is the leading comment, from which RDoc takes the
-    # page's description.
+    # The comment to give the file: RDoc renders its document as the page, and
+    # takes the page's description from its text.
     def comment: () -> RDoc::Comment
 
     private
 
-    # +leading+, the source's leading comment, in its markup.
     def description: (_LeadingComment leading) -> RDoc::Comment
 
-    # The page, with +comment+, the leading comment, between the title and
-    # the source.
     def document: (RDoc::Comment comment) -> RDoc::Markup::Document
 
-    # The page's title: the file's name, as code, which RDoc doesn't turn
-    # into a link.
     def title: () -> RDoc::Markup::Heading
 
-    # The source's heading, then the source.
     def listing: () -> [RDoc::Markup::Heading, RDoc::Markup::Verbatim]
 
-    # The whole source, in the source's format.
     def code: () -> RDoc::Markup::Verbatim
   end
 end

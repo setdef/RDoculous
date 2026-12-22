@@ -1,50 +1,38 @@
 module RDoculous
-  # Things that each hold the pages their patterns cover, in the order the
-  # settings give them, where a page goes to the first whose pattern covers
-  # its file: the sections of the docs' sidebar, or the groups inside a
-  # section. A holder answers covers? and selects? for a file's path and
-  # gives a folder of the pages it holds.
+  # Sections or groups that divide pages among themselves: the first whose
+  # pattern covers a page's file holds the page.
   class Holders < Data
-    # No holders, so a section lists its pages by folder alone.
+    # No holders.
     NONE: Holders
 
-    # The holders, in the order the settings give them, each a Section
-    # or a CatchAllSection.
+    # The holders, in the order the settings give them, each a Section or a
+    # CatchAllSection.
     attr_reader all: Array[untyped]
 
-    # The holders +all+.
+    # The holders +all+, first come first served.
     def self.new: (all: Array[untyped]) -> instance
 
-    # The holders +all+.
     def initialize: (all: Array[untyped]) -> void
 
-    # +folder+, a section's folder, with the folder of each group among the
-    # holders that holds any of its pages, in the order the settings give the
-    # groups, and only the pages that no group holds. A group given twice
-    # shows once.
+    # +folder+ with the pages that a holder holds moved into a folder for that
+    # holder, among its groups.
     def gather: (Folder folder) -> Folder
 
-    # The folder of each section or group among the holders that holds any
-    # of +pages+, in their order, then the folder of +rest+, a section, for
-    # the pages that none holds, if any; without +rest+, those pages are
-    # left out. Each page goes to the first holder that holds it, and a
-    # holder given twice comes once.
+    # The folder of each holder that holds any of +pages+, in the holders'
+    # order, then that of +rest+, a section, for the pages that none holds.
+    # Without +rest+, those pages are left out. Equal holders have one folder.
     def folders: (Array[Page] pages, ?untyped rest) -> Array[Folder]
 
-    # +pages+ by the holder that holds each, in the order of the holders,
-    # then under +rest+ those that none holds, or, when +rest+ is nil,
-    # without them. Each page goes to the first holder whose pattern covers
-    # its file, a holder that holds none is left out, and a holder given
-    # twice comes once.
+    # +pages+ by the holder that holds each, in the holders' order, with those
+    # that none holds under +rest+, or left out when +rest+ is nil. A holder
+    # without pages is left out.
     def held: (Array[Page] pages, untyped rest) -> Hash[untyped, Array[Page]]
 
-    # Whether the first holder whose pattern covers the file at +path+, from
-    # the repository's root, selects it: false when none covers it. A group
-    # selects each Markdown or RDoc file it covers.
+    # Whether the docs have a page of the file at +path+, a path in the
+    # version, by the rule of the holder that holds it. False when none does.
     def selects?: (String path) -> bool
 
-    # The first holder whose pattern covers the file at +path+, from the
-    # repository's root, if any.
+    # The holder of the file at +path+, a path in the version, or nil.
     def holder: (String path) -> untyped
   end
 end

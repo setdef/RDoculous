@@ -1,25 +1,21 @@
 module RDoculous
-  # The source of a file that isn't Ruby, such as a JavaScript or shell file,
-  # whose comments RDoculous can't tell from its code, so its page shows the
-  # source alone, uncolored.
+  # The source of a file that isn't Ruby. It satisfies _ListedSource.
   class PlainSource < Data
     # The file's source.
     attr_reader text: String
 
-    # The file's path in the version, such as demos/app_todo/app.js.
+    # The file's path in the version.
     attr_reader path: String
 
-    # The source +text+ of the file at +path+ in the version.
+    # The source +text+ of the file at +path+.
     def self.new: (text: String, path: String) -> instance
 
-    # The source +text+ of the file at +path+ in the version.
     def initialize: (text: String, path: String) -> void
 
-    # An empty comment: the page shows no comment before the source.
+    # A comment without text, whatever the file holds.
     def leading_comment: () -> ReadComment[String]
 
-    # The file's type, by its extension without the dot, such as :js, which
-    # RDoc writes as the class of the source's block and doesn't color.
+    # The file's extension, without the dot.
     def format: () -> Symbol
   end
 end

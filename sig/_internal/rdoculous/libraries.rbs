@@ -1,31 +1,29 @@
 module RDoculous
-  # The JavaScript libraries that the pages of a site load to draw the math
-  # and the Mermaid diagrams of Markdown files, which a built site serves
-  # from its own folder so that reading a page needs no other server. Each
-  # is a copy, unchanged, of a package from npm.
+  # The JavaScript libraries that a site's pages load to draw math and
+  # diagrams. It satisfies _SitePart.
   class Libraries < Data
-    # The name of the libraries' folder, in RDoculous and in a site.
+    # The name of the libraries' folder.
     NAME: String
 
-    # The folder of the libraries in RDoculous.
+    # The full path of the libraries that come with RDoculous.
     SOURCE: String
 
-    # The folder of the libraries in a site.
+    # The libraries' folder in a site.
     FOLDER: SiteFolder
 
-    # The folder that holds the libraries.
+    # The full path of the folder to copy.
     attr_reader source: String
 
-    # The libraries in +source+, by default those that RDoculous has.
+    # The libraries in the folder +source+, by default SOURCE.
     def self.new: (?source: String) -> instance
 
-    # The libraries in +source+, by default those that RDoculous has.
     def initialize: (?source: String) -> void
 
-    # The folder of the libraries in a site, FOLDER.
+    # FOLDER.
     def folder: () -> SiteFolder
 
-    # Copies the libraries into the folder +site+, as its libraries folder.
+    # Copies the libraries into the site in the folder +site+, which must not
+    # have FOLDER yet.
     def write: (String site) -> void
   end
 end

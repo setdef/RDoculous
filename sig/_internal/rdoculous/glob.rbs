@@ -1,8 +1,9 @@
 module RDoculous
-  # The patterns of paths that RDoculous reads, such as {doc,docs}/**/*.{md,rdoc}.
+  # The path patterns that RDoculous uses.
   module Glob
-    # Whether +path+, with / between folders, matches +pattern+, in which **
-    # matches any folders and {a,b} either a or b.
+    # Whether +pattern+ matches the whole of +path+, with / between folders: *
+    # matches within one folder, ** followed by a slash matches any folders,
+    # and {a,b} matches either. No wildcard matches a dot that starts a name.
     def self.match?: (String pattern, String path) -> bool
   end
 end

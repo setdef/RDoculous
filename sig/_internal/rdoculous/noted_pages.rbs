@@ -1,11 +1,9 @@
 module RDoculous
-  # What a run of RDoc's pages say about their links, kept in RDoc's store,
-  # which RDoc makes anew for each run.
+  # Keeps, in a run's store, the links and anchors of its pages.
   module NotedPages
     @page_notes: PageNotes?
 
-    # The links on the pages of the run and the anchors in them, as LinkNotes
-    # and the Markdown renderings note them.
+    # The run's notes, which the pages' formatters add to.
     def page_notes: () -> PageNotes
   end
 end

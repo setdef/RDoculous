@@ -1,38 +1,31 @@
 module RDoculous
-  # What RDoc's cross-referencing HTML formatter must have for FileLinks to
-  # wrap it.
+  # The methods of RDoc's HTML formatter that write links and images.
   interface _LinkingAndShowing
-    # RDoc's link for +url+, with +text+ as its label.
+    # The HTML of a link to +url+, which is escaped for HTML, with the label
+    # +text+.
     def gen_url: (String url, String text) -> String
 
-    # RDoc's HTML for +url+, a link in one of RDoc's own schemes, such as an
-    # image's rdoc-image:.
+    # The HTML for +url+, a URL in one of RDoc's schemes, such as rdoc-image:.
     def handle_RDOCLINK: (String url) -> String?
   end
 
-  # RDoc renders a link to an image, or to another file that is no page, with
-  # its URL as the page gives it, and copies no such file into the docs. This
-  # notes, in the store, each file of the version that a page shows or links
-  # to there, so that RDoculous can copy it, and leaves RDoc's HTML as it is.
+  # Notes in the run's store each file that a link or an image in RDoc's markup
+  # leads to (LinkedFiles). RDoc's HTML doesn't change.
   module FileLinks : _LinkingAndShowing
-    # The source of an image in RDoc's markup, as RDoc reads it from an
-    # rdoc-image: link: up to the first colon that no slash follows.
+    # Captures the source in an rdoc-image: URL.
     IMAGE: Regexp
 
     @from_path: String
     @context: RDoc::CodeObject
 
-    # RDoc's link for +url+, with +text+ as its label. Notes the file the link
-    # leads to, unless RDoc sends it to that file's page.
+    # RDoc's link. Notes the file that +url+ leads to.
     def gen_url: (String url, String text) -> String
 
-    # RDoc's HTML for +url+. Notes the file that an image shows.
+    # RDoc's HTML. Notes the file that an image shows.
     def handle_RDOCLINK: (String url) -> String?
 
     private
 
-    # Adds the file that +url+, from the page being rendered, leads to, if
-    # any, to the store's linked files.
     def note: (String url) -> Set[String]?
   end
 end

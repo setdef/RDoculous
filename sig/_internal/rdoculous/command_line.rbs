@@ -1,58 +1,40 @@
 module RDoculous
-  # The rdoculous command, as rdoculous.usage.kdl specifies it.
+  # The rdoculous command.
   class CommandLine
-    # The exit status of a build that Ctrl-C stopped: 128 plus the number of
-    # SIGINT, 2.
+    # The exit status of a build that Ctrl-C stopped.
     STOPPED: Integer
 
     @out: IO
     @err: IO
     @folder: String
 
-    # The command run in +folder+, writing its output on +out+ and its
-    # messages on +err+.
+    # The command, run in +folder+, with its output on +out+ and its messages
+    # on +err+.
     def initialize: (out: IO, err: IO, folder: String) -> void
 
-    # Runs the command with +arguments+, and returns its exit status: 0 when
-    # it did what it was asked, 1 when a build failed, and 2 for a mistake in
-    # the command line, and 130 when Ctrl-C stopped a build.
+    # Runs the command with +arguments+ and returns its exit status: 0 for
+    # success, 1 for a build that failed, 2 for a mistake in the command line,
+    # or STOPPED. An Error is reported on +err+, never raised.
     def run: (Array[String] arguments) -> Integer
 
     private
 
-    # Prints the help of the command that +arguments+ start with, or of
-    # rdoculous.
     def help: (Array[String] arguments) -> Integer
 
-    # Does what +request+ asks for.
     def act: (Request request) -> Integer
 
-    # Builds the site that +request+ asks for.
     def build: (Request request) -> Integer
 
-    # The site of the project in the command's folder, in the output folder
-    # that +request+ gives, relative to that folder, with the settings of the
-    # settings file it gives.
     def site: (Request request) -> Site
 
-    # The project in the command's folder, whose site is written into
-    # +output+, with the settings of the file at +config+, relative to that
-    # folder, or else of the project's settings file. Says on standard error
-    # where the project's files are read from, when they aren't read from
-    # git.
     def project: (String output, String? config) -> Project
 
-    # The settings file at +config+, relative to the command's folder, or
-    # else the one in the repository of +checkout+.
     def settings_file: (_Checkout checkout, String? config) -> _SettingsFile
 
-    # Prints +text+ as output, and returns 0.
     def say: (String text) -> Integer
 
-    # Says on standard error that a build stopped, and returns 130.
     def stopped: () -> Integer
 
-    # Prints the short help as a message, and returns 2.
     def usage: () -> Integer
   end
 end

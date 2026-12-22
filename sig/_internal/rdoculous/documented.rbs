@@ -1,32 +1,27 @@
 module RDoculous
-  # What a version must have for Documented to give its files.
+  # What Documented needs of a version.
   interface _ListingFiles
-    # The path of each of the version's files, relative to the root of the
-    # repository.
+    # The path of each of the version's files, from the project's root.
     def listed: () -> Array[String]
 
-    # Which of the repository's files the version's docs are built from.
+    # Which files the version's docs are built from.
     def sources: () -> Sources
 
-    # The contents of each of +paths+ that is one of the version's plain
-    # files, by its path.
+    # The contents of each of +paths+ that the version has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
   end
 
-  # A version whose docs are built from those of its files that its Sources
-  # select.
+  # The files of a version, as its Sources select them.
   module Documented : _ListingFiles
-    # The contents of each plain file the docs are built from, and of the
-    # file at the path of the main page, by its path relative to the root of
-    # the repository.
+    # The contents of each file the docs are built from, by its path in the
+    # version.
     def files: () -> Hash[String, String]
 
-    # The contents of each of +paths+, relative to the root of the
-    # repository, that is one of the version's plain files and that no
-    # excluded pattern of its sources covers, by its path.
+    # The contents of each of +paths+ that the version has and the settings
+    # don't exclude, by its path.
     def copies: (Array[String] paths) -> Hash[String, String]
 
-    # Which file is the version's main page, as its sources name it.
+    # The version's choice of a main page.
     def main_page: () -> MainPage
   end
 end

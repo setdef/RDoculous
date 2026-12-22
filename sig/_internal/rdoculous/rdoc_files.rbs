@@ -1,28 +1,21 @@
 module RDoculous
-  # The files that RDoc chooses in a folder when it runs there with no files
-  # named: what each folder's .document lists, or else every file RDoc can
-  # parse, but hidden files, the folders test and spec, the files RDoc never
-  # parses, such as .yml, and those that the exclude of OPTIONS, or else
-  # RDoc's default exclude, covers.
+  # The files that RDoc chooses in a folder when it isn't given any.
   class RDocFiles
     @folder: String
     @options: RDoc::Options
 
-    # The file of RDoc's options in the folder, whose exclude and
-    # apply_default_exclude leave files out.
+    # The name of RDoc's options file.
     OPTIONS: String
 
     # The files that RDoc chooses in +folder+, a full path. Raises Error when
-    # the folder's OPTIONS isn't a file of RDoc's options.
+    # RDoc can't read the folder's options.
     def initialize: (String folder) -> void
 
-    # The full path of each file RDoc chooses, followed through symbolic
-    # links as RDoc follows them.
+    # The full path of each file.
     def to_a: () -> Array[String]
 
     private
 
-    # RDoc's options as OPTIONS gives them, or RDoc's defaults without it.
     def options: () -> RDoc::Options
   end
 end

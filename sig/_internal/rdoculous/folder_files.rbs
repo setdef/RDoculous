@@ -1,39 +1,34 @@
 module RDoculous
-  # The files of a project's folder, for a project that git can't read.
+  # The files in a project's folder, as a _Revision.
   class FolderFiles
     @folder: RealFolder
     @outputs: Array[RealFolder]
     @listed: Array[String]?
 
-    # The files of the folder at +root+, but those in +output+, the folder
-    # the site is written into, when it is inside and holds a site already.
+    # The files in +root+, but those in +output+, if it exists.
     def initialize: (root: String, output: String?) -> void
 
-    # The real path of the folder.
+    # The folder's real path.
     def root: () -> String
 
-    # Always the project's folder.
+    # The words "the project's folder".
     def place: () -> String
 
-    # The path of each file of the folder, but hidden files, the files in the
-    # folder the site is written into, and a symbolic link whose target is
-    # outside the folder.
+    # The path of each file, but hidden ones, those in the output folder, and
+    # links to files outside the folder. The list is made once.
     def listed: () -> Array[String]
 
-    # The path relative to the folder of each of +files+, real paths inside
-    # the folder, that #listed lists.
+    # The path in the folder of each of +files+, full paths inside the folder,
+    # that #listed has.
     def among: (Array[String] files) -> Array[String]
 
-    # The contents of each of +paths+ that #listed lists, by its path.
+    # The contents, as bytes, of each of +paths+ that #listed has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
 
     private
 
-    # Whether #listed lists +file+, a full path.
     def kept?: (String file) -> bool
 
-    # Whether the real path +file+ is inside the folder, and outside the
-    # folder the site is written into.
     def inside?: (String file) -> bool
   end
 end

@@ -1,49 +1,39 @@
 module RDoculous
-  # The version that the releases of a series share, such as the minor
-  # version 1.2 of 1.2.0 and 1.2.3.rc1, which has a folder of the site.
-  # Two such versions are equal when the series is the same.
+  # The version that the releases of one series share. Those of one series are
+  # equal.
   interface _SeriesVersion
     include Hash::_Key
 
-    # The folder of the site for the docs of the series.
+    # The site's folder for the docs of the series.
     def folder: () -> SiteFolder
   end
 
-  # A kind of version that releases share, such as MinorVersion.
+  # A kind of version that releases can share.
   interface _Level
-    # The version of this kind that +version+ belongs to, such as 1.2 for
-    # 1.2.3.
+    # The version of this kind that +version+ is part of.
     def of: (Gem::Version version) -> _SeriesVersion
   end
 
-  # Which releases share a folder of the site, such as a Series.
+  # Which releases share a folder of the site.
   interface _Series
-    # The first of +tags+ that has a folder for the releases it shares a
-    # version with, with that folder. With tags highest first, that is the
-    # tag of the highest release of those that share each folder.
+    # The folder of each series of +tags+, by the first tag of the series. Give
+    # the tags highest first to place the highest release.
     def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
   end
 
-  # Releases that share a version of one kind, such as every release of the
-  # minor version 1.2, and so share a folder of the site, which has the docs
-  # of the highest of them.
+  # Releases that share a version of one kind. It satisfies _Series.
   class Series < Data
-    # The kind of version that the releases of a series share.
+    # The kind of version.
     attr_reader level: _Level
 
-    # The series of the releases that share a version of +level+, such as
-    # MinorVersion.
+    # The series of releases that share a version of +level+.
     def self.new: (level: _Level) -> instance
                 | (_Level level) -> instance
 
-    # The series of the releases that share a version of +level+, such as
-    # MinorVersion.
     def initialize: (level: _Level) -> void
                   | (_Level level) -> void
 
-    # The first of +tags+ in each series, with the series' folder. With tags
-    # highest first, that is the tag of each series' highest release, such
-    # as v1.2.3, not v1.2.2, in v1.2.
+    # The folder of each series of +tags+, by the first tag of the series.
     def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
   end
 end

@@ -1,64 +1,40 @@
 module RDoculous
-  # What a site holds in a folder of its own, or at its root, and writes
-  # there: a version's docs, the latest folder, the front page, or the
-  # libraries.
+  # One thing that a site holds, which writes itself.
   interface _SitePart
-    # The folder of the site that the part writes into.
+    # The folder of the site that the part takes up.
     def folder: () -> SiteFolder
 
     # Writes the part into the site in the folder +site+.
     def write: (String site) -> untyped
   end
 
-  # A project's docs site: a folder of each version's docs, and an index
-  # page that links to each.
+  # A project's docs site.
   class Site
     @project: Project
     @output: OutputFolder
     @err: IO
 
-    # The site of +project+, in the folder +output+, which tells its progress
-    # on +err+.
+    # The site of +project+, to be built into the folder +output+, with
+    # progress reported on +err+.
     def initialize: (project: Project, output: String, err: IO) -> void
 
-    # Builds every version's docs in a new folder, then puts its files in the
-    # output folder, as OutputFolder#write does. Raises Error, and leaves the
-    # output folder as it was, when RDoc would refuse it as its output
-    # folder. Raises Error, and leaves the output folder as it was, or, when
-    # it was missing, with only an empty created.rid, when a version fails to
-    # build, when the docs at the site's root have a file or folder where the
-    # site puts one of its own, such as latest, libraries, or a version's
-    # folder, or when a link leads nowhere and the project's settings file
-    # doesn't have check-links as false.
+    # Builds the site and puts it into the output folder. Raises Error when
+    # RDoc would refuse the output folder, when a version doesn't build, when
+    # docs at the site's root take the path of another of its folders, or when
+    # a link is broken and the settings don't allow that. The output folder is
+    # then as OutputFolder#write leaves it.
     def build: () -> void
 
     private
 
-    # The docs of +version+, which show +look+'s switcher with +version+ as
-    # the current version, and say on the site's stream of progress that
-    # they are being built.
     def announced: (_Version version, Theme::Look look) -> Announced
 
-    # The parts of the site in +folder+: the docs of each version that
-    # +look+'s switcher lists, and what sits beside them.
     def assembly: (String folder, Theme::Look look) -> Assembly
 
-    # Writes every version, and then what sits beside them, into +folder+,
-    # with the project's style sheets as written into the folder +sheets+,
-    # then checks their links unless the project's settings file has
-    # check-links as false.
     def write: (String folder, String sheets) -> void
 
-    # What sits beside the versions' folders in a site, each of which writes
-    # itself into the site's folder: the latest folder, the index page, which
-    # shows +look+'s switcher, unless the project's root setting is trunk,
-    # the libraries that the pages load, and what +look+'s theme keeps
-    # beside the versions.
     def beside_versions: (Theme::Look look) -> Array[_SitePart]
 
-    # Checks the links of the site in +folder+, by what +notes+, those of
-    # every version, say of the pages, unless the project's settings file has
-    # check-links as false. Raises Error when a link leads nowhere.
     def check: (String folder, Array[LedNotes] notes) -> void
   end
 end

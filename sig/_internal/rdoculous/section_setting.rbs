@@ -1,70 +1,42 @@
 module RDoculous
-  # A section node of a project's settings file, such as section
-  # "For Contributors" path="docs/contributors/**", read as the section of
-  # the docs' sidebar that it gives. Group reads the group nodes inside a
-  # section.
+  # A section node of a settings file, read as a section of the docs' sidebar.
   class SectionSetting
-    # The section that each of +settings+, nodes of the kind the class
-    # reads, gives, in their order, to which +calls+ apply as well as the
-    # calls inside it, in its mode, else in the mode of +around+, with its
-    # path read as a path from the folder of +around+, and the paths of the
-    # calls inside it read from the section's folder. +around+ is what the
-    # section around a group gives it, by default Around::TOP: no mode, and
-    # the repository's root as its folder.
+    # The section that each of +settings+, section nodes, gives, in order.
+    # +calls+ apply in each, besides those inside it. +around+ is what the
+    # section around them gives.
     def self.sections: (Array[Setting] settings, Calls calls, ?Around around) -> Array[Section | CatchAllSection]
 
     @setting: Setting
     @calls: Calls
     @around: Around
 
-    # The reader of +setting+, a node of the kind the class reads, to which
-    # +calls+ apply as well as the calls inside it, in the mode its mode
-    # property gives, else in the mode of +around+, with its path property
-    # read as a path from the folder of +around+, and the paths of the calls
-    # inside it read from the section's folder. +around+ is what the section
-    # around a group gives it, by default Around::TOP: no mode, and the
-    # repository's root as its folder.
+    # The section node +setting+, where +calls+ apply besides those inside it.
+    # +around+ is what the section around it gives: a mode, for a node without
+    # one, and the folder that its paths start from.
     def initialize: (Setting setting, Calls calls, ?Around around) -> void
 
-    # The section the node gives: a Section when it has a path, else a
-    # CatchAllSection.
+    # The section: a CatchAllSection when the node doesn't have a path.
     def section: () -> (Section | CatchAllSection)
 
     private
 
-    # What the section around the node gives it.
+    # What the section around the node gives.
     attr_reader around: Around
 
-    # How the section names its folders and pages: by its mode, with the
-    # calls that apply to it.
     def naming: () -> (Naming::Pages | Naming::Files)
 
-    # The node's first argument, its title, if it has one.
     def title: () -> String?
 
-    # The pattern of the node's path property, if it has one, as a path
-    # from the folder of the section around it.
     def pattern: () -> PathPattern?
 
-    # The types of its with-files property, or none when it doesn't have
-    # one.
     def file_types: () -> FileTypes
 
-    # The node's mode property, else the mode of the section around it.
     def mode: () -> String?
 
-    # The groups inside the node, each with the calls and the mode of the
-    # section, and its pattern and calls read from the section's folder.
     def groups: () -> Holders
 
-    # The folder of the section, from which RDoculous reads the paths of the
-    # node's groups and calls: the whole folder names in the node's pattern before the
-    # first wildcard, outermost first, or none, the repository's root, when
-    # it has no pattern.
     def folders: () -> Array[String]
 
-    # What the node gives the groups inside it: its mode, and the section's
-    # folder.
     def around_groups: () -> Around
   end
 end

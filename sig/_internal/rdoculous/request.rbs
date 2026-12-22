@@ -1,15 +1,14 @@
 module RDoculous
-  # What a command line asks for, as rdoculous.usage.kdl reads it.
+  # What a command line asks for.
   class Request < Data
-    # The request that +arguments+, a command line without the program's
-    # name, make. Raises Mistake when the spec refuses them.
+    # The request of +arguments+, a command line without the program's name.
+    # Raises Mistake when the spec doesn't allow them.
     def self.parse: (Array[String] arguments) -> Request
 
-    # The request that +parsed+, a command line as ferro-usage_lib parsed it,
-    # makes.
+    # The request of +parsed+, a command line that ferro-usage_lib has parsed.
     def self.from: (Ferro::UsageLib::Parse::ParseOutput parsed) -> Request
 
-    # The command's name, or rdoculous for none.
+    # The command's name, or rdoculous without one.
     attr_reader command: String
 
     # The value of each flag, by its name, defaults included.
@@ -18,20 +17,19 @@ module RDoculous
     # A request for +command+, with +flags+.
     def self.new: (command: String, flags: Hash[String, String]) -> instance
 
-    # A request for +command+, with +flags+.
     def initialize: (command: String, flags: Hash[String, String]) -> void
 
-    # Whether it asks to build the site.
+    # Whether it asks for a site.
     def build?: () -> bool
 
-    # Whether it asks for the version.
+    # Whether it asks for RDoculous' version.
     def version?: () -> bool
 
-    # The folder to write the site into, as given.
+    # The folder to write the site into, as given or by default. Raises
+    # KeyError for a command that doesn't take one.
     def output: () -> String
 
-    # The path of the settings file to build with, as given, or nil when the
-    # command line gives none.
+    # The path of a settings file, as given, or nil.
     def config: () -> String?
   end
 end

@@ -1,46 +1,41 @@
 module RDoculous
-  # What RDoculous takes from a page that RDoc renders: its title, which the
-  # sidebar shows, and the anchor that a link to a place on it leads to. A
-  # page in GitHub's Markdown answers them from its Document.
+  # The title and anchors of a page in RDoc's markup.
   class PageText < Data
-    # What a page answers for its title and its anchors.
+    # A page's title and anchors.
     interface _Text
       include _Anchors
 
-      # The text of the page's first heading, as HTML, or nil when it has
+      # The page's first heading, of any level, as HTML, or nil when it has
       # none.
       def title: () -> String?
     end
 
-    # What a link to a place on a page asks of the page.
+    # A page's anchors.
     interface _Anchors
-      # The fragment that leads to the place that +fragment+, the text after
-      # a link's #, names on the page.
+      # The id on the page that +fragment+, the text after a link's #, leads
+      # to, or +fragment+ itself when the page can't tell.
       def anchor: (String fragment) -> String
     end
 
     # The page's file.
     attr_reader file: RDoc::TopLevel
 
-    # The page's document, as RDoc parsed it.
+    # The page's parsed document.
     attr_reader document: RDoc::Markup::Document
 
-    # The text of +file+, which RDoc has parsed: its Document, for a page in
-    # GitHub's Markdown, or else the text RDoc's markup gives.
+    # The text of the page of +file+, which RDoc has parsed: a
+    # GitHubMarkdown::Document for a Markdown file.
     def self.of: (RDoc::TopLevel file) -> _Text
 
-    # The text of +file+, whose document RDoc parsed as +document+.
+    # The text of +document+, parsed from +file+.
     def self.new: (file: RDoc::TopLevel, document: RDoc::Markup::Document) -> instance
 
-    # The text of +file+, whose document RDoc parsed as +document+.
     def initialize: (file: RDoc::TopLevel, document: RDoc::Markup::Document) -> void
 
-    # The first heading's text, of any level, as HTML, such as
-    # The <code>guide</code>, or nil when the page has none.
+    # The page's first heading, of any level, as HTML, or nil when it has none.
     def title: () -> String?
 
-    # +fragment+ as it is: RDoc gives each heading of its own pages the id
-    # that a link to it names.
+    # +fragment+ as it is.
     def anchor: (String fragment) -> String
   end
 end

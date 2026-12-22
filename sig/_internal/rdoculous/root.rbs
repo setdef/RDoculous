@@ -1,24 +1,20 @@
 module RDoculous
-  # What a Root must answer, to say which pages a reader gets at the site's
-  # root.
+  # What a site has at its root.
   interface _Root
-    # The folder of the site that holds trunk's docs.
+    # The site's folder for trunk's docs.
     def trunk_folder: () -> SiteFolder
 
-    # The front page that the block makes, in an array, when the site's root
-    # holds it, or none.
+    # The front page that the block makes, in an array. An empty array, without
+    # a call of the block, when a version's docs are at the root.
     def front_pages: () { () -> Index } -> Array[Index]
 
-    # The folder of the site that holds the latest version's docs, besides
-    # the version's own folder.
+    # The site's folder for a second copy of the latest version's docs.
     def latest_folder: () -> SiteFolder
   end
 
-  # Which pages a reader gets at the site's root, by the value of the root
-  # setting.
+  # The values of the root setting.
   module Root
-    # The Root of each value of the root setting, by the value: FrontPage
-    # for index, TrunkDocs for trunk, and LatestDocs for latest.
+    # The _Root of each value, by the value.
     NAMED: Hash[String, _Root]
   end
 end

@@ -1,24 +1,22 @@
 module RDoculous
-  # Ids that a page gives to a group of things, and the headings of the group,
-  # which the page has only when the group has something in it.
+  # The ids that a page gives a group of things and the group's headings.
   class AnchorList < Data
     # The ids of the group's headings.
     attr_reader headings: Array[String]
 
-    # The ids of what is in the group.
+    # The ids of the things in the group.
     attr_reader ids: Array[String]
 
-    # The ids of a group with +headings+ and the things in it.
+    # The ids of a group of +ids+ under +headings+.
     def self.new: (headings: Array[String], ids: Array[String]) -> instance
 
-    # The ids of a group with +headings+ and the things in it.
     def initialize: (headings: Array[String], ids: Array[String]) -> void
 
-    # The ids of a group with +heading+ and the things in it.
+    # The ids of a group of +ids+ under one +heading+.
     def self.of: (String heading, Array[String] ids) -> AnchorList
 
-    # The headings' ids, then the things' ids, or none when nothing is in the
-    # group.
+    # The headings' ids, then the things' ids; empty when the group has nothing
+    # in it.
     def to_a: () -> Array[String]
   end
 end

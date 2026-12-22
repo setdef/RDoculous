@@ -1,32 +1,29 @@
 module RDoculous
-  # The docs of a version: its guides, its examples, its reference, and its
-  # README, at the root of the version's docs.
+  # The docs of a version, as the _Part that a run renders.
   class Docs < Data
     include Part
 
-    # The docs of +version+, built from +files+, the version's, with the
-    # pages in the sections of +look+'s sidebar.
+    # The docs of +version+, built from +files+, in the sections of +look+'s
+    # sidebar.
     def self.of: (_Version version, Hash[String, String] files, Theme::Look look) -> Docs
 
-    # The version whose docs these are.
+    # The version.
     attr_reader version: _Version
 
-    # The contents of each file the docs are built from, by its path from the
-    # root of the version.
+    # The contents of each file the docs are built from, by its path in the
+    # version.
     attr_reader files: Hash[String, String]
 
     # The sections that the docs' sidebar lists the pages in.
     attr_reader sections: Sections
 
-    # The docs of +version+, built from +files+, with the pages in the
-    # sidebar in +sections+.
+    # The docs of +version+, built from +files+, with their pages in
+    # +sections+.
     def self.new: (version: _Version, files: Hash[String, String], sections: Sections) -> instance
 
-    # The docs of +version+, built from +files+, with the pages in the
-    # sidebar in +sections+.
     def initialize: (version: _Version, files: Hash[String, String], sections: Sections) -> void
 
-    # The version's main page.
+    # The version's choice of a main page.
     def main_page: () -> MainPage
   end
 end

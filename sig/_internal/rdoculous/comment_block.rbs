@@ -1,63 +1,45 @@
 module RDoculous
-  # Lines that each hold only a comment, one after another, in the source of
-  # a Ruby example.
+  # Lines of a Ruby file, one after another, that each hold only a comment.
   class CommentBlock < Data
-    # The lines of the example's source, each with its line break.
+    # Every line of the file, each with its line break.
     attr_reader lines: Array[String]
 
-    # The numbers of the block's lines, one after another, counting from 1.
+    # The numbers of the block's lines, from 1.
     attr_reader run: Array[Integer]
 
-    # The path of the example, relative to the root of the version's files.
+    # The file's path in the version, for warnings.
     attr_reader path: String
 
-    # The block of the lines numbered +run+ among +lines+, the source of the
-    # example at +path+.
+    # The block of the lines numbered +run+ among +lines+.
     def self.new: (lines: Array[String], run: Array[Integer], path: String) -> instance
 
-    # The block of the lines numbered +run+ among +lines+, the source of the
-    # example at +path+.
     def initialize: (lines: Array[String], run: Array[Integer], path: String) -> void
 
-    # Whether the block can lead the example: it comes before the code; or
-    # each of its lines starts at the margin, and a blank line or the end of
-    # the source follows it; or it's right above a class, a module, or a
-    # constant, blank lines aside.
+    # Whether the block may be the file's leading comment: it comes before any
+    # code, it stands apart from the code at the margin, or a class, module, or
+    # constant follows it.
     def leads?: () -> bool
 
-    # Whether only blank lines come before the block, so that its :markup:
-    # directive gives the markup of the file's other comments, as RDoc reads
-    # the first comment of a file.
+    # Whether only blank lines come before the block.
     def opens?: () -> bool
 
-    # What the block says, as RDoc reads a comment: its text without the #
-    # marks, the directives, and the lines between <tt>#--</tt> and
-    # <tt>#++</tt>, and with the text that the block gives, called with the
-    # file's name and the directive's indent, where an :include: directive
-    # was; and the markup its :markup: directive names. A warning that RDoc
-    # prints about a directive gives the example's path and the directive's
-    # line.
+    # What the block says, without comment marks, directives, or hidden parts.
+    # The block given returns the text of a file to include, from its name and
+    # the directive's indent.
     def read: () { (String file, String indent) -> String } -> ReadComment
 
     private
 
-    # Whether each of the block's lines starts at the margin, and a blank line
-    # or the end of the source follows it.
     def apart?: () -> bool
 
-    # The block's lines, without the spaces and tabs before each.
     def unindented: () -> String
 
-    # The block's lines, as the source has them.
     def comment: () -> String
 
-    # The source's lines from its start to the end of the block.
     def head: () -> Array[String]
 
-    # The source after the block.
     def after: () -> String
 
-    # The number of the line where the block starts, counting from 1.
     def line: () -> Integer
   end
 end

@@ -1,33 +1,29 @@
 module RDoculous
-  # A project's files as its folder holds them, for a project that git can't
-  # read: git isn't on PATH, or no repository holds the folder. RDoc chooses
-  # which files the docs are built from, as it chooses them when it runs in
-  # the folder. The project has one version, trunk, and no releases.
+  # The files of a project that git can't read, taken from its folder. Trunk is
+  # its only version. It satisfies _Checkout.
   class FolderCheckout
     @reason: String
     @chosen: RDocFiles
     @documented: Set[String]?
 
-    # The folder's files, which are trunk's.
+    # The folder's files, as trunk's.
     attr_reader head: FolderFiles
 
-    # The files of the folder at +root+, but those in +output+, the folder the
-    # site is written into, when it is inside, read because of +reason+, such
-    # as git isn't on PATH. Raises Error when the folder's
-    # RDocFiles::OPTIONS isn't a file of RDoc's options.
+    # The project in +root+, without the files in +output+. +reason+ says why
+    # git can't read it, as a clause. Raises Error when RDoc can't read the
+    # folder's options.
     def initialize: (root: String, output: String?, reason: String) -> void
 
-    # The real path of the folder.
+    # The folder's real path.
     def root: () -> String
 
     # Says on +err+ which folder the files are read from, and why.
     def announce: (IO | StringIO err) -> void
 
-    # None: a folder has no tags.
+    # No releases, whatever the arguments are.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> NoReleases
 
-    # The paths of the files that RDoc chooses in the folder (RDocFiles) and
-    # that the head lists.
+    # The path of each file that RDoc chooses in the folder.
     def documented: () -> Set[String]
   end
 end

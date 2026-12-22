@@ -1,32 +1,26 @@
 module RDoculous
-  # The fragment of a link on a page of a built site: the place on the page
-  # it leads to.
+  # The place on a page that a link leads to.
   class Fragment < Data
-    # The fragments that lead to the top of any page: none, an empty one,
-    # and top, in any case.
+    # Matches a fragment that leads to the top of any page.
     TOP: Regexp
 
-    # The fragment of +href+, the text after its #, or an empty one when it
-    # has no #.
+    # The fragment of +href+, whose text is empty when it has none.
     def self.of: (String href) -> Fragment
 
-    # The fragment's text, with its escapes as the href gives them.
+    # The text after the #, as written.
     attr_reader text: String
 
-    # The fragment whose text is +text+.
+    # The fragment +text+, without its #.
     def self.new: (text: String) -> instance
 
-    # The fragment whose text is +text+.
     def initialize: (text: String) -> void
 
-    # Whether the fragment leads to a place on a page with +anchors+: the
-    # top, or the anchor that matches its text, with or without its escapes
-    # read.
+    # Whether the fragment leads to the top of the page or to one of +anchors+,
+    # with or without its escapes read.
     def reaches?: (Set[String] anchors) -> bool
 
     private
 
-    # The text, and the text with its escapes read.
     def names: () -> Array[String]
   end
 end

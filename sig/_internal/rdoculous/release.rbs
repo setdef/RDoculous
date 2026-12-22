@@ -1,42 +1,38 @@
 module RDoculous
-  # A released version of the project, read from git at its tag, never from
-  # the checkout.
+  # A released version of a project, with the files of its tag. It satisfies
+  # _Version.
   class Release
     include Documented
 
     @tag: Tag
     @revision: _Revision
 
-    # Which of the repository's files the docs are built from.
+    # Which files the docs are built from.
     attr_reader sources: Sources
 
-    # The folder of the site that holds the release's docs.
+    # The site's folder for the release's docs.
     attr_reader folder: SiteFolder
 
-    # The release of +tag+, with the files of +revision+, the commit that
-    # +tag+ points to, whose docs are built from the files that +sources+
-    # select, in +folder+ of the site.
+    # The release of +tag+, whose files are those of +revision+, with docs in
+    # +folder+.
     def initialize: (revision: _Revision, tag: Tag, folder: SiteFolder, ?sources: Sources) -> void
 
-    # The tag's name, such as v1.2.3.
+    # The tag's name.
     def label: () -> String
 
     # The path of each plain file of the tag.
     def listed: () -> Array[String]
 
-    # The contents of each of +paths+ that is a plain file of the tag, as the
-    # tag has it.
+    # The contents, as bytes, of each of +paths+ that the tag has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
 
-    # The version as SemVer 2.0.0 writes it, or nil when the tag's name
-    # isn't a SemVer version after its v (Tag#semver).
+    # The version in SemVer's form, or nil when the tag isn't in it.
     def semver: () -> String?
 
-    # The version as RubyGems writes it (Tag#gem_version).
+    # The version in RubyGems' form.
     def gem_version: () -> String
 
-    # Whether the version is a prerelease, as RubyGems tells one
-    # (Tag#prerelease?), such as v1.0.0.rc1.
+    # Whether RubyGems takes the version for a prerelease.
     def prerelease?: () -> bool
   end
 end

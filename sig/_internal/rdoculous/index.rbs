@@ -1,45 +1,35 @@
 module RDoculous
-  # The site's index page, at its root: a list of every version, with the
-  # latest version marked, each linking to the main page of its docs.
+  # The site's front page, which links to the docs of each version.
   class Index < Data
-    # The index page of the site whose pages have +look+, which +template+
-    # renders: it lists the versions that the look's switcher does and links
-    # the style sheets that the look's pages link.
+    # The front page of a site whose pages have +look+, rendered by +template+.
     def self.of: (Theme::Look look, IndexTemplate template) -> Index
 
     # How the site's pages look.
     attr_reader look: Theme::Look
 
-    # The template that renders the page.
+    # The page's template.
     attr_reader template: IndexTemplate
 
-    # The index page of a site that looks as +look+ says, which +template+
-    # renders.
+    # The front page of a site whose pages have +look+, rendered by +template+.
     def self.new: (look: Theme::Look, template: IndexTemplate) -> instance
 
-    # The index page of a site that looks as +look+ says, which +template+
-    # renders.
     def initialize: (look: Theme::Look, template: IndexTemplate) -> void
 
-    # The site's root, which holds the page.
+    # The site's root.
     def folder: () -> SiteFolder
 
-    # Writes the page into the folder +site+, as index.html.
+    # Writes the page into the site in the folder +site+, as index.html. Raises
+    # Error when the template fails.
     def write: (String site) -> void
 
     private
 
-    # The entry of each version, in the switcher's order.
     def versions: () -> Array[Entry]
 
-    # The path from the site's root of each style sheet that the latest
-    # version's pages link.
     def style_sheets: () -> Array[String]
 
-    # The latest version.
     def latest: () -> _Version
 
-    # The page's canonical address, or nil when pages give none.
     def canonical_url: () -> String?
   end
 end

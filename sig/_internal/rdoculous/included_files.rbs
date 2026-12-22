@@ -1,44 +1,29 @@
 module RDoculous
-  # What RDoc's preprocessor of directives must have for IncludedFiles to wrap
-  # it.
+  # The method of RDoc's preprocessor that looks for a file to include.
   interface _FindingIncludedFiles
-    # The file given as +name+ in an :include: directive of the page being
-    # read, or nil when RDoc finds none.
+    # The path of the file that an :include: directive gives as +name+, or nil
+    # when there is none.
     def find_include_file: (String name) -> String?
   end
 
-  # RDoc puts the text of the file given in an :include: directive into the
-  # page, and follows a name such as ../../.ssh/id_ed25519 out of the folder
-  # it reads, so it would publish any file of the computer that a page gives.
-  # This stops the build at such a file instead.
+  # Keeps an :include: directive from reading a file outside the version.
+  # RDoc's warnings give the page's path in the version.
   module IncludedFiles : _FindingIncludedFiles
     @input_file_name: String
     @include_path: Array[String]
 
-    # The file given as +name+ in an :include: directive, as RDoc finds it, or
-    # nil when RDoc finds none. Raises Error, with the page and +name+, when
-    # the file is outside the version's files.
+    # The path of the file that an :include: directive gives as +name+, or nil
+    # when there is none. Raises Error when the file is outside the version.
     def find_include_file: (String name) -> String?
 
     private
 
-    # Whether +file+ is inside the folder of the version's files.
     def inside?: (String file) -> bool
 
-    # The path of the page being read, relative to the folder of the version's
-    # files.
     def page: () -> String
 
-    # Warns with +message+, as RDoc does, but gives the path of the page being
-    # read relative to the folder of the version's files, where RDoc gives the
-    # path of the file in the temporary folder RDoculous writes the version into.
-    # So any warning from RDoc's preprocessor that holds the path of the page
-    # reads this way, such as the one for a file it can't find.
     def warn: (String message) -> void
 
-    # The folder of the version's files, which RDoculous gives RDoc as its
-    # root, and RDoc puts last on its include path, after any folder that
-    # --include gives.
     def root: () -> String
   end
 end

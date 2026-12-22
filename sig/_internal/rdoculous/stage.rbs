@@ -1,25 +1,20 @@
 module RDoculous
-  # A temporary folder that holds a copy of one version's files, for RDoc to
-  # read, so that RDoc reads nothing else of the repository.
+  # A copy of a version's files, in a folder of its own, for RDoc to read.
   class Stage
     @folder: String
     @files: Hash[String, String]
     @main_page: MainPage
 
-    # The copy of +files+, the contents of each file by its path, in +folder+,
-    # whose main page is the file +main_page+ names, if it is one of them.
+    # A copy of +files+, contents by path, in +folder+, a full path, with a
+    # +main_page+, by default the README.
     def initialize: (folder: String, files: Hash[String, String], ?main_page: MainPage) -> void
 
-    # Writes the files into the folder, and returns RDoc's arguments for
-    # them: the root, the main page, and each file. The main page is the file
-    # that +main_page+ names, or else the README. Raises Error when a path
-    # leads out of the folder.
+    # Writes the files, and returns RDoc's arguments for them. Raises Error
+    # when a path leads out of the folder. Call it or #command, once.
     def arguments: () -> Array[String]
 
-    # RDoc's whole command line for the copy, quiet, writing the pages into
-    # the folder +into+, even when the folder exists without RDoc's
-    # created.rid, as the site's root does. Writes the files into the folder
-    # as #arguments does.
+    # Writes the files, and returns RDoc's whole command line, for pages
+    # written into +into+, whatever that folder holds.
     def command: (Pathname into) -> Array[String]
   end
 end
