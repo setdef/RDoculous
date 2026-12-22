@@ -12,7 +12,7 @@ module RDoculous
 
         def selector = SELECTOR
 
-        def handle_element(element) = open.add(Nodes.void(HtmlPage::Tag.of(element).attributes))
+        def handle_element(element) = open.add(Void.new(attributes: HtmlPage::Tag.of(element).attributes).node)
       end
     end
   end

@@ -25,7 +25,7 @@ module Markup
 
   def self.prose = RDoculous::MarkdownFiles::Prose.of("Teapot.html", store.find_class_named("Teapot"), PAGES)
 
-  def self.written(nodes) = RDoculous::MarkdownFiles::Nodes.written(nodes)
+  def self.written(nodes) = RDoculous::MarkdownFiles::Manuscript.new(blocks: nodes).text
 
   def self.markdown(text, under: 1, parser: RDoc::Markup::Parser) = written(prose.under(under, parser.parse(text)))
 end

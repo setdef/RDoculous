@@ -1,0 +1,30 @@
+module RDoculous
+  module MarkdownFiles
+    # A list of a Markdown file.
+    class ItemList < Data
+      # The list's type, :bullet or :ordered.
+      attr_reader type: Symbol
+
+      # The blocks of each item.
+      attr_reader items: Array[Array[Commonmarker::Node]]
+
+      # The list of +items+, of +type+.
+      def self.new: (type: Symbol, items: Array[Array[Commonmarker::Node]]) -> instance
+
+      def initialize: (type: Symbol, items: Array[Array[Commonmarker::Node]]) -> void
+
+      # The list. Blank lines divide its items unless all are tight.
+      def node: () -> Commonmarker::Node
+
+      # An item of a list, around +blocks+.
+      def self.item: (Array[Commonmarker::Node] blocks) -> Commonmarker::Node
+
+      # Whether an item of +blocks+ has at most one block that isn't a list.
+      def self.tight?: (Array[Commonmarker::Node] blocks) -> bool
+
+      private
+
+      def tight: () -> bool
+    end
+  end
+end

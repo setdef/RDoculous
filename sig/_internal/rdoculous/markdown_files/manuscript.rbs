@@ -1,0 +1,20 @@
+module RDoculous
+  module MarkdownFiles
+    # What a Markdown file has, as text.
+    class Manuscript < Data
+      # commonmarker's options for writing the file.
+      OPTIONS: Hash[Symbol, Hash[Symbol, bool | String]]
+
+      # The file's blocks.
+      attr_reader blocks: Array[Commonmarker::Node]
+
+      # The manuscript of +blocks+.
+      def self.new: (blocks: Array[Commonmarker::Node]) -> instance
+
+      def initialize: (blocks: Array[Commonmarker::Node]) -> void
+
+      # The file's text.
+      def text: () -> String
+    end
+  end
+end

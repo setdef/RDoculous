@@ -3,12 +3,6 @@ module RDoculous
     # Makes the nodes of a Markdown file. Text is plain, and escaped where
     # Markdown would read markup in it.
     module Nodes
-      # commonmarker's options for writing the file.
-      OPTIONS: Hash[Symbol, Hash[Symbol, bool | String]]
-
-      # The text of a Markdown file of +blocks+.
-      def self.written: (Array[Commonmarker::Node] blocks) -> String
-
       # The text +string+.
       def self.text: (String string) -> Commonmarker::Node
 
@@ -33,27 +27,6 @@ module RDoculous
 
       # A link to +url+ around +nodes+.
       def self.link: (String url, Array[Commonmarker::Node] nodes) -> Commonmarker::Node
-
-      # The image at +url+, with the text +alt+.
-      def self.image: (String url, String alt) -> Commonmarker::Node
-
-      # The node of an element without content: an image when +attributes+ have
-      # a src, or else a line break.
-      def self.void: (Hash[String, String] attributes) -> Commonmarker::Node
-
-      # A table of +rows+, each with as many cells as there are +alignments+:
-      # :left, :right, :center, or :none.
-      def self.table: (Array[Symbol] alignments, Array[Commonmarker::Node] rows) -> Commonmarker::Node
-
-      # A list of +type+, :bullet or :ordered, with an item of each array of
-      # blocks in +items+. Blank lines divide its items unless all are tight.
-      def self.list: (Symbol type, Array[Array[Commonmarker::Node]] items) -> Commonmarker::Node
-
-      # An item of a list, around +blocks+.
-      def self.item: (Array[Commonmarker::Node] blocks) -> Commonmarker::Node
-
-      # Whether an item of +blocks+ has at most one block that isn't a list.
-      def self.tight?: (Array[Commonmarker::Node] blocks) -> bool
 
       # The nodes of all +phrases+, with a comma between each two.
       def self.joined: (Array[Array[Commonmarker::Node]] phrases) -> Array[Commonmarker::Node]

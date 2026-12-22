@@ -1,0 +1,25 @@
+module RDoculous
+  module MarkdownFiles
+    class InlineHtml
+      # An element without content.
+      class Void < Data
+        # The element's attributes, by name.
+        attr_reader attributes: Hash[String, String]
+
+        # The element with +attributes+.
+        def self.new: (attributes: Hash[String, String]) -> instance
+
+        def initialize: (attributes: Hash[String, String]) -> void
+
+        # An image when the element has a source, or else a line break.
+        def node: () -> Commonmarker::Node
+
+        private
+
+        def image: () -> Commonmarker::Node?
+
+        def alt: () -> Commonmarker::Node
+      end
+    end
+  end
+end

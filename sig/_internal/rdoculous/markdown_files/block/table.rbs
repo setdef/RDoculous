@@ -16,6 +16,8 @@ module RDoculous
 
         private
 
+        def shape: () -> Hash[Symbol, untyped]
+
         def rows: () -> Array[Row]
 
         def width: () -> Integer
