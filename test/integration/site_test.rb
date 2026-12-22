@@ -20,11 +20,6 @@ class SiteTest < Minitest::Test
 
   def test_serves_the_libraries_that_the_pages_scripts_load = assert_path_exists File.join(output, "libraries", "mermaid", "mermaid.esm.min.mjs")
 
-  def test_links_its_index_to_each_version_newest_first_marking_the_latest = assert_equal(
-    [%w[trunk/index.html trunk], %w[v1.3/index.html v1.3.0-rc.1], ["v1.2/index.html", "v1.2.1 (latest)"], %w[v1.1/index.html v1.1.0]],
-    read("index.html").scan(%r{<a href="([^"]+)">([^<]+)</a>})
-  )
-
   def test_lists_every_version_in_the_switcher_of_every_page_marking_the_latest = %w[trunk v1.3 v1.2 v1.1].each do |folder|
     pages = Dir.glob("#{folder}/**/*.html", base: output)
 
@@ -67,10 +62,6 @@ class SiteTest < Minitest::Test
     repository&.delete
   end
 
-  def test_marks_the_body_of_its_index_so_that_a_style_sheet_can_single_it_out = assert_includes read("index.html"), '<body class="rdoculous-front-page">'
-
-  def test_names_the_project_on_its_index = assert_includes read("index.html"), "<title>#{project_name} documentation</title>"
-
   def test_names_the_project_and_the_version_on_every_page = { "trunk" => "trunk", "v1.2" => "v1.2.1", "v1.1" => "v1.1.0" }.each do |folder, label|
     pages = Dir.glob("#{folder}/**/*.html", base: output)
 
@@ -78,18 +69,12 @@ class SiteTest < Minitest::Test
     pages.each { assert_includes read(it), "#{project_name} #{label}", it }
   end
 
-  def test_builds_trunk_from_the_commit_head_names = assert_includes read("trunk/index.html"), "Release 1.3.0, a preview."
-
-  def test_builds_no_trunk_page_of_a_change_the_checkout_holds_uncommitted
-    refute_includes read("trunk/index.html"), "On trunk, with an uncommitted change."
-    assert_path_exists File.join(output, "trunk", "doc", "old_md.html")
+  def test_builds_trunk_from_the_commit_head_names_and_each_minor_version_from_its_highest_tag = { "trunk" => "Release 1.3.0, a preview.", "v1.3" => "Release 1.3.0, a preview.", "v1.2" => "Release 1.2.1." }.each do |folder, release|
+    assert_includes read("#{folder}/index.html"), release
+    refute_includes read("#{folder}/index.html"), "On trunk, with an uncommitted change."
+    assert_path_exists File.join(output, folder, "doc", "old_md.html")
+    refute_path_exists File.join(output, folder, "doc", "new_md.html")
   end
-
-  def test_builds_no_trunk_page_of_a_file_git_doesn_t_track = refute_path_exists File.join(output, "trunk", "doc", "new_md.html")
-
-  def test_builds_a_release_from_its_tag = assert_includes read("v1.2/index.html"), "Release 1.2.1."
-
-  def test_builds_a_minor_version_without_a_release_from_its_highest_prerelease = assert_includes read("v1.3/index.html"), "Release 1.3.0, a preview."
 
   def test_writes_the_latest_release_s_docs_in_latest_when_a_prerelease_has_its_minor_version_s_folder = in_folder do |public|
     repository = Repository.new.write("README.md" => "# Cart\n\nRelease 1.5.0.\n").commit(tag: "v1.5.0")

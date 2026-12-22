@@ -50,26 +50,6 @@ class KumikoTest < Minitest::Test
 
   def test_preloads_the_font_it_sets_text_in = assert_includes read("doc/guide_md.html"), '<link rel="preload" href="../../theme/fonts/zen-kaku-gothic-new-latin-400-normal.woff2" as="font"'
 
-  def test_writes_the_fonts_with_their_licenses = %w[
-    fonts/zen-kaku-gothic-new-latin-400-normal.woff2
-    fonts/zen-kaku-gothic-new-latin-ext-700-normal.woff2
-    fonts/iosevka-subset-400-normal.woff2
-    fonts/iosevka-subset-700-normal.woff2
-    fonts/noto-sans-latin-wght-normal.woff2
-    fonts/licenses/ZenKakuGothicNew-OFL.txt
-    fonts/licenses/Iosevka-OFL.txt
-    fonts/licenses/NotoSans-OFL.txt
-  ].each { assert_path_exists File.join(@site, "theme", it) }
-
-  def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes File.read(File.join(@site, "theme", "a11y-syntax-highlighting-license.txt")), "Copyright (c) 2017 Eric Bailey"
-
-  def test_finds_each_font_its_style_sheet_loads_beside_the_style_sheet
-    fonts = File.read(File.join(@site, "theme", "kumiko.css")).scan(%r{url\("(fonts/[^"]+)"\)}).flatten
-
-    refute_empty fonts
-    fonts.each { assert_path_exists File.join(@site, "theme", it) }
-  end
-
   def test_leaves_the_theme_s_files_out_of_the_version_s_folder = %w[fonts kumiko.css code-colors.css a11y-syntax-highlighting-license.txt js/theme.js js/kumiko.js].each { refute_path_exists File.join(@site, "v1.2", it) }
 
   def test_marks_the_page_being_read_in_the_index = assert_includes read("doc/tour/start_md.html"), %(<a href="../../doc/tour/start_md.html" aria-current="page">Start here</a>)
@@ -101,11 +81,40 @@ class KumikoTest < Minitest::Test
 
   def test_names_the_version_in_the_footer = assert_includes read("doc/guide_md.html"), "<p>Shop v1.2.1, the latest release</p>"
 
-  def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "kumiko.css"))[/^  & video\s*\{[^}]*\}/], "max-width: min(100%, 72ch); height: auto;"
-
   private def style = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Kumiko, sheets: [])
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))
+end
+
+class KumikoFilesTest < Minitest::Test
+  def setup
+    @site = Dir.mktmpdir("rdoculous-kumiko-test-")
+    RDoculous::Theme::Kumiko.beside_versions.each { it.write(@site) }
+  end
+
+  def teardown = FileUtils.rm_rf(@site)
+
+  def test_writes_the_fonts_with_their_licenses = %w[
+    fonts/zen-kaku-gothic-new-latin-400-normal.woff2
+    fonts/zen-kaku-gothic-new-latin-ext-700-normal.woff2
+    fonts/iosevka-subset-400-normal.woff2
+    fonts/iosevka-subset-700-normal.woff2
+    fonts/noto-sans-latin-wght-normal.woff2
+    fonts/licenses/ZenKakuGothicNew-OFL.txt
+    fonts/licenses/Iosevka-OFL.txt
+    fonts/licenses/NotoSans-OFL.txt
+  ].each { assert_path_exists File.join(@site, "theme", it) }
+
+  def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes File.read(File.join(@site, "theme", "a11y-syntax-highlighting-license.txt")), "Copyright (c) 2017 Eric Bailey"
+
+  def test_finds_each_font_its_style_sheet_loads_beside_the_style_sheet
+    fonts = File.read(File.join(@site, "theme", "kumiko.css")).scan(%r{url\("(fonts/[^"]+)"\)}).flatten
+
+    refute_empty fonts
+    fonts.each { assert_path_exists File.join(@site, "theme", it) }
+  end
+
+  def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "kumiko.css"))[/^  & video\s*\{[^}]*\}/], "max-width: min(100%, 72ch); height: auto;"
 end
 
 class KumikoOfOneVersionTest < Minitest::Test

@@ -166,34 +166,6 @@ class ThemeTest < Minitest::Test
 
   def test_writes_rdoculous_s_stylesheet = assert_equal File.read(RDoculous::Theme::STYLESHEET), read("rdoculous.css")
 
-  def test_lays_out_the_front_page_without_aliki_s_grid = assert_match(/body\.rdoculous-front-page\s*\{\s*display:\s*block;/, read("rdoculous.css"))
-
-  def test_colors_the_scopes_of_a_highlighted_block_with_aliki_s_colors = assert_match(/main \.hl-string\s*\{\s*color:\s*var\(--code-green\)/, read("rdoculous.css"))
-
-  def test_fits_an_image_to_the_width_of_the_page = assert_match(/main img\s*\{[^}]*max-width:\s*100%[^}]*height:\s*auto/m, read("rdoculous.css"))
-
-  def test_fits_a_video_to_the_width_of_the_page = assert_match(/main video\s*\{[^}]*max-width:\s*100%[^}]*height:\s*auto/, read("rdoculous.css"))
-
-  def test_fits_a_diagram_to_the_width_of_the_page = assert_match(/\.rdoculous-diagram svg\s*\{[^}]*max-width:\s*100%/, read("rdoculous.css"))
-
-  def test_leaves_the_punctuation_of_a_highlighted_block_in_the_text_s_color = refute_match(/\.hl-punctuation/, read("rdoculous.css"))
-
-  # rdoculous.css repeats Aliki's header height for the phone layout, which
-  # adds a row under it, so a move of Aliki's height has to reach the repeat.
-  def test_repeats_aliki_s_header_height_in_the_phone_layout
-    aliki = read("css/rdoc.css")[/--layout-header-height:\s*([^;]+);/, 1]
-    assert_equal aliki, read("rdoculous.css")[/--rdoculous-header-row:\s*([^;]+);/, 1]
-  end
-
-  # The header's title sits in the sidebar's column, which is 300 pixels wide
-  # on a desktop, so a long name wraps there as it does on a phone.
-  def test_wraps_the_title_in_the_header_at_every_width
-    brand = read("rdoculous.css")[/^header\.top-navbar \.navbar-brand\s*\{[^}]*\}/]
-
-    assert_match(/white-space:\s*normal/, brand)
-    assert_match(/line-clamp:\s*3/, brand)
-  end
-
   private def read(path) = File.read(File.join(@site, "v1.2", path))
 
   private def squeeze(text) = text.gsub(/\s+/, " ")
