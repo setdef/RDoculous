@@ -1,50 +1,37 @@
 module RDoculous
   class Index
-    # One version as the index page's template sees it.
+    # One version, as a template of the front page gets it. Strings aren't
+    # escaped.
     class Entry < Data
-      # The version's label: trunk, or the release's tag, such as v1.2.3,
-      # without the mark that the switcher gives the latest version.
+      # The version's label, such as trunk or v1.2.3.
       attr_reader name: String
 
-      # The path from the site's root to the main page of the version's docs,
-      # such as v1.2/index.html.
+      # The path in the site of the main page of the version's docs.
       attr_reader href: String
 
-      # The path of the version's folder from the site's root, such as trunk
-      # or v1.2.
+      # The path in the site of the version's folder, not a SiteFolder.
       def folder: () -> String
 
-      # Whether the version is the latest one, which the switcher marks and
-      # whose docs latest/ holds.
+      # Whether the version is the latest.
       attr_reader latest: bool
 
-      # The release's version as SemVer 2.0.0 writes it, such as 1.2.3, or nil
-      # for trunk and for a release whose tag isn't a SemVer version after its
-      # v.
+      # The version in SemVer's form, or nil for trunk or a tag that isn't in
+      # it.
       attr_reader semver: String?
 
-      # The release's version as RubyGems writes it, such as 1.2.3, or nil for
-      # trunk.
+      # The version in RubyGems' form, or nil for trunk.
       attr_reader gem_version: String?
 
-      # The entry of +version+, which is the latest version when it has the
-      # folder of +latest+.
+      # The entry of +version+, on a site whose latest version is +latest+.
       def self.of: (_Version version, latest: _Version) -> Entry
 
-      # The entry of +version+, whose link in the version switcher is +link+.
+      # The entry of +version+, whose link in the switcher is +link+.
       def self.at: (Switcher::Link link, _Version version) -> Entry
 
-      # The entry of the version labeled +name+, whose docs are in +folder+
-      # and whose main page is at +href+, which is the latest version when
-      # +latest+, and whose version SemVer writes as +semver+ and RubyGems as
-      # +gem_version+.
+      # An entry with these values. +folder+ is the version's SiteFolder.
       def self.new: (String name, String href, SiteFolder folder, bool latest, String? semver, String? gem_version) -> instance
                   | (name: String, href: String, folder: SiteFolder, latest: bool, semver: String?, gem_version: String?) -> instance
 
-      # The entry of the version labeled +name+, whose docs are in +folder+
-      # and whose main page is at +href+, which is the latest version when
-      # +latest+, and whose version SemVer writes as +semver+ and RubyGems as
-      # +gem_version+.
       def initialize: (String name, String href, SiteFolder folder, bool latest, String? semver, String? gem_version) -> void
                     | (name: String, href: String, folder: SiteFolder, latest: bool, semver: String?, gem_version: String?) -> void
     end
