@@ -1,20 +1,18 @@
 module RDoculous
   module ClassPage
-    # What a class page shows of one of its constants, which belong to the
-    # class, so each is written after ::.
+    # A constant on a class page.
     class Constant < Member
-      # The title of the group of a section's constants.
+      # The title of a group of constants.
       def self.title: () -> String
 
-      # The Ruby notation of the group of a section's constants, ::.
+      # The Ruby notation for a group of constants.
       def self.listed_sigil: () -> String
 
-      # The constant's name, the id of its entry, as Aliki gives it.
+      # The id of the constant's entry on the page.
       def id: () -> String
 
       private
 
-      # ::, since a constant belongs to the class.
       def sigil: () -> String
     end
   end

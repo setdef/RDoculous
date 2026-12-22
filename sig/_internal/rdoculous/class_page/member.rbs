@@ -1,32 +1,27 @@
 module RDoculous
   module ClassPage
-    # What a class page shows of one of its members: its Ruby notation and
-    # the id of its entry. Constant, Attribute, and Routine say more of
-    # their kind.
+    # A member of a class on its page. Strings are plain text.
     class Member < Data
-      # The constant, attribute, or method.
+      # The constant, attribute, or method, as RDoc has it.
       attr_reader code_object: untyped
 
-      # What a page shows of each of +code_objects+.
+      # Each of +code_objects+ as a member.
       def self.all: (Array[untyped] code_objects) -> Array[instance]
 
-      # What a page shows of +code_object+.
+      # The member +code_object+.
       def self.new: (untyped code_object) -> instance
                   | (code_object: untyped) -> instance
 
-      # What a page shows of +code_object+.
       def initialize: (code_object: untyped) -> void
 
-      # Its Ruby notation: its name after :: when it belongs to the class,
-      # and after # when it belongs to the class's instances.
+      # The member's name after its Ruby notation, such as ::new or #add.
       def code: () -> String
 
-      # The id of its entry on the class's page, as Aliki gives it.
+      # The id of the member's entry on the page.
       def id: () -> String
 
       private
 
-      # The mark before its name: :: or #.
       def sigil: () -> String
     end
   end

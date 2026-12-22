@@ -1,43 +1,40 @@
 module RDoculous
   module ClassPage
-    # The constants or the attributes in a section of a class's page.
+    # The constants or the attributes in one section of a class page. A
+    # template can treat it as a MethodGroup.
     class Group < Data
       # The id of the section's heading.
       attr_reader aref: String
 
-      # The kind of the group's members, Constant or Attribute, which names
-      # the group and shows each member.
+      # What the members are.
       attr_reader kind: singleton(Constant) | singleton(Attribute)
 
-      # The constants or the attributes.
+      # The constants or attributes, as RDoc has them.
       attr_reader code_objects: Array[untyped]
 
-      # The group of +code_objects+, of +kind+, in the section whose
-      # heading's id is +aref+.
+      # The group of +code_objects+, all of +kind+, in the section with the id
+      # +aref+.
       def self.new: (String aref, singleton(Constant) | singleton(Attribute) kind, Array[untyped] code_objects) -> instance
                   | (aref: String, kind: singleton(Constant) | singleton(Attribute), code_objects: Array[untyped]) -> instance
 
-      # The group of +code_objects+, of +kind+, in the section whose
-      # heading's id is +aref+.
       def initialize: (aref: String, kind: singleton(Constant) | singleton(Attribute), code_objects: Array[untyped]) -> void
 
-      # The id of its heading, as Aliki's class page gives it, such as
-      # untitled-constants.
+      # The id of the group's heading.
       def heading: () -> String
 
-      # Its title: Constants or Attributes.
+      # The group's title, as plain text.
       def title: () -> String
 
-      # The Ruby notation of its members.
+      # The Ruby notation of the group's members.
       def sigil: () -> String
 
-      # nil: only a group of methods has a block with an id of its own.
+      # Nil: unlike a MethodGroup, the group has a single id.
       def details: () -> nil
 
-      # What the page shows of each of its members.
+      # Each member, as the page shows it.
       def members: () -> Array[Member]
 
-      # Whether it has no members, so the page leaves it out.
+      # Whether the group has no members.
       def empty?: () -> bool
     end
   end

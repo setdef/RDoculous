@@ -1,18 +1,15 @@
 module RDoculous
   module ClassPage
-    # What a class page shows of one of its methods: its signatures.
+    # A method on a class page.
     class Routine < Member
-      # The method's signatures, one for each line of its call-seq, or else
-      # its name and parameters.
+      # A signature for each line of the method's call-seq, or else one of its
+      # name and parameters.
       def signatures: () -> Array[Signature]
 
       private
 
-      # The lines of its call-seq, or else its plain signature.
       def lines: () -> Array[String]
 
-      # Its name and parameters, or its name alone when RDoc says it has a
-      # call-seq but gives none.
       def plain: () -> String
     end
   end

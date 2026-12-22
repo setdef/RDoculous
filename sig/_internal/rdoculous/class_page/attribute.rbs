@@ -1,15 +1,15 @@
 module RDoculous
   module ClassPage
-    # What a class page shows of one of its attributes.
+    # An attribute on a class page.
     class Attribute < Member
-      # The method that declares an attribute, by RDoc's letters for it.
+      # The method that declares an attribute, by RDoc's letters for its
+      # access.
       ACCESS: Hash[String, String]
 
-      # The title of the group of a section's attributes.
+      # The title of a group of attributes.
       def self.title: () -> String
 
-      # The Ruby notation of the group of a section's attributes, #, since
-      # most belong to the class's instances.
+      # The Ruby notation for a group of attributes.
       def self.listed_sigil: () -> String
 
       # The method that declares the attribute, such as attr_reader.

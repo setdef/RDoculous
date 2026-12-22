@@ -1,9 +1,8 @@
 module RDoculous
   module ClassPage
-    # The methods of one type and visibility in a section of a class's
-    # page, such as its protected instance methods.
+    # The methods of one type and visibility in one section of a class page.
     class MethodGroup < Data
-      # The Ruby notation of a method by its type.
+      # The Ruby notation of a method, by its type.
       SIGILS: Hash[String, String]
 
       # The id of the section's heading.
@@ -15,43 +14,37 @@ module RDoculous
       # The methods' visibility, such as :public.
       attr_reader visibility: Symbol
 
-      # The methods.
+      # The methods, as RDoc has them.
       attr_reader code_objects: Array[RDoc::AnyMethod]
 
-      # The group of +code_objects+, methods of +type+ and +visibility+, in
-      # the section whose heading's id is +aref+.
+      # The group of +code_objects+, all of +type+ and +visibility+, in the
+      # section with the id +aref+.
       def self.new: (String aref, String type, Symbol visibility, Array[RDoc::AnyMethod] code_objects) -> instance
                   | (aref: String, type: String, visibility: Symbol, code_objects: Array[RDoc::AnyMethod]) -> instance
 
-      # The group of +code_objects+, methods of +type+ and +visibility+, in
-      # the section whose heading's id is +aref+.
       def initialize: (aref: String, type: String, visibility: Symbol, code_objects: Array[RDoc::AnyMethod]) -> void
 
-      # The id of its heading, as Aliki's class page gives it, such as
-      # public-class-untitled-methods.
+      # The id of the group's heading.
       def heading: () -> String
 
-      # The id of its block, as Aliki's class page gives it, such as
-      # public-class-untitled-method-details.
+      # The id of the block around the group.
       def details: () -> String
 
-      # Its title, such as Protected instance methods, or Class methods for
-      # public ones.
+      # The group's title, as plain text. It gives the visibility unless that
+      # is public.
       def title: () -> String
 
-      # The Ruby notation of its methods: :: for a class's, # for an
-      # instance's.
+      # The Ruby notation of the group's members.
       def sigil: () -> String
 
-      # What the page shows of each of its methods.
+      # Each method, as the page shows it.
       def members: () -> Array[Routine]
 
-      # Whether it has no methods, so the page leaves it out.
+      # Whether the group has no methods.
       def empty?: () -> bool
 
       private
 
-      # The start of its ids: its visibility, its type, and its section's id.
       def kind: () -> String
     end
   end
