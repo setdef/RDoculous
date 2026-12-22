@@ -3,8 +3,8 @@
 require_relative "test_helper"
 
 class SanitizerTest < Minitest::Test
-  # Every feature of GitHub's Markdown whose HTML commonmarker writes with
-  # elements and attributes of its own.
+  # Every feature for which commonmarker writes elements or attributes of its
+  # own.
   FEATURES = <<~MARKDOWN
     # Title
 
@@ -73,7 +73,6 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_frame = assert_equal "", clean(%(<iframe src="https://example.com"></iframe>))
 
-  # A video that GitHub hosts.
   VIDEO = "https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef"
 
   def test_keeps_the_player_of_a_video_attachment = assert_equal %(<video src="#{VIDEO}" controls muted><a href="#{VIDEO}">Demo</a></video>), clean(%(<video src="#{VIDEO}" controls muted><a href="#{VIDEO}">Demo</a></video>))

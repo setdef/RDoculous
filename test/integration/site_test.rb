@@ -198,7 +198,7 @@ class SiteTest < Minitest::Test
     assert_path_exists File.join(output, folder, "examples", "../doc/images/cart.png")
   end
 
-  # Reads every finished page, the templates' too, which the build's own check doesn't.
+  # The build's own check doesn't read the links that templates write.
   def test_leads_every_link_of_every_page_of_every_version_somewhere
     notes = RDoculous::PageNotes.new
     Dir.glob("**/*.html", base: output).each { notes.html(it, File.read(File.join(output, it))) }
@@ -227,21 +227,15 @@ class SiteTest < Minitest::Test
     def front_pages(look) = [RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT)]
   end
 
-  # A project whose settings put trunk's docs at the site's root, in place
-  # of the front page.
   class RootedProject < Project
     def front_pages(_look) = []
   end
 
-  # A project whose settings put the latest version's docs at the site's
-  # root, in place of the front page and of latest/.
   class LatestRootedProject < RootedProject
     def latest = versions.last
     def latest_folder = RDoculous::SiteFolder::ROOT
   end
 
-  # A version that notes what the output folder's parent holds while the
-  # site builds.
   Peeking = Data.define(:parent, :seen) do
     def label = "trunk"
     def folder = RDoculous::SiteFolder.new(["trunk"])
@@ -408,7 +402,6 @@ puts 1
     repository&.delete
   end
 
-  # A project whose settings put trunk's docs at the site's root.
   ROOT_TRUNK = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\nOn trunk.\n", "doc/guide.md" => "# Guide\n\n$x^2$\n" })
 
   RELEASE = Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), { "README.md" => "# Cart\n\nRelease 0.1.0.\n" })
@@ -454,8 +447,8 @@ puts 1
     assert_empty RDoculous::Pages.new(public, [notes]).broken_links
   end
 
-  # RDoculous copies an image that has no page to the path a page gives, dot
-  # and all, where RDoc writes a dot in the path of a page as an underscore.
+  # RDoc writes the dot in a page's path as an underscore, so only a copied file
+  # can take the path v0.1/.
   def test_refuses_docs_at_the_root_that_have_a_folder_the_site_puts_beside_them = %w[latest libraries v0.1].each do |name|
     in_folder do |public|
       version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\n![Logo](#{name}/logo.png)\n", "#{name}/logo.png" => "\x89PNG\0" })
@@ -467,8 +460,6 @@ puts 1
 
   TRUNK = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n\nOn trunk.\n" })
 
-  # The settings of a project that name folio, a theme of its own
-  # templates.
   module Folio
     def style(_folder) = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: [])
   end
@@ -614,16 +605,12 @@ puts 1
 
   private def folio(kind) = Class.new(kind) { include Folio }
 
-  # The file that each style sheet, script, and preloaded font of each page
-  # in the site in +public+ leads to.
   private def loaded_files(public) = Dir.glob("**/*.html", base: public).flat_map do |page|
     File.read(File.join(public, page)).scan(/<(?:link|script)\b[^>]*?(?:href|src)="([^"?]+)/).flatten.map { File.expand_path(it, File.join(public, File.dirname(page))) }
   end.uniq
 
-  # The shop's site, built for the test that reads it. A build shared by the
-  # tests of a class runs its code in the first test alone, so Poka-Yoke
-  # Mutation would count that test as the only control of the code and run no
-  # other test with a defect in it.
+  # Each test builds its own site. With a shared build, Poka-Yoke Mutation would
+  # check the code that builds it with the first test alone.
   private def output = @output ||= build_into(File.join(@parent = Dir.mktmpdir("rdoculous-site-test-"), "public")).first
 
   private def build_into(output, project: RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: nil)))

@@ -37,8 +37,8 @@ class ClassPageMemberTest < Minitest::Test
 
   def test_keeps_a_receiver_inside_the_arguments = assert_equal "brew(kettle.water)", RDoculous::ClassPage::Signature.of("brew", "brew(kettle.water)").call
 
-  # A method that RDoc says has a call-seq, though it gives none, such as an
-  # alias of a method documented in C.
+  # RDoc's has_call_seq? is true of an alias even when call_seq, which leaves
+  # out the lines for the method's other names, is nil.
   Seqless = Data.define(:name) do
     def singleton = false
     def call_seq = nil
@@ -149,8 +149,6 @@ class ClassPageAncestorsTest < Minitest::Test
     end
   RUBY
 
-  # Ruby's own order for this hierarchy, from Kettle.ancestors, is Kettle,
-  # Strength, Comparable, Vessel, Object.
   def test_lists_a_class_s_ancestors_in_the_order_ruby_looks_methods_up = assert_equal(
     [["Teapot::Kettle", "this class"], ["Teapot::Strength", "included"], %w[Comparable included], ["Teapot::Vessel", "superclass"], %w[Object superclass]],
     ancestors("Teapot::Kettle").map { [it.name, it.relation] }

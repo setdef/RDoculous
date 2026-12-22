@@ -17,9 +17,9 @@ class GitTest < Minitest::Test
     assert_equal texts.map(&:b), git.blobs(ids.reverse).reverse
   end
 
-  # Windows refuses a file name with a line break in it, and so does Git for
-  # Windows unless core.protectNTFS is off, so that name goes into git's index
-  # without a file on disk.
+  # Windows refuses a file name with a line break, so this one goes into Git's
+  # index alone. Git for Windows refuses it there too, unless core.protectNTFS
+  # is off.
   def test_lists_what_git_separates_with_nul_bytes
     @repository.write("a b.md" => "").git("add", "a b.md")
     @repository.git("-c", "core.protectNTFS=false", "update-index", "--add", "--cacheinfo", "100644,#{EMPTY_BLOB},c\nd.md")

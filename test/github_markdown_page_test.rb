@@ -4,10 +4,8 @@ require_relative "test_helper"
 require_relative "support/parts"
 
 class GitHubMarkdownPageTest < Minitest::Test
-  # A page beside doc/guide.md, for a run that holds the page a link leads to.
   TOUR = { "doc/tour.md" => "# Tour\n" }.freeze
 
-  # A script that a run whose part is Parts.scripts gives a listing.
   APP = { "demos/app.js" => "start();\n" }.freeze
 
   def test_makes_a_page = assert_predicate file("doc/guide.md", "# Guide\n"), :text?

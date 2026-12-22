@@ -3,7 +3,6 @@
 require_relative "test_helper"
 
 class PageTest < Minitest::Test
-  # A file as RDoc parsed it, with only what a page reads of it.
   Parsed = Data.define(:path, :http_url, :full_name, :page_name, :comment) do
     def parse(comment) = RDoc::Markdown.parse(comment)
   end

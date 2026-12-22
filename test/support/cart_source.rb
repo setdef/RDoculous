@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# The Ruby of a class whose page has every kind of id the class page of
-# RDoc's Aliki theme gives: a class, sections, constants, attributes, and
-# methods of each visibility.
+# A class whose page has every kind of id that Aliki's class page gives.
 module CartSource
   RUBY = <<~RUBY
     module Shop

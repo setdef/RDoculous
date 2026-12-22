@@ -2,10 +2,6 @@
 
 require_relative "../test_helper"
 
-# bin/setup compiles the gems written in Rust, whose build loads libclang, and a
-# stock Linux or Windows computer has none, so mise.toml installs one there: on
-# ARM64 Windows, MSYS2's. A stock Windows computer has no C compiler or make
-# either, for the gems written in C, so mise.toml installs MSYS2's there.
 class MiseTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
   MISE = File.read(File.join(ROOT, "mise.toml"))

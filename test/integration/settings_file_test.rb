@@ -249,8 +249,6 @@ class SettingsFileTest < Minitest::Test
 
   private def failure(text) = assert_raises(RDoculous::Error) { settings(text) }.message
 
-  # The message of the error that a settings file given at +path+, relative to
-  # the test's folder, raises: a file with +text+, or else a folder.
   private def given_failure(path, text)
     file = File.join(@root, path)
     text ? File.binwrite(file, text) : FileUtils.mkdir_p(file)
@@ -273,9 +271,6 @@ class SettingsFileTest < Minitest::Test
     repository&.delete
   end
 
-  # The message of the error that a settings file with +text+ raises in a
-  # repository that holds +files+ and, when +link+ gives a path and a target, a
-  # symbolic link. ROOT in +text+ is the repository's root.
   private def stopped(text, files: {}, link: nil)
     repository = Repository.new.write({ "README.md" => "# Shop\n", **files })
     File.symlink(link.last, File.join(repository.root, link.first)) if link

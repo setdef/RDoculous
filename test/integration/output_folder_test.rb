@@ -141,9 +141,9 @@ class OutputFolderTest < Minitest::Test
     assert_empty Dir.children(elsewhere)
   end
 
-  # A signal reaches the main thread at any instant. This makes it arrive just
-  # before the +nth+ call of +method+, so the test picks the instant instead of
-  # racing for it. A prepended module stays, so +disarm+ ends its effect.
+  # Raises a signal's exception just before the +nth+ call of +method+, so that
+  # the test doesn't race for that instant. Ruby can't undo a prepend, so
+  # #disarm ends its effect.
   class Signal < Module
     def initialize(method, nth, signal, message)
       super()
@@ -162,8 +162,6 @@ class OutputFolderTest < Minitest::Test
     def disarm = @armed = false
   end
 
-  # Stands in for the clock that Time.now reads, so the test sets the time at
-  # each instant of a build. Like a Signal, it ends its effect on +disarm+.
   class Clock < Module
     attr_accessor :time
 
@@ -212,9 +210,8 @@ class OutputFolderTest < Minitest::Test
     File.write(File.join(folder, path), text)
   end
 
-  # Runs RDoc, as `rdoc --output` does, on one file, into +folder+. RDoculous
-  # prepends FlaglessOutput to RDoc's runner, so this calls the method it
-  # wraps, which keeps created.rid as `rdoc` does.
+  # RDoculous prepends FlaglessOutput, which leaves out created.rid, to RDoc's
+  # runner, so this calls the method under it.
   private def rdoc(folder, *flags) = Dir.mktmpdir do |project|
     File.write(File.join(project, "cart.rb"), "# A cart.\nclass Cart; end\n")
     document = RDoc::RDoc.instance_method(:document).super_method

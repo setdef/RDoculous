@@ -6,7 +6,6 @@ require_relative "test_helper"
 class AmbiguityTest < Minitest::Test
   AMBIGUOUS = "<frameset><script>1</script></frameset>"
 
-  # The one place that depends on the text of selma's message.
   def test_matches_the_error_selma_gives_for_ambiguous_html
     error = assert_raises(RuntimeError) { Selma::Rewriter.new.rewrite(AMBIGUOUS) }
 

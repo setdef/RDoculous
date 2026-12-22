@@ -2,10 +2,6 @@
 
 require_relative "repository"
 
-# A project with three minor versions, a prerelease, and changes in its
-# checkout, whose guide and examples show an image, and whose settings give
-# its examples' Ruby files pages, made once for the tests that read it, and
-# deleted when they end.
 module Shop
   def self.repository = @repository ||= build
 

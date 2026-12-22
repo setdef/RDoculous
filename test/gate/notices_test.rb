@@ -6,11 +6,6 @@ require "yaml"
 require_relative "../test_helper"
 require_relative "../../tasks/notices/notices"
 
-# LICENSE-crates.txt holds the licenses of the crates that the app's gems
-# compile into their extensions, which `rake notices` writes from what cargo
-# metadata says each gem's extension depends on, and says where the app holds
-# the source of each crate whose license asks for it, which `rake sources`
-# downloads.
 class NoticesTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 
@@ -25,8 +20,6 @@ class NoticesTest < Minitest::Test
     assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write LICENSE-crates.txt again"
   end
 
-  # A crate can be a dependency on one platform alone, so the notices cover
-  # each platform that a release ships an app for.
   def test_the_notices_cover_every_platform_of_ci_s_app_job
     rows = YAML.safe_load_file(File.join(ROOT, ".github/workflows/ci.yml")).dig("jobs", "app", "strategy", "matrix", "include")
 

@@ -16,8 +16,6 @@ class FolioTest < Minitest::Test
 
   PAGES = [*ThemeTest::PAGES, "Shop/Cart.html"].freeze
 
-  # The ids that folio's templates give a page, beside the ids of the
-  # content they show.
   TEMPLATE_IDS = %w[content search-field search-results index folio-ancestors-heading folio-contents-heading].freeze
 
   def setup
@@ -111,15 +109,14 @@ class FolioFilesTest < Minitest::Test
     fonts.each { assert_path_exists File.join(@site, "theme", it) }
   end
 
-  # On GitHub, images that follow each other in a paragraph, such as a
-  # README's badges, sit side by side, which a display on the images stops.
+  # A display on images would stop a README's badges from sitting side by side,
+  # as they do on GitHub.
   def test_flows_a_page_s_images_in_a_line = refute_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column img\s*\{[^}]*\}/], "display"
 
   def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column video\s*\{[^}]*\}/], "max-width: min(100%, var(--folio-measure)); height: auto;"
 end
 
 class FolioOfOneVersionTest < Minitest::Test
-  # A version of guides alone, with no class or module.
   VERSION = ThemeTest::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemeTest::FILES.reject { |path, _| path.end_with?(".rb") })
 
   def setup
@@ -139,7 +136,6 @@ class FolioOfOneVersionTest < Minitest::Test
 end
 
 class FolioFrontPageTest < Minitest::Test
-  # A release as the front page lists it.
   Release = Data.define(:label, :folder) do
     def semver = label
     def gem_version = label

@@ -5,8 +5,6 @@ require_relative "../test_helper"
 require_relative "../support/cart_source"
 
 class ReferenceTest < Minitest::Test
-  # A version whose docs are built from +files+, and which holds +others+
-  # too, such as images.
   Version = Data.define(:files, :others, :main_page) do
     def folder = RDoculous::SiteFolder.new(["v1.2"])
     def label = "v1.2.3"
@@ -250,7 +248,6 @@ class ReferenceTest < Minitest::Test
     assert_includes notes.links.map { [it.page, it.href] }, ["v1.2/examples/cart/README_md.html", "../../index.html"]
   end
 
-  # The ids that Aliki's header, sidebar, icons, and table of contents give a page.
   TEMPLATE_IDS = <<~IDS.split.freeze
     toc-nav table-of-contents classindex-section parent-class-section includes-section extends-section sections-section home-section
     sidebar-navigation sidebar-navigation-toggle
@@ -271,12 +268,8 @@ class ReferenceTest < Minitest::Test
     assert_includes docs.anchors.fetch("v1.2/Shop.html"), "module-shop-prices"
   end
 
-  # The sidebar of section "Examples" path="examples/**" with-files="rb", so
-  # that each example's Ruby file gets a page.
   EXAMPLES = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: "Examples", pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]))
 
-  # The sidebar of section "Code" with-files="rb,rbs", so that each Ruby file
-  # and signature gets a page.
   CODE = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))]))
 
   private def write(files, site, others: {}, style_sheets: [], main_page: nil, sidebar: RDoculous::Sidebar::DEFAULT)

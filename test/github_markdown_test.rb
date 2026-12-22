@@ -3,14 +3,10 @@
 require_relative "test_helper"
 
 class GitHubMarkdownTest < Minitest::Test
-  # A sanitizer that marks what it was given, so a test sees that the page
-  # went through it.
   class Marking
     def clean(html, page:) = "<!-- cleaned -->#{html}"
   end
 
-  # A sanitizer that counts the pages it cleans, which is the number of times
-  # the page was rendered.
   class Counting
     attr_reader :cleaned
 
@@ -160,10 +156,8 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_leaves_a_thematic_break_that_doesn_t_open_the_file_alone = assert_includes html("Text.\n\n---\nkey: value\n---\n"), "<hr />"
 
-  # A video that GitHub hosts.
   VIDEO = "https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef"
 
-  # The player for VIDEO whose link a page wrote as +text+.
   def self.player(text = VIDEO) = %(<video src="#{VIDEO}" controls muted><a href="#{VIDEO}">#{text}</a></video>)
 
   def test_shows_a_video_attachment_alone_in_a_paragraph_as_a_player = assert_includes html("#{VIDEO}\n"), self.class.player
@@ -208,7 +202,6 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_links_an_attachment_whose_url_goes_on = %w[/ ?raw=1 #t=1 0].each { refute_includes html("#{VIDEO}#{it}\n"), "<video", it }
 
-  # URLs that differ from an attachment's in one part each.
   NO_VIDEOS = [
     VIDEO.sub("https:", "http:"),
     VIDEO.sub("github.com", "example.com"),

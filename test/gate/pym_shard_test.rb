@@ -5,9 +5,6 @@ require "yaml"
 require_relative "../test_helper"
 require_relative "../../tasks/pym/shard"
 
-# CI splits Poka-Yoke Mutation's scope into shards, one job each, and the
-# release waits for every one. Together the shards have to verify each file
-# of the scope once, or a file would go unverified.
 class PymShardTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
   PATHS = %w[lib/a.rb lib/b.rb lib/c/d.rb lib/c/e.rb lib/f.rb lib/g.rb lib/h.rb lib/i.rb].freeze
@@ -18,7 +15,6 @@ class PymShardTest < Minitest::Test
     assert_equal PATHS.sort, files.sort
   end
 
-  # So that a shard's time changes only with the files that changed.
   def test_a_file_keeps_its_shard_when_another_file_is_added
     before = (1..3).map { PymShard.new(number: it, count: 3).files(PATHS) }
     after = (1..3).map { PymShard.new(number: it, count: 3).files(%w[lib/0.rb] + PATHS) - %w[lib/0.rb] }

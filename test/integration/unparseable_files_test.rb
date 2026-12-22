@@ -4,7 +4,6 @@ require "stringio"
 require_relative "../test_helper"
 
 class UnparseableFilesTest < Minitest::Test
-  # A version whose docs are built from +files+.
   Version = Data.define(:files) do
     def folder = RDoculous::SiteFolder.new(["v0.9"])
     def label = "v0.9.1"
@@ -63,10 +62,9 @@ class UnparseableFilesTest < Minitest::Test
     refute_includes @err.string, Dir.tmpdir
   end
 
-  # RDoc reads the version's files from a temporary folder beside this test's,
-  # so ../../ leaves it, and the name after that reaches this test's.
   def test_stops_the_build_at_an_include_outside_the_version
     File.write(File.join(@site, "secret.txt"), "A secret.\n")
+    # RDoc reads the version's files from a temporary folder beside this one.
     outside = "../../#{File.basename(@site)}/secret.txt"
     error = assert_raises(RDoculous::Error) { capture_io { build("lib/shop.rb" => "# :include: #{outside}\nmodule Shop\nend\n") } }
 

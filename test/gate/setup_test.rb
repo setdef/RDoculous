@@ -5,14 +5,13 @@ require "rubygems/package"
 require "tmpdir"
 require_relative "../test_helper"
 
-# Each test runs bin/setup with a mise of its own first on PATH, which records
-# its arguments, so the tests neither install a tool nor change the checkout's
-# git hooks.
 class SetupTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 
   def setup
     @bin = Dir.mktmpdir("rdoculous-setup-test-")
+    # Keeps bin/setup from installing tools and changing the checkout's Git
+    # hooks.
     stub("mise", %(echo "$*" >> "#{@bin}/mise.log"\n))
   end
 
@@ -51,7 +50,8 @@ class SetupTest < Minitest::Test
   def test_installs_the_gem_once
     run_installs_in_place
     gem_file = build_gem("pym", "0.2.0")
-    # The new GEM_HOME has no gems for the test run's Bundler to load.
+    # The test run's RUBYOPT loads Bundler, which can't find the project's gems
+    # in the empty GEM_HOME.
     environment = {
       "RDOCULOUS_PYM_GEM" => gem_file,
       "GEM_HOME" => @bin,
@@ -79,8 +79,6 @@ class SetupTest < Minitest::Test
     File.chmod(0o755, path)
   end
 
-  # Makes the stub of mise run the command that bin/setup gives it for
-  # installing Poka-Yoke Mutation, as mise does under its own environment.
   private def run_installs_in_place
     stub("mise", <<~SH)
       echo "$*" >> "#{@bin}/mise.log"
@@ -104,7 +102,7 @@ class SetupTest < Minitest::Test
   end
 
   private def setup_with(extra = {})
-    # mise sets RDOCULOUS_PYM_GEM where the tests run, so each test says where it is.
+    # mise sets RDOCULOUS_PYM_GEM in the environment of the test run.
     environment = { "PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}", "RDOCULOUS_PYM_GEM" => nil }.merge(extra)
     Open3.capture2e(environment, "bash", File.join(ROOT, "bin/setup"), chdir: ROOT)
   end

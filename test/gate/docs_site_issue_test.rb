@@ -6,17 +6,12 @@ require "tmpdir"
 require "yaml"
 require_relative "../test_helper"
 
-# When CI's Docs site job fails, the job after it opens an issue with a link
-# to the run, or comments on the one still open, and when a later attempt or
-# release publishes the site, it closes that issue. Each test runs the job's
-# step as YAML parses it and as GitHub runs a bash step, with a gh first on
-# PATH that logs each call and prints the open issue it is given, as gh api
-# prints it through the step's --jq filter.
 class DocsSiteIssueTest < Minitest::Test
   CI = YAML.safe_load_file(File.expand_path("../../.github/workflows/ci.yml", __dir__))
   JOB = CI.dig("jobs", "docs-issue")
   RUN_URL = "https://github.com/setdef/RDoculous/actions/runs/42/attempts/2"
 
+  # OPEN_ISSUE stands in for what gh api prints after its --jq filter.
   GH = <<~SH
     #!/bin/sh
     printf '%s\\n' "$*" >>"$CALLS"
@@ -90,6 +85,7 @@ class DocsSiteIssueTest < Minitest::Test
 
   private def run_step(result, open_issue: "")
     File.write(File.join(@folder, "open-issue"), open_issue.empty? ? "" : "#{open_issue}\n")
+    # GitHub Actions runs bash with these flags.
     Open3.capture2e(environment(result), "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", JOB.dig("steps", 0, "run"))
   end
 

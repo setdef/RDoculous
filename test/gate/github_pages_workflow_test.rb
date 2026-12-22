@@ -5,10 +5,6 @@ require "tmpdir"
 require "yaml"
 require_relative "../test_helper"
 
-# The workflow that projects call installs the release of RDoculous whose tag
-# points at the commit of the workflow that the caller pinned. Each test runs
-# the step that finds it, as YAML parses it and as GitHub runs a bash step,
-# with a git first on PATH that lists the given tags as git ls-remote does.
 class GitHubPagesWorkflowTest < Minitest::Test
   WORKFLOW = YAML.safe_load_file(File.expand_path("../../.github/workflows/github-pages.yml", __dir__))
   STEP = WORKFLOW.dig("jobs", "build", "steps").find { it["id"] == "release" }
@@ -51,6 +47,7 @@ class GitHubPagesWorkflowTest < Minitest::Test
     File.write(File.join(@folder, "git"), %(#!/bin/sh\n[ "$*" = "ls-remote --tags https://github.com/setdef/RDoculous.git" ] && exec cat "#{@folder}/tags"\nexit 2\n))
     File.chmod(0o755, File.join(@folder, "git"))
     File.write(output_file, "")
+    # GitHub Actions runs bash with these flags.
     Open3.capture2e(environment, "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", STEP.fetch("run"))
   end
 

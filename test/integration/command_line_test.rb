@@ -99,10 +99,9 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
-  # RDoc reads each version's files from a temporary folder beside this
-  # test's, so ../../ leaves it, and the name after that reaches this test's.
   def test_stops_a_build_whose_page_includes_a_file_outside_the_project
     File.write(File.join(@folder, "secret.txt"), "A secret.\n")
+    # RDoc reads the version's files from a temporary folder beside this one.
     outside = "../../#{File.basename(@folder)}/secret.txt"
     repository = Repository.new.write("README.md" => "# Cart\n", "doc/guide.rdoc" => "= Guide\n\n:include: #{outside}\n").commit
     result = nil
@@ -136,9 +135,8 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
-  # Raises Interrupt, as Ruby does in the main thread on Ctrl-C, the first time
-  # the build says +line+, which it does after it has made the folder it builds
-  # in.
+  # Raises Interrupt as Ruby does on Ctrl-C. A build says which version it is
+  # building after it has made the folder that it builds in.
   class CtrlCAfter < StringIO
     def initialize(line)
       super()

@@ -3,8 +3,6 @@
 require_relative "../test_helper"
 
 class SchemaFileTest < Minitest::Test
-  # Schema reads these rules alone, so a rule of KDL Schema's that its
-  # schema gives beyond them would check nothing.
   READ = { "document" => %w[info node], "node" => %w[max value prop children], "value" => %w[min max type enum], "prop" => %w[required type enum], "children" => %w[node] }.freeze
 
   def test_s_schema_gives_only_rules_that_schema_reads

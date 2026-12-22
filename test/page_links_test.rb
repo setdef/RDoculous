@@ -4,8 +4,6 @@ require_relative "test_helper"
 require_relative "support/parts"
 
 class PageLinksTest < Minitest::Test
-  # The pages that the run writes beside doc/guide.md, by the parser that
-  # reads each.
   PAGES = { "demos/app.js" => RDoculous::Listing, %(doc/other".md) => RDoc::Parser::Simple }.freeze
 
   def test_leads_a_link_to_a_ruby_file_in_lib_without_a_listing_to_the_file = assert_includes link("../lib/shop/cart.rb#L3-L5"), 'href="../lib/shop/cart.rb#L3-L5"'
@@ -65,8 +63,7 @@ class PageLinksTest < Minitest::Test
     RDoc::Markup::ToHtmlCrossref.new(from_path, page).convert(RDoc::Markdown.parse("[the README](#{url})"))
   end
 
-  # A store whose reference has Shop::Cart, the class whose name the path
-  # lib/shop/cart.rb matches.
+  # Has Shop::Cart, whose page a link to lib/shop/cart.rb must not lead to.
   private def shop
     store = RDoc::Store.new(RDoc::Options.new)
     store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop").add_class(RDoc::NormalClass, "Cart")

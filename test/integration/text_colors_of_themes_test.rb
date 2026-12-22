@@ -4,22 +4,17 @@ require_relative "../test_helper"
 require_relative "../support/text_colors"
 
 class TextColorsOfThemesTest < Minitest::Test
-  # WCAG 2.2's contrast of text at level AAA, which each theme meets where it
-  # can, and at level AA, which it meets everywhere.
+  # WCAG 2.2's minimum contrast of text at levels AAA and AA.
   AAA = 7.0
   AA = 4.5
 
-  # The text colors that meet AA and fall short of AAA, each with the reason
-  # it can't meet AAA.
+  # Each of these needs a reason that it can't meet AAA.
   AA_ONLY = {
-    # Folio marks where the reader stands in its tint, and sets a link in a
-    # darker blue, so that a reader tells the two apart. Of folio's text, only
-    # the member a link led to is in the tint.
+    # Folio marks the reader's place in its tint, which must stay apart from the
+    # darker blue of its links.
     "folio-tint" => AA,
   }.freeze
 
-  # The rule of each theme for a ground that holds a page's content, whose
-  # content takes the text colors and grounds that rule redefines.
   CONTENT_GROUNDS = { RDoculous::Theme::Kumiko => ".kumiko .markdown-alert-caution" }.freeze
 
   THEMES = [RDoculous::Theme::Folio, RDoculous::Theme::Kumiko].freeze

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-# Markup of RDoc's as the Markdown that a page's Markdown file has of it, for
-# the tests of that file's parts.
 module Markup
   PAGES = Set["Teapot.html", "Teapot/Cup.html", "index.html", "doc/guide_md.html"]
 

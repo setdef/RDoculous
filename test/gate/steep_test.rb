@@ -3,11 +3,6 @@
 require_relative "../test_helper"
 require "steep"
 
-# Steep fails the gate on code it crashed on, couldn't parse, or doesn't
-# type, and on a constant or a variable that holds a value of another type
-# than its signature declares. By default, Steep reports each of them as a
-# hint or as information, and steep check prints neither, so without the
-# Steepfile's settings such code passes.
 class SteepTest < Minitest::Test
   STEEPFILE = Pathname(File.expand_path("../../Steepfile", __dir__))
 

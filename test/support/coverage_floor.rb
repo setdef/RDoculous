@@ -2,16 +2,13 @@
 
 require "simplecov"
 
-# Fails a run that leaves a line or a branch of lib/ untested. Only a run of
-# every test can pass, so `rake test` loads it, and a run of some of the tests
-# doesn't.
+# Only a run of every test can reach these minimums, so `rake test` loads this
+# file and a run of some of the tests doesn't.
 SimpleCov.start do
-  # The suite runs in one process, so there is nothing to merge, and a
-  # result left in coverage/ by an earlier run would otherwise only raise a
-  # warning about its age, which fails the run.
+  # SimpleCov would warn about the age of a result that an earlier run left in
+  # coverage/, and a warning fails the run.
   merging false
-  # SimpleCov counts each file under lib/, and counts one that no test
-  # loads as one with no line run.
+  # Counts a file that no test loads, too.
   cover "lib/**/*.rb"
   coverage :line do
     minimum 100, per: :file

@@ -9,9 +9,7 @@ class CanonicalLinkTest < Minitest::Test
 
   SETTING = %(canonical-root "https://example.com/docs"\n)
 
-  # A version with a page of each kind: a main page in a folder, so that it
-  # has a copy at its file's path, guides, a class, a source file, and an
-  # index of each folder.
+  # Has a page of each kind, including the copy of a main page in a folder.
   FILES = {
     "README.md" => "# Shop\n\nThe README.\n",
     "profile/README.md" => "# Org\n\nThe profile.\n",
@@ -24,8 +22,6 @@ class CanonicalLinkTest < Minitest::Test
 
   PAGES = %w[Shop.html README_md.html doc/guide_md.html doc/index.html examples/cart_rb.html examples/index.html index.html profile/README_md.html profile/index.html].freeze
 
-  # The front page, at the site's root, and each page of each version's
-  # folder, when the root setting is index.
   INDEXED = ["index.html", *%w[trunk v1.0 latest].product(PAGES).map { it.join("/") }].freeze
 
   def teardown = @folders.to_a.each { FileUtils.rm_rf(it) }
@@ -60,8 +56,6 @@ class CanonicalLinkTest < Minitest::Test
 
   private def front_page(settings) = File.read(File.join(build(FILES.merge("front.erb" => "<%= canonical_url || 'none' %>"), settings), "index.html"))
 
-  # The site has the +expected+ pages and no other, and each gives the address
-  # of its own file under BASE.
   private def assert_addressed(expected, settings)
     public = build(FILES, SETTING + SETTINGS + settings)
 

@@ -11,7 +11,6 @@ class InflectionTest < Minitest::Test
 
   def test_names_a_folder_by_its_name_humanized_with_each_word_capitalized = assert_equal "Notes For Contributors", RDoculous::Inflection.anchor_text("notes_for_contributors")
 
-  # The rows for folders of the table in setdef/RDoculous#123.
   def test_splits_a_folder_s_name_into_words_at_each_hyphen = assert_equal "Detailed Steps", RDoculous::Inflection.anchor_text("detailed-steps")
 
   def test_splits_a_folder_s_name_at_hyphens_and_underscores_alike = assert_equal "How To Pay", RDoculous::Inflection.anchor_text("how-to_pay")

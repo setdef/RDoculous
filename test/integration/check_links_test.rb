@@ -96,8 +96,8 @@ class CheckLinksTest < Minitest::Test
     assert_equal "# Tests\n", File.read(File.join(output, "trunk", "test/README.md"))
   end
 
-  # A repository of its own, since README.md and README.MD are one file on a
-  # file system that ignores case, as macOS's and Windows's do.
+  # A file system that ignores case, as on macOS and Windows, can't have both
+  # README.md and README.MD.
   def test_leads_a_link_to_a_markdown_file_whose_extension_is_in_capitals_to_its_page
     @repository.delete
     @repository = Repository.new

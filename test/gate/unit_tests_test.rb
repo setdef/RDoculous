@@ -3,9 +3,6 @@
 require "open3"
 require_relative "../test_helper"
 
-# `rake test:unit`, in the fast tier of the gate, runs the tests directly in
-# test/ with test/support/unit_tests.rb loaded. A slow test in the wrong folder
-# passes in every other run, so nothing else would find it.
 class UnitTestsTest < Minitest::Test
   UNIT_TESTS = File.expand_path("../support/unit_tests.rb", __dir__)
 

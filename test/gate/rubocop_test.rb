@@ -3,8 +3,6 @@
 require "yaml"
 require_relative "../test_helper"
 
-# RuboCop reads every rule from a file in this repository, so the gate needs
-# no network, and no rule changes without a commit here.
 class RubocopTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 
@@ -18,7 +16,6 @@ class RubocopTest < Minitest::Test
     end
   end
 
-  # The files a settings file inherits from, and the files they inherit from.
   private def inherited(path)
     file = File.join(ROOT, path)
     return [] if path.match?(%r{\A[a-z]+://}i) || !File.exist?(file)

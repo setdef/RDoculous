@@ -30,8 +30,6 @@ class ListingTest < Minitest::Test
 
   CART_TYPES = "module Shop\n  class Cart\n  end\nend\n"
 
-  # The docs of a version whose one section, without a pattern, gives its
-  # Ruby files and signatures listings.
   CODE = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))]))
 
   def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Listing, parser
@@ -98,8 +96,7 @@ class ListingTest < Minitest::Test
     assert_equal "examples/cart/app.rb includes ../../../secret.txt, which is outside the version's files", error.message
   end
 
-  # RDoc reads the file from disk to tell whether it is binary before it
-  # chooses a parser, so the file is written into a run's folder first.
+  # RDoc::Parser.for reads the file on disk, to tell whether it is binary.
   private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples, files: {}) = Dir.mktmpdir do |parent|
     run = File.join(parent, "version")
     files.merge(name => source).each do |file, text|
@@ -114,8 +111,7 @@ class ListingTest < Minitest::Test
     block_given? ? yield(made) : made
   end
 
-  # RDoc reads an included file when the parser scans, so the scan comes
-  # before the run's folder goes.
+  # The scan reads included files, so it comes before the folder is deleted.
   private def file(source = SOURCE, **) = parser(source, **, &:scan)
 
   private def document(source = SOURCE, **) = file(source, **).then { it.parse(it.comment) }

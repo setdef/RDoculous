@@ -69,8 +69,6 @@ class ContentsTest < Minitest::Test
 
   FILES = RDoculous::Naming::Files.new(calls: RDoculous::Calls::NONE)
 
-  # Two sections: one of doc/, whose guide is in a group and whose naming is
-  # +naming+, then the Pages section, in pages mode.
   private def sections(naming: RDoculous::Naming::PAGES, current: nil) = RDoculous::Contents.new(roots: [RDoculous::Folder.new(path: %w[doc], pages: [START], naming:, groups: [RDoculous::Folder.new(path: %w[doc], pages: [GUIDE], naming:)]), RDoculous::Folder.root([NOTES])], prefix: Pathname("."), current:)
 
   private def grouped(current: nil, called: "Walkthrough") = RDoculous::Folder.new(path: [], pages: [NOTES], groups: [RDoculous::Folder.new(path: %w[doc tour], pages: [START], called:)]).then { RDoculous::Contents.new(roots: [it], prefix: Pathname("."), current:).list(it, "nav-list") }.delete("\n")

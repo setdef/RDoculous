@@ -3,12 +3,11 @@
 require "prism"
 require "rbs"
 
-# Code that Steep 2.2.0 passes without checking it, and reports nothing for.
-# Each kind is made from a file's path and source, and lists the places
-# in the file that are of its kind, as "path:line".
+# Code that Steep 2.2.0 doesn't check. Steep doesn't report it at any severity,
+# so no setting in the Steepfile can make it an error.
 module SteepBlindSpots
-  # A method that names a parameter before a ... that passes the rest on:
-  # Steep checks nothing of what the method does with that parameter.
+  # When a method names a parameter before a ... in its signature, Steep doesn't
+  # check what the method does with that parameter.
   NamedBeforeDots = Data.define(:path, :source) do
     def places = nodes(Prism.parse(source).value).select { named_before_dots?(it) }.map { "#{path}:#{it.location.start_line}" }
 
@@ -19,11 +18,9 @@ module SteepBlindSpots
     private def nodes(node) = [node, *node.compact_child_nodes.flat_map { nodes(it) }]
   end
 
-  # A singleton method or attribute that a signature declares after a
-  # private line, with no public line between them and no private of its
-  # own: RBS applies the line to instance methods and attributes alone, so
-  # Steep takes it for public and passes a call to it from another class,
-  # which Ruby refuses.
+  # RBS applies a private line to instance methods and attributes alone. Steep
+  # takes a singleton one after the line for public, and passes a call to it
+  # from another class, which Ruby refuses.
   SingletonUnderPrivate = Data.define(:path, :source) do
     def places = declarations.flat_map { found_in(it) }.map { "#{path}:#{it.location.start_line}" }
 

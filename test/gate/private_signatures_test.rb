@@ -2,9 +2,8 @@
 
 require_relative "../test_helper"
 
-# RBS leaves the folders whose names start with an underscore out of the
-# signatures it loads for a library, so the signature of everything private to
-# RDoculous goes under sig/_internal/.
+# RBS doesn't load a library's signatures from folders whose names start with an
+# underscore.
 class PrivateSignaturesTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 

@@ -3,8 +3,6 @@
 require_relative "../test_helper"
 require_relative "../support/shop"
 
-# The front page lists the versions without reading their docs, so these tests
-# write it without building any.
 class IndexTest < Minitest::Test
   def test_links_to_each_version_newest_first_marking_the_latest = assert_equal(
     [%w[trunk/index.html trunk], %w[v1.3/index.html v1.3.0-rc.1], ["v1.2/index.html", "v1.2.1 (latest)"], %w[v1.1/index.html v1.1.0]],

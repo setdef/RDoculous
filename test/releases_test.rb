@@ -57,8 +57,6 @@ class ReleasesTest < Minitest::Test
     assert_same releases.to_a.first, releases.latest
   end
 
-  # A release as the block makes it: its tag's name and the path of its
-  # folder.
   Placed = Data.define(:name, :folder) do
     def prerelease? = RDoculous::Release::Tag.new(name).prerelease?
   end

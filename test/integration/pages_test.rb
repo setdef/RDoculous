@@ -44,7 +44,6 @@ class PagesTest < Minitest::Test
     assert_equal "b.html links to c.html#d, which leads nowhere\nindex.html links to a.html, which leads nowhere", error.message
   end
 
-  # What a build notes of each page it writes, which the test notes from the page's HTML.
   def test_keeps_the_links_of_a_page_in_the_order_the_build_noted_them = write("index.html" => %(<a href="z.html">Z</a><a href="a.html">A</a>)) do
     assert_equal ["index.html links to z.html, which leads nowhere", "index.html links to a.html, which leads nowhere"], pages.broken_links
   end

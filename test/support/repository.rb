@@ -4,11 +4,9 @@ require "fileutils"
 require "open3"
 require "tmpdir"
 
-# A git repository in a temporary folder, for a test to build docs from. It
-# commits as a made-up author, and reads no git settings but its own, so a
-# setting of the computer's, such as a signing key or a hook, changes
-# nothing.
 class Repository
+  # Keeps the computer's Git settings, such as a signing key or a hook, out of
+  # the tests.
   ENV_FOR_GIT = { "GIT_CONFIG_GLOBAL" => File::NULL, "GIT_CONFIG_NOSYSTEM" => "1" }.freeze
 
   IDENTITY = %w[-c user.name=Fixture -c user.email=fixture@example.com -c commit.gpgsign=false -c tag.gpgsign=false].freeze

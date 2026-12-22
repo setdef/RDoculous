@@ -26,15 +26,12 @@ class ThemeTest < Minitest::Test
 
   MIT = File.expand_path("../../LICENSES/MIT.txt", __dir__)
 
-  # The sidebar of a project whose settings give section "Pages"
-  # with-files="rb", so that its Ruby files get pages, the example's and
-  # lib/shop.rb.
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)]))
 
   PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html doc/index.html doc/tour/index.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
 
-  # Each test builds the docs, and none shares a build made before it, so a
-  # change to the code that renders them changes what each test reads.
+  # Each test builds its own docs. With a shared build, Poka-Yoke Mutation would
+  # check the code that renders them with the first test alone.
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [TRUNK, NEWEST, OLDER], latest: NEWEST, current: NEWEST)
@@ -170,8 +167,6 @@ class ThemeTest < Minitest::Test
 
   private def squeeze(text) = text.gsub(/\s+/, " ")
 
-  # The sidebar of the page at +path+, with no folder open and no page marked
-  # as the one being read.
   private def sidebar(path) = read(path)[%r{<nav id="sidebar-navigation".*?</nav>}m].sub(' aria-current="page"', "").gsub("<details open>", "<details>")
 
   private def search = JSON.parse(read("js/search_data.js").delete_prefix("var search_data = ").delete_suffix(";")).fetch("index")

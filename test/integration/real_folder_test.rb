@@ -2,10 +2,8 @@
 
 require_relative "../test_helper"
 
-# RDoc lists a folder's files with Dir.glob, which on Windows names each folder
-# of a path by its long name, so a folder whose path has a short 8.3 name, as
-# TMP has on a GitHub runner, holds RDoc's files only when its path has the long
-# names too.
+# On GitHub's Windows runners, TMP is a path with a short 8.3 name, and Dir.glob
+# gives the long names of the folders in a path.
 class RealFolderTest < Minitest::Test
   def setup = @root = Dir.mktmpdir("rdoculous-real-folder-")
 

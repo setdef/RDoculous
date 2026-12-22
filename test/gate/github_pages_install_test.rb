@@ -7,13 +7,6 @@ require "tmpdir"
 require "yaml"
 require_relative "../test_helper"
 
-# The workflow that projects call installs the app of the release it found,
-# checked against the release's SHA256SUMS, and then runs it. Each test runs
-# those steps as YAML parses them and as GitHub runs a bash step, with a curl
-# that serves the release's files from a folder, and a sha256sum that runs the
-# system's, or `shasum -a 256` where there is none, since macOS has no
-# sha256sum. It is a shell script, so that it needs no Ruby, whichever Ruby the
-# gate runs on.
 class GitHubPagesInstallTest < Minitest::Test
   WORKFLOW = YAML.safe_load_file(File.expand_path("../../.github/workflows/github-pages.yml", __dir__))
   CI = YAML.safe_load_file(File.expand_path("../../.github/workflows/ci.yml", __dir__))
@@ -32,6 +25,7 @@ class GitHubPagesInstallTest < Minitest::Test
     done
   SH
 
+  # Some versions of macOS have no sha256sum.
   SHA256SUM = <<~SH
     #!/bin/sh
     PATH=${PATH#"$(dirname "$0")":}
@@ -127,6 +121,7 @@ class GitHubPagesInstallTest < Minitest::Test
 
   private def run_install = run_step(INSTALL)
 
+  # GitHub Actions runs bash with these flags.
   private def run_step(step, extra = {}) = Open3.capture2e(environment.merge(extra), "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", step.fetch("run"))
 
   private def environment = {

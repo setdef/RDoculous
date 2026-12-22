@@ -2,8 +2,6 @@
 
 require "rdoculous"
 
-# A Git that counts how many times it lists a tree, so a test can tell
-# whether a class reads the same tree again.
 class CountingGit < RDoculous::Git
   attr_reader :tree_listings
 

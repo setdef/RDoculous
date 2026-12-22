@@ -17,8 +17,6 @@ class GitHubMarkdownSiteTest < Minitest::Test
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
   }.freeze
 
-  # The files a page shows, which a version copies and never hands to RDoc,
-  # as Sources selects no image.
   IMAGES = { "doc/images/chart.png" => "PNG" }.freeze
 
   VERSION = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES)

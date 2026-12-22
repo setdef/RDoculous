@@ -4,13 +4,10 @@ require "open3"
 require "tmpdir"
 require_relative "../test_helper"
 
-# `rake site` builds RDoculous's site in a StagedCheckout, and the commit hook
-# runs it, so each test writes one from a pre-commit hook of `git commit`.
 class StagedCheckoutTest < Minitest::Test
   STAGED_CHECKOUT = File.expand_path("../../tasks/site/staged_checkout.rb", __dir__)
 
-  # StagedCheckout needs only Ruby's standard library, so the hook starts Ruby
-  # without RubyGems or Bundler.
+  # The test run's RUBYOPT would load Bundler into the hook's Ruby.
   ENVIRONMENT = { "RUBYOPT" => nil }.freeze
 
   def setup

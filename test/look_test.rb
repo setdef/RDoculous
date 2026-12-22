@@ -4,7 +4,6 @@ require_relative "test_helper"
 require_relative "support/parts"
 
 class LookTest < Minitest::Test
-  # A theme whose pages link one style sheet of its own, and none of Aliki's.
   Restyled = Class.new(RDoculous::Theme) do
     def self.style_sheets = %w[/themes/restyled.css]
     def self.linked_style_sheets(docs) = [docs.join("restyled.css")]

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-# The classes and methods of a parsed file, for the tests of what a class's
-# page holds of them.
 module Parsed
   RUBY = <<~RUBY
     module Teapot

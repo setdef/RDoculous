@@ -2,8 +2,8 @@
 
 require_relative "test_helper"
 
-# File.absolute_path names a folder by its long name only on Windows, so the
-# tests give LongPath a stand-in that does it on every system.
+# File.absolute_path gives long names on Windows alone, so a stand-in for it
+# gives them here.
 class LongPathTest < Minitest::Test
   LONG_NAMES = { "RUNNER~1" => "runneradmin", "DOCUME~1" => "Documents" }.freeze
 

@@ -34,8 +34,8 @@ class SidebarSectionsTest < Minitest::Test
     RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section "Apps" path="apps/**" mode="files" with-files="rb"\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
   ])
 
-  # Each test builds the docs, so a change to the code that renders them
-  # changes what each test reads.
+  # Each test builds its own docs. With a shared build, Poka-Yoke Mutation would
+  # check the code that renders them with the first test alone.
   def setup
     @site = Dir.mktmpdir("rdoculous-sidebar-sections-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)

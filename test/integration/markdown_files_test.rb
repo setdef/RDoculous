@@ -3,9 +3,7 @@
 require "stringio"
 require_relative "../test_helper"
 
-# The Markdown file beside each page of a version's docs.
 class MarkdownFilesTest < Minitest::Test
-  # A version whose docs are built from +files+, and which has +others+ too.
   Version = Data.define(:files, :others) do
     def folder = RDoculous::SiteFolder.new(["v1.2"])
     def label = "v1.2.3"
@@ -21,7 +19,6 @@ class MarkdownFilesTest < Minitest::Test
     "lib/shop.rb" => "# The shop. See {the README}[rdoc-ref:README.md].\nmodule Shop\nend\n",
   }.freeze
 
-  # The sidebar of section "Pages" with-files="rb", over every file.
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)]))
 
   def setup = @site = Dir.mktmpdir("rdoculous-markdown-files-test-")
@@ -52,8 +49,6 @@ class MarkdownFilesTest < Minitest::Test
     assert_empty links.reject { File.file?(path(it)) }
   end
 
-  # The folder examples/ gets an index of its pages at examples/index.html,
-  # and the README links to a file of the project's at examples/index.md.
   TAKEN = { "README.md" => "# Shop\n\nSee [the index](examples/index.md).\n", "examples/app.rb" => "puts 1\n" }.freeze
 
   def test_keeps_a_file_of_the_project_s_at_a_page_s_markdown_path_and_says_so = assert_equal(

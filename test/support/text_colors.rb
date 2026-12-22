@@ -2,39 +2,29 @@
 
 require "strscan"
 
-# What a theme's style sheet says about the colors of its text, read without
-# a browser: which text color a browser can paint on which ground, and the
-# contrast between the two in each scheme.
-#
-# A browser paints a text color on the ground of the nearest element around
-# it that has one. Which element is around which is in the page's markup,
-# which a style sheet doesn't show, so a test that reads only the style
-# sheet counts every pair a browser could paint: each rule's text color on
-# its own ground, and each text color that a rule declares without a ground
-# on the page's ground and on every ground that a rule declares without a
+# The pairs of text color and ground that a browser could paint from a theme's
+# style sheet, and the contrast of each. A browser paints text on the ground of
+# the nearest element around it that has one, which depends on the page's
+# markup. Without the markup, a text color that a rule declares without a ground
+# counts on the page's ground and on every ground that a rule declares without a
 # text color.
 module TextColors
-  # The values of color and background that are none of the theme's colors.
   NONE = %w[inherit currentColor transparent none initial unset].freeze
 
-  # In forced colors mode, a browser paints the reader's colors in place of
-  # the theme's.
+  # In forced colors mode, a browser paints the reader's colors in place of the
+  # theme's.
   FORCED = /forced-colors:\s*active/
 
-  # A browser paints light-dark()'s first color in the light scheme, and its
-  # second in the dark.
+  # In the order of light-dark()'s colors.
   SCHEMES = %i[light dark].freeze
 
-  # The parts of a selector, split at the commas or combinators outside
-  # parentheses and strings.
   module Selector
     def self.list(text) = split(text, /,/)
 
-    # The compound of a selector that matches the element it styles.
     def self.subject(selector) = split(selector, /[\s>+~]/).last.to_s
 
-    # A nested rule's selector, written whole: & stands for the selectors of
-    # the rule around it, and without &, that rule's elements are ancestors.
+    # Without an &, the elements that a nested rule styles are inside those of
+    # the rule around it.
     def self.nest(selector, parents)
       return selector unless parents
 
@@ -51,30 +41,24 @@ module TextColors
     end
   end
 
-  # A rule of a style sheet: the selectors it styles, with nesting resolved,
-  # and its declarations.
   Rule = Data.define(:selectors, :declarations) do
-    # A box that ::before or ::after generates, and a void element such as
-    # <input>, can't hold text, so the ground of a rule that styles only
-    # those holds none.
+    # A box that ::before or ::after generates can't hold text, and nor can a
+    # void element, such as <input>.
     def holds_text? = !selectors.all? { Selector.subject(it).match?(/::(?:before|after)\z|\A(?:input|img|hr)\b/) }
 
-    # The page's ground is behind every text color, whichever rule declares it.
     def page? = selectors.any? { Selector.subject(it).match?(/\A(?:body|html|:root)\b/) }
 
     def color(palette) = palette.color_of(declarations["color"], self)
 
     def ground(palette) = (palette.color_of(declarations["background"] || declarations["background-color"], self) if holds_text?)
 
-    # The palette's colors that the rule gives another meaning inside the
-    # element it styles, by declaring a custom property of the same name:
-    # each is the name of the palette's color that now stands for it, or nil
-    # for no color at all.
+    # The palette's colors that the rule redefines inside its element, each with
+    # the color that stands for it there, or nil for none.
     def redefinitions(palette) = declarations.filter_map { |property, value| [property.delete_prefix("--"), value[/\Avar\(--([\w-]+)\)\z/, 1]] if palette.color?(property.delete_prefix("--")) }.to_h
   end
 
-  # The rules of a style sheet, read from its text. crass 1.0.10, the Ruby
-  # parser of CSS syntax, reads a nested rule as a broken declaration.
+  # crass 1.0.10, a gem that parses CSS, reads a nested rule as a broken
+  # declaration.
   class StyleSheet
     TEXT = /(?:[^{};"']|"[^"]*"|'[^']*')*/
 
@@ -116,8 +100,6 @@ module TextColors
     end
   end
 
-  # The colors that a style sheet's :root declares, each with its color in each
-  # scheme.
   class Palette
     COLOR = /\A(?:light-dark\((#\h{6}),\s*(#\h{6})\)|(#\h{6}))\z/
 
@@ -132,9 +114,8 @@ module TextColors
 
     def color?(name) = @colors.key?(name)
 
-    # The name of the palette's color in a value, or nil for a value without
-    # one. A test can't measure any other color, such as a mix, without the
-    # ground behind it.
+    # The contrast of any other color, such as a mix with transparent, depends
+    # on the ground behind it.
     def color_of(value, rule)
       return if value.nil? || NONE.include?(value)
 
@@ -144,14 +125,13 @@ module TextColors
       raise ArgumentError, "#{rule.selectors.join(', ')}: #{value} isn't a color of the palette, so no test can measure it"
     end
 
-    # WCAG 2.2's contrast ratio between two of the palette's colors in a
-    # scheme.
+    # WCAG 2.2's contrast ratio.
     def contrast(text, ground, scheme)
       lighter, darker = [text, ground].map { luminance(@colors.fetch(it).fetch(scheme)) }.sort.reverse
       (lighter + 0.05) / (darker + 0.05)
     end
 
-    # WCAG 2.2's relative luminance of an sRGB color.
+    # WCAG 2.2's relative luminance.
     private def luminance(hex)
       red, green, blue = hex.delete_prefix("#").scan(/../).map do
         channel = it.to_i(16) / 255.0
@@ -161,8 +141,6 @@ module TextColors
     end
   end
 
-  # Each pair of text color and ground that a browser could paint from the
-  # rules.
   def self.pairs(rules, palette)
     given = rules.map { [it.color(palette), it.ground(palette), it.page?] }
     texts = given.filter_map { |color, ground, _| color unless ground }
@@ -170,12 +148,10 @@ module TextColors
     (given.map { it.first(2) }.select(&:all?) + texts.product(grounds)).uniq
   end
 
-  # Each pair of text color and ground that a browser could paint inside the
-  # element that the rule for +selector+ styles, which holds a page's content
-  # on a ground and a text color of its own. The page's rules for text and
-  # grounds reach that content too, so each takes the meaning that the rule
-  # gives it by redefining a color of the palette, and a ground redefined as
-  # nothing leaves the element's ground showing.
+  # Like .pairs, for the content of the element that the rule for +selector+
+  # styles. A color of the palette that the rule redefines takes its new meaning
+  # there, and a ground redefined as no color leaves the element's ground
+  # showing.
   def self.inside(rules, palette, selector)
     owner = rules.find { it.selectors.include?(selector) && it.color(palette) && it.ground(palette) }
     raise ArgumentError, "#{selector} isn't a rule with a text color and a ground" unless owner

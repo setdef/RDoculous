@@ -3,7 +3,6 @@
 require_relative "test_helper"
 
 class AnchoredTest < Minitest::Test
-  # A destination that marks each fragment it is asked to anchor.
   class Marking
     def anchor(fragment) = "<#{fragment}>"
   end

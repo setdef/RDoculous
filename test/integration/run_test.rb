@@ -6,8 +6,8 @@ require_relative "../test_helper"
 require_relative "../support/parts"
 
 class RunTest < Minitest::Test
-  # Sections that raise when the theme lists a page's folders, which is
-  # while RDoc writes a page.
+  # The theme calls #folders while RDoc writes a page, so RDoc wraps the fault
+  # in an error of its own.
   Failing = Class.new(SimpleDelegator) do
     def initialize(fault)
       super(RDoculous::Sections::DEFAULT)
@@ -17,8 +17,6 @@ class RunTest < Minitest::Test
     def folders(*) = raise(@fault)
   end
 
-  # A theme that differs from RDoculous's only in its style sheet, which RDoc
-  # copies into the docs of a run that renders with it.
   Restyled = Class.new(RDoculous::Theme) do
     def self.style_sheets = [File.expand_path("../../LICENSES/MIT-0.txt", __dir__)]
   end

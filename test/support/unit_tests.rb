@@ -3,12 +3,9 @@
 require "minitest"
 require "tmpdir"
 
-# Fails a unit test that uses a file, a process, a thread, or a socket.
-# `rake test:unit` loads it, so a test in the wrong folder fails the fast tier
-# instead of slowing it.
-#
-# File.open, system, and backticks pass, because Minitest writes the diff of a
-# failure with them.
+# `rake test:unit` loads this file, so that a test in the wrong folder fails the
+# fast tier instead of slowing it. File.open, system, and backticks pass,
+# because Minitest writes the diff of a failure with them.
 module UnitTests
   CALLS = {
     IO => %i[new popen read binread write binwrite],
@@ -23,8 +20,8 @@ module UnitTests
     end
   end
 
-  # The refusals start with the first test, once every file of the tests and
-  # of RDoculous has loaded.
+  # Loading the tests and RDoculous reads files, so the refusals start with the
+  # first test.
   def before_setup
     REFUSALS.each { |owner, refusal| owner.singleton_class.prepend(refusal) }
     super

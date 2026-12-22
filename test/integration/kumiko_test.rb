@@ -14,8 +14,6 @@ class KumikoTest < Minitest::Test
 
   PAGES = [*ThemeTest::PAGES, "Shop/Cart.html"].freeze
 
-  # The ids that kumiko's templates give a page, beside the ids of the
-  # content they show.
   TEMPLATE_IDS = %w[content search-field search-results index kumiko-contents-heading kumiko-ancestors kumiko-constants kumiko-attributes kumiko-class-methods kumiko-instance-methods].freeze
 
   def setup
@@ -118,7 +116,6 @@ class KumikoFilesTest < Minitest::Test
 end
 
 class KumikoOfOneVersionTest < Minitest::Test
-  # A version of guides alone, with no class or module.
   VERSION = ThemeTest::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemeTest::FILES.reject { |path, _| path.end_with?(".rb") })
 
   def setup
@@ -138,7 +135,6 @@ class KumikoOfOneVersionTest < Minitest::Test
 end
 
 class KumikoFrontPageTest < Minitest::Test
-  # A release as the front page lists it.
   Release = Data.define(:label, :folder) do
     def semver = label
     def gem_version = label
