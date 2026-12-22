@@ -22,7 +22,7 @@ module RDoculous
 
         def width: () -> Integer
 
-        def alignments: () -> Array[Symbol]
+        def alignments: () -> Array[Symbol?]
       end
     end
   end

@@ -15,7 +15,7 @@ module RDoculous
 
       def paragraph(element) = inline(RDoc::Markup::Document.new(element).accept(formatter))
 
-      def language(code) = formatter.parseable?(code) ? "ruby" : ""
+      def language(code) = ("ruby" if formatter.parseable?(code))
 
       def heading(level, text) = Nodes.heading(level.clamp(Headings::LEVELS), phrase(text))
 

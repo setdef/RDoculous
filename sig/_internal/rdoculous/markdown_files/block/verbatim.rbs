@@ -17,7 +17,7 @@ module RDoculous
 
         private
 
-        def language: (Prose prose) -> (Symbol | String)
+        def language: (Prose prose) -> (Symbol | String)?
 
         def code: () -> String
       end

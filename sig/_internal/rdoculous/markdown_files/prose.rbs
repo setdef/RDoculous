@@ -27,8 +27,8 @@ module RDoculous
       def paragraph: (RDoc::Markup::Paragraph element) -> Array[Commonmarker::Node]
 
       # The language to give +code+ when its author doesn't: ruby when it
-      # parses as Ruby, or else an empty string.
-      def language: (String code) -> String
+      # parses as Ruby, or else nil.
+      def language: (String code) -> String?
 
       # The heading +text+, in RDoc's markup, at +level+, or at the
       # deepest of Headings::LEVELS.
