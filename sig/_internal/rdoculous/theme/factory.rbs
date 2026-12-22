@@ -49,6 +49,10 @@ module RDoculous
       # as the generator.
       def options: (Array[String] arguments) -> RDoc::Options
 
+      # Gives +options+ what the look has that RDoc has no argument for, and
+      # this factory as the generator.
+      def render_with_look: (RDoc::Options options) -> void
+
       # RDoc's settings for the look and +arguments+.
       def parsed: (Array[String] arguments) -> RDoc::Options
 

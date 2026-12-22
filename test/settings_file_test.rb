@@ -118,6 +118,14 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_check_links_turned_off = refute settings("check-links #false\n").check_links?
 
+  def test_s_defaults_give_no_canonical_root = assert_same RDoculous::NoCanonicalRoot::NONE, RDoculous::Settings::DEFAULT.canonical_root
+
+  def test_reads_the_canonical_root = assert_equal RDoculous::CanonicalRoot.new("https://example.com/docs/"), settings(%(canonical-root "https://example.com/docs/"\n)).canonical_root
+
+  def test_stops_with_the_line_of_a_canonical_root_that_isn_t_an_address = assert_equal ".config/rdoculous/config.kdl:2: canonical-root takes the http or https address of a folder, such as https://example.com/docs/, and \"docs/\" isn't one", failure(%(name "Shop"\ncanonical-root "docs/"\n))
+
+  def test_s_project_gives_the_canonical_root_of_its_settings = in_repository(%(canonical-root "https://example.com/"\n)) { assert_equal RDoculous::CanonicalRoot.new("https://example.com/"), it.canonical_root }
+
   def test_leaves_what_a_file_doesn_t_set_at_its_default = assert_equal RDoculous::Settings::DEFAULT, settings("// Nothing yet.\n")
 
   def test_stops_with_each_line_that_doesn_t_match_the_schema = assert_equal(

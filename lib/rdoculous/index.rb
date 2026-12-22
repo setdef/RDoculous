@@ -6,12 +6,14 @@ module RDoculous
 
     def folder = SiteFolder::ROOT
 
-    def write(site) = File.write(File.join(site, "index.html"), template.render(name: look.name, versions:, style_sheets:))
+    def write(site) = File.write(File.join(site, "index.html"), template.render(name: look.name, versions:, style_sheets:, canonical_url:))
 
     private def versions = look.versions.map { Entry.of(it, latest:) }
 
     private def style_sheets = look.style.linked(latest.folder)
 
     private def latest = look.switcher.latest
+
+    private def canonical_url = look.address(Page::MAIN)
   end
 end

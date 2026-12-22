@@ -1,0 +1,66 @@
+module RDoculous
+  # The address of the site that a project's maintainers choose to show for
+  # its docs, which says for each page which address it gives as canonical:
+  # CanonicalRoot, or NoCanonicalRoot when the site has no setting.
+  interface _Canonical
+    # The address of +page+, a path in +folder+ of the site, or of the folder
+    # itself; nil when pages give no address.
+    def address: (SiteFolder folder, ?String page) -> String?
+
+    # Whether the pages of each folder give their own addresses, so that
+    # pages in two folders can't be alike.
+    def addressed?: () -> bool
+  end
+
+  # The canonical root of a site, as the canonical-root setting gives it.
+  class CanonicalRoot < Data
+    # The name of the setting.
+    NAME: String
+
+    # The address of the site's root, with or without its final slash.
+    attr_reader url: String
+
+    # The canonical root at +url+, or none when +url+ is nil.
+    def self.of: (String? url) -> _Canonical
+
+    # The fault at the line of each canonical-root setting of +document+, a
+    # settings file that matches Schema::SETTINGS, whose text isn't an
+    # address (.address?). None when there is none.
+    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+
+    # Each canonical-root setting of +document+.
+    def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
+
+    # The fault at the line of +setting+, a canonical-root setting whose text
+    # isn't an address, which says what the setting takes and which text
+    # isn't it.
+    def self.fault: (Setting setting) -> Fault
+
+    # Whether +text+ is the address of a folder on the web: absolute, http or
+    # https, with a host, and with neither a query nor a fragment. A
+    # character that a URL can't hold, such as a space, makes it false.
+    def self.address?: (String text) -> bool
+
+    # Whether +uri+ is the address of a folder on the web: one of .web?, with
+    # neither a query nor a fragment.
+    def self.folder?: (URI::Generic uri) -> bool
+
+    # Whether +uri+ is absolute, http or https, with a host.
+    def self.web?: (URI::Generic uri) -> bool
+
+    # The canonical root at +url+.
+    def self.new: (url: String) -> instance
+                | (String url) -> instance
+
+    # The canonical root at +url+.
+    def initialize: (url: String) -> void
+                  | (String url) -> void
+
+    # The address of +page+, a path in +folder+ of the site, or of the folder
+    # itself, with a final slash.
+    def address: (SiteFolder folder, ?String page) -> String
+
+    # Always true.
+    def addressed?: () -> true
+  end
+end

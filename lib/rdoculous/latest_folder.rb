@@ -22,10 +22,15 @@ module RDoculous
       @folder = folder
     end
 
+    def write(site) = copyable? ? copy(site) : rewrite(site)
+
     # The root holds every other folder, and a page leads its links to the
     # site's root by the depth of the folder it was written for, so a copy
-    # stands in for the version's folder only when neither is the root.
-    def write(site) = [folder, @version.folder].any?(&:root?) ? rewrite(site) : copy(site)
+    # stands in for the version's folder only when neither is the root, and
+    # only when its pages give no address of their own folder.
+    private def copyable? = !(@look.addressed? || at_root?)
+
+    private def at_root? = [folder, @version.folder].any?(&:root?)
 
     private def copy(site) = FileUtils.cp_r(@version.folder.in(site), folder.in(site))
 

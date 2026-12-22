@@ -1,0 +1,34 @@
+module RDoculous
+  class Theme
+    # Where a run's pages are: the folder of the site that holds them, and the
+    # address of the site that they give as canonical.
+    class Location < Data
+      # The folder of the site that holds the pages.
+      attr_reader folder: SiteFolder
+
+      # The address of the site that pages give as canonical.
+      attr_reader canonical_root: _Canonical
+
+      # Pages at the site's root, with the canonical root of +project+.
+      def self.of: (Project project) -> Location
+
+      # Pages in +folder+ of the site, or at its root, which give the address
+      # that +canonical_root+ has for them, or none.
+      def self.new: (?folder: SiteFolder, ?canonical_root: _Canonical) -> instance
+
+      # Pages in +folder+ of the site, or at its root, which give the address
+      # that +canonical_root+ has for them, or none.
+      def initialize: (?folder: SiteFolder, ?canonical_root: _Canonical) -> void
+
+      # The same location in +folder+ of the site.
+      def at: (SiteFolder folder) -> Location
+
+      # The canonical address of +page+, a path in the folder, or of the
+      # folder itself, with a final slash; nil when pages give none.
+      def address: (?String page) -> String?
+
+      # Whether each page gives a canonical address.
+      def addressed?: () -> bool
+    end
+  end
+end

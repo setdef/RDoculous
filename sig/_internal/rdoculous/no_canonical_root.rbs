@@ -1,0 +1,14 @@
+module RDoculous
+  # The canonical root of a site without the canonical-root setting: none,
+  # so no page gives a canonical address.
+  class NoCanonicalRoot
+    # The one value of the class.
+    NONE: NoCanonicalRoot
+
+    # Always nil.
+    def address: (SiteFolder _folder, ?String _page) -> nil
+
+    # Always false.
+    def addressed?: () -> false
+  end
+end

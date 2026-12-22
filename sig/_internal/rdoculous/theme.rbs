@@ -78,17 +78,21 @@ module RDoculous
     # for the run whose files +store+ holds.
     def self.partials: (RDoc::Store store) -> Partials
 
-    @look: Look
     @part: _Part
     @partials: Partials
 
     @branding: Branding
+    @addresses: Addresses
     @listed: Array[Folder]?
 
     # The theme that renders +part+, whose files +store+ holds, as +options+
     # say, with +look+'s switcher on each page and the pages +look+'s sidebar
     # shows in its sidebar.
     def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
+
+    # Renders the index, as Aliki does, which gives the address of
+    # index.html in the folder as canonical with a main page or without one.
+    def generate_index: () -> void
 
     # The switcher that each page shows.
     def switcher: () -> Switcher
@@ -130,8 +134,9 @@ module RDoculous
     # docs' folder.
     def write_rdoculous_files: () -> void
 
-    # The pages that RDoc doesn't render by itself, as AddedPages gives them.
-    def added_pages: () -> Array[MainPageCopy | FolderIndex]
+    # The pages that RDoc doesn't render by itself, as AddedPages gives them,
+    # each with its canonical address.
+    def added_pages: () -> Array[AddressedPage]
 
     # The folder of each of the part's sections that lists any of the pages
     # the look's sidebar shows, made once.

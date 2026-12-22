@@ -23,24 +23,34 @@ module RDoculous
       # Which pages the sidebars list.
       attr_reader sidebar: Sidebar
 
-      # The folder of the site that holds the pages, from which each page
-      # leads its links to the site's root.
-      attr_reader folder: SiteFolder
+      # Where the pages are.
+      attr_reader location: Location
 
-      # The look of pages in +folder+ of the site, or at its root, titled
+      # The look of pages at +location+, or at the site's root, titled
       # with +name+, showing +switcher+, styled as +style+ says, or by
       # RDoculous' theme alone, and listing the pages +sidebar+ shows, or
       # every page.
-      def self.new: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?folder: SiteFolder) -> instance
+      def self.new: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> instance
 
-      # The look of pages in +folder+ of the site, or at its root, titled
+      # The look of pages at +location+, or at the site's root, titled
       # with +name+, showing +switcher+, styled as +style+ says, or by
       # RDoculous' theme alone, and listing the pages +sidebar+ shows, or
       # every page.
-      def initialize: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?folder: SiteFolder) -> void
+      def initialize: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> void
 
       # The versions that the look's switcher lists.
       def versions: () -> Array[_Version]
+
+      # The folder of the site that holds the pages, from which each page
+      # leads its links to the site's root.
+      def folder: () -> SiteFolder
+
+      # The canonical address of +page+, a path in the folder, or of the
+      # folder itself, with a final slash; nil when pages give none.
+      def address: (?String page) -> String?
+
+      # Whether each page gives a canonical address.
+      def addressed?: () -> bool
 
       # What the site has beside the versions for the look's theme.
       def beside_versions: () -> Array[_SitePart]

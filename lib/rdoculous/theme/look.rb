@@ -2,16 +2,22 @@
 
 module RDoculous
   class Theme
-    class Look < Data.define(:name, :switcher, :style, :sidebar, :folder)
-      def self.of(project, sheets) = new(name: project.name, switcher: Switcher.of(project), style: project.style(sheets), sidebar: project.sidebar)
+    class Look < Data.define(:name, :switcher, :style, :sidebar, :location)
+      def self.of(project, sheets) = new(name: project.name, switcher: Switcher.of(project), style: project.style(sheets), sidebar: project.sidebar, location: Location.of(project))
 
-      def initialize(name:, switcher:, style: Style::DEFAULT, sidebar: Sidebar::DEFAULT, folder: SiteFolder::ROOT) = super
+      def initialize(name:, switcher:, style: Style::DEFAULT, sidebar: Sidebar::DEFAULT, location: Location.new) = super
 
       def versions = switcher.versions
 
+      def folder = location.folder
+
+      def address(page = "") = location.address(page)
+
+      def addressed? = location.addressed?
+
       def beside_versions = style.theme.beside_versions
 
-      def showing(version, folder = version.folder) = with(switcher: switcher.showing(version), folder:)
+      def showing(version, folder = version.folder) = with(switcher: switcher.showing(version), location: location.at(folder))
 
       def factory(part) = Factory.new(style.theme, self, part)
 

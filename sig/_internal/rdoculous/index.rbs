@@ -38,5 +38,8 @@ module RDoculous
 
     # The latest version.
     def latest: () -> _Version
+
+    # The page's canonical address, or nil when pages give none.
+    def canonical_url: () -> String?
   end
 end

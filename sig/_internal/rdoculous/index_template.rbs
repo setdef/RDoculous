@@ -1,7 +1,7 @@
 module RDoculous
   # The ERB template of the site's front page, which renders it from the
-  # project's name, its versions, and the style sheets of the latest
-  # version's pages.
+  # project's name, its versions, the style sheets of the latest version's
+  # pages, and the page's canonical address, or nil without one.
   class IndexTemplate < Data
     # RDoculous' own template, which lists each version, linked to its docs.
     DEFAULT: IndexTemplate

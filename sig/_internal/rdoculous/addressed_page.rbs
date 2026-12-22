@@ -1,0 +1,27 @@
+module RDoculous
+  # A page that RDoc doesn't render by itself, with the canonical address
+  # that Aliki's and the templated themes' page heads ask it for. It is the
+  # page in every other way.
+  class AddressedPage < SimpleDelegator
+    # The page's canonical address, or nil when pages give none.
+    attr_reader canonical_url: String?
+
+    # +page+, whose canonical address is +canonical_url+.
+    def initialize: (MainPageCopy | FolderIndex page, String? canonical_url) -> void
+
+    # The page's path in the version's docs.
+    def path: () -> String
+
+    # The file's path, relative to the root.
+    def full_name: () -> String
+
+    # The name the page's title shows.
+    def page_name: () -> String
+
+    # The page's text, from which Aliki takes the page's description.
+    def comment: () -> (RDoc::Comment | String)
+
+    # The page's text, as HTML.
+    def description: () -> String
+  end
+end

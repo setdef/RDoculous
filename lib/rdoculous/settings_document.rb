@@ -4,7 +4,7 @@ module RDoculous
   class SettingsDocument
     def initialize(document) = @document = document
 
-    def settings = Settings.new(name:, check_links:, style:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, oldest_version:)
+    def settings = Settings.new(name:, check_links:, style:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, oldest_version:, canonical_root: CanonicalRoot.of(string(CanonicalRoot::NAME)))
 
     def name = string("name")
 

@@ -60,6 +60,10 @@ module RDoculous
     # say.
     def sidebar: () -> Sidebar
 
+    # The address of the site that pages give as canonical, as the project's
+    # settings say.
+    def canonical_root: () -> _Canonical
+
     # How every page is styled: the theme the settings name, and each CSS
     # file that the settings give for every page to link, as trunk has it,
     # such as the commit that HEAD points to, written into +folder+ at its

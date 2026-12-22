@@ -40,6 +40,8 @@ module RDoculous
     # The oldest version whose release the site has docs for.
     attr_reader oldest_version: _Oldest
 
+    # The address of the site that pages give as canonical.
+    attr_reader canonical_root: _Canonical
 
     # The settings that +document+, a settings file that matches
     # Schema::SETTINGS, gives, with each setting it leaves out at its
@@ -48,13 +50,15 @@ module RDoculous
 
     # The settings with +name+, +check_links+, +style+,
     # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
-    # +lineup+, and +oldest_version+.
-    def self.new: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> instance
+    # +lineup+, +oldest_version+,
+    # and +canonical_root+.
+    def self.new: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
 
     # The settings with +name+, +check_links+, +style+,
     # +version_index+, +main_page+, +excluded+, +sidebar+, +root+,
-    # +lineup+, and +oldest_version+.
-    def initialize: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest) -> void
+    # +lineup+, +oldest_version+,
+    # and +canonical_root+.
+    def initialize: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest, canonical_root: _Canonical) -> void
 
     # Whether a build fails on a link that leads nowhere.
     def check_links?: () -> bool

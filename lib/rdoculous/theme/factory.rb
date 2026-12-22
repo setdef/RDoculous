@@ -18,7 +18,13 @@ module RDoculous
       # RDoculous Error was raised there.
       private def stopped_by(error) = (cause = error.cause).is_a?(Error) ? Error.new("#{part.label}: #{cause.message}") : error
 
-      private def options(arguments) = part.place(parsed(arguments)).tap { it.generator = self }
+      private def options(arguments) = part.place(parsed(arguments)).tap { render_with_look(it) }
+
+      # RDoc has no command-line option for canonical_root.
+      private def render_with_look(options)
+        options.generator = self
+        options.canonical_root = look.address
+      end
 
       private def parsed(arguments) = RDoc::Options.new.tap { it.parse(with_look(arguments)) }
 

@@ -17,6 +17,8 @@ module RDoculous
 
     def sidebar = @settings.sidebar
 
+    def canonical_root = @settings.canonical_root
+
     def style(folder) = @settings.style.copied { Copy.new(folder).write(committed(*it)) }
 
     def version_index = committed(@settings.version_index).first&.then { |path, text| IndexTemplate.of(path, text) } || IndexTemplate::DEFAULT

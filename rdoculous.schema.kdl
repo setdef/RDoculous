@@ -123,6 +123,14 @@ document {
             type string
         }
     }
+    node canonical-root {
+        max 1
+        value {
+            min 1
+            max 1
+            type string
+        }
+    }
     node versions {
         max 1
         value {

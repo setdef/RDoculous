@@ -238,6 +238,7 @@ class SiteTest < Minitest::Test
     def check_links? = false
     def style(_folder) = RDoculous::Theme::Style::DEFAULT
     def sidebar = RDoculous::Sidebar::DEFAULT
+    def canonical_root = RDoculous::NoCanonicalRoot::NONE
     def front_pages(look) = [RDoculous::Index.of(look, RDoculous::IndexTemplate::DEFAULT)]
   end
 

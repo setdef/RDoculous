@@ -55,6 +55,9 @@ module RDoc
     # Aliki's header.
     attr_accessor title: String
 
+    # The address of the docs' root that pages give as canonical, or nil.
+    attr_accessor canonical_root: String?
+
     # The folders that RDoc looks in for the file given in an :include:
     # directive, after the folder of the file that holds the directive.
     def rdoc_include: () -> Array[String]

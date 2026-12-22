@@ -204,9 +204,20 @@ A release is a tag that RubyGems reads as a version, ordered as RubyGems orders 
 
 `latest/` is a path that always leads to the latest version's docs, so a project links to it once. It is a second place for a version, not a version of its own, so the switcher, the front page, and the link check count each version once.
 
-It is a copy of the version's folder. A redirect at `latest/index.html` would leave deep links such as `latest/Cart.html` with no page. The copy works because both folders are one level below the root and links within a site are relative. When either folder is the site's root, a copied page would lead one folder off, so RDoculous runs RDoc again for the second place, at the cost of that version's build time.
+Without `canonical-root`, it is a copy of the version's folder. A redirect at `latest/index.html` would leave deep links such as `latest/Cart.html` with no page. The copy works because both folders are one level below the root and links within a site are relative. When either folder is the site's root, a copied page would lead one folder off, so RDoculous runs RDoc again for the second place, at the cost of that version's build time. With `canonical-root`, each page gives its address in the folder it is in, so a copy would give the other folder's addresses, and RDoculous runs RDoc again there too.
 
 When a prerelease has the folder of the latest release's series, the latest release has no folder but `latest/`, which is then its own folder and counts as a version's.
+
+### Canonical addresses
+
+With a canonical address, maintainers choose a site, never a version. Each version's docs are separate documents, so a page's address leads to the same folder on the chosen site, and a page in `latest/` gives its address in `latest/`. Every page gives the address of its file, `index.html` included, so one rule covers them all.
+
+RDoculous sets RDoc's `canonical_root` option to the address of each run's folder, so RDoc writes the link from Aliki's and the templated themes' page heads, and RDoculous doesn't change RDoc's HTML.
+
+Traps:
+
+- RDoc gives a page without a `current` object, such as an index without a main page, the bare `canonical_root`.
+- RDoc takes a page's address from its file's path, so it would give a second page of one file, as the main page's copy is, the first page's address.
 
 ### Docs at the root
 

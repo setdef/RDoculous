@@ -27,9 +27,9 @@ module RDoculous
 
     def initialize(store, options, look, part)
       super(store, options)
-      @look = look
       @partials = self.class.partials(store)
       @branding = Branding.new(options:, look:)
+      @addresses = Addresses.new(options:, look:)
       @part = part
     end
 
@@ -40,9 +40,11 @@ module RDoculous
 
     def render(file_name) = @partials.rendering(file_name).map { |partial| @branding.titled { super(partial) } }.join
 
-    def switcher = @look.switcher
+    def generate_index = @addresses.indexing(files) { super }
 
-    def site_root(prefix) = @look.folder.root_from(prefix)
+    def switcher = look.switcher
+
+    def site_root(prefix) = look.folder.root_from(prefix)
 
     def contents(prefix, current) = Contents.new(roots: listed, prefix:, current: current && FilePage.located(current))
 
@@ -51,14 +53,14 @@ module RDoculous
       added_pages.each { generate_page(it) }
     end
 
-    private def look = @look
+    private def look = @branding.look
 
     private def write_rdoculous_files = FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
 
-    private def added_pages = AddedPages.of(text).all
+    private def added_pages = AddedPages.of(text).all.map { @addresses.added(it) }
 
     private def listed = @listed ||= @part.sections.folders(text.shown)
 
-    private def text = TextFiles.of(files, @look.sidebar)
+    private def text = TextFiles.of(files, look.sidebar)
   end
 end

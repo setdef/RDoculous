@@ -7,6 +7,10 @@
 <%- style_sheets.each do |style_sheet| -%>
 <link href="<%= ERB::Util.h(style_sheet) %>" rel="stylesheet">
 <%- end -%>
+<%- if canonical_url -%>
+<link rel="canonical" href="<%= ERB::Util.h(canonical_url) %>">
+<meta property="og:url" content="<%= ERB::Util.h(canonical_url) %>">
+<%- end -%>
 </head>
 <body class="rdoculous-front-page">
 <main>
