@@ -221,7 +221,7 @@ A reader copies a page to paste it away from the site, where a link needs its wh
 - **The script starts to write to the clipboard before it has the file,** because Safari allows a write only while it handles the press ([WebKit's account of its Clipboard API](https://webkit.org/blog/10855/async-clipboard-api/)).
 - **The result shows over the page,** so that nothing in the page moves when it comes or goes.
 
-One partial has the button and the link for every theme, and each theme's style sheet places them. RDoc has no hook inside Aliki's `<main>`, so there they come before it, and the style sheet makes room for them at its top.
+One partial has the button and the link for every theme, and each theme's style sheet places them. RDoc has no hook inside Aliki's `<main>`, so there they come before it, and the style sheet makes room for them at its top. The front page's template repeats the partial's markup, since it is rendered outside RDoc.
 
 Traps:
 

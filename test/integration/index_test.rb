@@ -15,6 +15,10 @@ class IndexTest < Minitest::Test
 
   def test_leads_to_its_markdown_file = assert_includes front_page, '<link rel="alternate" type="text/markdown" href="index.md">'
 
+  def test_offers_its_markdown_file_to_copy_or_read = assert_match %r{<button type="button" hidden>Copy page as Markdown</button>\s*<a href="index\.md" type="text/markdown">View as Markdown</a>\s*<span role="status"></span>}, front_page
+
+  def test_loads_the_script_of_a_version_s_docs_that_copies_the_page = assert_includes front_page, %(<script src="trunk/rdoculous.js?v=#{RDoculous::VERSION}" data-libraries="libraries" defer></script>)
+
   private def front_page = Dir.mktmpdir do |site|
     project = RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: nil))
     project.front_pages(RDoculous::Theme::Look.of(project, nil)).first.write(site)

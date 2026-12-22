@@ -5,6 +5,8 @@ require_relative "test_helper"
 class IndexTemplateTest < Minitest::Test
   PATH = "docs/.front-page.html.erb"
 
+  TRUNK = RDoculous::Index::Entry.new(name: "trunk", href: "trunk/index.html", folder: RDoculous::SiteFolder.new(["trunk"]), latest: true, semver: nil, gem_version: nil)
+
   def test_renders_the_project_s_template_with_the_locals = assert_equal "Shop: trunk v1.2\n", render("<%= name %>: <%= versions.join(\" \") %>\n")
 
   def test_stops_with_the_line_of_the_template_that_raised = assert_equal(
@@ -21,7 +23,7 @@ class IndexTemplateTest < Minitest::Test
   def test_reports_an_error_that_no_line_raised_by_its_message_alone = assert_equal "The disk is full.", RDoculous::IndexTemplate::Failure.new(PATH, IOError.new("The disk is full.")).message
 
   def test_renders_rdoculous_s_own_list_of_versions_without_a_project_s_template = assert_includes(
-    RDoculous::IndexTemplate::DEFAULT.render(name: "Shop", versions: [], style_sheets: ["trunk/rdoculous.css"], canonical_url: nil),
+    RDoculous::IndexTemplate::DEFAULT.render(name: "Shop", versions: [TRUNK], style_sheets: ["trunk/rdoculous.css"], canonical_url: nil),
     %(<link href="trunk/rdoculous.css" rel="stylesheet">)
   )
 
