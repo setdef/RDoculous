@@ -9,7 +9,7 @@ module RDoculous
 
       def at(folder) = with(folder:)
 
-      def address(page = "") = canonical_root.address(folder, page)
+      def address(page) = canonical_root.address(folder, page)
 
       def addressed? = canonical_root.addressed?
     end
