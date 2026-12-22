@@ -1,0 +1,29 @@
+module RDoculous
+  module MarkdownFiles
+    # The name of a relative of a class or a member.
+    class RelativeName < Data
+      # The relative.
+      attr_reader relative: ClassPage::Relation::_Relative
+
+      # The links from the class's page.
+      attr_reader links: Links
+
+      # The name of +relative+ on the page that has +links+.
+      def self.new: (relative: ClassPage::Relation::_Relative, links: Links) -> instance
+
+      def initialize: (relative: ClassPage::Relation::_Relative, links: Links) -> void
+
+      # The name as code, a link when the relative has a path, then the
+      # relative's note, if any, in parentheses.
+      def nodes: () -> Array[Commonmarker::Node]
+
+      private
+
+      def linked: () -> Commonmarker::Node?
+
+      def code: () -> Commonmarker::Node
+
+      def note: () -> Array[Commonmarker::Node]
+    end
+  end
+end

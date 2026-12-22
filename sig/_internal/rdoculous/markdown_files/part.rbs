@@ -1,0 +1,28 @@
+module RDoculous
+  module MarkdownFiles
+    # A section of a class's page, with an entry for each member in it.
+    class Part < Data
+      # The section and its members.
+      attr_reader chapter: ClassPage::Chapter
+
+      # The links from the class's page.
+      attr_reader links: Links
+
+      # The section +chapter+ of the page that has +links+.
+      def self.new: (chapter: ClassPage::Chapter, links: Links) -> instance
+
+      def initialize: (chapter: ClassPage::Chapter, links: Links) -> void
+
+      # The section's title and text, if any, then its members in groups.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def section: () -> RDoc::Section
+
+      def content: () -> Array[Commonmarker::Node]
+
+      def groups: () -> Array[Commonmarker::Node]
+    end
+  end
+end

@@ -9,6 +9,8 @@ module RDoculous
         Headings.new(blocks:).move(1)
         [Nodes.heading(Headings::HIGHEST, nodes), *blocks]
       end
+
+      def self.sections(blocks_by_title) = blocks_by_title.reject { |_title, blocks| blocks.empty? }.flat_map { |title, blocks| titled(title, blocks) }
     end
   end
 end

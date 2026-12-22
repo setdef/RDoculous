@@ -12,9 +12,6 @@ module RDoculous
       # paths +clashes+ have none.
       def self.of: (RunPages run, Set[String] clashes) -> Edition
 
-      # The paths of the pages of +run+ that can have a Markdown file.
-      def self.written: (RunPages run) -> Set[String]
-
       # The Markdown files of the pages of +run+ at +paths+.
       def self.new: (run: RunPages, paths: Set[String]) -> instance
 

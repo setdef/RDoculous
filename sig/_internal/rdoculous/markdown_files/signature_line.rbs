@@ -1,0 +1,26 @@
+module RDoculous
+  module MarkdownFiles
+    # The signatures of one member, in a line.
+    class SignatureLine < Data
+      # The member.
+      attr_reader member: ClassPage::Member
+
+      # The line of +member+.
+      def self.new: (member: ClassPage::Member) -> instance
+
+      def initialize: (member: ClassPage::Member) -> void
+
+      # Each way to write the member, then what sets it apart, then its types
+      # when it has any.
+      def node: () -> Commonmarker::Node
+
+      private
+
+      def notations: () -> Array[Commonmarker::Node]
+
+      def types: () -> Array[Commonmarker::Node]
+
+      def overloads: () -> String
+    end
+  end
+end

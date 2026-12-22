@@ -1,0 +1,32 @@
+module RDoculous
+  module MarkdownFiles
+    # What the file of a class or module has before the entries of its members.
+    class Overview < Data
+      # The links from the page of the class or module.
+      attr_reader links: Links
+
+      # The members on that page.
+      attr_reader members: Array[ClassPage::Member]
+
+      # The overview of the class or module whose page has +links+ and
+      # +members+.
+      def self.new: (links: Links, members: Array[ClassPage::Member]) -> instance
+
+      def initialize: (links: Links, members: Array[ClassPage::Member]) -> void
+
+      # The members' signatures, then the description, then what the class or
+      # module is related to, each under a heading when there is any.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def signatures: () -> Array[Commonmarker::Node]
+
+      def description: () -> Array[Commonmarker::Node]
+
+      def definition: () -> Array[Commonmarker::Node]
+
+      def klass: () -> RDoc::ClassModule
+    end
+  end
+end

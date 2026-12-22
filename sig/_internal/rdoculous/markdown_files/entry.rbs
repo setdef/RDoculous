@@ -1,0 +1,32 @@
+module RDoculous
+  module MarkdownFiles
+    # A member's entry on its class's page.
+    class Entry < Data
+      # What stands for the text of a member without a comment.
+      MISSING: String
+
+      # The member.
+      attr_reader member: ClassPage::Member
+
+      # The links from the class's page.
+      attr_reader links: Links
+
+      # The entry of +member+ on the page that has +links+.
+      def self.new: (member: ClassPage::Member, links: Links) -> instance
+
+      def initialize: (member: ClassPage::Member, links: Links) -> void
+
+      # The member's name as a heading, then its signatures and types, its text,
+      # and what it's related to.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def text: () -> Array[Commonmarker::Node]
+
+      def commentary: () -> Commentary
+
+      def relations: () -> Array[Commonmarker::Node]
+    end
+  end
+end

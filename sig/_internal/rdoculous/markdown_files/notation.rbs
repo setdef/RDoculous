@@ -1,0 +1,21 @@
+module RDoculous
+  module MarkdownFiles
+    # How a member is written, in its entry.
+    class Notation < Data
+      # The member.
+      attr_reader member: ClassPage::Member
+
+      # The notation of +member+.
+      def self.new: (member: ClassPage::Member) -> instance
+
+      def initialize: (member: ClassPage::Member) -> void
+
+      # The member's name, then what sets it apart, for a heading.
+      def name: () -> Array[Commonmarker::Node]
+
+      # The member's signatures and its types, each kind in a block of code when
+      # it has any.
+      def codes: () -> Array[Commonmarker::Node]
+    end
+  end
+end

@@ -19,13 +19,15 @@ module RDoculous
 
       private
 
+      def classes: () -> Array[NamespacePage]
+
       def texts: () -> Array[TextPage]
 
       def copies: () -> Array[TextPage]
 
       def indexes: () -> Array[IndexPage]
 
-      def of: (RDoc::TopLevel | MainPageCopy | FolderIndex page) -> Counterpart
+      def of: (RDoc::ClassModule | RDoc::TopLevel | MainPageCopy | FolderIndex page) -> Counterpart
     end
   end
 end

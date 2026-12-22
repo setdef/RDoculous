@@ -1,0 +1,21 @@
+module RDoculous
+  module MarkdownFiles
+    # The signatures of a class's members, all in one list.
+    class SignatureList < Data
+      # The members.
+      attr_reader members: Array[ClassPage::Member]
+
+      # The signatures of +members+.
+      def self.new: (members: Array[ClassPage::Member]) -> instance
+
+      def initialize: (members: Array[ClassPage::Member]) -> void
+
+      # The list, in an array, which is empty without members.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def items: () -> Array[Array[Commonmarker::Node]]
+    end
+  end
+end

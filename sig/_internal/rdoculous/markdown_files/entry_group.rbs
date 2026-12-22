@@ -1,0 +1,24 @@
+module RDoculous
+  module MarkdownFiles
+    # The entries of a class's members of one kind.
+    class EntryGroup < Data
+      # The members.
+      attr_reader group: ClassPage::Group | ClassPage::MethodGroup
+
+      # The links from the class's page.
+      attr_reader links: Links
+
+      # The entries of +group+ on the page that has +links+.
+      def self.new: (group: ClassPage::Group | ClassPage::MethodGroup, links: Links) -> instance
+
+      def initialize: (group: ClassPage::Group | ClassPage::MethodGroup, links: Links) -> void
+
+      # The group's title as a heading, then its entries.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def entries: () -> Array[Commonmarker::Node]
+    end
+  end
+end

@@ -13,6 +13,10 @@ module RDoculous
       # string for none.
       def self.fence: (String info, String string) -> Commonmarker::Node
 
+      # A block of +lines+ of code, as #fence makes it, in an array, which is
+      # empty without any.
+      def self.lines: (String info, Array[_ToS] lines) -> Array[Commonmarker::Node]
+
       # A block of the raw HTML +string+.
       def self.html: (String string) -> Commonmarker::Node
 

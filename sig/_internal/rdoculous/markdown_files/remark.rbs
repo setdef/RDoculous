@@ -1,0 +1,17 @@
+module RDoculous
+  module MarkdownFiles
+    # What sets a member apart, after its name, such as protected.
+    class Remark < Data
+      # The member.
+      attr_reader member: ClassPage::Member
+
+      # The remark on +member+.
+      def self.new: (member: ClassPage::Member) -> instance
+
+      def initialize: (member: ClassPage::Member) -> void
+
+      # The remark as code in parentheses, or an empty array without one.
+      def nodes: () -> Array[Commonmarker::Node]
+    end
+  end
+end

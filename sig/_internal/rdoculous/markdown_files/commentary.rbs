@@ -1,0 +1,32 @@
+module RDoculous
+  module MarkdownFiles
+    # The comment of a class, a section, or a member.
+    class Commentary < Data
+      # The class, section, or member, as RDoc has it.
+      attr_reader object: untyped
+
+      # The links from the class's page.
+      attr_reader links: Links
+
+      # What to show in place of a comment.
+      attr_reader missing: Array[Commonmarker::Node]
+
+      # The comment of +object+ on the page that has +links+, or +missing+ when
+      # it has none.
+      def self.new: (object: untyped, links: Links, ?missing: Array[Commonmarker::Node]) -> instance
+
+      def initialize: (object: untyped, links: Links, ?missing: Array[Commonmarker::Node]) -> void
+
+      # The comment, with its highest heading at the first level.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      # The blocks of +document+ in place of the comment, with its highest
+      # heading at the first level.
+      def of: (RDoc::Markup::Document document) -> Array[Commonmarker::Node]
+
+      private
+
+      def comment: () -> untyped
+    end
+  end
+end

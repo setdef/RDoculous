@@ -11,6 +11,8 @@ module RDoculous
 
       def self.fence(info, string) = Commonmarker::Node.new(:code_block, fenced: true, info:, literal: "#{string}\n")
 
+      def self.lines(info, lines) = lines.empty? ? [] : [fence(info, lines.join("\n"))]
+
       def self.html(string) = Commonmarker::Node.new(:html_block, literal: "#{string}\n")
 
       def self.holding(type, nodes, **) = Commonmarker::Node.new(type, **).tap { |node| nodes.each { node.append_child(it) } }

@@ -3,9 +3,7 @@
 module RDoculous
   module MarkdownFiles
     class Edition < Data.define(:run, :paths)
-      def self.of(run, clashes) = new(run:, paths: written(run) - clashes)
-
-      def self.written(run) = run.paths - run.classes.map(&:path)
+      def self.of(run, clashes) = new(run:, paths: run.paths - clashes)
 
       def sheets = pages.map { Sheet.new(title:, subject: it) }
 

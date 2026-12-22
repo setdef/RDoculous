@@ -1,0 +1,30 @@
+module RDoculous
+  module MarkdownFiles
+    # A line that says what a class or a member is related to.
+    class RelationLine < Data
+      # The relation.
+      attr_reader relation: ClassPage::Relation
+
+      # The links from the class's page.
+      attr_reader links: Links
+
+      # The line of each of +relations+ that isn't empty, on the page that has
+      # +links+.
+      def self.all: (Array[ClassPage::Relation] relations, Links links) -> Array[Commonmarker::Node]
+
+      # The line of +relation+ on the page that has +links+.
+      def self.new: (relation: ClassPage::Relation, links: Links) -> instance
+
+      def initialize: (relation: ClassPage::Relation, links: Links) -> void
+
+      # The label, then the name of each relative.
+      def node: () -> Commonmarker::Node
+
+      private
+
+      def names: () -> Array[Commonmarker::Node]
+
+      def relatives: () -> Array[ClassPage::Relation::_Relative]
+    end
+  end
+end

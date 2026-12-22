@@ -9,6 +9,10 @@ module RDoculous
 
       # As #titled, but after a heading of +nodes+.
       def self.headed: (Array[Commonmarker::Node] nodes, Array[Commonmarker::Node] blocks) -> Array[Commonmarker::Node]
+
+      # The blocks of each title in +blocks_by_title+, as #titled gives them. A
+      # title without blocks is left out.
+      def self.sections: (Hash[String, Array[Commonmarker::Node]] blocks_by_title) -> Array[Commonmarker::Node]
     end
   end
 end

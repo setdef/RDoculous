@@ -3,7 +3,9 @@
 module RDoculous
   module MarkdownFiles
     class Subjects < Data.define(:run, :paths)
-      def all = [*texts, *copies, *indexes]
+      def all = [*classes, *texts, *copies, *indexes]
+
+      private def classes = run.classes.map { NamespacePage.new(klass: it, counterpart: of(it)) }
 
       private def texts = run.files.map { TextPage.new(file: it, counterpart: of(it)) }
 

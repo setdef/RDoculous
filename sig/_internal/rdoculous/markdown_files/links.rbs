@@ -1,0 +1,24 @@
+module RDoculous
+  module MarkdownFiles
+    # The links from the page of a class or module.
+    class Links < Data
+      # The class or module.
+      attr_reader klass: RDoc::ClassModule
+
+      # Where the page's links lead from its Markdown file.
+      attr_reader counterpart: Counterpart
+
+      # The links from the page of +klass+, which +counterpart+ leads.
+      def self.new: (klass: RDoc::ClassModule, counterpart: Counterpart) -> instance
+
+      def initialize: (klass: RDoc::ClassModule, counterpart: Counterpart) -> void
+
+      # A link around +nodes+ to +path+, a class's page or a member on one, in the
+      # version.
+      def to: (String path, Array[Commonmarker::Node] nodes) -> Commonmarker::Node
+
+      # The prose of the page's comments.
+      def prose: () -> Prose
+    end
+  end
+end
