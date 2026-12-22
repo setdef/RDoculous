@@ -1,0 +1,65 @@
+module RDoculous
+  module MarkdownFiles
+    # What makes the nodes of a Markdown file, which commonmarker writes as
+    # Markdown, with whatever a reader of Markdown would misread escaped.
+    module Nodes
+      # comrak's options for a Markdown file, which a reader reads as GitHub
+      # does.
+      OPTIONS: Hash[Symbol, Hash[Symbol, bool | String]]
+
+      # +blocks+ as the text of a Markdown file.
+      def self.written: (Array[Commonmarker::Node] blocks) -> String
+
+      # The text +string+.
+      def self.text: (String string) -> Commonmarker::Node
+
+      # +string+ as code in a line of text.
+      def self.code: (String string) -> Commonmarker::Node
+
+      # A block of the code +string+ in the language +info+, which is empty
+      # for none.
+      def self.fence: (String info, String string) -> Commonmarker::Node
+
+      # A block of the raw HTML +string+.
+      def self.html: (String string) -> Commonmarker::Node
+
+      # A node of +type+ and of the attributes given, which holds +nodes+.
+      def self.holding: (Symbol type, Array[Commonmarker::Node] nodes, **untyped) -> Commonmarker::Node
+
+      # A paragraph of +nodes+.
+      def self.paragraph: (Array[Commonmarker::Node] nodes) -> Commonmarker::Node
+
+      # A heading of +nodes+, at +level+, from 1 to 6.
+      def self.heading: (Integer level, Array[Commonmarker::Node] nodes) -> Commonmarker::Node
+
+      # A link to +url+ whose text is +nodes+.
+      def self.link: (String url, Array[Commonmarker::Node] nodes) -> Commonmarker::Node
+
+      # The image at +url+, whose text for a reader who can't see it is +alt+.
+      def self.image: (String url, String alt) -> Commonmarker::Node
+
+      # An HTML element without content that has +attributes+: an image when it
+      # has a source, and otherwise a line break.
+      def self.void: (Hash[String, String] attributes) -> Commonmarker::Node
+
+      # A table of +rows+, each a :table_row of as many cells as there are
+      # +alignments+, which give the side that each column's text is set
+      # against: :left, :right, :center, or :none.
+      def self.table: (Array[Symbol] alignments, Array[Commonmarker::Node] rows) -> Commonmarker::Node
+
+      # A list of +type+, :bullet or :ordered, with an item for the blocks of
+      # each of +items+, and without a blank line between items when each
+      # has one block at most, beside the lists in it.
+      def self.list: (Symbol type, Array[Array[Commonmarker::Node]] items) -> Commonmarker::Node
+
+      # An item of a list, which holds +blocks+.
+      def self.item: (Array[Commonmarker::Node] blocks) -> Commonmarker::Node
+
+      # Whether an item of +blocks+ needs no blank line inside it.
+      def self.tight?: (Array[Commonmarker::Node] blocks) -> bool
+
+      # The nodes of all +phrases+, with a comma between each two.
+      def self.joined: (Array[Array[Commonmarker::Node]] phrases) -> Array[Commonmarker::Node]
+    end
+  end
+end

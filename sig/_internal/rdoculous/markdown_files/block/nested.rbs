@@ -1,0 +1,21 @@
+module RDoculous
+  module MarkdownFiles
+    module Block
+      # A whole document, such as the comment that one file gives a class that
+      # several files describe.
+      class Nested < Data
+        # The element.
+        attr_reader element: RDoc::Markup::Document
+
+        # The block that +element+ is.
+        def self.new: (element: RDoc::Markup::Document) -> instance
+
+        # The block that +element+ is.
+        def initialize: (element: RDoc::Markup::Document) -> void
+
+        # The blocks of its parts.
+        def nodes: (Prose prose) -> Array[Commonmarker::Node]
+      end
+    end
+  end
+end

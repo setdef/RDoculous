@@ -1,0 +1,20 @@
+module RDoculous
+  module MarkdownFiles
+    module Block
+      # A paragraph.
+      class Paragraph < Data
+        # The element.
+        attr_reader element: RDoc::Markup::Paragraph
+
+        # The block that +element+ is.
+        def self.new: (element: RDoc::Markup::Paragraph) -> instance
+
+        # The block that +element+ is.
+        def initialize: (element: RDoc::Markup::Paragraph) -> void
+
+        # The paragraph.
+        def nodes: (Prose prose) -> Array[Commonmarker::Node]
+      end
+    end
+  end
+end

@@ -1,0 +1,37 @@
+module RDoculous
+  module MarkdownFiles
+    # Where a link of a page leads from the page's Markdown file: to the
+    # Markdown file of a page that has one, and to anything else as on the
+    # page. Both files of a page are in one folder, so a URL leads from one as
+    # it does from the other.
+    class Counterpart < Data
+      # The end of a page's path in a URL.
+      EXTENSION: Regexp
+
+      # The path of the page that holds the links, in the version.
+      attr_reader page: String
+
+      # The path of each page of the run that has a Markdown file, in the
+      # version.
+      attr_reader pages: Set[String]
+
+      # The path of the Markdown file of the page at +page+, such as
+      # doc/guide_md.md for doc/guide_md.html, or the URL of one for the URL
+      # of the page, with its query and fragment.
+      def self.path: (String page) -> String
+
+      # The links of the page at +page+, in a run where +pages+ have Markdown
+      # files.
+      def self.new: (page: String, pages: Set[String]) -> instance
+
+      # The links of the page at +page+, in a run where +pages+ have Markdown
+      # files.
+      def initialize: (page: String, pages: Set[String]) -> void
+
+      # The URL that a link to +url+ has in the Markdown file, such as
+      # ../Cart.md#method-i-add for ../Cart.html#method-i-add. A fragment
+      # stays, since it names the heading or the member it leads to.
+      def of: (String url) -> String
+    end
+  end
+end

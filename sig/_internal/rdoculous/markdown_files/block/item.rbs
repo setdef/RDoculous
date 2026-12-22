@@ -1,0 +1,47 @@
+module RDoculous
+  module MarkdownFiles
+    module Block
+      # An item of a list.
+      class Item < Data
+        # The method that gives the item's term, by the list's kind, for each
+        # kind whose items have one.
+        TERMS: Hash[Symbol, Symbol]
+
+        # The item.
+        attr_reader element: RDoc::Markup::ListItem
+
+        # Its place in the list, from 0.
+        attr_reader place: Integer
+
+        # RDoc's name for the list's kind, such as BULLET.
+        attr_reader kind: Symbol
+
+        # The item +element+ at +place+ in a list of +kind+.
+        def self.new: (element: RDoc::Markup::ListItem, place: Integer, kind: Symbol) -> instance
+
+        # The item +element+ at +place+ in a list of +kind+.
+        def initialize: (element: RDoc::Markup::ListItem, place: Integer, kind: Symbol) -> void
+
+        # The item's blocks, after its term.
+        def blocks: (Prose prose) -> Array[Commonmarker::Node]
+
+        # The item's small letter: a for the first, b for the next.
+        def small_letter: (Prose _prose) -> Term
+
+        # The item's capital: A for the first, B for the next.
+        def capital: (Prose _prose) -> Term
+
+        # The item's labels.
+        def labels: (Prose prose) -> Term
+
+        private
+
+        # What the item starts with.
+        def term: (Prose prose) -> (Term | NoTerm)
+
+        # The item's letter, where the first item's is +first+.
+        def letter: (String first) -> Term
+      end
+    end
+  end
+end

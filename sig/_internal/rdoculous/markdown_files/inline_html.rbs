@@ -1,0 +1,54 @@
+module RDoculous
+  module MarkdownFiles
+    # A line of text of RDoc's markup, read from the HTML that RDoc's
+    # formatter writes of it. That HTML has everything RDoc and RDoculous
+    # decide about the line, such as which names are links and where each
+    # leads, so none of it is decided again for the Markdown.
+    class InlineHtml
+      # The elements that hold text, and the text itself.
+      SELECTOR: Selma::Selector
+
+      # The type of the node of each element that marks its text.
+      TYPES: Hash[String, Symbol]
+
+      @open: OpenNodes
+      @counterpart: Counterpart
+
+      # The nodes of +html+, one <p> of RDoc's HTML, with its links led by
+      # +counterpart+.
+      def self.nodes: (String html, Counterpart counterpart) -> Array[Commonmarker::Node]
+
+      # What reads one <p>, putting its nodes into +open+ and leading links by
+      # +counterpart+.
+      def self.rewriter: (OpenNodes open, Counterpart counterpart) -> Selma::Rewriter
+
+      # A reader that puts the nodes it reads into +open+, and leads links by
+      # +counterpart+.
+      def initialize: (OpenNodes open, Counterpart counterpart) -> void
+
+      # SELECTOR, by which selma calls the reader.
+      def selector: () -> Selma::Selector
+
+      # Opens the node of +element+.
+      def handle_element: (Selma::HTML::Element element) -> void
+
+      # Closes the innermost element.
+      def on_end_tag: (untyped _end_tag) -> void
+
+      # Adds the text of +chunk+.
+      def handle_text_chunk: (Selma::HTML::TextChunk chunk) -> void
+
+      private
+
+      # Opens the node of the element +name+, which is a link when +href+ isn't
+      # nil.
+      def start: (String name, String? href) -> void
+
+      # The node of a link to +href+, or nil for an element that is no link.
+      def link: (String? href) -> Commonmarker::Node?
+
+      # The node of the element +name+, or nil when Markdown has none for it.
+      def marked: (String name) -> Commonmarker::Node?
+    end
+  end
+end

@@ -1,0 +1,6 @@
+module RDoculous
+  # The Markdown file of each page of a version's docs, which has what the page
+  # has for its reader and nothing of the theme around it.
+  module MarkdownFiles
+  end
+end

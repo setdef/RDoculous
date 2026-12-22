@@ -1,0 +1,34 @@
+module RDoculous
+  module MarkdownFiles
+    module Block
+      # A row of a table.
+      class Row < Data
+        # The texts of its cells, in RDoc's markup.
+        attr_reader texts: Array[String]
+
+        # Whether it is the table's header.
+        attr_reader header: bool
+
+        # The rows of +table+, the header first.
+        def self.all: (RDoc::Markup::Table table) -> Array[Row]
+
+        # The row of +texts+, which is the table's header or not.
+        def self.new: (texts: Array[String], header: bool) -> instance
+
+        # The row of +texts+, which is the table's header or not.
+        def initialize: (texts: Array[String], header: bool) -> void
+
+        # How many cells it has.
+        def size: () -> Integer
+
+        # The row in a table of +width+ columns.
+        def node: (Prose prose, Integer width) -> Commonmarker::Node
+
+        private
+
+        # The text of each of +width+ cells, empty where the row has none.
+        def cells: (Integer width) -> Array[String]
+      end
+    end
+  end
+end

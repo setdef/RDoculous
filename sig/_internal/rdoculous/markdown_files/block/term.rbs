@@ -1,0 +1,35 @@
+module RDoculous
+  module MarkdownFiles
+    module Block
+      # What an item of a list starts with: a term that the item defines, or a
+      # letter.
+      class Term < Data
+        # The term's nodes.
+        attr_reader nodes: Array[Commonmarker::Node]
+
+        # The term +string+.
+        def self.text: (String string) -> Term
+
+        # The term of +item+, its labels with commas between them, in the
+        # markup that +prose+ reads.
+        def self.labeled: (RDoc::Markup::ListItem item, Prose prose) -> Term
+
+        # The term of +nodes+.
+        def self.new: (nodes: Array[Commonmarker::Node]) -> instance
+
+        # The term of +nodes+.
+        def initialize: (nodes: Array[Commonmarker::Node]) -> void
+
+        # The blocks of an item, +blocks+, after the term: on the first line
+        # of its first paragraph, with a colon between, or in a paragraph of
+        # its own before anything else.
+        def before: (Array[Commonmarker::Node] blocks) -> Array[Commonmarker::Node]
+
+        private
+
+        # The term on the first line of +paragraph+, then +blocks+.
+        def on_the_line_of: (Commonmarker::Node paragraph, *Commonmarker::Node blocks) -> Array[Commonmarker::Node]
+      end
+    end
+  end
+end

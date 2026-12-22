@@ -1,0 +1,19 @@
+module RDoculous
+  module MarkdownFiles
+    # An element of RDoc's markup that stands on lines of its own, such as a
+    # paragraph or a list, as the blocks of a Markdown file.
+    module Block
+      # An element that a Markdown file shows.
+      interface _Block
+        # The element's blocks, in the markup that +prose+ reads.
+        def nodes: (Prose prose) -> Array[Commonmarker::Node]
+      end
+
+      # The kind of each class of element that RDoc's parsers make.
+      KINDS: Hash[Class, untyped]
+
+      # The block that +element+ is.
+      def self.of: (untyped element) -> _Block
+    end
+  end
+end

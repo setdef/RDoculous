@@ -1,0 +1,19 @@
+module RDoculous
+  module MarkdownFiles
+    # The filter that leads a link in raw HTML to the Markdown file of the
+    # page it leads to.
+    class PageUrls < HTMLPipeline::NodeFilter
+      # A link.
+      SELECTOR: Selma::Selector
+
+      # SELECTOR, by which selma calls the filter.
+      def selector: () -> Selma::Selector
+
+      # Leads the URL of +element+ by the Counterpart in the filter's context.
+      def handle_element: (Selma::HTML::Element element) -> void
+
+      # Leads the URL of +element+ by +counterpart+.
+      def self.lead: (Selma::HTML::Element element, Counterpart counterpart) -> void
+    end
+  end
+end

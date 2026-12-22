@@ -5,6 +5,9 @@ class Commonmarker
   # parse, render, and extension options.
   def initialize: (?options: Hash[Symbol, Hash[Symbol, bool | String]]) -> void
 
+  # The document that +text+, UTF-8 Markdown, parses to without an extension.
+  def self.parse: (String text) -> Node
+
   # The document that +text+, UTF-8 Markdown, parses to.
   def parse: (String text) -> Node
 
@@ -13,8 +16,16 @@ class Commonmarker
 
   # A node of a parsed document.
   class Node
-    # A new node of +type+, such as :html_block.
-    def self.new: (Symbol type) -> Node
+    # A new node of +type+, such as :html_block, with the attributes that the
+    # type takes, such as a link's url.
+    def self.new: (Symbol type, **untyped) -> Node
+
+    # The nodes directly in this node, in order.
+    def to_a: () -> Array[Node]
+
+    # Adds +child+ as the last node directly in this node, and takes it out of
+    # where it was.
+    def append_child: (Node child) -> void
 
     # Yields this node, then each node inside it, in document order; without
     # a block, an enumerator of them.
@@ -57,6 +68,10 @@ class Commonmarker
     # The HTML of this node and the nodes inside it, as a converter with
     # +options+ and +plugins+ writes it.
     def to_html: (options: Hash[Symbol, Hash[Symbol, bool | String]], plugins: Hash[Symbol, Hash[Symbol, String]]) -> String
+
+    # This node and the nodes inside it as Markdown, for a reader with the
+    # extensions that +options+ turns on.
+    def to_commonmark: (options: Hash[Symbol, Hash[Symbol, bool | String]]) -> String
 
     # A heading's level, from 1 to 6.
     def header_level: () -> Integer

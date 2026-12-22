@@ -406,6 +406,52 @@ module RDoc
     class Paragraph
     end
 
+    # A blank line between the parts of a document.
+    class BlankLine
+    end
+
+    # A line across the page.
+    class Rule
+    end
+
+    # A quotation, which holds parts as a document does.
+    class BlockQuote
+      # The quotation's paragraphs, lists, and other parts, in order.
+      def parts: () -> Array[Object]
+    end
+
+    # A list.
+    class List
+      # The list's kind: BULLET, NUMBER, LALPHA or UALPHA for letters, or
+      # LABEL or NOTE for terms.
+      def type: () -> Symbol
+
+      # The list's items, in order.
+      def items: () -> Array[ListItem]
+    end
+
+    # An item of a list.
+    class ListItem
+      # The terms that the item of a list of terms defines, in RDoc's markup.
+      def label: () -> (Array[String] | String)
+
+      # The item's paragraphs, lists, and other parts, in order.
+      def parts: () -> Array[Object]
+    end
+
+    # A table.
+    class Table
+      # The texts of the header's cells, in RDoc's markup.
+      def header: () -> Array[String]
+
+      # The side that each column's text is set against, or nil for a column
+      # that names none.
+      def align: () -> Array[Symbol?]
+
+      # The texts of the cells of each row below the header.
+      def body: () -> Array[Array[String]]
+    end
+
     # A heading of a document.
     class Heading
       # A heading of +level+, from 1, whose text is +text+, in RDoc's markup.
@@ -450,9 +496,15 @@ module RDoc
 
     # A section of code, or of other text shown as it is.
     class Verbatim < Raw
+      # The language of the section, such as :ruby, or nil for none.
+      def format: () -> Symbol?
+
       # Sets the language of the section, such as :ruby, which RDoc
       # highlights.
       def format=: (Symbol format) -> Symbol
+
+      # The section's text, whole.
+      def text: () -> String
     end
 
     # Reads the directives in a page or a comment, and puts the file given in
@@ -478,6 +530,12 @@ module RDoc
       # Renders +document+ as HTML.
       def convert: (Document document) -> String
 
+      # The line +text+, in RDoc's markup, as HTML.
+      def to_html: (String text) -> String
+
+      # Whether +text+ parses as Ruby.
+      def parseable?: (String text) -> bool
+
       # The path of the page being rendered, from the root of the run.
       def from_path: () -> String
     end
@@ -490,8 +548,10 @@ module RDoc
       def parse_url: (String url) -> [String, String, String?]
 
       # The formatter of a page at +from_path+, whose links lead from there,
-      # for the text of +context+.
-      def initialize: (String from_path, TopLevel context) -> void
+      # for the text of +context+. It warns on standard output of each
+      # rdoc-ref: link that leads nowhere, unless +warn_missing_rdoc_ref+ is
+      # false.
+      def initialize: (String from_path, TopLevel | ClassModule context, ?warn_missing_rdoc_ref: bool) -> void
 
       # What the page is rendered for: the file of a page, or the class or
       # module of a comment.

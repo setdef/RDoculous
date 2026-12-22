@@ -1,0 +1,26 @@
+module RDoculous
+  module MarkdownFiles
+    class InlineHtml
+      # The images and the line breaks of a line of text.
+      class Voids < Data
+        # The elements br and img.
+        SELECTOR: Selma::Selector
+
+        # The nodes that the line has so far.
+        attr_reader open: OpenNodes
+
+        # A reader that puts the nodes it reads into +open+.
+        def self.new: (open: OpenNodes) -> instance
+
+        # A reader that puts the nodes it reads into +open+.
+        def initialize: (open: OpenNodes) -> void
+
+        # SELECTOR, by which selma calls the reader.
+        def selector: () -> Selma::Selector
+
+        # Adds the node of +element+.
+        def handle_element: (Selma::HTML::Element element) -> void
+      end
+    end
+  end
+end

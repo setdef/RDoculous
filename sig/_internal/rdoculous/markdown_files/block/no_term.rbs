@@ -1,0 +1,17 @@
+module RDoculous
+  module MarkdownFiles
+    module Block
+      # The start of an item that has no term, as in a list with bullets.
+      class NoTerm < Data
+        # The start of an item without a term.
+        def self.new: () -> instance
+
+        # The start of an item without a term.
+        def initialize: () -> void
+
+        # +blocks+, an item's, as they are.
+        def before: (Array[Commonmarker::Node] blocks) -> Array[Commonmarker::Node]
+      end
+    end
+  end
+end

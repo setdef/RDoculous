@@ -1,0 +1,32 @@
+module RDoculous
+  module MarkdownFiles
+    module Block
+      # A list of any of RDoc's kinds: bullets, numbers, letters, or terms with
+      # what each means.
+      class List < Data
+        # The element.
+        attr_reader element: RDoc::Markup::List
+
+        # The block that +element+ is.
+        def self.new: (element: RDoc::Markup::List) -> instance
+
+        # The block that +element+ is.
+        def initialize: (element: RDoc::Markup::List) -> void
+
+        # The list, a numbered one for numbers, and bullets for any other kind.
+        def nodes: (Prose prose) -> Array[Commonmarker::Node]
+
+        private
+
+        # The list's items.
+        def items: () -> Array[Item]
+
+        # The kind of list that Markdown has for it.
+        def type: () -> Symbol
+
+        # RDoc's name for the list's kind.
+        def kind: () -> Symbol
+      end
+    end
+  end
+end
