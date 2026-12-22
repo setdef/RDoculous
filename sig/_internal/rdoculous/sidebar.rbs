@@ -16,8 +16,18 @@ module RDoculous
 
     def initialize: (hidden: Array[PathPattern], ?sections: Sections) -> void
 
-    # Whether the sidebar lists the page of the file at +path+, a path in the
-    # version.
+    # The page of +file+, which the sidebar lists by its title, or by its name
+    # when the page shows the file's source.
+    def page_of: (RDoc::TopLevel file) -> Page
+
+    # The folder of each section, in the sidebar's order, with those of +pages+
+    # that the sidebar lists. A section without a page is left out.
+    def folders: (Array[Page] pages) -> Array[Folder]
+
+    private
+
+    def kind: (String path) -> singleton(Page)
+
     def shows?: (String path) -> bool
   end
 end

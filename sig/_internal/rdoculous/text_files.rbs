@@ -20,13 +20,12 @@ module RDoculous
     # The root folder, with a page of every file.
     def pages: () -> Folder
 
-    # A page of each file that the sidebar lists.
-    def shown: () -> Array[Page]
+    # Sidebar#folders of a page of every file. Each call takes the title of
+    # every page again.
+    def folders: () -> Array[Folder]
 
     private
 
     def all: () -> Array[Page]
-
-    def page_of: (RDoc::TopLevel file) -> Page
   end
 end

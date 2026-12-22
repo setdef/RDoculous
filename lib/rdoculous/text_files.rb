@@ -6,10 +6,8 @@ module RDoculous
 
     def pages = Folder.root(all)
 
-    def shown = all.select { sidebar.shows?(it.file) }
+    def folders = sidebar.folders(all)
 
-    private def all = files.map { page_of(it) }
-
-    private def page_of(file) = (sidebar.sections.lists_file?(file.full_name) ? SourcePage : Page).of(file)
+    private def all = files.map { sidebar.page_of(it) }
   end
 end

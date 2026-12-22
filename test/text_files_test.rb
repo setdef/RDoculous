@@ -18,10 +18,16 @@ class TextFilesTest < Minitest::Test
 
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: "Tests", pattern: RDoculous::PathPattern.new(text: "test/**"), file_types: RDoculous::FileTypes::RUBY)]))
 
-  def test_names_a_section_s_source_file_by_its_name_and_any_other_page_by_its_title =
-    assert_equal ["Shop", "The guide", "<code>app.rb</code>", "Cart Test"], RDoculous::TextFiles.of(FILES, SIDEBAR).shown.map { it.anchor_text(RDoculous::Calls::NONE) }
+  def test_names_a_section_s_source_file_by_its_name_and_any_other_page_by_its_title = assert_equal(
+    [["Tests", ["Cart Test"]], ["Pages", ["Shop", "The guide", "<code>app.rb</code>"]]],
+    folders(SIDEBAR).map { |folder| [folder.anchor_text, folder.pages.map { folder.anchor_text_of(it) }] }
+  )
 
-  def test_lists_the_main_page_at_its_file_s_page = assert_equal "README_md.html", RDoculous::TextFiles.of(FILES, SIDEBAR).shown.first.path
+  def test_lists_the_main_page_at_its_file_s_page = assert_equal "README_md.html", folders(SIDEBAR).last.pages.first.path
+
+  def test_leaves_a_hidden_page_out_of_its_folder = assert_equal %w[README.md examples/cart/app.rb], folders(SIDEBAR.with(hidden: [RDoculous::PathPattern.new(text: "docs")])).last.pages.map(&:file)
 
   def test_indexes_the_main_page_at_its_file_s_page_with_the_other_pages = assert_includes RDoculous::TextFiles.of(FILES, SIDEBAR).pages.pages.map(&:path), "README_md.html"
+
+  private def folders(sidebar) = RDoculous::TextFiles.of(FILES, sidebar).folders
 end

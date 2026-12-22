@@ -6,6 +6,12 @@ module RDoculous
 
     DEFAULT = new(hidden: [])
 
-    def shows?(path) = hidden.none? { it.covers?(path) }
+    def page_of(file) = kind(file.full_name).of(file)
+
+    def folders(pages) = sections.folders(pages.select { shows?(it.file) })
+
+    private def kind(path) = sections.lists_file?(path) ? SourcePage : Page
+
+    private def shows?(path) = hidden.none? { it.covers?(path) }
   end
 end

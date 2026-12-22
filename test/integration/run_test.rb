@@ -43,7 +43,7 @@ class RunTest < Minitest::Test
     assert_path_exists File.join(@root, File.basename(Restyled.style_sheets.first))
   end
 
-  private def render(fault) = RDoculous::Run.new(look:).render(RDoculous::Docs.new(version: Parts::Version.new, files: { "README.md" => "# Shop\n" }, sections: Failing.new(fault)), Pathname(@root))
+  private def render(fault) = RDoculous::Run.new(look: look.with(sidebar: RDoculous::Sidebar.new(hidden: [], sections: Failing.new(fault)))).render(RDoculous::Docs.new(version: Parts::Version.new, files: { "README.md" => "# Shop\n" }, sections: RDoculous::Sections::DEFAULT), Pathname(@root))
 
   private def look
     version = Parts::Version.new

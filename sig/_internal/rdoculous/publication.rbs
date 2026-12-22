@@ -7,21 +7,21 @@ module RDoculous
     # Where to report files left out.
     attr_reader err: IO | StringIO
 
-    # Which pages the docs list, and how.
-    attr_reader sidebar: Sidebar
+    # How the version's pages look.
+    attr_reader look: Theme::Look
 
-    # The publication of +version+, whose pages are listed as +sidebar+ says,
-    # which reports on +err+.
-    def self.new: (version: _Version, err: IO | StringIO, sidebar: Sidebar) -> instance
+    # The publication of +version+, whose pages have +look+, which reports on
+    # +err+.
+    def self.new: (version: _Version, err: IO | StringIO, look: Theme::Look) -> instance
 
-    def initialize: (version: _Version, err: IO | StringIO, sidebar: Sidebar) -> void
+    def initialize: (version: _Version, err: IO | StringIO, look: Theme::Look) -> void
 
     # Copies the files that the pages of +store+, a run's, show or link to into
     # +folder+, the folder of the docs, except where a file is already there,
     # and writes a Markdown file beside each page, except where a copied file
     # is. Reports each file that the run left out, and each page without a
-    # Markdown file. Returns the pages' links and
-    # anchors, by paths in the version's own folder of the site.
+    # Markdown file. Returns the pages' links and anchors, by paths in the
+    # version's own folder of the site.
     def publish: (RDoc::Store store, Pathname folder) -> LedNotes
 
     private

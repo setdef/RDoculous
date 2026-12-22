@@ -52,6 +52,9 @@ module RDoculous
       # The generator, for RDoc, of a run over +part+.
       def factory: (_Part part) -> Factory
 
+      # The pages of the run of +store+.
+      def pages: (RDoc::Store store) -> RunPages
+
       # The title that a page's partials show, given +title+, the page's whole
       # title: the project's name alone when the switcher shows the version, or
       # else +title+.

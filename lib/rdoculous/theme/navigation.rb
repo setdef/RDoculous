@@ -5,18 +5,16 @@ module RDoculous
     class Navigation
       attr_reader :run
 
-      def self.of(store, look, part) = new(RunPages.new(store:, sidebar: look.sidebar), part)
-
-      def initialize(run, part)
+      def initialize(run, version)
         @run = run
-        @part = part
+        @version = version
       end
 
       def contents(prefix, current) = Contents.new(roots:, prefix:, current: current && FilePage.located(current))
 
-      def clashes = MarkdownFiles::Clashes.new(run:, version: @part.version)
+      def clashes = MarkdownFiles::Clashes.new(run:, version: @version)
 
-      private def roots = @roots ||= @part.sections.folders(run.text.shown)
+      private def roots = @roots ||= run.text.folders
     end
   end
 end

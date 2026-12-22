@@ -30,7 +30,7 @@ module RDoculous
       super(store, options)
       @partials = self.class.partials(store)
       @branding = Branding.new(options:, look:)
-      @navigation = Navigation.of(store, look, part)
+      @navigation = Navigation.new(look.pages(store), part.version)
     end
 
     def alternates = Alternates.new(@navigation.clashes)

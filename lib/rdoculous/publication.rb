@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Publication < Data.define(:version, :err, :sidebar)
+  class Publication < Data.define(:version, :err, :look)
     def publish(store, folder)
       added = additions(store)
       report(added)
@@ -9,7 +9,7 @@ module RDoculous
       notes(store)
     end
 
-    private def additions(store) = Additions.new(run: RunPages.new(store:, sidebar:), version:)
+    private def additions(store) = Additions.new(run: look.pages(store), version:)
 
     private def notes(store) = LedNotes.of(store, version.folder)
 
