@@ -1,66 +1,55 @@
 module RDoculous
   class Release
-    # The tag of a release, such as v1.2.3 or v1.2.3.4, and what its name
-    # says of the release's version.
+    # The tag of a release: v and a version that RubyGems reads.
     class Tag < Data
-      # A numeric identifier of SemVer 2.0.0, such as 0 or 12, which has no
-      # leading zero.
+      # Matches a number in a SemVer version.
       NUMBER: Regexp
 
-      # An identifier of a SemVer 2.0.0 prerelease, such as beta or 1: a
-      # numeric identifier, or letters, digits, and hyphens with at least one
-      # letter or hyphen.
+      # Matches an identifier in the prerelease of a SemVer version.
       PRERELEASE: Regexp
 
-      # An identifier of a SemVer 2.0.0 build, such as 001 or exp-sha:
-      # letters, digits, and hyphens.
+      # Matches an identifier in the build metadata of a SemVer version.
       BUILD: Regexp
 
-      # A whole version as SemVer 2.0.0 writes it, such as 1.0.0-beta.1+exp.
+      # Matches a whole SemVer 2.0.0 version, without a v.
       SEMVER: Regexp
 
-      # The tags of the releases of the repository that +git+ reads,
-      # prereleases included.
+      # The tag of each release in the repository that +git+ reads, prereleases
+      # included.
       def self.all: (Git git) -> Array[Tag]
 
-      # The name of each tag of the repository that +git+ reads that is v
-      # followed by a version that Gem::Version.correct? accepts.
+      # The name of each such tag.
       def self.names: (Git git) -> Array[String]
 
-      # The tag's name, such as v1.2.3.
+      # The tag's name.
       attr_reader name: String
 
-      # The tag named +name+.
+      # The tag +name+, which must be v and a version that RubyGems reads.
       def self.new: (name: String) -> instance
                   | (String name) -> instance
 
-      # The tag named +name+.
       def initialize: (name: String) -> void
                     | (String name) -> void
 
-      # The name after its v, as RubyGems reads it.
+      # The version.
       def version: () -> Gem::Version
 
-      # Whether the version is a prerelease, as RubyGems tells one
-      # (Gem::Version#prerelease?), such as 1.0.0.rc1 or 1.0.0-beta.1.
+      # Whether RubyGems takes the version for a prerelease.
       def prerelease?: () -> bool
 
-      # What tags are ordered by: the version, as RubyGems orders versions
-      # (Gem::Version#<=>), then the name, byte by byte, for two tags of
-      # equal versions, such as v1.0 and v1.0.0.
+      # What to sort tags by: the version, then the name, for tags of equal
+      # versions, such as v1.0 and v1.0.0.
       def ordering: () -> [Gem::Version, String]
 
-      # The name after its v, such as 1.2.3 for v1.2.3, when that is a version
-      # as SemVer 2.0.0 writes it, and nil when it isn't, as for v01.2.3.
+      # The version in SemVer's form, as the tag has it, or nil when the tag
+      # isn't in it.
       def semver: () -> String?
 
-      # The name after its v as RubyGems writes it (Gem::Version#to_s), such
-      # as 1.0.0.pre.beta.1 for v1.0.0-beta.1.
+      # The version in RubyGems' form: 1.0.0.pre.beta.1 for v1.0.0-beta.1.
       def gem_version: () -> String
 
       private
 
-      # The name after its v.
       def number: () -> String
     end
   end
