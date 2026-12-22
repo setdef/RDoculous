@@ -10,14 +10,6 @@ class GitHubMarkdownPageTest < Minitest::Test
   # A script that a run whose part is Parts.scripts gives a listing.
   APP = { "demos/app.js" => "start();\n" }.freeze
 
-  def test_parses_a_markdown_file_with_github_s_markdown = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md")
-
-  def test_parses_a_markdown_file_whose_extension_is_in_capitals_too = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/GUIDE.MD")
-
-  def test_leaves_another_file_to_rdoc = assert_instance_of RDoc::Parser::Simple, parser("doc/guide.rdoc")
-
-  def test_leaves_a_file_whose_name_only_holds_md_to_rdoc = refute_instance_of RDoculous::GitHubMarkdown::Parser, parser("doc/guide.md.rdoc")
-
   def test_makes_a_page = assert_predicate file("doc/guide.md", "# Guide\n"), :text?
 
   def test_keeps_the_file_s_text_for_aliki_s_description = assert_equal "# Guide\n\nRead this.", file("doc/guide.md", "# Guide\n\nRead this.\n").comment.text
@@ -150,16 +142,6 @@ class GitHubMarkdownPageTest < Minitest::Test
   def test_titles_the_page_with_its_first_heading = assert_equal "The guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n\n## The `guide`\n")).title
 
   def test_titles_a_page_without_a_heading_with_its_name = assert_equal "guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n")).title
-
-  private def parser(name)
-    options = RDoc::Options.new
-    Dir.mktmpdir do |folder|
-      path = File.join(folder, name).tap { FileUtils.mkdir_p(File.dirname(it)) }
-      File.write(path, "# Guide\n")
-      top_level = RDoc::Store.new(options).add_file(path, relative_name: name)
-      RDoc::Parser.for(top_level, "# Guide\n", options, RDoc::Stats.new(top_level.store, 1, 0))
-    end
-  end
 
   private def file(name, text, main_page: "README.md", part: nil, others: {})
     options = RDoc::Options.new

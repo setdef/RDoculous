@@ -154,7 +154,7 @@ Traps:
 
 ### The contrast of a templated theme's text
 
-A templated theme's text meets WCAG 2.2 AAA in both color schemes, or AA with a reason listed in `test/text_colors_test.rb`. That test reads only the style sheet, which doesn't show which element is around which, so it measures every text color on every ground that a browser could paint it on. It can fail on a pair that never appears, and doesn't miss one that does.
+A templated theme's text meets WCAG 2.2 AAA in both color schemes, or AA with a reason listed in `test/integration/text_colors_of_themes_test.rb`. That test reads only the style sheet, which doesn't show which element is around which, so it measures every text color on every ground that a browser could paint it on. It can fail on a pair that never appears, and doesn't miss one that does.
 
 - Declare a text color with a ground meant for that color alone, or the test measures every other color on it.
 - Use only the colors that `:root` declares. The contrast of a `color-mix()` with `transparent` depends on the ground behind it, so the test refuses it.
