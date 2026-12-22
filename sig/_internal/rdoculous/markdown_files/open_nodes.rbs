@@ -1,7 +1,6 @@
 module RDoculous
   module MarkdownFiles
-    # The nodes of a line of text while its HTML is read, from the outermost
-    # to the innermost whose end tag hasn't come.
+    # The nodes of a line of text while its HTML is read.
     class OpenNodes
       @open: Array[Commonmarker::Node]
 
@@ -11,12 +10,12 @@ module RDoculous
       # The nodes of the line.
       def nodes: () -> Array[Commonmarker::Node]
 
-      # Adds +node+ to the innermost node, and makes it the innermost. nil is
-      # for an element that has no node, whose content goes into the innermost
-      # one.
+      # Adds +node+ to the innermost node, and makes it the innermost. With
+      # nil, for an element without a node, what follows still goes into the
+      # innermost one. Each call needs one of #close.
       def open: (Commonmarker::Node? node) -> void
 
-      # Closes the innermost element.
+      # Closes what the last #open opened.
       def close: () -> void
 
       # Adds +node+ to the innermost node, and returns it.
@@ -27,10 +26,8 @@ module RDoculous
 
       private
 
-      # The innermost node.
       def current: () -> Commonmarker::Node
 
-      # Whether the innermost node is code, which holds its text itself.
       def code?: () -> bool
     end
   end

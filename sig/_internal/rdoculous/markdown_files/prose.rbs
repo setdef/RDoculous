@@ -1,11 +1,11 @@
 module RDoculous
   module MarkdownFiles
-    # RDoc's markup, such as a comment's, as the nodes of a Markdown file.
+    # Turns RDoc's markup into the nodes of a Markdown file.
     class Prose < Data
       # The deepest level of a heading.
       DEEPEST: Integer
 
-      # What cleans raw HTML of what its page hides from a reader.
+      # What cleans raw HTML for a Markdown file.
       SANITIZER: GitHubMarkdown::Sanitizer
 
       # RDoc's formatter of the page that shows the markup.
@@ -14,52 +14,50 @@ module RDoculous
       # Where the page's links lead from its Markdown file.
       attr_reader counterpart: Counterpart
 
-      # How many levels each heading sinks, to sit under the heading of what
-      # the markup is about.
+      # How many levels to add to each heading's.
       attr_reader depth: Integer
 
-      # The markup of the page at +path+, which is about +context+, in a run
-      # that writes +pages+.
+      # The prose of the page at +path+, about +context+. +pages+ are the paths
+      # of the pages that have Markdown files. References that lead nowhere
+      # aren't warned about.
       def self.of: (String path, RDoc::TopLevel | RDoc::ClassModule context, Set[String] pages) -> instance
 
-      # The markup that +formatter+ formats, with links led by +counterpart+
-      # and headings sunk by +depth+.
+      # The prose that +formatter+ formats. By default, headings keep their
+      # levels.
       def self.new: (formatter: RDoc::Markup::ToHtmlCrossref, counterpart: Counterpart, ?depth: Integer) -> instance
 
-      # The markup that +formatter+ formats, with links led by +counterpart+
-      # and headings sunk by +depth+.
       def initialize: (formatter: RDoc::Markup::ToHtmlCrossref, counterpart: Counterpart, ?depth: Integer) -> void
 
-      # How many levels a document's headings, of +levels+, sink so that the
-      # highest takes +level+.
+      # How many levels to add to headings of +levels+ so that the highest is
+      # at +level+.
       def self.depth: (Integer level, Array[Integer] levels) -> Integer
 
-      # The blocks of +document+, whose highest heading takes +level+.
+      # The blocks of +document+, with its highest heading at +level+.
       def under: (Integer level, RDoc::Markup::Document document) -> Array[Commonmarker::Node]
 
       # The blocks of +parts+, elements of a parsed document.
       def blocks: (Array[untyped] parts) -> Array[Commonmarker::Node]
 
-      # The nodes of the line +text+, such as a heading's.
+      # The nodes of the line +text+, in RDoc's markup.
       def phrase: (String text) -> Array[Commonmarker::Node]
 
-      # The nodes of +element+, a paragraph, whose lines RDoc joins.
+      # The nodes of +element+, a paragraph, as one line.
       def paragraph: (RDoc::Markup::Paragraph element) -> Array[Commonmarker::Node]
 
-      # The language of +code+, which its author didn't name: ruby when it
-      # parses as Ruby, as on the page, and otherwise an empty string.
+      # The language to give +code+ when its author doesn't: ruby when it
+      # parses as Ruby, or else an empty string.
       def language: (String code) -> String
 
-      # The heading +text+ of +level+, sunk by #depth.
+      # The heading +text+, in RDoc's markup, at +level+ and #depth more, but
+      # never past DEEPEST.
       def heading: (Integer level, String text) -> Commonmarker::Node
 
-      # The block of raw HTML +html+, without what the page hides from its
-      # reader, such as a comment; an empty array when nothing else is in it.
+      # The block of the raw HTML +html+, cleaned, in an array, which is empty
+      # when nothing is left.
       def raw: (String html) -> Array[Commonmarker::Node]
 
       private
 
-      # The nodes of +html+, one <p> of RDoc's HTML.
       def inline: (String html) -> Array[Commonmarker::Node]
     end
   end

@@ -1,7 +1,7 @@
 module RDoculous
   module MarkdownFiles
-    # An element of RDoc's markup that stands on lines of its own, such as a
-    # paragraph or a list, as the blocks of a Markdown file.
+    # An element of RDoc's markup with lines to itself, as the blocks of a
+    # Markdown file.
     module Block
       # An element that a Markdown file shows.
       interface _Block
@@ -9,10 +9,11 @@ module RDoculous
         def nodes: (Prose prose) -> Array[Commonmarker::Node]
       end
 
-      # The kind of each class of element that RDoc's parsers make.
+      # The _Block of each class of element.
       KINDS: Hash[Class, untyped]
 
-      # The block that +element+ is.
+      # +element+ as a _Block. Raises KeyError for a class of element that
+      # RDoc's parsers don't make.
       def self.of: (untyped element) -> _Block
     end
   end

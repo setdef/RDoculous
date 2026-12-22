@@ -1,23 +1,21 @@
 module RDoculous
   module MarkdownFiles
-    # A piece of Markdown, such as a paragraph or a word.
+    # A piece of Markdown. It satisfies Piece::_Piece.
     class PlainPiece < Data
       # The piece's node.
       attr_reader node: Commonmarker::Node
 
-      # The piece that +node+ is.
+      # The piece +node+.
       def self.new: (node: Commonmarker::Node) -> instance
 
-      # The piece that +node+ is.
       def initialize: (node: Commonmarker::Node) -> void
 
-      # Takes the piece out when +html+ says that an element hides it.
+      # Removes the piece when +html+ hides it. A piece with raw HTML in it
+      # stays, since that can end what hides it.
       def show: (VisibleHtml html) -> void
 
       private
 
-      # Whether no raw HTML is in the piece, so that all of it is hidden or
-      # none.
       def whole?: () -> bool
     end
   end

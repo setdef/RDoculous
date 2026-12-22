@@ -1,53 +1,49 @@
 module RDoculous
   module MarkdownFiles
-    # A Markdown page, written again from the file's own text, so that what
-    # the page shows as HTML, such as a colored block of code, stays Markdown.
-    # It leads the page's links and images as a rendering of the page does.
+    # A Markdown page as a Markdown file, made from the text of the page's
+    # file. It satisfies GitHubMarkdown::_Leading.
     class Guide < Data
-      # What cleans the raw HTML, as a page's is cleaned.
+      # What cleans the raw HTML of the file.
       SANITIZER: GitHubMarkdown::Sanitizer
 
-      # The page.
+      # The page's document.
       attr_reader document: GitHubMarkdown::Document
 
-      # The page's rendering as HTML, by which each URL is led.
+      # The page's rendering as HTML.
       attr_reader rendering: GitHubMarkdown::Rendering
 
       # Where the page's links lead from its Markdown file.
       attr_reader counterpart: Counterpart
 
-      # The file of +document+, with each URL led as +rendering+ leads it, and
-      # each link then by +counterpart+.
+      # The Markdown file of +document+, whose URLs +rendering+ leads, and then
+      # +counterpart+.
       def self.new: (document: GitHubMarkdown::Document, rendering: GitHubMarkdown::Rendering, counterpart: Counterpart) -> instance
 
-      # The file of +document+, with each URL led as +rendering+ leads it, and
-      # each link then by +counterpart+.
       def initialize: (document: GitHubMarkdown::Document, rendering: GitHubMarkdown::Rendering, counterpart: Counterpart) -> void
 
-      # What the page shows. Stops the build with a message that gives the
-      # file's path when a browser could read its raw HTML in more than one
-      # way.
+      # The blocks of the file, without what the page hides from a reader.
+      # Raises HtmlPage::Ambiguity, with the file's path, for HTML that a
+      # browser could read in more than one way.
       def blocks: () -> Array[Commonmarker::Node]
 
-      # The URL that a link to +url+ has. Its fragment is as the author wrote
-      # it, since a heading in a Markdown file has no prefix.
+      # The URL for a link to +url+, with the fragment as written. Notes the
+      # file it leads to.
       def href: (String url) -> String
 
-      # The URL that an image at +url+ has, as on the page.
+      # The URL for an image at +url+, as on the page. Notes the file it leads
+      # to.
       def lead: (String url) -> String
 
-      # +url+, in raw HTML, as the page's rendering reads it.
+      # The URL for +url+ in raw HTML, as on the page.
       def root: (String url) -> String
 
-      # Notes the file that +url+ leads to, as the page's rendering does.
+      # Notes the file that +url+ leads to.
       def note: (String url) -> Set[String]?
 
       private
 
-      # The page's tree, as its author wrote it, with its links led.
       def led: () -> GitHubMarkdown::Tree
 
-      # What the page shows of its raw HTML.
       def html: () -> VisibleHtml
     end
   end
