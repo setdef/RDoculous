@@ -1,9 +1,9 @@
 module RDoculous
   module Lineup
-    # A site with docs for the latest version alone: the latest release, in
-    # the latest folder, or trunk before the project has one.
+    # Docs for the latest version alone: trunk, before the project has a
+    # release.
     class LatestAlone < TrunkAndReleases
-      # LatestVersion, which lists the latest version alone.
+      # LatestVersion.
       def listing: () -> singleton(Versions)
     end
   end

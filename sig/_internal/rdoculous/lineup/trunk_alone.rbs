@@ -1,11 +1,11 @@
 module RDoculous
   module Lineup
-    # A site with docs for trunk alone, whatever releases the project has.
+    # Docs for trunk alone.
     class TrunkAlone
-      # NoSelection, whatever +oldest+ is.
+      # No releases, whatever +oldest+ is.
       def selection: (_Oldest oldest) -> NoSelection
 
-      # Versions, which lists trunk and each release.
+      # Versions.
       def listing: () -> singleton(Versions)
     end
   end
