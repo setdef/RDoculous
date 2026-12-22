@@ -1,19 +1,17 @@
 module RDoculous
   module Root
-    # A site whose root holds the latest version's docs, in place of
-    # latest/ and of the front page, and whose trunk's docs are in trunk/.
+    # A site with the latest version's docs at its root, and without a front
+    # page or latest/.
     class LatestDocs < Data
-      # The choice of the latest version's docs at the site's root.
+      # A site with the latest version's docs at its root.
       def self.new: () -> instance
 
-      # The choice of the latest version's docs at the site's root.
       def initialize: () -> void
 
       # trunk/.
       def trunk_folder: () -> SiteFolder
 
-      # None, since the latest version's main page takes the front page's
-      # place, and the block doesn't run.
+      # An empty array. Doesn't call the block.
       def front_pages: () { () -> Index } -> Array[Index]
 
       # The site's root.
