@@ -17,6 +17,8 @@ class RunPagesTest < Minitest::Test
 
   def test_has_a_page_for_each_class_but_another_name_of_one = assert_equal %w[Shop.html Shop/Cart.html], pages.classes.map(&:path).sort
 
+  def test_puts_the_files_in_the_order_of_their_paths = assert_equal %w[README.md doc/guide.md], pages.files.map(&:full_name)
+
   def test_adds_the_main_page_at_its_file_s_path_then_an_index_of_each_folder = assert_equal %w[README_md.html doc/index.html], pages.added.map(&:path)
 
   def test_has_the_path_of_every_page = assert_equal Set["index.html", "Shop.html", "Shop/Cart.html", "README_md.html", "doc/guide_md.html", "doc/index.html"], pages.paths

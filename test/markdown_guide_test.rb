@@ -46,6 +46,8 @@ class MarkdownGuideTest < Minitest::Test
 
   def test_leads_the_urls_of_raw_html_as_the_page_does = assert_equal %(See <a href="./tour_md.md" id="tour">the tour</a> <img src="../a.png">.\n), markdown(%(See <a href="tour_md.html" id="tour">the tour</a> <img src="/a.png">.\n))
 
+  def test_notes_the_files_that_raw_html_leads_to = assert_equal %w[data/prices.csv images/chart.png], store.tap { written(%(<a href="/data/prices.csv"><img src="/images/chart.png"></a>\n), it) }.linked_files.sort
+
   def test_leaves_out_a_comment = assert_equal "One.\n\nTwo.\n", markdown("One.\n\n<!-- secret -->\n\nTwo<!-- secret -->.\n")
 
   def test_leaves_out_what_a_script_in_a_line_holds = assert_equal "One  two.\n", markdown("One <script>secret(*x*)</script> two.\n")
@@ -60,16 +62,40 @@ class MarkdownGuideTest < Minitest::Test
 
   def test_names_the_file_whose_html_a_browser_could_read_in_more_than_one_way = assert_match(%r{\Adoc/guide\.md has HTML}, assert_raises(RDoculous::Error) { markdown("<frameset>\n<script>x</script>\n") }.message)
 
-  private def markdown(text)
+  private def markdown(text) = written(text, store)
+
+  private def written(text, store) = Markup.written(guide(store.add_file("doc/guide.md", parser: RDoc::Parser::Simple), text).blocks)
+
+  private def store
     options = RDoc::Options.new
     options.main_page = "README.md"
-    store = RDoc::Store.new(options)
-    %w[README.md doc/tour.md].each { store.add_file(it, parser: RDoc::Parser::Simple) }
-    Markup.written(guide(store.add_file("doc/guide.md", parser: RDoc::Parser::Simple), text).blocks)
+    RDoc::Store.new(options).tap { |store| %w[README.md doc/tour.md].each { store.add_file(it, parser: RDoc::Parser::Simple) } }
   end
 
   private def guide(file, text)
     document = RDoculous::GitHubMarkdown::Choice::MARKDOWN.document(text, file: "doc/guide.md")
     RDoculous::MarkdownFiles::Guide.new(document:, rendering: RDoculous::GitHubMarkdown::Rendering.new(document:, path: "doc/guide_md.html", file:), counterpart: RDoculous::MarkdownFiles::Counterpart.new(page: "doc/guide_md.html", pages: PAGES))
+  end
+end
+
+class MarkdownVisibleHtmlTest < Minitest::Test
+  # Cleaning reads the HTML again, and a page asks about each of its texts.
+  Recorder = Data.define(:cleaned) do
+    def clean(html, **) = html.tap { cleaned << it }
+  end
+
+  def test_cleans_nothing_to_tell_that_text_shows_before_any_raw_html = assert_empty cleaned_to_tell(html)
+
+  def test_cleans_nothing_to_tell_that_text_shows_after_an_element_that_ended = assert_empty cleaned_to_tell(html.tap { it.read("<b>One</b>") })
+
+  private def html = RDoculous::MarkdownFiles::VisibleHtml.new(recorder)
+
+  private def recorder = @recorder ||= Recorder.new([])
+
+  private def cleaned_to_tell(html)
+    recorder.cleaned.clear
+
+    refute_predicate html, :hides?
+    recorder.cleaned
   end
 end

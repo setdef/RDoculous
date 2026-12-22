@@ -13,8 +13,6 @@ class CanonicalRootTest < Minitest::Test
 
   def test_gives_a_folder_its_address_with_a_final_slash = assert_equal %w[https://example.com/docs/trunk/ https://example.com/docs/], [TRUNK, RDoculous::SiteFolder::ROOT].map { root("https://example.com/docs").address(it) }
 
-  def test_addresses_the_pages_of_each_folder = assert_predicate root("https://example.com"), :addressed?
-
   def test_reads_an_absolute_http_or_https_address = assert_equal [true] * 5, %w[https://example.com https://example.com/docs/ http://example.com:8080/docs HTTPS://example.com https://127.0.0.1/a%20b/].map { RDoculous::CanonicalRoot.address?(it) }
 
   def test_is_no_address_without_http_or_https_and_a_host = assert_equal [false] * 8, ["", "docs/", "/docs/", "example.com/docs", "ftp://example.com/", "https:/docs/", "https://", "mailto:docs"].map { RDoculous::CanonicalRoot.address?(it) }
@@ -23,7 +21,7 @@ class CanonicalRootTest < Minitest::Test
 
   def test_gives_no_address_without_the_setting = assert_nil RDoculous::NoCanonicalRoot::NONE.address(TRUNK, "index.html")
 
-  def test_addresses_no_folder_without_the_setting = refute_predicate RDoculous::NoCanonicalRoot::NONE, :addressed?
+  def test_addresses_the_pages_of_each_folder_only_with_the_setting = assert_equal [true, false], [root("https://example.com"), RDoculous::NoCanonicalRoot::NONE].map(&:addressed?)
 
   private def root(url) = RDoculous::CanonicalRoot.new(url)
 end

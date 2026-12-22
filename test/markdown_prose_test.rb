@@ -72,6 +72,8 @@ class MarkdownProseTest < Minitest::Test
 
   def test_leaves_out_what_the_page_hides = assert_equal ["<p>Tea.</p>\n", ""], ["<!-- secret --><p>Tea.<script>secret()</script></p>", "<!-- secret -->"].map { written(RDoc::Markup::Raw.new(it)) }
 
+  def test_writes_nothing_of_comments_on_lines_of_their_own = assert_equal "", written(RDoc::Markup::Raw.new("<!-- secret -->", "<!-- secret -->"))
+
   def test_keeps_only_a_video_that_is_an_attachment_on_github = assert_equal "Tea.\n", written(RDoc::Markup::Raw.new(%(<video src="https://example.com/tea.mp4">Tea.</video>)))
 
   def test_leads_a_link_in_raw_html_to_the_markdown_file_of_its_page = assert_equal %(<p><a href="Teapot/Cup.md">A cup</a> <a href="/a.png">a</a></p>\n), written(RDoc::Markup::Raw.new(%(<p><a href="Teapot/Cup.html">A cup</a> <a href="/a.png">a</a></p>)))
@@ -85,6 +87,19 @@ class MarkdownProseTest < Minitest::Test
   private def markdown(...) = Markup.markdown(...)
 
   private def written(element) = Markup.written(Markup.prose.blocks([element]))
+end
+
+class MarkdownOpenNodesTest < Minitest::Test
+  Nodes = RDoculous::MarkdownFiles::Nodes
+
+  def test_has_the_whole_line_while_an_element_is_open
+    line = RDoculous::MarkdownFiles::OpenNodes.new
+    line.write("Hot ")
+    line.open(Commonmarker::Node.new(:emph))
+    line.write("tea")
+
+    assert_equal "Hot *tea*\n", Markup.written([Nodes.paragraph(line.nodes)])
+  end
 end
 
 class MarkdownOutlineTest < Minitest::Test
