@@ -74,7 +74,7 @@ class MarkdownGuideTest < Minitest::Test
 
   private def guide(file, text)
     document = RDoculous::GitHubMarkdown::Choice::MARKDOWN.document(text, file: "doc/guide.md")
-    RDoculous::MarkdownFiles::Guide.new(document:, rendering: RDoculous::GitHubMarkdown::Rendering.new(document:, path: "doc/guide_md.html", file:), counterpart: RDoculous::MarkdownFiles::Counterpart.new(page: "doc/guide_md.html", pages: PAGES))
+    RDoculous::MarkdownFiles::Guide.of(document, file, RDoculous::MarkdownFiles::Counterpart.new(page: "doc/guide_md.html", pages: PAGES))
   end
 end
 

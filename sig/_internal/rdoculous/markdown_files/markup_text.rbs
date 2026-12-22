@@ -1,0 +1,21 @@
+module RDoculous
+  module MarkdownFiles
+    # The text of a file in RDoc's markup, or of a source file's page. It
+    # satisfies FileText::_Text.
+    class MarkupText < Data
+      # The file's document, as RDoc parsed it.
+      attr_reader document: RDoc::Markup::Document
+
+      # What turns the document into nodes.
+      attr_reader prose: Prose
+
+      # The text +document+, which +prose+ reads.
+      def self.new: (document: RDoc::Markup::Document, prose: Prose) -> instance
+
+      def initialize: (document: RDoc::Markup::Document, prose: Prose) -> void
+
+      # The document's blocks.
+      def blocks: () -> Array[Commonmarker::Node]
+    end
+  end
+end

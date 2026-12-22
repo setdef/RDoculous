@@ -1,7 +1,8 @@
 module RDoculous
   module MarkdownFiles
     # A Markdown page as a Markdown file, made from the text of the page's
-    # file. It satisfies GitHubMarkdown::_Leading.
+    # file. It satisfies GitHubMarkdown::_Leading and
+    # FileText::_Text.
     class Guide < Data
       # What cleans the raw HTML of the file.
       SANITIZER: GitHubMarkdown::Sanitizer
@@ -14,6 +15,10 @@ module RDoculous
 
       # Where the page's links lead from its Markdown file.
       attr_reader counterpart: Counterpart
+
+      # The Markdown file of +document+, parsed from +file+, whose page's links
+      # +counterpart+ leads.
+      def self.of: (GitHubMarkdown::Document document, RDoc::TopLevel file, Counterpart counterpart) -> Guide
 
       # The Markdown file of +document+, whose URLs +rendering+ leads, and then
       # +counterpart+.

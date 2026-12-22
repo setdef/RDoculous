@@ -7,6 +7,8 @@ module RDoculous
       # theme's: a Markdown file has no theme.
       SANITIZER = GitHubMarkdown::Sanitizer.new(filters: [*GitHubMarkdown::RootedUrls.all(GitHubMarkdown::Allowlist::CONFIG), GitHubMarkdown::Classes.new, *GitHubMarkdown::Screen.all, PageUrls.new])
 
+      def self.of(document, file, counterpart) = new(document:, rendering: GitHubMarkdown::Rendering.new(document:, path: counterpart.page, file:), counterpart:)
+
       def blocks = document.origin.reading { Sight.new(html:).of(led.root) }
 
       def href(url) = counterpart.of(rendering.link(url))

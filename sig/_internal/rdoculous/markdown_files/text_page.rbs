@@ -19,16 +19,6 @@ module RDoculous
 
       # What the page has for its reader.
       def blocks: () -> Array[Commonmarker::Node]
-
-      private
-
-      def document: () -> untyped
-
-      def guide: () -> Guide
-
-      def rendering: () -> GitHubMarkdown::Rendering
-
-      def prose: () -> Prose
     end
   end
 end

@@ -1,0 +1,15 @@
+module RDoculous
+  module MarkdownFiles
+    # What the page of a file has for its reader.
+    module FileText
+      # The text of a file in either kind of markup.
+      interface _Text
+        # The text's blocks.
+        def blocks: () -> Array[Commonmarker::Node]
+      end
+
+      # The text of +file+, whose page's links +counterpart+ leads.
+      def self.of: (RDoc::TopLevel file, Counterpart counterpart) -> _Text
+    end
+  end
+end
