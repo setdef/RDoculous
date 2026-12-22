@@ -14,7 +14,7 @@ module RDoculous
 
     def version_index = string("version-index")
 
-    def main_page = string("main-page")
+    def main_page = MainPage.new(named: string("main-page"))
 
     def excluded = patterns("exclude")
 

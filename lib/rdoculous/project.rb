@@ -15,8 +15,6 @@ module RDoculous
 
     def check_links? = @settings.check_links?
 
-    def main_page = MainPage.new(named: @settings.main_page)
-
     def sidebar = @settings.sidebar
 
     def style(folder) = @settings.style.copied { Copy.new(folder).write(committed(*it)) }
@@ -33,7 +31,7 @@ module RDoculous
 
     private def committed(*paths) = paths.compact.then { it.empty? ? {} : all_versions.trunk.read(it) }
 
-    private def sources = Sources.new(main_page:, excluded: @settings.excluded, sections: sidebar.sections, documented: @checkout.documented)
+    private def sources = Sources.new(main_page: @settings.main_page, excluded: @settings.excluded, sections: sidebar.sections, documented: @checkout.documented)
 
     private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources:, settings: @settings)
   end

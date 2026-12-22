@@ -15,7 +15,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_defaults_give_no_version_index = assert_nil RDoculous::Settings::DEFAULT.version_index
 
-  def test_s_defaults_name_no_main_page = assert_nil RDoculous::Settings::DEFAULT.main_page
+  def test_s_defaults_name_no_main_page = assert_equal RDoculous::MainPage::DEFAULT, RDoculous::Settings::DEFAULT.main_page
 
   def test_puts_the_front_page_at_the_site_s_root_by_default = assert_equal RDoculous::Root::FrontPage.new, RDoculous::Settings::DEFAULT.root
 
@@ -60,7 +60,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_stops_with_the_line_of_a_root_of_trunk_with_versions_latest = assert_equal ".config/rdoculous/config.kdl:1: root trunk puts trunk's docs at the site's root, and versions latest leaves trunk out of the site; write root latest to put the latest release's docs there", failure(%(root trunk\nversions latest\n))
 
-  def test_reads_the_main_page = assert_equal "profile/README.md", settings(%(main-page "profile/README.md"\n)).main_page
+  def test_reads_the_main_page = assert_equal RDoculous::MainPage.new(named: "profile/README.md"), settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))
 
@@ -174,9 +174,9 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(RDoculous::GitCheckout.new(root: File.join(@root, "missing"))).style(@root).sheets
 
-  def test_s_project_gives_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.main_page }
+  def test_s_project_gives_its_versions_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.versions.first.main_page }
 
-  def test_s_project_names_no_main_page_without_a_setting = in_repository(nil) { assert_equal RDoculous::MainPage::DEFAULT, it.main_page }
+  def test_s_project_names_no_main_page_without_a_setting = in_repository(nil) { assert_equal RDoculous::MainPage::DEFAULT, it.versions.first.main_page }
 
   def test_stops_with_the_line_of_a_version_index_that_no_file_of_the_project_is = assert_equal(
     ".config/rdoculous/config.kdl:2: version-index takes the path of a plain file in the commit that HEAD points to, and docs/missing.html.erb isn't one",

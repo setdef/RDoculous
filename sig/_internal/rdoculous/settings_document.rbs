@@ -26,9 +26,9 @@ module RDoculous
     # document doesn't give one.
     def version_index: () -> String?
 
-    # The path of the file each version takes as its main page, or nil when
-    # the document doesn't give one.
-    def main_page: () -> String?
+    # The main page each version takes, by the main-page setting, or else
+    # its README.
+    def main_page: () -> MainPage
 
     # The patterns of every exclude setting, in their order.
     def excluded: () -> Array[PathPattern]

@@ -56,10 +56,6 @@ module RDoculous
     # project's settings file has check-links as false, and true otherwise.
     def check_links?: () -> bool
 
-    # The main page that each version takes: the file that the project's
-    # settings name, when the version has it, or else its README.
-    def main_page: () -> MainPage
-
     # Which pages each version's sidebars list, as the project's settings
     # say.
     def sidebar: () -> Sidebar
