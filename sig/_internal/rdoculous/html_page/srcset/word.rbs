@@ -1,8 +1,8 @@
 module RDoculous
   module HtmlPage
     class Srcset
-      # A word of a srcset's value: the URL of an image, which may end with
-      # the comma that separates it from the next image, or a descriptor.
+      # A word of a srcset's value: a descriptor, or a URL with the comma that
+      # may follow it.
       class Word < Data
         # The word as written.
         attr_reader text: String
@@ -10,17 +10,17 @@ module RDoculous
         # The word +text+.
         def self.new: (text: String) -> instance
 
-        # The word +text+.
         def initialize: (text: String) -> void
 
-        # Whether the word is an image's URL, not its descriptor.
+        # Whether the word is a URL.
         def url?: () -> bool
 
-        # The URL, without the comma that follows it.
+        # The URL, without a comma after it. Has a meaning only when #url? is
+        # true.
         def url: () -> String
 
-        # The word with its URL replaced by what the block gives for it, and
-        # its comma kept; a descriptor as written.
+        # The word with what the block returns for its URL in the URL's place.
+        # A descriptor doesn't change.
         def lead: () { (String url) -> String } -> String
       end
     end
