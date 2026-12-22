@@ -227,7 +227,7 @@ Some pairs of `root` and `versions` ask for docs that the site doesn't build, an
 
 Traps:
 
-- RubyGems drops trailing zeros from a version's canonical segments, so `1.0.0` has no minor segment, and `0` has none at all.
+- RubyGems drops trailing zeros from a version's canonical segments, so `1.0.0` has no minor segment.
 - RubyGems reads an empty string as the version 0, so a tag named `v` or an `oldest-version ""` would pass for a version.
 - `Gem::Version#segments` isn't in RBS's signatures of RubyGems, so Steep rejects it. `canonical_segments` is there.
 
