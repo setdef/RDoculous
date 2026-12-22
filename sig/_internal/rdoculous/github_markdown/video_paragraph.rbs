@@ -5,9 +5,6 @@ module RDoculous
       # The paragraph's node.
       attr_reader node: Commonmarker::Node
 
-      # The types of nodes that are items of a list.
-      ITEMS: Array[Symbol]
-
       # Replaces each paragraph in the document of +root+ that is a video with
       # a player.
       def self.rewrite: (Commonmarker::Node root) -> void
@@ -36,16 +33,6 @@ module RDoculous
       def link_alone?: () -> bool
 
       def link: () -> Commonmarker::Node
-
-      def joined?: () -> bool
-
-      def tight_item?: () -> bool
-
-      def checkbox?: () -> bool
-
-      def backref?: () -> bool
-
-      def parent: () -> Commonmarker::Node
 
       def player: () -> Commonmarker::Node
 

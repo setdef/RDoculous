@@ -1,0 +1,32 @@
+module RDoculous
+  class GitHubMarkdown
+    # The p element that a paragraph of a parsed document becomes on GitHub.
+    class ParagraphTag < Data
+      # The paragraph's node.
+      attr_reader node: Commonmarker::Node
+
+      # The types of nodes that are items of a list.
+      ITEMS: Array[Symbol]
+
+      # The element of the paragraph +node+.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Whether the element exists and holds only the paragraph's text: false
+      # for an item of a tight list, which has no such element, and beside a
+      # checkbox or a footnote's way back.
+      def bare?: () -> bool
+
+      private
+
+      def tight_item?: () -> bool
+
+      def checkbox?: () -> bool
+
+      def backref?: () -> bool
+
+      def parent: () -> Commonmarker::Node
+    end
+  end
+end
