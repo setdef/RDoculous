@@ -23,3 +23,4 @@ UNLOADED_AFTER_REQUIRE = Dir.glob("rdoculous/**/*.rb", base: lib).reject { $LOAD
 
 require "fileutils"
 require "tmpdir"
+require_relative "support/core_signatures"
