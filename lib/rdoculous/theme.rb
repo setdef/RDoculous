@@ -57,10 +57,10 @@ module RDoculous
 
     private def write_rdoculous_files = FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
 
-    private def added_pages = AddedPages.of(text).all.map { @addresses.added(it) }
+    private def added_pages = run.added.map { @addresses.added(it) }
 
-    private def listed = @listed ||= @part.sections.folders(text.shown)
+    private def listed = @listed ||= @part.sections.folders(run.text.shown)
 
-    private def text = TextFiles.of(files, look.sidebar)
+    private def run = RunPages.new(store:, sidebar: look.sidebar)
   end
 end

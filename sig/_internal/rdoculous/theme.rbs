@@ -134,7 +134,7 @@ module RDoculous
     # docs' folder.
     def write_rdoculous_files: () -> void
 
-    # The pages that RDoc doesn't render by itself, as AddedPages gives them,
+    # The pages that RDoc doesn't render by itself, as RunPages gives them,
     # each with its canonical address.
     def added_pages: () -> Array[AddressedPage]
 
@@ -142,8 +142,7 @@ module RDoculous
     # the look's sidebar shows, made once.
     def listed: () -> Array[Folder]
 
-    # The run's Markdown and RDoc files, and the source files whose types are
-    # in the with-files of the sections that hold them.
-    def text: () -> TextFiles
+    # The pages of the run.
+    def run: () -> RunPages
   end
 end

@@ -268,6 +268,9 @@ module RDoc
     # Each class and module RDoc found in the project.
     def all_classes_and_modules: () -> Array[ClassModule]
 
+    # Each file RDoc read, in any order.
+    def all_files: () -> Array[TopLevel]
+
     # Removes the file whose path relative to the root is +relative_name+,
     # and the classes and modules that only it defines.
     def remove_file: (String relative_name) -> void
@@ -293,6 +296,9 @@ module RDoc
 
     # class or module.
     def type: () -> String
+
+    # The class or module that it is only another name of, or nil.
+    def is_alias_for: () -> ClassModule?
 
     # Whether it is a module rather than a class.
     def module?: () -> bool

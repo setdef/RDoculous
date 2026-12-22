@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class RunPages < Data.define(:store, :sidebar)
+    def classes = store.all_classes_and_modules.reject(&:is_alias_for)
+
+    def text = TextFiles.of(store.all_files.sort, sidebar)
+
+    def files = text.files
+
+    def copies = MainPageCopy.of(files)
+
+    def indexes = FolderIndex.of(text.pages)
+
+    def added = copies + indexes
+
+    # RDoc writes index.html even for a run without a main page.
+    def paths = Set[Page::MAIN, *[*classes, *files, *added].map(&:path)]
+  end
+end
