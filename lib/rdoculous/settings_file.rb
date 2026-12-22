@@ -8,40 +8,16 @@ module RDoculous
 
     def initialize(file, head:, name: PATH, schema: Schema::SETTINGS)
       @file = file
-      @head = head
       @name = name
-      @schema = schema
+      @rules = Rules.new(schema:, head:)
     end
 
-    def settings = present? ? read(File.read(@file)) : Settings::DEFAULT
+    def settings = present? ? read(Text.new(string: File.read(@file), name: @name)) : Settings::DEFAULT
 
     def present? = File.file?(@file)
 
-    private def read(text)
-      document = parse(text)
-      faults = faults(document)
-      stop(faults, text) unless faults.empty?
-      Settings.of(document)
-    end
+    private def read(text) = Settings.of(checked(text.document, text))
 
-    private def faults(document)
-      # The checks beyond the schema read values that a file of the wrong shape
-      # can lack.
-      @schema.faults(document).then { it.empty? ? beyond_schema(document) : it }
-    end
-
-    private def beyond_schema(document) = [*CommittedFile.faults(document, @head), *Call.faults(document), *OldestVersion.faults(document), *CanonicalRoot.faults(document), *RootClash.faults(document)]
-
-    private def parse(text)
-      Ferro::Kdl::KdlDocument.parse(text)
-    rescue Ferro::Kdl::KdlError => error
-      stop(diagnosed(error), error.input, "#{@name} isn't KDL")
-    rescue EncodingError
-      stop([], text, "#{@name} isn't UTF-8 text")
-    end
-
-    private def diagnosed(error) = error.diagnostics.map { Fault.of(it) }
-
-    private def stop(faults, text, *summary) = raise(Error, [*summary, *faults.map { it.report(@name, text) }].join("\n"))
+    private def checked(document, text) = document.tap { |read| @rules.faults(read).then { text.stop(it) unless it.empty? } }
   end
 end

@@ -1,0 +1,28 @@
+module RDoculous
+  class SettingsFile
+    # What a settings file has.
+    class Text < Data
+      # The file's text.
+      attr_reader string: String
+
+      # The path that faults show.
+      attr_reader name: String
+
+      # The text +string+ of the file +name+.
+      def self.new: (string: String, name: String) -> instance
+
+      def initialize: (string: String, name: String) -> void
+
+      # The text as KDL. Raises Error, with the line of each fault, when it isn't
+      # KDL in UTF-8.
+      def document: () -> Ferro::Kdl::KdlDocument
+
+      # Raises Error, with +summary+, then the line of each of +faults+.
+      def stop: (Array[Fault] faults, *String summary) -> bot
+
+      private
+
+      def diagnosed: (Ferro::Kdl::KdlError error) -> Array[Fault]
+    end
+  end
+end

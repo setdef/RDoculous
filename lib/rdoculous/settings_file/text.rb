@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+module RDoculous
+  class SettingsFile
+    class Text < Data.define(:string, :name)
+      def document
+        Ferro::Kdl::KdlDocument.parse(string)
+      rescue Ferro::Kdl::KdlError => error
+        stop(diagnosed(error), "#{name} isn't KDL")
+      rescue EncodingError
+        stop([], "#{name} isn't UTF-8 text")
+      end
+
+      def stop(faults, *summary) = raise(Error, [*summary, *faults.map { it.report(name, string) }].join("\n"))
+
+      private def diagnosed(error) = error.diagnostics.map { Fault.of(it) }
+    end
+  end
+end

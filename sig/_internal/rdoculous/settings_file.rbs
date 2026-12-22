@@ -8,9 +8,8 @@ module RDoculous
   # A file of a project's settings. It satisfies _SettingsFile.
   class SettingsFile
     @file: String
-    @head: _Revision
     @name: String
-    @schema: Schema
+    @rules: Rules
 
     # The path of a project's settings file, from the project's root.
     PATH: String
@@ -34,16 +33,8 @@ module RDoculous
 
     private
 
-    def read: (String text) -> Settings
+    def read: (Text text) -> Settings
 
-    def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
-
-    def beyond_schema: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
-
-    def parse: (String text) -> Ferro::Kdl::KdlDocument
-
-    def diagnosed: (Ferro::Kdl::KdlError error) -> Array[Fault]
-
-    def stop: (Array[Fault] faults, String text, *String summary) -> bot
+    def checked: (Ferro::Kdl::KdlDocument document, Text text) -> Ferro::Kdl::KdlDocument
   end
 end
