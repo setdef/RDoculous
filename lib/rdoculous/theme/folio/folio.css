@@ -442,6 +442,43 @@ body.folio {
   text-transform: uppercase;
 }
 
+/* The button that copies the page, in the left margin under the page's name. */
+
+.rdoculous-copy {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.rdoculous-copy button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--folio-rule-strong);
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rdoculous-copy button:hover { border-color: var(--folio-ink); }
+
+.rdoculous-copy > a { line-height: 32px; }
+
+/* The result shows over the page, so that nothing in the page moves. */
+.rdoculous-copy > [role="status"] { position: absolute; top: calc(100% + 4px); }
+
+.rdoculous-copy > [role="status"]:not(:empty) {
+  padding: 4px 12px;
+  border: 1px solid var(--folio-ink);
+  background: var(--folio-ink);
+  color: var(--folio-paper);
+}
+
 .folio-index {
   grid-area: index;
   align-self: start;
@@ -1165,9 +1202,11 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
   .folio-sheet,
   .folio-reference .folio-sheet { display: block; }
 
-  .folio-page .folio-mast { display: none; }
-
   .folio-mast { padding: 32px 0 0; }
+
+  .folio-page .folio-mast { padding-top: 0; }
+
+  .folio-page .folio-mast > p { display: none; }
 
   .folio-mast h1 { font-size: 48px; }
 

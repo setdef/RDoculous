@@ -3,6 +3,7 @@
 <%= render '_bar.rhtml' %>
 <div class="kumiko-frame">
   <main id="content" class="kumiko-main" aria-label="Page <%= h current.full_name %>">
+<%= render RDoculous::Theme::AlternateLinks::BUTTON %>
     <div class="kumiko-module kumiko-reading" data-headings>
 <%= current.description %>
     </div>

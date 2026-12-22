@@ -212,6 +212,22 @@ Traps:
 - What a class's page shows is in each theme's templates and in `MarkdownFiles`, and no test compares the two. Change both.
 - The link check reads the notes of pages, not Markdown files. A test follows the links of a built version's Markdown files instead.
 
+### The button that copies a page
+
+A reader copies a page to paste it away from the site, where a link needs its whole address. A build can't write that address, since it doesn't know where the site will be. So the files keep their relative links, and `rdoculous.js` completes them in the text it copies, from the address that the browser has.
+
+- **The script finds the links with one pattern, not a Markdown parser.** commonmarker writes the files, and it escapes the characters of text that Markdown gives a meaning, so the pattern has to know only an escaped character, code, a link's URL, and a tag. A parser in JavaScript would be one more library in every site. A test holds the pattern to the links that commonmarker reads in what it writes, so a move of commonmarker that breaks it fails the tests.
+- **The link to the file is always beside the button.** It is what a page shows without scripts, and what a reader has left when the browser can't read the file or write to the clipboard.
+- **The script starts to write to the clipboard before it has the file,** because Safari allows a write only while it handles the press ([WebKit's account of its Clipboard API](https://webkit.org/blog/10855/async-clipboard-api/)).
+- **The result shows over the page,** so that nothing in the page moves when it comes or goes.
+
+One partial has the button and the link for every theme, and each theme's style sheet places them. RDoc has no hook inside Aliki's `<main>`, so there they come before it, and the style sheet makes room for them at its top.
+
+Traps:
+
+- In a block of raw HTML, the script can take text that looks like a Markdown link, as in a `<pre>`, for one.
+- The pattern is in the syntax that JavaScript and Ruby share, because the test reads it from the script.
+
 ## Versions and their folders
 
 A release is a tag that RubyGems reads as a version, ordered as RubyGems orders versions, because a Ruby project's version is its gem's. Releases are chosen from the tags alone, before any file is read. The `versions` and `root` settings are each read as an object of a class for each value, `Lineup` and `Root`, so no other code asks which value a project has.

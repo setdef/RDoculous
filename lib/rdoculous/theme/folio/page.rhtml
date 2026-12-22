@@ -2,7 +2,9 @@
 <body class="folio folio-page">
 <%= render '_running_head.rhtml' %>
 <div class="folio-sheet">
-  <div class="folio-mast"><p><code><%= h current.full_name %></code></p></div>
+  <div class="folio-mast"><p><code><%= h current.full_name %></code></p>
+<%= render RDoculous::Theme::AlternateLinks::BUTTON %>
+  </div>
   <main id="content" class="folio-column" data-headings aria-label="Page <%= h current.full_name %>">
 <%= current.description %>
   </main>

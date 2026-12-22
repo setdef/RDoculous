@@ -65,6 +65,13 @@ class MarkdownFilesTest < Minitest::Test
 
   def test_leads_a_page_to_its_markdown_file_from_its_head = THEMES.each { |theme| build(theme:).then { assert_operator read("Shop.html").index('rel="alternate"'), :<, read("Shop.html").index("<body"), theme } }
 
+  def test_offers_the_markdown_file_of_each_page_in_every_theme_to_copy_or_read = THEMES.each do |theme|
+    build(theme:)
+
+    refute_empty pages
+    pages.each { |page| assert_equal ["#{File.basename(page, '.html')}.md"], offers(page), "#{theme}: #{page}" }
+  end
+
   def test_escapes_the_name_of_a_markdown_file_in_a_url = build({ "doc/50% off & more.md" => "# Sale\n" }).then { assert_equal ["50%25%20off%20%26%20more_md.md"], alternates("doc/50% off & more_md.html") }
 
   def test_leads_a_page_of_any_kind_without_a_markdown_file_to_none
@@ -73,6 +80,7 @@ class MarkdownFilesTest < Minitest::Test
     build(FILES.merge("README.md" => "# Shop\n\n#{links}\n", "examples/app.rb" => "puts 1\n"), others: taken.to_h { [it, "The project's.\n"] })
 
     assert_equal taken.map { it.sub(/md\z/, "html") }.sort, pages.select { alternates(it).empty? }
+    assert_equal pages.select { alternates(it).empty? }, pages.reject { read(it).include?("rdoculous-copy") }
   end
 
   TAKEN = { "README.md" => "# Shop\n\nSee [the index](examples/index.md).\n", "examples/app.rb" => "puts 1\n" }.freeze
@@ -96,6 +104,9 @@ class MarkdownFilesTest < Minitest::Test
   private def pages = Dir.glob("**/*.html", base: File.join(@site, "v1.2")).sort
 
   private def alternates(page) = read(page).scan(%r{<link rel="alternate" type="text/markdown" href="([^"]*)">}).flatten
+
+  # Without scripts, a reader sees the link and not the button.
+  private def offers(page) = read(page).scan(%r{<button type="button" hidden>Copy page as Markdown</button>\s*<a href="([^"]*)" type="text/markdown">View as Markdown</a>\s*<span role="status"></span>}).flatten
 
   private def markdown_files = Dir.glob("**/*.md", base: File.join(@site, "v1.2"))
 

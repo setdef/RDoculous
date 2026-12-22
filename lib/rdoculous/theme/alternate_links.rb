@@ -5,6 +5,8 @@ module RDoculous
     module AlternateLinks
       PARTIAL = File.expand_path("_alternate.rhtml", __dir__)
 
+      BUTTON = File.expand_path("_copy.rhtml", __dir__)
+
       def generate
         super
         links.settle

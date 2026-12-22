@@ -164,6 +164,92 @@ header.top-navbar .navbar-brand {
   }
 }
 
+/*
+ * The button that copies the page, over the top of the page's column. RDoc has
+ * no hook inside Aliki's main element, so the button sits in main's cell of the
+ * grid, and main starts below it. On a narrow screen, Aliki stacks the two.
+ */
+.rdoculous-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: main;
+  align-items: center;
+  align-self: start;
+  gap: var(--space-2) var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--layout-content-max-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-8) 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+}
+
+.rdoculous-copy ~ main {
+  padding-top: calc(var(--space-6) + 2.25rem + var(--space-6));
+}
+
+.rdoculous-copy button {
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rdoculous-copy button:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.rdoculous-copy a {
+  line-height: 2.25rem;
+}
+
+.rdoculous-copy a:hover {
+  color: var(--color-link-hover);
+}
+
+/* The result shows over the page, so that nothing in the page moves. */
+.rdoculous-copy [role="status"] {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+}
+
+.rdoculous-copy [role="status"]:not(:empty) {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-text-primary);
+  color: var(--color-background-primary);
+}
+
+@media (width <= 1023px) {
+  .rdoculous-copy {
+    max-width: none;
+    padding: var(--space-4) var(--space-4) 0;
+  }
+
+  .rdoculous-copy ~ main {
+    padding-top: var(--space-4);
+  }
+}
+
+@media (width >= 768px) and (width <= 1023px) {
+  .rdoculous-copy {
+    padding-inline: var(--space-6);
+  }
+}
+
+.rdoculous-front-page .rdoculous-copy {
+  padding-inline: 0;
+}
+
 /* The page being read, in the sidebar's list of pages. */
 #sidebar-navigation a[aria-current="page"] {
   color: var(--color-accent-primary);

@@ -560,6 +560,46 @@ ul.kumiko-tree ul { padding-left: 12px; }
   font-weight: 700;
 }
 
+/* The button that copies the page, over a guide or under a class's name. */
+
+.rdoculous-copy {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 13px;
+}
+
+.kumiko-main > .rdoculous-copy { order: -2; grid-column: 1 / -1; }
+
+.kumiko-title > .rdoculous-copy { flex-basis: 100%; margin-top: 4px; }
+
+.rdoculous-copy button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--kumiko-hair-strong);
+  background: var(--kumiko-ground);
+  color: var(--kumiko-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rdoculous-copy button:hover { border-color: var(--kumiko-ink); }
+
+.rdoculous-copy > a { line-height: 32px; text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* The result shows over the page, so that nothing in the page moves. */
+.rdoculous-copy > [role="status"] { position: absolute; top: calc(100% + 4px); }
+
+.rdoculous-copy > [role="status"]:not(:empty) {
+  padding: 4px 10px;
+  border: 1px solid var(--kumiko-ink);
+  background: var(--kumiko-ink);
+  color: var(--kumiko-ground);
+}
+
 /* A guide or a source page: one module at a reading measure. */
 
 .kumiko-reading {
@@ -848,6 +888,9 @@ ul.kumiko-tree ul { padding-left: 12px; }
   align-items: baseline;
   gap: 4px 12px;
 }
+
+/* The anchor is empty, and the gap after it would set the name in from the modules under it. */
+.kumiko-title > .legacy-anchor { margin-right: -12px; }
 
 .kumiko-title h1 {
   margin: 0;
