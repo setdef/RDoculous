@@ -1,0 +1,12 @@
+# The part of Psych's syntax tree whose type RBS's signatures of Psych leave
+# wider than it is.
+module Psych
+  # The nodes of a YAML syntax tree.
+  module Nodes
+    # The root of a tree, which holds the documents of a YAML stream.
+    class Stream < Node
+      # The stream's children, which are all documents.
+      def children: () -> Array[Document]
+    end
+  end
+end

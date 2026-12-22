@@ -6,8 +6,9 @@ module RDoculous
     # keeps its own first heading as its title. A mapping is a table with a
     # row for each key and its value, a sequence is a table of one row with
     # a cell for each item, and a scalar is the text as written. Front matter
-    # that isn't a mapping, or isn't YAML, shows as a block of code with its
-    # text, and empty front matter shows as nothing.
+    # that isn't one YAML document with a mapping at its root, such as two
+    # documents, a list, or text that isn't YAML, shows as a block of code
+    # with its text, and empty front matter shows as nothing.
     class FrontMatter < Data
       # The line that opens and closes front matter.
       DELIMITER: String

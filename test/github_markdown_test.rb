@@ -148,6 +148,8 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_shows_front_matter_that_isn_t_a_mapping_as_its_text = assert_includes html("---\n- a\n- b\n---\n"), "<pre><code>- a\n- b\n</code></pre>"
 
+  def test_shows_front_matter_of_more_than_one_yaml_document_as_its_text = assert_includes html("---\na: 1\n--- {b: 2}\n---\n"), "<pre><code>a: 1\n--- {b: 2}\n</code></pre>"
+
   def test_shows_front_matter_of_a_comment_as_its_text = assert_includes html("---\n# draft\n---\n"), "<pre><code># draft\n</code></pre>"
 
   def test_shows_front_matter_that_isn_t_yaml_as_its_text = assert_includes html("---\na: [\n---\n"), "<pre><code>a: [\n</code></pre>"

@@ -76,7 +76,7 @@ GitHub's view of a Markdown file in a repository shows YAML front matter as a ta
 
 - **commonmarker finds the front matter, and `FrontMatter` writes the table.** With `front_matter_delimiter`, comrak parses the opening block into a front matter node, which it renders as nothing, and `FrontMatter` replaces that node with a table before RDoculous reads the page's headings, as `CodeBlock` replaces a fenced block.
 - **The YAML is read as a syntax tree, never built into objects.** `FrontMatter::Text` reads Psych's nodes, so RDoculous never loads a class for a tag in a project's front matter and never expands an alias, and it shows a date as written, such as `2026-12-17`. A nested mapping is a table of its own.
-- **Front matter that isn't a mapping, or isn't YAML, shows as its text in a block of code,** so it isn't lost. How GitHub shows it hasn't been checked.
+- **Only one YAML document that is a mapping is a table.** Any other front matter, such as two documents, a list, or text that isn't YAML, shows as its text in a block of code, so none of it is lost: a table of the first document would leave out the rest. How GitHub shows such front matter hasn't been checked.
 - **comrak takes any block between two lines of `---` that opens a file for front matter.** When a page opens with a thematic break, a heading, and another thematic break, RDoculous shows that heading as text in the block of code, not as a heading (checked 2026-12-17 with commonmarker 3.0.1). How GitHub shows such a page hasn't been checked.
 
 ### Fenced blocks are colored before the page is sanitized

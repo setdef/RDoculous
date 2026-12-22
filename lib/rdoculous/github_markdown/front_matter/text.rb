@@ -13,7 +13,10 @@ module RDoculous
 
         private def mapped = root.then { Mapped.new(node: it) if it.is_a?(Psych::Nodes::Mapping) }
 
-        private def root = documents.first&.children&.first
+        private def root
+          document, another = documents
+          document&.root unless another
+        end
 
         private def documents
           Psych.parse_stream(body).children
