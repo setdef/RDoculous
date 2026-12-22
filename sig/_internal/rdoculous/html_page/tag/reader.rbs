@@ -1,24 +1,23 @@
 module RDoculous
   module HtmlPage
     class Tag
-      # Reads the tags of one piece of HTML, for Tag.all.
+      # A handler for selma that collects tags. Each reads one piece of HTML.
       class Reader
         @tags: Array[Tag]
 
-        # Each tag that has a URL or a place for a fragment to lead to.
+        # Every element with a URL, an id, or a name.
         SELECTOR: Selma::Selector
 
-        # A reader that has read nothing.
+        # A reader for one piece of HTML.
         def initialize: () -> void
 
-        # The tags that +html+ starts, as Tag.all gives them, and the tags in
-        # the HTML that its noscript elements hold.
+        # The tags in +html+, as Tag.all gives them.
         def read: (String html) -> Array[Tag]
 
-        # The tags the reader reads.
+        # What the handler takes.
         def selector: () -> Selma::Selector
 
-        # Reads the tag that +element+ starts.
+        # Collects the tag of +element+.
         def handle_element: (Selma::HTML::Element element) -> Array[Tag]
 
         private
