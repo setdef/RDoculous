@@ -6,6 +6,8 @@ require "rdoc/rdoc"
 
 module RDoculous
   class Theme < RDoc::Generator::Aliki
+    prepend AlternateLinks
+
     FOLDER = File.expand_path("theme", __dir__)
 
     STYLESHEET = "#{FOLDER}/rdoculous.css"
@@ -31,6 +33,8 @@ module RDoculous
       @addresses = Addresses.new(options:, look:)
       @navigation = Navigation.of(store, look, part)
     end
+
+    def alternates = Alternates.new(@navigation.clashes)
 
     def write_style_sheet
       super

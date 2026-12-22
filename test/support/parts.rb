@@ -4,6 +4,7 @@ module Parts
   Version = Data.define do
     def label = "v1.0"
     def main_page = RDoculous::MainPage::DEFAULT
+    def copies(_paths) = {}
   end
 
   def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, sections:)

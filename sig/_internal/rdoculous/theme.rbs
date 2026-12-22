@@ -32,6 +32,8 @@ module RDoculous
   # switcher, a sidebar of pages by section and folder, and the pages in
   # RunPages#added. For a theme with templates of its own, subclass Templated.
   class Theme < RDoc::Generator::Aliki
+    prepend AlternateLinks
+
     # The folder of RDoculous' partials, style sheet, and script.
     FOLDER: String
 
@@ -71,6 +73,10 @@ module RDoculous
     # The theme for the run of +store+ and +options+, which renders +part+ with
     # +look+. RDoc makes it through a Factory.
     def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
+
+    # The links from the pages' heads to their Markdown files, before any page is
+    # written.
+    def alternates: () -> Alternates
 
     # Writes index.html as Aliki does, with its canonical address.
     def generate_index: () -> void

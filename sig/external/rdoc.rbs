@@ -95,6 +95,12 @@ module RDoc
     # RDoc's HTML generator, which renders each page from ERB templates and
     # the partials they render.
     class Darkfish
+      # A file of a template, such as a Pathname.
+      interface _Template
+        # The file's text, in +encoding+.
+        def read: (encoding: ::Encoding) -> String
+      end
+
       # Each file RDoc parsed, sorted by path, once the generator has set up.
       def files: () -> Array[TopLevel]
 
@@ -110,6 +116,22 @@ module RDoc
 
       # The generator of the docs that +store+ holds, as +options+ say.
       def initialize: (Store store, Options options) -> void
+
+      # The folder of the docs.
+      def outputdir: () -> Pathname
+
+      # Writes the docs.
+      def generate: () -> void
+
+      # The template of a whole page, from that of its body at +body_file+.
+      def assemble_template: (_Template body_file) -> String
+
+      # Renders the main page, or without one a page that says what the docs are
+      # of, at index.html.
+      def generate_index: () -> void
+
+      # Renders the page of +klass+.
+      def generate_class: (ClassModule klass, ?Pathname? template_file) -> void
 
       # Renders the partial named +file_name+, relative to the template's
       # folder, for the page being rendered.
