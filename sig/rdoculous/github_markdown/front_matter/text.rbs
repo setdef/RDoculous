@@ -25,14 +25,11 @@ module RDoculous
         # The mapping that the text is, or nil when it is anything else.
         def mapped: () -> Mapped?
 
-        # The node at the root of the text's one YAML document. Nil when the
-        # text holds more than one document or only comments, or isn't YAML.
+        # The node at the root of the text's one YAML document, read as a
+        # syntax tree and never built into objects, so a tag loads no class and
+        # an alias expands nothing. Nil when the text holds more than one
+        # document or only comments, or isn't YAML.
         def root: () -> Psych::Nodes::Node?
-
-        # The YAML documents of the text, read as syntax trees and never
-        # built into objects, so a tag loads no class and an alias expands
-        # nothing: none for text that isn't YAML or holds only comments.
-        def documents: () -> Array[Psych::Nodes::Document]
 
         # The text in a block of code.
         def code: () -> String
