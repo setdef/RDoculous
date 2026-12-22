@@ -1,0 +1,29 @@
+module RDoculous
+  module MarkdownFiles
+    # The llms.txt of one version's docs.
+    class VersionLlmsTxt < Data
+      # The Markdown files of the version's pages.
+      attr_reader edition: Edition
+
+      # How the version's pages look.
+      attr_reader look: Theme::Look
+
+      # The llms.txt of the docs that have the pages of +edition+, with +look+.
+      def self.new: (edition: Edition, look: Theme::Look) -> instance
+
+      def initialize: (edition: Edition, look: Theme::Look) -> void
+
+      # The file's path in the version.
+      def path: () -> String
+
+      # The file's text: the project, the version, and the summary, then a list of
+      # the pages in each section of the sidebar, then one of the classes and
+      # modules. At the site's root, lists of the other versions follow.
+      def text: () -> String
+
+      private
+
+      def lists: () -> Array[LlmsTxt::_List]
+    end
+  end
+end

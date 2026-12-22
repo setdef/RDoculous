@@ -207,7 +207,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_has_no_front_page_with_a_root_of_latest = in_repository(%(root latest\n)) { assert_empty it.front_pages(nil) }
 
-  def test_s_project_has_its_front_page_without_a_root_setting = in_repository(nil) { assert_equal [RDoculous::Index, RDoculous::MarkdownFiles::FrontPage], it.front_pages(look(it)).map(&:class) }
+  def test_s_project_has_its_front_page_without_a_root_setting = in_repository(nil) { assert_equal [RDoculous::Index, RDoculous::MarkdownFiles::FrontPage, RDoculous::SiteFile], it.front_pages(look(it)).map(&:class) }
 
   def test_s_project_styles_its_pages_with_the_theme_its_settings_name = in_repository(%(theme folio\n)) { assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: []), it.style(@root) }
 

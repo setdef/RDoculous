@@ -29,6 +29,8 @@ class SwitcherTest < Minitest::Test
     RDoculous::Switcher.of(Project.new([TRUNK, NEWEST], NEWEST))
   )
 
+  def test_shows_the_current_version_or_the_latest_on_the_site_s_index = assert_equal [TRUNK, NEWEST], [switcher, switcher(current: nil)].map(&:shown)
+
   def test_offers_a_choice_when_there_are_several_versions = assert_predicate switcher, :offers_choice?
 
   def test_offers_no_choice_when_there_is_one_version = refute_predicate RDoculous::Switcher.new(versions: [TRUNK], latest: TRUNK, current: TRUNK), :offers_choice?

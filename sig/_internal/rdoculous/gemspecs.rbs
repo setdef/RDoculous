@@ -1,0 +1,27 @@
+module RDoculous
+  # The gemspecs at the root of a version of a project.
+  class Gemspecs < Data
+    # The paths that they have.
+    PATTERN: String
+
+    # The version.
+    attr_reader version: Documented
+
+    # The gemspecs of +version+.
+    def self.new: (version: Documented) -> instance
+
+    def initialize: (version: Documented) -> void
+
+    # Gemspec#summary of the only one, or nil unless there is only one: nothing
+    # says which of several is the project's.
+    def summary: () -> String?
+
+    private
+
+    def sole: () -> Gemspec?
+
+    def texts: () -> Array[String]
+
+    def paths: () -> Array[String]
+  end
+end

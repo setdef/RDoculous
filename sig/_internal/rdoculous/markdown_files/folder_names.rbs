@@ -1,0 +1,30 @@
+module RDoculous
+  module MarkdownFiles
+    # What the sidebar calls a folder and each page in it. It satisfies
+    # PageList::_Names.
+    class FolderNames < Data
+      # The folder.
+      attr_reader folder: Folder
+
+      # The names in +folder+.
+      def self.new: (folder: Folder) -> instance
+
+      def initialize: (folder: Folder) -> void
+
+      # The folder's anchor text.
+      def title: () -> String
+
+      # The path of each page, then its anchor text as plain text. In the
+      # sidebar's order: the pages of each group, then the folder's, then those of
+      # each folder in it.
+      def to_a: () -> Array[[String, String]]
+
+      # As #to_a, but only for the pages right in +folder+.
+      def self.own: (Folder folder) -> Array[[String, String]]
+
+      private
+
+      def all: () -> Array[Folder]
+    end
+  end
+end

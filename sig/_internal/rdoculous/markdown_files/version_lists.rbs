@@ -1,0 +1,28 @@
+module RDoculous
+  module MarkdownFiles
+    # The lists of versions in the llms.txt at the site's root.
+    class VersionLists < Data
+      # A link to each version to list.
+      attr_reader versions: Array[Switcher::Link]
+
+      # The lists of the versions beside the pages that have +look+, without a
+      # version unless those pages are at the site's root.
+      def self.beside: (Theme::Look look) -> Array[VersionList]
+
+      # The lists of the versions that +versions+ lead to.
+      def self.new: (versions: Array[Switcher::Link]) -> instance
+
+      def initialize: (versions: Array[Switcher::Link]) -> void
+
+      # A list of the latest version, then one of the others. Either can be
+      # without a version.
+      def to_a: () -> Array[VersionList]
+
+      private
+
+      def latest: () -> VersionList
+
+      def others: () -> VersionList
+    end
+  end
+end

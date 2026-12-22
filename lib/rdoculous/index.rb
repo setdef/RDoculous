@@ -2,8 +2,6 @@
 
 module RDoculous
   class Index < Data.define(:look, :template)
-    def self.parts(look, template) = [new(look:, template:), MarkdownFiles::FrontPage.new(look:)]
-
     def folder = SiteFolder::ROOT
 
     def write(site) = File.write(File.join(site, "index.html"), template.render(name: look.name, versions:, style_sheets:, canonical_url:))

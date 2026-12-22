@@ -8,15 +8,18 @@ module RDoculous
       # The version that the run is of.
       attr_reader version: _Version
 
-      # The Markdown files of +run+, a run of +version+ that has written its
-      # pages.
-      def self.new: (run: RunPages, version: _Version) -> instance
+      # How the version's pages look.
+      attr_reader look: Theme::Look
 
-      def initialize: (run: RunPages, version: _Version) -> void
+      # The Markdown files of +run+, a run of +version+ with +look+ that has
+      # written its pages.
+      def self.new: (run: RunPages, version: _Version, look: Theme::Look) -> instance
 
-      # The text of the Markdown file of each page that has one, by the file's
-      # path in the version. Raises Error for a guide whose raw HTML a browser
-      # could read in more than one way.
+      def initialize: (run: RunPages, version: _Version, look: Theme::Look) -> void
+
+      # The text of the Markdown file of each page that has one, and of the
+      # version's llms.txt, by the file's path in the version. Raises Error for a
+      # guide whose raw HTML a browser could read in more than one way.
       def files: () -> Hash[String, String]
 
       # Why each page without a Markdown file has none, a sentence for each.
@@ -24,11 +27,11 @@ module RDoculous
 
       private
 
+      def all: () -> Array[Sheet | VersionLlmsTxt]
+
       def edition: () -> Edition
 
-      def destinations: () -> Destinations
-
-      def sources: () -> SourceLinks
+      def pages: () -> Set[String]
 
       def clashes: () -> Set[String]
     end

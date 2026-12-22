@@ -18,10 +18,10 @@ module RDoculous
 
     # Copies the files that the pages of +store+, a run's, show or link to into
     # +folder+, the folder of the docs, except where a file is already there,
-    # and writes a Markdown file beside each page, except where a copied file
-    # is. Reports each file that the run left out, and each page without a
-    # Markdown file. Returns the pages' links and anchors, by paths in the
-    # version's own folder of the site.
+    # and writes a Markdown file beside each page and the llms.txt, except where
+    # a copied file is. Reports each file that the run left out, and each page
+    # without a Markdown file. Returns the pages' links and anchors, by paths in
+    # the version's own folder of the site.
     def publish: (RDoc::Store store, Pathname folder) -> LedNotes
 
     private
