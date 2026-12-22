@@ -18,9 +18,6 @@ module RDoculous
 
   # What one run of RDoc renders of a version.
   interface _Part
-    # The version the part is of.
-    def version: () -> _Version
-
     # The version's label.
     def label: () -> String
 

@@ -51,30 +51,6 @@ class MarkdownFilesTest < Minitest::Test
     assert_empty links.reject { File.file?(path(it)) }
   end
 
-  THEMES = [RDoculous::Theme, RDoculous::Theme::Folio, RDoculous::Theme::Kumiko].freeze
-
-  def test_leads_each_page_in_every_theme_to_its_markdown_file = THEMES.each do |theme|
-    build(theme:)
-
-    refute_empty pages
-    pages.each do |page|
-      assert_equal ["#{File.basename(page, '.html')}.md"], alternates(page), "#{theme}: #{page}"
-      assert_path_exists path(page.sub(/html\z/, "md"))
-    end
-  end
-
-  def test_leads_a_page_to_its_markdown_file_from_its_head = THEMES.each { |theme| build(theme:).then { assert_operator read("Shop.html").index('rel="alternate"'), :<, read("Shop.html").index("<body"), theme } }
-
-  def test_escapes_the_name_of_a_markdown_file_in_a_url = build({ "doc/50% off & more.md" => "# Sale\n" }).then { assert_equal ["50%25%20off%20%26%20more_md.md"], alternates("doc/50% off & more_md.html") }
-
-  def test_leads_a_page_of_any_kind_without_a_markdown_file_to_none
-    taken = %w[Shop.md README_md.md doc/guide_md.md examples/index.md index.md]
-    links = taken.map { "[It](#{it})" }.join(" ")
-    build(FILES.merge("README.md" => "# Shop\n\n#{links}\n", "examples/app.rb" => "puts 1\n"), others: taken.to_h { [it, "The project's.\n"] })
-
-    assert_equal taken.map { it.sub(/md\z/, "html") }.sort, pages.select { alternates(it).empty? }
-  end
-
   TAKEN = { "README.md" => "# Shop\n\nSee [the index](examples/index.md).\n", "examples/app.rb" => "puts 1\n" }.freeze
 
   def test_keeps_a_file_of_the_project_s_at_a_page_s_markdown_path_and_says_so = assert_equal(
@@ -84,18 +60,13 @@ class MarkdownFilesTest < Minitest::Test
 
   def test_writes_a_page_s_markdown_file_when_the_version_lacks_the_file_a_link_names = build(TAKEN).then { assert_includes read("examples/index.md"), "# examples\n" }
 
-  private def build(files = FILES, others: {}, theme: RDoculous::Theme)
-    FileUtils.rm_rf(path("."))
+  private def build(files = FILES, others: {})
     err = StringIO.new
     version = Version.new(files, others)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, err:).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: SIDEBAR), version:, err:).write(@site)
     err.string
   end
-
-  private def pages = Dir.glob("**/*.html", base: File.join(@site, "v1.2")).sort
-
-  private def alternates(page) = read(page).scan(%r{<link rel="alternate" type="text/markdown" href="([^"]*)">}).flatten
 
   private def markdown_files = Dir.glob("**/*.md", base: File.join(@site, "v1.2"))
 

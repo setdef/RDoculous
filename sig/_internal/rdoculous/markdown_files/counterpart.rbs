@@ -16,9 +16,6 @@ module RDoculous
       # and keeps its query and fragment.
       def self.path: (String page) -> String
 
-      # The URL of the Markdown file of the page at +page+, from that page.
-      def self.beside: (String page) -> String
-
       # The links of the page at +page+, in a run where +pages+ have Markdown
       # files.
       def self.new: (page: String, pages: Set[String]) -> instance
