@@ -1,30 +1,26 @@
 module RDoculous
   class Theme
     class Templated
-      # The files that the pages of every version of a site load for a theme
-      # of its own templates, which the site has once, in its theme folder
-      # beside the versions: the theme's style sheets, its scripts, its
-      # fonts, and the notices of their licenses.
+      # A theme's files that the site has once, for the pages of every version.
+      # It satisfies _SitePart.
       class Shared < Data
-        # The theme folder of a site.
+        # The site's folder for them.
         FOLDER: SiteFolder
 
-        # The paths of the files and folders that the site has.
+        # The full paths of the files and folders to copy.
         attr_reader files: Array[String]
 
         # The files and folders at +files+.
         def self.new: (files: Array[String]) -> instance
                     | (Array[String] files) -> instance
 
-        # The files and folders at +files+.
         def initialize: (files: Array[String]) -> void
                       | (Array[String] files) -> void
 
-        # The site's theme folder, FOLDER.
+        # FOLDER.
         def folder: () -> SiteFolder
 
-        # Copies the files and folders into the theme folder of the site in
-        # the folder +site+.
+        # Copies the files and folders into the site in the folder +site+.
         def write: (String site) -> void
       end
     end

@@ -1,60 +1,50 @@
 module RDoculous
   class Theme
     class Templated
-      # The index's list of classes and modules, nested by namespace, which
-      # marks the class being read and opens the namespaces that hold it.
+      # A page's list of classes and modules, nested by namespace.
       class ClassIndex < Data
-        # The template of one list of the index.
+        # The template of the list of one namespace.
         TEMPLATE: ERB
 
-        # The run's classes and modules, by the full name of the namespace
-        # that holds each, and nil for those at the top.
+        # The classes and modules in each namespace, by its full name, with
+        # those at the top under nil.
         attr_reader grouped: Hash[String?, Array[RDoc::ClassModule]]
 
-        # The path from the page to the root of the docs.
+        # The path to the root of the docs from the page.
         attr_reader prefix: Pathname | String
 
-        # The full name of the class or module being read, or an empty string
-        # on another page.
+        # The full name of the class or module being read, or an empty string.
         attr_reader current: String
 
-        # The index of the classes and modules in +grouped+, on the page whose
-        # path to the root of the docs is +prefix+, which marks +current+.
+        # The list of +grouped+ on a page whose path to the root of the docs is
+        # +prefix+, with +current+ marked.
         def self.new: (grouped: Hash[String?, Array[RDoc::ClassModule]], prefix: Pathname | String, current: String) -> instance
 
-        # The index of the classes and modules in +grouped+, on the page whose
-        # path to the root of the docs is +prefix+, which marks +current+.
         def initialize: (grouped: Hash[String?, Array[RDoc::ClassModule]], prefix: Pathname | String, current: String) -> void
 
-        # The index, as HTML.
+        # The whole list, as HTML.
         def html: () -> String
 
-        # The list of +classes+, as HTML, the classes and modules in
-        # +namespace+, each by its full name after the namespace's, such as
-        # ::Cart, or at the top without one, each by its full name.
+        # The list of +classes+, those in +namespace+ or at the top, as HTML.
         def list: (Array[RDoc::ClassModule] classes, ?RDoc::ClassModule? namespace) -> String
 
-        # The classes and modules in the namespace +klass+, or nil when it
-        # holds none.
+        # The classes and modules right in +klass+, or nil when there are none.
         def inner: (RDoc::ClassModule klass) -> Array[RDoc::ClassModule]?
 
-        # Whether the list of +klass+'s classes and modules opens: when it
-        # holds the class being read, or when it is the only namespace at the
-        # top that has a page.
+        # Whether the list inside +klass+ shows open: when it holds the class
+        # being read, or when only one class or module at the top has a page.
         def open?: (RDoc::ClassModule klass) -> bool
 
-        # The path from the page to +klass+'s page.
+        # The URL of +klass+'s page from the page, not escaped for HTML.
         def href: (RDoc::ClassModule klass) -> String
 
-        # Whether +klass+ is the class or module being read.
+        # Whether +klass+ is being read.
         def current?: (RDoc::ClassModule klass) -> bool
 
         private
 
-        # The classes and modules at the top.
         def top: () -> Array[RDoc::ClassModule]
 
-        # Whether one class or module at the top has a page.
         def solo?: () -> bool
       end
     end
