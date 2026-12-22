@@ -20,6 +20,18 @@ module RDoculous
       # The id of the member's entry on the page.
       def id: () -> String
 
+      # Each way to write the member, after its Ruby notation, such as
+      # #add(item) -> self.
+      def notations: () -> Array[String]
+
+      # The member's types in RBS, a line for each overload, or an empty array
+      # when the version gives none.
+      def types: () -> Array[String]
+
+      # A Ruby keyword or method that says more of the member, such as
+      # attr_reader or protected, or nil.
+      def remark: () -> String?
+
       private
 
       def sigil: () -> String

@@ -14,6 +14,8 @@ module RDoculous
 
       # The method that declares the attribute, such as attr_reader.
       def access: () -> String
+
+      alias remark access
     end
   end
 end

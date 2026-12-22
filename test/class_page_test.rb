@@ -47,11 +47,32 @@ class ClassPageMemberTest < Minitest::Test
 
   def test_signs_a_method_with_an_empty_call_seq_by_its_name_alone = assert_equal [signature("brew", "brew", nil)], member(Seqless.new("brew")).signatures
 
+  def test_notes_each_signature_of_a_method_after_its_sigil = assert_equal ["#brew(minutes: 3) -> cup", "#brew { |progress| ... } -> cup"], member(Parsed.method("brew")).notations
+
+  def test_notes_an_attribute_and_a_constant_by_their_code = assert_equal [["#capacity"], ["::MAX"]], [attribute("capacity"), constant].map(&:notations)
+
+  def test_remarks_on_a_method_that_isn_t_public = assert_equal [nil, "protected"], %w[brew history].map { member(Parsed.method(it)).remark }
+
+  def test_remarks_on_how_an_attribute_is_declared = assert_equal ["attr_reader", nil], [attribute("capacity"), constant].map(&:remark)
+
+  def test_has_the_types_that_rdoc_reads_beside_a_method = assert_equal ["(Integer) -> void"], member(Parsed.method("brew").tap { it.type_signature_lines = ["(Integer) -> void"] }).types
+
+  def test_has_the_types_that_a_signature_file_gives
+    method = Parsed.method("brew")
+    method.store.define_singleton_method(:rbs_signature_for) { |code_object| ["() -> #{code_object.name}"] }
+
+    assert_equal ["() -> brew"], member(method).types
+  end
+
+  def test_has_no_types_without_a_signature = assert_equal [[], []], [member(Parsed.method("brew")), constant].map(&:types)
+
   def test_names_each_attribute_s_access = assert_equal %w[attr_reader attr_writer attr_accessor], %w[capacity leaf temperature].map { attribute(it).access }
 
   private def member(code_object) = RDoculous::ClassPage::Routine.new(code_object)
 
   private def signature(name, call, result) = RDoculous::ClassPage::Signature.new(name:, call:, result:)
+
+  private def constant = RDoculous::ClassPage::Constant.new(Parsed.kettle.constants.first)
 
   private def attribute(name) = RDoculous::ClassPage::Attribute.new(Parsed.attribute(name))
 end

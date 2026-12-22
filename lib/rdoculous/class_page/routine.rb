@@ -3,14 +3,13 @@
 module RDoculous
   module ClassPage
     class Routine < Member
-      def signatures = lines.map { Signature.of(code_object.name, it) }
+      def signatures = CallSeq.new(code_object:).lines.map { Signature.of(code_object.name, it) }
 
-      private def lines = (code_object.call_seq || plain).lines
+      def notations = signatures.map { "#{sigil}#{it}" }
 
-      private def plain
-        name = code_object.name
-        code_object.has_call_seq? ? name : "#{name}#{code_object.param_seq}"
-      end
+      def remark = visibility.then { it unless it == "public" }
+
+      private def visibility = code_object.visibility.to_s
     end
   end
 end

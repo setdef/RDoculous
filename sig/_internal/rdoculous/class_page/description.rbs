@@ -15,15 +15,14 @@ module RDoculous
       # class's name.
       def html: () -> String
 
-      private
-
+      # The comment as RDoc's markup, without that heading.
       def document: () -> RDoc::Markup::Document
 
-      def untitled: (RDoc::Markup::Document document) -> RDoc::Markup::Document
+      private
 
-      def untitled_parts: (Array[Object] parts) -> Array[Object]
+      def comment: () -> RDoc::Markup::Document
 
-      def title?: (String text) -> bool
+      def titles: () -> Array[String]
     end
   end
 end

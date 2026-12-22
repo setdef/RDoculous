@@ -11,6 +11,9 @@ module RDoculous
       # The id of the constant's entry on the page.
       def id: () -> String
 
+      # An empty array.
+      def types: () -> Array[String]
+
       private
 
       def sigil: () -> String

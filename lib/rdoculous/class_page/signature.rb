@@ -16,6 +16,8 @@ module RDoculous
 
       private_class_method :divided
 
+      def to_s = [call, result].compact.join(" -> ")
+
       def named? = call.start_with?(name)
 
       def arguments = call.delete_prefix(name)

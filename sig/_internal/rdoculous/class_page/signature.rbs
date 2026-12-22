@@ -29,6 +29,9 @@ module RDoculous
 
       def initialize: (name: String, call: String, result: String?) -> void
 
+      # The call, with its result after an arrow when the line gives one.
+      def to_s: () -> String
+
       # Whether the call starts with the method's name. A line of a call-seq
       # may not.
       def named?: () -> bool

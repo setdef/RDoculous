@@ -1,0 +1,28 @@
+module RDoculous
+  module ClassPage
+    # A document whose first heading may only repeat a title that the page
+    # shows already.
+    class Untitled < Data
+      # The document.
+      attr_reader document: RDoc::Markup::Document
+
+      # The titles, as HTML.
+      attr_reader titles: Array[String]
+
+      # The document +document+ on a page that shows one of +titles+.
+      def self.new: (document: RDoc::Markup::Document, titles: Array[String]) -> instance
+
+      def initialize: (document: RDoc::Markup::Document, titles: Array[String]) -> void
+
+      # A new document without the heading when it is one of the titles, or with
+      # the same parts.
+      def to_document: () -> RDoc::Markup::Document
+
+      private
+
+      def untitled: (Array[Object] parts) -> Array[Object]
+
+      def title?: (String html) -> bool
+    end
+  end
+end

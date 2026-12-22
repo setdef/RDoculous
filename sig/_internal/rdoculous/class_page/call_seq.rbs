@@ -1,0 +1,21 @@
+module RDoculous
+  module ClassPage
+    # The ways to call a method, as its author or its definition gives them.
+    class CallSeq < Data
+      # The method, as RDoc has it.
+      attr_reader code_object: untyped
+
+      # The ways to call +code_object+.
+      def self.new: (code_object: untyped) -> instance
+
+      def initialize: (code_object: untyped) -> void
+
+      # Each line of the method's call-seq, or else its name and parameters.
+      def lines: () -> Array[String]
+
+      private
+
+      def plain: () -> String
+    end
+  end
+end

@@ -9,6 +9,12 @@ module RDoculous
 
       def id = code_object.aref
 
+      def notations = [code]
+
+      def types = code_object.type_signature_lines || code_object.store.rbs_signature_for(code_object) || []
+
+      def remark = nil
+
       private def sigil = code_object.singleton ? "::" : "#"
     end
   end

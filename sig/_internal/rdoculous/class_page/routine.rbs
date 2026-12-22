@@ -6,11 +6,15 @@ module RDoculous
       # name and parameters.
       def signatures: () -> Array[Signature]
 
+      # Each of #signatures after the method's Ruby notation.
+      def notations: () -> Array[String]
+
+      # protected or private, or nil for a public method.
+      def remark: () -> String?
+
       private
 
-      def lines: () -> Array[String]
-
-      def plain: () -> String
+      def visibility: () -> String
     end
   end
 end

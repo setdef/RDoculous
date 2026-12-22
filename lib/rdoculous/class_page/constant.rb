@@ -9,6 +9,9 @@ module RDoculous
 
       def id = code_object.name
 
+      # RDoc reads no types of a constant.
+      def types = []
+
       private def sigil = "::"
     end
   end

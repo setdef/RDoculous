@@ -10,6 +10,8 @@ module RDoculous
       def self.listed_sigil = "#"
 
       def access = ACCESS.fetch(code_object.rw)
+
+      alias remark access
     end
   end
 end
