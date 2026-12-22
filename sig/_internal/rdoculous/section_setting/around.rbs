@@ -1,31 +1,26 @@
 module RDoculous
   class SectionSetting
-    # What a section setting takes from the section around it, as a group
-    # does from its section.
+    # What a section node takes from the section around it.
     class Around < Data
-      # Around a section at the top of the settings file: no mode, and the
-      # repository's root as its folder.
+      # What a section at the top of the settings file takes: no mode, and the
+      # project's root.
       TOP: Around
 
-      # The mode of the section around, such as files, if it has one.
+      # The mode of the section around, or nil.
       attr_reader mode: String?
 
-      # The folder of the section around, the folder names that lead to it
-      # from the repository's root, outermost first, such as docs and
-      # contributors.
+      # The names of the folders that lead to that section's folder from the
+      # project's root, outermost first.
       attr_reader folders: Array[String]
 
-      # Around a setting inside a section whose mode is +mode+ and whose
-      # folder is +folders+.
+      # What a section with +mode+, whose folder is at +folders+, gives.
       def self.new: (String? mode, Array[String] folders) -> instance
                   | (mode: String?, folders: Array[String]) -> instance
 
-      # Around a setting inside a section whose mode is +mode+ and whose
-      # folder is +folders+.
       def initialize: (mode: String?, folders: Array[String]) -> void
 
-      # The pattern +path+, a path from the folder, as a path from the
-      # repository's root: app_* in the folder examples gives examples/app_*.
+      # The pattern +path+, written from the folder, as one from the project's
+      # root: examples/app_* for app_* in examples.
       def pattern: (String path) -> PathPattern
     end
   end

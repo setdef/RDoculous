@@ -1,14 +1,10 @@
 module RDoculous
   class SectionSetting
-    # A group node inside a section node of a project's settings file, such
-    # as group "Apps" path="app_*", read as a section is, except that
-    # RDoculous reads the paths of the calls inside it from its section's
-    # folder, not from its own.
+    # A group node, read as a section is, but with the paths of its calls from
+    # its section's folder, not from its own.
     class Group < SectionSetting
       private
 
-      # The folder of the section around the group, from which RDoculous
-      # reads the paths of the calls inside the group.
       def folders: () -> Array[String]
     end
   end
