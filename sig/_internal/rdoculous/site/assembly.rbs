@@ -1,10 +1,10 @@
 module RDoculous
   class Site
-    # The parts of a site, written into the site's folder in an order that
-    # keeps the docs at the root from taking the folder of another part.
+    # All that a site holds, written in an order that keeps the parts out of
+    # each other's folders.
     class Assembly < Data
-      # The message of the Error that #write raises, by the path of the
-      # folder that the docs at the root took.
+      # The format of the message for a part whose folder the docs at the root
+      # have taken.
       TAKEN: String
 
       # The folder of the site.
@@ -13,34 +13,26 @@ module RDoculous
       # The docs of each version.
       attr_reader versions: Array[Announced]
 
-      # What the site holds beside the versions' docs.
+      # The site's other parts.
       attr_reader others: Array[_SitePart]
 
-      # The site in +folder+, which holds the docs of +versions+ and +others+.
+      # The site in +folder+, with the docs +versions+ and the parts +others+.
       def self.new: (folder: String, versions: Array[Announced], others: Array[_SitePart]) -> instance
 
-      # The site in +folder+, which holds the docs of +versions+ and +others+.
       def initialize: (folder: String, versions: Array[Announced], others: Array[_SitePart]) -> void
 
-      # Writes the parts at the site's root, then the others, each in the
-      # order of the versions' docs and then the others, and gives what the
-      # pages of each version say about links. Raises Error, before it
-      # writes a part in a folder of its own, when the parts at the root
-      # wrote a file or folder at that folder.
+      # Writes every part, those at the site's root first, and returns the
+      # links and anchors of each version, in the order of #versions. Raises
+      # Error at a part whose folder is taken, and leaves the parts written
+      # before it.
       def write: () -> Array[LedNotes]
 
       private
 
-      # The parts at the root, then the others, each in the order of the
-      # versions' docs and then the others.
       def ordered: () -> Array[_SitePart]
 
-      # Writes +part+ into the site, unless #refuse_taken raises, and gives
-      # what the write returned.
       def place: (_SitePart part) -> untyped
 
-      # Raises Error when the site has a file or folder at +place+, a folder
-      # other than the root.
       def refuse_taken: (SiteFolder place) -> void
     end
   end

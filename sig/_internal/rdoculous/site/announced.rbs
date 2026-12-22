@@ -1,31 +1,27 @@
 module RDoculous
   class Site
-    # A version's docs, which say on +err+ that they are being built before
-    # they are written.
+    # A version's docs, reported on +err+ when they start to build. It
+    # satisfies _SitePart.
     class Announced < Data
       # The docs.
       attr_reader reference: Reference
 
-      # The version's name, as the docs' pages show it.
+      # The version's label.
       attr_reader label: String
 
-      # Where the docs say that they are being built.
+      # Where to report.
       attr_reader err: IO
 
-      # The docs of +reference+, named +label+, which say on +err+ that they
-      # are being built.
+      # The docs +reference+ of the version +label+, reported on +err+.
       def self.new: (reference: Reference, label: String, err: IO) -> instance
 
-      # The docs of +reference+, named +label+, which say on +err+ that they
-      # are being built.
       def initialize: (reference: Reference, label: String, err: IO) -> void
 
-      # The folder of the site that holds the docs.
+      # The site's folder for the docs.
       def folder: () -> SiteFolder
 
-      # Says on +err+ that the docs are being built, then writes them into
-      # the site in the folder +site+, and returns what their pages say
-      # about links.
+      # Reports the version, then builds its docs into the site in the folder
+      # +site+, and returns their links and anchors.
       def write: (String site) -> LedNotes
     end
   end
