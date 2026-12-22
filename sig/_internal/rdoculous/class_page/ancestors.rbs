@@ -1,0 +1,35 @@
+module RDoculous
+  module ClassPage
+    # A class's or module's ancestors, as its page lists them: in the order
+    # Ruby looks a method up, as far as RDoc has read them. A class comes
+    # first, then the modules it includes, the latest first, then each
+    # superclass and the modules it includes.
+    class Ancestors < Data
+      # The class or module.
+      attr_reader klass: RDoc::ClassModule
+
+      # The ancestors of +klass+.
+      def self.new: (RDoc::ClassModule klass) -> instance
+                  | (klass: RDoc::ClassModule) -> instance
+
+      # The ancestors of +klass+.
+      def initialize: (klass: RDoc::ClassModule) -> void
+
+      # The class or module itself, as this class or this module, then each
+      # ancestor, as included or superclass.
+      def to_a: () -> Array[Ancestor]
+
+      private
+
+      # The row of the class or module itself.
+      def own: () -> Ancestor
+
+      # How +ancestor+ came to be one: superclass or included.
+      def relation: (RDoc::ClassModule | String ancestor) -> String
+
+      # Whether +ancestor+ is one of the class's superclasses, which a
+      # module never has.
+      def superclass?: (RDoc::ClassModule | String ancestor) -> bool
+    end
+  end
+end

@@ -1,0 +1,49 @@
+module RDoculous
+  module ClassPage
+    # One line of a method's signature, in parts: the call, which starts with
+    # the method's name and then its arguments, and the result after an
+    # arrow. A line of a call-seq loses the receiver that starts it, such as
+    # cart in cart.add(item).
+    class Signature < Data
+      # A call, then the result after the last arrow in the line that has
+      # space on either side, so an operator such as <=> isn't one.
+      RESULT: Regexp
+
+      # A receiver, such as cart. in cart.add(item), which a line of a
+      # call-seq loses when the line starts with it.
+      RECEIVER: Regexp
+
+      # The method's name.
+      attr_reader name: String
+
+      # The call, before the arrow.
+      attr_reader call: String
+
+      # The result, after the arrow, or nil when the line has none.
+      attr_reader result: String?
+
+      # The signature +line+ of the method named +name+.
+      def self.of: (String name, String line) -> Signature
+
+      # The signature of the method named +name+ whose line, without its
+      # receiver, is +text+: the call, and the result when an arrow comes
+      # before one.
+      def self.divided: (String name, String text) -> Signature
+
+      # The signature of the method named +name+ whose call is +call+ and
+      # result +result+.
+      def self.new: (name: String, call: String, result: String?) -> instance
+
+      # The signature of the method named +name+ whose call is +call+ and
+      # result +result+.
+      def initialize: (name: String, call: String, result: String?) -> void
+
+      # Whether the call starts with the method's name, as a call-seq's line
+      # may not.
+      def named?: () -> bool
+
+      # The call after the method's name.
+      def arguments: () -> String
+    end
+  end
+end

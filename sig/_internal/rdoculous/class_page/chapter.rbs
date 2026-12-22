@@ -1,0 +1,54 @@
+module RDoculous
+  module ClassPage
+    # A section of a class's page, with its members in groups.
+    class Chapter < Data
+      # The class or module whose page shows the section.
+      attr_reader klass: RDoc::ClassModule
+
+      # The section.
+      attr_reader section: RDoc::Section
+
+      # The section's constants that the page shows.
+      attr_reader constants: Array[RDoc::Constant]
+
+      # The section's attributes that the page shows.
+      attr_reader attributes: Array[RDoc::Attr]
+
+      # A chapter of each of +klass+'s sections, in its page's order.
+      def self.all: (RDoc::ClassModule klass) -> Array[Chapter]
+
+      # The chapter of +klass+'s +section+, whose constants are +constants+
+      # and attributes +attributes+.
+      def self.new: (RDoc::ClassModule klass, RDoc::Section section, Array[RDoc::Constant] constants, Array[RDoc::Attr] attributes) -> instance
+                  | (klass: RDoc::ClassModule, section: RDoc::Section, constants: Array[RDoc::Constant], attributes: Array[RDoc::Attr]) -> instance
+
+      # The chapter of +klass+'s +section+, whose constants are +constants+
+      # and attributes +attributes+.
+      def initialize: (klass: RDoc::ClassModule, section: RDoc::Section, constants: Array[RDoc::Constant], attributes: Array[RDoc::Attr]) -> void
+
+      # The groups of its members that have any, in the page's order: its
+      # constants, its attributes, then its methods by type and visibility.
+      def groups: () -> Array[Group | MethodGroup]
+
+      # Whether the page's contents list the chapter: when its section has a
+      # title, or members.
+      def listed?: () -> bool
+
+      # A group of its methods for each type and visibility, in the page's
+      # order, those without members included.
+      def method_groups: () -> Array[MethodGroup]
+
+      private
+
+      # The groups of its constants and its attributes.
+      def listings: () -> Array[Group]
+
+      # A group of its methods of +type+ for each visibility in
+      # +visibilities+.
+      def typed: (String type, Hash[Symbol, Array[RDoc::AnyMethod]] visibilities) -> Array[MethodGroup]
+
+      # The id of its section's heading.
+      def aref: () -> String
+    end
+  end
+end

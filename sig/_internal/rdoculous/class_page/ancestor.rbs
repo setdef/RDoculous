@@ -1,0 +1,30 @@
+module RDoculous
+  module ClassPage
+    # One row of a class page's ancestors.
+    class Ancestor < Data
+      # The ancestor's full name.
+      attr_reader name: String
+
+      # The class or module whose page the row links, or nil: for the class
+      # being read, and for an ancestor the docs have no page of.
+      attr_reader page: RDoc::ClassModule?
+
+      # How it came to be an ancestor: this class, this module, included, or
+      # superclass.
+      attr_reader relation: String
+
+      # The row of +ancestor+, a class or module RDoc has read, or the name of
+      # one it hasn't, such as Object, which is an ancestor by +relation+.
+      def self.of: (RDoc::ClassModule | String ancestor, String relation) -> Ancestor
+
+      # The row of the ancestor named +name+, linking +page+, an ancestor by
+      # +relation+.
+      def self.new: (String name, RDoc::ClassModule? page, String relation) -> instance
+                  | (name: String, page: RDoc::ClassModule?, relation: String) -> instance
+
+      # The row of the ancestor named +name+, linking +page+, an ancestor by
+      # +relation+.
+      def initialize: (name: String, page: RDoc::ClassModule?, relation: String) -> void
+    end
+  end
+end

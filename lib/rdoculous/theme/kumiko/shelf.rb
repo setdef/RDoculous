@@ -8,7 +8,7 @@ module RDoculous
 
         def title = visibility.to_s.capitalize
 
-        def routines = Templated::Routine.all(groups.flat_map(&:code_objects))
+        def routines = ClassPage::Routine.all(groups.flat_map(&:code_objects))
 
         def empty? = groups.all?(&:empty?)
       end

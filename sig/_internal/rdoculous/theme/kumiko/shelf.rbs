@@ -8,24 +8,24 @@ module RDoculous
         attr_reader visibility: Symbol
 
         # The groups of the methods, one for each section that has any.
-        attr_reader groups: Array[Templated::MethodGroup]
+        attr_reader groups: Array[ClassPage::MethodGroup]
 
         # A shelf for each visibility of +groups+, in the order RDoc lists
         # them, public first (RDoc 8.1.0's RDoc::Context#methods_by_type).
-        def self.all: (Array[Templated::MethodGroup] groups) -> Array[Shelf]
+        def self.all: (Array[ClassPage::MethodGroup] groups) -> Array[Shelf]
 
         # The shelf of the methods of +visibility+ in +groups+.
-        def self.new: (Symbol visibility, Array[Templated::MethodGroup] groups) -> instance
-                    | (visibility: Symbol, groups: Array[Templated::MethodGroup]) -> instance
+        def self.new: (Symbol visibility, Array[ClassPage::MethodGroup] groups) -> instance
+                    | (visibility: Symbol, groups: Array[ClassPage::MethodGroup]) -> instance
 
         # The shelf of the methods of +visibility+ in +groups+.
-        def initialize: (visibility: Symbol, groups: Array[Templated::MethodGroup]) -> void
+        def initialize: (visibility: Symbol, groups: Array[ClassPage::MethodGroup]) -> void
 
         # Its heading: Public, Protected, or Private.
         def title: () -> String
 
         # What the page shows of each of its methods, in the page's order.
-        def routines: () -> Array[Templated::Routine]
+        def routines: () -> Array[ClassPage::Routine]
 
         # Whether it has no methods, so the page leaves it out.
         def empty?: () -> bool

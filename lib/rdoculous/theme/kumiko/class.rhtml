@@ -1,7 +1,7 @@
 </head>
 <body class="kumiko kumiko-reference">
 <%= render '_bar.rhtml' %>
-<%- kumiko_chapters = RDoculous::Theme::Templated::Chapter.all(klass) -%>
+<%- kumiko_chapters = RDoculous::ClassPage::Chapter.all(klass) -%>
 <%- kumiko_overview = RDoculous::Theme::Kumiko::Overview.new(kumiko_chapters) -%>
 <div class="kumiko-frame">
   <main id="content" class="kumiko-main kumiko-class" aria-labelledby="<%= h klass.aref %>">
@@ -27,13 +27,13 @@
     </details>
     <div class="kumiko-mosaic">
       <section class="kumiko-module kumiko-description" data-headings aria-label="Description">
-<%= RDoculous::Theme::Templated::Description.new(klass).html %>
+<%= RDoculous::ClassPage::Description.new(klass).html %>
       </section>
       <div class="kumiko-glance">
         <section class="kumiko-module" aria-labelledby="kumiko-ancestors">
           <h2 class="kumiko-tab" id="kumiko-ancestors">Ancestors</h2>
           <ol class="kumiko-ancestors">
-<%- RDoculous::Theme::Templated::Ancestors.new(klass).to_a.each do |ancestor| -%>
+<%- RDoculous::ClassPage::Ancestors.new(klass).to_a.each do |ancestor| -%>
             <li><code><%- if (kumiko_page = ancestor.page) -%><a href="<%= klass.aref_to kumiko_page.path %>"><%= h ancestor.name %></a><%- else -%><%= h ancestor.name %><%- end -%></code><span class="kumiko-quiet"><%= ancestor.relation %></span></li>
 <%- end -%>
           </ol>
@@ -58,7 +58,7 @@
           <h2 class="kumiko-tab" id="<%= kumiko_id %>"><%= kumiko_title %></h2>
           <dl class="kumiko-glance-list">
 <%- kumiko_members.each do |kumiko_member| -%>
-            <div><dt><a href="#<%= kumiko_member.id %>"><code><%= h kumiko_member.code %></code></a><%- if kumiko_member.respond_to?(:access) -%> <span class="kumiko-quiet"><%= kumiko_member.access %></span><%- end -%></dt><dd><%= h RDoculous::Theme::Templated::Summary.of(kumiko_member.code_object).text %></dd></div>
+            <div><dt><a href="#<%= kumiko_member.id %>"><code><%= h kumiko_member.code %></code></a><%- if kumiko_member.respond_to?(:access) -%> <span class="kumiko-quiet"><%= kumiko_member.access %></span><%- end -%></dt><dd><%= h RDoculous::ClassPage::Summary.of(kumiko_member.code_object).text %></dd></div>
 <%- end -%>
           </dl>
         </section>
@@ -75,7 +75,7 @@
           <dl class="kumiko-glance-list">
 <%- kumiko_shelf.routines.each do |kumiko_member| -%>
 <%- kumiko_signature = kumiko_member.signatures.first -%>
-<%- kumiko_summary = RDoculous::Theme::Templated::Summary.of(kumiko_member.code_object).text -%>
+<%- kumiko_summary = RDoculous::ClassPage::Summary.of(kumiko_member.code_object).text -%>
             <div><dt><a href="#<%= kumiko_member.id %>"><code><%= h kumiko_member.code %><%= h kumiko_signature.arguments if kumiko_signature&.named? %></code></a></dt><dd><%- if kumiko_summary.empty? && (kumiko_original = kumiko_member.code_object.is_alias_for) -%>Alias for <code><%= h kumiko_original.name %></code><%- else -%><%= h kumiko_summary %><%- end -%></dd></div>
 <%- end -%>
           </dl>
@@ -106,24 +106,24 @@
           <article class="kumiko-row" id="<%= kumiko_member.id %>">
             <div class="kumiko-sig">
 <%- case kumiko_member -%>
-<%- when RDoculous::Theme::Templated::Constant -%>
+<%- when RDoculous::ClassPage::Constant -%>
               <h<%= kumiko_level + 1 %> class="kumiko-signature"><a href="#<%= kumiko_member.id %>"><code><b><%= h kumiko_member.code %></b></code></a></h<%= kumiko_level + 1 %>>
-<%- when RDoculous::Theme::Templated::Attribute -%>
+<%- when RDoculous::ClassPage::Attribute -%>
               <h<%= kumiko_level + 1 %> class="kumiko-signature"><a href="#<%= kumiko_member.id %>"><code><b><%= h kumiko_member.code %></b></code></a> <span class="kumiko-quiet"><%= kumiko_member.access %></span></h<%= kumiko_level + 1 %>>
 <%- else -%>
               <h<%= kumiko_level + 1 %> class="kumiko-signature"><a href="#<%= kumiko_member.id %>"><%- kumiko_member.signatures.each do |signature| -%><code><%- if signature.named? -%><b><%= h kumiko_member.code %></b><%= h signature.arguments %><%- else -%><%= h signature.call %><%- end -%><%- if signature.result -%> <span class="kumiko-result">&rarr; <%= h signature.result %></span><%- end -%></code><%- end -%></a></h<%= kumiko_level + 1 %>>
 <%- end -%>
-<%- if !kumiko_member.is_a?(RDoculous::Theme::Templated::Constant) && (kumiko_types = type_signature_html(kumiko_object, klass.path)) -%>
+<%- if !kumiko_member.is_a?(RDoculous::ClassPage::Constant) && (kumiko_types = type_signature_html(kumiko_object, klass.path)) -%>
               <pre class="kumiko-types"><code><%= kumiko_types %></code></pre>
 <%- end -%>
             </div>
-<%- if kumiko_member.is_a?(RDoculous::Theme::Templated::Routine) && kumiko_object.token_stream -%>
+<%- if kumiko_member.is_a?(RDoculous::ClassPage::Routine) && kumiko_object.token_stream -%>
             <details class="kumiko-source" id="<%= kumiko_object.html_name %>-source"><summary>Source<span class="kumiko-hidden"> of <%= h kumiko_member.code %></span></summary>
 <pre class="<%= kumiko_object.source_language %>"><%= kumiko_object.markup_code %></pre>
             </details>
 <%- end -%>
             <div class="kumiko-text">
-<%- unless kumiko_member.is_a?(RDoculous::Theme::Templated::Routine) && kumiko_object.skip_description? -%>
+<%- unless kumiko_member.is_a?(RDoculous::ClassPage::Routine) && kumiko_object.skip_description? -%>
 <%- if kumiko_object.mixin_from -%>
               <p class="kumiko-meta"><%= kumiko_object.respond_to?(:singleton) && kumiko_object.singleton ? "Extended" : "Included" %> from <a href="<%= klass.aref_to(kumiko_object.mixin_from.path) %>"><%= kumiko_object.mixin_from.full_name %></a></p>
 <%- end -%>
@@ -132,11 +132,11 @@
 <%- else -%>
               <p class="kumiko-missing">Not documented.</p>
 <%- end -%>
-<%- if kumiko_member.is_a?(RDoculous::Theme::Templated::Routine) && kumiko_object.calls_super -%>
+<%- if kumiko_member.is_a?(RDoculous::ClassPage::Routine) && kumiko_object.calls_super -%>
               <p class="kumiko-meta">Calls the superclass's method <%= kumiko_object.superclass_method_link %></p>
 <%- end -%>
 <%- end -%>
-<%- if kumiko_member.is_a?(RDoculous::Theme::Templated::Routine) -%>
+<%- if kumiko_member.is_a?(RDoculous::ClassPage::Routine) -%>
 <%- unless kumiko_object.aliases.empty? -%>
               <p class="kumiko-meta">Also aliased as: <%= kumiko_object.aliases.map { |aka| aka.parent ? %(<a href="#{klass.aref_to aka.path}">#{h aka.name}</a>) : h(aka.name) }.join(", ") %></p>
 <%- end -%>

@@ -3,7 +3,7 @@
 require_relative "test_helper"
 require_relative "support/cart_source"
 require_relative "theme_test"
-require_relative "templated_parts_test"
+require_relative "support/parsed"
 
 class KumikoTest < Minitest::Test
   FILES = ThemeTest::FILES.merge(
@@ -159,7 +159,7 @@ class KumikoOverviewTest < Minitest::Test
 
   def test_leaves_out_a_visibility_without_methods = assert_equal %w[Public], overview.shelves("class").map(&:title)
 
-  def test_has_no_shelf_of_a_type_without_methods = assert_empty RDoculous::Theme::Kumiko::Overview.new(RDoculous::Theme::Templated::Chapter.all(Parsed.store.find_class_named("Teapot::Cup"))).shelves("class")
+  def test_has_no_shelf_of_a_type_without_methods = assert_empty RDoculous::Theme::Kumiko::Overview.new(RDoculous::ClassPage::Chapter.all(Parsed.store.find_class_named("Teapot::Cup"))).shelves("class")
 
-  private def overview = RDoculous::Theme::Kumiko::Overview.new(RDoculous::Theme::Templated::Chapter.all(Parsed.kettle))
+  private def overview = RDoculous::Theme::Kumiko::Overview.new(RDoculous::ClassPage::Chapter.all(Parsed.kettle))
 end

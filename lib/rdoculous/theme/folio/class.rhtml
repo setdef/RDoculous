@@ -1,7 +1,7 @@
 </head>
 <body class="folio folio-reference">
 <%= render '_running_head.rhtml' %>
-<%- folio_chapters = RDoculous::Theme::Templated::Chapter.all(klass) -%>
+<%- folio_chapters = RDoculous::ClassPage::Chapter.all(klass) -%>
 <div class="folio-sheet">
   <div class="folio-mast">
     <span id="<%= h klass.legacy_aref %>" class="legacy-anchor"></span>
@@ -11,13 +11,13 @@
 <%# The class's heading sits in the left margin, outside main, so main takes its accessible name from that heading through aria-labelledby. -%>
   <main id="content" class="folio-column folio-class" aria-labelledby="<%= h klass.aref %>">
     <section class="folio-description" data-headings aria-label="Description">
-<%= RDoculous::Theme::Templated::Description.new(klass).html %>
+<%= RDoculous::ClassPage::Description.new(klass).html %>
     </section>
     <div class="folio-side">
       <section class="folio-ancestry" aria-labelledby="folio-ancestors-heading">
         <h2 id="folio-ancestors-heading">Ancestors</h2>
         <ol class="folio-ancestors">
-<%- RDoculous::Theme::Templated::Ancestors.new(klass).to_a.each do |ancestor| -%>
+<%- RDoculous::ClassPage::Ancestors.new(klass).to_a.each do |ancestor| -%>
           <li><code><%- if (folio_page = ancestor.page) -%><a href="<%= klass.aref_to folio_page.path %>"><%= h ancestor.name %></a><%- else -%><%= h ancestor.name %><%- end -%></code><span class="folio-relation"><%= ancestor.relation %></span></li>
 <%- end -%>
         </ol>
@@ -74,7 +74,7 @@
 <%- group.members.each do |folio_member| -%>
 <%- folio_object = folio_member.code_object -%>
 <%- case folio_member -%>
-<%- when RDoculous::Theme::Templated::Constant -%>
+<%- when RDoculous::ClassPage::Constant -%>
           <article class="folio-entry" id="<%= folio_object.name %>">
             <h<%= folio_level + 1 %> class="folio-code"><a href="#<%= folio_member.id %>"><%= h folio_member.code %></a></h<%= folio_level + 1 %>>
             <div class="folio-body">
@@ -88,7 +88,7 @@
 <%- end -%>
             </div>
           </article>
-<%- when RDoculous::Theme::Templated::Attribute -%>
+<%- when RDoculous::ClassPage::Attribute -%>
           <article class="folio-entry" id="<%= folio_object.aref %>">
             <a class="folio-code" href="#<%= folio_object.aref %>"><%= h folio_member.code %></a>
             <div class="folio-body">

@@ -4,9 +4,9 @@ module RDoculous
   class Theme
     class Kumiko
       class Overview < Data.define(:chapters)
-        def constants = Templated::Constant.all(chapters.flat_map(&:constants))
+        def constants = ClassPage::Constant.all(chapters.flat_map(&:constants))
 
-        def attributes = Templated::Attribute.all(chapters.flat_map(&:attributes))
+        def attributes = ClassPage::Attribute.all(chapters.flat_map(&:attributes))
 
         def shelves(type) = Shelf.all(typed(type)).reject(&:empty?)
 

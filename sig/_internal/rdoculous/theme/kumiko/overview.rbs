@@ -6,20 +6,20 @@ module RDoculous
       # visibility, from every section of the page.
       class Overview < Data
         # The sections of the class's page.
-        attr_reader chapters: Array[Templated::Chapter]
+        attr_reader chapters: Array[ClassPage::Chapter]
 
         # The members of the class whose page's sections are +chapters+.
-        def self.new: (Array[Templated::Chapter] chapters) -> instance
-                    | (chapters: Array[Templated::Chapter]) -> instance
+        def self.new: (Array[ClassPage::Chapter] chapters) -> instance
+                    | (chapters: Array[ClassPage::Chapter]) -> instance
 
         # The members of the class whose page's sections are +chapters+.
-        def initialize: (chapters: Array[Templated::Chapter]) -> void
+        def initialize: (chapters: Array[ClassPage::Chapter]) -> void
 
         # Its constants, in the page's order.
-        def constants: () -> Array[Templated::Constant]
+        def constants: () -> Array[ClassPage::Constant]
 
         # Its attributes, in the page's order.
-        def attributes: () -> Array[Templated::Attribute]
+        def attributes: () -> Array[ClassPage::Attribute]
 
         # Its methods of +type+, class or instance, on a shelf for each
         # visibility that has any, public first; none when it has no methods
@@ -29,10 +29,10 @@ module RDoculous
         private
 
         # The groups of methods of +type+ from every section.
-        def typed: (String type) -> Array[Templated::MethodGroup]
+        def typed: (String type) -> Array[ClassPage::MethodGroup]
 
         # The groups of methods of every section.
-        def method_groups: () -> Array[Templated::MethodGroup]
+        def method_groups: () -> Array[ClassPage::MethodGroup]
       end
     end
   end

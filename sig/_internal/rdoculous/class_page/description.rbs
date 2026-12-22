@@ -1,0 +1,39 @@
+module RDoculous
+  module ClassPage
+    # A class's or module's comment as its page shows it. A leading heading
+    # whose text is the class's full name or its last name repeats the
+    # page's title, so the page leaves it out: a page has one top heading.
+    class Description < Data
+      # The class or module.
+      attr_reader klass: RDoc::ClassModule
+
+      # The description of +klass+.
+      def self.new: (RDoc::ClassModule klass) -> instance
+                  | (klass: RDoc::ClassModule) -> instance
+
+      # The description of +klass+.
+      def initialize: (klass: RDoc::ClassModule) -> void
+
+      # The description, as HTML, rendered by the class's formatter.
+      def html: () -> String
+
+      private
+
+      # The class's comments, as one document.
+      def document: () -> RDoc::Markup::Document
+
+      # A copy of +document+ without the heading that opens it when that
+      # heading repeats the class's name; a document of documents loses it
+      # from the first.
+      def untitled: (RDoc::Markup::Document document) -> RDoc::Markup::Document
+
+      # +parts+, a document's, without a heading that opens them and repeats
+      # the class's name.
+      def untitled_parts: (Array[Object] parts) -> Array[Object]
+
+      # Whether +text+, a heading's, is the class's full name or its last
+      # name.
+      def title?: (String text) -> bool
+    end
+  end
+end
