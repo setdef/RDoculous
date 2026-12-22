@@ -29,7 +29,7 @@ module RDoculous
       @partials = self.class.partials(store)
       @branding = Branding.new(options:, look:)
       @addresses = Addresses.new(options:, look:)
-      @part = part
+      @navigation = Navigation.of(store, look, part)
     end
 
     def write_style_sheet
@@ -45,7 +45,7 @@ module RDoculous
 
     def site_root(prefix) = look.folder.root_from(prefix)
 
-    def contents(prefix, current) = Contents.new(roots: listed, prefix:, current: current && FilePage.located(current))
+    def contents(prefix, current) = @navigation.contents(prefix, current)
 
     def generate_file_files
       super
@@ -56,10 +56,6 @@ module RDoculous
 
     private def write_rdoculous_files = FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
 
-    private def added_pages = run.added.map { @addresses.added(it) }
-
-    private def listed = @listed ||= @part.sections.folders(run.text.shown)
-
-    private def run = RunPages.new(store:, sidebar: look.sidebar)
+    private def added_pages = @navigation.run.added.map { @addresses.added(it) }
   end
 end

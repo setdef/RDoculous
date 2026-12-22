@@ -1,0 +1,26 @@
+module RDoculous
+  class Theme
+    # The sidebar of a run, which every page of it has.
+    class Navigation
+      @sections: Sections
+      @roots: Array[Folder]?
+
+      # The run.
+      attr_reader run: RunPages
+
+      # The sidebar of the run of +store+, which renders +part+ with +look+.
+      def self.of: (RDoc::Store store, Look look, _Part part) -> instance
+
+      # The sidebar of the pages of +run+, divided among +sections+.
+      def initialize: (RunPages run, Sections sections) -> void
+
+      # The sidebar's lists, on the page whose path to the root of the docs is
+      # +prefix+. +current+ is the page being read, or nil.
+      def contents: (Pathname prefix, _Linked? current) -> Contents
+
+      private
+
+      def roots: () -> Array[Folder]
+    end
+  end
+end

@@ -63,12 +63,10 @@ module RDoculous
     # +store+.
     def self.partials: (RDoc::Store store) -> Partials
 
-    @part: _Part
     @partials: Partials
-
     @branding: Branding
     @addresses: Addresses
-    @listed: Array[Folder]?
+    @navigation: Navigation
 
     # The theme for the run of +store+ and +options+, which renders +part+ with
     # +look+. RDoc makes it through a Factory.
@@ -92,8 +90,7 @@ module RDoculous
     # page being rendered. In a partial, the options' title is Look#brand's.
     def render: (String file_name) -> String
 
-    # The sidebar's lists, on the page whose path to the root of the docs is
-    # +prefix+. +current+ is the page being read, or nil.
+    # Navigation#contents of the run's sidebar.
     def contents: (Pathname prefix, _Linked? current) -> Contents
 
     # Writes the page of each file, and those in RunPages#added.
@@ -106,9 +103,5 @@ module RDoculous
     def write_rdoculous_files: () -> void
 
     def added_pages: () -> Array[AddressedPage]
-
-    def listed: () -> Array[Folder]
-
-    def run: () -> RunPages
   end
 end
