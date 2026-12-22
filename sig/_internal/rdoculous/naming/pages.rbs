@@ -1,29 +1,24 @@
 module RDoculous
   module Naming
-    # The naming of a section that lists its pages as a website does: each
-    # folder by its name humanized, and each page by its first heading, as
-    # the section's calls change them.
+    # Names folders by their names humanized, and pages by their titles, as the
+    # section's calls change them. It satisfies _Naming.
     class Pages < Data
       # The calls that apply in the section.
       attr_reader calls: Calls
 
-      # The naming to which +calls+ apply.
+      # The naming with +calls+.
       def self.new: (calls: Calls) -> instance
 
-      # The naming to which +calls+ apply.
       def initialize: (calls: Calls) -> void
 
-      # False: on a page that the section lists, every section of the
-      # sidebar stays open.
+      # False.
       def closes_other_sections?: () -> bool
 
-      # The anchor text the calls give the folder at +path+, by default its
-      # name humanized, with the first letter of each word capitalized, such
-      # as For Contributors for docs/for_contributors. A +path+ without names
-      # raises IndexError.
+      # The anchor text of the folder at +path+, as Calls#folder gives it.
+      # Raises IndexError when +path+ is empty.
       def folder: (Array[String] path) -> String
 
-      # The anchor text the calls give +page+, as HTML, by default its title.
+      # The anchor text of +page+, as HTML, as Page#anchor_text gives it.
       def page: (Page page) -> String
     end
   end
