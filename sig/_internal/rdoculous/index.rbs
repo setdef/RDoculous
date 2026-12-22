@@ -1,22 +1,25 @@
 module RDoculous
   # The site's index page, at its root: a list of every version, with the
   # latest version marked, each linking to the main page of its docs.
-  class Index
-    @name: String
-    @switcher: Switcher
-    @style: Theme::Style
-    @template: IndexTemplate
-
+  class Index < Data
     # The index page of the site whose pages have +look+, which +template+
     # renders: it lists the versions that the look's switcher does and links
     # the style sheets that the look's pages link.
     def self.of: (Theme::Look look, IndexTemplate template) -> Index
 
-    # The index page of the site of the project named +name+, which lists
-    # the versions that +switcher+ does, links the style sheets that +style+
-    # gives the pages of +switcher+'s latest version, in their order, and
-    # which +template+ renders.
-    def initialize: (name: String, switcher: Switcher, style: Theme::Style, template: IndexTemplate) -> void
+    # How the site's pages look.
+    attr_reader look: Theme::Look
+
+    # The template that renders the page.
+    attr_reader template: IndexTemplate
+
+    # The index page of a site that looks as +look+ says, which +template+
+    # renders.
+    def self.new: (look: Theme::Look, template: IndexTemplate) -> instance
+
+    # The index page of a site that looks as +look+ says, which +template+
+    # renders.
+    def initialize: (look: Theme::Look, template: IndexTemplate) -> void
 
     # The site's root, which holds the page.
     def folder: () -> SiteFolder
@@ -32,5 +35,8 @@ module RDoculous
     # The path from the site's root of each style sheet that the latest
     # version's pages link.
     def style_sheets: () -> Array[String]
+
+    # The latest version.
+    def latest: () -> _Version
   end
 end
