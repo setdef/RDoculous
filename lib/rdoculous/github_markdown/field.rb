@@ -6,7 +6,7 @@ module RDoculous
       # The type of the input that commonmarker writes for a task list item.
       TASK_ITEM_TYPE = "checkbox"
 
-      def drop = (element.remove unless task_item?)
+      def screen = (element.remove unless task_item?)
 
       private def task_item? = element["type"] == TASK_ITEM_TYPE && element.has_attribute?("disabled")
     end

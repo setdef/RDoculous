@@ -16,7 +16,7 @@ module RDoculous
 
       # Removes the input from the page unless it is a task list item's
       # disabled checkbox.
-      def drop: () -> void
+      def screen: () -> void
 
       private
 

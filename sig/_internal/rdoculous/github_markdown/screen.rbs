@@ -1,0 +1,37 @@
+module RDoculous
+  class GitHubMarkdown
+    # The filter of the elements of one name that a page may hold only some
+    # of, or only in one form, which the allowlist can't say.
+    class Screen < HTMLPipeline::NodeFilter
+      # What screens one element of a page.
+      interface _Screened
+        # Removes the element, or changes it to the form it may have.
+        def screen: () -> void
+      end
+
+      # What makes an object that screens an element.
+      interface _Kind
+        # The object that screens +element+.
+        def new: (element: Selma::HTML::Element) -> _Screened
+      end
+
+      @selector: Selma::Selector
+      @kind: _Kind
+
+      # The names of the screened elements, each with what screens one.
+      KINDS: Hash[String, _Kind]
+
+      # The filter of each of KINDS.
+      def self.all: () -> Array[instance]
+
+      # The filter that gives each element named +element+ to +kind+.
+      def initialize: (String element, _Kind kind) -> void
+
+      # Every element of the filter's name.
+      attr_reader selector: Selma::Selector
+
+      # Screens +element+.
+      def handle_element: (Selma::HTML::Element element) -> void
+    end
+  end
+end
