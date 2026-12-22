@@ -1,0 +1,33 @@
+module RDoculous
+  class Site
+    # A version's docs, written into a folder of their own until the site has a
+    # place for them. It satisfies _SitePart.
+    class SetAside < Data
+      # The site's folder for the docs.
+      attr_reader folder: SiteFolder
+
+      # The docs' links and anchors.
+      attr_reader notes: LedNotes
+
+      # The folder that has the docs until #write, laid out as the site is.
+      attr_reader aside: String
+
+      # The docs +part+, which this writes into the empty folder +aside+, on the
+      # same file system as the site.
+      def self.of: (Announced part, String aside) -> SetAside
+
+      # The docs for +folder+, with +notes+, that +aside+ has.
+      def self.new: (folder: SiteFolder, notes: LedNotes, aside: String) -> instance
+
+      def initialize: (folder: SiteFolder, notes: LedNotes, aside: String) -> void
+
+      # Moves the docs into the site in the folder +site+, which must have
+      # nothing in their place, and returns their links and anchors.
+      def write: (String site) -> LedNotes
+
+      private
+
+      def move: (String name, String site) -> void
+    end
+  end
+end

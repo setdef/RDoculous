@@ -1,0 +1,26 @@
+module RDoculous
+  class Site
+    # The folder that a site is built in, where no two parts share a folder.
+    class Plot < Data
+      # The format of the message for a part whose folder the docs at the root
+      # have taken.
+      TAKEN: String
+
+      # The folder.
+      attr_reader folder: String
+
+      # The site's folder +folder+.
+      def self.new: (folder: String) -> instance
+
+      def initialize: (folder: String) -> void
+
+      # Writes +part+ into the site, and returns what its write returns. Raises
+      # Error when the site already has something in the part's folder.
+      def place: (_SitePart part) -> untyped
+
+      private
+
+      def refuse_taken: (SiteFolder place) -> void
+    end
+  end
+end

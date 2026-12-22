@@ -1,0 +1,31 @@
+module RDoculous
+  class Site
+    # The docs of each version of a site, which builds the latest version's
+    # before any other part.
+    class VersionDocs < Data
+      # How the pages look.
+      attr_reader look: Theme::Look
+
+      # Where to report.
+      attr_reader err: IO
+
+      # The docs of each version that +look+ offers, reported on +err+.
+      def self.new: (look: Theme::Look, err: IO) -> instance
+
+      def initialize: (look: Theme::Look, err: IO) -> void
+
+      # Writes the latest version's docs into the empty folder +aside+, and
+      # returns the docs of each version, in order. +aside+ must stay until those
+      # are written.
+      def parts: (String aside) -> Array[Announced | SetAside]
+
+      private
+
+      def beside: (SetAside latest) -> Array[Announced | SetAside]
+
+      def by_folder: () -> Hash[SiteFolder, Announced | SetAside]
+
+      def of: (_Version version) -> Announced
+    end
+  end
+end

@@ -19,16 +19,14 @@ module RDoculous
     # progress reported on +err+.
     def initialize: (project: Project, output: String, err: IO) -> void
 
-    # Builds the site and puts it into the output folder. Raises Error when
-    # RDoc would refuse the output folder, when a version doesn't build, when
-    # docs at the site's root take the path of another of its folders, or when
-    # a link is broken and the settings don't allow that. The output folder is
-    # then as OutputFolder#write leaves it.
+    # Builds the site, the latest version's docs first, and puts it into the
+    # output folder. Raises Error when RDoc would refuse the output folder, when
+    # a version doesn't build, when docs at the site's root take the path of
+    # another of its folders, or when a link is broken and the settings don't
+    # allow that. The output folder is then as OutputFolder#write leaves it.
     def build: () -> void
 
     private
-
-    def announced: (_Version version, Theme::Look look) -> Announced
 
     def assembly: (String folder, Theme::Look look) -> Assembly
 

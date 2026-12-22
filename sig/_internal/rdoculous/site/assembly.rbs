@@ -3,37 +3,33 @@ module RDoculous
     # All that a site holds, written in an order that keeps the parts out of
     # each other's folders.
     class Assembly < Data
-      # The format of the message for a part whose folder the docs at the root
-      # have taken.
-      TAKEN: String
-
       # The folder of the site.
       attr_reader folder: String
 
       # The docs of each version.
-      attr_reader versions: Array[Announced]
+      attr_reader versions: VersionDocs
 
       # The site's other parts.
       attr_reader others: Array[_SitePart]
 
       # The site in +folder+, with the docs +versions+ and the parts +others+.
-      def self.new: (folder: String, versions: Array[Announced], others: Array[_SitePart]) -> instance
+      def self.new: (folder: String, versions: VersionDocs, others: Array[_SitePart]) -> instance
 
-      def initialize: (folder: String, versions: Array[Announced], others: Array[_SitePart]) -> void
+      def initialize: (folder: String, versions: VersionDocs, others: Array[_SitePart]) -> void
 
-      # Writes every part, those at the site's root first, and returns the
-      # links and anchors of each version, in the order of #versions. Raises
-      # Error at a part whose folder is taken, and leaves the parts written
-      # before it.
+      # Builds the latest version's docs, then writes every part, those at the
+      # site's root first, and returns the links and anchors of each version, in
+      # the order of VersionDocs#parts. Raises Error at a part whose folder is
+      # taken, and leaves the parts written before it.
       def write: () -> Array[LedNotes]
 
       private
 
-      def ordered: () -> Array[_SitePart]
+      def write_all: (Array[Announced | SetAside] docs) -> Array[LedNotes]
 
-      def place: (_SitePart part) -> untyped
+      def ordered: (Array[Announced | SetAside] docs) -> Array[_SitePart]
 
-      def refuse_taken: (SiteFolder place) -> void
+      def plot: () -> Plot
     end
   end
 end

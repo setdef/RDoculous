@@ -285,7 +285,7 @@ Traps:
 
 ### Docs at the root
 
-With docs at the site's root, a file of theirs could sit where the site puts `latest/`, `libraries/`, or a version's folder. RDoc and `FileUtils.cp_r` would both mix the two without a word. So the parts at the root are written first, and the build stops at a folder that is already taken.
+With docs at the site's root, a file of theirs could sit where the site puts `latest/`, `libraries/`, or a version's folder. RDoc and `FileUtils.cp_r` would both mix the two without a word. So the parts at the root are put there first, and the build stops at a folder that is already taken. The latest version's docs are built before them, and wait in a folder of their own until the build has looked.
 
 Some pairs of `root` and `versions` ask for docs that the site doesn't build, and RDoculous stops at those by the settings alone. Judging the tags too would make a build start or stop failing when a project tags a release.
 

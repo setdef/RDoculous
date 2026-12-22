@@ -257,6 +257,12 @@ class SiteTest < Minitest::Test
     assert_equal "rdoculous: building trunk\nrdoculous: building v0.1.0\nrdoculous: wrote the site to #{public}\n", err
   end
 
+  def test_builds_the_latest_version_first = in_folder do |public|
+    _, err = build_into(public, project: LatestRootedProject.new("Cart", [TRUNK, RELEASE]))
+
+    assert_equal ["building v0.1.0", "building trunk"], err.scan(/building \S+/)
+  end
+
   def test_says_on_the_same_stream_which_file_of_which_version_it_leaves_out = in_folder do |public|
     versions = [Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n", "sig/cart.rbs" => "class Cart\n  def total: (\nend\n" }), Version.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), {})]
     output, err = build_into(public, project: Project.new("Cart", versions))
@@ -460,6 +466,13 @@ puts 1
 
       assert_equal "the docs at the site's root have #{name}, the path of the site's #{name}/ folder", error.message
     end
+  end
+
+  def test_refuses_docs_at_the_root_that_have_the_folder_of_the_latest_release = in_folder do |public|
+    version = Version.new("trunk", RDoculous::SiteFolder::ROOT, { "README.md" => "# Cart\n\n![Logo](v0.1/logo.png)\n", "v0.1/logo.png" => "\x89PNG\0" })
+    error = assert_raises(RDoculous::Error) { build_into(public, project: RootedProject.new("Cart", [RELEASE, version])) }
+
+    assert_equal "the docs at the site's root have v0.1, the path of the site's v0.1/ folder", error.message
   end
 
   TRUNK = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n\nOn trunk.\n" })

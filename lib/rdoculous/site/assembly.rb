@@ -1,24 +1,25 @@
 # frozen_string_literal: true
 
+require "tmpdir"
+
 module RDoculous
   class Site
     class Assembly < Data.define(:folder, :versions, :others)
-      TAKEN = "the docs at the site's root have %<path>s, the path of the site's %<path>s/ folder"
+      def write
+        # The latest version's docs come before those at the root, and the build
+        # can't tell what the root has taken once they are in the site.
+        Dir.mktmpdir(".aside-", folder) { |aside| write_all(versions.parts(aside)) }
+      end
 
-      def write = ordered.to_h { [it, place(it)] }.values_at(*versions)
+      private def write_all(docs) = ordered(docs).to_h { [it, plot.place(it)] }.values_at(*docs)
 
-      private def ordered
+      private def ordered(docs)
         # A part at the root can have a folder where another part goes, so it
         # has to be written before the build looks there.
-        [*versions, *others].partition { it.folder.root? }.flatten
+        [*docs, *others].partition { it.folder.root? }.flatten
       end
 
-      private def place(part)
-        refuse_taken(part.folder)
-        part.write(folder)
-      end
-
-      private def refuse_taken(place) = (raise Error, format(TAKEN, path: place.path) if place.occupied?(folder))
+      private def plot = Plot.new(folder:)
     end
   end
 end
