@@ -1,37 +1,32 @@
 module RDoculous
   class Theme
     class Kumiko
-      # A class's members at a glance, as the first screen of its page lists
-      # them: its constants, its attributes, and its methods of each type by
-      # visibility, from every section of the page.
+      # Every member of a class by kind, whatever section of its page it is in.
+      # Each list is in the page's order.
       class Overview < Data
-        # The sections of the class's page.
+        # The chapters of the class page.
         attr_reader chapters: Array[ClassPage::Chapter]
 
-        # The members of the class whose page's sections are +chapters+.
+        # The members in +chapters+, those of one class page.
         def self.new: (Array[ClassPage::Chapter] chapters) -> instance
                     | (chapters: Array[ClassPage::Chapter]) -> instance
 
-        # The members of the class whose page's sections are +chapters+.
         def initialize: (chapters: Array[ClassPage::Chapter]) -> void
 
-        # Its constants, in the page's order.
+        # The constants.
         def constants: () -> Array[ClassPage::Constant]
 
-        # Its attributes, in the page's order.
+        # The attributes.
         def attributes: () -> Array[ClassPage::Attribute]
 
-        # Its methods of +type+, class or instance, on a shelf for each
-        # visibility that has any, public first; none when it has no methods
-        # of +type+.
+        # A shelf of methods of +type+, class or instance, for each visibility
+        # that has any, public first.
         def shelves: (String type) -> Array[Shelf]
 
         private
 
-        # The groups of methods of +type+ from every section.
         def typed: (String type) -> Array[ClassPage::MethodGroup]
 
-        # The groups of methods of every section.
         def method_groups: () -> Array[ClassPage::MethodGroup]
       end
     end

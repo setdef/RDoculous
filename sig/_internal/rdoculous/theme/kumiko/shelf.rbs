@@ -1,33 +1,32 @@
 module RDoculous
   class Theme
     class Kumiko
-      # A class's methods of one type and one visibility, from every section
-      # of its page, as the first screen lists them under one heading.
+      # The methods of a class with one type and visibility, from every section
+      # of its page.
       class Shelf < Data
-        # The visibility: public, protected, or private.
+        # The visibility, such as :public.
         attr_reader visibility: Symbol
 
-        # The groups of the methods, one for each section that has any.
+        # The groups that hold the methods.
         attr_reader groups: Array[ClassPage::MethodGroup]
 
-        # A shelf for each visibility of +groups+, in the order RDoc lists
-        # them, public first (RDoc 8.1.0's RDoc::Context#methods_by_type).
+        # A shelf for each visibility among +groups+, in the order they come,
+        # even without methods. The groups must be of one type.
         def self.all: (Array[ClassPage::MethodGroup] groups) -> Array[Shelf]
 
-        # The shelf of the methods of +visibility+ in +groups+.
+        # The shelf of +groups+, all of +visibility+.
         def self.new: (Symbol visibility, Array[ClassPage::MethodGroup] groups) -> instance
                     | (visibility: Symbol, groups: Array[ClassPage::MethodGroup]) -> instance
 
-        # The shelf of the methods of +visibility+ in +groups+.
         def initialize: (visibility: Symbol, groups: Array[ClassPage::MethodGroup]) -> void
 
-        # Its heading: Public, Protected, or Private.
+        # The shelf's title: Public, Protected, or Private.
         def title: () -> String
 
-        # What the page shows of each of its methods, in the page's order.
+        # Each method, in the page's order.
         def routines: () -> Array[ClassPage::Routine]
 
-        # Whether it has no methods, so the page leaves it out.
+        # Whether the shelf has no methods.
         def empty?: () -> bool
       end
     end
