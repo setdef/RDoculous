@@ -3,12 +3,13 @@
 module RDoculous
   module MarkdownFiles
     class VisibleHtml
-      # Text that shows unless an element is open that hides what it holds. The
-      # sanitizer knows which elements do, so no list here can differ from its.
+      # Only the sanitizer knows which elements hide what they hold. When it
+      # drops this text from the end of some HTML, such an element is open
+      # there.
       TEXT = "x"
 
-      # The end tags that show unless the sanitizer took out their elements'
-      # start tags, each in a piece before.
+      # The sanitizer drops this end tag only after it dropped the start tag,
+      # which can be in an earlier piece.
       ENDS = %w[</video>].freeze
 
       def initialize(sanitizer, **context)

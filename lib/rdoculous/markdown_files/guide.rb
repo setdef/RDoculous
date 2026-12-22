@@ -3,8 +3,8 @@
 module RDoculous
   module MarkdownFiles
     class Guide < Data.define(:document, :rendering, :counterpart)
-      # A page's sanitizer without the prefix of its ids, which keeps them from
-      # being the theme's, since a Markdown file has no theme.
+      # As for a page, but without Clobbering, which keeps ids from being the
+      # theme's: a Markdown file has no theme.
       SANITIZER = GitHubMarkdown::Sanitizer.new(filters: [*GitHubMarkdown::RootedUrls.all(GitHubMarkdown::Allowlist::CONFIG), GitHubMarkdown::Classes.new, *GitHubMarkdown::Screen.all, PageUrls.new])
 
       def blocks = document.origin.reading { Sight.new(html:).of(led.root) }

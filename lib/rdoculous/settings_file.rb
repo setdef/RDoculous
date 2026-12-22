@@ -24,10 +24,12 @@ module RDoculous
       Settings.of(document)
     end
 
-    private def faults(document) = @schema.faults(document).then { it.empty? ? beyond_schema(document) : it }
+    private def faults(document)
+      # The checks beyond the schema read values that a file of the wrong shape
+      # can lack.
+      @schema.faults(document).then { it.empty? ? beyond_schema(document) : it }
+    end
 
-    # KDL Schema describes a file's shape, so these faults of a file of the
-    # right shape are found apart from it.
     private def beyond_schema(document) = [*CommittedFile.faults(document, @head), *Call.faults(document), *OldestVersion.faults(document), *CanonicalRoot.faults(document), *RootClash.faults(document)]
 
     private def parse(text)

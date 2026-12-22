@@ -4,11 +4,6 @@ require "commonmarker"
 
 module RDoculous
   class GitHubMarkdown < Data.define(:sanitizer)
-    # The features GitHub documents for a repository's Markdown files
-    # (github/docs, content/get-started/writing-on-github/). Raw HTML passes
-    # through unsafe, so that <details> and <picture> render, and the
-    # sanitizer cleans the whole page afterward. Each heading's id and its
-    # anchor's link carry ID_PREFIX.
     ID_PREFIX = "user-content-"
 
     OPTIONS = {
@@ -27,6 +22,7 @@ module RDoculous
         header_ids: ID_PREFIX,
         header_id_prefix_in_href: true,
       },
+      # The sanitizer cleans the raw HTML that unsafe lets through.
       render: { github_pre_lang: true, gfm_quirks: true, unsafe: true },
     }.freeze
 

@@ -4,8 +4,8 @@ require "cgi/escape"
 
 module RDoculous
   module FileLinks
-    # The source of an image in RDoc's markup, which RDoc ends at the first
-    # colon that no slash follows (RDoc::Markup::ToHtml#handle_RDOCLINK).
+    # RDoc::Markup::ToHtml#handle_RDOCLINK ends an image's source at the first
+    # colon that no slash follows.
     IMAGE = %r{\Ardoc-image:((?:[^:]|:/)*)}
 
     def gen_url(url, text) = super.tap { note(CGI.unescapeHTML(url)) }

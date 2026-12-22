@@ -3,10 +3,8 @@
 module RDoculous
   class GitHubMarkdown
     class RelativeUrls < HTMLPipeline::NodeFilter
-      # A URL with neither a scheme, a slash, nor a fragment, which selma
-      # 0.5.4 takes for one with a scheme it doesn't know, and removes, as
-      # it would chart.png, though it leads from the page. A query alone
-      # leads to the page itself, and ./ would lead it to the folder.
+      # selma 0.5.4 removes a relative URL without a slash. One that is only a
+      # query leads to its page, and ./ would lead it to the folder.
       BARE = %r{\A[^:/#?][^:/#]*\z}
 
       def initialize(allowlist = Allowlist::CONFIG)

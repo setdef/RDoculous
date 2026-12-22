@@ -2,12 +2,11 @@
 
 module RDoculous
   module UnparseableFiles
-    # Wraps the scan of one file's parser, so a file that RDoc can't parse
-    # leaves the file out and never stops the version.
     module Scanning
       def scan
         super
       rescue Error
+        # Such as an include from outside the version, which stops the build.
         raise
       rescue => error
         @store.leave_out(@top_level.relative_name, error)

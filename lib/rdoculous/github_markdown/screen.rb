@@ -3,8 +3,6 @@
 module RDoculous
   class GitHubMarkdown
     class Screen < HTMLPipeline::NodeFilter
-      # The elements a page may hold only some of, each with the kind of
-      # object that screens one of them.
       KINDS = { "input" => Field, "video" => Video }.freeze
 
       def self.all = KINDS.map { |element, kind| new(element, kind) }

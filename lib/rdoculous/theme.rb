@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
-# RDoc's generators load through RDoc::RDoc, whose file requires each of them,
-# and naming RDoc::Generator::Aliki before that file has loaded makes Ruby warn
-# of a circular require.
+# Ruby warns of a circular require when RDoc::Generator::Aliki is named before
+# this file has loaded.
 require "rdoc/rdoc"
 
 module RDoculous

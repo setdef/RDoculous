@@ -7,11 +7,7 @@ module RDoculous
         def initialize(switcher) = @links = switcher.links
 
         def shown
-          # The running head shows the version listed first, usually trunk,
-          # the latest release, and the version being read, beside one
-          # another, and lists every version under "All versions" when there
-          # are more. Twenty versions show as three links and a list, so the
-          # head keeps its size.
+          # The running head keeps its size, however many versions there are.
           @links & [@links.first, *@links.select(&:latest), *@links.select(&:current)]
         end
 

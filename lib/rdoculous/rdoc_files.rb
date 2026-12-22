@@ -9,11 +9,12 @@ module RDoculous
       @options = options
     end
 
-    # Given no files, RDoc gathers those under the root of its options, the
-    # folder it read them in.
-    def to_a = RDoc::RDoc.new.tap { it.options = @options }.gather_files([])
+    def to_a
+      # Given no files, RDoc gathers those under the folder it read its options
+      # in.
+      RDoc::RDoc.new.tap { it.options = @options }.gather_files([])
+    end
 
-    # RDoc reads its options from the folder it runs in.
     private def options
       Dir.chdir(@folder) { RDoc::Options.load_options }
     rescue RDoc::Error, Psych::Exception => error

@@ -12,6 +12,8 @@ module RDoculous
     def folder = @look.folder
 
     def write(site)
+      # Returns the notes alone, since the run's store holds every page parsed,
+      # and a build has many versions.
       into = folder.in(site)
       @publication.publish(@run.render(docs, into), into)
     end

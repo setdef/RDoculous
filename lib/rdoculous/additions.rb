@@ -2,10 +2,10 @@
 
 module RDoculous
   class Additions < Data.define(:run, :version)
-    # The project's files come first, since Copy never replaces a file, and
-    # each keeps its path from a page's Markdown file, so that a link to it
-    # leads to it.
-    def files = linked.merge(markdown.files) { |_path, project, _page| project }
+    def files
+      # A link to the path leads to the project's file, so that file keeps it.
+      linked.merge(markdown.files) { |_path, project, _page| project }
+    end
 
     def left_out = [*unparsed, *markdown.left_out]
 

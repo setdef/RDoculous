@@ -19,10 +19,11 @@ module RDoculous
 
       private def link = node.first_child
 
-      # GitHub links a video whose paragraph has no <p> of its own, in a tight
-      # list, or whose <p> holds more than the link: a task's checkbox, or a
-      # footnote's way back.
-      private def joined? = tight_item? || checkbox? || backref?
+      private def joined?
+        # GitHub keeps the link when its paragraph has no <p>, as in a tight
+        # list, or when the <p> also holds a checkbox or a footnote's way back.
+        tight_item? || checkbox? || backref?
+      end
 
       private def tight_item? = ITEMS.include?(parent.type) && parent.parent.list_tight
 
@@ -34,8 +35,10 @@ module RDoculous
 
       private def player = Commonmarker::Node.new(:html_block).tap { it.literal = html }
 
-      # An attachment's URL holds no character that HTML would escape.
-      private def html = %(<video src="#{link.url}" controls muted>#{CONVERTER.to_html(link)}</video>\n)
+      private def html
+        # HTML doesn't escape any character that Attachment::URL matches.
+        %(<video src="#{link.url}" controls muted>#{CONVERTER.to_html(link)}</video>\n)
+      end
     end
   end
 end

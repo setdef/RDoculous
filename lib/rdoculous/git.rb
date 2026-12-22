@@ -6,8 +6,8 @@ module RDoculous
   class Git
     class Unavailable < Error; end
 
-    # git translates its messages for the user's locale, and a folder outside
-    # every repository is told apart by what git says (Failure).
+    # Failure matches git's messages, which git translates for the user's
+    # locale.
     ENVIRONMENT = { "LC_ALL" => "C" }.freeze
 
     def initialize(folder, program: "git")

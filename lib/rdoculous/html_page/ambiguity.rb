@@ -3,8 +3,8 @@
 module RDoculous
   module HtmlPage
     class Ambiguity < Error
-      # selma gives lol-html's ParsingAmbiguity as a RuntimeError whose message
-      # is the error's Debug text. It has no error class to match.
+      # selma has no error class for lol-html's ParsingAmbiguity, and raises a
+      # RuntimeError.
       SIGNAL = /\AParsingAmbiguity\(/
 
       def self.guard(origin)

@@ -21,18 +21,17 @@ module RDoculous
 
       def self.scripts = [THEME_SCRIPT]
 
-      # The style sheets sit with the fonts because a browser reads a font's
-      # URL in a style sheet from the style sheet's URL, so a style sheet in
-      # each version's folder would need one path to the fonts at the site's
-      # root and another in a version's folder.
-      def self.beside_versions = [Shared.new([*shared_style_sheets, CodeColors::NOTICE, *scripts, "#{folder}/fonts"])]
+      def self.beside_versions
+        # A browser reads a font's URL from its style sheet's, so together they
+        # need one path, whatever folder a version is in.
+        [Shared.new([*shared_style_sheets, CodeColors::NOTICE, *scripts, "#{folder}/fonts"])]
+      end
 
       def self.partials(_store) = Partials.new(changed: Hash.new)
 
       def initialize(store, options, look, part)
         super
-        # Aliki's scripts come from Aliki's folder, so they're found before the
-        # theme's folder takes its place.
+        # Until the next line, @template_dir is Aliki's folder.
         @aliki_scripts = ALIKI_SCRIPTS.map { "#{@template_dir}/js/#{it}" }
         @template_dir = Pathname(self.class.folder)
       end

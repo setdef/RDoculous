@@ -10,10 +10,8 @@ module RDoculous
 
         def initialize = @tags = []
 
-        # lol-html reads what a noscript holds as text, as a browser with
-        # scripting on does, so the tags in it come from reading that text
-        # as HTML, as a browser with scripting off does.
         def read(html)
+          # selma reads what a <noscript> holds as text.
           noscripts = Noscripts.new
           rewrite(html, noscripts)
           @tags + noscripts.tags

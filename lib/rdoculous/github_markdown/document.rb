@@ -5,12 +5,12 @@ module RDoculous
     class Document < RDoc::Markup::Document
       attr_reader :origin
 
-      # commonmarker refuses a file whose parts nest too deep, so the text is
-      # parsed as RDoc reads the file, which leaves such a file out.
       def initialize(text, origin)
         super()
         @text = text
         @origin = origin
+        # commonmarker raises when a file's parts nest too deep, and RDoculous
+        # leaves out only a file that raises while RDoc reads it.
         @shown = Tree.new(Rewrites.rewrite(CONVERTER.parse(text)))
       end
 

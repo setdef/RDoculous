@@ -3,7 +3,6 @@
 module RDoculous
   module HtmlPage
     class Srcset < Data.define(:text)
-      # A width or density descriptor, which no URL has the form of.
       DESCRIPTOR = /\A\d+(?:\.\d+)?[wx],?\z/
 
       def urls = words.select(&:url?).map(&:url)

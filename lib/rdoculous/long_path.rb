@@ -6,9 +6,8 @@ module RDoculous
       parent = File.dirname(path)
       return path if parent == path
 
-      # Ruby has no call for Windows' GetLongPathNameW, and File.absolute_path
-      # names only a path's last part by its long name, so the path is rebuilt
-      # one folder at a time.
+      # On Windows, File.absolute_path gives the long name of a path's last part
+      # only.
       absolute.call(File.basename(path), of(parent, absolute:))
     end
   end

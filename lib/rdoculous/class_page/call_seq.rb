@@ -5,9 +5,11 @@ module RDoculous
     class CallSeq < Data.define(:code_object)
       def lines = (code_object.call_seq || plain).lines
 
-      # RDoc can say that a method has a call-seq and give none, as for an
-      # alias of a method documented in C, whose parameters it doesn't know.
-      private def plain = "#{code_object.name}#{code_object.param_seq unless code_object.has_call_seq?}"
+      private def plain
+        # RDoc can say that an alias of a method documented in C has a call-seq,
+        # and then give none. It doesn't know that method's parameters.
+        "#{code_object.name}#{code_object.param_seq unless code_object.has_call_seq?}"
+      end
     end
   end
 end

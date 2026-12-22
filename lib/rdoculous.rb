@@ -10,24 +10,17 @@ loader.setup
 module RDoculous
 end
 
-# Zeitwerk loads every file now, as requires would, so a file whose constant
-# doesn't match its path stops RDoculous before a build starts.
+# A file whose constant doesn't match its path fails here, not partway through a
+# build.
 loader.eager_load
 
-# Each change to an RDoc class is a module prepended to it. Of the modules
-# prepended to one class, the method of the last one runs first.
-# FileLinks, prepended after PageLinks, reads each URL before PageLinks sends
-# it to a page, which is no file of the version.
+# The order matters, and the last module prepended runs first: RootLinks leads a
+# URL from the page, FileLinks notes the file it leads to, and only then does
+# PageLinks send it to that file's page.
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::PageLinks)
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::FileLinks)
-# RawLinks notes each URL through FileLinks' note.
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RawLinks)
-# LinkNotes notes, in the store, the links and anchors of each page RDoc
-# writes, for the link check. Where it stands in the order of the prepends
-# doesn't matter: it reads only what the others return.
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::LinkNotes)
-# RootLinks, prepended last, runs first: every other module reads a URL that
-# leads from the page, as a browser reads it.
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RootLinks)
 RDoc::Markup::PreProcess.prepend(RDoculous::IncludedFiles)
 RDoc::Markup::Heading.singleton_class.prepend(RDoculous::LinklessHtml::Heading)

@@ -5,9 +5,9 @@ require "selma"
 module RDoculous
   module MarkdownFiles
     class InlineHtml
-      # The elements without an end tag have a reader of their own, since
-      # selma 0.5.4 raises an error at one when its reader handles end tags.
       class Voids < Data.define(:open)
+        # InlineHtml can't select these: selma 0.5.4 raises an error at an
+        # element without an end tag when the handler has on_end_tag.
         SELECTOR = Selma::Selector.new(match_element: "br, img")
 
         def selector = SELECTOR

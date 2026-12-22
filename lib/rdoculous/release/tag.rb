@@ -10,9 +10,11 @@ module RDoculous
 
       def self.all(git) = names(git).map { new(it) }
 
-      # RubyGems reads an empty string as the version 0, so git lists only
-      # the tags of v and at least one more character.
-      def self.names(git) = git.run("tag", "--list", "v?*").split("\n").select { Gem::Version.correct?(it.delete_prefix("v")) }
+      def self.names(git)
+        # The ? keeps out a tag named v, since RubyGems reads an empty string as
+        # the version 0.
+        git.run("tag", "--list", "v?*").split("\n").select { Gem::Version.correct?(it.delete_prefix("v")) }
+      end
 
       def version = Gem::Version.new(number)
 

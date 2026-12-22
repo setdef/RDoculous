@@ -8,8 +8,9 @@ module RDoculous
 
     def folder = SiteFolder.new(["v#{numbers.join('.')}"])
 
-    # RubyGems drops a version's trailing zeros from its canonical segments,
-    # so 1.0.0 has one segment, which the folder writes as three.
-    private def numbers = Array.new([segments.size, SEGMENTS].max) { segments.fetch(it, 0) }
+    private def numbers
+      # RubyGems drops trailing zeros, so 1.0.0 has one segment.
+      Array.new([segments.size, SEGMENTS].max) { segments.fetch(it, 0) }
+    end
   end
 end

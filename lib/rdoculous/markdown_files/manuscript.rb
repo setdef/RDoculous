@@ -3,8 +3,7 @@
 module RDoculous
   module MarkdownFiles
     class Manuscript < Data.define(:blocks)
-      # Code is always between fences, as code in a list or without a language
-      # would otherwise be marked by its indentation alone.
+      # Without prefer_fenced, only its indentation can mark code in a list.
       OPTIONS = GitHubMarkdown::OPTIONS.merge(render: GitHubMarkdown::OPTIONS.fetch(:render).merge(prefer_fenced: true)).freeze
 
       def text = Nodes.holding(:document, blocks).to_commonmark(options: OPTIONS)

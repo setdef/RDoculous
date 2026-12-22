@@ -5,8 +5,6 @@ module RDoculous
     class Edition < Data.define(:run, :paths)
       def self.of(run, clashes) = new(run:, paths: written(run) - clashes)
 
-      # A class's page has no Markdown file, so a link to one leads to the
-      # page.
       def self.written(run) = run.paths - run.classes.map(&:path)
 
       def sheets = pages.map { Sheet.new(title:, subject: it) }

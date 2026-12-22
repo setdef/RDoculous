@@ -13,7 +13,10 @@ module RDoculous
 
     def text = chosen.text
 
-    def markup = chosen.markup || opening.markup || RDOC
+    def markup
+      # RDoc reads a Ruby file's comments in the markup its first one gives.
+      chosen.markup || opening.markup || RDOC
+    end
 
     private def chosen = @chosen ||= leading.find(&:text?) || ReadComment::NONE
 

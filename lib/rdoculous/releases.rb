@@ -15,10 +15,10 @@ module RDoculous
 
     private def placed = @tags.to_h { [it, folder(it)] }.compact
 
-    # A prerelease above the latest release in the same series has that
-    # series' folder, so the latest release's docs have no place but the
-    # latest folder.
-    private def folder(tag) = series_folders.fetch(tag) { @latest_folder if tag == latest_of(@tags) }
+    private def folder(tag)
+      # A higher prerelease can have the folder of the latest release's series.
+      series_folders.fetch(tag) { @latest_folder if tag == latest_of(@tags) }
+    end
 
     private def series_folders = @selection.folders(@tags)
 

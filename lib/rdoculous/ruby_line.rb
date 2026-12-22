@@ -2,8 +2,7 @@
 
 module RDoculous
   module RubyLine
-    # What may come before the code: comments and blank lines, since no line
-    # before the code can be inside a string.
+    # A pattern can read these, because no line before the code is in a string.
     BEFORE_CODE = /\A(?:[ \t]*(?:#.*)?\n)*\z/
 
     UNINDENTED = /\A(?:#.*\n?)+\z/

@@ -9,8 +9,10 @@ module RDoculous
 
       def id = code_object.name
 
-      # RDoc reads no types of a constant.
-      def types = []
+      def types
+        # RDoc has signatures of attributes and methods only.
+        []
+      end
 
       private def sigil = "::"
     end

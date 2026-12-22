@@ -16,7 +16,9 @@ module RDoculous
 
     def linked_files = store.linked_files.to_a
 
-    # RDoc writes index.html even for a run without a main page.
-    def paths = Set[Page::MAIN, *[*classes, *files, *added].map(&:path)]
+    def paths
+      # RDoc writes index.html even without a main page.
+      Set[Page::MAIN, *[*classes, *files, *added].map(&:path)]
+    end
   end
 end

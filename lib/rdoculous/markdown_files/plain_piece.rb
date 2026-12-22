@@ -5,8 +5,10 @@ module RDoculous
     class PlainPiece < Data.define(:node)
       def show(html) = (node.delete if html.hides? && whole?)
 
-      # A piece that holds raw HTML may hold the end of what hides it.
-      private def whole? = node.walk.none? { Piece.kind(it) == RawPiece }
+      private def whole?
+        # Raw HTML in a piece can end the element that hides it.
+        node.walk.none? { Piece.kind(it) == RawPiece }
+      end
     end
   end
 end

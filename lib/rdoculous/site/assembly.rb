@@ -7,17 +7,17 @@ module RDoculous
 
       def write = ordered.to_h { [it, place(it)] }.values_at(*versions)
 
-      # The parts at the root come first, so that the root holds only their
-      # files when the build looks there for the folder of another part.
-      private def ordered = [*versions, *others].partition { it.folder.root? }.flatten
+      private def ordered
+        # A part at the root can have a folder where another part goes, so it
+        # has to be written before the build looks there.
+        [*versions, *others].partition { it.folder.root? }.flatten
+      end
 
       private def place(part)
         refuse_taken(part.folder)
         part.write(folder)
       end
 
-      # Writing into a folder that exists would mix the two, and a copy into
-      # one would nest the copy inside it.
       private def refuse_taken(place) = (raise Error, format(TAKEN, path: place.path) if place.occupied?(folder))
     end
   end

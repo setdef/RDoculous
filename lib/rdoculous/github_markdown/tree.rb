@@ -3,7 +3,6 @@
 module RDoculous
   class GitHubMarkdown
     class Tree
-      # What each type of node that holds a URL is to a rendering.
       TARGETS = { link: Link, image: Image, html_block: RawHtml, html_inline: RawHtml }.freeze
 
       attr_reader :root, :targets

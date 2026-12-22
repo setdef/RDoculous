@@ -14,9 +14,10 @@ module RDoculous
 
         def to_s = (mapping ? emitted : text).rstrip
 
-        # Psych leaves out the comments, which the page doesn't show either. It
-        # folds a long value unless its lines may have any width.
-        private def emitted = Psych.parse_stream(text).yaml(nil, { line_width: -1 })
+        private def emitted
+          # Psych folds a long value unless line_width is -1.
+          Psych.parse_stream(text).yaml(nil, { line_width: -1 })
+        end
 
         private def root
           document, another = Psych.parse_stream(text).children

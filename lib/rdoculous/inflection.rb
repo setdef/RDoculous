@@ -4,8 +4,7 @@ require "dry/inflector"
 
 module RDoculous
   module Inflection
-    # Dry::Inflector humanizes "widgets/_" as "Widgets/ ", so the separators at
-    # a name's end are dropped first.
+    # Dry::Inflector humanizes "widgets/_" as "Widgets/ ".
     SEPARATORS = %w[_ - / .].freeze
 
     INFLECTOR = Dry::Inflector.new
@@ -14,9 +13,11 @@ module RDoculous
 
     def self.anchor_text(name) = humanized(name).gsub(WORD_START, &:upcase)
 
-    # Dry::Inflector drops a trailing "_id" as a foreign key's, which would
-    # show order_id as Order, so no underscore reaches it.
-    def self.humanized(name) = INFLECTOR.humanize(trimmed(name).tr("_-", " "))
+    def self.humanized(name)
+      # Dry::Inflector drops a trailing "_id", so that order_id would show as
+      # Order.
+      INFLECTOR.humanize(trimmed(name).tr("_-", " "))
+    end
 
     def self.trimmed(name) = name.end_with?(*SEPARATORS) ? trimmed(name.chop) : name
   end

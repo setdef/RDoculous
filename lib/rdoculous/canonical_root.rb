@@ -20,9 +20,11 @@ module RDoculous
       false
     end
 
-    # A page's path goes after the root, so it would become part of a query or
-    # a fragment.
-    def self.folder?(uri) = web?(uri) && !uri.query && !uri.fragment
+    def self.folder?(uri)
+      # A page's path goes after the root, so it would become part of a query or
+      # a fragment.
+      web?(uri) && !uri.query && !uri.fragment
+    end
 
     def self.web?(uri) = uri.is_a?(URI::HTTP) && !uri.host.to_s.empty?
 

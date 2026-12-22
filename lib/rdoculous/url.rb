@@ -2,8 +2,8 @@
 
 module RDoculous
   class Url < Data.define(:text, :page)
-    # A URL with a scheme, such as https: or mailto:, or one that starts
-    # with /, leads off the folder of the pages, to wherever they're served.
+    # A URL that starts with / leads to the root of the server, wherever the
+    # docs are.
     ELSEWHERE = %r{\A(?:[a-z][a-z\d+.-]*:|/)}i
 
     OUTSIDE = %r{\A\.\.(?:/|\z)}

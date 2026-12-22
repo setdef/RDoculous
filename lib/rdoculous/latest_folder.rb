@@ -9,10 +9,11 @@ module RDoculous
 
     FOLDER = SiteFolder.new([NAME])
 
-    # The latest version's docs are in this folder already when it is the
-    # version's own folder, as when a prerelease has the folder of the latest
-    # release's minor version.
-    def self.parts(version, look:, folder: FOLDER) = (version.folder == folder) ? [] : [new(version, look:, folder:)]
+    def self.parts(version, look:, folder: FOLDER)
+      # The latest folder is a release's own when a prerelease has the folder of
+      # its series.
+      (version.folder == folder) ? [] : [new(version, look:, folder:)]
+    end
 
     attr_reader :folder
 
@@ -24,18 +25,20 @@ module RDoculous
 
     def write(site) = copyable? ? copy(site) : rewrite(site)
 
-    # The root holds every other folder, and a page leads its links to the
-    # site's root by the depth of the folder it was written for, so a copy
-    # stands in for the version's folder only when neither is the root, and
-    # only when its pages give no address of their own folder.
-    private def copyable? = !(@look.addressed? || at_root?)
+    private def copyable?
+      # A page leads to the site's other folders by its own folder's depth, and
+      # gives that folder's address.
+      !(@look.addressed? || at_root?)
+    end
 
     private def at_root? = [folder, @version.folder].any?(&:root?)
 
     private def copy(site) = FileUtils.cp_r(@version.folder.in(site), folder.in(site))
 
-    # The run that wrote the version's own folder has said which files it
-    # left out, so this one says it to nobody.
-    private def rewrite(site) = Reference.new(look: @look, version: @version, err: StringIO.new, folder:).write(site)
+    private def rewrite(site)
+      # The run that wrote the version's own folder has reported what it left
+      # out.
+      Reference.new(look: @look, version: @version, err: StringIO.new, folder:).write(site)
+    end
   end
 end

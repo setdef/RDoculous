@@ -4,8 +4,7 @@ module RDoculous
   module MarkdownFiles
     module Block
       class Item < Data.define(:element, :place, :kind)
-        # Markdown has numbered lists, and neither letters nor terms, so an
-        # item of a list with either starts with its own.
+        # Markdown's lists have only numbers and bullets.
         TERMS = { LALPHA: :small_letter, UALPHA: :capital, LABEL: :labels, NOTE: :labels }.freeze
 
         def blocks(prose) = term(prose).before(prose.blocks(element.parts))

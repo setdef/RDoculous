@@ -3,11 +3,11 @@
 module RDoculous
   module ClassPage
     class Untitled < Data.define(:document, :titles)
-      # RDoc keeps each comment's parsed document for later reads (RDoc
-      # 8.1.0's RDoc::Comment#parse), so this makes another without the
-      # heading and leaves RDoc's as it was. The heading goes before RDoc's
-      # formatter renders it, so no HTML that RDoc wrote is edited.
-      def to_document = RDoc::Markup::Document.new(*untitled(document.parts))
+      def to_document
+        # RDoc keeps the parsed document for later reads, so it has to stay
+        # whole.
+        RDoc::Markup::Document.new(*untitled(document.parts))
+      end
 
       private def untitled(parts)
         first, *rest = parts

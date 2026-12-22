@@ -13,16 +13,16 @@ module RDoculous
 
       private def written(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }.store
 
-      # RDoc wraps every fault in a page in an RDoc::Error, with the fault as
-      # its cause, so only the code that runs RDoc's generation sees that an
-      # RDoculous Error was raised there.
-      private def stopped_by(error) = (cause = error.cause).is_a?(Error) ? Error.new("#{part.label}: #{cause.message}") : error
+      private def stopped_by(error)
+        # RDoc wraps every error raised in a page in an RDoc::Error.
+        (cause = error.cause).is_a?(Error) ? Error.new("#{part.label}: #{cause.message}") : error
+      end
 
       private def options(arguments) = part.place(parsed(arguments)).tap { render_with_look(it) }
 
-      # RDoc has no command-line option for canonical_root.
       private def render_with_look(options)
         options.generator = self
+        # RDoc has no command-line option for this one.
         options.canonical_root = look.address
       end
 

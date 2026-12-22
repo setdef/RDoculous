@@ -5,9 +5,11 @@ module RDoculous
     class Prose < Data.define(:formatter, :counterpart, :depth)
       DEEPEST = 6
 
-      # RDoc warned of each reference that leads nowhere when it wrote the
-      # page, so the formatter of the Markdown file doesn't.
-      def self.of(path, context, pages) = new(formatter: RDoc::Markup::ToHtmlCrossref.new(path, context, warn_missing_rdoc_ref: false), counterpart: Counterpart.new(page: path, pages:))
+      def self.of(path, context, pages)
+        # RDoc has warned of each reference that leads nowhere, when it wrote
+        # the page.
+        new(formatter: RDoc::Markup::ToHtmlCrossref.new(path, context, warn_missing_rdoc_ref: false), counterpart: Counterpart.new(page: path, pages:))
+      end
 
       def initialize(formatter:, counterpart:, depth: 0) = super
 

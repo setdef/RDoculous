@@ -8,8 +8,8 @@ module RDoculous
     class InlineHtml
       SELECTOR = Selma::Selector.new(match_element: "a, code, del, em, strong, sup", match_text_within: "p")
 
-      # The type of the node of each element but a link's. Markdown has none
-      # for sup, which RDoc writes around a link to a footnote.
+      # RDoc writes a <sup> around a link to a footnote, and Markdown has no
+      # mark for one.
       TYPES = { "code" => :code, "del" => :strikethrough, "em" => :emph, "strong" => :strong }.freeze
 
       def self.nodes(html, counterpart) = OpenNodes.new.tap { |open| rewriter(open, counterpart).rewrite(html) }.nodes

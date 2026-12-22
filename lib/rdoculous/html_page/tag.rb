@@ -11,9 +11,10 @@ module RDoculous
 
       def self.urls(html) = all(html).flat_map(&:urls)
 
-      # lol-html gives an attribute's value as the page writes it, with its
-      # character references unread.
-      def self.of(element) = new(name: element.tag_name, attributes: element.attributes.transform_values { CGI.unescapeHTML(it) })
+      def self.of(element)
+        # selma gives an attribute's value with its character references unread.
+        new(name: element.tag_name, attributes: element.attributes.transform_values { CGI.unescapeHTML(it) })
+      end
 
       def href = (attributes["href"] if link?)
 

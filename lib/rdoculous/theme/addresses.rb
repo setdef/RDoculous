@@ -3,10 +3,8 @@
 module RDoculous
   class Theme
     class Addresses < Data.define(:options, :look)
-      # The head of the index asks a main page for its address, and without
-      # one writes canonical_root itself, which is the folder's address until
-      # then.
       def indexing(files)
+        # RDoc gives an index without a main page canonical_root as its address.
         give(Page::MAIN) unless main_page?(files)
         yield
       ensure

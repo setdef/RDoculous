@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 require "html_pipeline"
-# html-pipeline 3.2.4's NodeFilter assigns a variable it never reads, and Ruby
-# warns of that as it loads the file, which the tests fail on.
+# html-pipeline 3.2.4's NodeFilter assigns a variable it never reads, and the
+# tests fail on Ruby's warning about it.
 original, $VERBOSE = $VERBOSE, nil
 require "html_pipeline/node_filter"
 $VERBOSE = original
@@ -10,13 +10,11 @@ $VERBOSE = original
 module RDoculous
   class GitHubMarkdown
     module Allowlist
-      # html-pipeline's list is the nearest public one to GitHub's, which no
-      # public source gives. RDoculous sanitizes the whole page after
-      # commonmarker writes it, so the list also has to allow what commonmarker
-      # writes for alerts, footnotes, math, task lists, and heading anchors,
-      # and the player of a video, which Video keeps only for an attachment.
       DEFAULT = HTMLPipeline::SanitizationFilter::DEFAULT_CONFIG
 
+      # html-pipeline's list lacks what commonmarker writes for alerts,
+      # footnotes, math, task lists, and headings' anchors, and the player of a
+      # video.
       ELEMENTS = %w[input section video].freeze
 
       ATTRIBUTES = {
@@ -31,9 +29,6 @@ module RDoculous
         "video" => %w[src controls muted],
       }.freeze
 
-      # The classes commonmarker writes, and the ones that color a block of
-      # code, the only ones a page keeps: a class in a project's raw HTML
-      # would restyle the page with the theme's rules.
       CLASSES = {
         "pre" => [Colors::SCOPE],
         "a" => %w[anchor footnote-backref],
@@ -44,8 +39,7 @@ module RDoculous
         "span" => [*Colors::RUBY, Colors::SCOPE],
       }.freeze
 
-      # selma removes a URL whose attribute lists no protocol, so the list
-      # gives the one a video's source may have.
+      # selma removes a video's source unless the list has a protocol for it.
       CONFIG = Selma::Sanitizer::Config.merge(
         DEFAULT,
         elements: [*DEFAULT[:elements], *ELEMENTS],
