@@ -3,5 +3,9 @@
 # them, so a README or a doc/ page reads the same on GitHub and on the docs
 # site. Each change to RDoc prepends to one method of RDoc's, so a move of
 # RDoc that changes the method fails RDoculous' tests.
+#
+# Code outside the project can rely on RDoculous::VERSION alone. Every other
+# class, module, constant, and method is private to RDoculous, and any release
+# can change or remove it.
 module RDoculous
 end
