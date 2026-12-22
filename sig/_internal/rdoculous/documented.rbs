@@ -1,18 +1,22 @@
 module RDoculous
   # What Documented needs of a version.
-  interface _ListingFiles
-    # The path of each of the version's files, from the project's root.
-    def listed: () -> Array[String]
+  interface _Versioned
+    # The version's files.
+    def revision: () -> _Revision
 
     # Which files the version's docs are built from.
     def sources: () -> Sources
-
-    # The contents of each of +paths+ that the version has, by its path.
-    def read: (Array[String] paths) -> Hash[String, String]
   end
 
   # The files of a version, as its Sources select them.
-  module Documented : _ListingFiles
+  module Documented : _Versioned
+    # The path of each of the version's files, from the project's root.
+    def listed: () -> Array[String]
+
+    # The contents, as bytes, of each of +paths+ that the version has, by its
+    # path.
+    def read: (Array[String] paths) -> Hash[String, String]
+
     # The contents of each file the docs are built from, by its path in the
     # version.
     def files: () -> Hash[String, String]

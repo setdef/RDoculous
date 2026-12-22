@@ -8,7 +8,8 @@ module RDoculous
     # another.
     FOLDER: SiteFolder
 
-    @revision: _Revision
+    # Trunk's files.
+    attr_reader revision: _Revision
 
     # Which files the docs are built from.
     attr_reader sources: Sources
@@ -21,12 +22,6 @@ module RDoculous
 
     # The word trunk.
     def label: () -> String
-
-    # The path of each of trunk's files.
-    def listed: () -> Array[String]
-
-    # The contents, as bytes, of each of +paths+ that trunk has, by its path.
-    def read: (Array[String] paths) -> Hash[String, String]
 
     # Nil.
     def semver: () -> nil

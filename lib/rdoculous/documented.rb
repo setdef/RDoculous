@@ -2,6 +2,10 @@
 
 module RDoculous
   module Documented
+    def listed = revision.listed
+
+    def read(paths) = revision.read(paths)
+
     def files = read(listed.select { sources.include?(it) })
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })

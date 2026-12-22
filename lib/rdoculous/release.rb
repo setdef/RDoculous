@@ -4,7 +4,7 @@ module RDoculous
   class Release
     include Documented
 
-    attr_reader :sources, :folder
+    attr_reader :revision, :sources, :folder
 
     def initialize(revision:, tag:, folder:, sources: Sources::DEFAULT)
       @revision = revision
@@ -14,10 +14,6 @@ module RDoculous
     end
 
     def label = @tag.name
-
-    def listed = @revision.listed
-
-    def read(paths) = @revision.read(paths)
 
     def semver = @tag.semver
 

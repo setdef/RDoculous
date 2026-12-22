@@ -5,7 +5,9 @@ module RDoculous
     include Documented
 
     @tag: Tag
-    @revision: _Revision
+
+    # The files of the tag.
+    attr_reader revision: _Revision
 
     # Which files the docs are built from.
     attr_reader sources: Sources
@@ -19,12 +21,6 @@ module RDoculous
 
     # The tag's name.
     def label: () -> String
-
-    # The path of each plain file of the tag.
-    def listed: () -> Array[String]
-
-    # The contents, as bytes, of each of +paths+ that the tag has, by its path.
-    def read: (Array[String] paths) -> Hash[String, String]
 
     # The version in SemVer's form, or nil when the tag isn't in it.
     def semver: () -> String?

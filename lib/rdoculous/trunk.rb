@@ -6,7 +6,7 @@ module RDoculous
 
     FOLDER = SiteFolder.new(["trunk"])
 
-    attr_reader :sources, :folder
+    attr_reader :revision, :sources, :folder
 
     def initialize(revision:, sources: Sources::DEFAULT, folder: FOLDER)
       @revision = revision
@@ -15,10 +15,6 @@ module RDoculous
     end
 
     def label = "trunk"
-
-    def listed = @revision.listed
-
-    def read(paths) = @revision.read(paths)
 
     def semver = nil
 
