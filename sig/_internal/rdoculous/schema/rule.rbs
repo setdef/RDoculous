@@ -1,51 +1,45 @@
 module RDoculous
   class Schema
-    # A node of a KDL Schema document, such as a node node or a value node,
-    # read by the names of its child nodes.
+    # A node of a KDL Schema document. Its child nodes are its parts, and of
+    # those that a schema should give once, the first counts.
     class Rule
       @node: Ferro::Kdl::KdlNode
       @parts: Hash[String, Array[Ferro::Kdl::KdlNode]]
 
-      # The rule that +node+ is.
+      # The rule of +node+.
       def initialize: (Ferro::Kdl::KdlNode node) -> void
 
-      # The node's first argument, such as the check-links of
-      # node check-links. Raises IndexError when it has none.
+      # The first argument, as a string: the check-links of node check-links.
+      # Raises IndexError without one.
       def title: () -> String
 
-      # The node's arguments, each as a String, such as pages and files for
-      # enum pages files.
+      # Each argument, as a string.
       def words: () -> Array[String]
 
-      # The node's first argument, as an Integer, such as the 1 of max 1.
-      # Raises IndexError when it has none.
+      # The first argument, as a number. Raises IndexError without one.
       def integer: () -> Integer
 
-      # Each child node named +name+, in order, as a Rule.
+      # Each part +name+, in order.
       def parts: (String name) -> Array[Rule]
 
-      # The first child node named +name+, as a Rule. Raises IndexError when
-      # there is none.
+      # The part +name+. Raises IndexError without one.
       def part: (String name) -> Rule
 
-      # The first child node named +name+, as a Rule, or nil when there is
-      # none.
+      # The part +name+, or nil without one.
       def optional: (String name) -> Rule?
 
-      # The number that the first child node named +name+ gives, such as the
-      # 1 of max 1. Raises IndexError when there is no such node.
+      # The number that the part +name+ gives: 1 for max 1. Raises IndexError
+      # without the part.
       def number: (String name) -> Integer
 
-      # The string that the first child node named +name+ gives, such as the
-      # boolean of type boolean. Raises IndexError when there is no such node.
+      # The string that the part +name+ gives: boolean for type boolean. Raises
+      # IndexError without the part.
       def word: (String name) -> String
 
-      # The boolean that the first child node named +name+ gives, such as the
-      # #true of required #true, or false when there is no such node.
+      # The boolean that the part +name+ gives, or false without the part.
       def flag: (String name) -> bool
 
-      # The node's first argument, as a boolean: true only when it is #true.
-      # Raises IndexError when it has none.
+      # Whether the first argument is #true. Raises IndexError without one.
       def boolean: () -> bool
     end
   end

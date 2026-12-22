@@ -1,47 +1,35 @@
 module RDoculous
   class Schema
-    # How many arguments a Schema allows a setting: KDL Schema's min and max
-    # of a value node.
+    # How many arguments a setting takes.
     class Count < Data
-      # The count that the min and max child nodes of +rule+ give for the
-      # setting named +name+, with no most when +rule+ has no max. Raises
-      # IndexError when it lacks a min.
+      # The count in +rule+, a value rule, for the setting +name+. Without a
+      # max, there is no most. Raises IndexError without a min.
       def self.of: (Rule rule, name: String) -> Count
 
-      # The name of the setting the count is for, such as check-links.
+      # The setting's name.
       attr_reader name: String
 
-      # The fewest allowed.
+      # The fewest arguments.
       attr_reader min: Integer
 
-      # The most allowed, as a Limit.
+      # The most arguments.
       attr_reader limit: Limit
 
-      # The count from +min+ to the most +limit+ allows, for the setting
-      # named +name+.
+      # The count from +min+ to +limit+, for the setting +name+.
       def self.new: (name: String, min: Integer, limit: Limit) -> instance
 
-      # The count from +min+ to the most +limit+ allows, for the setting
-      # named +name+.
       def initialize: (name: String, min: Integer, limit: Limit) -> void
 
-      # A fault at +setting+ when it has fewer arguments than the count
-      # allows, such as "check-links takes at least 1 argument", and one at
-      # its first argument past the most, if any is, such as "name takes at
-      # most 1 argument".
+      # A fault at +setting+ when it has too few arguments, or at its first
+      # argument too many, in an array.
       def faults: (Setting setting) -> Array[Fault]
 
       private
 
-      # The fault at +setting+ when it has fewer arguments than +min+, or nil
-      # when it has enough.
       def too_few: (Setting setting) -> Fault?
 
-      # Whether +setting+ has fewer arguments than +min+.
       def short?: (Setting setting) -> bool
 
-      # What the setting takes: +bound+, such as "at least", +number+
-      # arguments.
       def takes: (String bound, Integer number) -> String
     end
   end

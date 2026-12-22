@@ -1,25 +1,20 @@
 module RDoculous
   class Schema
-    # The most of something a Schema allows, such as settings of one name in
-    # a block or a setting's arguments: KDL Schema's max of a node node or a
-    # value node.
+    # The most of something that a rule allows.
     class Limit < Data
-      # The limit that the max child node of +rule+, a node node or a value
-      # node, gives, or no limit when it has none.
+      # The limit in +rule+, by its max. Without one, any number is allowed.
       def self.of: (Rule rule) -> Limit
 
-      # The most allowed, or nil when any number is.
+      # The most allowed, or nil for any number.
       attr_reader max: Integer?
 
-      # The limit of +max+, or no limit when +max+ is nil.
+      # The limit of +max+, or nil for any number.
       def self.new: (max: Integer?) -> instance
 
-      # The limit of +max+, or no limit when +max+ is nil.
       def initialize: (max: Integer?) -> void
 
-      # A fault at the first of +items+ past the most allowed, if any is,
-      # with the message that the block gives for that most; none when no
-      # item is past it, or when any number is allowed.
+      # A fault at the first of +items+ past the limit, in an array. The block
+      # returns its message, given the most allowed.
       def faults: (Array[_Placed] items) { (Integer most) -> String } -> Array[Fault]
     end
   end

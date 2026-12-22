@@ -1,37 +1,31 @@
 module RDoculous
   class Schema
-    # What a Schema's rule for a property must have to check the property's
-    # value against the values the rule allows.
+    # The values that a rule allows.
     interface _Choices
-      # A fault at +entry+, the property with the key +key+, when the rule
-      # doesn't allow its value.
+      # A fault at +entry+, the value of +key+, when the rule doesn't allow it,
+      # in an array.
       def faults: (String key, Ferro::Kdl::KdlEntry entry) -> Array[Fault]
     end
 
-    # The values a Schema allows a property to have: KDL Schema's enum, such
-    # as enum pages files.
+    # The values that a rule's enum lists. It satisfies _Choices.
     class Choices < Data
-      # The values the rule +rule+, an enum node, lists, or AnyChoice when
-      # there is no such rule.
+      # The choices in +rule+, an enum rule, or AnyChoice when +rule+ is nil.
       def self.of: (Rule? rule) -> _Choices
 
-      # The values allowed, in the order the enum node lists them.
+      # The values, in the schema's order.
       attr_reader values: Array[String]
 
       # The choice of +values+.
       def self.new: (values: Array[String]) -> instance
 
-      # The choice of +values+.
       def initialize: (values: Array[String]) -> void
 
-      # A fault at +entry+, the property with the key +key+, when its value
-      # isn't one of the values, such as mode takes pages or files, not
-      # "page". The fault names each value, in order.
+      # A fault at +entry+, the value of +key+, when it isn't one of the
+      # values, in an array. The message lists them.
       def faults: (String key, Ferro::Kdl::KdlEntry entry) -> Array[Fault]
 
       private
 
-      # Whether the value of +entry+ is one of the values.
       def allows?: (Ferro::Kdl::KdlEntry entry) -> bool
     end
   end

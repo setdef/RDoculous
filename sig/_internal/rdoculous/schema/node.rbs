@@ -1,28 +1,27 @@
 module RDoculous
   class Schema
-    # The rule of a Schema for the settings of one name: how many of them a
-    # block may have, and what each one may hold.
+    # The rule for the settings of one name in a block.
     class Node
       @limit: Limit
       @shape: Shape
 
-      # The rule of each node node in +parent+, a document or children node.
+      # The rule of each setting in +parent+, the schema's document or a
+      # children rule. Raises IndexError when a rule lacks a part that it
+      # needs.
       def self.all: (Rule parent) -> Array[Node]
 
-      # The name of the settings the rule is for, such as check-links.
+      # The settings' name.
       attr_reader name: String
 
-      # The rule that +rule+, a node node of a KDL Schema, gives. Without a
-      # +max+, it allows any number of the settings.
+      # The rule in +rule+, a node rule. Raises IndexError when it lacks a part
+      # that it needs.
       def initialize: (Rule rule) -> void
 
-      # Each fault of +settings+, the settings of the rule's name.
+      # Each fault of +settings+, all those of the name in one block.
       def faults: (Array[Setting] settings) -> Array[Fault]
 
       private
 
-      # What is wrong with giving the setting +count+ times when the rule
-      # takes at most +most+.
       def too_often: (Integer count, Integer most) -> String
     end
   end

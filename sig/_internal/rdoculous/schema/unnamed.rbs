@@ -1,23 +1,22 @@
 module RDoculous
   class Schema
-    # The rule for settings whose name the schema doesn't give, each of which
-    # is a fault.
+    # The rule for settings of a name that the schema doesn't give, all of
+    # which are faults.
     class Unnamed < Data
-      # The name the schema doesn't give.
+      # The settings' name.
       attr_reader name: String
 
-      # What has no setting of the name: RDoculous, at the top of the file, or
-      # the setting whose child node it is.
+      # What lacks such a setting: RDoculous at the top, or the setting around
+      # it.
       attr_reader owner: String
 
-      # The rule for the settings named +name+ in the block of +owner+.
+      # The rule for the settings +name+ in the block of +owner+.
       def self.new: (String name, String owner) -> instance
                   | (name: String, owner: String) -> instance
 
-      # The rule for the settings named +name+ in the block of +owner+.
       def initialize: (name: String, owner: String) -> void
 
-      # A fault for each of +settings+.
+      # A fault at each of +settings+.
       def faults: (Array[Setting] settings) -> Array[Fault]
     end
   end

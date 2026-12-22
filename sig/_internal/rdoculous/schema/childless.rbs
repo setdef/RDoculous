@@ -1,19 +1,17 @@
 module RDoculous
   class Schema
-    # The rule for the child nodes of a setting whose node node has no
-    # children node, which allows none.
+    # The rule for a setting that can't have child nodes.
     class Childless < Data
-      # The name of the setting.
+      # The setting's name.
       attr_reader name: String
 
-      # The rule for the child nodes of the setting named +name+.
+      # The rule for the setting +name+.
       def self.new: (String name) -> instance
                   | (name: String) -> instance
 
-      # The rule for the child nodes of the setting named +name+.
       def initialize: (name: String) -> void
 
-      # A fault at +setting+ when it has child nodes.
+      # A fault at +setting+ when it has child nodes, in an array.
       def faults_in: (Setting setting) -> Array[Fault]
     end
   end

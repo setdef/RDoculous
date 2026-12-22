@@ -1,16 +1,14 @@
 module RDoculous
   class Schema
-    # The rule for the arguments of a setting whose node node has no value
-    # node, which allows none.
+    # The rule for a setting that can't have arguments.
     class Valueless < Data
-      # The name of the setting.
+      # The setting's name.
       attr_reader name: String
 
-      # The rule for the arguments of the setting named +name+.
+      # The rule for the setting +name+.
       def self.new: (String name) -> instance
                   | (name: String) -> instance
 
-      # The rule for the arguments of the setting named +name+.
       def initialize: (name: String) -> void
 
       # A fault at each argument of +setting+.

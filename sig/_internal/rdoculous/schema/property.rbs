@@ -1,30 +1,25 @@
 module RDoculous
   class Schema
-    # The rule of a Schema for one property of a setting: KDL Schema's prop
-    # node, with its key, its value's type, and the values it allows. A
-    # setting may leave the property out, unless the rule is a
-    # RequiredProperty.
+    # The rule for a property that a setting may leave out.
     class Property
       @validation: Validation
 
-      # The rule that +rule+, a prop node with a key, gives: a
-      # RequiredProperty when its +required+ is #true. Raises IndexError when
-      # it lacks a key or a +type+.
+      # The rule in +rule+, a prop rule: a RequiredProperty when the schema
+      # requires it. Raises IndexError when it lacks a key or a type.
       def self.of: (Rule rule) -> Property
 
-      # The property's key, such as with-files.
+      # The property's key.
       attr_reader key: String
 
-      # The rule that +rule+, a prop node with a key, gives, whatever its
-      # +required+. Raises IndexError when it lacks a key or a +type+.
+      # The rule in +rule+, a prop rule. Raises IndexError when it lacks a key
+      # or a type.
       def initialize: (Rule rule) -> void
 
-      # An empty array, since a setting may leave the property out.
+      # The fault of a setting that lacks the property, in an array: none.
       def missing: (Setting _setting) -> Array[Fault]
 
-      # A fault at +entry+, a property with the rule's key, when its value
-      # isn't of the rule's type, or else when the rule's enum doesn't list
-      # it.
+      # A fault at +entry+, a property with the key, when the rule doesn't
+      # allow its value, in an array.
       def faults: (Ferro::Kdl::KdlEntry entry) -> Array[Fault]
     end
   end

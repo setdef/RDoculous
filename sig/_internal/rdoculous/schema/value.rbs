@@ -1,20 +1,17 @@
 module RDoculous
   class Schema
-    # The rule of a Schema for the arguments of a setting: how many it takes,
-    # of which type, and which values, when its enum lists them.
+    # The rule for the arguments of a setting: how many, and which values.
     class Value
       @count: Count
       @validation: Validation
 
-      # The rule that +rule+, the value node of the node node of the setting
-      # named +name+, gives, or the rule that allows no argument when +rule+
-      # is nil.
+      # The rule for the arguments of the setting +name+, from +rule+, its
+      # value rule, or Valueless when +rule+ is nil. Raises IndexError when
+      # +rule+ lacks a min or a type.
       def self.of: (Rule? rule, name: String) -> (Value | Valueless)
 
-      # The rule that +rule+, a value node of a KDL Schema, gives for the
-      # setting named +name+. Raises IndexError when it lacks a +min+ or a
-      # +type+. Without a +max+, it allows any number of arguments past the
-      # +min+.
+      # The rule in +rule+, a value rule, for the setting +name+. Raises
+      # IndexError when it lacks a min or a type.
       def initialize: (Rule rule, name: String) -> void
 
       # Each fault of the arguments of +setting+.

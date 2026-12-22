@@ -1,9 +1,8 @@
 module RDoculous
   class Schema
-    # The values a Schema allows a property to have when its rule has no
-    # enum node: any value of the property's type.
+    # The _Choices of a rule without an enum, which allow any value.
     module AnyChoice
-      # An empty array, since any value of the property's type is allowed.
+      # An empty array.
       def self.faults: (String _key, Ferro::Kdl::KdlEntry _entry) -> Array[Fault]
     end
   end
