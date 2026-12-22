@@ -5,9 +5,7 @@ require "erb"
 module RDoculous
   module MarkdownFiles
     class Counterpart < Data.define(:page, :pages)
-      EXTENSION = /\A[^?#]*\K\.html(?=\z|[?#])/
-
-      def self.path(page) = page.sub(EXTENSION, ".md")
+      def self.path(page) = page.sub(".html", ".md")
 
       def self.beside(page) = ERB::Util.url_encode(File.basename(path(page)))
 

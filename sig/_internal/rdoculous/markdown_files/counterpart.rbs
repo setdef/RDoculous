@@ -3,9 +3,6 @@ module RDoculous
     # Where the links of a page lead from its Markdown file. Paths are in the
     # version's docs.
     class Counterpart < Data
-      # Matches the extension of a page in a URL.
-      EXTENSION: Regexp
-
       # The path of the page that holds the links.
       attr_reader page: String
 

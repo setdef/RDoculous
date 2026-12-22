@@ -30,7 +30,8 @@ module RDoculous
     # true.
     def target: () -> String
 
-    # Whether the URL leads to one of +paths+.
+    # Whether the URL leads to one of +paths+ by its path, which a URL that is
+    # only a query or a fragment lacks.
     def leads_to?: (Set[String] paths) -> bool
 
     # The URL as led from the root of the folder, with its query, fragment, and
