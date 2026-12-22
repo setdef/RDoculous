@@ -11,13 +11,15 @@ module RDoculous
 
         private def blank? = body.strip.empty?
 
-        private def mapped = root.then { Mapped.new(node: it) if it.is_a?(Psych::Nodes::Mapping) }
+        private def mapped
+          root.then { Mapped.new(node: it) if it.is_a?(Psych::Nodes::Mapping) }
+        rescue Psych::SyntaxError
+          nil
+        end
 
         private def root
           document, another = Psych.parse_stream(body).children
           document&.root unless another
-        rescue Psych::SyntaxError
-          nil
         end
 
         private def code = "<pre><code>#{CGI.escapeHTML(body)}</code></pre>"

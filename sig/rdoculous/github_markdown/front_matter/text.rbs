@@ -28,7 +28,8 @@ module RDoculous
         # The node at the root of the text's one YAML document, read as a
         # syntax tree and never built into objects, so a tag loads no class and
         # an alias expands nothing. Nil when the text holds more than one
-        # document or only comments, or isn't YAML.
+        # document or only comments. Raises Psych::SyntaxError when the text
+        # isn't YAML.
         def root: () -> Psych::Nodes::Node?
 
         # The text in a block of code.
