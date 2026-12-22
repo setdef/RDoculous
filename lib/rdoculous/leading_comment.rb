@@ -25,6 +25,6 @@ module RDoculous
 
     private def blocks = @blocks ||= @comments.blocks(@path)
 
-    NONE = new("", "", -> (_file, _indent) { "" })
+    NONE = ReadComment.new(text: "", markup: RDOC)
   end
 end

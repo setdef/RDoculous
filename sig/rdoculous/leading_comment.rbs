@@ -9,8 +9,9 @@ module RDoculous
     # :markup: directive says otherwise.
     RDOC: String
 
-    # The leading comment of a source that has none.
-    NONE: LeadingComment
+    # What a source with no leading comment has in its place: empty text, in
+    # RDoc's markup.
+    NONE: ReadComment[String]
 
     @comments: RubyComments
     @path: String

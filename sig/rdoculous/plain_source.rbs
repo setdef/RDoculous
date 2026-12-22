@@ -16,7 +16,7 @@ module RDoculous
     def initialize: (text: String, path: String) -> void
 
     # An empty comment: the page shows no comment before the source.
-    def leading_comment: () -> LeadingComment
+    def leading_comment: () -> ReadComment[String]
 
     # The file's type, by its extension without the dot, such as :js, which
     # RDoc writes as the class of the source's block and doesn't color.
