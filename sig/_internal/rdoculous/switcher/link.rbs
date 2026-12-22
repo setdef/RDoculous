@@ -2,50 +2,41 @@ module RDoculous
   class Switcher
     # One version in the switcher.
     class Link < Data
-      # What follows a label to mark the latest version.
+      # What follows the label of the latest version.
       LATEST: String
 
-      # The version's label, such as v1.2.3.
+      # The version's label.
       attr_reader label: String
 
-      # The version's folder in the site, such as v1.2.
+      # The site's folder for the version's docs.
       attr_reader folder: SiteFolder
 
-      # Whether the version is the latest one.
+      # Whether the version is the latest.
       attr_reader latest: bool
 
-      # Whether the page is part of this version's docs.
+      # Whether the page is in this version's docs.
       attr_reader current: bool
 
-      # The link to +version+, which is the latest version when it has the
-      # folder of +latest+, and the page's own version when it has the folder
-      # of +current+, which is nil on the site's index page.
+      # The link to +version+, where +latest+ is the latest version, and
+      # +current+ the one being read, or nil on the front page. Versions with
+      # the same folder count as the same.
       def self.to: (_Version version, latest: _Version, current: _Version?) -> Link
 
-      # The link to the version labeled +label+ in +folder+, which is the
-      # latest version when +latest+, and the page's own version when
-      # +current+.
+      # The link to the docs in +folder+ of the version +label+.
       def self.new: (String label, SiteFolder folder, bool latest, bool current) -> instance
                   | (label: String, folder: SiteFolder, latest: bool, current: bool) -> instance
 
-      # The link to the version labeled +label+ in +folder+, which is the
-      # latest version when +latest+, and the page's own version when
-      # +current+.
       def initialize: (String label, SiteFolder folder, bool latest, bool current) -> void
                     | (label: String, folder: SiteFolder, latest: bool, current: bool) -> void
 
-      # The name a reader sees: the version's label, such as v1.2.3, with
-      # (latest) after the latest version's.
+      # The label, with LATEST after that of the latest version.
       def name: () -> String
 
-      # The path to the main page of the version's docs, from a page whose
-      # path to the site's root is +root+: v1.2/index.html from the root
-      # itself, and ../../v1.2/index.html from a page one folder deep in a
-      # version's docs.
+      # The URL of the version's main page, from a page whose path to the
+      # site's root is +root+.
       def href: (Pathname root) -> String
 
-      # The path to the main page of the version's docs from the site's root,
-      # such as v1.2/index.html.
+      # The path in the site of the version's main page.
       def path: () -> String
     end
   end
