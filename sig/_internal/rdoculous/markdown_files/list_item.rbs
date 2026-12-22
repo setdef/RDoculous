@@ -1,0 +1,23 @@
+module RDoculous
+  module MarkdownFiles
+    # An item of a list of a Markdown file.
+    class ListItem < Data
+      # The item's blocks.
+      attr_reader blocks: Array[Commonmarker::Node]
+
+      # The item around +blocks+.
+      def self.new: (blocks: Array[Commonmarker::Node]) -> instance
+
+      def initialize: (blocks: Array[Commonmarker::Node]) -> void
+
+      # The item.
+      def node: () -> Commonmarker::Node
+
+      # Whether the item has at most one block that isn't a list.
+      def tight?: () -> bool
+
+      # An item without blocks.
+      def self.empty: () -> Commonmarker::Node
+    end
+  end
+end

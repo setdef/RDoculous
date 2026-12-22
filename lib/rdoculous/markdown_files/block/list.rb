@@ -4,7 +4,7 @@ module RDoculous
   module MarkdownFiles
     module Block
       class List < Data.define(:element)
-        def nodes(prose) = [ItemList.new(type:, items: items.map { it.blocks(prose) }).node]
+        def nodes(prose) = ItemList.new(type:, items: items.map { it.blocks(prose) }).blocks
 
         private def items = element.items.each_with_index.map { |item, place| Item.new(element: item, place:, kind:) }
 

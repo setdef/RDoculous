@@ -3,7 +3,7 @@
 module RDoculous
   module MarkdownFiles
     class LinkList < Data.define(:title, :links)
-      def blocks = Outline.titled(title, [ItemList.new(type: :bullet, items:).node])
+      def blocks = Outline.sections({ title => ItemList.new(type: :bullet, items:).blocks })
 
       private def items = links.map { |url, name| [Nodes.reference(url, name)] }
     end

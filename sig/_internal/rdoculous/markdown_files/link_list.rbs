@@ -13,7 +13,8 @@ module RDoculous
 
       def initialize: (title: String, links: Hash[String, String]) -> void
 
-      # The title as a heading, then a list of the links.
+      # The title as a heading, then a list of the links, or an empty array
+      # without links.
       def blocks: () -> Array[Commonmarker::Node]
 
       private
