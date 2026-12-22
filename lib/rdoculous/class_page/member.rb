@@ -15,6 +15,18 @@ module RDoculous
 
       def remark = nil
 
+      def signatures = []
+
+      def signed? = true
+
+      def described? = true
+
+      def relations = [origin]
+
+      private def origin = Relation.full(origin_label, code_object.mixin_from)
+
+      private def origin_label = code_object.singleton ? "Extended from" : "Included from"
+
       private def sigil = code_object.singleton ? "::" : "#"
     end
   end

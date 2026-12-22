@@ -32,7 +32,27 @@ module RDoculous
       # attr_reader or protected, or nil.
       def remark: () -> String?
 
+      # The signatures of a method, or an empty array for any other member.
+      def signatures: () -> Array[Signature]
+
+      # Whether the member belongs in a list of its class's signatures, as a
+      # method or an attribute does.
+      def signed?: () -> bool
+
+      # Whether the page shows the member's text.
+      def described?: () -> bool
+
+      # What the member is related to: the module it comes from, and for a
+      # method, the superclass's method that it calls, its other names, and the
+      # method that it is another name of. A method that isn't #described? has
+      # only the names. Any of them can be a relation to nothing.
+      def relations: () -> Array[Relation]
+
       private
+
+      def origin: () -> Relation
+
+      def origin_label: () -> String
 
       def sigil: () -> String
     end

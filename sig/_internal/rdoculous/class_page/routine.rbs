@@ -12,7 +12,16 @@ module RDoculous
       # protected or private, or nil for a public method.
       def remark: () -> String?
 
+      # Whether the page shows the method's text. It doesn't for an alias whose
+      # original has the text.
+      def described?: () -> bool
+
+      # Member#relations of the method.
+      def relations: () -> Array[Relation]
+
       private
+
+      def others: () -> RoutineRelations
 
       def visibility: () -> String
     end

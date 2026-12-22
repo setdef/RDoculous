@@ -325,6 +325,15 @@ module RDoc
     # The path of its page in the docs, such as Shop/Cart.html.
     def path: () -> String
 
+    # The URL of +path+, a path in the docs, from its page.
+    def aref_to: (String path) -> String
+
+    # The modules it extends.
+    def extends: () -> Array[Mixin]
+
+    # The files that define it.
+    def in_files: () -> Array[TopLevel]
+
     # The id of its heading on its page, such as class-shop-cart.
     def aref: () -> String
 
@@ -356,6 +365,15 @@ module RDoc
 
     # Its comment, which its heading leads into, or nil without one.
     def comment: () -> Object?
+
+    # +comment+, its comment, as RDoc's markup.
+    def parse: (Object comment) -> Markup::Document
+  end
+
+  # A module that a class or module includes or extends.
+  class Mixin
+    # The module, or its name when RDoc hasn't read it.
+    def module: () -> (ClassModule | String)
   end
 
   # A constant of a class or a module.
@@ -374,6 +392,30 @@ module RDoc
   class AnyMethod
     # The id of the method on its class's page, such as method-i-add.
     def aref: () -> String
+
+    # Its name after its class's, such as Shop::Cart#add.
+    def full_name: () -> String
+
+    # Its name alone, such as add.
+    def name: () -> String
+
+    # The class or module that it is a method of, or nil.
+    def parent: () -> ClassModule?
+
+    # Whether it calls super.
+    def calls_super: () -> bool
+
+    # The method that super calls, or nil when RDoc has no entry of it.
+    def superclass_method: () -> AnyMethod?
+
+    # Its aliases.
+    def aliases: () -> Array[AnyMethod]
+
+    # The method that it is an alias of, or nil.
+    def is_alias_for: () -> AnyMethod?
+
+    # Its path in the docs, such as Shop/Cart.html#method-i-add.
+    def path: () -> String
 
     # The method's name as an id spells it, such as add.
     def html_name: () -> String

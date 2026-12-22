@@ -14,7 +14,12 @@ module RDoculous
       # An empty array.
       def types: () -> Array[String]
 
+      # false.
+      def signed?: () -> bool
+
       private
+
+      def origin_label: () -> String
 
       def sigil: () -> String
     end

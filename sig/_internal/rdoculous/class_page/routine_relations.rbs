@@ -1,0 +1,28 @@
+module RDoculous
+  module ClassPage
+    # What a method is related to, but for the module it comes from.
+    class RoutineRelations < Data
+      # The method, as RDoc has it.
+      attr_reader method: RDoc::AnyMethod
+
+      # The relations of +method+.
+      def self.new: (method: RDoc::AnyMethod) -> instance
+
+      def initialize: (method: RDoc::AnyMethod) -> void
+
+      # The relation that a page shows with the method's text: to the
+      # superclass's method that it calls with super.
+      def of_text: () -> Relation
+
+      # The relations that a page shows with or without the text: to the
+      # method's other names, and to the method that it is another name of.
+      def of_name: () -> Array[Relation]
+
+      private
+
+      def aliases: () -> Relation
+
+      def original: () -> Relation
+    end
+  end
+end

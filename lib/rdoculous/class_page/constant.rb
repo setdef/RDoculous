@@ -14,6 +14,10 @@ module RDoculous
         []
       end
 
+      def signed? = false
+
+      private def origin_label = "Included from"
+
       private def sigil = "::"
     end
   end

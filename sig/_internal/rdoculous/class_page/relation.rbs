@@ -1,0 +1,43 @@
+module RDoculous
+  module ClassPage
+    # How a class or a member is related to others, as its page says.
+    class Relation < Data
+      # What a class or a member is related to: a class, a module, a method, or a
+      # file.
+      interface _Relative
+        # Its name.
+        def name: () -> String
+
+        # Its path in the docs, with a method's id as the fragment, or nil when
+        # the docs have no entry of it.
+        def path: () -> String?
+
+        # How it is related, where the relation has several ways, such as
+        # superclass, or nil.
+        def note: () -> String?
+      end
+
+      # What to say before the relatives, such as Also aliased as.
+      attr_reader label: String
+
+      # What the class or member is related to.
+      attr_reader relatives: Array[_Relative]
+
+      # The relation +label+ to +relatives+.
+      def self.new: (String label, Array[_Relative] relatives) -> instance
+                  | (label: String, relatives: Array[_Relative]) -> instance
+
+      def initialize: (label: String, relatives: Array[_Relative]) -> void
+
+      # The relation +label+ to +code_objects+, by their full names. Leaves out
+      # nil.
+      def self.full: (String label, *(RDoc::ClassModule | RDoc::AnyMethod)? code_objects) -> Relation
+
+      # The relation +label+ to +methods+, by their names alone. Leaves out nil.
+      def self.short: (String label, *RDoc::AnyMethod? methods) -> Relation
+
+      # Whether it is a relation to nothing.
+      def empty?: () -> bool
+    end
+  end
+end

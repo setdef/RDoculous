@@ -7,6 +7,8 @@ module RDoculous
 
       def groups = [*listings, *method_groups].reject(&:empty?)
 
+      def members = groups.flat_map(&:members)
+
       def listed? = [section.title, *groups].any?
 
       private def listings = [Group.new(aref, Constant, constants), Group.new(aref, Attribute, attributes)]

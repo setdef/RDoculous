@@ -35,6 +35,9 @@ module RDoculous
       # even without members.
       def method_groups: () -> Array[MethodGroup]
 
+      # The members in each of #groups, in the page's order.
+      def members: () -> Array[Member]
+
       private
 
       def listings: () -> Array[Group]

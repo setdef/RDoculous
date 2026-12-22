@@ -3,9 +3,11 @@
 module RDoculous
   module ClassPage
     class Ancestors < Data.define(:klass)
-      def to_a
+      def to_a = [own, *above]
+
+      def above
         # RDoc gives these in the order in which Ruby looks a method up.
-        [own, *klass.ancestors.map { Ancestor.of(it, relation(it)) }]
+        klass.ancestors.map { Ancestor.of(it, relation(it)) }
       end
 
       private def own = Ancestor.new(klass.full_name, nil, "this #{klass.type}")

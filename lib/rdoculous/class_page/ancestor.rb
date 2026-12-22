@@ -7,6 +7,10 @@ module RDoculous
         # RDoc gives a module or class that it hasn't read as its name.
         ancestor.is_a?(String) ? new(ancestor, nil, relation) : new(ancestor.full_name, (ancestor if ancestor.display?), relation)
       end
+
+      def path = page&.path
+
+      alias note relation
     end
   end
 end

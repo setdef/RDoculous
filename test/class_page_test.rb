@@ -66,6 +66,10 @@ class ClassPageMemberTest < Minitest::Test
 
   def test_has_no_types_without_a_signature = assert_equal [[], []], [member(Parsed.method("brew")), constant].map(&:types)
 
+  def test_lists_every_member_but_a_constant_among_the_signatures = assert_equal [true, true, false], [member(Parsed.method("brew")), attribute("capacity"), constant].map(&:signed?)
+
+  def test_signs_no_attribute_or_constant = assert_empty [attribute("capacity"), constant].flat_map(&:signatures)
+
   def test_names_each_attribute_s_access = assert_equal %w[attr_reader attr_writer attr_accessor], %w[capacity leaf temperature].map { attribute(it).access }
 
   private def member(code_object) = RDoculous::ClassPage::Routine.new(code_object)
@@ -75,6 +79,61 @@ class ClassPageMemberTest < Minitest::Test
   private def constant = RDoculous::ClassPage::Constant.new(Parsed.kettle.constants.first)
 
   private def attribute(name) = RDoculous::ClassPage::Attribute.new(Parsed.attribute(name))
+end
+
+class ClassPageRelationsTest < Minitest::Test
+  RUBY = <<~RUBY
+    module Sized
+      SMALL = 1
+      attr_reader :size
+      def big? = true
+      def self.sizes = []
+    end
+
+    class Vessel
+      def pour(cups) = cups
+      alias tip pour
+    end
+
+    class Kettle < Vessel
+      def pour(cups) = super
+      def boil = super
+      alias heat boil
+    end
+  RUBY
+
+  def test_says_which_module_a_member_comes_from = assert_equal(
+    ["Included from Sized Sized.html", "Included from Sized Sized.html", "Included from Sized Sized.html", "Extended from Sized Sized.html"],
+    [constant, attribute, routine("Sized", "big?"), routine("Sized", "sizes")].flat_map { embedded(it) }
+  )
+
+  def test_says_which_method_of_the_superclass_a_method_calls = assert_equal ["Calls the superclass's method Vessel#pour Vessel.html#method-i-pour"], relations(routine("Kettle", "pour"))
+
+  def test_says_nothing_of_a_superclass_s_method_that_the_docs_lack = assert_equal ["Also aliased as heat Kettle.html#method-i-heat"], relations(routine("Kettle", "boil"))
+
+  def test_says_what_a_method_is_an_alias_for = assert_equal ["Alias for pour Vessel.html#method-i-pour"], relations(routine("Vessel", "tip"))
+
+  def test_names_an_alias_without_an_entry_and_no_page = assert_equal ["Also aliased as old "], relations(routine("Vessel", "pour").tap { |member| member.code_object.define_singleton_method(:aliases) { [RDoc::AnyMethod.new("old")] } })
+
+  def test_relates_a_member_of_the_class_s_own_to_nothing = assert_empty [constant, attribute, routine("Sized", "big?")].flat_map { relations(it) }
+
+  # What RDoc's --embed-mixins gives a class of the modules it mixes in.
+  private def embedded(member) = relations(member.with(code_object: member.code_object.dup.tap { |copy| copy.define_singleton_method(:mixin_from) { copy.parent } }))
+
+  private def relations(member) = member.relations.reject(&:empty?).map { |relation| [relation.label, *relation.relatives.flat_map { [it.name, it.path.to_s] }].join(" ") }
+
+  private def constant = RDoculous::ClassPage::Constant.new(find("Sized").constants.first)
+
+  private def attribute = RDoculous::ClassPage::Attribute.new(find("Sized").attributes.first)
+
+  private def routine(klass, name) = RDoculous::ClassPage::Routine.new(find(klass).method_list.find { it.name == name })
+
+  private def find(name) = store.find_class_or_module(name)
+
+  private def store = @store ||= RDoc::Store.new(RDoc::Options.new).tap do |store|
+    RDoc::Parser::Ruby.new(store.add_file("lib/kettle.rb"), RUBY, store.options, RDoc::Stats.new(store, 0)).scan
+    store.complete(:public)
+  end
 end
 
 class ClassPageChapterTest < Minitest::Test
@@ -97,6 +156,8 @@ class ClassPageChapterTest < Minitest::Test
   def test_lists_a_section_with_members_or_a_title = assert_equal [true, true], chapters.map(&:listed?)
 
   def test_leaves_a_section_without_members_or_a_title_out_of_the_contents = refute_predicate RDoculous::ClassPage::Chapter.all(Parsed.store.find_class_named("Teapot::Cup")).first, :listed?
+
+  def test_lists_the_members_of_every_group = assert_equal ["::MAX", "#capacity", "#leaf", "#temperature", "::each", "#<=>", "#brew", "#history"], chapters.first.members.map(&:code)
 
   def test_holds_each_member_of_a_group_by_its_kind = assert_equal [RDoculous::ClassPage::Constant, RDoculous::ClassPage::Attribute, RDoculous::ClassPage::Routine], chapters.first.groups.first(3).map { it.members.first.class }
 
@@ -160,15 +221,22 @@ class ClassPageAncestorsTest < Minitest::Test
 
   def test_links_no_ancestor_the_docs_hide = assert_nil ancestors("Teapot::Kettle") { it.find_class_named("Teapot::Vessel").document_self = false }[3].page
 
+  def test_says_where_a_class_comes_from = assert_equal(
+    { "Ancestors" => ["Teapot::Strength Teapot/Strength.html included", "Comparable included", "Teapot::Vessel Teapot/Vessel.html superclass", "Object superclass"], "Extended by" => ["Enumerable"], "Defined in" => ["lib/teapot.rb"] },
+    RDoculous::ClassPage::Origins.new(klass("Teapot::Kettle")).relations.to_h { |relation| [relation.label, relation.relatives.map { [it.name, it.path, it.note].compact.join(" ") }] }
+  )
+
   def test_lists_a_module_and_nothing_above_it = assert_equal [["Teapot::Strength", "this module"]], ancestors("Teapot::Strength").map { [it.name, it.relation] }
 
-  private def ancestors(name)
+  private def ancestors(name, &) = RDoculous::ClassPage::Ancestors.new(klass(name, &)).to_a
+
+  private def klass(name)
     options = RDoc::Options.new
     store = RDoc::Store.new(options)
     RDoc::Parser::Ruby.new(store.add_file("lib/teapot.rb"), RUBY, options, RDoc::Stats.new(store, 0)).scan
     store.complete(:public)
     yield store if block_given?
-    RDoculous::ClassPage::Ancestors.new(store.find_class_or_module(name)).to_a
+    store.find_class_or_module(name)
   end
 end
 

@@ -1,0 +1,28 @@
+module RDoculous
+  module ClassPage
+    # Where a class or module comes from.
+    class Origins < Data
+      # The class or module.
+      attr_reader klass: RDoc::ClassModule
+
+      # The origins of +klass+.
+      def self.new: (RDoc::ClassModule klass) -> instance
+                  | (klass: RDoc::ClassModule) -> instance
+
+      def initialize: (klass: RDoc::ClassModule) -> void
+
+      # Its ancestors, in the order in which Ruby looks a method up, then the
+      # modules that extend it, then its files. Any of the three can be a
+      # relation to nothing.
+      def relations: () -> Array[Relation]
+
+      private
+
+      def ancestors: () -> Array[Relation::_Relative]
+
+      def extenders: () -> Array[Relation::_Relative]
+
+      def files: () -> Array[Relation::_Relative]
+    end
+  end
+end

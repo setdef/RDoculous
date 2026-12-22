@@ -1,6 +1,7 @@
 module RDoculous
   module ClassPage
-    # One ancestor of a class or module, as its page lists it.
+    # One ancestor of a class or module, as its page lists it. It satisfies
+    # Relation::_Relative.
     class Ancestor < Data
       # The ancestor's full name.
       attr_reader name: String
@@ -10,18 +11,24 @@ module RDoculous
       attr_reader page: RDoc::ClassModule?
 
       # How it is an ancestor: this class, this module, included, or
-      # superclass.
-      attr_reader relation: String
+      # superclass. It is nil for a module that extends the class.
+      attr_reader relation: String?
 
       # The row of +ancestor+, a class or module, or the name of one that RDoc
       # hasn't read, as +relation+.
-      def self.of: (RDoc::ClassModule | String ancestor, String relation) -> Ancestor
+      def self.of: (RDoc::ClassModule | String ancestor, String? relation) -> Ancestor
 
       # The row of the ancestor +name+, linked to +page+.
-      def self.new: (String name, RDoc::ClassModule? page, String relation) -> instance
-                  | (name: String, page: RDoc::ClassModule?, relation: String) -> instance
+      def self.new: (String name, RDoc::ClassModule? page, String? relation) -> instance
+                  | (name: String, page: RDoc::ClassModule?, relation: String?) -> instance
 
-      def initialize: (name: String, page: RDoc::ClassModule?, relation: String) -> void
+      def initialize: (name: String, page: RDoc::ClassModule?, relation: String?) -> void
+
+      # The path of its page, or nil without one.
+      def path: () -> String?
+
+      # Its #relation.
+      def note: () -> String?
     end
   end
 end

@@ -1,0 +1,28 @@
+module RDoculous
+  module ClassPage
+    # What a class or a member is related to. It satisfies Relation::_Relative.
+    class Relative < Data
+      # Its name.
+      attr_reader name: String
+
+      # Its path in the docs, with a method's id as the fragment, or nil when
+      # the docs have no entry of it.
+      attr_reader path: String?
+
+      # How it is related, where the relation has several ways, such as
+      # superclass, or nil.
+      attr_reader note: String?
+
+      # The relative +name+, whose entry is at +path+.
+      def self.new: (name: String, ?path: String?, ?note: String?) -> instance
+
+      def initialize: (name: String, ?path: String?, ?note: String?) -> void
+
+      # The relative +code_object+, by its full name.
+      def self.full: (RDoc::ClassModule | RDoc::AnyMethod code_object) -> Relative
+
+      # The relative +method+, by its name alone.
+      def self.short: (RDoc::AnyMethod method) -> Relative
+    end
+  end
+end

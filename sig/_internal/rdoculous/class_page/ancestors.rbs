@@ -11,10 +11,12 @@ module RDoculous
 
       def initialize: (klass: RDoc::ClassModule) -> void
 
-      # The class or module itself, then its ancestors in the order Ruby looks
-      # a method up. A module that a class and its superclass both include is
-      # listed twice.
+      # The class or module itself, then those #above it.
       def to_a: () -> Array[Ancestor]
+
+      # Its ancestors but itself, in the order Ruby looks a method up. A module
+      # that a class and its superclass both include is listed twice.
+      def above: () -> Array[Ancestor]
 
       private
 

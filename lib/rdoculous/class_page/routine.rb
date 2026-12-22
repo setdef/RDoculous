@@ -9,6 +9,12 @@ module RDoculous
 
       def remark = visibility.then { it unless it == "public" }
 
+      def described? = !code_object.skip_description?
+
+      def relations = [*(described? ? [*super, others.of_text] : []), *others.of_name]
+
+      private def others = RoutineRelations.new(method: code_object)
+
       private def visibility = code_object.visibility.to_s
     end
   end
