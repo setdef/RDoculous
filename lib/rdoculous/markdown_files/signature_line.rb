@@ -7,7 +7,7 @@ module RDoculous
 
       private def notations = Nodes.joined(member.notations.map { [Nodes.code(it)] })
 
-      private def types = overloads.empty? ? [] : [Nodes.text(": "), Nodes.code(overloads)]
+      private def types = [overloads].reject(&:empty?).flat_map { [Nodes.text(": "), Nodes.code(it)] }
 
       private def overloads
         # The bar is RBS's syntax between the overloads of a method.

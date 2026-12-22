@@ -22,6 +22,8 @@ module RDoculous
 
       private
 
+      def details: () -> Array[Commonmarker::Node]
+
       def text: () -> Array[Commonmarker::Node]
 
       def commentary: () -> Commentary

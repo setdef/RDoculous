@@ -11,7 +11,10 @@ module RDoculous
 
       def described? = !code_object.skip_description?
 
-      def relations = [*(described? ? [*super, others.of_text] : []), *others.of_name]
+      def relations
+        names = others.of_name
+        described? ? [*super, others.of_text, *names] : names
+      end
 
       private def others = RoutineRelations.new(method: code_object)
 

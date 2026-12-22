@@ -111,6 +111,8 @@ class MarkdownOutlineTest < Minitest::Test
 
   def test_moves_a_heading_inside_a_list_or_a_quotation = assert_equal "# Tea\n\n- ## A\n\n> ## B\n", titled("* = A\n\n>>>\n  = B")
 
+  def test_walks_no_block_that_can_t_have_a_heading_inside = assert_equal [%i[paragraph]], blocks("Hot tea.").map { |block| RDoculous::MarkdownFiles::Headings.opened(block).map(&:type) }
+
   def test_puts_no_heading_below_the_sixth_level = assert_equal "# Tea\n\n###### A\n\n###### B\n", titled("===== A\n====== B")
 
   private def topped(text) = Markup.written(blocks(text).tap { RDoculous::MarkdownFiles::Headings.new(blocks: it).top })

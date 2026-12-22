@@ -3,7 +3,7 @@
 module RDoculous
   module ClassPage
     class RoutineRelations < Data.define(:method)
-      def of_text = Relation.full("Calls the superclass's method", (method.superclass_method if method.calls_super))
+      def of_text = Relation.full("Calls the superclass's method", method.superclass_method)
 
       def of_name = [aliases, original]
 

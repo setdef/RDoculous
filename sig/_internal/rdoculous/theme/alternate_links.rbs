@@ -22,7 +22,7 @@ module RDoculous
       def generate_index: () -> void
 
       # Writes the page of +klass+.
-      def generate_class: (RDoc::ClassModule klass, ?Pathname? template_file) -> void
+      def generate_class: (RDoc::ClassModule klass, Pathname? template_file) -> void
 
       # Writes the page of +file+.
       def generate_page: (_PageFile file) -> void

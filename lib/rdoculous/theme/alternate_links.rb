@@ -12,7 +12,7 @@ module RDoculous
 
       def generate_index = links.write(Page::MAIN) { super }
 
-      def generate_class(klass, template_file = nil) = links.write(klass.path) { super }
+      def generate_class(klass, template_file) = links.write(klass.path) { super }
 
       def generate_page(file) = links.write(file.path) { super }
 

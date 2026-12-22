@@ -111,6 +111,8 @@ class ClassPageRelationsTest < Minitest::Test
 
   def test_says_nothing_of_a_superclass_s_method_that_the_docs_lack = assert_equal ["Also aliased as heat Kettle.html#method-i-heat"], relations(routine("Kettle", "boil"))
 
+  def test_says_nothing_but_its_names_of_a_method_whose_text_the_page_leaves_out = assert_empty relations(routine("Kettle", "pour").tap { |member| member.code_object.define_singleton_method(:skip_description?) { true } })
+
   def test_says_what_a_method_is_an_alias_for = assert_equal ["Alias for pour Vessel.html#method-i-pour"], relations(routine("Vessel", "tip"))
 
   def test_names_an_alias_without_an_entry_and_no_page = assert_equal ["Also aliased as old "], relations(routine("Vessel", "pour").tap { |member| member.code_object.define_singleton_method(:aliases) { [RDoc::AnyMethod.new("old")] } })

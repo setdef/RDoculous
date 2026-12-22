@@ -212,6 +212,8 @@ class MarkdownClassTest < Minitest::Test
 
   def test_says_when_a_member_has_no_comment = assert_includes entry(RDoculous::ClassPage::Routine.new(store.find_class_named("Teapot::Vessel").method_list.first.tap { |method| method.define_singleton_method(:comment) { nil } })), "Not documented.\n"
 
+  def test_leaves_out_the_text_that_the_page_leaves_out = refute_includes entry(RDoculous::ClassPage::Routine.new(store.find_class_named("Teapot::Vessel").method_list.first.tap { |method| method.define_singleton_method(:skip_description?) { true } })), "Makes a vessel."
+
   def test_names_an_alias_that_has_no_entry = assert_includes entry(RDoculous::ClassPage::Routine.new(store.find_class_named("Teapot::Vessel").method_list.first.tap { |method| method.define_singleton_method(:aliases) { [RDoc::AnyMethod.new("old")] } })), "Also aliased as: `old`\n"
 
   private def markdown(name, without: nil) = RDoculous::MarkdownFiles::Manuscript.new(blocks: page(name, without:).blocks).text
