@@ -1,28 +1,21 @@
 module RDoculous
   class GitHubMarkdown
-    # The sanitizer of a page in GitHub's Markdown: html-pipeline's, on
-    # selma, with Allowlist, which removes what GitHub removes, such as a
-    # script with its text, a frame, a style, a handler, a class of the
-    # project's own, and a video that isn't a GitHub attachment.
+    # Cleans a rendered page's HTML of what GitHub would remove. It satisfies
+    # GitHubMarkdown::_Sanitizer.
     class Sanitizer
       @relative: HTMLPipeline
       @pipeline: HTMLPipeline
 
-      # What a page's HTML goes through once +allowlist+ has cleaned it: each
-      # URL that starts with one slash leads from the root of the version's
-      # docs, only the classes and inputs that commonmarker writes stay, and
-      # only the videos that are attachments', and each id has GitHub's prefix.
+      # The filters of a page that +allowlist+ has cleaned, in order.
       def self.filters: (Hash[Symbol, untyped] allowlist) -> Array[HTMLPipeline::NodeFilter]
 
-      # The sanitizer of +allowlist+, selma's configuration of the HTML a page
-      # may hold, which then runs +filters+, those of a page unless others are
-      # given.
+      # The sanitizer that keeps what +allowlist+ has, and then runs +filters+,
+      # by default those of a page.
       def initialize: (?Hash[Symbol, untyped] allowlist, ?filters: Array[HTMLPipeline::NodeFilter]) -> void
 
-      # +html+ without the elements, attributes, and classes that Allowlist
-      # doesn't allow, once the filters have run. They read what they need
-      # from +context+, such as :page, the path in the version's docs of the
-      # page that holds the HTML.
+      # +html+ without what the allowlist and the filters remove. The filters
+      # take +context+, where those of a page need :page, the page's path in
+      # the version's docs.
       def clean: (String html, **untyped context) -> String
     end
   end

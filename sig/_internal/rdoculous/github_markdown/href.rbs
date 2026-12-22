@@ -1,47 +1,34 @@
 module RDoculous
   class GitHubMarkdown
-    # Where a link on a Markdown page leads on the site, by the rules RDoc's
-    # pages follow too, as PlacedStore#linked_page gives them: a link to a
-    # Ruby file in lib/ or an RBS file in sig/ leads to the page of the class
-    # it defines, a link to the main page to index.html, a link to a file
-    # that has a listing to the listing, and a link to a Ruby, RDoc, or
-    # Markdown file to the page RDoc makes of it.
+    # A link on a Markdown page, and the URL that it has on the site.
     class Href < Data
-      # The URL, led from the page, such as ../README.md#install.
+      # The URL, from the page.
       attr_reader url: String
 
-      # The path of the page in the version, such as doc/guide_md.html.
+      # The page's path in the version's docs.
       attr_reader page: String
 
-      # What RDoc knows of the run that renders the page.
+      # The run's store.
       attr_reader store: RDoc::Store
 
-      # The page that holds the link, for a link to one of its places.
+      # The anchors of the page.
       attr_reader own: PageText::_Anchors
 
-      # The link to +url+ from +page+, in the run that +store+ holds, on the
-      # page that +own+ is.
+      # The link to +url+ from +page+. +own+ is the anchors of +page+.
       def self.new: (url: String, page: String, store: RDoc::Store, own: PageText::_Anchors) -> instance
 
-      # The link to +url+ from +page+, in the run that +store+ holds, on the
-      # page that +own+ is.
       def initialize: (url: String, page: String, store: RDoc::Store, own: PageText::_Anchors) -> void
 
-      # The URL that the page's HTML gives the link, such as
-      # ../index.html#install, ../Shop/Cart.html for ../lib/shop/cart.rb#L3,
-      # or tour_md.html#start for tour.md#start; the URL as it is when it
-      # leads off the version, out of its root, or to any other file. A
-      # fragment that names a heading of the page it leads to is the
-      # heading's id.
+      # The URL for the page's HTML, not escaped: that of the page that the run
+      # writes of the file (PlacedStore#linked_page), or else +url+, with the
+      # fragment led to an id that the page has.
       def to_s: () -> String
 
-      # The URL before the fragment is led to the heading's id: the URL of
-      # the page the link leads to in place of its file, or the URL as it is.
+      # The same URL, with the fragment as written.
       def link: () -> String
 
       private
 
-      # The link to +url+ from +page+, as FileLink reads it.
       def file_link: () -> FileLink
     end
   end

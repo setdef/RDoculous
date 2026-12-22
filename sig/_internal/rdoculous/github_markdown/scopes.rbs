@@ -1,35 +1,28 @@
 module RDoculous
   class GitHubMarkdown
-    # A fenced block as commonmarker's syntax highlighter writes it, a span
-    # for each scope of its language's grammar, with the prefix hl- on every
-    # class, since a scope's name, such as meta or class, is an ordinary word.
+    # A code block in the colors of its language's grammar.
     class Scopes < Data
-      # A class attribute of the HTML that commonmarker writes, whose words
-      # are the scopes of a span.
+      # Captures the words of a class attribute.
       CLASS: Regexp
 
-      # commonmarker's plugin that colors a block by its language, with a
-      # class for each scope in place of a style.
+      # commonmarker's options for classes, not styles, on a block's scopes.
       PLUGINS: Hash[Symbol, Hash[Symbol, String]]
 
-      # The block's node in its document.
+      # The block's node.
       attr_reader node: Commonmarker::Node
 
-      # The scopes of the block of +node+, a :code_block node.
+      # The colored block of +node+.
       def self.new: (node: Commonmarker::Node) -> instance
 
-      # The scopes of the block of +node+, a :code_block node.
       def initialize: (node: Commonmarker::Node) -> void
 
-      # The block as HTML, with the prefix on each class.
+      # The block as HTML, with classes that Colors::SCOPE matches.
       def to_s: () -> String
 
       private
 
-      # The block as HTML that commonmarker's syntax highlighter writes.
       def grammar_html: () -> String
 
-      # The class attribute for +words+, the scopes of a span.
       def prefixed: (String words) -> String
     end
   end

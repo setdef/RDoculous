@@ -1,57 +1,53 @@
 module RDoculous
   class GitHubMarkdown
-    # A Markdown page, parsed once, as RDoc holds a page's document. What the
-    # site needs of the page (its headings, its title, and the URLs it
-    # holds) comes from one walk of the parsed document.
+    # The parsed document of a Markdown page, as RDoc keeps one. It satisfies
+    # PageText::_Text, and renders at more than one path.
     class Document < RDoc::Markup::Document
       @text: String
       @shown: Tree
       @page_ids: PageIds?
 
-      # The file that it was parsed from, and the converter that renders it.
+      # The file that it was parsed from.
       attr_reader origin: Origin
 
-      # The page that +text+, the UTF-8 text of the file that +origin+ gives,
-      # parses to, with its nodes rewritten as Rewrites rewrites them.
+      # The document of +text+, the UTF-8 text of the file of +origin+.
       def initialize: (String text, Origin origin) -> void
 
-      # The file as its author wrote it, parsed anew: its code as code, and its
-      # front matter as a block of YAML.
+      # The file as its author wrote it, parsed again: code stays code, and
+      # front matter is a block of YAML. Changes to the tree don't change the
+      # document.
       def written: () -> Tree
 
-      # Leads the URLs of each of the page's targets from the page that
-      # +rendering+ renders. Stops the build with a message that gives the
-      # file's path when a browser could read the HTML of a target in more
-      # than one way.
+      # Changes the URLs of the page's links and images to those that
+      # +rendering+ gives, and notes the files they lead to. Raises
+      # HtmlPage::Ambiguity, with the file's path, for HTML that a browser
+      # could read in more than one way.
       def lead_from: (_Leading rendering) -> Array[_Target]
 
-      # The page as +visitor+ renders it: the page's HTML for RDoc's
-      # formatter of a page, which leads each link from where the page
-      # renders; what the visitor makes of an empty document for any other
-      # visitor, such as the formatter of RDoc's search snippet.
+      # The page's HTML, led from the page that +visitor+ writes, when it is
+      # RDoc's formatter of a page. Notes the links, anchors, and files of the
+      # page in the run's store. Any other visitor gets an empty document.
       def accept: (untyped visitor) -> untyped
 
-      # The page's headings, in document order.
+      # The headings, in order.
       def headings: () -> Array[Heading]
 
-      # The text of the page's first heading, of any level, as HTML; nil when
-      # it has none.
+      # The text of the first heading, of any level, as HTML, or nil when there
+      # is none.
       def title: () -> String?
 
-      # The page's cleaned HTML, with each link and image as it stands, and
-      # each URL in raw HTML that starts with one slash led from the root of
-      # the version's docs, as a browser reads it from +page+.
+      # The page's cleaned HTML, for the page at +page+, a path in the
+      # version's docs. Links and images lead from where #lead_from last led
+      # them. Raises as that does.
       def html: (page: String) -> String
 
-      # The id that a link's +fragment+, the text after its #, leads to: the
-      # heading's, with GitHub's prefix, when the fragment names a heading of
-      # the page, and +fragment+ as it is otherwise, for a place that a tag
-      # of the file names.
+      # The id that +fragment+, the text after a link's #, leads to: a
+      # heading's, or that of an element in raw HTML, or +fragment+ itself when
+      # it names neither.
       def anchor: (String fragment) -> String
 
       private
 
-      # The places of the page that a fragment may name.
       def page_ids: () -> PageIds
     end
   end

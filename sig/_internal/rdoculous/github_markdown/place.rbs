@@ -1,32 +1,29 @@
 module RDoculous
   class GitHubMarkdown
-    # The id or the name of an element, which GitHub's prefix goes before.
+    # An id or a name of an element.
     class Place < Data
-      # A value that takes the prefix.
+      # Matches a value that takes GitHub's prefix.
       TAKES_PREFIX: Regexp
 
       # The element.
       attr_reader element: Selma::HTML::Element
 
-      # The attribute, id or name.
+      # The attribute: id or name.
       attr_reader attribute: String
 
-      # The place that +element+'s +attribute+ is.
+      # The +attribute+ of +element+.
       def self.new: (element: Selma::HTML::Element, attribute: String) -> instance
 
-      # The place that +element+'s +attribute+ is.
       def initialize: (element: Selma::HTML::Element, attribute: String) -> void
 
-      # Gives the attribute the prefix, if the element has it and the value
-      # isn't one that stays as it is.
+      # Puts GitHub's prefix before the value. A value that has it, a
+      # footnote's id, and a missing attribute don't change.
       def prefix: () -> String?
 
       private
 
-      # Whether the attribute's value takes the prefix.
       def prefixable?: () -> bool
 
-      # The attribute's value, or nil when the element hasn't the attribute.
       def name: () -> String?
     end
   end

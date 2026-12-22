@@ -1,29 +1,20 @@
 module RDoculous
   class GitHubMarkdown
-    # The attributes that an allowlist keeps a URL in, which the filters that
-    # lead a URL read, so that no filter keeps a list of them.
+    # The attributes that an allowlist keeps a URL in.
     class UrlAttributes
       @allowlist: Hash[Symbol, untyped]
 
-      # The attributes of +allowlist+, selma's configuration of the HTML a
-      # page may hold.
+      # The attributes of +allowlist+, selma's configuration.
       def initialize: (?Hash[Symbol, untyped] allowlist) -> void
 
-      # The attributes whose URL the sanitizer checks the scheme of, by
-      # element: those that the allowlist's protocols list. Selma checks
-      # each element's attributes alone, so a filter that answers the check
-      # needs the element.
+      # The attributes whose URLs the allowlist limits by scheme, by element.
       def by_element: () -> Hash[String, Array[String]]
 
-      # The names of the attributes that hold a URL on any element: those
-      # that the allowlist's protocols list, and srcset, a list of URLs that
-      # the sanitizer doesn't check, when an element may have one.
+      # The names of all that hold a URL on some element, srcset included.
       def names: () -> Array[String]
 
       private
 
-      # The srcset attributes that the allowlist allows, one for each element
-      # that may have one.
       def srcsets: () -> Array[String]
     end
   end

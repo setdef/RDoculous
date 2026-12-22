@@ -1,67 +1,62 @@
 module RDoculous
   class GitHubMarkdown
-    # What leads the URLs of a page's links, images, and raw HTML from where the
-    # page is written: a rendering of it as HTML, or as a Markdown file.
+    # What gives the URLs of a page in one form of it, HTML or a Markdown file.
     interface _Leading
-      # The URL that a link to +url+ has.
+      # The URL for a link to +url+. Notes the file it leads to.
       def href: (String url) -> String
 
-      # The URL that an image at +url+ has.
+      # The URL for an image at +url+. Notes the file it leads to.
       def lead: (String url) -> String
 
-      # +url+, in raw HTML, led from the root of the version when it starts
-      # with one slash.
+      # The URL for +url+ in raw HTML.
       def root: (String url) -> String
 
-      # Notes the file of the version that +url+ leads to, if any.
+      # Notes the file that +url+ leads to.
       def note: (String url) -> Set[String]?
     end
 
-    # What a rendering needs of each link, image, and piece of raw HTML of a
-    # page.
+    # Part of a page that holds URLs.
     interface _Target
-      # Leads the target's URLs from the page that +rendering+ renders.
+      # Changes the URLs to those that +rendering+ gives, and notes the files
+      # they lead to.
       def lead_from: (_Leading rendering) -> untyped
     end
 
-    # What makes a target of a node.
+    # Makes a _Target of a node.
     interface _TargetKind
-      # The target that +node+ is.
+      # The target of +node+.
       def of: (Commonmarker::Node node) -> _Target
     end
 
-    # A Markdown page's parsed text, whose links and images each rendering
-    # leads from where it renders the page. What a rendering needs of it (its
-    # headings and the URLs it holds) comes from one walk.
+    # The nodes of a parsed document that a page's renderings use. It finds
+    # them once, so rewrite the document before.
     class Tree
       @nodes: Hash[Symbol, Array[Commonmarker::Node]]
 
-      # What each type of node that holds a URL is to a rendering.
+      # What makes a target of each type of node that holds a URL.
       TARGETS: Hash[Symbol, _TargetKind]
 
-      # The tree's root, a document.
+      # The document's root.
       attr_reader root: Commonmarker::Node
 
-      # The links, images, and pieces of raw HTML, each with the URLs the file
-      # gives it.
+      # The links, images, and pieces of raw HTML, with the URLs that the file
+      # gives them.
       attr_reader targets: Array[_Target]
 
-      # The tree whose root is +root+, a parsed document.
+      # The tree of +root+, a parsed document.
       def initialize: (Commonmarker::Node root) -> void
 
-      # The headings, in document order.
+      # The headings, in order.
       def headings: () -> Array[Heading]
 
-      # Leads the URLs of each of the targets from the page that +rendering+
-      # renders.
+      # Changes the URLs of each target to those that +rendering+ gives. Raises
+      # as RawHtml#lead_from does.
       def lead_from: (_Leading rendering) -> Array[_Target]
 
       private
 
-      # The targets that +kind+ makes of the nodes of +type+.
       def of: (Symbol type, _TargetKind kind) -> Array[_Target]
 
-      # The nodes of +type+, in document order.
       def nodes: (Symbol type) -> Array[Commonmarker::Node]
     end
   end

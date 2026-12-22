@@ -1,31 +1,26 @@
 module RDoculous
   class GitHubMarkdown
-    # A <video> of a page, which stays only when its source is one of
-    # GitHub's attachments, and then plays as GitHub plays it.
+    # A video element of a page. It satisfies Screen::_Screened.
     class Video < Data
-      # The attributes that each video of an attachment has.
+      # The attributes that every video has.
       PLAYER: Array[String]
 
-      # The video's element in the page's HTML.
+      # The element.
       attr_reader element: Selma::HTML::Element
 
-      # The video of +element+, a <video>.
+      # The video +element+.
       def self.new: (element: Selma::HTML::Element) -> instance
 
-      # The video of +element+, a <video>.
       def initialize: (element: Selma::HTML::Element) -> void
 
-      # Gives the video its controls and mutes it when its source is an
-      # attachment's URL. Otherwise removes it, and leaves what it holds in
-      # its place.
+      # Gives a video of a GitHub attachment the attributes in PLAYER. Replaces
+      # any other video with what it holds.
       def screen: () -> void
 
       private
 
-      # Whether the video's source is an attachment's URL.
       def attachment?: () -> bool
 
-      # Gives the video each attribute of +names+ that it lacks.
       def give: (Array[String] names) -> void
     end
   end

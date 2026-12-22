@@ -1,31 +1,25 @@
 module RDoculous
   class GitHubMarkdown
-    # The filter that leads the URL in one attribute of a page's tags, such as
-    # each href, from the root of the version's docs when it starts with one
-    # slash, as GitHub leads it from the root of the repository. It reads the
-    # page's path from the context's :page, runs in the sanitizer's pass, and
-    # leaves a URL with a scheme, or one that starts with two slashes, as
-    # written.
+    # A filter that leads each URL of one attribute that starts with one slash
+    # from the page. Its context needs :page, the page's path in the version's
+    # docs.
     class RootedUrls < HTMLPipeline::NodeFilter
-      # The filters of every attribute that +allowlist+ keeps a URL in: each
-      # attribute in UrlAttributes#names.
+      # A filter for each attribute that +allowlist+ keeps a URL in.
       def self.all: (Hash[Symbol, untyped] allowlist) -> Array[RootedUrls]
 
-      # The name of the attribute.
       @attribute: String
 
-      # The filter of +attribute+, such as href.
+      # The filter of +attribute+.
       def initialize: (String attribute) -> void
 
-      # Every element with the attribute.
+      # The elements to filter.
       attr_reader selector: Selma::Selector
 
-      # Leads the attribute of +element+, when the sanitizer left it there.
+      # Leads the URL in the attribute of +element+, if it has the attribute.
       def handle_element: (Selma::HTML::Element element) -> String?
 
       private
 
-      # +text+, the attribute's value, as a browser reads it from the page.
       def led: (String text) -> String
     end
   end

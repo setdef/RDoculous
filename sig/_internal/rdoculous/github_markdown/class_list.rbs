@@ -1,39 +1,32 @@
 module RDoculous
   class GitHubMarkdown
-    # The class attribute of an element of a page, which keeps only the
-    # classes its element may have.
+    # The class attribute of an element.
     class ClassList < Data
       # The element.
       attr_reader element: Selma::HTML::Element
 
-      # The classes each element may have, by element, each a word or a pattern
-      # that its words match.
+      # The classes that each element may have, by element, each a word or a
+      # pattern.
       attr_reader allowed: Hash[String, Array[String | Regexp]]
 
-      # The class attribute of +element+, which may keep the classes that
-      # +allowed+ lists for it.
+      # The class attribute of +element+, which may have the classes in
+      # +allowed+.
       def self.new: (element: Selma::HTML::Element, allowed: Hash[String, Array[String | Regexp]]) -> instance
 
-      # The class attribute of +element+, which may keep the classes that
-      # +allowed+ lists for it.
       def initialize: (element: Selma::HTML::Element, allowed: Hash[String, Array[String | Regexp]]) -> void
 
-      # Keeps the element's classes that it may have, or removes the
-      # attribute when it may keep none.
+      # Removes from the element each class that it may not have, and the
+      # attribute when none is left.
       def keep: () -> void
 
       private
 
-      # The element's classes that it may keep.
       def kept: () -> Array[String]
 
-      # Whether the element may keep +word+ as a class.
       def permits?: (String word) -> bool
 
-      # The classes the element may have.
       def permitted: () -> Array[String | Regexp]
 
-      # The element's classes.
       def words: () -> Array[String]
     end
   end

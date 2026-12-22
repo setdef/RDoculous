@@ -1,23 +1,22 @@
 module RDoculous
   class GitHubMarkdown
-    # Raw HTML in a Markdown page, a block or a tag in a paragraph, whose
-    # URLs the sanitizer leads from the root of the version when they start
-    # with one slash.
+    # A piece of raw HTML of a parsed document.
     class RawHtml < Data
       # The HTML as written.
       attr_reader html: String
 
-      # The raw HTML that +node+, an HTML block or inline HTML, holds.
+      # The raw HTML of +node+.
       def self.of: (Commonmarker::Node node) -> instance
 
       # The raw HTML +html+.
       def self.new: (html: String) -> instance
 
-      # The raw HTML +html+.
       def initialize: (html: String) -> void
 
-      # Notes, in +rendering+, each file of the version that an image's or a
-      # link's tag in the HTML leads to, and returns the URLs.
+      # Has +rendering+ note the files that the HTML's tags lead to, and
+      # returns the tags' URLs. The HTML doesn't change. Raises RuntimeError
+      # for HTML that a browser could read in more than one way, unlike
+      # Document#lead_from.
       def lead_from: (_Leading rendering) -> Array[String]
     end
   end

@@ -1,15 +1,12 @@
 module RDoculous
   class GitHubMarkdown
-    # The filter that leads each URL of a page's srcset attributes, as
-    # RootedUrls leads one.
+    # RootedUrls for srcset, which holds more than one URL.
     class RootedSrcsets < RootedUrls
       # The filter of srcset.
       def initialize: () -> void
 
       private
 
-      # +text+, a srcset's value, with each URL as a browser reads it from the
-      # page.
       def led: (String text) -> String
     end
   end

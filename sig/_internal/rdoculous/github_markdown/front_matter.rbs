@@ -1,60 +1,47 @@
 module RDoculous
   class GitHubMarkdown
-    # The YAML front matter that opens a Markdown file, between two lines of
-    # +---+. GitHub shows it as a table above the page, a row for each key,
-    # and not as a thematic break and a heading, so a page with front matter
-    # keeps its own first heading as its title. A mapping is a table with a
-    # row for each key and its value, a sequence is a table of one row with
-    # a cell for each item, and a scalar is the text as written. Front matter
-    # that isn't one YAML document with a mapping at its root, such as two
-    # documents, a list, or text that isn't YAML, shows as a block of code
-    # with its text, and empty front matter shows as nothing.
+    # The YAML front matter of a parsed document.
     class FrontMatter < Data
-      # The line that opens and closes front matter.
+      # The line before and after front matter.
       DELIMITER: String
 
-      # The front matter's node in its document.
+      # The front matter's node.
       attr_reader node: Commonmarker::Node
 
-      # Replaces each front matter node in the document of +root+ with the
-      # HTML of its table.
+      # Replaces the front matter in the document of +root+, if it has any,
+      # with the HTML that shows it.
       def self.rewrite: (Commonmarker::Node root) -> void
 
-      # Replaces the front matter in the document of +root+ with a block of its
-      # YAML.
+      # Replaces the front matter in the document of +root+, if it has any,
+      # with a block of its YAML.
       def self.quote: (Commonmarker::Node root) -> void
 
-      # The front matter in the document of +root+, which is one at most.
+      # The front matter in the document of +root+, in an array, which is empty
+      # when there is none.
       def self.all: (Commonmarker::Node root) -> Array[instance]
 
-      # The front matter of +node+, a :frontmatter node.
+      # The front matter of +node+.
       def self.new: (node: Commonmarker::Node) -> instance
 
-      # The front matter of +node+, a :frontmatter node.
       def initialize: (node: Commonmarker::Node) -> void
 
-      # Replaces the front matter's node with its HTML.
+      # Replaces the node with the HTML that shows it (Text#html).
       def show: () -> void
 
-      # Replaces the front matter's node with a block of its YAML, or takes it
-      # out when it holds nothing.
+      # Replaces the node with a block of its YAML (Text#yaml), or removes it
+      # when that is empty.
       def quote: () -> void
 
       private
 
-      # The node of the front matter's HTML.
       def shown: () -> Commonmarker::Node
 
-      # The HTML that shows the front matter.
       def html: () -> String
 
-      # The block of the front matter's YAML.
       def quotation: () -> Commonmarker::Node
 
-      # The YAML of the front matter, as Text#yaml gives it.
       def yaml: () -> String
 
-      # The front matter's text.
       def text: () -> Text
     end
   end

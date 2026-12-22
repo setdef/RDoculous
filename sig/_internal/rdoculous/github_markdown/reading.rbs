@@ -1,18 +1,15 @@
 module RDoculous
   class GitHubMarkdown
-    # What RDoc's reading of a file must have for Reading to wrap it.
+    # The method of RDoc that reads a file.
     interface _ReadingFiles
-      # The text of the file +filename+, in +encoding+, or nil when RDoc
-      # can't convert it.
+      # The text of +filename+, or nil when RDoc can't read it as text.
       def read_file: (String filename, ::Encoding encoding, ?bool force_transcode) -> String?
     end
 
-    # Gives RDoc the bytes of each Markdown file as UTF-8, with replacement
-    # characters where they aren't, so that RDoc doesn't skip a Markdown file
-    # that isn't UTF-8.
+    # Makes RDoc read a Markdown file that isn't UTF-8.
     module Reading : _ReadingFiles
-      # The text of a Markdown file as UTF-8, with replacement characters
-      # where its bytes aren't UTF-8; the text RDoc reads of any other file.
+      # The text of a Markdown file as UTF-8, with a replacement character for
+      # each byte that isn't, or else what RDoc reads.
       def read_file: (String filename, ::Encoding encoding, ?bool force_transcode) -> String?
     end
   end

@@ -1,18 +1,15 @@
 module RDoculous
   class GitHubMarkdown
-    # One rendering of a Markdown page, from where RDoc renders it: the
-    # page's own path, or index.html for the main page. Each link and image
-    # leads from there, as on RDoc's pages, each file of the version that the
-    # page links to or shows is noted for the site to hold, and the page
-    # renders.
+    # One rendering of a Markdown page as HTML, at one path. It satisfies
+    # _Leading.
     class Rendering < Data
-      # The page.
+      # The page's document.
       attr_reader document: Document
 
-      # The path that the page renders at, in the version.
+      # The path in the version's docs that the page renders at.
       attr_reader path: String
 
-      # The file of the page.
+      # What the page is rendered for.
       attr_reader file: RDoc::TopLevel | RDoc::ClassModule
 
       # The rendering of +document+ that +formatter+, RDoc's formatter of the
@@ -22,41 +19,36 @@ module RDoculous
       # The rendering of +document+ at +path+, for +file+.
       def self.new: (document: Document, path: String, file: RDoc::TopLevel | RDoc::ClassModule) -> instance
 
-      # The rendering of +document+ at +path+, for +file+.
       def initialize: (document: Document, path: String, file: RDoc::TopLevel | RDoc::ClassModule) -> void
 
-      # The page's cleaned HTML, with each link and image led from the path,
-      # and each file it links to or shows noted in RDoc's store. A URL in
-      # raw HTML that starts with one slash leads from the root of the
-      # version, as a link's does; any other stays as written.
+      # The page's cleaned HTML, with links and images led from #path. Notes
+      # each file of the version that the page links to or shows. Raises
+      # HtmlPage::Ambiguity for HTML that a browser could read in more than one
+      # way.
       def html: () -> String
 
-      # The URL a link to +url+ has on the page: led from the page, as #lead
-      # leads it, then as Href sends it.
+      # The URL that a link to +url+ has on the page. Notes the file it leads
+      # to.
       def href: (String url) -> String
 
-      # The URL a link to +url+ would have on the page if headings had the ids
-      # that the author of the file links to.
+      # The URL that #href gives, but with the fragment as written.
       def link: (String url) -> String
 
-      # +url+ led from the page, as PageUrl leads it, once its file, if any,
-      # is noted.
+      # +url+ led from the page (PageUrl#from_page). Notes the file it leads
+      # to.
       def lead: (String url) -> String
 
-      # +url+ as a browser reads it from the page when it starts with one
-      # slash, which leads from the root of the version; otherwise +url+.
+      # +url+ led from the page when it starts with one slash, or else +url+.
       def root: (String url) -> String
 
-      # Notes the file of the version that +url+, a URL from the page, leads
-      # to, if any.
+      # Notes the file that +url+, from the page, leads to, unless the run
+      # writes a page of it.
       def note: (String url) -> Set[String]?
 
       private
 
-      # The link to +url+, led from the page.
       def led: (String url) -> Href
 
-      # What RDoc knows of the run.
       def store: () -> RDoc::Store
     end
   end

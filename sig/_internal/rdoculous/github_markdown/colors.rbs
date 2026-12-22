@@ -1,14 +1,12 @@
 module RDoculous
   class GitHubMarkdown
-    # The classes that color a block of code in a page, which Allowlist keeps
-    # and the theme's style sheet colors.
+    # The classes that color code in a page, for a theme's style sheet to
+    # style.
     module Colors
-      # The classes of RDoc's colors for Ruby, which Aliki's style sheet
-      # colors.
+      # The classes in a block of Ruby, which are RDoc's.
       RUBY: Array[String]
 
-      # The class of a scope of a grammar, as CodeBlock writes it: its name
-      # with the prefix hl-.
+      # Matches a class in a block of any other language.
       SCOPE: Regexp
     end
   end

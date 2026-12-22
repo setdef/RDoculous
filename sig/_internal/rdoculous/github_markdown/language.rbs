@@ -1,49 +1,45 @@
 module RDoculous
   class GitHubMarkdown
-    # The language that a fenced code block's info string names, as GitHub
-    # reads it: by its first word, whatever its case.
+    # The language of a fenced code block.
     class Language < Data
-      # The names that Linguist, which GitHub highlights by, gives Ruby.
+      # The names of Ruby.
       RUBY: Array[String]
 
-      # The names of the languages whose blocks the reader's browser draws
-      # as pictures, which GitHub does for Mermaid.
+      # The names of the languages that the reader's browser draws as pictures.
       DRAWN: Array[String]
 
-      # The language of a block whose info string names none.
+      # The language of a block that doesn't give one.
       class Unnamed
-        # Whether RDoculous colors such a block: it doesn't.
+        # False.
         def colored?: () -> false
 
-        # Whether such a block is Ruby: it isn't.
+        # False.
         def ruby?: () -> false
       end
 
-      # The language of every block whose info string names none.
+      # The instance to use.
       UNNAMED: Unnamed
 
-      # The language's name, in lowercase.
+      # The name, in lowercase.
       attr_reader name: String
 
-      # The language named +name+, in lowercase.
+      # The language +name+, in lowercase.
       def self.new: (name: String) -> instance
                   | (String name) -> instance
 
-      # The language that the info string +info+ names by its first word, or
-      # UNNAMED when it has none.
+      # The language that the info string +info+ gives, by its first word in
+      # any case, or UNNAMED.
       def self.of: (String info) -> (instance | Unnamed)
 
-      # The language named +name+, in lowercase.
       def initialize: (name: String) -> void
 
-      # Whether RDoculous colors a block of the language, which it does for
-      # every language but those the reader's browser draws.
+      # Whether RDoculous colors the language: all but those in DRAWN.
       def colored?: () -> bool
 
-      # Whether the language is Ruby, by any name Linguist gives it.
+      # Whether the language is Ruby.
       def ruby?: () -> bool
 
-      # The language's name, in lowercase.
+      # The name, in lowercase.
       def to_s: () -> String
     end
   end

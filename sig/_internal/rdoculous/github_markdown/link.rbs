@@ -1,10 +1,9 @@
 module RDoculous
   class GitHubMarkdown
-    # A link of a Markdown page.
+    # A link of a parsed document.
     class Link < Target
-      # Gives the node the URL that +rendering+ gives a link: led from the
-      # page, and sent to the page that RDoc makes of the file it leads to,
-      # if any.
+      # Changes the node's URL to the one that +rendering+ gives a link, and
+      # returns it.
       def lead_from: (_Leading rendering) -> String
     end
   end

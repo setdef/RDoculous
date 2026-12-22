@@ -1,8 +1,9 @@
 module RDoculous
   class GitHubMarkdown
-    # An image of a Markdown page.
+    # An image of a parsed document.
     class Image < Target
-      # Gives the node its URL led from the page that +rendering+ renders.
+      # Changes the node's URL to the one that +rendering+ gives an image, and
+      # returns it.
       def lead_from: (_Leading rendering) -> String
     end
   end
