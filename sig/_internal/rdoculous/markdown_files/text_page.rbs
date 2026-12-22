@@ -1,0 +1,34 @@
+module RDoculous
+  module MarkdownFiles
+    # The page of a file: a guide, or a source file's page.
+    class TextPage < Data
+      # The path of the page, in the version, such as index.html for the main
+      # page.
+      attr_reader path: String
+
+      # The file that the page shows.
+      attr_reader file: RDoc::TopLevel
+
+      # The path of each page that has a Markdown file, in the version.
+      attr_reader pages: Set[String]
+
+      # The page of +file+ at +path+, where +pages+ have Markdown files.
+      def self.new: (path: String, file: RDoc::TopLevel, pages: Set[String]) -> instance
+
+      def initialize: (path: String, file: RDoc::TopLevel, pages: Set[String]) -> void
+
+      # What the page has for its reader.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def document: () -> untyped
+
+      def guide: () -> Guide
+
+      def rendering: () -> GitHubMarkdown::Rendering
+
+      def prose: () -> Prose
+    end
+  end
+end

@@ -1,0 +1,43 @@
+module RDoculous
+  module MarkdownFiles
+    # The Markdown file of one page.
+    class Sheet < Data
+      # What a page is about.
+      interface _Subject
+        # The path of the page, in the version, such as doc/guide_md.html.
+        def path: () -> String
+
+        # What the page has for its reader.
+        def blocks: () -> Array[Commonmarker::Node]
+      end
+
+      # The title of the version's docs, such as Shop v1.2.0.
+      attr_reader title: String
+
+      # What the page is about.
+      attr_reader subject: _Subject
+
+      # The Markdown file of the page about +subject+ in the docs titled
+      # +title+.
+      def self.new: (title: String, subject: _Subject) -> instance
+
+      def initialize: (title: String, subject: _Subject) -> void
+
+      # The path of the page, in the version.
+      def page: () -> String
+
+      # The file's path in the version, such as doc/guide_md.md.
+      def path: () -> String
+
+      # The file's text: a line that gives the project and the version and
+      # leads to the first page of the docs, then what the page has.
+      def text: () -> String
+
+      private
+
+      def version_line: () -> Commonmarker::Node
+
+      def first_page: () -> String
+    end
+  end
+end

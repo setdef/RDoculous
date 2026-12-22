@@ -1,0 +1,32 @@
+module RDoculous
+  module MarkdownFiles
+    # The index of a folder of pages.
+    class IndexPage < Data
+      # The index.
+      attr_reader index: FolderIndex
+
+      # The path of each page that has a Markdown file, in the version.
+      attr_reader pages: Set[String]
+
+      # The page of +index+, where +pages+ have Markdown files.
+      def self.new: (index: FolderIndex, pages: Set[String]) -> instance
+
+      def initialize: (index: FolderIndex, pages: Set[String]) -> void
+
+      # The index's path in the version.
+      def path: () -> String
+
+      # The folder's path as a heading, then a list of links to its pages and
+      # to the indexes of the folders in it, as on the page.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def list: () -> Commonmarker::Node
+
+      def items: () -> Array[Array[Commonmarker::Node]]
+
+      def url: (Page | FolderIndex entry) -> String
+    end
+  end
+end

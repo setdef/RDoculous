@@ -1,9 +1,6 @@
 <h1><%= ERB::Util.h(index.full_name) %></h1>
 <ul>
-<%- index.folder.own_pages.each do |page| -%>
-<li><a href="<%= ERB::Util.h(index.href(page.path)) %>"><%= page.title %></a></li>
-<%- end -%>
-<%- index.folders.each do |inner| -%>
-<li><a href="<%= ERB::Util.h(index.href(inner.path)) %>"><%= ERB::Util.h(inner.folder.name) %>/</a></li>
+<%- index.entries.each do |entry| -%>
+<li><a href="<%= ERB::Util.h(index.href(entry.path)) %>"><%= entry.title %></a></li>
 <%- end -%>
 </ul>

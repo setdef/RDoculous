@@ -1,0 +1,33 @@
+module RDoculous
+  # The files that a version's docs have besides what RDoc writes.
+  class Additions < Data
+    # The run's pages.
+    attr_reader run: RunPages
+
+    # The version that the run is of.
+    attr_reader version: _Version
+
+    # The additions to the docs of +version+ by +run+, which has written its
+    # pages.
+    def self.new: (run: RunPages, version: _Version) -> instance
+
+    def initialize: (run: RunPages, version: _Version) -> void
+
+    # The contents of each file by its path in the version: the files that the
+    # pages show or link to, and a Markdown file for each page. Raises Error as
+    # MarkdownFiles::Delivery#files does.
+    def files: () -> Hash[String, String]
+
+    # What the docs leave out and why, a sentence for each: the files that RDoc
+    # couldn't parse, then the pages without a Markdown file.
+    def left_out: () -> Array[String]
+
+    private
+
+    def linked: () -> Hash[String, String]
+
+    def unparsed: () -> Array[String]
+
+    def markdown: () -> MarkdownFiles::Delivery
+  end
+end

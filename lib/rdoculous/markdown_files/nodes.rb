@@ -21,6 +21,8 @@ module RDoculous
 
       def self.link(url, nodes) = holding(:link, nodes, url:)
 
+      def self.reference(url, string) = paragraph([link(url, [text(string)])])
+
       def self.joined(phrases) = phrases.flat_map { [text(", "), *it] }.drop(1)
     end
   end

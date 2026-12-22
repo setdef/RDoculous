@@ -9,6 +9,9 @@ module RDoculous
     # The copy of +file+, the main page's.
     def initialize: (RDoc::TopLevel file) -> void
 
+    # The main page's file.
+    def file: () -> RDoc::TopLevel
+
     # The copy's path in the version's docs.
     def path: () -> String
 

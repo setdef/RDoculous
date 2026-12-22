@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "erb"
+
 module RDoculous
   class FolderIndex < Data.define(:folder)
     TEMPLATE = Template.read("theme/folder_index.html.erb")
@@ -17,6 +19,12 @@ module RDoculous
     def comment = "An index of the pages in this folder."
 
     def description = TEMPLATE.result_with_hash(index: self)
+
+    def plain_title = "#{folder.name}/"
+
+    def title = ERB::Util.h(plain_title)
+
+    def entries = [*folder.own_pages, *folders]
 
     def folders = folder.folders.map { FolderIndex.new(it) }
 

@@ -1,0 +1,31 @@
+module RDoculous
+  module MarkdownFiles
+    # What each page of a run is about.
+    class Subjects < Data
+      # The run's pages.
+      attr_reader run: RunPages
+
+      # The path of each page that has a Markdown file, in the version.
+      attr_reader paths: Set[String]
+
+      # The subjects of the pages of +run+, where the pages at +paths+ have
+      # Markdown files.
+      def self.new: (run: RunPages, paths: Set[String]) -> instance
+
+      def initialize: (run: RunPages, paths: Set[String]) -> void
+
+      # The subject of each page but a first page without a main page.
+      def all: () -> Array[Sheet::_Subject]
+
+      private
+
+      def texts: () -> Array[TextPage]
+
+      def copies: () -> Array[TextPage]
+
+      def indexes: () -> Array[IndexPage]
+
+      def text_page: (String path, RDoc::TopLevel file) -> TextPage
+    end
+  end
+end

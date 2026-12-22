@@ -6,10 +6,12 @@ module RDoculous
   class MainPageCopy < SimpleDelegator
     def self.of(files) = files.filter_map { new(it) if it.path == Page::MAIN }
 
-    def path = __getobj__.http_url
+    def file = __getobj__
 
-    def description = formatter.convert(__getobj__.parse(comment))
+    def path = file.http_url
 
-    private def formatter = RDoc::Markup::ToHtmlCrossref.new(path, __getobj__)
+    def description = formatter.convert(file.parse(comment))
+
+    private def formatter = RDoc::Markup::ToHtmlCrossref.new(path, file)
   end
 end

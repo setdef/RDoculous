@@ -1,0 +1,35 @@
+module RDoculous
+  module MarkdownFiles
+    # The Markdown files of a run's pages.
+    class Edition < Data
+      # The run's pages.
+      attr_reader run: RunPages
+
+      # The path of each page that has a Markdown file, in the version.
+      attr_reader paths: Set[String]
+
+      # The Markdown files of +run+, which has written its pages. Those at the
+      # paths +clashes+ have none.
+      def self.of: (RunPages run, Set[String] clashes) -> Edition
+
+      # The paths of the pages of +run+ that can have a Markdown file.
+      def self.written: (RunPages run) -> Set[String]
+
+      # The Markdown files of the pages of +run+ at +paths+.
+      def self.new: (run: RunPages, paths: Set[String]) -> instance
+
+      def initialize: (run: RunPages, paths: Set[String]) -> void
+
+      # The Markdown file of each page that has one.
+      def sheets: () -> Array[Sheet]
+
+      private
+
+      def pages: () -> Array[Sheet::_Subject]
+
+      def subjects: () -> Array[Sheet::_Subject]
+
+      def title: () -> String
+    end
+  end
+end

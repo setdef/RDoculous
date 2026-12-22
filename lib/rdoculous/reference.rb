@@ -6,7 +6,7 @@ module RDoculous
       @look = look.showing(version, folder)
       @run = Run.new(look: @look)
       @version = version
-      @publication = Publication.new(version:, err:)
+      @publication = Publication.new(version:, err:, sidebar: look.sidebar)
     end
 
     def folder = @look.folder

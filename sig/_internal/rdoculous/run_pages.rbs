@@ -34,5 +34,9 @@ module RDoculous
 
     # The path in the version's docs of every page.
     def paths: () -> Set[String]
+
+    # The path of each file of the version that the pages written so far link
+    # to and that has no page.
+    def linked_files: () -> Array[String]
   end
 end

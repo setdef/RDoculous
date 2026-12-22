@@ -1,0 +1,21 @@
+module RDoculous
+  module MarkdownFiles
+    # The first page of docs without a main page, where every theme says only
+    # what the docs are of.
+    class Untold < Data
+      # The title of the version's docs, such as Shop v1.2.0.
+      attr_reader title: String
+
+      # The first page of the docs titled +title+.
+      def self.new: (title: String) -> instance
+
+      def initialize: (title: String) -> void
+
+      # The path of the first page.
+      def path: () -> String
+
+      # The page's sentence.
+      def blocks: () -> Array[Commonmarker::Node]
+    end
+  end
+end

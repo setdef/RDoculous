@@ -14,8 +14,8 @@ module RDoculous
 
         def initialize: (element: RDoc::Markup::Raw) -> void
 
-        # The HTML, cleaned as Prose#raw cleans it, or an empty array when
-        # nothing is left.
+        # The HTML without what its page hides, such as a comment, or an empty
+        # array when nothing is left.
         def nodes: (Prose prose) -> Array[Commonmarker::Node]
 
         private

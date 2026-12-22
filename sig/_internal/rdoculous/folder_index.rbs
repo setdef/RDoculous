@@ -35,6 +35,16 @@ module RDoculous
     # The page's text, as HTML.
     def description: () -> String
 
+    # The folder's name with a slash after it, for a list of what holds it.
+    def plain_title: () -> String
+
+    # #plain_title as HTML.
+    def title: () -> String
+
+    # What the index lists: each page right in the folder, then the index of
+    # each folder right in it.
+    def entries: () -> Array[Page | FolderIndex]
+
     # The index of each folder right in the folder.
     def folders: () -> Array[FolderIndex]
 

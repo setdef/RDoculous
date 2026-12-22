@@ -1,0 +1,30 @@
+module RDoculous
+  module MarkdownFiles
+    # The pages that have no Markdown file, because the site has a file of the
+    # project's at its path: one without a page, which another page links to.
+    class Clashes < Data
+      # The run's pages.
+      attr_reader run: RunPages
+
+      # The version that the run is of.
+      attr_reader version: _Version
+
+      # The clashes of +run+, which has written its pages, with the files of
+      # +version+.
+      def self.new: (run: RunPages, version: _Version) -> instance
+
+      def initialize: (run: RunPages, version: _Version) -> void
+
+      # The path of each page without a Markdown file.
+      def pages: () -> Set[String]
+
+      private
+
+      def copied: () -> Array[String]
+
+      def linked: () -> Array[String]
+
+      def by_file: () -> Hash[String, String]
+    end
+  end
+end
