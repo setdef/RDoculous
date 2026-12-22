@@ -42,7 +42,7 @@ class MarkdownFilesTest < Minitest::Test
 
   def test_writes_a_folder_s_index = build.then { assert_equal "# doc\n\n- [The guide](guide_md.md)\n- [Notes](notes_rdoc.md)\n- [cart/](cart/index.md)\n", read("doc/index.md").partition("\n\n").last }
 
-  def test_says_what_the_docs_are_of_without_a_main_page = build("lib/shop.rb" => "module Shop\nend\n").then { assert_equal "This is the API documentation for Shop v1.2.3.\n", read("index.md").partition("\n\n").last }
+  def test_says_what_the_docs_are_of_without_a_main_page = build({ "lib/shop.rb" => "module Shop\nend\n" }).then { assert_equal "This is the API documentation for Shop v1.2.3.\n", read("index.md").partition("\n\n").last }
 
   def test_leads_every_link_to_a_file_that_the_build_wrote
     build
