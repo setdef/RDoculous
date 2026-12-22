@@ -1,0 +1,26 @@
+module RDoculous
+  module MarkdownFiles
+    # Lines of code in one language.
+    class CodeBlock < Data
+      # The language's name after the fence.
+      attr_reader language: String
+
+      # The lines.
+      attr_reader lines: Array[_ToS]
+
+      # A block of each language's lines in +lines_by_language+ that has any.
+      def self.all: (Hash[String, Array[_ToS]] lines_by_language) -> Array[Commonmarker::Node]
+
+      # The +lines+ of code in +language+.
+      def self.new: (language: String, lines: Array[_ToS]) -> instance
+
+      def initialize: (language: String, lines: Array[_ToS]) -> void
+
+      # Whether there are no lines.
+      def empty?: () -> bool
+
+      # The lines in a fenced block.
+      def node: () -> Commonmarker::Node
+    end
+  end
+end

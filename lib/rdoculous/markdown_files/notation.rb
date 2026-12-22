@@ -5,7 +5,7 @@ module RDoculous
     class Notation < Data.define(:member)
       def name = [Nodes.code(member.code), *Remark.new(member:).nodes]
 
-      def codes = [*Nodes.lines("ruby", member.signatures), *Nodes.lines("rbs", member.types)]
+      def codes = CodeBlock.all({ "ruby" => member.signatures, "rbs" => member.types })
     end
   end
 end
