@@ -445,13 +445,11 @@ body.folio {
 /* The button that copies the page, in the left margin under the page's name. */
 
 .rdoculous-copy {
-  position: relative;
-  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 16px;
-  margin-top: 16px;
+  margin: 16px 0 -16px;
   font-size: 14px;
 }
 
@@ -469,15 +467,8 @@ body.folio {
 
 .rdoculous-copy > a { line-height: 32px; }
 
-/* The result shows over the page, so that nothing in the page moves. */
-.rdoculous-copy > [role="status"] { position: absolute; top: calc(100% + 4px); }
-
-.rdoculous-copy > [role="status"]:not(:empty) {
-  padding: 4px 12px;
-  border: 1px solid var(--folio-ink);
-  background: var(--folio-ink);
-  color: var(--folio-paper);
-}
+/* The result has a line that is there before it, so it covers nothing and nothing moves. */
+.rdoculous-copy > [role="status"] { flex-basis: 100%; min-height: 20px; font-weight: 700; line-height: 20px; }
 
 .folio-index {
   grid-area: index;
