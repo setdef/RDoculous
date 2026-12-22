@@ -7,5 +7,7 @@ module RDoculous
     def name = "HEAD"
 
     def id = @id ||= @git.run("rev-list", "--max-count=1", name, "--").chomp
+
+    alias ref id
   end
 end

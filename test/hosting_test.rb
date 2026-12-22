@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class HostingTest < Minitest::Test
+  Lines = Data.define(:path, :ends)
+
+  def test_escapes_a_path_and_a_tag_but_their_slashes = assert_equal "https://github.com/setdef/shop/blob/v1.0%2B1/doc/50%25%20off%3F%20%23%C3%A9.md", hosting("v1.0+1").file("doc/50% off? #é.md")
+
+  def test_leads_to_the_first_and_the_last_line = assert_equal "https://github.com/setdef/shop/blob/v1.0/lib/shop.rb#L3-L5", hosting.lines(Lines.new("lib/shop.rb", [3, 5]))
+
+  def test_leads_to_the_only_line = assert_equal "https://github.com/setdef/shop/blob/v1.0/lib/shop.rb#L3", hosting.lines(Lines.new("lib/shop.rb", [3]))
+
+  def test_leads_nowhere_without_a_host = assert_equal [nil, nil], RDoculous::NoHosting::NONE.then { [it.file("README.md"), it.lines(Lines.new("lib/shop.rb", [3]))] }
+
+  private def hosting(ref = "v1.0") = RDoculous::Hosting.new(root: "https://github.com/setdef/shop/blob", ref:)
+end

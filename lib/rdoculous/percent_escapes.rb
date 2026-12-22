@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "erb"
 require "uri"
 
 module RDoculous
@@ -9,5 +10,7 @@ module RDoculous
     LONE = /%(?!\h{2})/
 
     def self.read(text) = URI.decode_uri_component(text.gsub(LONE, "%25")).scrub
+
+    def self.write(path) = path.split("/").map { ERB::Util.url_encode(it) }.join("/")
   end
 end

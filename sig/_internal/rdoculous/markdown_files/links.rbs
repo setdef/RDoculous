@@ -17,6 +17,10 @@ module RDoculous
       # version.
       def to: (String path, Array[Commonmarker::Node] nodes) -> Commonmarker::Node
 
+      # A line with a link to +excerpt+ in an array, which is empty without an
+      # address for it.
+      def source: (ClassPage::Excerpt excerpt) -> Array[Commonmarker::Node]
+
       # The prose of the page's comments.
       def prose: () -> Prose
     end

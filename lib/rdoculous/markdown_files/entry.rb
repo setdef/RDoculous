@@ -5,9 +5,11 @@ module RDoculous
     class Entry < Data.define(:member, :links)
       MISSING = "Not documented."
 
-      def blocks = Notation.new(member:).then { Outline.headed(it.name, [*it.codes, *details]) }
+      def blocks = Notation.new(member:).then { Outline.headed(it.name, [*it.codes, *details, *source]) }
 
       private def details = text + relations
+
+      private def source = member.excerpts.flat_map { links.source(it) }
 
       private def text = member.described? ? commentary.blocks : []
 

@@ -16,8 +16,8 @@ module RDoculous
       # The page's path in the version.
       def path: () -> String
 
-      # What the page has in every theme, but for its methods' source code. A
-      # list of its members' signatures comes first.
+      # What the page has in every theme, with a link to each method's lines in
+      # place of its source code. A list of its members' signatures comes first.
       def blocks: () -> Array[Commonmarker::Node]
 
       private

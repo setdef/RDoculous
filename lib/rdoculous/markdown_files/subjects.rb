@@ -2,7 +2,7 @@
 
 module RDoculous
   module MarkdownFiles
-    class Subjects < Data.define(:run, :paths)
+    class Subjects < Data.define(:run, :destinations)
       def all = [*classes, *texts, *copies, *indexes]
 
       private def classes = run.classes.map { NamespacePage.new(klass: it, counterpart: of(it)) }
@@ -13,7 +13,7 @@ module RDoculous
 
       private def indexes = run.indexes.map { IndexPage.new(index: it, counterpart: of(it)) }
 
-      private def of(page) = Counterpart.new(page: page.path, pages: paths)
+      private def of(page) = destinations.from(page.path)
     end
   end
 end

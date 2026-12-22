@@ -7,6 +7,7 @@ class ThemeTest < Minitest::Test
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.slice(*paths)
+    def hosting = RDoculous::NoHosting::NONE
   end
 
   FILES = {
@@ -176,6 +177,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
   MAIN = Struct.new(:files) do
     def main_page = RDoculous::MainPage.new(named: "profile/README.md")
     def copies(paths) = files.slice(*paths)
+    def hosting = RDoculous::NoHosting::NONE
     def label = "trunk"
     def folder = RDoculous::SiteFolder.new(["trunk"])
   end

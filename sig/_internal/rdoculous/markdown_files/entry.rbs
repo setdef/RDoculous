@@ -17,12 +17,14 @@ module RDoculous
       def initialize: (member: ClassPage::Member, links: Links) -> void
 
       # The member's name as a heading, then its signatures and types, its text,
-      # and what it's related to.
+      # what it's related to, and a link to the lines that define it.
       def blocks: () -> Array[Commonmarker::Node]
 
       private
 
       def details: () -> Array[Commonmarker::Node]
+
+      def source: () -> Array[Commonmarker::Node]
 
       def text: () -> Array[Commonmarker::Node]
 

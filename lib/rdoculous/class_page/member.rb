@@ -15,6 +15,8 @@ module RDoculous
 
       def remark = nil
 
+      def excerpts = []
+
       def signatures = []
 
       def signed? = true

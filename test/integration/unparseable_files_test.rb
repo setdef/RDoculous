@@ -9,6 +9,7 @@ class UnparseableFilesTest < Minitest::Test
     def label = "v0.9.1"
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.slice(*paths)
+    def hosting = RDoculous::NoHosting::NONE
   end
 
   BROKEN_SIGNATURE = "class Event\n  def name: (\nend\n"

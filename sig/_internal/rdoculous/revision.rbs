@@ -10,6 +10,9 @@ module RDoculous
 
     # Where the files are, as a phrase for a message.
     def place: () -> String
+
+    # Where the files are on the web.
+    def hosting: () -> _Hosting
   end
 
   # The plain files of a commit, without symbolic links or submodules. It
@@ -23,6 +26,9 @@ module RDoculous
 
       # What git reads as the commit, and as nothing else.
       def id: () -> String
+
+      # What a host's web pages take in a URL for the commit.
+      def ref: () -> String
     end
 
     @git: Git
@@ -41,6 +47,10 @@ module RDoculous
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    # Where the files are on the web, at the host of the repository's remote. The
+    # host may not have a commit that nobody pushed.
+    def hosting: () -> _Hosting
 
     private
 

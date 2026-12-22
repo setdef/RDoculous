@@ -12,6 +12,10 @@ module RDoculous
       # protected or private, or nil for a public method.
       def remark: () -> String?
 
+      # The lines that define the method, or for an alias, those that define its
+      # original, in an array, which is empty when RDoc doesn't know them.
+      def excerpts: () -> Array[Excerpt]
+
       # Whether the page shows the method's text. It doesn't for an alias whose
       # original has the text.
       def described?: () -> bool

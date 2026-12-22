@@ -7,7 +7,11 @@ module RDoculous
 
       def left_out = clashes.map { "leaving out the Markdown file of #{it}, since the project's file #{Counterpart.path(it)} has its path" }
 
-      private def edition = Edition.of(run, clashes)
+      private def edition = Edition.new(run:, destinations:)
+
+      private def destinations = Destinations.new(pages: run.paths - clashes, sources:)
+
+      private def sources = SourceLinks.new(hosting: version.hosting)
 
       private def clashes = Clashes.new(run:, version:).pages
     end

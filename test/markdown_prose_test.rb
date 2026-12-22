@@ -133,5 +133,5 @@ class MarkdownCounterpartTest < Minitest::Test
 
   def test_gives_the_path_of_a_page_s_markdown_file = assert_equal "doc/guide_md.md", RDoculous::MarkdownFiles::Counterpart.path("doc/guide_md.html")
 
-  private def of(url, page: "doc/guide_md.html") = RDoculous::MarkdownFiles::Counterpart.new(page:, pages: Markup::PAGES).of(url)
+  private def of(url, page: "doc/guide_md.html") = Destinations.to(Markup::PAGES).from(page).of(url)
 end

@@ -13,5 +13,7 @@ module RDoculous
 
     # The commit's full id. Raises Error in a repository without a commit.
     def id: () -> String
+
+    alias ref id
   end
 end

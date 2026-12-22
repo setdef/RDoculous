@@ -32,6 +32,10 @@ module RDoculous
       # attr_reader or protected, or nil.
       def remark: () -> String?
 
+      # The lines that define a method, in an array, which is empty for any other
+      # member, and for a method whose lines RDoc doesn't know.
+      def excerpts: () -> Array[Excerpt]
+
       # The signatures of a method, or an empty array for any other member.
       def signatures: () -> Array[Signature]
 

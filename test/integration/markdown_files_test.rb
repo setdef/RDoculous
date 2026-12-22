@@ -4,7 +4,7 @@ require "stringio"
 require_relative "../test_helper"
 
 class MarkdownFilesTest < Minitest::Test
-  Version = Data.define(:files, :others) do
+  Version = Data.define(:files, :others, :hosting) do
     def folder = RDoculous::SiteFolder.new(["v1.2"])
     def label = "v1.2.3"
     def main_page = RDoculous::MainPage::DEFAULT
@@ -18,6 +18,8 @@ class MarkdownFilesTest < Minitest::Test
     "doc/cart/app.rb" => "# Prints *the* cart.\nputs 1\n",
     "lib/shop.rb" => "# The shop. See {the README}[rdoc-ref:README.md].\nmodule Shop\nend\n",
   }.freeze
+
+  HOSTING = RDoculous::Hosting.new(root: "https://github.com/shop/shop/blob", ref: "v1.2.3")
 
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)]))
 
@@ -40,6 +42,17 @@ class MarkdownFilesTest < Minitest::Test
   def test_writes_a_folder_s_index = build.then { assert_equal "# doc\n\n- [The guide](guide_md.md)\n- [Notes](notes_rdoc.md)\n- [cart/](cart/index.md)\n", read("doc/index.md").partition("\n\n").last }
 
   def test_writes_a_class_s_page = build.then { assert_equal "# module Shop\n\n## Description\n\nThe shop. See [the README](index.md).\n\n## Definition\n\nDefined in: `lib/shop.rb`\n", read("Shop.md").partition("\n\n").last }
+
+  def test_leads_each_page_made_from_a_file_to_that_file
+    build(hosting: HOSTING)
+
+    assert_equal(
+      { "README_md.md" => "README.md", "doc/cart/app_rb.md" => "doc/cart/app.rb", "doc/guide_md.md" => "doc/guide.md", "doc/notes_rdoc.md" => "doc/notes.rdoc", "index.md" => "README.md", "lib/shop_rb.md" => "lib/shop.rb" },
+      markdown_files.to_h { [it, read(it).lines(chomp: true)[2][%r{\ASource: \[`(.*)`\]\(https://github\.com/shop/shop/blob/v1\.2\.3/\1\)\z}, 1]] }.compact.sort.to_h
+    )
+  end
+
+  def test_leads_a_method_to_its_lines = build({ "lib/shop.rb" => "module Shop\n  # Opens.\n  def self.open\n    1\n  end\nend\n" }, hosting: HOSTING).then { assert_includes read("Shop.md"), "Opens.\n\nSource: [`lib/shop.rb:3-5`](https://github.com/shop/shop/blob/v1.2.3/lib/shop.rb#L3-L5)\n" }
 
   def test_says_what_the_docs_are_of_without_a_main_page = build({ "lib/shop.rb" => "module Shop\nend\n" }).then { assert_equal "This is the API documentation for Shop v1.2.3.\n", read("index.md").partition("\n\n").last }
 
@@ -92,10 +105,10 @@ class MarkdownFilesTest < Minitest::Test
 
   def test_writes_a_page_s_markdown_file_when_the_version_lacks_the_file_a_link_names = build(TAKEN).then { assert_includes read("examples/index.md"), "# examples\n" }
 
-  private def build(files = FILES, others: {}, theme: RDoculous::Theme)
+  private def build(files = FILES, others: {}, theme: RDoculous::Theme, hosting: RDoculous::NoHosting::NONE)
     FileUtils.rm_rf(path("."))
     err = StringIO.new
-    version = Version.new(files, others)
+    version = Version.new(files, others, hosting)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
     RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, err:).write(@site)
     err.string

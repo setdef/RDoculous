@@ -212,6 +212,22 @@ Traps:
 - What a class's page shows is in each theme's templates and in `MarkdownFiles`, and no test compares the two. Change both.
 - The link check reads the notes of pages, not Markdown files. A test follows the links of a built version's Markdown files instead.
 
+### Links to source
+
+A Markdown file links each method to its lines, and each page made from a file to that file, at the repository's host. A link has the release's tag, or for trunk, the commit's id, since a later commit can move the lines on a branch. The files of a project that git can't read may be in no commit, so they have no such links.
+
+- **git says which remote the project has.** `git ls-remote --get-url` prints the address of the remote that the current branch follows, or else `origin`'s, with the person's `insteadOf` settings applied, and sends nothing over the network. In a fork whose trunk follows the original repository, `origin` alone would be the fork, which may not have the commit.
+- **RDoculous doesn't take the address from a gemspec.** Its `source_code_uri` and `homepage` are set in Ruby, which RDoculous never runs, and a homepage can be any website.
+- **A remote's address can hold a password,** as in `https://user:token@github.com/…`, so RDoculous takes only the host and the repository's path from it.
+- **RDoculous knows the hosts in `Hosting::HOSTS` alone,** because each has its files at a different path. For any other, a guess would publish links that lead nowhere. All three take `#L3-L12` for a range of lines (checked 2026-12-22 in the scripts of GitHub, GitLab, and Forgejo, which Codeberg runs).
+- **An alias leads to its original's lines,** since RDoc doesn't keep the line of the `alias`, and the original has the code that runs.
+- **An attribute has no link,** because its declaration has nothing that its entry lacks.
+
+Traps:
+
+- A commit that nobody pushed has links that lead nowhere until someone pushes it. RDoculous can't tell without asking the host, and a build asks it nothing.
+- RDoc counts a C function's lines after it removes the `#ifdef HAVE_PROTOTYPES` blocks before it, and gives the lines of a function that a comment such as `/* in cart.c */` places in another file as lines of the file that has the comment. Links to such functions lead to the wrong lines.
+
 ### The button that copies a page
 
 A reader copies a page to paste it away from the site, where a link needs its whole address. A build can't write that address, since it doesn't know where the site will be. So the files keep their relative links, and `rdoculous.js` completes them in the text it copies, from the address that the browser has.
@@ -321,4 +337,4 @@ Trap: a page that no run noted, such as a folder's index, has no anchors, so a l
 - It doesn't order the sidebar's pages by title, but by their files' paths.
 - It doesn't add anything to the search, which is Aliki's and finds only classes, modules, constants, and methods. A reader finds guides and source files in the sidebar.
 - It doesn't color the source on a file's page, except Ruby.
-- It doesn't put the source code of methods in a page's Markdown file. The code would add 38% to the Markdown of RuboCop 1.93.0 and about 47% to that of RDoc 8.1.0 (checked 2026-12-22).
+- It doesn't put the source code of methods in a page's Markdown file, which [links to it](#links-to-source) instead. The code would add 38% to the Markdown of RuboCop 1.93.0 and about 47% to that of RDoc 8.1.0 (checked 2026-12-22).

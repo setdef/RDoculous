@@ -1,5 +1,5 @@
 module RDoculous
-  # Reads the percent escapes of a URL.
+  # Reads and writes the percent escapes of a URL.
   module PercentEscapes
     # Matches a % that doesn't start an escape.
     LONE: Regexp
@@ -7,5 +7,8 @@ module RDoculous
     # +text+ with its escapes read. A % that doesn't start one stays, and bytes
     # that aren't UTF-8 become replacement characters.
     def self.read: (String text) -> String
+
+    # +path+ as a URL has it, with each / as it is.
+    def self.write: (String path) -> String
   end
 end

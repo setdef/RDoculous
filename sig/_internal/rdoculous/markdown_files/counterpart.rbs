@@ -6,8 +6,8 @@ module RDoculous
       # The path of the page that holds the links.
       attr_reader page: String
 
-      # The path of each page of the run that has a Markdown file.
-      attr_reader pages: Set[String]
+      # What the links can lead to.
+      attr_reader destinations: Destinations
 
       # The path of the Markdown file of the page at +page+. Also takes a URL,
       # and keeps its query and fragment.
@@ -16,14 +16,16 @@ module RDoculous
       # The URL of the Markdown file of the page at +page+, from that page.
       def self.beside: (String page) -> String
 
-      # The links of the page at +page+, in a run where +pages+ have Markdown
-      # files.
-      def self.new: (page: String, pages: Set[String]) -> instance
+      # The links of the page at +page+, which can lead to +destinations+.
+      def self.new: (page: String, destinations: Destinations) -> instance
 
-      def initialize: (page: String, pages: Set[String]) -> void
+      def initialize: (page: String, destinations: Destinations) -> void
+
+      # The links to the files that the docs are made from.
+      def sources: () -> SourceLinks
 
       # The URL for a link to +url+: that of the Markdown file, with the query
-      # and fragment, when it leads to one of #pages, or else +url+.
+      # and fragment, when it leads to a page that has one, or else +url+.
       def of: (String url) -> String
     end
   end

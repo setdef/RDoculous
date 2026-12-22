@@ -1,0 +1,25 @@
+module RDoculous
+  module MarkdownFiles
+    # The links from a Markdown file to a version's files on the web. Each is a
+    # line in an array, which is empty when the file has no address.
+    class SourceLinks < Data
+      # Where the version's files are on the web.
+      attr_reader hosting: _Hosting
+
+      # The links to the files at +hosting+.
+      def self.new: (hosting: _Hosting) -> instance
+
+      def initialize: (hosting: _Hosting) -> void
+
+      # A link to the file at +path+, from the project's root.
+      def file: (String path) -> Array[Commonmarker::Node]
+
+      # A link to the lines of +excerpt+.
+      def lines: (ClassPage::Excerpt excerpt) -> Array[Commonmarker::Node]
+
+      private
+
+      def line: (String name, String? url) -> Array[Commonmarker::Node]
+    end
+  end
+end

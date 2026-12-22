@@ -1,0 +1,45 @@
+module RDoculous
+  # Lines of a file.
+  interface _Lines
+    # The file's path from the project's root.
+    def path: () -> String
+
+    # The number of the first line and of the last, or of the only one.
+    def ends: () -> Array[Integer]
+  end
+
+  # Where the files of a version are on the web.
+  interface _Hosting
+    # The address of the file at +path+, from the project's root, or nil when it
+    # has none.
+    def file: (String path) -> String?
+
+    # The address of the lines of +excerpt+, or nil when they have none.
+    def lines: (_Lines excerpt) -> String?
+  end
+
+  # The files of a tag or a commit at a host that RDoculous knows. It satisfies
+  # _Hosting.
+  class Hosting < Data
+    # The folder in which each host has the files of its repositories' tags and
+    # commits, by the host's name.
+    HOSTS: Hash[String?, String]
+
+    # The address of that folder for the repository.
+    attr_reader root: String
+
+    # The tag's name or the commit's id.
+    attr_reader ref: String
+
+    # The files of +ref+ under +root+.
+    def self.new: (root: String, ref: String) -> instance
+
+    def initialize: (root: String, ref: String) -> void
+
+    # The address of the file at +path+.
+    def file: (String path) -> String
+
+    # The address of the lines of +excerpt+.
+    def lines: (_Lines excerpt) -> String
+  end
+end

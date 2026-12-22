@@ -1,0 +1,37 @@
+module RDoculous
+  module ClassPage
+    # The lines of a file that define a method. It satisfies _Lines.
+    class Excerpt < Data
+      # The method, as RDoc has it.
+      attr_reader code_object: untyped
+
+      # The lines that define +method+, or for an alias, those that define its
+      # original, in an array, which is empty when RDoc doesn't know them.
+      def self.all: (RDoc::AnyMethod method) -> Array[Excerpt]
+
+      # The lines that define +code_object+, which isn't an alias.
+      def self.new: (code_object: untyped) -> instance
+
+      def initialize: (code_object: untyped) -> void
+
+      # Whether RDoc knows the lines. It doesn't for a C function that it can't
+      # find, and #ends and #name then have no meaning.
+      def known?: () -> bool
+
+      # The file's path from the project's root.
+      def path: () -> String
+
+      # The number of the first line and of the last, or of the only one.
+      def ends: () -> Array[Integer]
+
+      # The path and the lines, such as lib/cart.rb:12-15.
+      def name: () -> String
+
+      private
+
+      def first: () -> Integer
+
+      def last: () -> Integer
+    end
+  end
+end

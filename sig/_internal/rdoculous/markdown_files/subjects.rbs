@@ -5,14 +5,14 @@ module RDoculous
       # The run's pages.
       attr_reader run: RunPages
 
-      # The path of each page that has a Markdown file, in the version.
-      attr_reader paths: Set[String]
+      # What the pages' links can lead to.
+      attr_reader destinations: Destinations
 
-      # The subjects of the pages of +run+, where the pages at +paths+ have
-      # Markdown files.
-      def self.new: (run: RunPages, paths: Set[String]) -> instance
+      # The subjects of the pages of +run+, whose links can lead to
+      # +destinations+.
+      def self.new: (run: RunPages, destinations: Destinations) -> instance
 
-      def initialize: (run: RunPages, paths: Set[String]) -> void
+      def initialize: (run: RunPages, destinations: Destinations) -> void
 
       # The subject of each page but a first page without a main page.
       def all: () -> Array[Sheet::_Subject]

@@ -4,12 +4,14 @@ require "erb"
 
 module RDoculous
   module MarkdownFiles
-    class Counterpart < Data.define(:page, :pages)
+    class Counterpart < Data.define(:page, :destinations)
       def self.path(page) = page.sub(".html", ".md")
 
       def self.beside(page) = ERB::Util.url_encode(File.basename(path(page)))
 
-      def of(url) = Url.new(text: url, page:).leads_to?(pages) ? Counterpart.path(url) : url
+      def sources = destinations.sources
+
+      def of(url) = destinations.page?(Url.new(text: url, page:)) ? Counterpart.path(url) : url
     end
   end
 end

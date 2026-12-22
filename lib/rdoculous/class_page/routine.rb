@@ -9,6 +9,8 @@ module RDoculous
 
       def remark = visibility.then { it unless it == "public" }
 
+      def excerpts = Excerpt.all(code_object)
+
       def described? = !code_object.skip_description?
 
       def relations

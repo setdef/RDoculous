@@ -72,6 +72,8 @@ class ClassPageMemberTest < Minitest::Test
 
   def test_names_each_attribute_s_access = assert_equal %w[attr_reader attr_writer attr_accessor], %w[capacity leaf temperature].map { attribute(it).access }
 
+  def test_has_the_lines_of_methods_only = assert_equal [["lib/teapot.rb:21"], [], []], [member(Parsed.method("brew")), attribute("capacity"), constant].map { it.excerpts.map(&:name) }
+
   private def member(code_object) = RDoculous::ClassPage::Routine.new(code_object)
 
   private def signature(name, call, result) = RDoculous::ClassPage::Signature.new(name:, call:, result:)
@@ -79,6 +81,66 @@ class ClassPageMemberTest < Minitest::Test
   private def constant = RDoculous::ClassPage::Constant.new(Parsed.kettle.constants.first)
 
   private def attribute(name) = RDoculous::ClassPage::Attribute.new(Parsed.attribute(name))
+end
+
+class ClassPageExcerptTest < Minitest::Test
+  RUBY = <<~RUBY
+    class Kettle
+      def brew(minutes)
+        <<~TEA
+          Tea.
+        TEA
+      end
+      alias steep brew
+      alias infuse steep
+
+      # Pours.
+      def pour = 1
+    end
+  RUBY
+
+  C = <<~C
+    static VALUE
+    kettle_boil(VALUE self)
+    {
+        return Qtrue;
+    }
+
+    /*
+     * Document-method: Kettle#chill
+     *
+     * Chills.
+     */
+
+    void
+    Init_kettle(void)
+    {
+        VALUE cKettle = rb_define_class("Kettle", rb_cObject);
+        rb_define_method(cKettle, "boil", kettle_boil, 0);
+        rb_define_method(cKettle, "chill", kettle_chill, 0);
+    }
+  C
+
+  def test_has_every_line_of_a_method = assert_equal ["lib/kettle.rb:2-6"], ruby("brew").map(&:name)
+
+  def test_has_the_only_line_of_a_method = assert_equal [["lib/kettle.rb:11", [11]]], ruby("pour").map { [it.name, it.ends] }
+
+  def test_has_the_lines_of_an_alias_s_original = assert_equal [ruby("brew")] * 2, [ruby("steep"), ruby("infuse")]
+
+  def test_has_every_line_of_a_function_in_c = assert_equal ["ext/kettle.c:1-5"], c("boil").map(&:name)
+
+  def test_has_no_lines_of_a_function_that_rdoc_can_t_find = assert_empty c("chill")
+
+  private def ruby(name) = excerpt(name, "lib/kettle.rb", RUBY, RDoc::Parser::Ruby)
+
+  private def c(name) = excerpt(name, "ext/kettle.c", C, RDoc::Parser::C)
+
+  private def excerpt(name, path, text, parser)
+    options = RDoc::Options.new.tap { it.verbosity = 0 }
+    store = RDoc::Store.new(options)
+    parser.new(store.add_file(path), text, options, RDoc::Stats.new(store, 0)).scan
+    RDoculous::ClassPage::Excerpt.all(store.find_class_named("Kettle").method_list.find { it.name == name })
+  end
 end
 
 class ClassPageRelationsTest < Minitest::Test

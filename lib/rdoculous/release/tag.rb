@@ -21,6 +21,8 @@ module RDoculous
         "refs/tags/#{name}"
       end
 
+      alias ref name
+
       def version = Gem::Version.new(number)
 
       def prerelease? = version.prerelease?

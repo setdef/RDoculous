@@ -76,6 +76,8 @@ class FolderCheckoutTest < Minitest::Test
     assert_equal "rdoculous: reading the files in #{@root}, since git isn't on PATH\n", err.string
   end
 
+  def test_has_no_address_of_its_files = assert_nil checkout.head.hosting.file("README.md")
+
   def test_names_the_folder_where_a_file_must_be = assert_equal "the project's folder", checkout.head.place
 
   private def checkout(output: nil) = RDoculous::FolderCheckout.new(root: @root, output:, reason: "git isn't on PATH")

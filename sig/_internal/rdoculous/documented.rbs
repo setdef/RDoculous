@@ -17,6 +17,9 @@ module RDoculous
     # path.
     def read: (Array[String] paths) -> Hash[String, String]
 
+    # Where the version's files are on the web.
+    def hosting: () -> _Hosting
+
     # The contents of each file the docs are built from, by its path in the
     # version.
     def files: () -> Hash[String, String]

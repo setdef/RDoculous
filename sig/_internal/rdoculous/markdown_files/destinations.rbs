@@ -1,0 +1,24 @@
+module RDoculous
+  module MarkdownFiles
+    # What the links in a version's Markdown files can lead to, besides what
+    # its pages lead to.
+    class Destinations < Data
+      # The path of each page that has a Markdown file, in the version.
+      attr_reader pages: Set[String]
+
+      # The links to the files that the docs are made from.
+      attr_reader sources: SourceLinks
+
+      # The Markdown files of +pages+, and the files that +sources+ leads to.
+      def self.new: (pages: Set[String], sources: SourceLinks) -> instance
+
+      def initialize: (pages: Set[String], sources: SourceLinks) -> void
+
+      # Where the links of the page at +page+ lead.
+      def from: (String page) -> Counterpart
+
+      # Whether +url+ leads to one of #pages.
+      def page?: (Url url) -> bool
+    end
+  end
+end

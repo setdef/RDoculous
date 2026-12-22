@@ -6,6 +6,7 @@ class SidebarSectionsTest < Minitest::Test
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.slice(*paths)
+    def hosting = RDoculous::NoHosting::NONE
   end
 
   VERSION = Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), {

@@ -9,6 +9,7 @@ class ReferenceTest < Minitest::Test
     def folder = RDoculous::SiteFolder.new(["v1.2"])
     def label = "v1.2.3"
     def copies(paths) = files.merge(others).slice(*paths)
+    def hosting = RDoculous::NoHosting::NONE
   end
 
   def test_makes_the_readme_the_main_page = in_folder do |site, folder|

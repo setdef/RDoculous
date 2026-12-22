@@ -6,6 +6,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
   Version = Data.define(:label, :folder, :files) do
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.merge(IMAGES).slice(*paths)
+    def hosting = RDoculous::NoHosting::NONE
   end
 
   FILES = {

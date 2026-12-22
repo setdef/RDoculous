@@ -35,6 +35,8 @@ module RDoculous
       # What git reads as the tag, even beside a branch of the same name.
       def id: () -> String
 
+      alias ref name
+
       # The version.
       def version: () -> Gem::Version
 

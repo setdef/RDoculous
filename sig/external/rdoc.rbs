@@ -442,6 +442,15 @@ module RDoc
     # The method's source as RDoc read it, which its page shows when it
     # has any.
     def token_stream: () -> Array[untyped]?
+
+    # The method's source as text, or an empty string without any.
+    def tokens_to_s: () -> String
+
+    # The file that defines it.
+    def file: () -> TopLevel
+
+    # The line of #file that its definition starts on, or nil.
+    def line: () -> Integer?
   end
   # Methods that RDoc's classes share for the text they render.
   module Text

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "destinations"
+
 module Markup
   PAGES = Set["Teapot.html", "Teapot/Cup.html", "index.html", "doc/guide_md.html"]
 
@@ -21,7 +23,7 @@ module Markup
     store.complete(:public)
   end
 
-  def self.prose = RDoculous::MarkdownFiles::Prose.of(store.find_class_named("Teapot"), RDoculous::MarkdownFiles::Counterpart.new(page: "Teapot.html", pages: PAGES))
+  def self.prose = RDoculous::MarkdownFiles::Prose.of(store.find_class_named("Teapot"), Destinations.to(PAGES).from("Teapot.html"))
 
   def self.written(nodes) = RDoculous::MarkdownFiles::Manuscript.new(blocks: nodes).text
 

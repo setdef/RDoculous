@@ -26,6 +26,10 @@ module RDoculous
 
       def edition: () -> Edition
 
+      def destinations: () -> Destinations
+
+      def sources: () -> SourceLinks
+
       def clashes: () -> Set[String]
     end
   end

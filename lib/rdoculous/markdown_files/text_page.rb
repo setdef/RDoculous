@@ -5,7 +5,11 @@ module RDoculous
     class TextPage < Data.define(:file, :counterpart)
       def path = counterpart.page
 
-      def blocks = FileText.of(file, counterpart).blocks
+      def blocks = [*source, *text.blocks]
+
+      private def source = counterpart.sources.file(file.relative_name)
+
+      private def text = FileText.of(file, counterpart)
     end
   end
 end

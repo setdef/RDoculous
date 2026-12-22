@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
+require_relative "support/destinations"
 
 class MarkdownClassTest < Minitest::Test
   RUBY = <<~RUBY
@@ -206,6 +207,15 @@ class MarkdownClassTest < Minitest::Test
 
   def test_leaves_out_a_list_of_signatures_without_a_member_that_has_one = assert_equal "# class Teapot::Cup\n\n## Description\n\nNothing.\n\n## Definition\n\nAncestors: `Object` (superclass)\n\nDefined in: `lib/teapot.rb`\n", markdown("Teapot::Cup")
 
+  HOSTING = RDoculous::Hosting.new(root: "https://github.com/tea/pot/blob", ref: "v1.0")
+
+  def test_leads_each_method_to_the_lines_that_define_it = assert_equal(
+    { "::new" => "43-45", "#brew" => "56", "#steep" => "56", "#heat" => "61", "#rinse" => "67" }.to_h { |method, lines| [method, "[`lib/teapot.rb:#{lines}`](https://github.com/tea/pot/blob/v1.0/lib/teapot.rb##{lines.split('-').map { "L#{it}" }.join('-')})"] },
+    markdown("Teapot::Kettle", hosting: HOSTING).split(/^#+ (?=`)/).drop(1).to_h { [it[/`(.*?)`/, 1], it[/^Source: (.*)$/, 1]] }.compact
+  )
+
+  def test_leads_a_method_to_its_lines_last = assert_includes markdown("Teapot::Kettle", hosting: HOSTING), "Also aliased as: [`steep`](Kettle.md#method-i-steep)\n\nSource: [`lib/teapot.rb:56`]"
+
   def test_is_at_the_path_of_the_page = assert_equal "Teapot/Cup.html", page("Teapot::Cup").path
 
   def test_leads_to_a_page_without_a_markdown_file_as_the_page_does = assert_includes markdown("Teapot::Kettle", without: "Teapot/Vessel.html"), "(Vessel.html#method-c-new)"
@@ -216,13 +226,13 @@ class MarkdownClassTest < Minitest::Test
 
   def test_names_an_alias_that_has_no_entry = assert_includes entry(RDoculous::ClassPage::Routine.new(store.find_class_named("Teapot::Vessel").method_list.first.tap { |method| method.define_singleton_method(:aliases) { [RDoc::AnyMethod.new("old")] } })), "Also aliased as: `old`\n"
 
-  private def markdown(name, without: nil) = RDoculous::MarkdownFiles::Manuscript.new(blocks: page(name, without:).blocks).text
+  private def markdown(name, **) = RDoculous::MarkdownFiles::Manuscript.new(blocks: page(name, **).blocks).text
 
   private def entry(member) = RDoculous::MarkdownFiles::Manuscript.new(blocks: RDoculous::MarkdownFiles::Entry.new(member:, links: RDoculous::MarkdownFiles::Links.new(klass: store.find_class_named("Teapot::Kettle"), counterpart: counterpart("Teapot/Kettle.html"))).blocks).text
 
-  private def page(name, without: nil) = RDoculous::MarkdownFiles::NamespacePage.new(klass: store.find_class_named(name), counterpart: counterpart("#{name.gsub('::', '/')}.html", without:))
+  private def page(name, without: nil, hosting: RDoculous::NoHosting::NONE) = RDoculous::MarkdownFiles::NamespacePage.new(klass: store.find_class_named(name), counterpart: counterpart("#{name.gsub('::', '/')}.html", without:, hosting:))
 
-  private def counterpart(page, without: nil) = RDoculous::MarkdownFiles::Counterpart.new(page:, pages: PAGES - [without])
+  private def counterpart(page, without: nil, hosting: RDoculous::NoHosting::NONE) = Destinations.to(PAGES - [without], hosting:).from(page)
 
   private def store = @store ||= RDoc::Store.new(RDoc::Options.new).tap do |store|
     RDoc::Parser::Ruby.new(store.add_file("lib/teapot.rb"), RUBY, store.options, RDoc::Stats.new(store, 0)).scan

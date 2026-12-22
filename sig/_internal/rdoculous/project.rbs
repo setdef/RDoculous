@@ -18,6 +18,9 @@ module RDoculous
     # don't exclude, by its path.
     def copies: (Array[String] paths) -> Hash[String, String]
 
+    # Where the version's files are on the web.
+    def hosting: () -> _Hosting
+
     # The version in SemVer's form, or nil for trunk or a tag that isn't in it.
     def semver: () -> String?
 

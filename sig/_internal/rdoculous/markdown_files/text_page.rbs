@@ -17,8 +17,15 @@ module RDoculous
       # page.
       def path: () -> String
 
-      # What the page has for its reader.
+      # A link to the file, when it has an address, then what the page has for
+      # its reader.
       def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def source: () -> Array[Commonmarker::Node]
+
+      def text: () -> FileText::_Text
     end
   end
 end

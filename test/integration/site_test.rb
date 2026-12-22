@@ -215,6 +215,7 @@ class SiteTest < Minitest::Test
     def semver = nil
     def gem_version = nil
     def copies(paths) = files.slice(*paths)
+    def hosting = RDoculous::NoHosting::NONE
   end
 
   Project = Data.define(:name, :versions) do
@@ -244,6 +245,7 @@ class SiteTest < Minitest::Test
     def gem_version = nil
     def files = {}.tap { seen.concat(Dir.children(parent)) }
     def copies(_paths) = {}
+    def hosting = RDoculous::NoHosting::NONE
   end
 
   def test_says_what_it_builds = in_folder do |public|

@@ -14,6 +14,9 @@ module RDoculous
     # The words "the project's folder".
     def place: () -> String
 
+    # NoHosting::NONE, since the files may be in no commit.
+    def hosting: () -> NoHosting
+
     # The path of each file, but hidden ones, those in the output folder, and
     # links to files outside the folder. The list is made once.
     def listed: () -> Array[String]
