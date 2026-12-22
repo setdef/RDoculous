@@ -1,56 +1,50 @@
 module RDoculous
   module HtmlPage
-    # A start tag in a page's HTML, or in a part of it.
+    # A start tag, read as a browser reads it: never in a comment, a script, or
+    # other text.
     class Tag < Data
-      # Each start tag in +html+ that has a URL or a place for a fragment to
-      # lead to, in order, outside comments, scripts, style sheets, and other
-      # elements whose text is never HTML, as a browser reads them.
+      # Each tag in +html+ that has a URL, an id, or a name, in order, with
+      # those in noscript elements last. Raises RuntimeError for HTML that a
+      # browser could read in more than one way (Ambiguity.guard).
       def self.all: (String html) -> Array[Tag]
 
-      # The URLs that the tags in +html+ show or link to, in order, outside
-      # comments, scripts, style sheets, and other elements whose text is
-      # never HTML.
+      # The URLs of each tag in +html+ (Tag#urls), in order. Raises as Tag.all
+      # does.
       def self.urls: (String html) -> Array[String]
 
-      # The attributes, other than href and srcset, that
-      # GitHubMarkdown::UrlAttributes lists a URL in.
+      # The attributes, besides href and srcset, that hold a URL.
       URL_ATTRIBUTES: Array[String]
 
-      # The tag that +element+ starts, with its attributes' values as a
-      # browser reads them.
+      # The tag that +element+ starts.
       def self.of: (Selma::HTML::Element element) -> Tag
 
-      # The tag's name in lowercase, such as a.
+      # The tag's name, in lowercase.
       attr_reader name: String
 
-      # The value of each of the tag's attributes, as a browser reads it, by
-      # the attribute's name in lowercase.
+      # The value of each attribute, with its character references read, by the
+      # attribute's name in lowercase.
       attr_reader attributes: Hash[String, String]
 
-      # The tag named +name+ with +attributes+.
+      # The tag +name+ with +attributes+, whose character references are read
+      # already.
       def self.new: (name: String, attributes: Hash[String, String]) -> instance
 
-      # The tag named +name+ with +attributes+.
       def initialize: (name: String, attributes: Hash[String, String]) -> void
 
-      # The href of a link, or nil for another tag, or for a link without
-      # one.
+      # The href of a link, or nil for a link without one and for any other
+      # tag.
       def href: () -> String?
 
-      # The URLs the tag shows or links to: a link's href, its src, longdesc,
-      # and cite, and the URLs of its srcset.
+      # The URLs that the tag shows or links to. Only a link's href counts.
       def urls: () -> Array[String]
 
-      # The places on the page the tag gives a fragment to lead to: its id,
-      # and a link's name.
+      # What a fragment can lead to at the tag: its id, and the name of a link.
       def anchors: () -> Array[String]
 
       private
 
-      # The URLs of the tag's srcset, if it has one.
       def srcset: () -> Array[String]
 
-      # Whether the tag is a link, an a.
       def link?: () -> bool
     end
   end
