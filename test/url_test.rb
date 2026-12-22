@@ -31,5 +31,7 @@ class UrlTest < Minitest::Test
 
   def test_reads_an_escape_that_isn_t_utf_8_as_a_replacement_character = assert_equal "a\u{FFFD}.png", url("a%FF.png").target
 
+  def test_leads_to_a_path_of_the_folder_alone = assert_equal [true, false, false], %w[../a.html#x b.html /a.html].map { url(it, page: "doc/guide.html").leads_to?(Set["a.html", "/a.html"]) }
+
   private def url(text, page: "a.html") = RDoculous::Url.new(text:, page:)
 end

@@ -8,16 +8,22 @@ module RDoculous
       @relative: HTMLPipeline
       @pipeline: HTMLPipeline
 
-      # The sanitizer of +allowlist+, selma's configuration of the HTML a page
-      # may hold. It leads the URL in each attribute that +allowlist+ keeps a
-      # URL in.
-      def initialize: (?Hash[Symbol, untyped] allowlist) -> void
+      # What a page's HTML goes through once +allowlist+ has cleaned it: each
+      # URL that starts with one slash leads from the root of the version's
+      # docs, only the classes and inputs that commonmarker writes stay, and
+      # only the videos that are attachments', and each id has GitHub's prefix.
+      def self.filters: (Hash[Symbol, untyped] allowlist) -> Array[HTMLPipeline::NodeFilter]
 
-      # +html+, the HTML of +page+, a path in the version's docs, without the
-      # elements, attributes, and classes that Allowlist doesn't allow, without
-      # a video that isn't an attachment's, and with each URL that starts with
-      # one slash led from the root of the version's docs.
-      def clean: (String html, page: String) -> String
+      # The sanitizer of +allowlist+, selma's configuration of the HTML a page
+      # may hold, which then runs +filters+, those of a page unless others are
+      # given.
+      def initialize: (?Hash[Symbol, untyped] allowlist, ?filters: Array[HTMLPipeline::NodeFilter]) -> void
+
+      # +html+ without the elements, attributes, and classes that Allowlist
+      # doesn't allow, once the filters have run. They read what they need
+      # from +context+, such as :page, the path in the version's docs of the
+      # page that holds the HTML.
+      def clean: (String html, **untyped context) -> String
     end
   end
 end

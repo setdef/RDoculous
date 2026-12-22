@@ -33,6 +33,10 @@ module RDoculous
     # out of the folder.
     def target: () -> String
 
+    # Whether the URL leads to one of +paths+, paths in the folder of the
+    # pages.
+    def leads_to?: (Set[String] paths) -> bool
+
     # The URL from the root of the folder of the pages, with its query,
     # fragment, and escapes as written, such as test/cart%20test.rb#L3 for
     # ../test/cart%20test.rb#L3 on doc/guide_md.html.

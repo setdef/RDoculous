@@ -12,6 +12,8 @@ module RDoculous
 
     def target = path.empty? ? page : resolved
 
+    def leads_to?(paths) = !elsewhere? && paths.include?(target)
+
     def from_root = "#{folder.join(written).cleanpath}#{text.delete_prefix(written)}"
 
     private def path = PercentEscapes.read(written)
