@@ -16,7 +16,7 @@ RDoculous is a program, shipped as a Fledge app, that builds a Ruby project's do
 
 The project practices trunk-based development.
 
-- **Run the tests** with `bundle exec rake` before every push.
+- **Run the fast tier of the gate** with `bundle exec rake gate:fast` before every push. `bin/setup` installs a commit hook that runs it. GitHub runs [the whole gate](#quality-gates) after the push.
 - **Check code or tests that behave differently on Windows, on Windows.** This covers anything that reads `File::ALT_SEPARATOR` or `Gem.win_platform?`, and anything that depends on paths, line endings, `fork`, or signals.
 - **Check a change to `.github/workflows/*.yml`** by loading the file with `YAML.safe_load_file` and running each changed `run:` string exactly as YAML parsed it.
 - **When the push is refused because `trunk` moved,** read the diff, rebase, run the gate again if risky, and push again. Read the diff every time, even when the incoming commit messages look unrelated: two changes can rebase cleanly and still break each other.
@@ -50,6 +50,7 @@ For example: `fix(markdown): keep underscores in heading anchors`
 - **Code is a liability.** The more code the project carries, the more can go wrong and the harder it is to maintain.
 - **Improve software design** according to the Boy Scout Rule, with refactorings in separate commits before implementation. Make the change easy (warning: this may be hard), then make the easy change.
 - **TDD tests every change in behavior.** Confirm that each new test fails without the change: a test that passes either way proves nothing.
+- **Put a test in the folder for what it uses.** A test of `lib/` that uses a file, a process, a thread, or a socket goes in `test/integration/`. Any other goes directly in `test/`, and the fast tier runs it.
 - **Update the user documentation** in the same commit as a change to anything users see. Watch your prose style, and use best practices for developer docs.
 -- **Write the doc comment** for every public class, module, constant, and method in the matching `.rbs` declaration in `sig/`. A comment directly above a `def`, `class`, or `module` in `lib/` would be RDoc documentation, which doesn't go in `.rb` files. Don't leave commented-out code, history notes, or decorative divider comments in the source.
 - **Comment why, not what.** Rename a variable or extract a method instead of explaining unclear code. Write a comment for a reason the code can't show, such as a constraint from outside the project or the choice of an algorithm.
@@ -89,7 +90,7 @@ RDoculous reads every file of every version of a project, and writes a site that
 
 ## Quality gates
 
-The quality gates are the checks that `bundle exec rake` runs. Every change has to pass all of them, with zero errors and zero warnings. Their thresholds only ever go up. When a change fails a gate, fix the change; never lower a threshold, turn off a check, or exclude code to get it through.
+The quality gates are the checks that `bundle exec rake` runs. Every change has to pass all of them, with zero errors and zero warnings. The static checks and the unit tests are the gate's fast tier, which `bundle exec rake gate:fast` runs. Their thresholds only ever go up. When a change fails a gate, fix the change; never lower a threshold, turn off a check, or exclude code to get it through.
 
 Coverage is 100% for each file, on every system CI tests. A test skipped on one system can drop that system's branch coverage below 100% and turn its job red, even though every test passes. Never skip a test on one system to make it pass. Pass the system-dependent value in, such as a path separator or a platform flag, so the test runs everywhere.
 

@@ -12,6 +12,18 @@ Gate is separate from CI so that each push has a verdict within minutes. GitHub 
 
 Poka-Yoke Mutation takes far longer than the gate, so it runs only in CI, and the release waits for it.
 
+### Tiers of the gate
+
+Nobody can push more often than the commit hook lets them, so the hook runs only the gate's fast tier, `rake gate:fast`, which has to take under a minute. It has the static checks and the unit tests. The Gate workflow runs every check, the fast tier's included.
+
+- **A test's tier comes from its folder.** A test directly in `test/` never uses a file, a process, a thread, or a socket, and only those tests are in the fast tier. `test/integration/` has the rest of the tests of `lib/`, and `test/gate/` has the tests of the project's tools. A list of the slow tests would need an edit for each new one, and a mark inside a test can be read only after Ruby has loaded every test.
+- **The folders divide the tests by what they use, not by how long they take.** A time limit would put one test in different tiers on different computers. So a test that writes one file in a millisecond is out of the fast tier too.
+- **A test in the wrong folder fails the fast tier,** which refuses it the calls that use files, processes, threads, and sockets. In any other run it would pass, and nobody would learn that it slows the hook.
+- **The coverage floor is outside the fast tier,** since only a run of every test can meet it. A commit that leaves a line of `lib/` untested passes the hook, and its Gate run fails.
+- **So is the build of RDoculous's site,** `rake site`. A broken link in a doc comment also fails only the Gate run.
+
+To find such a failure before the push, run `rake`.
+
 ### Shards of Poka-Yoke Mutation
 
 CI splits Poka-Yoke Mutation's scope into shards, one job each, only because pym 0.2.0 can't verify the whole scope within a job's 60 minutes ([setdef/PokaYokeMutation#170](https://github.com/setdef/PokaYokeMutation/issues/170)). More processes in one job wouldn't help, since pym already starts one for each processor. Once `mise.toml` has a release of pym that can, go back to one job that runs `rake pym`, and delete this section, `tasks/pym/`, and `test/gate/pym_shard_test.rb`.

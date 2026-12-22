@@ -2,23 +2,36 @@
 
 require "open3"
 
-# The checks of the gate, which runs before every commit and push, so it stays
-# about a minute long. Each reads the tree and writes only what no other check
+# Each check of the gate reads the tree and writes only what no other check
 # reads, so they can run in any order, and at once. Poka-Yoke Mutation runs the
 # whole suite once for each mutant, which takes far longer, so `rake pym` runs
 # apart from the gate, after the work it checks.
-GATE = %w[test:ruby rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint reuse:lint alibi site].freeze
 
-desc "Run every check of the gate at once, and fail when any fails"
-task :gate do
-  # Each check runs in a rake of its own, and the gate prints that rake's
-  # output whole once it ends, in the order of GATE. Rake's multitask runs
-  # checks in threads of one process, whose output interleaves line by line.
-  runs = GATE.to_h { |check| [check, Thread.new { Open3.capture2e(Gem.ruby, "-S", "rake", check) }] }
+# The checks that run before every commit, so they have to take under a minute.
+# docs/contributors/releasing.md says what goes in which tier.
+FAST_TIER = %w[test:unit rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint reuse:lint alibi].freeze
+
+# test:ruby runs the unit tests again, because the coverage floor is over every
+# test in one process.
+GATE = [*FAST_TIER, "test:ruby", "site"].freeze
+
+# Each check runs in a rake of its own, and the output of that rake is printed
+# whole once it ends, in the order of +checks+. Rake's multitask runs checks in
+# threads of one process, whose output interleaves line by line.
+def run_at_once(checks)
+  runs = checks.to_h { |check| [check, Thread.new { Open3.capture2e(Gem.ruby, "-S", "rake", check) }] }
   failed = runs.reject do |check, run|
     output, status = run.value
     puts "rake #{check}", output
     status.success?
   end
   abort "The gate failed: #{failed.keys.join(%q(, ))}" unless failed.empty?
+end
+
+desc "Run every check of the gate at once, and fail when any fails"
+task(:gate) { run_at_once(GATE) }
+
+namespace :gate do
+  desc "Run the fast tier of the gate, the static checks and the unit tests, before each commit"
+  task(:fast) { run_at_once(FAST_TIER) }
 end
