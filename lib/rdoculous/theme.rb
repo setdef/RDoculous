@@ -30,7 +30,6 @@ module RDoculous
       super(store, options)
       @partials = self.class.partials(store)
       @branding = Branding.new(options:, look:)
-      @addresses = Addresses.new(options:, look:)
       @navigation = Navigation.of(store, look, part)
     end
 
@@ -42,8 +41,6 @@ module RDoculous
     end
 
     def render(file_name) = @partials.rendering(file_name).map { |partial| @branding.titled { super(partial) } }.join
-
-    def generate_index = @addresses.indexing(files) { super }
 
     def switcher = look.switcher
 
@@ -60,6 +57,6 @@ module RDoculous
 
     private def write_rdoculous_files = FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
 
-    private def added_pages = @navigation.run.added.map { @addresses.added(it) }
+    private def added_pages = @navigation.run.added.map { AddressedPage.of(it, look) }
   end
 end

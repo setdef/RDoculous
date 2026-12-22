@@ -6,6 +6,8 @@ module RDoculous
   class AddressedPage < SimpleDelegator
     attr_reader :canonical_url
 
+    def self.of(page, look) = new(page, look.address(page.path))
+
     def initialize(page, canonical_url)
       super(page)
       @canonical_url = canonical_url

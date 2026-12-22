@@ -5,6 +5,9 @@ module RDoculous
     # The page's canonical address, or nil when pages don't give one.
     attr_reader canonical_url: String?
 
+    # +page+ with its address in the folder of +look+.
+    def self.of: (MainPageCopy | FolderIndex page, Theme::Look look) -> AddressedPage
+
     # +page+ with the address +canonical_url+.
     def initialize: (MainPageCopy | FolderIndex page, String? canonical_url) -> void
 

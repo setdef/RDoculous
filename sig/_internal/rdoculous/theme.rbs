@@ -67,7 +67,6 @@ module RDoculous
 
     @partials: Partials
     @branding: Branding
-    @addresses: Addresses
     @navigation: Navigation
 
     # The theme for the run of +store+ and +options+, which renders +part+ with
@@ -77,9 +76,6 @@ module RDoculous
     # The links from the pages' heads to their Markdown files, before any page is
     # written.
     def alternates: () -> Alternates
-
-    # Writes index.html as Aliki does, with its canonical address.
-    def generate_index: () -> void
 
     # The versions that the page being rendered offers.
     def switcher: () -> Switcher

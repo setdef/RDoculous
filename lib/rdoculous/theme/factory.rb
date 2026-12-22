@@ -3,12 +3,18 @@
 module RDoculous
   class Theme
     class Factory < Data.define(:theme, :look, :part)
-      def new(store, options) = theme.new(store, options, look, part)
+      def new(store, options) = theme.new(store, for_generator(options), look, part)
 
       def run(arguments)
         written(arguments)
       rescue RDoc::Error => error
         raise stopped_by(error)
+      end
+
+      private def for_generator(options)
+        # RDoc takes the address of an index without a main page from the
+        # generator's options, and every other page's from the store's.
+        options.dup.tap { it.canonical_root = look.address(Page::MAIN) }
       end
 
       private def written(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }.store

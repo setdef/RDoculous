@@ -101,9 +101,6 @@ module RDoc
         def read: (encoding: ::Encoding) -> String
       end
 
-      # Each file RDoc parsed, sorted by path, once the generator has set up.
-      def files: () -> Array[TopLevel]
-
       # Each class and module RDoc found, sorted by name, once the generator
       # has set up.
       def classes: () -> Array[ClassModule]

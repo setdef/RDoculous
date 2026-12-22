@@ -18,7 +18,9 @@ module RDoculous
 
       def initialize: (theme: singleton(Theme), look: Look, part: _Part) -> void
 
-      # The generator for the run of +store+ and +options+. RDoc calls it.
+      # The generator for the run of +store+ and +options+, with a copy of
+      # +options+ whose canonical_root is the address of index.html. RDoc calls
+      # it.
       def new: (RDoc::Store store, RDoc::Options options) -> Theme
 
       # Runs RDoc on +arguments+, its command line but for the title, the style
@@ -28,6 +30,8 @@ module RDoculous
       def run: (Array[String] arguments) -> RDoc::Store
 
       private
+
+      def for_generator: (RDoc::Options options) -> RDoc::Options
 
       def written: (Array[String] arguments) -> RDoc::Store
 

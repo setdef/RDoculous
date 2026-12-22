@@ -216,7 +216,7 @@ RDoculous sets RDoc's `canonical_root` option to the address of each run's folde
 
 Traps:
 
-- RDoc gives a page without a `current` object, such as an index without a main page, the bare `canonical_root`.
+- An index without a main page has no `current` object, so RDoc gives it the bare `canonical_root` of the generator's options. RDoc makes every other page's address from the store's options. RDoculous therefore gives the generator a copy of the options, whose `canonical_root` is the address of `index.html`.
 - RDoc takes a page's address from its file's path, so it would give a second page of one file, as the main page's copy is, the first page's address.
 
 ### Docs at the root
