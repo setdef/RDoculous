@@ -9,11 +9,14 @@ class OutputFolderTest < Minitest::Test
     @parent = Dir.mktmpdir("rdoculous-output-folder-test-")
     @path = File.join(@parent, "public")
     @signals = []
+    # RDoc writes this time into created.rid in place of the one it's given.
+    @epoch = ENV.delete("SOURCE_DATE_EPOCH")
   end
 
   def teardown
     @signals.each(&:disarm)
     FileUtils.rm_rf(@parent)
+    ENV["SOURCE_DATE_EPOCH"] = @epoch
   end
 
   def test_makes_a_missing_folder_and_puts_what_the_block_wrote_in_it_and_nothing_beside_it
@@ -79,6 +82,22 @@ class OutputFolderTest < Minitest::Test
   def test_leaves_a_folder_rdoc_writes_into
     write("Old.")
     rdoc(@path)
+
+    assert_path_exists File.join(@path, "Cart.html")
+  end
+
+  def test_writes_into_created_rid_the_time_the_build_started_so_rdoc_takes_the_folder_without_force_update
+    earliest = Time.at(Time.now.to_i)
+    building = nil
+    RDoculous::OutputFolder.new(@path).write do
+      building = Time.now
+      # created.rid has whole seconds, so a time taken after the build falls
+      # in a later one.
+      sleep 0.01 until Time.now.to_i > building.to_i
+    end
+
+    assert_includes earliest..building, Time.rfc2822(File.foreach(File.join(@path, "created.rid")).first.to_s.chomp)
+    rdoc(@path, "--no-force-update")
 
     assert_path_exists File.join(@path, "Cart.html")
   end
@@ -180,9 +199,9 @@ class OutputFolderTest < Minitest::Test
   # Runs RDoc, as `rdoc --output` does, on one file, into +folder+. RDoculous
   # prepends FlaglessOutput to RDoc's runner, so this calls the method it
   # wraps, which keeps created.rid as `rdoc` does.
-  private def rdoc(folder) = Dir.mktmpdir do |project|
+  private def rdoc(folder, *flags) = Dir.mktmpdir do |project|
     File.write(File.join(project, "cart.rb"), "# A cart.\nclass Cart; end\n")
     document = RDoc::RDoc.instance_method(:document).super_method
-    Dir.chdir(project) { document.bind_call(RDoc::RDoc.new, ["--quiet", "--output", folder, "cart.rb"]) }
+    Dir.chdir(project) { document.bind_call(RDoc::RDoc.new, ["--quiet", *flags, "--output", folder, "cart.rb"]) }
   end
 end
