@@ -1,75 +1,63 @@
 module RDoculous
   class Theme
-    # How each page of a version's docs looks: the project's name in its
-    # title, the version switcher, the theme and the project's style sheets,
-    # and which pages the sidebars list.
+    # How the pages of a version's docs look, and what they show besides its
+    # files.
     class Look < Data
-      # How the pages of every version of +project+ look: with the project's
-      # name, its switcher, its sidebar settings, and the theme its settings
-      # name, with the project's style sheets as written into the folder
-      # +sheets+.
+      # The look of every page of +project+, without a current version. Writes
+      # the project's style sheet into the folder +sheets+, which must last
+      # until the pages are written.
       def self.of: (Project project, String sheets) -> Look
 
       # The project's name.
       attr_reader name: String
 
-      # The switcher that each page shows.
+      # The versions that each page offers.
       attr_reader switcher: Switcher
 
-      # The theme that renders each page, and the project's style sheets that
-      # each page links after the theme's.
+      # The theme and style sheets.
       attr_reader style: Style
 
-      # Which pages the sidebars list.
+      # What the sidebars list.
       attr_reader sidebar: Sidebar
 
       # Where the pages are.
       attr_reader location: Location
 
-      # The look of pages at +location+, or at the site's root, titled
-      # with +name+, showing +switcher+, styled as +style+ says, or by
-      # RDoculous' theme alone, and listing the pages +sidebar+ shows, or
-      # every page.
+      # The look of the project +name+. By default, it has Style::DEFAULT, a
+      # sidebar of every page, and pages at the site's root.
       def self.new: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> instance
 
-      # The look of pages at +location+, or at the site's root, titled
-      # with +name+, showing +switcher+, styled as +style+ says, or by
-      # RDoculous' theme alone, and listing the pages +sidebar+ shows, or
-      # every page.
       def initialize: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> void
 
-      # The versions that the look's switcher lists.
+      # Every version that the pages offer.
       def versions: () -> Array[_Version]
 
-      # The folder of the site that holds the pages, from which each page
-      # leads its links to the site's root.
+      # The folder of the site that holds the pages.
       def folder: () -> SiteFolder
 
-      # The canonical address of +page+, a path in the folder, or of the
-      # folder itself, with a final slash; nil when pages give none.
+      # The canonical address of +page+, a path in the folder, or of the folder
+      # itself. Nil when pages don't give one.
       def address: (?String page) -> String?
 
-      # Whether each page gives a canonical address.
+      # Whether the pages give canonical addresses.
       def addressed?: () -> bool
 
-      # What the site has beside the versions for the look's theme.
+      # What the site holds for the theme besides its versions' docs.
       def beside_versions: () -> Array[_SitePart]
 
-      # The look of the pages of +version+, whose switcher shows it as the
-      # current version, in +folder+ of the site, or in the version's folder.
+      # The look of the pages of +version+, in +folder+ of the site, by default
+      # the version's.
       def showing: (_Version version, ?SiteFolder folder) -> Look
 
-      # What RDoc takes as the generator of a run over +part+: it makes a
-      # theme of the style's class, which renders the part with this look.
+      # The generator, for RDoc, of a run over +part+.
       def factory: (_Part part) -> Factory
 
-      # The title that the partials of a page show, given +title+, which RDoc
-      # takes for the page's <title> too: the project's name when the
-      # switcher offers a choice of versions, since the switcher shows the
-      # version, and +title+, name and version, when the site has one version.
+      # The title that a page's partials show, given +title+, the page's whole
+      # title: the project's name alone when the switcher shows the version, or
+      # else +title+.
       def brand: (String title) -> String
 
-      # RDoc's arguments for the title of +part+'s pages, then the style's.
+      # RDoc's arguments for the title and style sheets of the pages of +part+.
       def arguments: (_Part part) -> Array[String]
     end
   end

@@ -1,34 +1,29 @@
 module RDoculous
   class Theme
-    # The partials that RDoculous renders in place of each of Aliki's that it
-    # changes, in order: Aliki's own by its name, and RDoculous' by its full
-    # path.
+    # Which partials a theme renders in place of Aliki's.
     class Partials < Data
-      # The partials of the run whose store holds classes or modules.
+      # The partials for a run with classes or modules.
       ALL: Hash[String, Array[String]]
 
-      # ALL for a run whose store holds no classes or modules, such as the
-      # docs of a project without lib/ and sig/: Aliki's list of them
-      # renders as nothing.
+      # The partials for a run without any, which leave out Aliki's list of
+      # them.
       CLASSLESS: Hash[String, Array[String]]
 
-
-      # The partials, by the name of the partial of Aliki's that each
-      # replaces.
+      # The names of the partials to render for each of Aliki's that is
+      # replaced, by its name. RDoculous' partials are full paths.
       attr_reader changed: Hash[String, Array[String]]
 
-      # The partials for the run whose files +store+ holds.
+      # The partials for the run of +store+.
       def self.of: (RDoc::Store store) -> instance
 
-      # The partials that +changed+ lists.
+      # The partials in +changed+.
       def self.new: (changed: Hash[String, Array[String]]) -> instance
                   | (Hash[String, Array[String]] changed) -> instance
 
-      # The partials that +changed+ lists.
       def initialize: (changed: Hash[String, Array[String]]) -> void
 
-      # The partials to render in place of the partial of Aliki's named
-      # +file_name+: that partial alone when RDoculous doesn't change it.
+      # The partials to render, in order, for the partial +file_name+: itself
+      # when it isn't replaced, and none when it is left out.
       def rendering: (String file_name) -> Array[String]
     end
   end

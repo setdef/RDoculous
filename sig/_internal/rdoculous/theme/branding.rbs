@@ -1,30 +1,26 @@
 module RDoculous
   class Theme
-    # The title that the partials of a page show, which the look gives them,
-    # while the page's <title> is still RDoc's title, with the version that
-    # crawlers read.
+    # Swaps the title in a run's options for the one that partials show
+    # (Look#brand).
     class Branding < Data
-      # The options that RDoc gave the run.
+      # The run's options.
       attr_reader options: RDoc::Options
 
-      # What gives the partials their title.
+      # How the pages look.
       attr_reader look: Look
 
-      # The branding of +options+' title as +look+ says.
+      # The branding of +options+, by +look+.
       def self.new: (options: RDoc::Options, look: Look) -> instance
                   | (RDoc::Options options, Look look) -> instance
 
-      # The branding of +options+' title as +look+ says.
       def initialize: (options: RDoc::Options, look: Look) -> void
 
-      # Yields while the options' title is the one that the look gives the
-      # partials, and puts the title back after, even when the block raises.
+      # Returns what the block returns. The options have the partials' title
+      # until the block ends or raises.
       def titled: [T] () { () -> T } -> T
 
       private
 
-      # Yields while the options' title is +title+, and puts the title back
-      # after, even when the block raises.
       def holding: [T] (String title) { () -> T } -> T
     end
   end

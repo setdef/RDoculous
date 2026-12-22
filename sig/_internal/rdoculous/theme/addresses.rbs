@@ -1,39 +1,31 @@
 module RDoculous
   class Theme
-    # The canonical address of each page of a run that RDoc's canonical_root
-    # doesn't give by itself: the index without a main page, and the pages
-    # that RDoc doesn't render.
+    # Gives canonical addresses to the pages of a run that RDoc doesn't give
+    # the right one.
     class Addresses < Data
-      # RDoc's settings for the run.
+      # The run's options.
       attr_reader options: RDoc::Options
 
-      # How each page of the run looks.
+      # How the pages look.
       attr_reader look: Look
 
-      # The addresses of a run with +options+, whose pages look as +look+
-      # says.
+      # The addresses of the pages of a run with +options+ and +look+.
       def self.new: (options: RDoc::Options, look: Look) -> instance
 
-      # The addresses of a run with +options+, whose pages look as +look+
-      # says.
       def initialize: (options: RDoc::Options, look: Look) -> void
 
-      # Yields to render the index of the run that parsed +files+, with the
-      # address of index.html as RDoc's canonical_root when the run has no
-      # main page, then sets the folder's address back.
+      # Yields to write index.html. Without a main page among +files+, the
+      # options' canonical_root is that page's address until the block ends or
+      # raises.
       def indexing: (Array[RDoc::TopLevel] files) { () -> void } -> void
 
-      # +page+, one that RDoc doesn't render by itself, with its canonical
-      # address.
+      # +page+ with its canonical address.
       def added: (MainPageCopy | FolderIndex page) -> AddressedPage
 
       private
 
-      # Whether the run has a main page among +files+.
       def main_page?: (Array[RDoc::TopLevel] files) -> bool
 
-      # Sets the address of +page+, a path in the folder, as RDoc's
-      # canonical_root.
       def give: (String page) -> void
     end
   end

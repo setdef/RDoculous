@@ -1,43 +1,35 @@
 module RDoculous
   class Theme
-    # How each page is styled: the class of theme that renders it, and the
-    # project's style sheets, which each page links after the theme's.
+    # The theme of a site's pages, and the project's style sheets.
     class Style < Data
-      # RDoculous' theme, with no style sheet of the project's.
+      # The aliki theme, without a style sheet of the project's.
       DEFAULT: Style
 
-      # The class of the themes that render the pages: Theme, or a subclass
-      # of it.
+      # The class of the theme.
       attr_reader theme: singleton(Theme)
 
       # The paths of the project's style sheets.
       attr_reader sheets: Array[String]
 
-      # Pages rendered by themes of the class +theme+, which link the style
-      # sheets at +sheets+ after the theme's.
+      # The style of +theme+, with the project's +sheets+.
       def self.new: (theme: singleton(Theme), sheets: Array[String]) -> instance
                   | (singleton(Theme) theme, Array[String] sheets) -> instance
 
-      # Pages rendered by themes of the class +theme+, which link the style
-      # sheets at +sheets+ after the theme's.
       def initialize: (theme: singleton(Theme), sheets: Array[String]) -> void
 
-      # The paths of the style sheets that RDoc copies into the docs and that
-      # each page links after the theme's others: the theme's, then the
-      # project's.
+      # The style sheets for RDoc to copy into each version's docs, in the
+      # order pages link them.
       def files: () -> Array[String]
 
-      # RDoc's arguments for the style sheets that it copies into the docs and
-      # that each page links after the theme's others: the theme's, then the
-      # project's, in that order, since RDoc links them in the order given.
+      # RDoc's arguments for #files.
       def arguments: () -> Array[String]
 
-      # This style, with the paths that the block gives for the copies of the
-      # project's style sheets, which it takes, in place of theirs.
+      # The style with the paths that the block returns in place of #sheets,
+      # which it takes.
       def copied: () { (Array[String] sheets) -> Array[String] } -> Style
 
-      # The paths from the site's root of every style sheet that each page in
-      # the folder +docs+ links, in order: the theme's, then the project's.
+      # The path in the site of every style sheet that the pages in the folder
+      # +docs+ link, in order. The project's come last.
       def linked: (SiteFolder docs) -> Array[String]
     end
   end

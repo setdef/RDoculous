@@ -1,13 +1,11 @@
 module RDoculous
   class Theme
-    # The folio theme: each page reads as a sheet of a standards manual, with
-    # the project's tint kept for where the reader stands, and each member of
-    # a class set beside its Ruby notation, such as ::new or #brew.
+    # The folio theme.
     class Folio < Templated
       # folio.
       def self.basename: () -> String
 
-      # Archivo's upright Latin face, which every page sets its text in.
+      # The font of the pages' text.
       def self.preloaded_fonts: () -> Array[String]
     end
   end

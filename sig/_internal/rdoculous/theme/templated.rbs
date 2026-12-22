@@ -1,92 +1,81 @@
 module RDoculous
   class Theme
-    # A theme that renders every page from templates of its own, in its own
-    # folder, in place of Aliki's. It keeps Aliki's generation, its search and
-    # the index it searches, and the ids of each class page, so links and the
-    # link check work as with RDoculous' theme. Each such theme names its
-    # folder, its style sheet, and the files it copies beside them.
+    # A theme that renders templates of its own. A subclass defines .basename
+    # and .preloaded_fonts, and its folder has its templates, a style sheet
+    # with its base name, and a fonts folder. Class pages must keep Aliki's
+    # ids, which the link check expects.
     class Templated < Theme
-      # The folder of what every theme of its own templates may share.
+      # The folder of what these themes share.
       FOLDER: String
 
-      # The page head that every such theme's _head.rhtml renders: the
-      # page's metadata, its style sheets and scripts, and a preload of each
-      # font the theme names.
+      # The full path of the partial for a page's head. A theme's _head.rhtml
+      # renders it.
       HEAD: String
 
-      # The script that every such theme's pages load: the scheme toggle, the
-      # search, the prose's headings in "On this page", the mark on the
-      # reader's section, and a scrolling region around each table.
+      # The script that every page of these themes loads.
       THEME_SCRIPT: String
 
-      # The scripts of Aliki's that each page loads, from Aliki's folder: its
-      # search, and its highlighters of C and shell.
+      # The names of Aliki's scripts that every page loads.
       ALIKI_SCRIPTS: Array[String]
 
       @aliki_scripts: Array[String]
       @template_dir: Pathname
 
-      # The base name of the theme's folder, beside this class's file, and
-      # of its style sheet in that folder: folio for the folio theme.
+      # The name of the theme's folder and style sheet. Only a subclass defines
+      # it.
       def self.basename: () -> String
 
-      # The folder of the theme's templates, style sheet, script, and fonts.
+      # The full path of the theme's folder.
       def self.folder: () -> String
 
-      # An empty list: every version's pages link the theme's style sheets from the
-      # site's theme folder.
+      # An empty array, since the site has one copy of the style sheets for all
+      # versions.
       def self.style_sheets: () -> Array[String]
 
-      # The colors of code, then the theme's style sheet, so the theme's
-      # rules come later in the cascade.
+      # The theme's style sheets, in the order pages link them.
       def self.shared_style_sheets: () -> Array[String]
 
-      # The theme's scripts, which each page loads after Aliki's, in order:
-      # the script of every such theme.
+      # The theme's scripts, in the order pages load them. A subclass can add
+      # its own to these.
       def self.scripts: () -> Array[String]
 
-      # What the site has once, beside the versions, for every page to
-      # load: the theme's style sheets, the notice that the license of the
-      # colors of code asks to accompany them, the theme's scripts, and the
-      # folder of the fonts its style sheet loads, with their licenses.
+      # The theme's style sheets, scripts, and fonts, and the notices of their
+      # licenses.
       def self.beside_versions: () -> Array[Shared]
 
-      # The paths in the site's theme folder of the fonts that each page has
-      # the browser fetch before its style sheets ask for them.
+      # The paths in the site's theme folder of the fonts that a browser should
+      # fetch first. Only a subclass defines it.
       def self.preloaded_fonts: () -> Array[String]
 
-      # The paths from the site's root of the theme's style sheets, in the
-      # order each page links them. They are the same for the docs in any
-      # folder, since they lead to the site's theme folder.
+      # The paths in the site of the theme's style sheets, in order, whatever
+      # folder the docs are in.
       def self.linked_style_sheets: (SiteFolder _docs) -> Array[String]
 
-      # No partial in place of any of Aliki's: each name renders the partial of
-      # that name in the theme's folder.
+      # Partials that replace none. The theme's folder has each of its partials
+      # by name.
       def self.partials: (RDoc::Store _store) -> Partials
 
-      # The theme that renders +part+, whose files +store+ holds, as
-      # +options+ say, in the theme's templates, with +look+'s switcher on
-      # each page and the pages +look+'s sidebar shows in its index.
+      # The theme for the run of +store+ and +options+, which renders +part+
+      # with +look+. RDoc makes it through a Factory.
       def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
 
-      # Writes a project's style sheets, Aliki's scripts of search and
-      # highlighting, RDoculous' script, and the notice of Aliki's license
-      # into the docs' folder.
+      # Writes what the docs need in their folder, which must be the current
+      # folder: Aliki's scripts and license, RDoculous' script, and the
+      # project's style sheets.
       def write_style_sheet: () -> void
 
-      # The path to the site's theme folder from the page whose path to the
-      # root of the docs is +prefix+.
+      # The path to the site's theme folder from a page whose path to the root
+      # of the docs is +prefix+.
       def shared: (Pathname prefix) -> Pathname
 
-      # The project's name, which each page shows.
+      # The project's name.
       def project: () -> String
 
-      # The versions that each page links.
+      # The versions that the page being rendered links.
       def versions: () -> Versions
 
-      # The list of the run's classes and modules, on the page whose path to
-      # the root of the docs is +prefix+, which marks +current+ when it is
-      # one of them.
+      # The list of classes and modules, on the page whose path to the root of
+      # the docs is +prefix+. +current+ is the one being read, or nil.
       def class_index: (Pathname prefix, RDoc::ClassModule? current) -> ClassIndex
     end
   end

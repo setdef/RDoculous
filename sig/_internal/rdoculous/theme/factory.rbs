@@ -1,63 +1,44 @@
 module RDoculous
   class Theme
-    # What RDoc takes as a run's generator: RDoc makes the generator with
-    # options.generator.new(store, options), as it would make one from a
-    # generator's class.
+    # What to give RDoc as the generator of a run, in place of a class, so that
+    # the generator has a look and a part too.
     class Factory < Data
-      # The class of the themes this factory makes: Theme, or a subclass of it
-      # that renders its own templates.
+      # The class of the generator.
       attr_reader theme: singleton(Theme)
 
-      # How each page of the run looks.
+      # How the pages look.
       attr_reader look: Look
 
       # What the run renders.
       attr_reader part: _Part
 
-      # The factory of the +theme+ class's themes, which render +part+ as +look+
-      # says.
+      # A factory of +theme+ generators, which render +part+ with +look+.
       def self.new: (singleton(Theme) theme, Look look, _Part part) -> instance
                   | (theme: singleton(Theme), look: Look, part: _Part) -> instance
 
-      # The factory of the +theme+ class's themes, which render +part+ as +look+
-      # says.
       def initialize: (theme: singleton(Theme), look: Look, part: _Part) -> void
 
-      # The theme, of the factory's theme class, that renders the part, whose
-      # files +store+ holds, as +options+ say, with the look's switcher on each
-      # page.
+      # The generator for the run of +store+ and +options+. RDoc calls it.
       def new: (RDoc::Store store, RDoc::Options options) -> Theme
 
-      # Runs RDoc on its command line +arguments+, with this factory as the
-      # run's generator and the look's title and style sheets, and returns the run's store, which holds what RDoc read.
-      # When a page has a fault that RDoculous names with an Error, raises that
-      # Error, with the part's label before its message, in place of the
-      # RDoc::Error that RDoc raises for it.
+      # Runs RDoc on +arguments+, its command line but for the title, the style
+      # sheets, and the generator, and returns the run's store. Raises Error,
+      # with the part's label, for a fault that RDoculous finds in a page, and
+      # RDoc::Error for any other.
       def run: (Array[String] arguments) -> RDoc::Store
 
       private
 
-      # Runs RDoc on +arguments+, and returns the run's store.
       def written: (Array[String] arguments) -> RDoc::Store
 
-      # The error to raise for +error+, which RDoc raised for a page: the
-      # RDoculous Error that RDoc wrapped, with the part's label before its
-      # message, or else +error+.
       def stopped_by: (RDoc::Error error) -> (Error | RDoc::Error)
 
-      # RDoc's settings for +arguments+, placed by the part, with this factory
-      # as the generator.
       def options: (Array[String] arguments) -> RDoc::Options
 
-      # Gives +options+ what the look has that RDoc has no argument for, and
-      # this factory as the generator.
       def render_with_look: (RDoc::Options options) -> void
 
-      # RDoc's settings for the look and +arguments+.
       def parsed: (Array[String] arguments) -> RDoc::Options
 
-      # RDoc's arguments for the look's title and style sheets, then
-      # +arguments+.
       def with_look: (Array[String] arguments) -> Array[String]
     end
   end
