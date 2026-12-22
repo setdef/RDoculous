@@ -11,7 +11,7 @@ class CanonicalRootTest < Minitest::Test
 
   def test_gives_a_page_at_the_site_s_root_the_root_s_address_and_its_path = assert_equal "https://example.com/index.html", root("https://example.com").address(RDoculous::SiteFolder::ROOT, "index.html")
 
-  def test_gives_a_folder_its_address_with_a_final_slash = assert_equal %w[https://example.com/docs/trunk/ https://example.com/docs/], [TRUNK, RDoculous::SiteFolder::ROOT].map { root("https://example.com/docs").address(it) }
+  def test_gives_a_folder_its_address_with_a_final_slash = assert_equal %w[https://example.com/docs/trunk/ https://example.com/docs/], [TRUNK, RDoculous::SiteFolder::ROOT].map { root("https://example.com/docs").address(it, "") }
 
   def test_reads_an_absolute_http_or_https_address = assert_equal [true] * 5, %w[https://example.com https://example.com/docs/ http://example.com:8080/docs HTTPS://example.com https://127.0.0.1/a%20b/].map { RDoculous::CanonicalRoot.address?(it) }
 

@@ -5,7 +5,7 @@ module RDoculous
     NONE: NoCanonicalRoot
 
     # Nil.
-    def address: (SiteFolder _folder, ?String _page) -> nil
+    def address: (SiteFolder _folder, String _page) -> nil
 
     # False.
     def addressed?: () -> false

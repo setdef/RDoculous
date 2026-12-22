@@ -28,7 +28,7 @@ module RDoculous
 
     def self.web?(uri) = uri.is_a?(URI::HTTP) && !uri.host.to_s.empty?
 
-    def address(folder, page = "") = File.join(url, folder.join(page))
+    def address(folder, page) = File.join(url, folder.join(page))
 
     def addressed? = true
   end

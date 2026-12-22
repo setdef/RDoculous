@@ -2,8 +2,8 @@ module RDoculous
   # Which site the pages give as canonical.
   interface _Canonical
     # The canonical address of +page+, a path in +folder+ of the site, or of
-    # the folder itself. Nil when pages don't give one.
-    def address: (SiteFolder folder, ?String page) -> String?
+    # the folder itself for an empty +page+. Nil when pages don't give one.
+    def address: (SiteFolder folder, String page) -> String?
 
     # Whether pages give canonical addresses. Copies of one page in two folders
     # then differ.
@@ -49,8 +49,8 @@ module RDoculous
                   | (String url) -> void
 
     # The canonical address of +page+, a path in +folder+ of the site, or of
-    # the folder itself, with a slash at its end.
-    def address: (SiteFolder folder, ?String page) -> String
+    # the folder itself, with a slash at its end, for an empty +page+.
+    def address: (SiteFolder folder, String page) -> String
 
     # True.
     def addressed?: () -> true
