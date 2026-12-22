@@ -3,6 +3,9 @@ module RDoculous
     module Block
       # Raw HTML. It satisfies _Block.
       class Raw < Data
+        # What cleans the HTML of what its page hides from a reader.
+        SANITIZER: GitHubMarkdown::Sanitizer
+
         # The element.
         attr_reader element: RDoc::Markup::Raw
 
@@ -14,6 +17,10 @@ module RDoculous
         # The HTML, cleaned as Prose#raw cleans it, or an empty array when
         # nothing is left.
         def nodes: (Prose prose) -> Array[Commonmarker::Node]
+
+        private
+
+        def shown: (Counterpart counterpart) -> String
       end
     end
   end

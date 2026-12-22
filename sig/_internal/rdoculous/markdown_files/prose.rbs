@@ -5,9 +5,6 @@ module RDoculous
       # The deepest level of a heading.
       DEEPEST: Integer
 
-      # What cleans raw HTML for a Markdown file.
-      SANITIZER: GitHubMarkdown::Sanitizer
-
       # RDoc's formatter of the page that shows the markup.
       attr_reader formatter: RDoc::Markup::ToHtmlCrossref
 
@@ -51,10 +48,6 @@ module RDoculous
       # The heading +text+, in RDoc's markup, at +level+ and #depth more, but
       # never past DEEPEST.
       def heading: (Integer level, String text) -> Commonmarker::Node
-
-      # The block of the raw HTML +html+, cleaned, in an array, which is empty
-      # when nothing is left.
-      def raw: (String html) -> Array[Commonmarker::Node]
 
       private
 

@@ -5,11 +5,6 @@ module RDoculous
     class Prose < Data.define(:formatter, :counterpart, :depth)
       DEEPEST = 6
 
-      # A comment, a script, or a style sheet in raw HTML is there for a
-      # browser, and no reader of the page sees it. The allowlist needs the
-      # screens, since it lets through any video.
-      SANITIZER = GitHubMarkdown::Sanitizer.new(filters: [*GitHubMarkdown::Screen.all, PageUrls.new])
-
       # RDoc warned of each reference that leads nowhere when it wrote the
       # page, so the formatter of the Markdown file doesn't.
       def self.of(path, context, pages) = new(formatter: RDoc::Markup::ToHtmlCrossref.new(path, context, warn_missing_rdoc_ref: false), counterpart: Counterpart.new(page: path, pages:))
@@ -29,8 +24,6 @@ module RDoculous
       def language(code) = formatter.parseable?(code) ? "ruby" : ""
 
       def heading(level, text) = Nodes.heading([level + depth, DEEPEST].min, phrase(text))
-
-      def raw(html) = [SANITIZER.clean(html, counterpart:).strip].reject(&:empty?).map { Nodes.html(it) }
 
       private def inline(html) = InlineHtml.nodes(html, counterpart)
     end
