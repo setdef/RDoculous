@@ -9,17 +9,17 @@ module RDoculous
         def show: (VisibleHtml html) -> void
       end
 
-      # The types of nodes of raw HTML.
-      RAW: Array[Symbol]
+      # The kind of each type of node that isn't a PlainPiece.
+      KINDS: Hash[Symbol, untyped]
 
-      # Whether +node+ is raw HTML.
-      def self.raw?: (Commonmarker::Node node) -> bool
-
-      # The pieces of the document +root+, in order, each before those in it.
+      # Each piece of the document +root+, in order, each before those in it.
       def self.all: (Commonmarker::Node root) -> Array[_Piece]
 
-      # +node+ as a piece.
+      # The piece that +node+ is.
       def self.of: (Commonmarker::Node node) -> _Piece
+
+      # The kind of piece that +node+ is.
+      def self.kind: (Commonmarker::Node node) -> untyped
     end
   end
 end

@@ -26,7 +26,7 @@ module RDoculous
 
       def lead_from(rendering) = origin.reading { @shown.lead_from(rendering) }
 
-      def written = Tree.new(CONVERTER.parse(@text).tap { FrontMatter.quote(it) })
+      def written = Tree.new(CONVERTER.parse(@text))
 
       private def page_ids = @page_ids ||= PageIds.of(html(page: Page::MAIN))
     end

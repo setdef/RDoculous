@@ -3,13 +3,13 @@
 module RDoculous
   module MarkdownFiles
     module Piece
-      RAW = %i[html_block html_inline].freeze
-
-      def self.raw?(node) = RAW.include?(node.type)
+      KINDS = { frontmatter: FrontPiece, html_block: RawPiece, html_inline: RawPiece }.freeze
 
       def self.all(root) = root.walk.map { of(it) }
 
-      def self.of(node) = (raw?(node) ? RawPiece : PlainPiece).new(node:)
+      def self.of(node) = kind(node).new(node:)
+
+      def self.kind(node) = KINDS.fetch(node.type, PlainPiece)
     end
   end
 end

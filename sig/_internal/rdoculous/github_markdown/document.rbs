@@ -13,9 +13,7 @@ module RDoculous
       # The document of +text+, the UTF-8 text of the file of +origin+.
       def initialize: (String text, Origin origin) -> void
 
-      # The file as its author wrote it, parsed again: code stays code, and
-      # front matter is a block of YAML. Changes to the tree don't change the
-      # document.
+      # The text parsed anew, as its author wrote it.
       def written: () -> Tree
 
       # Changes the URLs of the page's links and images to those that

@@ -6,7 +6,7 @@ module RDoculous
       def show(html) = (node.delete if html.hides? && whole?)
 
       # A piece that holds raw HTML may hold the end of what hides it.
-      private def whole? = node.walk.none? { Piece.raw?(it) }
+      private def whole? = node.walk.none? { Piece.kind(it) == RawPiece }
     end
   end
 end

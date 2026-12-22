@@ -1,0 +1,24 @@
+module RDoculous
+  module MarkdownFiles
+    # A page's front matter. It satisfies Piece::_Piece.
+    class FrontPiece < Data
+      # The front matter's node.
+      attr_reader node: Commonmarker::Node
+
+      # The front matter of +node+.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Puts a block of its YAML in its place, or takes it out when it holds
+      # nothing.
+      def show: (VisibleHtml _html) -> void
+
+      private
+
+      def block: () -> Commonmarker::Node
+
+      def yaml: () -> String
+    end
+  end
+end

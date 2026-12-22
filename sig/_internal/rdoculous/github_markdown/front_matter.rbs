@@ -12,10 +12,6 @@ module RDoculous
       # with the HTML that shows it.
       def self.rewrite: (Commonmarker::Node root) -> void
 
-      # Replaces the front matter in the document of +root+, if it has any,
-      # with a block of its YAML.
-      def self.quote: (Commonmarker::Node root) -> void
-
       # The front matter in the document of +root+, in an array, which is empty
       # when there is none.
       def self.all: (Commonmarker::Node root) -> Array[instance]
@@ -28,21 +24,11 @@ module RDoculous
       # Replaces the node with the HTML that shows it (Text#html).
       def show: () -> void
 
-      # Replaces the node with a block of its YAML (Text#yaml), or removes it
-      # when that is empty.
-      def quote: () -> void
-
       private
 
       def shown: () -> Commonmarker::Node
 
       def html: () -> String
-
-      def quotation: () -> Commonmarker::Node
-
-      def yaml: () -> String
-
-      def text: () -> Text
     end
   end
 end
