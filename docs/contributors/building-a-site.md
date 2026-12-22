@@ -192,6 +192,26 @@ Traps:
 - RDoc gives the main page's file the path `index.html`. The sidebar lists the file at its own page, so compare `http_url`, not `path`, to find the page being read.
 - Aliki takes a page's description from its first run of words that ends with a period and has neither a slash nor a colon, so an index's text is a sentence without a path.
 
+## Markdown files of pages
+
+Each page has a Markdown file beside it, so that an agent, or a person who gives the page to one, reads it without the HTML of its header, its sidebar, and its scripts.
+
+- **A file is made from what its page is made from, never from the page's HTML:** RDoc's parsed comments, a guide's Markdown, and what `ClassPage` has of a class. So a class has the same file in every theme, and a change to a template can't break it.
+- **commonmarker writes each file from a tree of nodes,** which escapes text such as `*args` and keeps code as it is. RDoc's `ToMarkdown` loses links to classes and methods, doesn't escape such text, drops a code block's language and a table's cells, and wraps lines at 78 columns (checked 2026-12-22 with RDoc 8.1.0).
+- **Each line of RDoc's markup becomes HTML before it becomes nodes,** because RDoc works out which words are links to classes and methods in its HTML formatter alone.
+- **The version and a class's signatures come first,** since an agent may read only the start of a file.
+- **The page's sanitizer finds what a guide's raw HTML hides,** such as a comment or a script, so the file and the page can't disagree about it.
+- **Each part of a file starts at the first level of heading,** and what holds the part moves its headings down, so no part has to be told how deep it is.
+
+A file of the project's that RDoculous copies can have the path of a page's Markdown file. The copied file stays, because the links in the project's docs lead to it. RDoculous learns which files to copy only as it renders the pages that link to them, so it renders the few pages that lose their Markdown file a second time, without the link in their heads. It writes the front page's Markdown file after every version, so that it can tell which first pages lost theirs.
+
+One partial writes the link in the head of every theme's pages. RDoc puts a page's template right after `_head.rhtml` and leaves the head open, so what RDoculous puts before the template is in the head too.
+
+Traps:
+
+- What a class's page shows is in each theme's templates and in `MarkdownFiles`, and no test compares the two. Change both.
+- The link check reads the notes of pages, not Markdown files. A test follows the links of a built version's Markdown files instead.
+
 ## Versions and their folders
 
 A release is a tag that RubyGems reads as a version, ordered as RubyGems orders versions, because a Ruby project's version is its gem's. Releases are chosen from the tags alone, before any file is read. The `versions` and `root` settings are each read as an object of a class for each value, `Lineup` and `Root`, so no other code asks which value a project has.
@@ -285,3 +305,4 @@ Trap: a page that no run noted, such as a folder's index, has no anchors, so a l
 - It doesn't order the sidebar's pages by title, but by their files' paths.
 - It doesn't add anything to the search, which is Aliki's and finds only classes, modules, constants, and methods. A reader finds guides and source files in the sidebar.
 - It doesn't color the source on a file's page, except Ruby.
+- It doesn't put the source code of methods in a page's Markdown file. The code would add 38% to the Markdown of RuboCop 1.93.0 and about 47% to that of RDoc 8.1.0 (checked 2026-12-22).
