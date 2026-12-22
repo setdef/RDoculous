@@ -8,13 +8,13 @@ class OutputFolderTest < Minitest::Test
   def setup
     @parent = Dir.mktmpdir("rdoculous-output-folder-test-")
     @path = File.join(@parent, "public")
-    @signals = []
+    @prepended = []
     # RDoc writes this time into created.rid in place of the one it's given.
     @epoch = ENV.delete("SOURCE_DATE_EPOCH")
   end
 
   def teardown
-    @signals.each(&:disarm)
+    @prepended.each(&:disarm)
     FileUtils.rm_rf(@parent)
     ENV["SOURCE_DATE_EPOCH"] = @epoch
   end
@@ -87,16 +87,14 @@ class OutputFolderTest < Minitest::Test
   end
 
   def test_writes_into_created_rid_the_time_the_build_started_so_rdoc_takes_the_folder_without_force_update
-    earliest = Time.at(Time.now.to_i)
-    building = nil
-    RDoculous::OutputFolder.new(@path).write do
-      building = Time.now
-      # created.rid has whole seconds, so a time taken after the build falls
-      # in a later one.
-      sleep 0.01 until Time.now.to_i > building.to_i
-    end
+    started = Time.utc(2026, 1, 2, 3, 4, 5)
+    clock = Clock.new(started)
+    @prepended << clock
+    Time.singleton_class.prepend(clock)
+    RDoculous::OutputFolder.new(@path).write { clock.time = started + 60 }
+    clock.disarm
 
-    assert_includes earliest..building, Time.rfc2822(File.foreach(File.join(@path, "created.rid")).first.to_s.chomp)
+    assert_equal started, Time.rfc2822(File.foreach(File.join(@path, "created.rid")).first.to_s.chomp)
     rdoc(@path, "--no-force-update")
 
     assert_path_exists File.join(@path, "Cart.html")
@@ -164,6 +162,24 @@ class OutputFolderTest < Minitest::Test
     def disarm = @armed = false
   end
 
+  # Stands in for the clock that Time.now reads, so the test sets the time at
+  # each instant of a build. Like a Signal, it ends its effect on +disarm+.
+  class Clock < Module
+    attr_accessor :time
+
+    def initialize(time)
+      super()
+      @armed = true
+      @time = time
+      shape = self
+      define_method(:now) { |**options| shape.armed? ? shape.time : super(**options) }
+    end
+
+    def armed? = @armed
+
+    def disarm = @armed = false
+  end
+
   SIGNALS = { ctrl_c: [Interrupt, []], sigterm: [SignalException, ["TERM"]] }.freeze
   STEPS = {
     the_first_file_moves_into_place: [File.singleton_class, :rename, 1],
@@ -174,8 +190,8 @@ class OutputFolderTest < Minitest::Test
     STEPS.each do |step, (owner, method, nth)|
       define_method(:"test_puts_the_whole_site_in_place_when_#{name}_arrives_before_#{step}") do
         write("Old.")
-        @signals << Signal.new(method, nth, signal, message)
-        owner.prepend(@signals.last)
+        @prepended << Signal.new(method, nth, signal, message)
+        owner.prepend(@prepended.last)
         RDoculous::OutputFolder.new(@path).write do
           write_file(it, "index.html", "New.")
           write_file(it, "trunk/index.html", "New.")
