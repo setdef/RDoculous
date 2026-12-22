@@ -23,7 +23,7 @@ module RDoculous
   class Hosting < Data
     # The folder in which each host has the files of its repositories' tags and
     # commits, by the host's name.
-    HOSTS: Hash[String?, String]
+    HOSTS: Hash[String, String]
 
     # The address of that folder for the repository.
     attr_reader root: String

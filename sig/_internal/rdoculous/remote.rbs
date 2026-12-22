@@ -2,37 +2,33 @@ module RDoculous
   # The repository that a clone fetches from. It never holds the user name or
   # the password in the remote's address.
   class Remote < Data
-    # Matches the repository's path at its host, at the end of an address,
-    # without .git.
-    REPOSITORY: Regexp
+    # Matches an address that names a host, as a URL or as host:path, and takes
+    # the host and the repository's path there, without .git.
+    ADDRESS: Regexp
 
-    # Matches each form of address that names a host: a URL, or host:path.
-    FORMS: Array[Regexp]
+    # The host's name.
+    attr_reader host: String
 
-    # The host's name, or nil for an address in another form.
-    attr_reader host: String?
+    # The repository's path at the host, such as setdef/RDoculous.
+    attr_reader repository: String
 
-    # The repository's path at the host, such as setdef/RDoculous, or nil for an
-    # address in another form.
-    attr_reader repository: String?
+    # The remote that +git+ fetches the current branch from, or nil when git
+    # doesn't give one whose address names a host. Sends nothing over the
+    # network.
+    def self.of: (Git git) -> Remote?
 
-    # The remote that +git+ fetches the current branch from, or one without a
-    # host when git doesn't give any. Sends nothing over the network.
-    def self.of: (Git git) -> Remote
-
-    # The remote at +address+, as git has it.
-    def self.at: (String address) -> Remote
-
-    def self.parts: (String address) -> Array[Hash[Symbol, String?]]
+    # The remote at +address+, as git has it, or nil when that doesn't name a
+    # host.
+    def self.at: (String address) -> Remote?
 
     # The remote +repository+ at +host+.
-    def self.new: (?host: String?, ?repository: String?) -> instance
+    def self.new: (host: String?, repository: String?) -> instance
 
-    def initialize: (?host: String?, ?repository: String?) -> void
+    def initialize: (host: String?, repository: String?) -> void
 
-    # Where the remote's host has the files of +ref+, a tag's name or a
-    # commit's id, or NoHosting::NONE when it isn't one of Hosting::HOSTS.
-    def hosting: (String ref) -> _Hosting
+    # Where the host has the files of +ref+, a tag's name or a commit's id, or
+    # nil when it isn't one of Hosting::HOSTS.
+    def hosting: (String ref) -> Hosting?
 
     private
 

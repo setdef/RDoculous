@@ -30,7 +30,7 @@ class RemoteTest < Minitest::Test
     %w[git@gitlab.com:setdef/tools/shop.git https://codeberg.org/setdef/shop.git].map { readme(it) }
   )
 
-  def test_knows_no_address_of_any_other_repository = ["", "origin", ".", "../shop", "/srv/git/shop.git", "C:/git/shop.git", "file:///srv/git/shop.git", "git@example.com:setdef/shop.git", "https://example.com/github.com/shop.git", "https://github.com.example.com/setdef/shop.git", "https://github.com/shop", "https://github.com/setdef/shop?a=b"].each { assert_nil readme(it), it }
+  def test_knows_no_address_of_any_other_repository = ["", "origin", ".", "../shop", "/srv/git/shop.git", "C:/git/shop.git", "/srv/github.com:setdef/shop.git", "file:///srv/git/shop.git", "git@example.com:setdef/shop.git", "https://example.com/github.com/shop.git", "https://github.com.example.com/setdef/shop.git", "https://github.com/shop", "https://github.com/setdef/shop?a=b"].each { assert_nil readme(it), it }
 
-  private def readme(address) = RDoculous::Remote.at(address).hosting("v1.0").file("README.md")
+  private def readme(address) = RDoculous::Remote.at(address)&.hosting("v1.0")&.file("README.md")
 end

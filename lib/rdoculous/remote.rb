@@ -2,32 +2,22 @@
 
 module RDoculous
   class Remote < Data.define(:host, :repository)
-    REPOSITORY = %r{(?<repository>[\w.-]+(?:/[\w.-]+?)+?)(?:\.git)?/?\z}
-
     # An address can hold a password, so the groups take only what a page can
-    # show.
-    FORMS = [
-      %r{\A(?:https?|ssh|git)://(?:[^/@]*@)?(?<host>[^/:@]+)(?::\d+)?/#{REPOSITORY}},
-      %r{\A(?:[^/:@]+@)?(?<host>[^/:@]+):/?#{REPOSITORY}},
-    ].freeze
+    # show. A port can follow the host only in a URL: in host:path, the path
+    # follows the colon.
+    ADDRESS = %r{\A(?<scheme>(?:https?|ssh|git)://)?(?:[^/@]*@)?(?<host>[^/:@]+)(?(<scheme>)(?::\d+)?/|:/?)(?<repository>[\w.-]+(?:/[\w.-]+?)+?)(?:\.git)?/?\z}
 
     def self.of(git)
       # Without a name, git takes the remote that the current branch follows, or
       # else origin. It only prints the address, and fails without a remote.
       at(git.run("ls-remote", "--get-url").chomp)
     rescue Error
-      new
+      nil
     end
 
-    def self.at(address) = new(**parts(address).first.to_h)
+    def self.at(address) = ADDRESS.match(address)&.then { new(host: it[:host], repository: it[:repository]) }
 
-    def self.parts(address) = FORMS.filter_map { it.match(address)&.named_captures(symbolize_names: true) }
-
-    private_class_method :parts
-
-    def initialize(host: nil, repository: nil) = super
-
-    def hosting(ref) = folder&.then { Hosting.new(root: "https://#{host}/#{repository}/#{it}", ref:) } || NoHosting::NONE
+    def hosting(ref) = folder&.then { Hosting.new(root: "https://#{host}/#{repository}/#{it}", ref:) }
 
     private def folder = Hosting::HOSTS[host]
   end
