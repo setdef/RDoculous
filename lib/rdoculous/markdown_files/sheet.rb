@@ -15,7 +15,7 @@ module RDoculous
 
       private def version_line = Nodes.reference(first_page, "#{title} documentation")
 
-      private def first_page = RDoc::Markup::ToHtml.gen_relative_url(page, Counterpart.path(Page::MAIN))
+      private def first_page = RelativeUrl.between(page, Counterpart.path(Page::MAIN))
     end
   end
 end

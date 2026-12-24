@@ -7,6 +7,6 @@ module RDoculous
 
     def relative = (match = FROM_ROOT.match(text)) ? "#{from_page(match[:path].to_s)}#{match[:rest]}" : text
 
-    private def from_page(path) = RDoc::Markup::ToHtml.gen_relative_url(page, path)
+    private def from_page(path) = RelativeUrl.between(page, path)
   end
 end

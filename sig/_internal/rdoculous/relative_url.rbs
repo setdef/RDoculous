@@ -1,0 +1,8 @@
+module RDoculous
+  # The URL from one file of the docs to another, as RDoc writes it.
+  module RelativeUrl
+    # The URL from the page at +page+ of the file at +path+, both paths from the
+    # same folder.
+    def self.between: (String page, String path) -> String
+  end
+end

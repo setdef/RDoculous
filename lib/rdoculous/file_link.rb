@@ -17,7 +17,7 @@ module RDoculous
       ("link:#{address.from_root}" if in_version && PAGE.match?(target))
     end
 
-    private def from_page(path) = RDoc::Markup::ToHtml.gen_relative_url(page, path)
+    private def from_page(path) = RelativeUrl.between(page, path)
 
     private def elsewhere? = address.elsewhere? || url.start_with?("#")
 

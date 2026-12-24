@@ -28,6 +28,6 @@ module RDoculous
 
     def folders = folder.folders.map { FolderIndex.new(it) }
 
-    def href(target) = RDoc::Markup::ToHtml.gen_relative_url(path, target)
+    def href(target) = RelativeUrl.between(path, target)
   end
 end
