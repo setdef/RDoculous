@@ -1,0 +1,15 @@
+module RDoculous
+  module MarkdownFiles
+    # A Referral to the latest version's llms.txt, for a page that its docs
+    # don't have.
+    class PageListReferral < Referral
+      private
+
+      def lead: () -> String
+
+      def file: () -> String
+
+      def name: () -> String
+    end
+  end
+end

@@ -21,6 +21,9 @@ module RDoculous
       # of its Markdown file, or of the page when it has none.
       def to: (String page) -> String
 
+      # #to each page of +paths+, by its path.
+      def urls: (Set[String] paths) -> Hash[String, String]
+
       # Where the links of the page at +page+ lead.
       def from: (String page) -> Counterpart
 

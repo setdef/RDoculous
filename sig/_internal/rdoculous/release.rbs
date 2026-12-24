@@ -22,6 +22,9 @@ module RDoculous
     # The tag's name.
     def label: () -> String
 
+    # True.
+    def released?: () -> true
+
     # The version in SemVer's form, or nil when the tag isn't in it.
     def semver: () -> String?
 

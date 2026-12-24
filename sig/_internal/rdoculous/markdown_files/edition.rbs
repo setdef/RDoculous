@@ -8,11 +8,14 @@ module RDoculous
       # What the files' links can lead to.
       attr_reader destinations: Destinations
 
-      # The Markdown files of the pages of +run+, which has written them, that
-      # +destinations+ has.
-      def self.new: (run: RunPages, destinations: Destinations) -> instance
+      # What the files say of the version.
+      attr_reader standing: Standing
 
-      def initialize: (run: RunPages, destinations: Destinations) -> void
+      # The Markdown files of the pages of +run+, which has written them, that
+      # +destinations+ has. Each says the +standing+ of the version.
+      def self.new: (run: RunPages, destinations: Destinations, standing: Standing) -> instance
+
+      def initialize: (run: RunPages, destinations: Destinations, standing: Standing) -> void
 
       # The Markdown file of each page that has one.
       def sheets: () -> Array[Sheet]

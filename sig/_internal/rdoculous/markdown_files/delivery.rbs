@@ -25,13 +25,16 @@ module RDoculous
       # Why each page without a Markdown file has none, a sentence for each.
       def left_out: () -> Array[String]
 
+      # The Markdown file of each page, from the version's folder.
+      def page_files: () -> PageFiles
+
       private
 
       def all: () -> Array[Sheet | VersionLlmsTxt]
 
       def edition: () -> Edition
 
-      def pages: () -> Set[String]
+      def destinations: () -> Destinations
 
       def clashes: () -> Set[String]
     end

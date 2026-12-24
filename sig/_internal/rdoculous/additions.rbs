@@ -25,6 +25,9 @@ module RDoculous
     # couldn't parse, then the pages without a Markdown file.
     def left_out: () -> Array[String]
 
+    # MarkdownFiles::Delivery#page_files.
+    def page_files: () -> MarkdownFiles::PageFiles
+
     private
 
     def linked: () -> Hash[String, String]

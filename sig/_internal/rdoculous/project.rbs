@@ -7,6 +7,9 @@ module RDoculous
     # The version's name, such as trunk or v1.2.3.
     def label: () -> String
 
+    # Whether the version is a release, a prerelease included.
+    def released?: () -> bool
+
     # The choice of a main page.
     def main_page: () -> MainPage
 

@@ -7,6 +7,8 @@ module RDoculous
 
       def to(page) = from(LlmsTxt::PATH).of(PercentEscapes.write(page))
 
+      def urls(paths) = paths.to_h { [it, to(it)] }
+
       def from(page) = Counterpart.new(page:, destinations: self)
 
       def page?(url) = url.leads_to?(pages)

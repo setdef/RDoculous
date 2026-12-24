@@ -19,9 +19,13 @@ module RDoculous
       # are written.
       def parts: (String aside) -> Array[Announced | SetAside]
 
+      # The docs of each version, in order, with +latest+ in the place of the
+      # latest version's.
+      def beside: (SetAside latest) -> Array[Announced | SetAside]
+
       private
 
-      def beside: (SetAside latest) -> Array[Announced | SetAside]
+      def after: (SetAside latest) -> Array[Announced | SetAside]
 
       def by_folder: () -> Hash[SiteFolder, Announced | SetAside]
 

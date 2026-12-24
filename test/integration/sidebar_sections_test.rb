@@ -8,6 +8,7 @@ class SidebarSectionsTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def summary = nil
+    def released? = true
   end
 
   VERSION = Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), {

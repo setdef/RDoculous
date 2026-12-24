@@ -39,6 +39,8 @@ class TrunkTest < Minitest::Test
 
   def test_is_in_the_trunk_folder = assert_equal RDoculous::SiteFolder.new(["trunk"]), trunk.folder
 
+  def test_is_no_release = assert_same false, trunk.released?
+
   def test_is_labeled_trunk = assert_equal "trunk", trunk.label
 
   def test_lists_the_commit_once_for_the_files_and_the_copies_of_a_build

@@ -9,6 +9,7 @@ class ThemeTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def summary = nil
+    def released? = true
   end
 
   FILES = {
@@ -180,6 +181,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def summary = nil
+    def released? = true
     def label = "trunk"
     def folder = RDoculous::SiteFolder.new(["trunk"])
   end

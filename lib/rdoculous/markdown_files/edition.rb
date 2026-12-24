@@ -2,8 +2,8 @@
 
 module RDoculous
   module MarkdownFiles
-    class Edition < Data.define(:run, :destinations)
-      def sheets = pages.map { Sheet.new(title:, subject: it) }
+    class Edition < Data.define(:run, :destinations, :standing)
+      def sheets = pages.map { Sheet.new(title:, subject: it, standing:) }
 
       def lists = Catalog.new(run:, destinations:).lists
 

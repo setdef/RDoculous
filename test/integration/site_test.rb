@@ -217,6 +217,7 @@ class SiteTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def summary = nil
+    def released? = true
   end
 
   Project = Data.define(:name, :versions) do
@@ -248,6 +249,7 @@ class SiteTest < Minitest::Test
     def copies(_paths) = {}
     def hosting = RDoculous::NoHosting::NONE
     def summary = nil
+    def released? = true
   end
 
   def test_says_what_it_builds = in_folder do |public|

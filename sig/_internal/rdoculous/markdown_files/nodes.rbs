@@ -34,6 +34,9 @@ module RDoculous
       # A link to +url+ around +nodes+.
       def self.link: (String url, Array[Commonmarker::Node] nodes) -> Commonmarker::Node
 
+      # A link to +url+ whose words are +string+.
+      def self.named_link: (String url, String string) -> Commonmarker::Node
+
       # A paragraph that holds only a link to +url+, with the text +string+.
       def self.reference: (String url, String string) -> Commonmarker::Node
 

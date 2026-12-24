@@ -1,12 +1,20 @@
 # frozen_string_literal: true
 
 module RDoculous
-  class Switcher < Data.define(:versions, :latest, :current)
+  class Switcher < Data.define(:versions, :latest, :current, :latest_files)
     def self.of(project) = new(versions: project.versions, latest: project.latest, current: nil)
+
+    def initialize(versions:, latest:, current:, latest_files: MarkdownFiles::PageFiles::NONE) = super
 
     def showing(version) = with(current: version)
 
+    def knowing(latest_files) = with(latest_files:)
+
+    def latest_file(page) = latest_files.of(page)
+
     def shown = current || latest
+
+    def latest? = link_to(shown).latest
 
     def offers_choice? = versions.size > 1
 

@@ -10,22 +10,38 @@ module RDoculous
     # The version whose docs the page is in, or nil on the front page.
     attr_reader current: _Version?
 
+    # The Markdown files of the latest version's pages. Of no pages until its
+    # docs are written.
+    attr_reader latest_files: MarkdownFiles::PageFiles
+
     # The switcher of +project+'s versions, without a current one.
     def self.of: (Project project) -> Switcher
 
-    # The switcher of +versions+.
-    def self.new: (versions: Array[_Version], latest: _Version, current: _Version?) -> instance
+    # The switcher of +versions+. By default, it has no files of the latest
+    # version's.
+    def self.new: (versions: Array[_Version], latest: _Version, current: _Version?, ?latest_files: MarkdownFiles::PageFiles) -> instance
 
-    def initialize: (versions: Array[_Version], latest: _Version, current: _Version?) -> void
+    def initialize: (versions: Array[_Version], latest: _Version, current: _Version?, ?latest_files: MarkdownFiles::PageFiles) -> void
 
     # A copy with other values.
-    def with: (?versions: Array[_Version], ?latest: _Version, ?current: _Version?) -> instance
+    def with: (?versions: Array[_Version], ?latest: _Version, ?current: _Version?, ?latest_files: MarkdownFiles::PageFiles) -> instance
 
     # A copy with +version+ as the current one.
     def showing: (_Version version) -> Switcher
 
+    # The switcher once the latest version's docs are written, with the
+    # Markdown files +latest_files+.
+    def knowing: (MarkdownFiles::PageFiles latest_files) -> Switcher
+
+    # The URL of the Markdown file of the latest version's page at +page+, from
+    # its folder, or nil when that version doesn't have the page.
+    def latest_file: (String page) -> String?
+
     # The current version, or the latest on the front page.
     def shown: () -> _Version
+
+    # Whether #shown is the latest version.
+    def latest?: () -> bool
 
     # Whether there is more than one version.
     def offers_choice?: () -> bool

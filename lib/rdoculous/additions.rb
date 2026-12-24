@@ -6,6 +6,8 @@ module RDoculous
 
     def left_out = [*unparsed, *markdown.left_out]
 
+    def page_files = markdown.page_files
+
     private def linked = version.copies(run.linked_files)
 
     private def unparsed = run.store.left_out_files.map { |file, reason| "leaving out #{file}, which RDoc can't parse: #{reason}" }

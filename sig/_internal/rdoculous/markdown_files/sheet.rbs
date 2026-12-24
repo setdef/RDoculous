@@ -17,11 +17,14 @@ module RDoculous
       # What the page is about.
       attr_reader subject: _Subject
 
-      # The Markdown file of the page about +subject+ in the docs titled
-      # +title+.
-      def self.new: (title: String, subject: _Subject) -> instance
+      # What the first line says of the version.
+      attr_reader standing: Standing
 
-      def initialize: (title: String, subject: _Subject) -> void
+      # The Markdown file of the page about +subject+ in the docs titled
+      # +title+, of a version with +standing+.
+      def self.new: (title: String, subject: _Subject, standing: Standing) -> instance
+
+      def initialize: (title: String, subject: _Subject, standing: Standing) -> void
 
       # The path of the page, in the version.
       def page: () -> String
@@ -30,12 +33,15 @@ module RDoculous
       def path: () -> String
 
       # The file's text: a line that gives the project and the version and
-      # leads to the first page of the docs, then what the page has.
+      # leads to the first page of the docs, with what Standing#nodes adds, then
+      # what the page has.
       def text: () -> String
 
       private
 
       def version_line: () -> Commonmarker::Node
+
+      def home: () -> Commonmarker::Node
 
       def first_page: () -> String
     end

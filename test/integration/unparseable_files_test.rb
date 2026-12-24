@@ -11,6 +11,7 @@ class UnparseableFilesTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def summary = nil
+    def released? = true
   end
 
   BROKEN_SIGNATURE = "class Event\n  def name: (\nend\n"

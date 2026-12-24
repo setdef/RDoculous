@@ -1,0 +1,34 @@
+module RDoculous
+  module MarkdownFiles
+    # What the first line of a Markdown file says of the version that its page
+    # documents, so that a reader doesn't take another version for the latest
+    # release.
+    class Standing < Data
+      # The sentence, after a space, of a version that isn't a release.
+      UNRELEASED: String
+
+      # How the version's pages look.
+      attr_reader look: Theme::Look
+
+      # The standing of the version whose pages have +look+.
+      def self.new: (look: Theme::Look) -> instance
+
+      def initialize: (look: Theme::Look) -> void
+
+      # The rest of the first line of the file of the page at +page+, after the
+      # version: a period, that its code is unreleased, and Referral#nodes, each
+      # sentence when it is true. An empty array for the latest release.
+      def nodes: (String page) -> Array[Commonmarker::Node]
+
+      private
+
+      def unreleased: () -> Array[Commonmarker::Node]
+
+      def referral: (String page) -> Array[Commonmarker::Node]
+
+      def kind: (String page) -> (singleton(SamePageReferral) | singleton(PageListReferral))
+
+      def switcher: () -> Switcher
+    end
+  end
+end

@@ -1,0 +1,15 @@
+module RDoculous
+  module MarkdownFiles
+    # A Referral to the Markdown file of the same page in the latest version's
+    # docs, for a page that they have.
+    class SamePageReferral < Referral
+      private
+
+      def lead: () -> String
+
+      def file: () -> String
+
+      def name: () -> String
+    end
+  end
+end

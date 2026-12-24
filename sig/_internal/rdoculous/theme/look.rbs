@@ -58,6 +58,10 @@ module RDoculous
       # the version's.
       def showing: (_Version version, ?SiteFolder folder) -> Look
 
+      # The look whose switcher has the files of the latest version's docs, with
+      # the notes +latest+.
+      def knowing: (LedNotes latest) -> Look
+
       # The generator, for RDoc, of a run over +part+.
       def factory: (_Part part) -> Factory
 

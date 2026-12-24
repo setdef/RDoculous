@@ -1,0 +1,43 @@
+module RDoculous
+  module MarkdownFiles
+    # The sentence that leads from a page of another version to the latest
+    # version's docs. A subclass chooses what it leads to.
+    class Referral < Data
+      # How the page looks.
+      attr_reader look: Theme::Look
+
+      # The page's path in its version.
+      attr_reader page: String
+
+      # The sentence for the page at +page+ with +look+, whose switcher must
+      # have the latest version's files.
+      def self.new: (look: Theme::Look, page: String) -> instance
+
+      def initialize: (look: Theme::Look, page: String) -> void
+
+      # A sentence, after a space, that gives the latest version and has a link
+      # to one of its files.
+      def nodes: () -> Array[Commonmarker::Node]
+
+      private
+
+      def link: () -> Commonmarker::Node
+
+      def url: () -> String
+
+      def here: () -> String
+
+      def latest: () -> _Version
+
+      # The words from the latest version to the link.
+      def lead: () -> String
+
+      # The path of the file that the link leads to, in the latest version's
+      # folder.
+      def file: () -> String
+
+      # The link's words.
+      def name: () -> String
+    end
+  end
+end

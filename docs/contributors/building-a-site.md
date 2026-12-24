@@ -200,6 +200,9 @@ Each page has a Markdown file beside it, so that an agent, or a person who gives
 - **commonmarker writes each file from a tree of nodes,** which escapes text such as `*args` and keeps code as it is. RDoc's `ToMarkdown` loses links to classes and methods, doesn't escape such text, drops a code block's language and a table's cells, and wraps lines at 78 columns (checked 2026-12-22 with RDoc 8.1.0).
 - **Each line of RDoc's markup becomes HTML before it becomes nodes,** because RDoc works out which words are links to classes and methods in its HTML formatter alone.
 - **The version and a class's signatures come first,** since an agent may read only the start of a file.
+- **The first line says when a page isn't the latest release's,** since an agent can land on any version from a search, and nothing else in the file tells it that another version exists. It calls the other version the latest, not a later one, because a prerelease can be higher than the latest version.
+- **The latest version's docs are built before any other's,** because a page's first line depends on whether the latest version has that page. Only the pages' URLs outlast that build: its store holds everything it parsed. Adding the lines after every version is built would write each file twice, and would have to tell RDoculous's files from the project's.
+- **A page is the same page in another version when it has the same path.** RDoculous doesn't follow a renamed file or class, so such a page counts as one that the latest version lacks.
 - **The page's sanitizer finds what a guide's raw HTML hides,** such as a comment or a script, so the file and the page can't disagree about it.
 - **Each part of a file starts at the first level of heading,** and what holds the part moves its headings down, so no part has to be told how deep it is.
 

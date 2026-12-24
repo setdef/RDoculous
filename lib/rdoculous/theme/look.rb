@@ -23,6 +23,8 @@ module RDoculous
 
       def showing(version, folder = version.folder) = with(switcher: switcher.showing(version), location: location.at(folder))
 
+      def knowing(latest) = with(switcher: switcher.knowing(latest.files))
+
       def factory(part) = Factory.new(style.theme, self, part)
 
       def pages(store) = RunPages.new(store:, sidebar:)

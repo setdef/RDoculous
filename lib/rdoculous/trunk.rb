@@ -16,6 +16,8 @@ module RDoculous
 
     def label = "trunk"
 
+    def released? = false
+
     def semver = nil
 
     def gem_version = nil

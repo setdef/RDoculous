@@ -15,6 +15,8 @@ module RDoculous
 
     def label = @tag.name
 
+    def released? = true
+
     def semver = @tag.semver
 
     def gem_version = @tag.gem_version

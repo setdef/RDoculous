@@ -9,6 +9,8 @@ class ReleaseTest < Minitest::Test
 
   def test_is_labeled_with_its_tag = assert_equal "v1.10.3", release("v1.10.3").label
 
+  def test_is_released_as_a_prerelease_too = assert_equal [true, true], %w[v1.0.0 v1.0.0-beta.1].map { release(it).released? }
+
   def test_gives_its_version_as_semver_and_rubygems_write_it = assert_equal %w[1.0.0-beta.1 1.0.0.pre.beta.1], [release("v1.0.0-beta.1").semver, release("v1.0.0-beta.1").gem_version]
 
   def test_reads_the_plain_files_the_docs_are_built_from_as_the_tag_has_them = assert_equal(

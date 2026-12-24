@@ -6,6 +6,7 @@ module Parts
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(_paths) = {}
     def summary = nil
+    def released? = true
   end
 
   def self.docs(sections: RDoculous::Sections::DEFAULT) = RDoculous::Docs.new(version: Version.new, files: {}, sections:)

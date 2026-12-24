@@ -10,6 +10,7 @@ class MarkdownFilesTest < Minitest::Test
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.merge(others).slice(*paths)
     def summary = nil
+    def released? = true
   end
 
   FILES = {

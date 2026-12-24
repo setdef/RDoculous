@@ -11,6 +11,7 @@ class ReferenceTest < Minitest::Test
     def copies(paths) = files.merge(others).slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def summary = nil
+    def released? = true
   end
 
   def test_makes_the_readme_the_main_page = in_folder do |site, folder|

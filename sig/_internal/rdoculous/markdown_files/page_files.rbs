@@ -1,0 +1,23 @@
+module RDoculous
+  module MarkdownFiles
+    # The Markdown file of each page of a version's docs, which another
+    # version's docs can lead to.
+    class PageFiles < Data
+      # Of no pages.
+      NONE: PageFiles
+
+      # The URL of each page's file, from the version's folder, by the page's
+      # path there. That of the page when it has no Markdown file.
+      attr_reader urls: Hash[String, String]
+
+      # The files at +urls+.
+      def self.new: (urls: Hash[String, String]) -> instance
+
+      def initialize: (urls: Hash[String, String]) -> void
+
+      # The URL of the file of the page at +page+, or nil when the docs don't
+      # have the page.
+      def of: (String page) -> String?
+    end
+  end
+end

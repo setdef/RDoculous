@@ -2,7 +2,7 @@
 
 module RDoculous
   module MarkdownFiles
-    class Sheet < Data.define(:title, :subject)
+    class Sheet < Data.define(:title, :subject, :standing)
       def page = subject.path
 
       def path = Counterpart.path(page)
@@ -13,7 +13,9 @@ module RDoculous
         Manuscript.new(blocks: [version_line, *subject.blocks]).text
       end
 
-      private def version_line = Nodes.reference(first_page, "#{title} documentation")
+      private def version_line = Nodes.paragraph([home, *standing.nodes(page)])
+
+      private def home = Nodes.named_link(first_page, "#{title} documentation")
 
       private def first_page = RelativeUrl.between(page, Counterpart.path(Page::MAIN))
     end
