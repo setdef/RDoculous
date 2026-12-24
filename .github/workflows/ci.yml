@@ -87,8 +87,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: arm64-darwin
-            runner: macos-26
           - platform: x86_64-linux
             runner: ubuntu-24.04
             image: quay.io/pypa/manylinux_2_28_x86_64:2026.12.11-1@sha256:a68affc83eb85ea2d53c3ae9a72166148da53633b0a0e78b09b4ada08d958f5e
@@ -224,7 +222,7 @@ jobs:
           else
             tar -xzf "build/dist/${ARCHIVE}" -C "${RUNNER_TEMP}/app"
             system=()
-            path=${IN_IMAGE:+/usr/local/bin:}/usr/bin:/bin
+            path=/usr/local/bin:/usr/bin:/bin
           fi
           app="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}/rdoculous"
           expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"

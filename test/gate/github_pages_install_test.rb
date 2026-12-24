@@ -14,7 +14,7 @@ class GitHubPagesInstallTest < Minitest::Test
   INSTALL = STEPS.find { it["name"]&.start_with?("Install RDoculous") }
   BUILD = STEPS.find { it["name"] == "Build the site" }
   ARCHIVE = "rdoculous-x86_64-linux.tar.gz"
-  OTHER_ARCHIVE = "rdoculous-arm64-darwin.tar.gz"
+  OTHER_ARCHIVE = "rdoculous-aarch64-linux.tar.gz"
 
   CURL = <<~SH
     #!/bin/sh

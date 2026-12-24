@@ -29,7 +29,6 @@ module Notices
   # The platforms that a release ships an app for, the rows of ci.yml's app
   # job, by the target that Rust compiles each one's extensions for.
   TARGETS = {
-    "arm64-darwin" => "aarch64-apple-darwin",
     "x86_64-linux" => "x86_64-unknown-linux-gnu",
     "aarch64-linux" => "aarch64-unknown-linux-gnu",
     "x64-mingw-ucrt" => "x86_64-pc-windows-gnu",

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - The "Copy page as Markdown" button and the "View as Markdown" link beside it, on every page, the front page included. Each page keeps its Markdown file and the link to it in the page's head.
+- **Breaking:** A release has no app for macOS (`arm64-darwin`), only the apps for Linux and Windows, each on x86_64 and ARM64. On a Mac, keep using the app of [v0.9.2](https://github.com/setdef/RDoculous/releases/tag/v0.9.2), which stays there for download and doesn't get later releases' changes and fixes. The GitHub Pages workflow builds your site on Linux, so a site that it publishes keeps getting new releases.
 
 ## [0.9.2] - 2026-12-24
 

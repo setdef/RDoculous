@@ -1,0 +1,74 @@
+# The gate on macOS, and the app built there and run from its archive, once a
+# week and when a maintainer starts it. A release has no macOS app, and GitHub
+# often has no macOS runner free, so no push, release, or other workflow waits
+# for this one. docs/contributors/releasing.md says who learns that it failed.
+
+name: macOS
+
+on:
+  # Mondays, away from the start of the hour, when GitHub delays the most
+  # scheduled runs.
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Install exactly what Gemfile.lock and build/Gemfile.lock lock, or fail.
+  BUNDLE_FROZEN: "true"
+
+jobs:
+  app:
+    name: Gate and app (arm64-darwin)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # As in gate.yml.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        env:
+          LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
+        with:
+          version: 2026.12.7
+          install: false
+          cache_save_post: true
+          cache_key: "{{default}}-{{env.LOCKS}}"
+
+      - name: Set up
+        run: bin/setup
+
+      - name: Run the gate
+        run: mise x -- bundle exec rake
+
+      - name: Download the source of the crates under MPL-2.0
+        run: mise x -- bundle exec rake sources
+
+      - name: Build the app
+        run: |
+          cd build
+          mise x -- bundle install
+          BUNDLE_WITHOUT=check mise x -- bundle exec fledge build ..
+
+      # With no Ruby on PATH but the system's, so that an app that reaches
+      # for a Ruby outside itself fails here.
+      - name: Run the app from its archive
+        run: |
+          mkdir "${RUNNER_TEMP}/app"
+          tar -xzf build/dist/rdoculous-arm64-darwin.tar.gz -C "${RUNNER_TEMP}/app"
+          app="${RUNNER_TEMP}/app/rdoculous-arm64-darwin/rdoculous"
+          expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
+          actual=$(env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" --version)
+          if [[ ${actual} != "${expected}" ]]; then
+            echo "::error title=Wrong version::The app says '${actual}', not '${expected}'."
+            exit 1
+          fi
+          env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" build --output "${RUNNER_TEMP}/site"

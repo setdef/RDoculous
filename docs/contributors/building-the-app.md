@@ -1,6 +1,6 @@
 # How RDoculous builds its app
 
-This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. Fledge's, mise's, and Rust's documentation say what those tools do; this page says how RDoculous uses them, and why. The steps that build the app are in the `app` job of `.github/workflows/ci.yml`, after `bin/setup`.
+This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. Fledge's, mise's, and Rust's documentation say what those tools do; this page says how RDoculous uses them, and why. The steps that build the app are in the `app` job of `.github/workflows/ci.yml`, after `bin/setup`. `.github/workflows/macos.yml` has them for macOS, for which no release has an app ([the weekly run on macOS](releasing.md#the-weekly-run-on-macos)).
 
 ## What goes into the app
 
@@ -12,7 +12,7 @@ The app contains the whole tracked checkout, tests and documents included. Those
 
 `mise.toml` installs the build of Ruby that Fledge's runtime contains: Outfit's `default` ruby, from the release that the `outfit` pin lists in `runtime/sources.yml` of setdef/Fledge, at the commit in `build/Gemfile`. A change that breaks RDoculous on that Ruby then fails the gate before the push, instead of CI's run of the built app after it. mise's `ruby` tool can't stand in for it: it installs another build, and on Windows only RubyInstaller's, which has no preview.
 
-The gate doesn't cover the way an app starts that Ruby. Fledge replaces `bin/ruby`, RubyGems looks for gems only in the runtime's gem folder, and the app's launcher sets aside the person's `RUBY*`, `GEM_*`, and `BUNDLE_*` variables. Only CI's "Run the app from its archive" step runs an app that way.
+The gate doesn't cover the way an app starts that Ruby. Fledge replaces `bin/ruby`, RubyGems looks for gems only in the runtime's gem folder, and the app's launcher sets aside the person's `RUBY*`, `GEM_*`, and `BUNDLE_*` variables. Only the "Run the app from its archive" step, in CI and in `macos.yml`, runs an app that way.
 
 ## Notices of the crates in the app's gems
 
@@ -45,7 +45,7 @@ bindgen, which the Rust gems build with, adds the include folders of the first `
 
 ## Traps
 
-- **A gem that the app loads must stay out of the `check` group,** which the build leaves out through `BUNDLE_WITHOUT`. Add any other group of check-only gems to that variable in `ci.yml`.
+- **A gem that the app loads must stay out of the `check` group,** which the build leaves out through `BUNDLE_WITHOUT`. Add any other group of check-only gems to that variable in `ci.yml` and `macos.yml`.
 - **A file that RDoculous reads at run time has to be tracked by Git,** for the app, and listed in `rdoculous.gemspec`'s `spec.files`, for the gem.
 - **`fledge build` fails until `bundle exec rake sources` has run,** since Fledge stops at a missing path that `fledge.kdl` lists in `ship-ignored`.
 - **A move of a gem that compiles crates fails the gate** until you run `bundle exec rake notices`. Read the diff of `LICENSE-crates.txt` for each new crate's license.
