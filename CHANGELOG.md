@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-24
+
 ### Added
 
 - On a Markdown page, a link to a video that GitHub hosts, `https://github.com/user-attachments/assets/<id>`, alone in its paragraph is a video player, as on GitHub. The link can be the URL, the URL in angle brackets, or a link with any text, which a browser without video shows. Where GitHub shows a link, such as beside other text or as the text of a list item without blank lines around it, the page shows a link too. A browser loads the video from GitHub as a reader opens the page. RDoculous can't tell a video's URL from an image's or a missing file's, so a page shows a player for those too.
@@ -372,7 +374,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/setdef/RDoculous/releases/tag/v0.9.2
 [0.9.1]: https://github.com/setdef/RDoculous/releases/tag/v0.9.1
 [0.9.0]: https://github.com/setdef/RDoculous/releases/tag/v0.9.0
 [0.8.2]: https://github.com/setdef/RDoculous/releases/tag/v0.8.2
