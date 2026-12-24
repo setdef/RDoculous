@@ -21,6 +21,10 @@ module RDoculous
     # Where the version's files are on the web.
     def hosting: () -> _Hosting
 
+    # The project's summary in the version's files, on one line, or nil for
+    # none.
+    def summary: () -> String?
+
     # The version in SemVer's form, or nil for trunk or a tag that isn't in it.
     def semver: () -> String?
 
@@ -63,8 +67,8 @@ module RDoculous
     # The template of the front page, as trunk has it, or else RDoculous'.
     def version_index: () -> IndexTemplate
 
-    # The front page for +look+ and its Markdown file, or an empty array when a
-    # version's docs are at the site's root.
+    # The front page for +look+, its Markdown file, and the site's llms.txt, or
+    # an empty array when a version's docs are at the site's root.
     def front_pages: (Theme::Look look) -> Array[_SitePart]
 
     # Every version the site has docs for, trunk first, then the releases,

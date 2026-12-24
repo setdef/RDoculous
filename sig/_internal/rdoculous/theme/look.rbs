@@ -32,6 +32,15 @@ module RDoculous
       # Every version that the pages offer.
       def versions: () -> Array[_Version]
 
+      # The project's summary in the version that the pages are of, or else in the
+      # latest. Nil for none.
+      def summary: () -> String?
+
+      # A link to each version whose folder is beside the pages: every version but
+      # the pages' own, or an empty array when the pages aren't at the site's
+      # root.
+      def neighbors: () -> Array[Switcher::Link]
+
       # The folder of the site that holds the pages.
       def folder: () -> SiteFolder
 

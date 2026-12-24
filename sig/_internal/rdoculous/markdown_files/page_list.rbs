@@ -1,0 +1,35 @@
+module RDoculous
+  module MarkdownFiles
+    # A list of pages in an llms.txt. It satisfies LlmsTxt::_List.
+    class PageList < Data
+      # What the list calls itself and its pages.
+      interface _Names
+        # The list's title.
+        def title: () -> String
+
+        # The path of each page in the version's docs, then its name, in the
+        # list's order.
+        def to_a: () -> Array[[String, String]]
+      end
+
+      # The names.
+      attr_reader names: _Names
+
+      # What the links can lead to.
+      attr_reader destinations: Destinations
+
+      # The list of the pages in +names+, with links to +destinations+.
+      def self.new: (names: _Names, destinations: Destinations) -> instance
+
+      def initialize: (names: _Names, destinations: Destinations) -> void
+
+      # The title as a heading, then a link to each page's Markdown file, or to
+      # the page when it has none. An empty array without pages.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def links: () -> Hash[String, String]
+    end
+  end
+end

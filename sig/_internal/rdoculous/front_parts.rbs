@@ -1,0 +1,25 @@
+module RDoculous
+  # What a site has at its root when no version's docs are there.
+  class FrontParts < Data
+    # How the site's pages look.
+    attr_reader look: Theme::Look
+
+    # The front page's template.
+    attr_reader template: IndexTemplate
+
+    # The parts of a site whose pages have +look+, with a front page rendered by
+    # +template+.
+    def self.new: (look: Theme::Look, template: IndexTemplate) -> instance
+
+    def initialize: (look: Theme::Look, template: IndexTemplate) -> void
+
+    # The front page, its Markdown file, and the site's llms.txt.
+    def to_a: () -> Array[_SitePart]
+
+    private
+
+    def page: () -> Index
+
+    def llms_txt: () -> SiteFile
+  end
+end

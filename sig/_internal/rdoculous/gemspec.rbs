@@ -1,0 +1,24 @@
+module RDoculous
+  # A gemspec, read without running it.
+  class Gemspec < Data
+    # Matches the call that gives a gem's summary as one string written out.
+    SUMMARY: Prism::Pattern
+
+    # The gemspec's Ruby.
+    attr_reader text: String
+
+    # The gemspec whose Ruby is +text+.
+    def self.new: (text: String) -> instance
+
+    def initialize: (text: String) -> void
+
+    # The gem's summary, on one line, or nil when the gemspec has none that is
+    # one string written out. The last one when it has several, as in Ruby. It is in the gemspec's encoding, with replacement
+    # characters for bytes that aren't text.
+    def summary: () -> String?
+
+    private
+
+    def calls: () -> Enumerator[untyped, void]
+  end
+end

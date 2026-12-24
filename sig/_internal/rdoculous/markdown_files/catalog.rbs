@@ -1,0 +1,27 @@
+module RDoculous
+  module MarkdownFiles
+    # The pages of a run, as the version's llms.txt lists them.
+    class Catalog < Data
+      # The run's pages.
+      attr_reader run: RunPages
+
+      # What the llms.txt can lead to.
+      attr_reader destinations: Destinations
+
+      # The catalog of the pages of +run+, with links to +destinations+.
+      def self.new: (run: RunPages, destinations: Destinations) -> instance
+
+      def initialize: (run: RunPages, destinations: Destinations) -> void
+
+      # A list for each section of the sidebar, then one of the classes and
+      # modules, all in the sidebar's order.
+      def lists: () -> Array[PageList]
+
+      private
+
+      def folders: () -> Array[FolderNames]
+
+      def classes: () -> ClassNames
+    end
+  end
+end

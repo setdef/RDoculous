@@ -9,10 +9,17 @@ module RDoculous
       # The links to the files that the docs are made from.
       attr_reader sources: SourceLinks
 
+      # The Markdown files of +pages+, and the files of +version+.
+      def self.of: (_Version version, Set[String] pages) -> Destinations
+
       # The Markdown files of +pages+, and the files that +sources+ leads to.
       def self.new: (pages: Set[String], sources: SourceLinks) -> instance
 
       def initialize: (pages: Set[String], sources: SourceLinks) -> void
+
+      # The URL for a link from the version's llms.txt to the page at +page+: that
+      # of its Markdown file, or of the page when it has none.
+      def to: (String page) -> String
 
       # Where the links of the page at +page+ lead.
       def from: (String page) -> Counterpart

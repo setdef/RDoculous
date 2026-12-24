@@ -3,6 +3,10 @@
 module RDoculous
   module MarkdownFiles
     class Destinations < Data.define(:pages, :sources)
+      def self.of(version, pages) = new(pages:, sources: SourceLinks.new(hosting: version.hosting))
+
+      def to(page) = from(LlmsTxt::PATH).of(PercentEscapes.write(page))
+
       def from(page) = Counterpart.new(page:, destinations: self)
 
       def page?(url) = url.leads_to?(pages)

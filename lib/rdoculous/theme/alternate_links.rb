@@ -3,7 +3,7 @@
 module RDoculous
   class Theme
     module AlternateLinks
-      PARTIAL = File.expand_path("_alternate.rhtml", __dir__)
+      PARTIAL = File.expand_path("_agent_links.rhtml", __dir__)
 
       BUTTON = File.expand_path("_copy.rhtml", __dir__)
 

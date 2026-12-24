@@ -1,0 +1,25 @@
+module RDoculous
+  module MarkdownFiles
+    # The names of a version's classes and modules. It satisfies
+    # PageList::_Names.
+    class ClassNames < Data
+      # The classes and modules.
+      attr_reader classes: Array[RDoc::ClassModule]
+
+      # The names of +classes+.
+      def self.new: (classes: Array[RDoc::ClassModule]) -> instance
+
+      def initialize: (classes: Array[RDoc::ClassModule]) -> void
+
+      # The title of their list.
+      def title: () -> String
+
+      # The path of each page, then the full name, in the sidebar's order.
+      def to_a: () -> Array[[String, String]]
+
+      private
+
+      def ordered: () -> Array[RDoc::ClassModule]
+    end
+  end
+end

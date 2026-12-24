@@ -17,13 +17,17 @@ module RDoculous
       # The Markdown file of each page that has one.
       def sheets: () -> Array[Sheet]
 
+      # The lists of the run's pages for the version's llms.txt.
+      def lists: () -> Array[PageList]
+
+      # The title of the version's docs, such as Shop v1.2.0.
+      def title: () -> String
+
       private
 
       def pages: () -> Array[Sheet::_Subject]
 
       def subjects: () -> Array[Sheet::_Subject]
-
-      def title: () -> String
     end
   end
 end

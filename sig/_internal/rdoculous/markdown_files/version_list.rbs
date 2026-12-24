@@ -1,0 +1,26 @@
+module RDoculous
+  module MarkdownFiles
+    # A list of versions in the llms.txt at the site's root. It satisfies
+    # LlmsTxt::_List.
+    class VersionList < Data
+      # The list's title.
+      attr_reader title: String
+
+      # A link to each version.
+      attr_reader versions: Array[Switcher::Link]
+
+      # The list +title+ of the versions that +versions+ lead to.
+      def self.new: (title: String, versions: Array[Switcher::Link]) -> instance
+
+      def initialize: (title: String, versions: Array[Switcher::Link]) -> void
+
+      # The title as a heading, then a link to the llms.txt of each version. An
+      # empty array without versions.
+      def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def links: () -> Hash[String, String]
+    end
+  end
+end

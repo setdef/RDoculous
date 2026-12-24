@@ -205,7 +205,7 @@ Each page has a Markdown file beside it, so that an agent, or a person who gives
 
 A file of the project's that RDoculous copies can have the path of a page's Markdown file. The copied file stays, because the links in the project's docs lead to it. RDoculous learns which files to copy only as it renders the pages that link to them, so it renders the few pages that lose their Markdown file a second time, without the link in their heads. It writes the front page's Markdown file after every version, so that it can tell which first pages lost theirs.
 
-One partial writes the link in the head of every theme's pages. RDoc puts a page's template right after `_head.rhtml` and leaves the head open, so what RDoculous puts before the template is in the head too.
+One partial writes the links in the head of every theme's pages: to the page's Markdown file, and to the `llms.txt` that covers the page. RDoc puts a page's template right after `_head.rhtml` and leaves the head open, so what RDoculous puts before the template is in the head too.
 
 Traps:
 
@@ -243,6 +243,18 @@ Traps:
 
 - In a block of raw HTML, the script can take text that looks like a Markdown link, as in a `<pre>`, for one.
 - The pattern is in the syntax that JavaScript and Ruby share, because the test reads it from the script.
+
+### The lists of pages for agents
+
+Each version's folder has an `llms.txt`, in the format of [the llms.txt proposal](https://llmstxt.org/) (v2.1). The proposal has an agent use the most specific file that covers a page, so each file covers one version. That also serves a project whose site is at `https://<owner>.github.io/<project>/`, since it can't publish a file at the host's root.
+
+- **Only the file at the site's root lists versions,** because a file covers what is under its path, and the other versions aren't under a version's folder.
+- **Each section is one flat list.** In the proposal's format, a section holds a list in which every item starts with a link, so there is no place for the title of a group or a folder inside a section. Its pages are in the list, in the sidebar's order.
+- **A link has the page's name and no description,** so that the file stays short enough for an agent to read whole.
+- **The summary comes from the gemspec,** because its author wrote it as a summary, where a README's first paragraph can be a badge or a notice. A gemspec is Ruby, and RDoculous runs nothing that a version's files hold, so it finds a string written out in Prism's syntax tree. When a project has several gemspecs at its root, nothing says which one is the project's, so the file has no summary.
+- **A file of the project's at the path stays,** as with a page's Markdown file. The build doesn't report it, since agents still find an `llms.txt` there.
+
+Trap: the sidebar's order is in each theme's templates and in `FolderNames` and `ClassNames`. A test compares them.
 
 ## Versions and their folders
 
