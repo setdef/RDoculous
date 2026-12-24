@@ -4,7 +4,7 @@ module RDoculous
   class Theme
     class Partials < Data.define(:changed)
       ALL = {
-        "_header.rhtml" => ["_header.rhtml", "#{FOLDER}/_versions.rhtml", "#{FOLDER}/_user_content.rhtml", AlternateLinks::BUTTON],
+        "_header.rhtml" => ["_header.rhtml", "#{FOLDER}/_versions.rhtml", "#{FOLDER}/_user_content.rhtml"],
         "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml"],
         "_sidebar_classes.rhtml" => ["#{FOLDER}/_sidebar_classes.rhtml"],
       }.freeze

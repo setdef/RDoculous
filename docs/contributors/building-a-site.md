@@ -231,16 +231,12 @@ Traps:
 - A commit that nobody pushed has links that lead nowhere until someone pushes it. RDoculous can't tell without asking the host, and a build asks it nothing.
 - RDoc counts a C function's lines after it removes the `#ifdef HAVE_PROTOTYPES` blocks before it, and gives the lines of a function that a comment such as `/* in cart.c */` places in another file as lines of the file that has the comment. Links to such functions lead to the wrong lines.
 
-### The button that copies a page
+### Copying a page
 
-A reader copies a page to paste it away from the site, where a link needs its whole address. A build can't write that address, since it doesn't know where the site will be. So the files keep their relative links, and `rdoculous.js` completes them in the text it copies, from the address that the browser has.
+A copy of a page is for pasting away from the site, where a link needs its whole address. A build can't write that address, since it doesn't know where the site will be. So the files keep their relative links, and `rdoculous.js` completes them in the text it copies, from the address that the browser has.
 
 - **The script finds the links with one pattern, not a Markdown parser.** commonmarker writes the files, and it escapes the characters of text that Markdown gives a meaning, so the pattern has to know only an escaped character, code, a link's URL, and a tag. A parser in JavaScript would be one more library in every site. A test holds the pattern to the links that commonmarker reads in what it writes, so a move of commonmarker that breaks it fails the tests.
-- **The link to the file is always beside the button.** It is what a page shows without scripts, and what a reader has left when the browser can't read the file or write to the clipboard.
 - **The script starts to write to the clipboard before it has the file,** because Safari allows a write only while it handles the press ([WebKit's account of its Clipboard API](https://webkit.org/blog/10855/async-clipboard-api/)).
-- **Each page keeps an empty line for the result,** so that it covers no text, and nothing in the page moves when it comes or goes. The line in folio's margin is 256 pixels wide, so a longer message would wrap there and move the index.
-
-One partial has the button and the link for every theme, and each theme's style sheet places them. RDoc has no hook inside Aliki's `<main>`, so there they come before it, and the style sheet makes room for them at its top. The front page's template repeats the partial's markup, since it is rendered outside RDoc.
 
 Traps:
 

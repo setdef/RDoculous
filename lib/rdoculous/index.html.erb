@@ -24,11 +24,6 @@
 <li><a href="<%= ERB::Util.h(version.href) %>"><%= ERB::Util.h(version.name) %><%= RDoculous::Switcher::Link::LATEST if version.latest %></a></li>
 <%- end -%>
 </ul>
-<div class="rdoculous-copy">
-  <button type="button" hidden>Copy page as Markdown</button>
-  <a href="index.md" type="text/markdown">View as Markdown</a>
-  <span role="status"></span>
-</div>
 </main>
 </body>
 </html>

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- The "Copy page as Markdown" button and the "View as Markdown" link beside it, on every page, the front page included. Each page keeps its Markdown file and the link to it in the page's head.
+
 ## [0.9.2] - 2026-12-24
 
 ### Added

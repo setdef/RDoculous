@@ -7,7 +7,6 @@
     <span id="<%= h klass.legacy_aref %>" class="legacy-anchor"></span>
     <h1 id="<%= h klass.aref %>"><%- breadcrumb.reject { it[:self] }.each do |namespace| -%><span class="folio-namespace"><%- if namespace[:path].empty? -%><%= namespace[:name] %><%- else -%><a href="<%= namespace[:path] %>"><%= namespace[:name] %></a><%- end -%>::</span><%- end -%><span class="folio-name"><%= h klass.name %></span></h1>
     <p class="folio-kind"><%= klass.type %></p>
-<%= render RDoculous::Theme::AlternateLinks::BUTTON %>
   </div>
 <%# The class's heading sits in the left margin, outside main, so main takes its accessible name from that heading through aria-labelledby. -%>
   <main id="content" class="folio-column folio-class" aria-labelledby="<%= h klass.aref %>">

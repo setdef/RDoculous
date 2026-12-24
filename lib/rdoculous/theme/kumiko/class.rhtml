@@ -9,7 +9,6 @@
       <span id="<%= h klass.legacy_aref %>" class="legacy-anchor"></span>
       <h1 id="<%= h klass.aref %>"><%- breadcrumb.reject { it[:self] }.each do |namespace| -%><span class="kumiko-namespace"><%- if namespace[:path].empty? -%><%= namespace[:name] %><%- else -%><a href="<%= namespace[:path] %>"><%= namespace[:name] %></a><%- end -%>::</span><%- end -%><span class="kumiko-name"><%= h klass.name %></span></h1>
       <p class="kumiko-kind"><%= klass.type %></p>
-<%= render RDoculous::Theme::AlternateLinks::BUTTON %>
     </header>
     <details class="kumiko-module kumiko-fold kumiko-contents" open data-contents<%= " hidden" unless kumiko_chapters.any?(&:listed?) %>>
       <summary class="kumiko-tab"><h2 id="kumiko-contents-heading">On this page</h2></summary>

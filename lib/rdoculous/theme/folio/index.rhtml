@@ -2,9 +2,7 @@
 <body class="folio folio-page">
 <%= render '_running_head.rhtml' %>
 <div class="folio-sheet">
-  <div class="folio-mast"><%- if @main_page -%><p><code><%= h @main_page.full_name %></code></p><%- end -%>
-<%= render RDoculous::Theme::AlternateLinks::BUTTON %>
-  </div>
+  <div class="folio-mast"><%- if @main_page -%><p><code><%= h @main_page.full_name %></code></p><%- end -%></div>
   <main id="content" class="folio-column" data-headings>
 <%- if @main_page -%>
 <%= @main_page.description %>
