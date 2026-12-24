@@ -129,7 +129,7 @@ Traps:
 Traps:
 
 - Any code that hands raw HTML to selma, or to html-pipeline, goes through `HtmlPage::Ambiguity.guard`, unless the same text has already passed it. A call outside it stops the build with a backtrace for a fault in the project's HTML.
-- RDoc wraps every fault raised in a page in an `RDoc::Error`. `Theme::Factory` runs RDoc, so it is the place that finds an `Error` of RDoculous's in the cause. Any other fault keeps its backtrace, which is what a maintainer needs for a fault no one expected.
+- RDoc wraps every fault raised in a page in an `RDoc::Error`. `Theme::Invocation` runs RDoc, so it is the place that finds an `Error` of RDoculous's in the cause. Any other fault keeps its backtrace, which is what a maintainer needs for a fault no one expected.
 
 ## Themes
 
