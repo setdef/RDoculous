@@ -3,6 +3,10 @@
 name "RDoculous"
 theme "folio"
 
+// https://rdoculous.setdef.com/docs/ has these docs too, built with these
+// settings, and it is the copy for search engines to show.
+canonical-root "https://rdoculous.setdef.com/docs/"
+
 // The site is for people who use RDoculous. RDoculous ships as an app, so
 // nobody calls its Ruby classes: the reference of lib/ and sig/ and the
 // pages for contributors and their agents serve the people who change
