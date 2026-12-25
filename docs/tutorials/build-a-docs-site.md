@@ -1,0 +1,208 @@
+# Build a docs site
+
+In this lesson we make a small Ruby project, build its docs site, and release a version of it. At the end, the site has two versions of the docs, and we switch between them.
+
+It takes about 15 minutes. You need [RDoculous](../how-to/install-rdoculous.md), a text editor, a terminal, and Git, set up with your name and email address. In PowerShell, every command works as written.
+
+## Make a project
+
+First, we make a folder for the project, and a Git repository in it:
+
+```sh
+git init teapot
+cd teapot
+mkdir lib
+```
+
+Save this as `README.md`:
+
+```markdown
+# Teapot
+
+Teapot brews tea in Ruby.
+```
+
+Save this as `lib/teapot.rb`:
+
+```ruby
+# Brews tea, one pot at a time.
+class Teapot
+  # Pours a cup of tea.
+  def pour
+    "A cup of tea"
+  end
+end
+```
+
+RDoculous writes sites into `tmp/`, which doesn't belong in Git. So save this as `.gitignore`:
+
+```text
+tmp/
+```
+
+Now we commit all three files:
+
+```sh
+git add .
+git commit -m "Brew tea"
+```
+
+## Build the site
+
+```sh
+rdoculous build
+```
+
+After a few seconds, the output ends with where the site is:
+
+```text
+rdoculous: building trunk
+rdoculous: wrote the site to /home/you/teapot/tmp/site
+```
+
+Open `tmp/site/index.html` in your browser. The page is titled "teapot documentation", and it lists one version, **trunk (latest)**. Trunk is what RDoculous calls your latest commit.
+
+Follow the link. There's our README, as it would look on GitHub. In the sidebar, under **Classes and Modules**, choose **Teapot**, and we see that the comments from `lib/teapot.rb` have become the class's documentation.
+
+## Change a page
+
+Let's say more in the README. Change `README.md` to this:
+
+```markdown
+# Teapot
+
+Teapot brews tea in Ruby. It never boils over.
+```
+
+Build again, and reload the README's page in the browser:
+
+```sh
+rdoculous build
+```
+
+Nothing changed! The README still doesn't say that it never boils over. That's because RDoculous builds what you've committed, not what's in your editor. Let's commit, and build once more:
+
+```sh
+git commit -a -m "Describe the safety features"
+rdoculous build
+```
+
+Reload the page, and there's the new sentence. If you ever wonder why a change isn't on the site, check first whether you've committed it.
+
+## Write a guide
+
+A class's documentation says what each method does, but not how to brew a good cup. For that we write a guide. RDoculous makes a page of every Markdown file in `docs/`.
+
+```sh
+mkdir docs
+```
+
+Save this as `docs/brewing.md`:
+
+```markdown
+# Brew a good cup
+
+1. Warm the pot.
+2. Add one spoon of leaves for each cup.
+3. Wait four minutes, then call `Teapot#pour`.
+```
+
+Readers need a way to find it, so we link to it from the README. Change `README.md` to this. The link has a mistake in it, which we make on purpose:
+
+```markdown
+# Teapot
+
+Teapot brews tea in Ruby. It never boils over.
+
+New to tea? Read [how to brew a good cup](docs/brewin.md).
+```
+
+Commit, and build:
+
+```sh
+git add .
+git commit -m "Explain how to brew"
+rdoculous build
+```
+
+This time the build fails:
+
+```text
+rdoculous: building trunk
+rdoculous: trunk/README_md.html links to docs/brewin.md, which leads nowhere
+rdoculous: trunk/index.html links to docs/brewin.md, which leads nowhere
+```
+
+RDoculous checks every link, and stops when one is broken. Each line of the message has a page and the link on it. There are two lines because the README is both the first page, `index.html`, and a page at its own address. The site from our last build is still there, untouched, so readers would never have met the broken link.
+
+The file is `brewing.md`, so change the link in `README.md`:
+
+```markdown
+# Teapot
+
+Teapot brews tea in Ruby. It never boils over.
+
+New to tea? Read [how to brew a good cup](docs/brewing.md).
+```
+
+```sh
+git commit -a -m "Fix the link to the guide"
+rdoculous build
+```
+
+It builds. Reload the README's page and follow the link to the guide. Notice that the sidebar lists the guide too, by its heading, inside a folder called **Docs**.
+
+## Release a version
+
+Our teapot is ready for the world. In Git, a release is a tag, and RDoculous looks for tags such as `v1.0.0`:
+
+```sh
+git tag v1.0.0
+rdoculous build
+```
+
+Now the output has two versions:
+
+```text
+rdoculous: building v1.0.0
+rdoculous: building trunk
+rdoculous: wrote the site to /home/you/teapot/tmp/site
+```
+
+Open `tmp/site/index.html` again. It lists **trunk** and **v1.0.0 (latest)**. For now, both have the same docs.
+
+## Move on from the release
+
+Work goes on after a release. Let's teach the teapot to whistle. Change `lib/teapot.rb` to this:
+
+```ruby
+# Brews tea, one pot at a time.
+class Teapot
+  # Pours a cup of tea.
+  def pour
+    "A cup of tea"
+  end
+
+  # Whistles when the water is hot.
+  def whistle
+    "Wheee!"
+  end
+end
+```
+
+```sh
+git commit -a -m "Whistle"
+rdoculous build
+```
+
+Open `tmp/site/index.html`, choose **trunk**, and then the class **Teapot**. There's `whistle`. Now find the version switcher at the top of the page, and switch to **v1.0.0**. Open **Teapot** there: it can only pour.
+
+That is what the versions are for. Someone who installed 1.0.0 reads about the teapot they have, not the one we're still building.
+
+## What you've made
+
+You've built a docs site from nothing but a README, a guide, and the comments in your code, and it keeps up with your releases. Along the way you've seen the two things that surprise people most: RDoculous builds what you've committed, and it stops at a broken link.
+
+Try tagging `v1.1.0` and building again. Which versions do you expect to see?
+
+When you're ready, do the same for a project of yours, or look through the [how-to guides](../how-to/README.md) for what you'd like the site to do.
