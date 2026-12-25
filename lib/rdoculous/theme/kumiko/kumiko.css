@@ -529,8 +529,6 @@ body.rdoculous-front-page a {
 .rdoculous-actions {
   position: relative;
   flex: none;
-  width: var(--kumiko-rail);
-  max-width: 100%;
   border: 1px solid var(--kumiko-hair);
   background: var(--kumiko-ground);
   text-align: left;
