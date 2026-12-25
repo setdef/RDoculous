@@ -13,7 +13,7 @@ module RDoculous
           "li" => Rules.new(walls: [*BLOCK.walls, "ol", "ul"], passes: LOOSE, replaces: %w[li]),
           "dd" => Rules.new(passes: LOOSE, replaces: %w[dd dt]),
           "dt" => Rules.new(passes: LOOSE, replaces: %w[dd dt]),
-          "table" => Rules.new(walls: [], passes: [*LOOSE, *Names::BLOCKS, *Names::ROWS], replaces: %w[table]),
+          "table" => Rules.new(walls: Array.new, passes: [*LOOSE, *Names::BLOCKS, *Names::ROWS], replaces: %w[table]),
         }.freeze
 
         SHARED = {

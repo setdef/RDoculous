@@ -37,17 +37,29 @@ class EnclosureTest < Minitest::Test
     "<ul><li><div>One<li>Two</div></ul>" => "<ul><li><div>One<li>Two</ul>",
     "<dl><dt><div>One<dd>Two</div></dl>" => "<dl><dt><div>One<dd>Two</dl>",
     "<li><i>One<ul></li>" => "<li><i>One<ul></ul></i></li>",
+    "<dl><dd><div>One<dt>Two</div></dl>" => "<dl><dd><div>One<dt>Two</dl>",
+    "<li><ol></li>" => "<li><ol></ol></li>",
+    "<div><table></div>" => "<div><table></table></div>",
     "<li><section><li></section>" => "<li><section><li></section></li>",
     "<h1>One<h2>Two</h2><div></h1>" => "<h1>One<h2>Two</h2><div></div>",
     "<h1><div><h1>One</h1></div>" => "<h1><div><h1>One</h1></div></h1>",
     "<td><div></td>" => "<td><div></div>",
     "<table><tr><table></table><td><div></td>" => "<table><tr><table></table><td><div></div>",
     "<table><td><table><td>One</table></table>" => "<table><td><table><td>One</table></table>",
-    "<div title=\"One\" title='</div>'>" => "<div title=\"One\" title='</div>'></div>",
+    "<div title=\"One\" title='></div>'>" => "<div title=\"One\" title='></div>'></div>",
+    "<div title=\"One\" title=\"></div>\">" => "<div title=\"One\" title=\"></div>\"></div>",
+    "<div title=\"One\" title = '></div>'>" => "<div title=\"One\" title = '></div>'></div>",
+    "<div title=\"One\" title=abc=\"></div>\">" => "<div title=\"One\" title=abc=\"></div>\">",
     "<div =\"></div title=\">\"></div-x>" => "<div =\"></div title=\">\">",
   }.freeze
 
   def test_ends_what_a_browser_has_open_after_the_text = ENDED.each { |html, expected| assert_equal expected, enclosed(html) }
+
+  def test_reads_an_end_tag_that_ends_nothing_as_no_text
+    tag = RDoculous::GitHubMarkdown::Enclosure.tag("</div>", "/", "div")
+
+    assert_equal "", tag.read(RDoculous::GitHubMarkdown::Enclosure::OpenElements.new)
+  end
 
   private def enclosed(html) = RDoculous::GitHubMarkdown::Enclosure.around(html)
 end

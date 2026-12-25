@@ -4,9 +4,9 @@ module RDoculous
   class GitHubMarkdown
     class Enclosure
       # The sanitizer escapes each < and > in text, and in an attribute unless an
-      # earlier one of the tag has its name, so an attribute is read as a browser
-      # reads it.
-      REST = %r{(?:[\s/]|[^\s/>][^\s/>=]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"'][^\s>]*)?)?)*+>}
+      # earlier one of the tag has its name, so a > ends the tag where it does in
+      # a browser: outside a quoted value, which an = after a name starts.
+      REST = %r{(?:[\s/]|[^\s/>](?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"'][^\s>]*))?)*+>}
 
       TAG = %r{<(/?)([a-z][^\s/>]*)#{REST}}i
 

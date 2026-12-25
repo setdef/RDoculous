@@ -6,10 +6,11 @@ module RDoculous
       class Element < Data.define(:name, :rules)
         ALONE = %w[br hr img input p source wbr].freeze
 
-        # The end tag of any heading ends a heading of any level.
-        HEADING = /\Ah[1-6]\z/
-
-        def self.named(name) = name.downcase.sub(HEADING, "h1").then { new(name: it, rules: Rulebook.of(it)) }
+        def self.named(name)
+          # The end tag of any heading ends a heading of any level, and no other
+          # element that a page may have has a digit in its name.
+          name.downcase.tr("2-6", "1").then { new(name: it, rules: Rulebook.of(it)) }
+        end
 
         def alone? = ALONE.include?(name)
 

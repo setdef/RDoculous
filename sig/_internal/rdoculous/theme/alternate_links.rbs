@@ -48,7 +48,7 @@ module RDoculous
 
       def first_actions: (_PageFile | RDoc::ClassModule page) -> String
 
-      def open_main_page: () -> Array[RDoc::TopLevel]
+      def open_main_page: () -> Array[MainPageCopy]
 
       def links: () -> Alternates
     end

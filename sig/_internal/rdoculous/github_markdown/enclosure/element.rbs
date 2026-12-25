@@ -7,9 +7,6 @@ module RDoculous
         # The elements whose end tag never ends an element around it.
         ALONE: Array[String]
 
-        # Matches the name of a heading.
-        HEADING: Regexp
-
         # The name, in lowercase. A heading of any level is an h1.
         attr_reader name: String
 

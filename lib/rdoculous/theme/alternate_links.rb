@@ -26,7 +26,7 @@ module RDoculous
 
       private def first_actions(page) = Actions.on(links.of(page.path)).at("first")
 
-      private def open_main_page = files.select { it.path == Page::MAIN }.each { under_title(it) }
+      private def open_main_page = MainPageCopy.of(files).each { under_title(it.file) }
 
       private def links = @links ||= alternates
     end
