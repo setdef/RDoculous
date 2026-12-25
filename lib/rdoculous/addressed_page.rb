@@ -12,5 +12,7 @@ module RDoculous
       super(page)
       @canonical_url = canonical_url
     end
+
+    def with_under_title(html) = AddressedPage.new(super, canonical_url)
   end
 end

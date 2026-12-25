@@ -119,7 +119,7 @@ class ThemeTest < Minitest::Test
 
   def test_writes_no_link_back_to_the_docs = PAGES.each { refute_includes read(it), "docs-section", it }
 
-  def test_indexes_the_examples_folder_as_any_folder_of_pages = assert_includes read("examples/index.html").delete("\n"), '<h1>examples</h1><ul><li><a href="cart/index.html">cart/</a></li></ul>'
+  def test_indexes_the_examples_folder_as_any_folder_of_pages = assert_match %r{<h1>examples</h1>.*<ul>\n<li><a href="cart/index\.html">cart/</a></li>\n</ul>}m, read("examples/index.html")
 
   def test_lists_the_classes_and_modules_in_the_docs = assert_includes read("doc/guide_md.html"), "classindex-section"
 

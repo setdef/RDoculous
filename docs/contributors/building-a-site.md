@@ -239,7 +239,14 @@ Traps:
 - A commit that nobody pushed has links that lead nowhere until someone pushes it. RDoculous can't tell without asking the host, and a build asks it nothing.
 - RDoc counts a C function's lines after it removes the `#ifdef HAVE_PROTOTYPES` blocks before it, and gives the lines of a function that a comment such as `/* in cart.c */` places in another file as lines of the file that has the comment. Links to such functions lead to the wrong lines.
 
-### Copying a page
+### The actions on a page's Markdown file
+
+Each page lets its reader copy its Markdown file, or view it. One template writes the two actions for every theme and for the front page, and each theme's style sheet draws and places them.
+
+- **A page has the actions in every place where they can be,** and its style sheet shows those that the window has room for. A script would move them after the page first shows. A keyboard and a screen reader skip the hidden ones, and reach the others in the order in which they show.
+- **What writes a page's title writes the actions under it.** On most pages the title is in the page's text, where no template reaches. RDoc's formatter lets `UnderTitle` write after a heading, and RDoculous finds the end of the title in the HTML of a Markdown page, which it writes itself. Rendering the title apart from the rest would change the ids of later headings and lose a footnote in the title, because commonmarker numbers the first and looks up the second within one document (checked 2026-12-24 with commonmarker 3.0.1).
+- **The actions go into a page's text after RDoculous notes its links,** so that the link check doesn't read the link to the Markdown file, and the build doesn't take that file for one of the project's to copy.
+- **Aliki's templates have no place for the actions, so the default theme makes two.** The column's actions are in a box around Aliki's partial for "On This Page". On a class's page, no partial comes between the title and the description, so the theme gives Aliki's template a class whose description starts with the actions.
 
 A copy of a page is for pasting away from the site, where a link needs its whole address. A build can't write that address, since it doesn't know where the site will be. So the files keep their relative links, and `rdoculous.js` completes them in the text it copies, from the address that the browser has.
 
@@ -248,6 +255,10 @@ A copy of a page is for pasting away from the site, where a link needs its whole
 
 Traps:
 
+- **No test runs the script or lays out a page.** After a change to either, look at each theme at 320 pixels, at both sides of each width where its layout changes, and with scripts off.
+- A title that leaves an element such as a `<b>` open puts one around the actions, so select them as descendants of their box, not as its children.
+- Chromium matches the media feature `scripting: enabled` with JavaScript turned off (checked 2026-12-24 with Chromium 160 through its DevTools protocol), so a `<noscript>` hides the button that only a script can run.
+- The sanitizer keeps a Markdown page's HTML from looking like the actions. Raw HTML in a comment stays as written, so it can.
 - In a block of raw HTML, the script can take text that looks like a Markdown link, as in a `<pre>`, for one.
 - The pattern is in the syntax that JavaScript and Ruby share, because the test reads it from the script.
 

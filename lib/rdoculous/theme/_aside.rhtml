@@ -1,0 +1,10 @@
+<%- rdoculous_actions = actions(out_file).at("column") -%>
+<%- rdoculous_contents = render(@template_dir + "_aside_toc.rhtml") -%>
+<%- if rdoculous_actions.empty? -%>
+<%= rdoculous_contents %>
+<%- else -%>
+<div class="rdoculous-aside">
+<%= rdoculous_actions %>
+<%= rdoculous_contents %>
+</div>
+<%- end -%>

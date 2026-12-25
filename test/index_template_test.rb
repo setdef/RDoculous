@@ -23,7 +23,7 @@ class IndexTemplateTest < Minitest::Test
   def test_reports_an_error_that_no_line_raised_by_its_message_alone = assert_equal "The disk is full.", RDoculous::IndexTemplate::Failure.new(PATH, IOError.new("The disk is full.")).message
 
   def test_renders_rdoculous_s_own_list_of_versions_without_a_project_s_template = assert_includes(
-    RDoculous::IndexTemplate::DEFAULT.render(name: "Shop", versions: [TRUNK], style_sheets: ["trunk/rdoculous.css"], canonical_url: nil),
+    RDoculous::IndexTemplate::DEFAULT.render(name: "Shop", versions: [TRUNK], style_sheets: ["trunk/rdoculous.css"], canonical_url: nil, markdown_actions: ""),
     %(<link href="trunk/rdoculous.css" rel="stylesheet">)
   )
 

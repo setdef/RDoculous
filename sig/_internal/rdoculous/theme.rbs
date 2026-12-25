@@ -26,6 +26,10 @@ module RDoculous
 
     # The page's text, as HTML.
     def description: () -> String
+
+    # The page, whose next #description has +html+ right under the title of the
+    # text, or before a text that opens with anything else.
+    def with_under_title: (String html) -> _PageFile
   end
 
   # The generator of a version's docs: RDoc's Aliki theme with a version
@@ -101,6 +105,8 @@ module RDoculous
     private
 
     def look: () -> Look
+
+    def with_actions: (RDoc::ClassModule klass) -> (RDoc::ClassModule | ClassWithActions)
 
     def write_rdoculous_files: () -> void
 

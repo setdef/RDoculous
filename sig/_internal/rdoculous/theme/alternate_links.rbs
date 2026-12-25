@@ -1,12 +1,16 @@
 module RDoculous
   class Theme
-    # What a theme does to lead the head of each page to the page's Markdown
-    # file and to the version's llms.txt.
+    # What a theme does to lead each page, its head and its reader, to the page's
+    # Markdown file, and its head to the version's llms.txt.
     module AlternateLinks : RDoc::Generator::Darkfish, _Leading
       # What the module needs of a theme.
       interface _Leading
         # The links of the run's pages, before any page is written.
         def alternates: () -> Alternates
+
+        # +klass+ as its page's template should have it, with the actions where
+        # the template has no place for them.
+        def with_actions: (RDoc::ClassModule klass) -> (RDoc::ClassModule | ClassWithActions)
       end
 
       @links: Alternates?
@@ -35,7 +39,16 @@ module RDoculous
       # from that page, or nil when the page has none.
       def alternate: (Pathname out_file) -> String?
 
+      # The actions of the page that RDoc writes to +out_file+.
+      def actions: (Pathname out_file) -> (Actions | Actions::None)
+
       private
+
+      def under_title: (_PageFile page) -> _PageFile
+
+      def first_actions: (_PageFile | RDoc::ClassModule page) -> String
+
+      def open_main_page: () -> Array[RDoc::TopLevel]
 
       def links: () -> Alternates
     end

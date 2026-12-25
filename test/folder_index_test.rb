@@ -31,5 +31,7 @@ class FolderIndexTest < Minitest::Test
 
   def test_heads_the_list_with_the_folder_s_path = assert_match %r{\A<h1>examples/v1\.0</h1>\n<ul>}, index.description
 
+  def test_puts_html_between_the_title_and_the_list = assert_match %r{\A<h1>examples/v1\.0</h1>\n<hr>\n<ul>}, index.with_under_title("<hr>\n").description
+
   private def index = RDoculous::FolderIndex.of(ROOT)[2]
 end

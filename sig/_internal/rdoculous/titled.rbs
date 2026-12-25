@@ -1,0 +1,15 @@
+module RDoculous
+  # A page whose text can have HTML right under its title. RDoc's files are such
+  # pages.
+  module Titled : _Formatted
+    # What the module needs of a page.
+    interface _Formatted
+      # What writes the page's text as HTML.
+      def formatter: () -> RDoc::Markup::ToHtmlCrossref
+    end
+
+    # The page itself. The next HTML of its text has +html+ right under the
+    # title, or before a text that opens with anything else.
+    def with_under_title: (String html) -> self
+  end
+end

@@ -6,7 +6,10 @@
     <div class="kumiko-module kumiko-reading" data-headings>
 <%= current.description %>
     </div>
+    <div class="kumiko-side">
+<%= actions(out_file).at("column") %>
 <%= render '_contents.rhtml' %>
+    </div>
   </main>
 <%= render '_index.rhtml' %>
 </div>

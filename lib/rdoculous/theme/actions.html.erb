@@ -1,0 +1,7 @@
+<div class="rdoculous-actions rdoculous-actions-<%= place %>">
+<%# Chromium matches the scripting media feature even with JavaScript off, so only a <noscript> hides the button in every browser. -%>
+<noscript><style>.rdoculous-actions button { display: none !important; }</style></noscript>
+<button type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 5.5h8.5v8.5h-8.5zM10.5 5.5v-3.5h-8.5v8.5h3.5"/></svg><span>Copy as Markdown</span></button>
+<a href="<%= file %>" type="text/markdown"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 1.75h10v12.5h-10zM5.5 5h5M5.5 8h5M5.5 11h3"/></svg><span>View as Markdown</span></a>
+<span role="status"></span>
+</div>

@@ -14,11 +14,16 @@ module RDoculous
     # The folder.
     attr_reader folder: Folder
 
-    # The index of +folder+.
-    def self.new: (Folder folder) -> instance
-                | (folder: Folder) -> instance
+    # The HTML right under the title, or an empty string.
+    attr_reader under_title: String
 
-    def initialize: (folder: Folder) -> void
+    # The index of +folder+, with +under_title+ right under its title.
+    def self.new: (folder: Folder, ?under_title: String) -> instance
+
+    def initialize: (folder: Folder, ?under_title: String) -> void
+
+    # The index with +html+ right under its title.
+    def with_under_title: (String html) -> FolderIndex
 
     # The page's path in the version's docs.
     def path: () -> String

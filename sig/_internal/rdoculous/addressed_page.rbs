@@ -11,6 +11,9 @@ module RDoculous
     # +page+ with the address +canonical_url+.
     def initialize: (MainPageCopy | FolderIndex page, String? canonical_url) -> void
 
+    # The page, with +html+ right under the title of its text.
+    def with_under_title: (String html) -> AddressedPage
+
     # The page's path in the version's docs.
     def path: () -> String
 

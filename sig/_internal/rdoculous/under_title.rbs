@@ -1,0 +1,40 @@
+module RDoculous
+  # Has RDoc's HTML formatter write HTML of a theme's right under the title of a
+  # text, which is a heading of the first level that the text opens with. The
+  # link check doesn't note that HTML.
+  module UnderTitle : _WritingHeadings
+    # What the module needs of a formatter.
+    interface _WritingHeadings
+      # RDoc's HTML for +heading+.
+      def accept_heading: (RDoc::Markup::Heading heading) -> untyped
+
+      # RDoc's HTML for the whole text.
+      def end_accepting: () -> String
+
+      # The pieces of the HTML written so far.
+      def res: () -> Array[String]
+    end
+
+    @under_title: String?
+
+    # Puts +html+ right under the title of the next text, and of no text after
+    # that, or before the text when it opens with anything else.
+    def put_under_title: (String html) -> String
+
+    # Writes +heading+ as RDoc does, and after a title, the HTML that
+    # #put_under_title was given.
+    def accept_heading: (RDoc::Markup::Heading heading) -> untyped
+
+    # The HTML of the text, after the HTML that #put_under_title was given
+    # when the text has no title.
+    def end_accepting: () -> String
+
+    # +html+, the HTML of a Markdown page, with the HTML that
+    # #put_under_title was given.
+    def titled: (String html) -> String
+
+    private
+
+    def take_under_title: () -> String
+  end
+end

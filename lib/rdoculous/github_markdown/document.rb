@@ -14,7 +14,7 @@ module RDoculous
         @shown = Tree.new(Rewrites.rewrite(CONVERTER.parse(text)))
       end
 
-      def accept(visitor) = visitor.is_a?(RDoc::Markup::ToHtmlCrossref) ? Rendering.of(self, visitor).html.then { visitor.note_page(it) } : super
+      def accept(visitor) = visitor.is_a?(RDoc::Markup::ToHtmlCrossref) ? Rendering.of(self, visitor).html.then { visitor.titled(visitor.note_page(it)) } : super
 
       def headings = @shown.headings
 

@@ -288,6 +288,176 @@ header.top-navbar .navbar-brand {
   }
 }
 
+/*
+ * The actions on the page's Markdown file, each on a line of its own. A page
+ * has them in each place where they can be, and each width shows them where
+ * there is room: over "On This Page", or else under the title and again after
+ * the text.
+ */
+.rdoculous-actions {
+  position: relative;
+  text-align: left;
+}
+
+/* A title that leaves an element such as a <b> open puts one around the actions, which keep their look. */
+.rdoculous-actions > :has(button, a[type]) {
+  display: contents;
+}
+
+.rdoculous-actions :is(button, a[type]) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: var(--font-weight-normal) var(--font-size-sm)/1.5rem var(--font-heading);
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rdoculous-actions a[type] {
+  margin-top: var(--space-1);
+}
+
+.rdoculous-actions :is(button, a[type]):hover > span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rdoculous-actions :is(button, a[type]):focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.rdoculous-actions svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.rdoculous-actions [role="status"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * RDoc has no hook inside Aliki's column for "On This Page", so a box around
+ * that column takes its place in the grid, with the actions at its top, level
+ * with the sidebar's first heading.
+ */
+.rdoculous-aside {
+  grid-area: toc;
+  align-self: start;
+  position: sticky;
+  top: var(--layout-header-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  box-sizing: border-box;
+  height: calc(100vh - var(--layout-header-height));
+  padding: 2.3125rem var(--space-6) var(--space-8);
+  border-left: 1px solid var(--color-border-default);
+}
+
+.rdoculous-aside #table-of-contents {
+  position: static;
+  flex: 1;
+  align-self: stretch;
+  min-height: 0;
+  padding: var(--space-5) 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.rdoculous-aside .toc-sticky {
+  height: 100%;
+}
+
+/* Aliki lists each heading that has an id, and without any, its script leaves "On This Page" over an empty list. */
+body:not(:has(main :is(h1, h2, h3)[id])) .rdoculous-aside #table-of-contents {
+  display: none;
+}
+
+.rdoculous-actions-first {
+  display: none;
+}
+
+.rdoculous-actions-front {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+}
+
+@media (width <= 1279px) {
+  .rdoculous-actions-first {
+    display: block;
+    margin-bottom: var(--space-6);
+  }
+
+  .description > .rdoculous-actions-first {
+    margin-top: calc(-1 * var(--space-4));
+  }
+
+  .rdoculous-aside {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: var(--layout-content-max-width);
+    height: auto;
+    margin: 0 auto;
+    padding: 0 var(--space-8) var(--space-12);
+    border: 0;
+  }
+
+  .rdoculous-aside > .rdoculous-actions {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-default);
+  }
+}
+
+@media (width >= 1024px) and (width <= 1279px) {
+  body.has-toc:has(> .rdoculous-aside) {
+    grid-template: "header header" var(--layout-header-height) "nav main" auto "nav toc" 1fr "nav footer" auto / var(--layout-sidebar-width) 1fr;
+  }
+
+  .rdoculous-aside {
+    margin-top: calc(-1 * var(--space-4));
+  }
+}
+
+@media (width >= 768px) and (width <= 1023px) {
+  .rdoculous-aside {
+    max-width: none;
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (width <= 767px) {
+  .rdoculous-aside {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (pointer: coarse) {
+  .rdoculous-actions :is(button, a[type]) {
+    min-height: 44px;
+  }
+}
+
 /* The page being read, in the sidebar's list of pages. */
 #sidebar-navigation a[aria-current="page"] {
   color: var(--color-accent-primary);

@@ -7,11 +7,17 @@
 <%- if @main_page -%>
 <%= @main_page.description %>
 <%- else -%>
+<%= actions(out_file).at("first") %>
     <p>This is the API documentation for <%= h @title %>.</p>
 <%- end -%>
   </main>
-  <aside class="folio-side"><%= render '_contents.rhtml' %></aside>
+  <div class="folio-margin">
+    <aside class="folio-side" data-stays>
+<%= actions(out_file).at("column") %>
+<%= render '_contents.rhtml' %>
+    </aside>
 <%= render '_index.rhtml' %>
+  </div>
 </div>
 <%= render '_colophon.rhtml' %>
 </body>

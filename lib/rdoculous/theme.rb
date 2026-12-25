@@ -53,6 +53,8 @@ module RDoculous
       added_pages.each { generate_page(it) }
     end
 
+    private def with_actions(klass) = ClassWithActions.new(klass, first_actions(klass))
+
     private def look = @branding.look
 
     private def write_rdoculous_files = FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)

@@ -24,6 +24,7 @@
 <li><a href="<%= ERB::Util.h(version.href) %>"><%= ERB::Util.h(version.name) %><%= RDoculous::Switcher::Link::LATEST if version.latest %></a></li>
 <%- end -%>
 </ul>
+<%= markdown_actions -%>
 </main>
 </body>
 </html>

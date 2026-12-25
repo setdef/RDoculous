@@ -2,6 +2,10 @@ module RDoculous
   # The main page's file as a page at its own path, such as README_md.html,
   # besides index.html. It satisfies _PageFile.
   class MainPageCopy < SimpleDelegator
+    include Titled
+
+    @formatter: RDoc::Markup::ToHtmlCrossref?
+
     # The copy of the main page among +files+, or an empty array when none of
     # them is it.
     def self.of: (Array[RDoc::TopLevel] files) -> Array[MainPageCopy]
@@ -27,8 +31,7 @@ module RDoculous
     # The page's text as HTML, with its links led from the copy's path.
     def description: () -> String
 
-    private
-
+    # What writes the page's text as HTML.
     def formatter: () -> RDoc::Markup::ToHtmlCrossref
   end
 end

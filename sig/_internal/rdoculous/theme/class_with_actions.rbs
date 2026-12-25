@@ -1,0 +1,15 @@
+module RDoculous
+  class Theme
+    # A class or module for Aliki's template of a class's page, which has no
+    # hook between the title and the description.
+    class ClassWithActions < SimpleDelegator
+      @actions: String
+
+      # +klass+ with +actions+, the HTML of its page's actions.
+      def initialize: (RDoc::ClassModule klass, String actions) -> void
+
+      # The actions, then the description as HTML.
+      def description: () -> String
+    end
+  end
+end

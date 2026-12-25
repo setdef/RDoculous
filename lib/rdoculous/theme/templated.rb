@@ -42,6 +42,9 @@ module RDoculous
         FileUtils.cp(@aliki_scripts, "js", noop: dry_run)
       end
 
+      # Each templated theme's class page has the actions in its markup.
+      private def with_actions(klass) = klass
+
       def shared(prefix) = site_root(prefix).join(Shared::FOLDER.path)
 
       def project = look.name

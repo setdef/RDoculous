@@ -15,6 +15,8 @@ class IndexTest < Minitest::Test
 
   def test_leads_to_its_markdown_file = assert_includes front_page, '<link rel="alternate" type="text/markdown" href="index.md">'
 
+  def test_offers_its_markdown_file_to_copy_or_view_after_the_versions = assert_match %r{</ul>\n<div class="rdoculous-actions rdoculous-actions-front">.*<a href="index\.md" type="text/markdown">.*</div>\n</main>}m, front_page
+
   def test_loads_the_script_of_a_version_s_docs = assert_includes front_page, %(<script src="trunk/rdoculous.js?v=#{RDoculous::VERSION}" data-libraries="libraries" defer></script>)
 
   def test_leads_to_the_llms_txt_that_covers_it = assert_includes front_page, '<link rel="describedby" href="llms.txt">'

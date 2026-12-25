@@ -159,7 +159,7 @@ body.rdoculous-front-page {
 .kumiko a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
 /* A link in text takes the red and a firm underline. */
-:is(.kumiko-reading, .kumiko-description, .kumiko-text, .kumiko-intro, .kumiko-glance-list dd, .kumiko-footer) a:not(.anchor, .footnote-backref, :is(h1, h2, h3, h4, h5, h6, .kumiko-contents) a),
+:is(.kumiko-reading, .kumiko-description, .kumiko-text, .kumiko-intro, .kumiko-glance-list dd, .kumiko-footer) a:not(.anchor, .footnote-backref, :is(h1, h2, h3, h4, h5, h6, .kumiko-contents, .rdoculous-actions) a),
 .kumiko-glance-list dt a,
 .kumiko-ancestors a,
 .kumiko-facts a,
@@ -170,7 +170,8 @@ body.rdoculous-front-page a {
   text-underline-offset: 0.18em;
 }
 
-.kumiko-hidden {
+.kumiko-hidden,
+.rdoculous-actions [role="status"] {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -465,7 +466,8 @@ body.rdoculous-front-page a {
  * The frame: the index, the page, and "On this page", packed and centered as
  * one group, so a wide window shows a guide's module beside its neighbors,
  * neither stretched nor stranded at the left. A page whose text has no
- * headings leaves "On this page" hidden, and the frame drops its column.
+ * headings leaves "On this page" hidden, and the frame drops its column unless
+ * the page's actions are in it.
  */
 
 .kumiko-frame {
@@ -487,7 +489,7 @@ body.rdoculous-front-page a {
   min-width: 0;
 }
 
-.kumiko-main:has(> .kumiko-contents[hidden]) { grid-template-columns: minmax(0, max-content); }
+.kumiko-main:has(> .kumiko-side > .kumiko-contents[hidden]:only-child) { grid-template-columns: minmax(0, max-content); }
 
 .kumiko-index {
   grid-area: index;
@@ -500,16 +502,75 @@ body.rdoculous-front-page a {
   font-size: 13.5px;
 }
 
-.kumiko-contents {
+/* The page's actions stay in view, and a long "On this page" scrolls under them. */
+.kumiko-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   position: sticky;
   top: var(--kumiko-gap);
   max-height: calc(100vh - 2 * var(--kumiko-gap));
+}
+
+.kumiko-contents {
+  min-height: 0;
   overflow: auto;
   font-size: 13.5px;
   line-height: 1.5;
 }
 
-.kumiko-reading > .kumiko-contents { margin: 0 0 1.2em; }
+/*
+ * The actions on the page's Markdown file: a module of two cells, each as high
+ * as a tab. A page has it in each place where it can be, and each width shows
+ * it where there is room: over "On this page", or else under the title and
+ * again after the text.
+ */
+
+.rdoculous-actions {
+  position: relative;
+  flex: none;
+  width: var(--kumiko-rail);
+  max-width: 100%;
+  border: 1px solid var(--kumiko-hair);
+  background: var(--kumiko-ground);
+  text-align: left;
+}
+
+/* A title that leaves an element such as a <b> open puts one around the actions, which keep their look. */
+.rdoculous-actions > :has(button, a[type]) { display: contents; }
+
+.rdoculous-actions :is(button, a[type]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: calc(1.5em + 9px);
+  margin: 0;
+  padding: 0 12px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--kumiko-ink-2);
+  font: 400 13px/1.5 var(--kumiko-sans);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rdoculous-actions button[type] { border-bottom: 1px solid var(--kumiko-hair); }
+
+.rdoculous-actions :is(button, a[type]):hover { background: var(--kumiko-fill); text-decoration: none; }
+
+.rdoculous-actions :is(button, a[type]):focus-visible { outline-offset: -2px; }
+
+.rdoculous-actions svg { flex: none; width: 15px; height: 15px; }
+
+.rdoculous-actions-first,
+.rdoculous-actions-last { display: none; }
+
+.kumiko-reading .kumiko-contents { margin: 0 0 1.2em; text-align: left; }
+
+.kumiko-reading .rdoculous-actions-first { margin: 0 0 1.2rem; }
 
 .kumiko .kumiko-contents ol { margin: 0; padding: 6px 0; list-style: none; }
 
@@ -580,7 +641,8 @@ ul.kumiko-tree ul { padding-left: 12px; }
 :is(.kumiko-reading, .kumiko-description, .kumiko-text, .kumiko-intro) {
   overflow-wrap: break-word;
 
-  & > :first-child { margin-top: 0; }
+  & > :first-child,
+  & > .rdoculous-actions-first:first-child + * { margin-top: 0; }
   & > :last-child { margin-bottom: 0; }
 
   & :is(h1, h2, h3, h4, h5, h6) { line-height: 1.35; text-wrap: balance; }
@@ -834,12 +896,12 @@ ul.kumiko-tree ul { padding-left: 12px; }
   container-type: inline-size;
 }
 
-.kumiko-class:has(> .kumiko-contents[hidden]) {
+.kumiko-class:has(> .kumiko-side > .kumiko-contents[hidden]:only-child) {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "title" "mosaic" "members";
 }
 
-.kumiko-class > .kumiko-contents { grid-area: contents; }
+.kumiko-class > .kumiko-side { grid-area: contents; }
 
 .kumiko-title {
   grid-area: title;
@@ -1143,16 +1205,23 @@ body.rdoculous-front-page li { padding: 8px 14px; border-top: 1px solid var(--ku
 
 body.rdoculous-front-page li:first-child { border-top: 0; }
 
+.rdoculous-actions-front { margin-top: 16px; }
+
 /* Without room for "On this page" beside the page, it folds under the title. */
 @media (width < 1240px) {
   .kumiko-main { grid-template-columns: minmax(0, max-content); }
 
-  .kumiko-contents { position: static; max-height: none; }
+  .kumiko-side { position: static; max-height: none; gap: var(--kumiko-gap); }
+
+  .kumiko-page .kumiko-side { display: contents; }
 
   .kumiko-page .kumiko-contents { order: -1; }
 
+  .rdoculous-actions-first,
+  .rdoculous-actions-last { display: block; }
+
   .kumiko-class,
-  .kumiko-class:has(> .kumiko-contents[hidden]) {
+  .kumiko-class:has(> .kumiko-side > .kumiko-contents[hidden]:only-child) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "title" "contents" "mosaic" "members";
   }
@@ -1210,6 +1279,10 @@ body.rdoculous-front-page li:first-child { border-top: 0; }
   .kumiko-all-versions a[aria-current="true"] { text-decoration: underline; }
 
   .kumiko-tab::before { background: CanvasText; }
+}
+
+@media (pointer: coarse) {
+  .rdoculous-actions :is(button, a[type]) { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

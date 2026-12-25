@@ -1,6 +1,9 @@
 module RDoculous
   # The site's front page, which links to the docs of each version.
   class Index < Data
+    # The actions on the front page's Markdown file, as HTML.
+    ACTIONS: String
+
     # How the site's pages look.
     attr_reader look: Theme::Look
 

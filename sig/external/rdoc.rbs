@@ -127,8 +127,11 @@ module RDoc
       # of, at index.html.
       def generate_index: () -> void
 
+      # Each file that RDoc parsed, once the generator has set up.
+      def files: () -> Array[TopLevel]
+
       # Renders the page of +klass+.
-      def generate_class: (ClassModule klass, ?Pathname? template_file) -> void
+      def generate_class: ((ClassModule | ::RDoculous::Theme::ClassWithActions) klass, ?Pathname? template_file) -> void
 
       # Renders the partial named +file_name+, relative to the template's
       # folder, for the page being rendered.
@@ -155,6 +158,11 @@ module RDoc
 
   # A file that RDoc parsed.
   class TopLevel < CodeObject
+    include ::RDoculous::Titled
+
+    # What writes the file's text as HTML.
+    def formatter: () -> Markup::ToHtmlCrossref
+
     # The file at +absolute_name+, whose path relative to the root is
     # +relative_name+.
     def initialize: (String absolute_name, ?String relative_name) -> void
@@ -617,6 +625,9 @@ module RDoc
 
       # The path of the page being rendered, from the root of the run.
       def from_path: () -> String
+
+      # The pieces of the HTML written so far.
+      def res: () -> Array[String]
     end
 
     # Renders markup as HTML, with links to the classes, methods, and files it
@@ -639,6 +650,14 @@ module RDoc
       # Notes the links and anchors in +html+, a page's HTML, as RDoculous's
       # LinkNotes does. Returns +html+.
       def note_page: (String html) -> String
+
+      # Puts +html+ right under the title of the next text, as RDoculous's
+      # UnderTitle does.
+      def put_under_title: (String html) -> String
+
+      # +html+, a Markdown page's, with the HTML that #put_under_title was given,
+      # as RDoculous's UnderTitle does.
+      def titled: (String html) -> String
     end
   end
 end

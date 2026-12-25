@@ -89,6 +89,11 @@
   --folio-aside: 304px;
   --folio-edge: calc(var(--folio-unit) * 5);
 
+  /* The height of one action, and of both with the space around them, at 15px type. */
+  --folio-action: calc(26em / 15);
+  --folio-actions: calc(24px + 2 * var(--folio-action) + 28px);
+  --folio-foot: 112px;
+
   accent-color: var(--folio-ink);
   scrollbar-color: var(--folio-rule-strong) var(--folio-fill);
 }
@@ -137,7 +142,8 @@ body.folio {
   text-decoration-thickness: 1.5px;
 }
 
-.folio-hidden {
+.folio-hidden,
+.rdoculous-actions [role="status"] {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -384,6 +390,9 @@ body.folio {
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .folio-to-light { display: inline-flex; }
 }
 
+/* On a wide window, the grid of the sheet places the right margin and the index, each apart. */
+.folio-margin { display: contents; }
+
 /* The sheet: a left margin with the page's name and the index, the reading column, and a right margin. */
 
 .folio-sheet {
@@ -551,6 +560,54 @@ body.folio {
 
 .folio-sheet .folio-side li { margin: 0; }
 
+/*
+ * The actions on the page's Markdown file. A page has them in each place where
+ * they can be, and each width shows them where there is room: in the margin
+ * with "On this page", or else under the title and again after the text.
+ */
+
+.rdoculous-actions {
+  position: relative;
+  text-align: left;
+}
+
+/* A title that leaves an element such as a <b> open puts one around the actions, which keep their look. */
+.rdoculous-actions > :has(button, a[type]) { display: contents; }
+
+.rdoculous-actions :is(button, a[type]) {
+  display: flex;
+  align-items: center;
+  gap: var(--folio-unit);
+  width: fit-content;
+  min-height: var(--folio-action);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--folio-ink-2);
+  font: 400 15px/calc(26 / 15) var(--folio-sans);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rdoculous-actions :is(button, a[type]):hover > span { text-decoration: underline; text-underline-offset: 0.22em; }
+
+.rdoculous-actions svg { flex: none; width: 16px; height: 16px; }
+
+.rdoculous-actions-first,
+.rdoculous-actions-last { display: none; }
+
+.folio-side > .rdoculous-actions {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-top: -24px;
+  padding: 24px 0 28px;
+  background: var(--folio-paper);
+}
+
 .folio-contents {
   position: sticky;
   top: 0;
@@ -558,6 +615,29 @@ body.folio {
   padding-bottom: 32px;
   overflow: auto;
 }
+
+/*
+ * On a class page, "On this page" stops under the actions once Ancestors has
+ * scrolled away behind them. A long one ends over the colophon's height, or
+ * the end of the page would push it up behind the actions.
+ */
+.rdoculous-actions ~ .folio-contents { top: var(--folio-actions); max-height: calc(100vh - var(--folio-actions) - var(--folio-foot)); scroll-padding-block: 32px; }
+
+/* A guide has nothing between the two, so its margin stays in view whole. */
+.folio-page .folio-side:has(> .rdoculous-actions) {
+  align-self: start;
+  position: sticky;
+  top: -24px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh + 24px);
+  padding-bottom: 0;
+}
+
+.folio-page .folio-side > .rdoculous-actions { position: relative; flex: none; }
+
+.folio-page .rdoculous-actions ~ .folio-contents { position: static; min-height: 0; max-height: none; }
 
 .folio-contents > ol > li { padding: 4px 0; line-height: 1.4; }
 
@@ -1084,6 +1164,8 @@ body.rdoculous-front-page li { padding: 8px 0; border-bottom: 1px solid var(--fo
 
 body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
 
+.rdoculous-actions-front { margin-top: 16px; }
+
 /* Between a tablet and a laptop: the right margin folds into the left one. */
 
 @media (width < 1180px) {
@@ -1095,8 +1177,8 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
     grid-template-rows: auto auto 1fr;
     grid-template-areas:
       "mast main"
-      "side main"
-      "index main";
+      "margin main"
+      "margin main";
   }
 
   .folio-reference .folio-sheet {
@@ -1113,6 +1195,25 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
   .folio-side .folio-contents { position: static; max-height: none; }
 
   .folio-index { position: static; max-height: none; }
+
+  /*
+   * A guide's right margin stays in view over the index, which scrolls away
+   * behind it. A long "On this page" leaves 12rem of the window to the index.
+   */
+  .folio-page .folio-margin { display: block; grid-area: margin; }
+
+  .folio-page .folio-side:has(> .rdoculous-actions) { top: 0; max-height: calc(100vh - 12rem); background: var(--folio-paper); }
+
+  .folio-page .folio-side > .rdoculous-actions { margin-top: 0; padding-top: 0; }
+
+  .folio-reference .rdoculous-actions-first,
+  .folio-reference .rdoculous-actions-last { display: block; }
+
+  .folio-reference .rdoculous-actions-column { display: none; }
+
+  .folio-mast > .rdoculous-actions { margin-top: 16px; }
+
+  .rdoculous-actions-last { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--folio-rule); }
 
   .folio-mast h1 { font-size: 52px; }
 
@@ -1171,6 +1272,14 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
 
   .folio-mast h1 { font-size: 48px; }
 
+  .folio-page .folio-side:has(> .rdoculous-actions) { display: block; position: static; max-height: none; }
+
+  .folio-page .rdoculous-actions-first { display: block; margin: -12px 0 24px; }
+
+  .folio-page .rdoculous-actions-first:first-child { margin-top: 0; }
+
+  .folio-page .folio-side > .rdoculous-actions { padding-top: 16px; border-top: 1px solid var(--folio-rule); }
+
   .folio-column { padding: 32px 0 48px; border: 0; }
 
   .folio-page .folio-column { padding-top: 24px; }
@@ -1208,6 +1317,10 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
   .folio-entry > h4.folio-code { color: var(--folio-ink); font-size: 16px; }
 
   .folio-colophon { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+}
+
+@media (pointer: coarse) {
+  :root { --folio-action: max(44px, 26em / 15); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

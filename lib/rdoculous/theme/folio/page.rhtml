@@ -6,8 +6,13 @@
   <main id="content" class="folio-column" data-headings aria-label="Page <%= h current.full_name %>">
 <%= current.description %>
   </main>
-  <aside class="folio-side"><%= render '_contents.rhtml' %></aside>
+  <div class="folio-margin">
+    <aside class="folio-side" data-stays>
+<%= actions(out_file).at("column") %>
+<%= render '_contents.rhtml' %>
+    </aside>
 <%= render '_index.rhtml' %>
+  </div>
 </div>
 <%= render '_colophon.rhtml' %>
 </body>

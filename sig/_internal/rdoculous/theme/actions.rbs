@@ -1,0 +1,34 @@
+module RDoculous
+  class Theme
+    # What a page offers to do with its Markdown file: copy it, or view it.
+    class Actions < Data
+      # The actions of a page without a Markdown file.
+      class None
+        # An empty string.
+        def at: (String _place) -> String
+      end
+
+      # The actions of any page without a Markdown file.
+      NONE: None
+
+      # The template of the actions.
+      TEMPLATE: ERB
+
+      # The URL of the Markdown file, from the page.
+      attr_reader file: String
+
+      # The actions on the Markdown file at +file+, a URL from the page, or NONE
+      # for nil.
+      def self.on: (String? file) -> (instance | None)
+
+      # The actions on the Markdown file at +file+, a URL from the page.
+      def self.new: (file: String) -> instance
+
+      def initialize: (file: String) -> void
+
+      # The actions as HTML. +place+, a word such as first or column, is the end
+      # of the class by which a style sheet tells the places of a page apart.
+      def at: (String place) -> String
+    end
+  end
+end

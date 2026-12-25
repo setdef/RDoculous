@@ -77,6 +77,10 @@ module RDoculous
       # The list of classes and modules, on the page whose path to the root of
       # the docs is +prefix+. +current+ is the one being read, or nil.
       def class_index: (Pathname prefix, RDoc::ClassModule? current) -> ClassIndex
+
+      private
+
+      def with_actions: (RDoc::ClassModule klass) -> RDoc::ClassModule
     end
   end
 end

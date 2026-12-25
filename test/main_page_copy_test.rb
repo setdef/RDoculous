@@ -19,6 +19,13 @@ class MainPageCopyTest < Minitest::Test
     assert_includes file.description, 'href="profile/guide_md.html"'
   end
 
+  def test_puts_html_before_the_text_of_the_copy_alone
+    file = main_page_in_a_folder("Read this.")
+
+    assert_equal "<hr>\n<p>Read this.</p>\n", RDoculous::MainPageCopy.new(file).with_under_title("<hr>").description
+    assert_equal "\n<p>Read this.</p>\n", file.description
+  end
+
   private def main_page_in_a_folder(text)
     options = RDoc::Options.new
     options.main_page = "profile/README.md"

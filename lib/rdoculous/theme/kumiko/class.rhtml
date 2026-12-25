@@ -10,6 +10,8 @@
       <h1 id="<%= h klass.aref %>"><%- breadcrumb.reject { it[:self] }.each do |namespace| -%><span class="kumiko-namespace"><%- if namespace[:path].empty? -%><%= namespace[:name] %><%- else -%><a href="<%= namespace[:path] %>"><%= namespace[:name] %></a><%- end -%>::</span><%- end -%><span class="kumiko-name"><%= h klass.name %></span></h1>
       <p class="kumiko-kind"><%= klass.type %></p>
     </header>
+    <div class="kumiko-side">
+<%= actions(out_file).at("column") %>
     <details class="kumiko-module kumiko-fold kumiko-contents" open data-contents<%= " hidden" unless kumiko_chapters.any?(&:listed?) %>>
       <summary class="kumiko-tab"><h2 id="kumiko-contents-heading">On this page</h2></summary>
       <nav aria-labelledby="kumiko-contents-heading">
@@ -25,6 +27,7 @@
         </ol>
       </nav>
     </details>
+    </div>
     <div class="kumiko-mosaic">
       <section class="kumiko-module kumiko-description" data-headings aria-label="Description">
 <%= RDoculous::ClassPage::Description.new(klass).html %>
@@ -152,6 +155,7 @@
       </section>
 <%- end -%>
     </div>
+<%= actions(out_file).at("last") %>
   </main>
 <%= render '_index.rhtml' %>
 </div>

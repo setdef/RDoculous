@@ -6,9 +6,9 @@ module RDoculous
       # The sanitizer escapes each < and > in text, and in an attribute unless an
       # earlier one of the tag has its name, so an attribute is read as a browser
       # reads it.
-      ATTRIBUTES = %r{(?:[\s/]|[^\s/>][^\s/>=]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"'][^\s>]*)?)?)*+}
+      REST = %r{(?:[\s/]|[^\s/>][^\s/>=]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"'][^\s>]*)?)?)*+>}
 
-      TAG = %r{<(/?)([a-z][^\s/>]*)#{ATTRIBUTES}>}i
+      TAG = %r{<(/?)([a-z][^\s/>]*)#{REST}}i
 
       KINDS = { "" => StartTag, "/" => EndTag }.freeze
 

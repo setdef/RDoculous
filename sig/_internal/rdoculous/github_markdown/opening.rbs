@@ -1,0 +1,39 @@
+module RDoculous
+  class GitHubMarkdown
+    # The start of a page's cleaned HTML, up to the end of the page's title. A
+    # page has a title when it opens with a heading of the first level. Images
+    # before the heading, such as a logo, and boxes around it don't count.
+    class Opening < Data
+      # Matches a tag of an image, or a line break.
+      IMAGE: Regexp
+
+      # Matches a link that holds images alone, or nothing.
+      LINKED_IMAGE: Regexp
+
+      # Matches a tag of an element that can be around a title.
+      BOX: Regexp
+
+      # Matches a heading of the first level.
+      HEADING: Regexp
+
+      # Matches the start of a page that has a title.
+      TITLE: Regexp
+
+      # The page's HTML.
+      attr_reader html: String
+
+      # The opening of +html+, a page's cleaned HTML.
+      def self.new: (html: String) -> instance
+
+      def initialize: (html: String) -> void
+
+      # The page's HTML with +inserted+ right after the title, or before all of
+      # it when the page has no title.
+      def before_the_rest: (String inserted) -> String
+
+      private
+
+      def title: () -> String
+    end
+  end
+end

@@ -80,6 +80,37 @@ class MarkdownFilesTest < Minitest::Test
 
   def test_leads_a_page_to_its_markdown_file_from_its_head = THEMES.each { |theme| build(theme:).then { assert_operator read("Shop.html").index('rel="alternate"'), :<, read("Shop.html").index("<body"), theme } }
 
+  # A page has the actions in each of these places, and its style sheet shows
+  # those that the window has room for.
+  PLACES = %w[first column].freeze
+
+  PLACES_OF_A_CLASS = { RDoculous::Theme => %w[first column], RDoculous::Theme::Folio => %w[first column last], RDoculous::Theme::Kumiko => %w[column last] }.freeze
+
+  def test_offers_the_markdown_file_of_each_page_in_every_theme = THEMES.each do |theme|
+    build(theme:)
+
+    assert_equal PLACES_OF_A_CLASS.fetch(theme).product(["Shop.md"]), offers("Shop.html"), theme
+    (pages - ["Shop.html"]).each { |page| assert_equal PLACES.product(["#{File.basename(page, '.html')}.md"]), offers(page), "#{theme}: #{page}" }
+  end
+
+  def test_offers_a_page_s_markdown_file_right_under_its_title = THEMES.each do |theme|
+    build(theme:)
+
+    %w[index.html README_md.html doc/guide_md.html doc/notes_rdoc.html doc/cart/app_rb.html doc/cart/index.html].each { assert_match %r{</h1>\s*<div class="rdoculous-actions rdoculous-actions-first">}, read(it), "#{theme}: #{it}" }
+  end
+
+  def test_offers_the_markdown_file_of_docs_without_a_main_page_before_their_text = THEMES.each do |theme|
+    build({ "lib/shop.rb" => "module Shop\nend\n" }, theme:)
+
+    assert_equal PLACES.product(["index.md"]), offers("index.html"), theme
+    assert_operator read("index.html").index("rdoculous-actions-first"), :<, read("index.html").index("This is the API documentation"), theme
+    assert_equal PLACES_OF_A_CLASS.fetch(theme).product(["Shop.md"]), offers("Shop.html"), theme
+  end
+
+  def test_offers_a_class_s_markdown_file_in_the_default_theme_before_its_description = build.then { assert_match %r{<section class="description">\s*<div class="rdoculous-actions rdoculous-actions-first">.*?</div>\s*<p>The shop.}m, read("Shop.html") }
+
+  def test_leaves_the_links_to_markdown_files_out_of_the_link_check = build.then { assert_empty @notes.links.map(&:href).grep(/_md\.md|Shop\.md|index\.md/) }
+
   def test_escapes_the_name_of_a_markdown_file_in_a_url = build({ "doc/50% off & more.md" => "# Sale\n" }).then { assert_equal ["50%25%20off%20%26%20more_md.md"], alternates("doc/50% off & more_md.html") }
 
   def test_leads_a_page_of_any_kind_without_a_markdown_file_to_none
@@ -88,6 +119,7 @@ class MarkdownFilesTest < Minitest::Test
     build(FILES.merge("README.md" => "# Shop\n\n#{links}\n", "examples/app.rb" => "puts 1\n"), others: taken.to_h { [it, "The project's.\n"] })
 
     assert_equal taken.map { it.sub(/md\z/, "html") }.sort, pages.select { alternates(it).empty? }
+    assert_equal pages.select { alternates(it).empty? }, pages.reject { read(it).include?("rdoculous-a") }
   end
 
   TAKEN = { "README.md" => "# Shop\n\nSee [the index](examples/index.md).\n", "examples/app.rb" => "puts 1\n" }.freeze
@@ -104,13 +136,15 @@ class MarkdownFilesTest < Minitest::Test
     err = StringIO.new
     version = Version.new(files, others, hosting)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, err:).write(@site)
+    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, err:).write(@site)
     err.string
   end
 
   private def pages = Dir.glob("**/*.html", base: File.join(@site, "v1.2")).sort
 
   private def alternates(page) = read(page).scan(%r{<link rel="alternate" type="text/markdown" href="([^"]*)">}).flatten
+
+  private def offers(page) = read(page).scan(%r{<div class="rdoculous-actions rdoculous-actions-(\w+)">.*?<a href="([^"]*)" type="text/markdown">}m)
 
   private def markdown_files = Dir.glob("**/*.md", base: File.join(@site, "v1.2"))
 
