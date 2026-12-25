@@ -2,7 +2,13 @@
 
 RDoculous builds a docs site for a Ruby project from its Git repository, with docs for your latest commit and for each minor version you've released.
 
-[![Release](https://img.shields.io/github/v/release/setdef/RDoculous)](https://github.com/setdef/RDoculous/releases/latest) [![CI](https://github.com/setdef/RDoculous/actions/workflows/ci.yml/badge.svg?branch=trunk)](https://github.com/setdef/RDoculous/actions/workflows/ci.yml) [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSES/MIT-0.txt)
+[![Release](https://img.shields.io/github/v/release/setdef/RDoculous?color=a2c93e)](https://github.com/setdef/RDoculous/releases/latest) [![Docs](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Frdoculous.setdef.com%2Fdocs%2Fllms.txt&search=v%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B&label=docs&color=1d4ed8&logo=readthedocs&logoColor=white)](https://rdoculous.setdef.com/docs/) [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-a2c93e)](#compatibility) [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-a2c93e)](LICENSES/MIT-0.txt) [![Tests](https://img.shields.io/github/actions/workflow/status/setdef/RDoculous/gate.yml?branch=trunk&label=tests)](https://github.com/setdef/RDoculous/actions/workflows/gate.yml?query=branch%3Atrunk) [![Downloads](https://img.shields.io/github/downloads/setdef/RDoculous/total?color=a2c93e)](https://github.com/setdef/RDoculous/releases)  
+[![RDoc inside](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsetdef%2FRDoculous%2Ftrunk%2Frdoculous.gemspec&search=%22rdoc%22%2C%20%22(.%2B)%22&replace=%241&label=RDoc%20inside&color=CC342D&logo=ruby&logoColor=white)](docs/explanation/which-rdoc.md) [![For agents: llms.txt](https://img.shields.io/badge/for%20agents-llms.txt-6d28d9?logo=markdown&logoColor=white)](https://rdoculous.setdef.com/docs/llms.txt) [![Forum: Discussion](https://img.shields.io/badge/forum-discussion-5865F2.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/discussion) [![Forum: Bug Reports](https://img.shields.io/badge/forum-bug_reports-4954d5.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/bug) [![Forum: Announcements](https://img.shields.io/badge/forum-announcements-3b44ac.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/announcement) [![Certified Shovelware](https://justin.searls.co/img/shovelware.svg)](https://justin.searls.co/shovelware/)
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8b588ab3-c866-472e-9dce-473751d89aa7">
+<img alt="The page of a class on a docs site, with the versions v2.0.0 and trunk at the top, guides, examples, and classes on the left, the class's example and members in the middle, and its ancestors on the right." src="https://github.com/user-attachments/assets/e69b39a5-ee9b-4d05-ad57-e3bd6b645adb">
+</picture>
 
 You maintain a Ruby gem or app. You've written a README, some guides, and comments in your code. RDoculous turns them into one site, where the docs of each version come from the files of that release. Someone who has version 1.2 installed reads what was true in 1.2.
 
@@ -14,7 +20,7 @@ On the site, your readers get:
 - **Your example programs** as pages, with their source, if you want them there.
 - **A Markdown copy of every page,** to paste into a conversation with an AI agent, and an `llms.txt` that lists the copies.
 
-See it on [Poka-Yoke Mutation's docs](https://setdef.github.io/PokaYokeMutation/), which use the `folio` theme, and on [CrossLint's](https://setdef.github.io/CrossLint/), which use the default theme.
+The picture shows the `folio` theme, one of three. Each has a light and a dark form.
 
 ## A first build
 
