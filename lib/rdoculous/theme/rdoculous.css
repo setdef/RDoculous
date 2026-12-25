@@ -114,6 +114,15 @@ header.top-navbar .navbar-brand {
 }
 
 /*
+ * Aliki's header, the version switcher, and the button that opens the sidebar
+ * are in one bar. The bar has no box, so each is placed as if the bar weren't
+ * there.
+ */
+.rdoculous-bar {
+  display: contents;
+}
+
+/*
  * On a phone, the header's first row is as wide as the screen, and holds the
  * hamburger, the title, the search and the theme toggle, with no room left
  * for the switcher beside them. The header grows a second row, and the
