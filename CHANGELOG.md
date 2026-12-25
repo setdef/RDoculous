@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `rdoculous --help` says what RDoculous does, describes each command and option, and gives the addresses of the documentation and of the page to report a problem on. `rdoculous build --help` says which files a build reads, that it leaves out changes you haven't committed, which folders `--output` takes, and what `--config` replaces. Before, both listed the commands and options without a word about them.
+
 ## [0.10.1] - 2026-12-25
 
 ### Added
