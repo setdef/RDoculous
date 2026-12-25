@@ -145,6 +145,8 @@ The default theme is RDoc's Aliki theme with some of its partials replaced throu
 - **A templated theme's files are in the site once,** in `theme/` beside the versions, since every version is built by the same RDoculous. The fonts are among them, so that a reader's browser loads nothing from another server.
 - **Aliki's license notice is in every version's folder,** because RDoc copies Aliki's files there without the notice that the MIT license requires, and a copy of a version's folder has to keep it.
 - **The switcher is a `<details>` outside Aliki's header.** It works without JavaScript, and a switcher inside the header would need a copy of Aliki's. A site with one version has none, and the header shows the version instead, so a page shows it once.
+- **On a phone, the browser decides whether the header has one row or two,** because only it knows how wide the project's name is in the reader's font. RDoculous puts Aliki's header, the switcher, and the sidebar's button in one element, which is a wrapping flex container on a phone and has no box on a wider window. So the header is right when it first shows, and without JavaScript. A script that measures the name and picks a layout would leave readers without JavaScript the wrong one.
+- **A script measures the header's height,** because CSS can't give one element's height to another, and the places of the sidebar and of a heading that a link leads to depend on it. It is in the page, not in `rdoculous.js`, which runs after the browser may have scrolled to the heading in the page's URL. Without JavaScript the sidebar can't open, and headings leave room for a header of two rows.
 
 Traps:
 
@@ -154,6 +156,8 @@ Traps:
 - In the default theme, `@options.title` is the header's title while a partial renders, which leaves out the version on a site with a switcher. `@title` always has it.
 - RDoc joins a partial's name to Aliki's folder with `Pathname#+`, so a partial of RDoculous's needs its full path.
 - `rdoculous.css` repeats Aliki's header height for its phone layout. A test fails when Aliki's moves.
+- On a phone, `header.top-navbar` has no box on a site with a switcher. Give a background, a border, or a `z-index` to `.rdoculous-bar`.
+- RDoc names the variable that collects a partial's output after the partial's file, so a partial that renders another of the same name loses its own output.
 - Naming `RDoc::Generator::Aliki` before `rdoc/rdoc` loads makes Ruby warn of a circular require, which fails the tests.
 
 ### The contrast of a templated theme's text

@@ -1,5 +1,25 @@
+<%#
+  The bar's height depends on whether the project's name fits beside the
+  controls, which only the browser knows, and the places of the sidebar and of
+  each heading that a link scrolls to depend on that height. The script is here,
+  and not in rdoculous.js, so that it runs before the browser scrolls to the
+  heading in the page's URL.
+%>
 <div class="rdoculous-bar">
 <%= render @template_dir + "_header.rhtml" %>
 <%= render "#{::RDoculous::Theme::FOLDER}/_versions.rhtml" %>
 <%= render @template_dir + "_sidebar_toggle.rhtml" %>
 </div>
+<%- if switcher.offers_choice? -%>
+<script>
+  (() => {
+    const bar = document.querySelector('.rdoculous-bar');
+    const measure = () => {
+      const height = bar.clientHeight;
+      if (height) document.documentElement.style.setProperty('--rdoculous-bar-height', `${height}px`);
+    };
+    measure();
+    new ResizeObserver(measure).observe(bar);
+  })();
+</script>
+<%- end -%>

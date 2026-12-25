@@ -22,12 +22,14 @@ class RDoculousStyleSheetTest < Minitest::Test
     assert_equal aliki, rdoculous[/--rdoculous-header-row:\s*([^;]+);/, 1]
   end
 
-  def test_wraps_the_title_in_the_header_at_every_width
+  def test_wraps_the_title_in_the_header
     brand = rdoculous[/^header\.top-navbar \.navbar-brand\s*\{[^}]*\}/]
 
     assert_match(/white-space:\s*normal/, brand)
     assert_match(/line-clamp:\s*3/, brand)
   end
+
+  def test_never_cuts_the_title_on_a_phone = assert_match(/^  \.rdoculous-bar:has\(\.rdoculous-versions\) \.navbar-brand\s*\{[^}]*display:\s*block[^}]*overflow:\s*visible/, rdoculous)
 
   private def rdoculous = File.read(RDoculous::Theme::STYLESHEET)
 end

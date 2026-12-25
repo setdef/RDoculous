@@ -6,8 +6,9 @@
 /*
  * The version switcher follows Aliki's header in the page, and sits over its
  * right end, before the theme toggle, as Aliki's sidebar toggle sits over its
- * left end. On a narrow screen, the header gets a right padding as wide as
- * the switcher, so that its items stay clear of it.
+ * left end. On a window too narrow for the sidebar, the header gets a right
+ * padding as wide as the switcher, so that its items stay clear of it. A phone
+ * has a layout of its own.
  */
 :root {
   --rdoculous-versions-width: 7rem;
@@ -84,8 +85,7 @@
  * The header's title is the project's name, in the sidebar's column on a
  * desktop and between the hamburger and the search on a narrower screen.
  * Under Aliki's rules it stays on one line, cut short on a narrow screen and
- * running under the search on a desktop, so here it wraps, up to three lines,
- * at every width.
+ * running under the search on a desktop, so here it wraps, up to three lines.
  */
 header.top-navbar .navbar-brand {
   display: -webkit-box;
@@ -115,61 +115,176 @@ header.top-navbar .navbar-brand {
 
 /*
  * Aliki's header, the version switcher, and the button that opens the sidebar
- * are in one bar. The bar has no box, so each is placed as if the bar weren't
- * there.
+ * are in one bar. On a wide window the bar has no box, so each is placed as if
+ * the bar weren't there.
  */
 .rdoculous-bar {
   display: contents;
 }
 
 /*
- * On a phone, the header's first row is as wide as the screen, and holds the
- * hamburger, the title, the search and the theme toggle, with no room left
- * for the switcher beside them. The header grows a second row, and the
- * switcher sits at its left end, under the title. Aliki's own rules size the
- * sidebar, its toggle, and every anchor's scroll margin from
- * --layout-header-height, so growing that variable moves them all.
- * --rdoculous-header-row repeats Aliki's 64px, and a test fails when Aliki's
- * header height moves.
+ * On a phone, the bar is the header, and Aliki's header has no box, so that the
+ * browser lays out the name, the switcher, the search, and the theme toggle in
+ * one flex container. It fills the lines from the right and from the bottom,
+ * and the name comes last, so a name that doesn't fit beside the controls gets
+ * the line over them to itself. Only the browser can tell whether it fits, so
+ * no rule here depends on the name's length.
  */
 @media (width <= 479px) {
+  /*
+   * Aliki's rules place the sidebar, and what a link scrolls to, by
+   * --layout-header-height. The script after the bar measures the bar. Without
+   * scripts the sidebar can't open, and a heading gets room for two rows.
+   *
+   * --rdoculous-header-row repeats Aliki's 64px, and a test fails when Aliki's
+   * header height moves.
+   */
   :root:has(.rdoculous-versions) {
     --rdoculous-header-row: 64px;
-    --rdoculous-versions-row: 2.75rem;
-    --layout-header-height: calc(var(--rdoculous-header-row) + var(--rdoculous-versions-row));
+    --rdoculous-control: 2.5rem;
+    --rdoculous-control-margin: max(0px, (var(--rdoculous-header-row) - var(--rdoculous-control)) / 2);
+    --rdoculous-sidebar-toggle: 1.75rem;
+    --layout-header-height: var(--rdoculous-bar-height, calc(var(--rdoculous-header-row) + 2.5rem));
   }
 
-  header.top-navbar:has(+ .rdoculous-versions) {
-    box-sizing: border-box;
-    padding: 0 var(--space-3) var(--rdoculous-versions-row);
-    gap: var(--space-2);
+  .rdoculous-bar:has(.rdoculous-versions) {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-fixed);
+    display: flex;
+    flex-flow: row-reverse wrap-reverse;
+    align-items: center;
+    gap: 0 var(--space-2);
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--color-border-default);
+    background: var(--color-background-primary);
+    box-shadow: var(--shadow-sm);
   }
 
-  header.top-navbar:has(+ .rdoculous-versions) .navbar-brand {
-    margin-left: var(--space-8);
+  /*
+   * While the page arrives, the browser can show a part of the bar, in which
+   * the name fits beside fewer controls. The sidebar's button is last, so the
+   * bar shows once the button is there.
+   */
+  .rdoculous-bar:not(:has(#sidebar-navigation-toggle)) {
+    display: none;
   }
 
-  :root:has(.rdoculous-versions) #sidebar-navigation-toggle {
-    top: calc(var(--rdoculous-header-row) / 2);
+  .rdoculous-bar:has(.rdoculous-versions):has(.navbar-search.is-open) {
+    z-index: var(--z-modal);
   }
 
-  .rdoculous-versions {
-    top: calc(var(--rdoculous-header-row) + var(--rdoculous-versions-row) / 2);
-    right: auto;
+  .rdoculous-bar:has(.rdoculous-versions) header.top-navbar {
+    display: contents;
+  }
+
+  .rdoculous-bar:has(.rdoculous-versions) .theme-toggle {
+    order: 1;
+    flex: none;
+    margin-block: var(--rdoculous-control-margin);
+  }
+
+  .rdoculous-bar:has(.rdoculous-versions) .navbar-search {
+    order: 2;
+    flex: none;
+  }
+
+  .rdoculous-bar .rdoculous-versions {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    order: 3;
+    /* What the sidebar's button, the search, the theme toggle, and the gaps leave. */
+    max-width: calc(100% - 9rem);
+    transform: none;
+  }
+
+  .rdoculous-bar:has(.rdoculous-versions) .navbar-brand {
+    order: 4;
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding-block: var(--space-2);
+    overflow: visible;
+  }
+
+  /*
+   * The room for the sidebar's button, before the name. The browser counts it
+   * as it tests whether the name fits, when a margin that is a percentage
+   * counts as zero. On a line of its own, the name is nearly as wide as the
+   * window, and the margin then takes the room away. Beside the controls, the
+   * name is narrower by far more than 5rem, and the margin is zero.
+   */
+  .rdoculous-bar:has(.rdoculous-versions) .navbar-brand::before {
+    content: "";
+    float: left;
+    width: var(--rdoculous-sidebar-toggle);
+    height: 1px;
+    margin-left: clamp(-1 * var(--rdoculous-sidebar-toggle), (100vw - 5rem - 100%) * 999, 0px);
+  }
+
+  .rdoculous-bar:has(.rdoculous-versions) #sidebar-navigation-toggle {
+    position: absolute;
+    top: auto;
+    bottom: var(--rdoculous-control-margin);
     left: var(--space-3);
+    z-index: auto;
+    justify-content: flex-start;
+    width: var(--rdoculous-sidebar-toggle);
+    height: var(--rdoculous-control);
+    transform: none;
   }
 
   .rdoculous-versions summary {
-    max-width: calc(100vw - 2 * var(--space-3));
-    min-height: 2.5rem;
+    max-width: none;
+    min-height: var(--rdoculous-control);
     box-sizing: border-box;
     line-height: 1.5rem;
   }
 
+  /* The search, the theme toggle, and the bar's padding are at the list's right. */
   .rdoculous-versions ul {
-    right: auto;
-    left: 0;
-    max-width: calc(100vw - 2 * var(--space-3));
+    width: max-content;
+    max-width: calc(100vw - 9rem);
+  }
+
+  .rdoculous-versions a {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+/*
+ * With larger text on a narrow phone, the list of versions would break a
+ * version between two lines, so it opens at the window's right edge and can be
+ * as wide as the window.
+ */
+@media (width <= 479px) and (width < 17rem) {
+  .rdoculous-bar .rdoculous-versions {
+    position: static;
+  }
+
+  .rdoculous-versions ul {
+    right: var(--space-3);
+    max-width: calc(100% - 2 * var(--space-3));
+  }
+}
+
+/*
+ * With text so large that the controls may not fit in one row, as at 200% on a
+ * phone, the name always has the first row to itself, and the switcher gets a
+ * row of its own when it needs one. Its margin is the room for the sidebar's
+ * button.
+ */
+@media (width <= 479px) and (width < 15.5rem) {
+  .rdoculous-bar .rdoculous-versions {
+    max-width: calc(100% - var(--rdoculous-sidebar-toggle) - var(--space-2));
+    margin-left: calc(var(--rdoculous-sidebar-toggle) + var(--space-2));
+  }
+
+  .rdoculous-bar:has(.rdoculous-versions) .navbar-brand {
+    flex-basis: 100%;
   }
 }
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- In the default theme, on a window less than 480 pixels wide, the header of a site with several versions is one row, as on a wider window, when the project's name fits beside the version switcher and the buttons. A longer name has a row to itself over them, as wide as the window, and wraps there instead of between the buttons. Before, the switcher always had a second row, which made the header 108 pixels high in place of 65.
+
 ## [0.10.0] - 2026-12-25
 
 ### Removed

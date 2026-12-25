@@ -54,6 +54,12 @@ class ThemeTest < Minitest::Test
     assert_equal bar.scan('id="sidebar-navigation-toggle"'), read(page).scan('id="sidebar-navigation-toggle"'), page
   end
 
+  def test_measures_the_bar_right_after_it_for_the_rules_that_need_its_height
+    property = read("rdoculous.css")[/--layout-header-height: var\((--[\w-]+)/, 1]
+
+    PAGES.each { assert_match %r{</div>\s*</div>\s*<script>[^<]*setProperty\('#{property}'}, read(it), it }
+  end
+
   def test_shows_the_project_s_name_without_a_version_in_the_header_beside_the_switcher = PAGES.each { assert_match %r{class="navbar-brand">\s*Shop\s*</a>}, read(it), it }
 
   def test_keeps_the_version_in_the_title_of_each_page = PAGES.each { assert_match(%r{<title>(.* - )?Shop v1\.2\.1</title>}, read(it), it) }
@@ -155,7 +161,7 @@ class ThemeTest < Minitest::Test
     "examples/cart/app_rb.html" => "../../../libraries",
   }.each { |page, libraries| assert_includes read(page), %(data-libraries="#{libraries}"), page }
 
-  def test_links_rdoculous_s_script_after_the_bar = PAGES.each { assert_match %r{</div>\s*<script src="[^"]*rdoculous\.js}, read(it), it }
+  def test_links_rdoculous_s_script_after_the_bar = PAGES.each { assert_match %r{</div>\s*<script>[^<]*</script>\s*<script src="[^"]*rdoculous\.js}, read(it), it }
 
   def test_writes_the_license_notice_that_aliki_s_files_ask_for_beside_them
     assert_path_exists File.join(@site, "v1.2", "css", "rdoc.css")
@@ -222,6 +228,8 @@ class ThemeOfOneVersionTest < Minitest::Test
   def teardown = FileUtils.rm_rf(@site)
 
   def test_offers_no_switcher_when_there_is_no_other_version = ThemeTest::PAGES.each { refute_includes read(it), "rdoculous-versions", it }
+
+  def test_measures_no_bar_when_aliki_s_header_keeps_its_height = ThemeTest::PAGES.each { refute_includes read(it), "--rdoculous-bar-height", it }
 
   def test_keeps_the_sidebar_s_button = ThemeTest::PAGES.each { assert_includes read(it), 'id="sidebar-navigation-toggle"', it }
 
