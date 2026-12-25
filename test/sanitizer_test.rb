@@ -56,7 +56,21 @@ class SanitizerTest < Minitest::Test
 
   def test_keeps_details_open_with_its_summary = assert_equal "<details open><summary>More</summary></details>", clean("<details open><summary>More</summary></details>")
 
-  def test_keeps_a_picture_s_sources = assert_equal %(<picture><source srcset="dark.png"><img src="./light.png" alt="Logo"></picture>), clean(%(<picture><source srcset="dark.png"><img src="light.png" alt="Logo"></picture>))
+  def test_keeps_a_srcset_whose_urls_github_keeps = [
+    "https://example.com/dark.png",
+    "http://example.com/dark.png",
+    "https://example.com/dark.png 2x",
+    "https://example.com/a.png 1x, https://example.com/b.png 2x",
+    "images/a.png 1x, https://example.com/b.png 2x",
+    "https://example.com/a.png 1x, images/b.png 2x",
+    "https://example.com/a.png?x=1&amp;y=2",
+  ].each { assert_equal %(<source srcset="#{it}">), clean(%(<source srcset="#{it}">)) }
+
+  def test_keeps_each_url_of_a_srcset_beside_the_page = assert_equal %(<source srcset="./a.png 1x, https://example.com/b.png 2x, ./c.png 3x">), clean(%(<source srcset="a.png 1x, https://example.com/b.png 2x, c.png 3x">))
+
+  def test_removes_a_srcset_of_another_scheme = %w[javascript:steal() data:image/png;base64,AA].each { assert_equal "<source>", clean(%(<source srcset="#{it}">)), it }
+
+  def test_keeps_a_picture_s_sources = assert_equal %(<picture><source srcset="./dark.png"><img src="./light.png" alt="Logo"></picture>), clean(%(<picture><source srcset="dark.png"><img src="light.png" alt="Logo"></picture>))
 
   def test_keeps_a_link_to_a_file_beside_the_page = assert_equal %(<a href="./tour_md.html?plain=1">The tour</a>), clean(%(<a href="tour_md.html?plain=1">The tour</a>))
 
@@ -152,7 +166,7 @@ class SanitizerTest < Minitest::Test
     assert_equal %(<source media="/a.png">), clean(%(<source media="/a.png" srcset="/a.png">), page: "doc/guide_md.html", allowlist:)
   end
 
-  def test_leads_each_url_of_a_srcset_from_the_root = assert_equal %(<source srcset="../a.png 1x, ../b.png 2x, c.png 3x">), clean(%(<source srcset="/a.png 1x, /b.png 2x, c.png 3x">), page: "doc/guide_md.html")
+  def test_leads_each_url_of_a_srcset_from_the_root = assert_equal %(<source srcset="../a.png 1x, ../b.png 2x, ./c.png 3x">), clean(%(<source srcset="/a.png 1x, /b.png 2x, c.png 3x">), page: "doc/guide_md.html")
 
   def test_leads_a_srcset_of_one_image_without_a_descriptor_from_the_root = assert_equal %(<source srcset="../a.png">), clean(%(<source srcset="/a.png">), page: "doc/guide_md.html")
 

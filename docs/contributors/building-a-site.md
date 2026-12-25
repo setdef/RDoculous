@@ -93,6 +93,7 @@ Traps:
 - An id in raw HTML that starts with `user-content-`, or looks like a footnote's (`fn-1`), stays as written, since RDoculous can't tell it from one commonmarker wrote.
 - html-pipeline caps the sanitizer's memory at 5 MB for a page (#62).
 - selma 0.5.4 removes a relative URL without a slash, such as `chart.png` (#56), so RDoculous writes `./` before it. A URL that is only a query, such as `?plain=1`, is still lost.
+- selma reads a whole `srcset` as one URL, so it checks the scheme of the first alone (checked 2026-12-25 with selma 0.5.4).
 
 ### Video players
 

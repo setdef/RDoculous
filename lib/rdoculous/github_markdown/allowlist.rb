@@ -44,12 +44,13 @@ module RDoculous
         "span" => [*Colors::RUBY, Colors::SCOPE],
       }.freeze
 
-      # selma removes a video's source unless the list has a protocol for it.
+      # selma removes a video's source, and a srcset that starts with a URL of
+      # another host, unless the list has a protocol for it.
       CONFIG = Selma::Sanitizer::Config.merge(
         DEFAULT,
         elements: [*DEFAULT[:elements], *ELEMENTS],
         attributes: ATTRIBUTES.to_h { |element, names| [element, [*DEFAULT[:attributes][element], *names]] },
-        protocols: { "video" => { "src" => ["https"] } }
+        protocols: { "video" => { "src" => ["https"] }, "source" => { "srcset" => ["http", "https", :relative] } }
       )
     end
   end

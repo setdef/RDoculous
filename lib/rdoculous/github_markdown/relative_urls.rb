@@ -21,10 +21,9 @@ module RDoculous
 
       def handle_element(element) = @attributes.fetch(element.tag_name).each { RelativeUrls.lead(element, it) }
 
-      def self.lead(element, name)
-        url = element[name].to_s
-        element[name] = "./#{url}" if BARE.match?(url)
-      end
+      def self.lead(element, name) = (element[name] = led(name, element[name].to_s) if element.has_attribute?(name))
+
+      private_class_method def self.led(name, value) = UrlAttributes.value(name, value).map_urls { BARE.match?(it) ? "./#{it}" : it }
     end
   end
 end

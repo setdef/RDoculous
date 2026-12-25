@@ -20,9 +20,11 @@ module RDoculous
       # Writes ./ before each such URL of +element+.
       def handle_element: (Selma::HTML::Element element) -> void
 
-      # Writes ./ before the URL in the attribute +name+ of +element+, if BARE
-      # matches it.
+      # Writes ./ before each URL in the attribute +name+ of +element+ that BARE
+      # matches, if the element has the attribute.
       def self.lead: (Selma::HTML::Element element, String name) -> String?
+
+      def self.led: (String name, String value) -> String
     end
   end
 end

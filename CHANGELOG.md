@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A `<picture>` in a Markdown page keeps a `<source>`'s `srcset` when it has an `http` or `https` address, as on GitHub. Before, the page lost the address, so a reader in a dark color scheme saw the picture for a light one. A `srcset` that starts with any other scheme, such as `data:`, is removed, as on GitHub.
 - The description that a Markdown page gives search engines and link previews leaves out the file's HTML comments. Before, a page whose file starts with a license header had a description such as "CC-BY-SA-4. How to install Shop".
 
 ## [0.10.2] - 2026-12-25
