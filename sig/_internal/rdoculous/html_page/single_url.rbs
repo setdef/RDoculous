@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module HtmlPage
+    # The value of an attribute that is one URL. It satisfies
+    # GitHubMarkdown::UrlAttributes::_Value, as a Srcset does.
+    class SingleUrl < Data
+      # The URL.
+      attr_reader text: String
+
+      # The value +text+.
+      def self.new: (text: String) -> instance
+
+      def initialize: (text: String) -> void
+
+      # What the block returns for the URL.
+      def map_urls: () { (String url) -> String } -> String
+    end
+  end
+end

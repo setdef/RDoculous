@@ -5,7 +5,22 @@ module RDoculous
   class GitHubMarkdown
     # The attributes that an allowlist keeps a URL in.
     class UrlAttributes
+      # The value of an attribute that has URLs.
+      interface _Value
+        # The value with what the block returns for each URL in its place.
+        def map_urls: () { (String url) -> String } -> String
+      end
+
+      # The attribute that can hold more than one URL.
+      SRCSET: String
+
+      # The classes of the values that aren't a SingleUrl, by attribute.
+      VALUES: Hash[String, singleton(HtmlPage::Srcset)]
+
       @allowlist: Hash[Symbol, untyped]
+
+      # The value +text+ of the attribute +name+.
+      def self.value: (String name, String text) -> _Value
 
       # The attributes of +allowlist+, selma's configuration.
       def initialize: (?Hash[Symbol, untyped] allowlist) -> void

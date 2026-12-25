@@ -8,7 +8,7 @@
 module RDoculous
   class GitHubMarkdown
     class RootedUrls < HTMLPipeline::NodeFilter
-      def self.all(allowlist) = UrlAttributes.new(allowlist).names.map { (it == "srcset") ? RootedSrcsets.new : new(it) }
+      def self.all(allowlist) = UrlAttributes.new(allowlist).names.map { new(it) }
 
       def initialize(attribute)
         super()
@@ -20,7 +20,7 @@ module RDoculous
 
       def handle_element(element) = (element[@attribute] = led(element[@attribute].to_s) if element.has_attribute?(@attribute))
 
-      private def led(text) = RootUrl.new(text:, page: context.fetch(:page)).relative
+      private def led(value) = UrlAttributes.value(@attribute, value).map_urls { RootUrl.new(text: it, page: context.fetch(:page)).relative }
     end
   end
 end

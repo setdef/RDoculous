@@ -23,7 +23,7 @@ module RDoculous
 
       private
 
-      def led: (String text) -> String
+      def led: (String value) -> String
     end
   end
 end
