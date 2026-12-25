@@ -94,6 +94,6 @@ It prints the version, such as `rdoculous 0.10.2`.
 
 ## Update or remove RDoculous
 
-To update, delete the unpacked folder and install again. To remove RDoculous, delete the folder and the link, or take the folder off your `Path`. RDoculous keeps nothing else on your computer.
+To update, delete the unpacked folder and install again. On Windows, run only the first line of step 3, since the folder is already on your `Path`. To remove RDoculous, delete the folder and the link, or take the folder off your `Path`. RDoculous keeps nothing else on your computer.
 
 A later RDoculous can [change how every page of your site looks](../explanation/which-rdoc.md#what-it-means-for-you), old releases' pages included. Build the site and look at it before you publish with that version.
