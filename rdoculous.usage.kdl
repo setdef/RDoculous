@@ -23,22 +23,26 @@ unknown_flags "error"
 disable_help #true
 disable_help_subcommand #true
 
-flag "--help" help="Print help, or a command's help after its name" global=#true
-flag "--version" help="Print the version"
+flag "--help" help="Print help, or a command's help after its name" global=#true {
+  long_help "Print help, or a command's help after its name, and ignore the rest of the command line."
+}
+flag "--version" help="Print the version" {
+  long_help "Print the version of RDoculous."
+}
 
 cmd "build" help="Build the docs site" {
   long_help """
     Build the docs site of the project that the current folder is in.
 
-    In a git repository, RDoculous builds trunk from the commit that HEAD points to, and releases from their tags, such as v1.2.0. It leaves out changes you haven't committed. Without a settings file, the site has trunk and the highest release of each minor version. Outside a git repository, RDoculous builds the folder's files as they are.
+    In a git repository, RDoculous builds the docs of the commit that HEAD points to, which it calls trunk, and of releases, from tags such as v1.2.0. It leaves out changes you haven't committed. Without a settings file, the site has trunk and the highest release of each minor version. Outside a git repository, RDoculous builds the folder's files as they are.
 
     RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. Unless you turn the link check off there, the build fails when a link leads nowhere.
     """
   flag "-o --output <dir>" help="Write the site into this folder" default="tmp/site" {
-    long_help "Write the site into this folder. RDoculous makes a missing folder, and refuses one that has no created.rid, the file that RDoc and RDoculous leave in their output, even when the folder is empty. A build replaces files of the same name, and never deletes the others."
+    long_help "Write the site into this folder, a path from the current one. RDoculous makes a missing folder, and refuses one that has no created.rid, the file that RDoc and RDoculous leave in their output, even when the folder is empty. A build replaces files of the same name, and never deletes the others."
   }
   flag "--config <file>" help="Read the settings from this file, not the project's" {
-    long_help "Read the settings from this file, and ignore .config/rdoculous/config.kdl. Paths in the file start from the project's root, wherever the file is."
+    long_help "Read the settings from this file, a path from the current folder, and ignore .config/rdoculous/config.kdl. The paths in the file start from the project's root, wherever the file is."
   }
   example "rdoculous build" help="Build the site into tmp/site"
   example "rdoculous build --output public" help="Build it into public"

@@ -1,0 +1,59 @@
+{#- The page of the command in the reference. usage-lib's templates repeat the
+    exit statuses for each command, and open with the author and the license. -#}
+# The `{{ spec.bin }}` command
+
+{{ spec.about_long }}
+
+```text
+{{ spec.bin }} {{ spec.cmd.usage }}
+```
+
+Without a command, `{{ spec.bin }}` prints its short help on standard error.
+{%- for cmd in all_commands %}
+
+## `{{ spec.bin }} {{ cmd.name }}`
+
+{{ cmd.help_md }}
+
+```text
+{{ spec.bin }} {{ cmd.usage }}
+```
+{%- for flag in cmd.flags %}
+
+### `{{ flag.usage }}`
+
+{{ flag.help_md }}
+{%- if flag.default | length > 0 %}
+
+Default: `{{ flag.default | first }}`
+{%- endif %}
+{%- endfor %}
+
+### Examples
+{%- for example in cmd.examples %}
+
+{{ example.help }}:
+
+```sh
+{{ example.code }}
+```
+{%- endfor %}
+{%- endfor %}
+{%- for flag in spec.cmd.flags %}
+
+## `{{ flag.usage }}`
+
+{{ flag.help_md }}
+{%- endfor %}
+
+## Output
+
+A build prints its progress on standard error, and the reason when it fails. RDoc prints some of its warnings on standard output. `--help` and `--version` print on standard output.
+
+## Exit statuses
+
+| Status | Meaning |
+| - | - |
+{%- for exit_code in spec.cmd.exit_codes %}
+| {{ exit_code.code }} | {{ exit_code.help }} |
+{%- endfor %}

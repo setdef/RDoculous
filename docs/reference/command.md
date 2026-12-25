@@ -1,0 +1,72 @@
+# The `rdoculous` command
+
+Build a Ruby project's docs site with RDoc: its README, its guides, and its API reference, for trunk and for its releases.
+
+```text
+rdoculous [--help] [--version] [SUBCOMMAND]
+```
+
+Without a command, `rdoculous` prints its short help on standard error.
+
+## `rdoculous build`
+
+Build the docs site of the project that the current folder is in.
+
+In a git repository, RDoculous builds the docs of the commit that HEAD points to, which it calls trunk, and of releases, from tags such as v1.2.0. It leaves out changes you haven't committed. Without a settings file, the site has trunk and the highest release of each minor version. Outside a git repository, RDoculous builds the folder's files as they are.
+
+RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. Unless you turn the link check off there, the build fails when a link leads nowhere.
+
+```text
+rdoculous build [-o --output <dir>] [--config <file>]
+```
+
+### `-o --output <dir>`
+
+Write the site into this folder, a path from the current one. RDoculous makes a missing folder, and refuses one that has no created.rid, the file that RDoc and RDoculous leave in their output, even when the folder is empty. A build replaces files of the same name, and never deletes the others.
+
+Default: `tmp/site`
+
+### `--config <file>`
+
+Read the settings from this file, a path from the current folder, and ignore .config/rdoculous/config.kdl. The paths in the file start from the project's root, wherever the file is.
+
+### Examples
+
+Build the site into tmp/site:
+
+```sh
+rdoculous build
+```
+
+Build it into public:
+
+```sh
+rdoculous build --output public
+```
+
+Build it with settings from outside the project:
+
+```sh
+rdoculous build --config ../website/rdoculous.kdl
+```
+
+## `--help`
+
+Print help, or a command's help after its name, and ignore the rest of the command line.
+
+## `--version`
+
+Print the version of RDoculous.
+
+## Output
+
+A build prints its progress on standard error, and the reason when it fails. RDoc prints some of its warnings on standard output. `--help` and `--version` print on standard output.
+
+## Exit statuses
+
+| Status | Meaning |
+| - | - |
+| 0 | RDoculous built the site, or printed the help or the version |
+| 1 | The build failed, and RDoculous printed the reason on standard error |
+| 2 | The command line has a mistake or lacks a command |
+| 130 | You stopped the build with Ctrl-C |
