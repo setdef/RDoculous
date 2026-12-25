@@ -15,6 +15,7 @@ RDoculous builds a docs site for a Ruby project from its Git repository: the REA
 | Learn RDoculous by using it | [Tutorials](tutorials/README.md) | Lessons to follow from start to finish, on a practice project |
 | Get something done in your project | [How-to guides](how-to/README.md) | Steps toward one goal, with the choices along the way |
 | Check a fact while you work | [Reference](reference/README.md) | Every option, setting, path, and Markdown feature |
+| Understand why it works this way | [Explanation](explanation/README.md) | Background to read away from the keyboard |
 
 ## Get help
 

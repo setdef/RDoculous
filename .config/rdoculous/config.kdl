@@ -13,3 +13,12 @@ canonical-root "https://rdoculous.setdef.com/docs/"
 // RDoculous, who read them in the repository. sig/external holds only the
 // signatures of other projects' gems.
 exclude "AGENTS.md" "CLAUDE.md" "CONTRIBUTING.md" "docs/contributors" "lib" "sig"
+
+// Folders sort by name, which would put Explanation before Tutorials.
+call "docs/*/README.md" "Overview"
+section "Where to start" path="docs/README.md"
+section "Tutorials" path="docs/tutorials/**"
+section "How-to guides" path="docs/how-to/**"
+section "Reference" path="docs/reference/**"
+section "Explanation" path="docs/explanation/**"
+section "The project"

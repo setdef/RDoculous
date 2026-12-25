@@ -1,0 +1,39 @@
+# About docs for every version
+
+Most docs sites describe one thing: the latest release, or whatever was on the main branch when somebody last published. RDoculous builds docs for your releases side by side, and builds all of them again each time. Both choices have a price, so here is what they buy.
+
+## The reader has a version
+
+Someone who looks up a method has a version of your gem installed, and it's often not the latest. Their `Gemfile.lock` says so, or their employer does. If your docs describe a method that came later, that person writes a call that fails, and can't tell whether they or the docs are wrong.
+
+A note such as "since 2.3" helps with a method that was added. It doesn't help with one that you removed, renamed, or changed, unless you keep every note forever. Docs built from the release's files don't need notes: they say what was true, because they are what you wrote then.
+
+It frees you, too. If each version has its docs, you can change trunk's docs as boldly as trunk's code. You can release as often as you like, and nobody reads about a gem they don't have.
+
+## Why a minor version, and not each release
+
+By default, `v1.2/` has the docs of the highest 1.2 release. Under [semantic versioning](https://semver.org/), a patch release fixes things and doesn't change how you call them. So the docs of 1.2.4 suit a reader who has 1.2.1, and probably say it better. A folder for each patch would give readers a long list to choose from, where most of the choices don't matter.
+
+Not every project works that way, which is why there's a setting. The default is a bet that yours does.
+
+## Trunk and latest
+
+Two names in the site aren't versions that anyone can install by number.
+
+**Trunk** is the commit that you built from. It documents code that nobody has released, for the people who help to make it, or who wait for a fix. RDoculous always calls it trunk, whatever your branch is called, because the word has to mean the same on every site.
+
+**Latest** is the highest release that isn't a prerelease, which is the one that `gem install` would choose. Its docs are in the site twice: in the folder of their version, and in `latest/`. The second copy is there for links. A link from your README to `v1.2/` is out of date after the next release, and one to `latest/` never is.
+
+RDoculous could have made `latest/` a redirect instead. But then a link to a page inside it, such as `latest/Cart.html`, would need a redirect too, and so would every other page. A copy needs nothing from the web server.
+
+## Why every build makes every version again
+
+A release never changes, so building its docs once ought to be enough. It would be, if the pages held nothing but the release.
+
+They hold more. Each page lists the other versions, so a new release changes every page that came before it. And each page is made by RDoculous, whose own changes should reach old pages as well: a fix for a badly rendered table, a theme that's easier to read, a correction for people who use a screen reader. If old pages were kept as they were first built, your site would become a museum of every RDoculous you ever ran, with each version of your docs looking and behaving a little differently.
+
+There's also the question of where to keep them. Old pages would need a home that survives from one build to the next, and a build in CI starts from an empty computer. What RDoculous needs is what Git already keeps: the files of each release. From those, any computer can make the whole site.
+
+The price is time, and it grows with your releases. It's lower than it sounds: a site of about 4,300 pages takes about a minute. When that's too long, `versions` and `oldest-version` cut the list, and the question to ask is the reader's: does anyone still use this release?
+
+The other price is that an old release can stop a build today. Its broken link was always broken, but you can't go back and fix it. What to do about it is your choice: leave out the page, leave out the release, or turn the check off.
