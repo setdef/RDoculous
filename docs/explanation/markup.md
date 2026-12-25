@@ -4,7 +4,7 @@ On an RDoculous site, two kinds of text live side by side. Your guides look as t
 
 ## A guide has another reader
 
-People read your README on GitHub before they ever see your docs site. You read it there too, to check how it looks. So GitHub has already settled what a `.md` file in your repository means: what a table looks like, which HTML is allowed, what `> [!NOTE]` does, which address a heading has.
+People read your README on GitHub before they ever see your docs site. You read it there too, to check how it looks. So GitHub has already settled what a `.md` file in your repository means: what a table looks like, which HTML is allowed, what `> [!NOTE]` does, [which address a heading has](../reference/markdown.md#links-and-images).
 
 RDoc has a Markdown of its own, and it's older than much of this. It's a different dialect. Given a README that uses GitHub's features, it shows some of them as text, and gives headings other addresses, so links that work on GitHub break. You'd have to write for both, and look at both each time.
 
@@ -16,7 +16,7 @@ It follows that some things you might like are missing. The clearest is the one 
 
 GitHub never renders the comments in your code. It shows them as code. The place where they turn into a page has always been RDoc, for as long as Ruby has had docs. So for comments, RDoc is the authority, and it would be odd to overrule it.
 
-There's a lot to keep. RDoc's markup has directives such as `:call-seq:` and `:nodoc:`, links to methods, and lists of labels, and comments all over the Ruby world are written with them. The same comments are read by `ri` in a terminal, and by an editor that shows a method's docs. If RDoculous read them in its own way, they'd be right on your site and wrong everywhere else.
+There's a lot to keep. RDoc's markup has directives such as `:call-seq:` and [`:nodoc:`](../how-to/keep-files-out.md#leave-out-internal-classes), links to methods, and lists of labels, and comments all over the Ruby world are written with them. The same comments are read by `ri` in a terminal, and by an editor that shows a method's docs. If RDoculous read them in its own way, they'd be right on your site and wrong everywhere else.
 
 `.rdoc` files go with the comments. GitHub renders those too, but it uses RDoc to do it, so here the two authorities agree.
 

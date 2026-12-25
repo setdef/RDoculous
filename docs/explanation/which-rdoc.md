@@ -14,7 +14,7 @@ Suppose that you managed it. Each release would then have the RDoc of its day, w
 
 And RDoc in your bundle is a gem among your gems. When your project needs one version of it and RDoculous another, Bundler can't give you both.
 
-So RDoculous is an app with everything inside, Ruby included. It reads your project as files, and never as a program. Your project can use any Ruby, and any RDoc or none, without either one noticing the other.
+So RDoculous is an app with everything inside, Ruby included. [It reads your project as files](your-code.md#it-reads-and-doesnt-run), and never as a program. Your project can use any Ruby, and any RDoc or none, without either one noticing the other.
 
 ## Why not keep the pages that you built back then?
 
@@ -22,7 +22,7 @@ You may already have them. If you published docs with each release, the old page
 
 But many projects don't have them. You might adopt RDoculous at version 20, and want docs for all twenty versions today. Nobody kept what `rdoc` wrote for version 3. The files of version 3 are still in Git, though, and RDoculous can build from those.
 
-For the projects that did keep them, old pages have the trouble that [every kept page has](versions.md): they can't show a version that came later, and no improvement ever reaches them.
+For the projects that did keep them, old pages have the trouble that [every kept page has](versions.md#why-every-build-makes-every-version-again): they can't show a version that came later, and no improvement ever reaches them.
 
 ## Why exactly one RDoc?
 
@@ -36,8 +36,8 @@ With one exact version, that can't happen to you. When RDoculous moves to a late
 
 **You choose a version of RDoculous, not of RDoc.** The RDoc comes along. As long as you stay on one RDoculous, the same files give the same pages.
 
-**An update can change every page at once,** in every version of your docs. That's the point, since it's how improvements reach old releases, and it's also a reason to look at your site before you publish with a new RDoculous.
+**An update can change every page at once,** in every version of your docs. That's the point, since it's how improvements reach old releases, and it's also a reason to [look at your site before you publish](../how-to/check-your-docs.md#look-at-the-site-on-your-computer) with a new RDoculous.
 
-**You can't get an old look back.** If you liked how your docs looked in 2015, a theme or a style sheet can come close, but the RDoc of 2015 isn't an option.
+**You can't get an old look back.** If you liked how your docs looked in 2015, [a theme or a style sheet](../how-to/match-your-website.md) can come close, but the RDoc of 2015 isn't an option.
 
-**Some old files may not make it.** Today's parsers are stricter in places than those of the past, and an old release may have a signature that they reject. RDoculous leaves that file out, tells you, and builds the rest.
+**Some old files may not make it.** Today's parsers are stricter in places than those of the past, and an old release may have a signature that they reject. [RDoculous leaves that file out](../reference/site.md#files-that-get-pages), tells you, and builds the rest.

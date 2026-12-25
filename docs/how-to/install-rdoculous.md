@@ -19,7 +19,7 @@ Add RDoculous to the project's `mise.toml`, with [the version you want](https://
 
 ```toml
 [tools."github:setdef/RDoculous"]
-version = "0.10.1"
+version = "0.10.2"
 strip_components = 1
 bin_path = "."
 
@@ -90,10 +90,10 @@ In PowerShell:
 rdoculous --version
 ```
 
-It prints the version, such as `rdoculous 0.10.1`.
+It prints the version, such as `rdoculous 0.10.2`.
 
 ## Update or remove RDoculous
 
 To update, delete the unpacked folder and install again. To remove RDoculous, delete the folder and the link, or take the folder off your `Path`. RDoculous keeps nothing else on your computer.
 
-A later RDoculous can change how every page of your site looks, old releases' pages included. Build the site and look at it before you publish with that version.
+A later RDoculous can [change how every page of your site looks](../explanation/which-rdoc.md#what-it-means-for-you), old releases' pages included. Build the site and look at it before you publish with that version.

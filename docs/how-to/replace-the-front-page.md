@@ -4,8 +4,8 @@ The front page is the `index.html` at the root of your site. RDoculous writes a 
 
 You may not need one:
 
-- **To send readers straight to the docs,** use `root "latest"`. The site then has no front page.
-- **To change only the colors,** [use a style sheet](match-your-website.md).
+- **To send readers straight to the docs,** use [`root "latest"`](../reference/settings.md#root). The site then has no front page.
+- **To change only the colors,** [use a style sheet](match-your-website.md#add-a-style-sheet).
 
 ## Write the template
 
@@ -58,10 +58,10 @@ RDoculous uses the template as it is in your last commit, so commit each change 
 
 Everything outside `<%` and `%>` is HTML, so put your website's header and footer where you want them. A few things to know:
 
-- **Paths start from the root of the docs site.** To link to your website, write the whole address.
+- **[Paths start from the root of the docs site](../reference/front-page-template.md#variables).** To link to your website, write the whole address.
 - **Images** need a whole address too. RDoculous doesn't copy a file that only the template shows.
 - **To drop the theme's look,** take out the loop over `style_sheets`, and link your website's style sheet.
-- **Escape what you write from a variable,** with `ERB::Util.h`, as here. ERB doesn't do it for you.
+- **[Escape what you write from a variable](../reference/front-page-template.md#rules),** with `ERB::Util.h`, as here. ERB doesn't do it for you.
 
 [The front page template](../reference/front-page-template.md) has every variable, what each version can tell you, and how to add the "Copy as Markdown" action.
 

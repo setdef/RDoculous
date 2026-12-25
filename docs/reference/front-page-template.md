@@ -1,6 +1,6 @@
 # The front page template
 
-The `version-index` setting ([The settings file](settings.md)) takes the path of an [ERB](https://docs.ruby-lang.org/en/master/ERB.html) template, and RDoculous writes the site's `index.html` with it in place of its list of versions. The template is a whole HTML page.
+The [`version-index`](settings.md#version-index) setting takes the path of an [ERB](https://docs.ruby-lang.org/en/master/ERB.html) template, and RDoculous writes the site's `index.html` with it in place of its list of versions. The template is a whole HTML page.
 
 This one has everything that RDoculous's page has but the links in its head:
 
@@ -40,7 +40,7 @@ This one has everything that RDoculous's page has but the links in its head:
 | `name` | The project's name |
 | `versions` | Every version of the site: trunk, then the releases, highest first |
 | `style_sheets` | The paths of the style sheets that the latest version's pages link, yours last |
-| `canonical_url` | The page's address under `canonical-root`, or `nil` without that setting |
+| `canonical_url` | The page's address under [`canonical-root`](settings.md#canonical-root), or `nil` without that setting |
 | `markdown_actions` | The HTML of the "Copy as Markdown" and "View as Markdown" actions; copying needs the script in the example |
 
 Paths start from the site's root.
@@ -63,7 +63,7 @@ Each of `versions` has:
 - **RDoculous doesn't load your project's code or gems for the template.** Write what it needs in the template, with Ruby and its standard library.
 - **RDoculous uses the template as you last committed it.**
 
-An error in the template fails the build, with the template's line:
+[An error in the template fails the build](../how-to/fix-a-build-that-stops.md#a-line-of-your-front-page-template), with the template's line:
 
 ```text
 rdoculous: docs/.front-page.html.erb:1: undefined local variable or method 'nope' for main

@@ -1,6 +1,6 @@
 # How to make your docs look like your website
 
-Choose the theme that is nearest to what you want, then change its colors and details with a style sheet of yours. All of this goes in `.config/rdoculous/config.kdl`.
+[Choose the theme](../reference/settings.md#theme) that is nearest to what you want, then change its colors and details with a style sheet of yours. All of this goes in `.config/rdoculous/config.kdl`.
 
 To change the page at the root of the site, which lists the versions, see [How to replace the front page](replace-the-front-page.md).
 
@@ -29,9 +29,9 @@ Your style sheet depends on the theme, so choose the theme first.
    style-sheet "docs/site.css"
    ```
 
-3. Commit both, and build. Commit again after each change to the CSS: RDoculous uses the file as it is in your last commit.
+3. Commit both, and build. Commit again after each change to the CSS: [RDoculous uses the file as it is in your last commit](../reference/settings.md#how-rdoculous-reads-the-file).
 
-Every page of every version has your style sheet, old releases included, and it comes after the theme's, so your rules win over the theme's where both are as specific.
+[Every page of every version has your style sheet](../reference/settings.md#style-sheet), old releases included, and it comes after the theme's, so your rules win over the theme's where both are as specific.
 
 ## Use your color
 
@@ -62,6 +62,6 @@ Look at the result in both schemes. The themes' colors have enough contrast to r
 Open a page in your browser's developer tools, find the element, and write a rule for the class or variable that you see there. To style the front page alone, start the selector with `body.rdoculous-front-page`.
 
 > [!WARNING]
-> The names of the themes' classes and variables can change with any release of RDoculous. After you update it, look at your site before you publish.
+> The names of the themes' classes and variables can change with any release of RDoculous. [After you update it](../explanation/which-rdoc.md#what-it-means-for-you), look at your site before you publish.
 
 A style sheet can use images and fonts at a whole address, such as `https://example.com/logo.svg`. RDoculous doesn't copy files that only your style sheet uses.

@@ -4,7 +4,7 @@ Readers often want to see your library in use before they read about it. If your
 
 ## Give the examples a section
 
-Files outside `lib/`, `sig/`, `doc/`, and `docs/` don't get pages by themselves. In `.config/rdoculous/config.kdl`, write a section that covers them, with the types of files to show:
+Files outside `lib/`, `sig/`, `doc/`, and `docs/` [don't get pages by themselves](../reference/site.md#files-that-get-pages). In `.config/rdoculous/config.kdl`, write a section that covers them, [with the types of files to show](../reference/settings.md#section):
 
 ```kdl
 section "Examples" path="examples/**" with-files="rb,js"
@@ -32,13 +32,13 @@ RDoculous does this for Ruby alone. For other languages, write the introduction 
 ## Choose how the sidebar lists them
 
 - **By title,** the default: `examples/checkout/app.rb` is App, in a folder called Checkout. This suits examples that stand alone.
-- **As files:** add `mode="files"`, and the sidebar shows the folders and files by their real names. This suits an example app of many files, where a reader wants to see how they fit together:
+- **As files:** add [`mode="files"`](../reference/settings.md#section), and the sidebar shows the folders and files by their real names. This suits an example app of many files, where a reader wants to see how they fit together:
 
   ```kdl
   section "Example shop" path="examples/shop/**" mode="files" with-files="rb,erb,yml"
   ```
 
-If the title of every example ends with "Example", the section says that already. Take the word off in the sidebar:
+If the title of every example ends with "Example", the section says that already. [Take the word off in the sidebar](arrange-the-sidebar.md#change-what-the-sidebar-calls-a-page):
 
 ```kdl
 call (regex)#" Example$"# ""
@@ -52,7 +52,7 @@ Link to the file from your guides and your README, as you would on GitHub:
 See [a whole checkout](examples/checkout/app.rb).
 ```
 
-On the site, the link leads to the page with the source. In a comment in your code, give the address of that page instead, from the root of the docs whatever class the comment is on:
+On the site, the link leads to the page with the source. In a comment in your code, [give the address of that page instead](../reference/site.md#addresses-in-a-version), from the root of the docs whatever class the comment is on:
 
 ```ruby
 # Sells things. See {a whole checkout}[link:examples/checkout/app_rb.html].
@@ -62,4 +62,4 @@ end
 
 ## Keep the examples working
 
-RDoculous shows examples, and never runs them. Run them in your tests, so that what readers copy works.
+[RDoculous shows examples, and never runs them](../explanation/your-code.md#it-reads-and-doesnt-run). Run them in your tests, so that what readers copy works.

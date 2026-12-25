@@ -11,15 +11,15 @@ With no settings, the site of a project whose latest release is `v1.2.3` has:
 | `index.html` | The front page, which lists the versions |
 | `trunk/` | The docs of the commit that `HEAD` points to |
 | `v1.2/` | The docs of the highest release of that minor version; one such folder for each |
-| `latest/` | The docs of the latest release again, at an address that stays the same from release to release |
+| `latest/` | The docs of the latest release again, [at an address that stays the same from release to release](../explanation/versions.md#trunk-and-latest) |
 | `libraries/` | The scripts that draw math and diagrams, about 6.5 MB |
 | `theme/` | The style sheets, scripts, and fonts of the `folio` and `kumiko` themes, when you use one |
 | `llms.txt`, `index.md` | The list of versions, for AI agents |
 | `created.rid` | The file by which RDoculous and RDoc recognize an output folder |
 
-Before the first release, `latest/` has trunk's docs. The `versions` and `root` settings change which of these folders the site has ([The settings file](settings.md)).
+Before the first release, `latest/` has trunk's docs. The [`versions`](settings.md#versions) and [`root`](settings.md#root) settings change which of these folders the site has.
 
-RDoculous adds nothing to a page that loads from another server. A page loads only what you put on it, such as an image at another address, or a video that GitHub hosts. To see diagrams, open the site through a web server: browsers don't load the script that draws them from a file on disk.
+RDoculous adds nothing to a page that loads from another server. A page loads only what you put on it, such as an image at another address, or a video that GitHub hosts. To see diagrams, [open the site through a web server](../how-to/check-your-docs.md#look-at-the-site-on-your-computer): browsers don't load the script that draws them from a file on disk.
 
 ## Files that get pages
 
@@ -30,7 +30,7 @@ In a Git repository, RDoculous reads only committed files, and skips symbolic li
 | `.md` and `.rdoc` files at the repository's root, and at any depth in `doc/` and `docs/` | A page for each |
 | The README at the root, also as `README.markdown`, `README.txt`, or `README` | A page, which is also the version's main page |
 | `.rb` files in `lib/` and `.rbs` files in `sig/` | A page for each class and module |
-| Any other file | Nothing, unless a page links to it or shows it, or a `section` gives it a page |
+| Any other file | Nothing, unless a page links to it or shows it, or a [`section`](settings.md#section) gives it a page |
 
 A file that a page links to or shows, such as an image or a `LICENSE`, is copied to the site. Files that no page uses aren't.
 
@@ -42,7 +42,7 @@ rdoculous: v2: leaving out sig/broken.rbs, which RDoc can't parse: 1:6...1:7: Sy
 
 ### Outside a Git repository
 
-When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, built from the files on disk. RDoculous reads the files that `rdoc` would: those that each folder's `.document` lists, or else every file that RDoc can parse, without hidden files, `test/`, `spec/`, and what `exclude` in `.rdoc_options` covers. It says so before it builds.
+When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, [built from the files on disk](../explanation/your-code.md#what-it-could-publish-by-accident). RDoculous reads the files that `rdoc` would: those that each folder's `.document` lists, or else every file that RDoc can parse, without hidden files, `test/`, `spec/`, and what [`exclude`](settings.md#exclude) in `.rdoc_options` covers. It says so before it builds.
 
 ## Addresses in a version
 
@@ -60,7 +60,7 @@ A page keeps its file's folders, and the dots in their names and the file's beco
 | A folder that has pages, such as `docs/` | `docs/index.html`, a list of its pages |
 | A copied file, such as `docs/v1.x/logo.svg` | `docs/v1.x/logo.svg`, unchanged |
 
-In your Markdown, link to the files, not to these addresses: a link to `docs/guide.md` leads to its page. To link to a class, use its address, relative to the page: a link to `lib/shop/cart.rb` leads to a copy of the file, not to `Shop::Cart`.
+In your Markdown, link to the files, not to these addresses: [a link to `docs/guide.md` leads to its page](markdown.md#links-and-images). To link to a class, use its address, relative to the page: a link to `lib/shop/cart.rb` leads to a copy of the file, not to `Shop::Cart`.
 
 ## Files for AI agents
 

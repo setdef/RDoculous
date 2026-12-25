@@ -1,6 +1,6 @@
 # The settings file
 
-RDoculous reads a project's settings from `.config/rdoculous/config.kdl`, at the root of the repository. The file is optional, and so is every setting in it. It's written in [KDL](https://kdl.dev/), version 2. To build with another file in its place, give [the command](command.md) `--config`.
+RDoculous reads a project's settings from `.config/rdoculous/config.kdl`, at the root of the repository. The file is optional, and so is every setting in it. It's written in [KDL](https://kdl.dev/), version 2. To build with another file in its place, give [the command](command.md) [`--config`](command.md#--config-file).
 
 ```kdl
 name "Shop"
@@ -14,20 +14,20 @@ section "Examples" path="examples/**" with-files="rb"
 
 | Setting | What you choose with it | Default |
 | - | - | - |
-| `name` | The project's name | The name of the repository's folder |
-| `main-page` | The first page of each version's docs | The README |
-| `exclude` | Files that the site leaves out | None |
-| `hide` | Pages that the sidebar leaves out | None |
-| `section` | How the sidebar groups pages, and which more files get pages | One section, Pages |
-| `call` | What the sidebar calls a page or folder | Titles and folder names |
-| `versions` | Which releases have docs | `minor` |
-| `oldest-version` | The lowest version that has docs | No limit |
-| `root` | What is at the site's root | `index` |
-| `theme` | The look of the pages | `aliki` |
-| `style-sheet` | A CSS file of yours for every page | None |
-| `version-index` | A template of yours for the front page | A plain list of versions |
-| `check-links` | Whether a broken link fails the build | `#true` |
-| `canonical-root` | The address that search engines should show | None |
+| [`name`](#name) | The project's name | The name of the repository's folder |
+| [`main-page`](#main-page) | The first page of each version's docs | The README |
+| [`exclude`](#exclude) | Files that the site leaves out | None |
+| [`hide`](#hide) | Pages that the sidebar leaves out | None |
+| [`section`](#section) | How the sidebar groups pages, and which more files get pages | One section, Pages |
+| [`call`](#call) | What the sidebar calls a page or folder | Titles and folder names |
+| [`versions`](#versions) | Which releases have docs | `minor` |
+| [`oldest-version`](#oldest-version) | The lowest version that has docs | No limit |
+| [`root`](#root) | What is at the site's root | `index` |
+| [`theme`](#theme) | The look of the pages | `aliki` |
+| [`style-sheet`](#style-sheet) | A CSS file of yours for every page | None |
+| [`version-index`](#version-index) | A template of yours for the front page | A plain list of versions |
+| [`check-links`](#check-links) | Whether a broken link fails the build | `#true` |
+| [`canonical-root`](#canonical-root) | The address that search engines should show | None |
 
 ## How RDoculous reads the file
 
@@ -86,17 +86,17 @@ Without it, the main page is the first of `README.md`, `README.markdown`, `READM
 
 ### `exclude`
 
-Patterns of files to leave out of the site. An excluded file doesn't get a page, isn't copied when a page links to it, and isn't read for the API reference.
+Patterns of files to leave out of the site. An excluded file doesn't get a page, [isn't copied when a page links to it](site.md#files-that-get-pages), and isn't read for the API reference.
 
 ```kdl
 exclude "AGENTS.md" "docs/drafts" "sig/vendor"
 ```
 
-A link to an excluded file leads nowhere, so it fails the build. To keep such links working, use `hide`.
+A link to an excluded file leads nowhere, [so it fails the build](../how-to/fix-a-build-that-stops.md#links-to--which-leads-nowhere). To keep such links working, use `hide`.
 
 ### `hide`
 
-Patterns of pages to leave out of the sidebar and of `llms.txt`. A hidden page keeps its address, links to it work, and the index page of its folder still lists it.
+Patterns of pages to leave out of the sidebar and [of `llms.txt`](site.md#files-for-ai-agents). A hidden page keeps its address, links to it work, and the index page of its folder still lists it.
 
 ```kdl
 hide "CONTRIBUTING.md" "docs/contributors"
@@ -104,7 +104,7 @@ hide "CONTRIBUTING.md" "docs/contributors"
 
 ### `section`
 
-A section of the sidebar. The sections come in the order in which you write them.
+[A section of the sidebar](../how-to/arrange-the-sidebar.md). The sections come in the order in which you write them.
 
 ```kdl
 section "Guides" path="docs/{how-to,reference}/**" {
@@ -121,7 +121,7 @@ section "More"
 | `with-files` | Extensions without the dot, separated by commas or spaces. Case matters. Each file of these types that the section covers gets a page that shows its source. |
 | `mode` | `pages`, the default, lists pages by title. `files` lists files and folders by name, as an editor does, and closes the other sections while a reader is on one of its pages. |
 
-- **A section with a `path` gives every Markdown and RDoc file it covers a page,** wherever the file is. Without such a section, only the files at the repository's root and in `doc/` and `docs/` have pages.
+- **A section with a `path` gives every Markdown and RDoc file it covers a page,** wherever the file is. Without such a section, [only the files at the repository's root and in `doc/` and `docs/` have pages](site.md#files-that-get-pages).
 - **A section without a `path` lists every page that no other section covers.** When you don't write one, those pages are in a section titled Pages, after yours.
 - **A section without pages doesn't show.**
 - **A Ruby file in `lib/` or a signature in `sig/` stays in the API reference** when `with-files` gives it a page.
@@ -148,7 +148,7 @@ At the top of the file, a `call` applies to every section. Inside a `section` or
 
 Without a `call`, a page goes by its first heading, a source file by its name without the extension, and a folder by its name. RDoculous turns `_` and `-` in the names of files and folders into spaces and capitalizes each word, except in a section with `mode="files"`.
 
-## Versions
+## Which versions have docs
 
 ### `versions`
 
@@ -163,7 +163,7 @@ Which releases have docs. A release is a Git tag of `v` and a version as RubyGem
 | `latest` | The latest release alone, in `latest/`, or trunk before there is one |
 | `trunk` | Trunk alone |
 
-The latest release is the highest one that isn't a prerelease. A prerelease has a folder's docs only while it's the highest release that belongs there: `v2.0/` has the docs of `v2.0.0.rc1` until you tag `v2.0.0`.
+[The latest release is the highest one that isn't a prerelease](../explanation/versions.md#trunk-and-latest). A prerelease has a folder's docs only while it's the highest release that belongs there: `v2.0/` has the docs of `v2.0.0.rc1` until you tag `v2.0.0`.
 
 Changing the value moves releases to other folders, so links to the old folders stop working. Links to `latest/` keep working.
 
@@ -207,14 +207,14 @@ style-sheet "docs/shop.css"
 
 ### `version-index`
 
-The path of an ERB template to write the front page with. It has no effect with `root "latest"` or `root "trunk"`.
+The path of an ERB template [to write the front page with](../how-to/replace-the-front-page.md). It has no effect with `root "latest"` or `root "trunk"`.
 
 ```kdl
 version-index "docs/.front-page.html.erb"
 ```
 
 > [!WARNING]
-> RDoculous runs the Ruby in this template when it builds the site. It's the only file of your project whose code a build runs.
+> [RDoculous runs the Ruby in this template](../explanation/your-code.md#it-reads-and-doesnt-run) when it builds the site. It's the only file of your project whose code a build runs.
 
 ## Links
 
@@ -224,7 +224,7 @@ Whether the build fails when a link in your pages or comments leads to a page, h
 
 ### `canonical-root`
 
-The address of the site that search engines should show, for docs that you publish at more than one address.
+The address of the site that search engines should show, for [docs that you publish at more than one address](../how-to/publish-your-docs.md#when-your-docs-are-at-two-addresses).
 
 ```kdl
 canonical-root "https://example.com/docs/"

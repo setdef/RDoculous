@@ -6,7 +6,7 @@ If you'll put the site where others can read it, check first that the project's 
 
 ## Set it up
 
-1. Clone the project beside your repository, with its whole history, so that RDoculous finds its releases:
+1. Clone the project beside your repository, with its whole history, so that [RDoculous finds its releases](choose-versions.md):
 
    ```sh
    git clone https://github.com/example/shop.git
@@ -19,7 +19,7 @@ If you'll put the site where others can read it, check first that the project's 
    exclude "AGENTS.md"
    ```
 
-   Write every path in the file as you would in the project's own settings: from the root of the project, not of your repository.
+   Write every path in the file as you would in the project's own settings: [from the root of the project](../reference/settings.md#patterns), not of your repository.
 
 3. Build from the project's folder, with your file:
 
@@ -28,7 +28,7 @@ If you'll put the site where others can read it, check first that the project's 
    rdoculous build --config ../my-site/docs-sites/shop.kdl --output ../my-site/public/shop
    ```
 
-If the project has a `.config/rdoculous/config.kdl`, RDoculous ignores it when you give `--config`. Copy from it what you need.
+If the project has a `.config/rdoculous/config.kdl`, RDoculous ignores it when you give [`--config`](../reference/command.md#--config-file). Copy from it what you need.
 
 ## Keep it up to date
 
@@ -41,6 +41,6 @@ rdoculous build --config ../my-site/docs-sites/shop.kdl --output ../my-site/publ
 
 ## What you can't set from outside
 
-`style-sheet` and `version-index` take files that are committed in the project itself. Without changing the project, choose among RDoculous's themes, and use its front page or `root "latest"`.
+[`style-sheet`](../reference/settings.md#style-sheet) and [`version-index`](../reference/settings.md#version-index) take files that are committed in the project itself. Without changing the project, [choose among RDoculous's themes](match-your-website.md#choose-a-theme), and use its front page or [`root "latest"`](../reference/settings.md#root).
 
-You can't mend the project's broken links either. When one stops the build, `exclude` the page that has it, or turn the check off with `check-links #false`.
+[You can't mend the project's broken links either](fix-a-build-that-stops.md#when-the-link-is-in-an-old-release). When one stops the build, [`exclude`](../reference/settings.md#exclude) the page that has it, or turn the check off with `check-links #false`.

@@ -1,6 +1,6 @@
 # How to fix a build that stops
 
-When a build stops, RDoculous prints the reason last, and leaves your old site as it was. Find the message here by its words. If the build works but the site is wrong, go to the end of this page.
+When a build stops, RDoculous prints the reason last, and leaves your old site as it was. Find the message here by its words. If the build works but the site is wrong, [go to the end of this page](#when-the-build-works-but-the-site-is-wrong).
 
 ## "links to …, which leads nowhere"
 
@@ -14,8 +14,8 @@ Look for the cause in this order:
 
 1. **The path or the heading is wrong.** A path starts from the folder of the file that has the link. For a link to a heading, compare it with the heading's text: `#old-name` breaks when someone renames the heading.
 2. **You haven't committed the file.** RDoculous sees only what is committed.
-3. **You exclude the file** with `exclude` in your settings. Use `hide` instead: the page stays, and only the sidebar leaves it out.
-4. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but the site has an index only for folders that have pages. Link to a file in it, or to the folder on GitHub by its whole address.
+3. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Use [`hide`](../reference/settings.md#hide) instead: the page stays, and only the sidebar leaves it out.
+4. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.
 5. **The link leads out of the repository,** such as `../../issues`. Write the whole address.
 6. **It isn't meant as a link.** In a comment, RDoc reads `row[i%size]` as the text "row" with a link to `i%size`. Write it as code: `<tt>row[i%size]</tt>`.
 
@@ -33,7 +33,7 @@ The first costs readers least. With the last, you won't hear about broken links 
 
 ## "already exists, but it looks like it isn't an RDoc directory"
 
-The output folder has files that neither RDoculous nor `rdoc` put there, or it's empty. RDoculous won't write into a folder that might be something else of yours. Delete the folder if you don't need it, or choose another with `--output`.
+The output folder has files that neither RDoculous nor `rdoc` put there, or it's empty. [RDoculous won't write into a folder that might be something else of yours](../reference/site.md#the-output-folder). Delete the folder if you don't need it, or choose another with [`--output`](../reference/command.md#-o---output-dir).
 
 ## "couldn't put the site in place"
 
@@ -52,7 +52,7 @@ The number is the line of the mistake. [The settings file](../reference/settings
 
 ## "the docs at the site's root have …"
 
-With `root "latest"` or `root "trunk"`, your docs share the root with the folders that the site needs, such as `latest/`, `libraries/`, and `v1.2/`. A file that your docs show or link to is in a folder of the same name. Rename your folder, or go back to `root "index"`.
+With [`root "latest"`](../reference/settings.md#root) or `root "trunk"`, your docs share the root with [the folders that the site needs](../reference/site.md#folders), such as `latest/`, `libraries/`, and `v1.2/`. A file that your docs show or link to is in a folder of the same name. Rename your folder, or go back to `root "index"`.
 
 ## "has HTML that a browser could read in more than one way"
 
@@ -60,7 +60,7 @@ The page has raw HTML with a tag where a browser doesn't expect one, such as a `
 
 ## "includes …, which is outside the version's files"
 
-An `:include:` leads out of your repository, and RDoculous won't publish a file from elsewhere on your computer. Copy the text into your repository, commit it, and include that file.
+An `:include:` leads out of your repository, and [RDoculous won't publish a file from elsewhere on your computer](../explanation/your-code.md#what-it-could-publish-by-accident). Copy the text into your repository, commit it, and include that file.
 
 ## "git … failed"
 
@@ -80,7 +80,7 @@ That's a bug in RDoculous. Post the whole output on [the RDoculous forum](https:
 ## When the build works but the site is wrong
 
 - **A change isn't there.** Commit it, and build again.
-- **Releases are missing.** `git tag` has to list them, with a `v` and a version, such as `v1.2.0`. A shallow clone, which many CI services make, has no tags. Then check `versions` and `oldest-version` in your settings.
+- **Releases are missing.** `git tag` has to list them, with a `v` and a version, such as `v1.2.0`. [A shallow clone, which many CI services make](check-your-docs.md#check-every-pull-request), has no tags. Then check [`versions`](../reference/settings.md#versions) and [`oldest-version`](../reference/settings.md#oldest-version) in your settings.
 - **A class or page is missing.** Look for a line in the output that starts with "leaving out". RDoc couldn't parse that file, and the line says where.
-- **Old folders are still there.** A build never deletes anything. Delete the output folder, and build again.
-- **Diagrams show as text.** Open the site through a web server, not from files on disk.
+- **Old folders are still there.** [A build never deletes anything](../reference/site.md#the-output-folder). Delete the output folder, and build again.
+- **Diagrams show as text.** [Open the site through a web server](check-your-docs.md#look-at-the-site-on-your-computer), not from files on disk.

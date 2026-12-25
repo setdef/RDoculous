@@ -1,6 +1,6 @@
 # How to check your docs before you publish them
 
-A build fails when a link in your docs is broken, in any version. Find out on your computer or in a pull request, and the docs of your next release won't have to wait for a fix.
+[A build fails when a link in your docs is broken](fix-a-build-that-stops.md#links-to--which-leads-nowhere), in any version. Find out on your computer or in a pull request, and the docs of your next release won't have to wait for a fix.
 
 ## Look at the site on your computer
 
@@ -13,13 +13,13 @@ A build fails when a link in your docs is broken, in any version. Find out on yo
 
 3. Open `tmp/site/index.html` in a browser.
 
-If your docs have Mermaid diagrams, serve the folder with a web server instead, since browsers don't draw them from files on disk. Any server works. With Python installed, this one serves the site at <http://localhost:8000>:
+If your docs have Mermaid diagrams, serve the folder with a web server instead, since [browsers don't draw them from files on disk](../reference/markdown.md#where-a-page-differs-from-github). Any server works. With Python installed, this one serves the site at <http://localhost:8000>:
 
 ```sh
 python3 -m http.server --directory tmp/site
 ```
 
-Add `tmp/` to your `.gitignore`, or choose another folder with `--output`.
+Add `tmp/` to your `.gitignore`, or choose another folder with [`--output`](../reference/command.md#-o---output-dir).
 
 If you're still writing, you don't have to keep a commit for each try: commit once, and use `git commit --amend` before each build.
 
@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Keep this the version that you publish with.
-      RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.10.1
+      RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.10.2
     steps:
       - uses: actions/checkout@v7
         with:
@@ -60,7 +60,7 @@ jobs:
 In another CI service, do the same three things: fetch every tag and the whole history, install RDoculous, and run `rdoculous build`.
 
 > [!WARNING]
-> Many CI services fetch only the latest commit. RDoculous then builds a site without your releases, and the build passes. On GitHub Actions, `fetch-depth: 0` prevents that.
+> Many CI services fetch only the latest commit. RDoculous then builds [a site without your releases](fix-a-build-that-stops.md#when-the-build-works-but-the-site-is-wrong), and the build passes. On GitHub Actions, `fetch-depth: 0` prevents that.
 
 ## Check before each push
 
@@ -77,4 +77,4 @@ exec rdoculous build
 
 - **Links to other sites.** RDoculous never sends a request to check one.
 - **Whether every class has a comment.** `rdoc --coverage-report` lists those without one.
-- **How the pages look.** After you update RDoculous, or change the theme or your style sheet, look at a few pages yourself.
+- **How the pages look.** [After you update RDoculous](../explanation/which-rdoc.md#what-it-means-for-you), or change the theme or your style sheet, look at a few pages yourself.

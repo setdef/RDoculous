@@ -10,7 +10,7 @@ Then see which files belong in each. If a section's files are all in one folder,
 
 ## Write the sections
 
-In `.config/rdoculous/config.kdl`, write a `section` for each, in the order in which readers should see them:
+In `.config/rdoculous/config.kdl`, write a [`section`](../reference/settings.md#section) for each, in the order in which readers should see them:
 
 ```kdl
 section "Start here" path="docs/tutorials/**"
@@ -39,7 +39,7 @@ section "How-to guides" path="docs/how-to/**" {
 ```
 
 > [!IMPORTANT]
-> A group's pattern starts from the section's folder, here `docs/how-to/`. With `path="docs/how-to/pay-*.md"`, the group would match nothing, and the build wouldn't tell you.
+> [A group's pattern starts from the section's folder](../reference/settings.md#group), here `docs/how-to/`. With `path="docs/how-to/pay-*.md"`, the group would match nothing, and the build wouldn't tell you.
 
 ## Change what the sidebar calls a page
 
@@ -49,7 +49,7 @@ A page goes by its first heading, and a folder by its name. Often the best fix i
 call "docs/how-to/README.md" "All guides"
 ```
 
-To change many names at once, give a regular expression. This one takes the repeated words off "How to refund an order":
+To change many names at once, [give a regular expression](../reference/settings.md#call). This one takes the repeated words off "How to refund an order":
 
 ```kdl
 call (regex)#"^How to "# ""
@@ -59,7 +59,7 @@ call (regex)#"^How to "# ""
 
 Within a section or a group, pages come in the order of their paths, so `pay.md` is before `refund.md`. To put a page first, change its file's name or give it a `group`.
 
-A file's name is part of its page's address. When you rename a published page, links to it from other sites break.
+A file's name is [part of its page's address](../reference/site.md#addresses-in-a-version). When you rename a published page, links to it from other sites break.
 
 ## Look at the result
 
@@ -69,4 +69,4 @@ You don't have to commit the settings file to try it. Build, and look at the sid
 rdoculous build
 ```
 
-If a page is in the wrong section, an earlier pattern covers it. If a section is missing, it has no pages: check that its pattern starts from the root of the repository.
+If a page is in the wrong section, an earlier pattern covers it. If a section is missing, it has no pages: check that [its pattern starts from the root of the repository](../reference/settings.md#patterns).

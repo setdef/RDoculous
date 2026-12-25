@@ -2,7 +2,7 @@
 
 RDoculous renders `.md` files as GitHub renders the files of a repository, so a page reads the same in both places. This page lists what works, and where the site differs.
 
-It's about `.md` files alone. RDoc renders the comments in your Ruby and RBS files, `.rdoc` files, and a README named `README.markdown`, each in [RDoc's markup](https://ruby.github.io/rdoc/doc/markup_reference/rdoc_rdoc.html) or in RDoc's version of Markdown.
+It's about `.md` files alone. [RDoc renders the comments in your Ruby and RBS files](../explanation/markup.md#a-comment-doesnt), `.rdoc` files, and a README named `README.markdown`, each in [RDoc's markup](https://ruby.github.io/rdoc/doc/markup_reference/rdoc_rdoc.html) or in RDoc's version of Markdown.
 
 ## What works
 
@@ -25,7 +25,7 @@ RDoculous removes what GitHub removes from raw HTML: `<script>`, `<iframe>`, `st
 ## Links and images
 
 - **A relative path starts from the file's folder, and a path that starts with `/` from the repository's root,** as on GitHub.
-- **A link to a file leads to its page,** or to a copy of the file when it doesn't have a page.
+- **A link to a file leads to its page,** or to [a copy of the file](site.md#files-that-get-pages) when it doesn't have a page.
 - **Every heading has the id that GitHub gives it:** its text in lowercase, with hyphens for spaces and without other punctuation. `## Some *heading*, twice_here` is `#some-heading-twice_here`, and a second heading with the same text is `#some-heading-twice_here-1`.
 - **An `id` or a `name` in raw HTML** works in a link as you wrote it, such as `#spot` for `<a name="spot"></a>`.
 
@@ -33,13 +33,13 @@ In the page's HTML, each of these ids starts with `user-content-`, as on GitHub.
 
 ## The page's title
 
-A page goes by the text of its first heading, of any level, in the sidebar and in `llms.txt`. A file without a heading goes by its name.
+A page goes by the text of its first heading, of any level, [in the sidebar](settings.md#call) and [in `llms.txt`](site.md#files-for-ai-agents). A file without a heading goes by its name.
 
 ## Where a page differs from GitHub
 
-- **The name of a class or method is plain text.** RDoc turns such names into links in comments, and not in `.md` files.
-- **Math and diagrams need JavaScript,** and diagrams need a web server too. Without them, a reader sees the source.
+- **The name of a class or method is plain text.** [RDoc turns such names into links in comments](../explanation/markup.md#a-guide-has-another-reader), and not in `.md` files.
+- **Math and diagrams need JavaScript,** and [diagrams need a web server too](../how-to/check-your-docs.md#look-at-the-site-on-your-computer). Without them, a reader sees the source.
 - **A diagram that asks for Mermaid's ELK layout** stays as its source.
 - **An image attached on GitHub, alone in its paragraph as a bare address, shows as a video player** that plays nothing, because the address doesn't tell the two apart. Write it as an image, `![Alt text](…)`.
-- **HTML that a browser could read in more than one way stops the build,** such as a `<script>` inside an open `<frameset>`.
+- **HTML that a browser could read in more than one way [stops the build](../how-to/fix-a-build-that-stops.md#has-html-that-a-browser-could-read-in-more-than-one-way),** such as a `<script>` inside an open `<frameset>`.
 - **Bytes that aren't UTF-8** show as `�`.

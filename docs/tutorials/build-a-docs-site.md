@@ -2,7 +2,7 @@
 
 In this lesson we make a small Ruby project, build its docs site, and release a version of it. At the end, the site has two versions of the docs, and we switch between them.
 
-It takes about 15 minutes. You need [RDoculous](../how-to/install-rdoculous.md), a text editor, a terminal, and Git, set up with your name and email address. In PowerShell, every command works as written.
+You need [RDoculous](../how-to/install-rdoculous.md), a text editor, a terminal, and Git, set up with your name and email address. In PowerShell, every command works as written.
 
 ## Make a project
 
@@ -60,7 +60,7 @@ rdoculous: building trunk
 rdoculous: wrote the site to /home/you/teapot/tmp/site
 ```
 
-Open `tmp/site/index.html` in your browser. The page is titled "teapot documentation", and it lists one version, **trunk (latest)**. Trunk is what RDoculous calls your latest commit.
+Open `tmp/site/index.html` in your browser. The page is titled "teapot documentation", and it lists one version, **trunk (latest)**. [Trunk is what RDoculous calls your latest commit](../explanation/versions.md#trunk-and-latest).
 
 Follow the link. There's our README, as it would look on GitHub. In the sidebar, under **Classes and Modules**, choose **Teapot**, and we see that the comments from `lib/teapot.rb` have become the class's documentation.
 
@@ -91,7 +91,7 @@ Reload the page, and there's the new sentence. If you ever wonder why a change i
 
 ## Write a guide
 
-A class's documentation says what each method does, but not how to brew a good cup. For that we write a guide. RDoculous makes a page of every Markdown file in `docs/`.
+A class's documentation says what each method does, but not how to brew a good cup. For that we write a guide. [RDoculous makes a page of every Markdown file in `docs/`](../reference/site.md#files-that-get-pages).
 
 ```sh
 mkdir docs

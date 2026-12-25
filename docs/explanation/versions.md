@@ -14,7 +14,7 @@ It frees you, too. If each version has its docs, you can change trunk's docs as 
 
 By default, `v1.2/` has the docs of the highest 1.2 release. Under [semantic versioning](https://semver.org/), a patch release fixes things and doesn't change how you call them. So the docs of 1.2.4 suit a reader who has 1.2.1, and probably say it better. A folder for each patch would give readers a long list to choose from, where most of the choices don't matter.
 
-Not every project works that way, which is why there's a setting. The default is a bet that yours does.
+Not every project works that way, which is why [there's a setting](../reference/settings.md#versions). The default is a bet that yours does.
 
 ## Trunk and latest
 
@@ -30,10 +30,10 @@ RDoculous could have made `latest/` a redirect instead. But then a link to a pag
 
 A release never changes, so building its docs once ought to be enough. It would be, if the pages held nothing but the release.
 
-They hold more. Each page lists the other versions, so a new release changes every page that came before it. And each page is made by RDoculous, whose own changes should reach old pages as well: a fix for a badly rendered table, a theme that's easier to read, a correction for people who use a screen reader. If old pages were kept as they were first built, your site would become a museum of every RDoculous you ever ran, with each version of your docs looking and behaving a little differently.
+They hold more. Each page lists the other versions, so a new release changes every page that came before it. And [each page is made by RDoculous](which-rdoc.md), whose own changes should reach old pages as well: a fix for a badly rendered table, a theme that's easier to read, a correction for people who use a screen reader. If old pages were kept as they were first built, your site would become a museum of every RDoculous you ever ran, with each version of your docs looking and behaving a little differently.
 
 There's also the question of where to keep them. Old pages would need a home that survives from one build to the next, and a build in CI starts from an empty computer. What RDoculous needs is what Git already keeps: the files of each release. From those, any computer can make the whole site.
 
-The price is time, and it grows with your releases. It's lower than it sounds: a site of about 4,300 pages takes about a minute. When that's too long, `versions` and `oldest-version` cut the list, and the question to ask is the reader's: does anyone still use this release?
+The price is time, and it grows with your releases. It's lower than it sounds: a site of about 4,300 pages takes about a minute. When that's too long, `versions` and [`oldest-version`](../reference/settings.md#oldest-version) cut the list, and the question to ask is the reader's: does anyone still use this release?
 
-The other price is that an old release can stop a build today. Its broken link was always broken, but you can't go back and fix it. What to do about it is your choice: leave out the page, leave out the release, or turn the check off.
+The other price is that [an old release can stop a build today](../how-to/fix-a-build-that-stops.md#when-the-link-is-in-an-old-release). Its broken link was always broken, but you can't go back and fix it. What to do about it is your choice: leave out the page, leave out the release, or turn the check off.

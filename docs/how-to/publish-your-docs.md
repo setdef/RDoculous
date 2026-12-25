@@ -23,18 +23,18 @@ Build the site [on your computer](check-your-docs.md) first, so that you publish
 
    jobs:
      docs:
-       uses: setdef/RDoculous/.github/workflows/github-pages.yml@v0.10.1
+       uses: setdef/RDoculous/.github/workflows/github-pages.yml@v0.10.2
        permissions:
          contents: read
          pages: write
          id-token: write
    ```
 
-   Change `main` if your default branch has another name, and `v0.10.1` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest).
+   Change `main` if your default branch has another name, and `v0.10.2` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest).
 
 3. Commit the file and push it. When the run ends, its page has the address of your site.
 
-The workflow builds every version each time, from your default branch and your release tags. It reads the same `.config/rdoculous/config.kdl` as a build on your computer.
+The workflow builds every version each time, from your default branch and your release tags. [It reads the same `.config/rdoculous/config.kdl`](../reference/settings.md) as a build on your computer.
 
 ### Choose when to publish
 
@@ -46,12 +46,12 @@ If GitHub refuses to deploy a tag, the `github-pages` environment allows only yo
 
 ### Choose the version of RDoculous
 
-The part after `@` is the release of RDoculous that builds your site, so a new RDoculous reaches your site only when you change it. Give a release: a tag such as `v0.10.1`, or the commit of one. With a branch such as `trunk`, the workflow stops.
+The part after `@` is the release of RDoculous that builds your site, so [a new RDoculous reaches your site only when you change it](../explanation/which-rdoc.md#what-it-means-for-you). Give a release: a tag such as `v0.10.2`, or the commit of one. With a branch such as `trunk`, the workflow stops.
 
 A commit can't be moved, and a tag can. To pin the commit, get its ID from the line that ends with `^{}`, or from the only line:
 
 ```sh
-git ls-remote https://github.com/setdef/RDoculous "refs/tags/v0.10.1*"
+git ls-remote https://github.com/setdef/RDoculous "refs/tags/v0.10.2*"
 ```
 
 Then write the ID after `@`, with the version in a comment, so that you and your update tool can read it.
@@ -62,7 +62,7 @@ In your CI service or on your computer:
 
 1. Fetch the whole history, with every tag. A shallow clone lacks your releases, and RDoculous builds a site without them.
 2. [Install RDoculous](install-rdoculous.md), at a version that you choose.
-3. Build into a folder that doesn't exist yet, so that nothing from an older site is left in it:
+3. Build into a folder that doesn't exist yet, so that [nothing from an older site is left in it](../reference/site.md#the-output-folder):
 
    ```sh
    rdoculous build --output public
@@ -74,10 +74,10 @@ The site works at any address, in a folder of a larger site too, because the lin
 
 ## When your docs are at two addresses
 
-You might publish to GitHub Pages and to your website. Search engines then find every page twice. Tell them which copy to show, with this line in `.config/rdoculous/config.kdl`:
+You might publish to GitHub Pages and to your website. Search engines then find every page twice. [Tell them which copy to show](../reference/settings.md#canonical-root), with this line in `.config/rdoculous/config.kdl`:
 
 ```kdl
 canonical-root "https://example.com/docs/"
 ```
 
-Publish both copies from builds with this setting. Each page then gives its address on the site that you chose. If you have a template for the front page, write that link in it yourself.
+Publish both copies from builds with this setting. Each page then gives its address on the site that you chose. If you have [a template for the front page](replace-the-front-page.md), write that link in it yourself.
