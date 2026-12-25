@@ -31,9 +31,9 @@ To find such a failure before the push, run `rake`.
 
 ### Shards of Poka-Yoke Mutation
 
-CI splits Poka-Yoke Mutation's scope into ten shards, one job each, because verifying the whole scope with pym 0.2.0 takes about two hours on one runner. More processes in one job wouldn't help, since pym already starts one for each processor.
+CI splits Poka-Yoke Mutation's scope into sixteen shards, one job each, because verifying the whole scope with pym 0.2.0 takes about two hours on one runner. More processes in one job wouldn't help, since pym already starts one for each processor.
 
-The longest job should take 30 minutes or less in a usual run, which leaves a slow runner half of the job's 60-minute limit. A file's shard comes from its path, so the shards aren't equally long, and one more shard doesn't always shorten the longest.
+The longest job should take 30 minutes or less in a usual run, which leaves a slow runner half of the job's 60-minute limit: about one runner in ten takes nearly twice as long as usual for the same shard (checked 2026-12-25 over ten runs). A file's shard comes from its path, so the shards aren't equally long, and one more shard doesn't always shorten the longest.
 
 A later release of pym isn't pinned, since from 0.2.3 on it can count a slow test run as a detected defect ([#218](https://github.com/setdef/RDoculous/issues/218)). Once `mise.toml` has a release that verifies the whole scope on one runner within 30 minutes, go back to one job that runs `rake pym`, and delete this section, `tasks/pym/`, and `test/gate/pym_shard_test.rb`.
 
