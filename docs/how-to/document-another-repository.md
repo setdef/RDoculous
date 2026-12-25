@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How to document a project without changing its repository
 
 You can build a site for a project whose repository you can't change, or don't want to: a dependency without a docs site, say, or a library whose docs you host for your team. The settings stay in a repository of yours.
@@ -8,25 +13,43 @@ If you'll put the site where others can read it, check first that the project's 
 
 1. Clone the project beside your repository, with its whole history, so that [RDoculous finds its releases](choose-versions.md):
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```sh
    git clone https://github.com/example/shop.git
    ```
+   <!-- SPDX-SnippetEnd -->
 
 2. In your repository, write the settings, for example in `docs-sites/shop.kdl`:
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```kdl
    name "Shop"
    exclude "AGENTS.md"
    ```
+   <!-- SPDX-SnippetEnd -->
 
    Write every path in the file as you would in the project's own settings: [from the root of the project](../reference/settings.md#patterns), not of your repository.
 
 3. Build from the project's folder, with your file:
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```sh
    cd shop
    rdoculous build --config ../my-site/docs-sites/shop.kdl --output ../my-site/public/shop
    ```
+   <!-- SPDX-SnippetEnd -->
 
 If the project has a `.config/rdoculous/config.kdl`, RDoculous ignores it when you give [`--config`](../reference/command.md#--config-file). Copy from it what you need.
 
@@ -34,10 +57,16 @@ If the project has a `.config/rdoculous/config.kdl`, RDoculous ignores it when y
 
 Fetch the project's changes and its new tags, then build again:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 git pull --tags
 rdoculous build --config ../my-site/docs-sites/shop.kdl --output ../my-site/public/shop
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## What you can't set from outside
 

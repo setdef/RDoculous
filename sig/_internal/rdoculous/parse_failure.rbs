@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # An error that one of RDoc's parsers raised for a file.
   class ParseFailure < Data

@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require "json"
 require_relative "../test_helper"
 
@@ -175,6 +178,11 @@ class ThemeTest < Minitest::Test
 
     assert_includes File.read(File.join(Gem.loaded_specs.fetch("rdoc").full_gem_path, "LEGAL.rdoc")), sentence
     assert_includes read("aliki-license.txt"), sentence
+  end
+
+  def test_writes_the_license_notice_that_rdoculous_s_files_ask_for_beside_them
+    assert_equal squeeze(File.read(MIT)[/Permission is hereby.*/m]), squeeze(read("rdoculous-license.txt")[/Permission is hereby.*/m])
+    assert_includes read("rdoculous-license.txt"), "Copyright (c) 2026 setdef"
   end
 
   def test_writes_rdoculous_s_stylesheet = assert_equal File.read(RDoculous::Theme::STYLESHEET), read("rdoculous.css")

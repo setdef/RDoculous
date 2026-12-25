@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How RDoculous is tested and released
 
 This page is for people who change RDoculous's GitHub Actions workflows or its release. Each tool's documentation says what it does: [Cutter](https://github.com/setdef/Cutter)'s pages at the tag each workflow pins, Poka-Yoke Mutation's, Fledge's, and GitHub's. This page says how RDoculous fits them together, and why.

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # About the RDoc that builds your docs
 
 If you've published docs with `rdoc` before, look at an old release on your RDoculous site. The words are the ones that you wrote, but the page may not look as it did then. The theme may be another one, and some code or markup may come out differently. RDoculous built that page with its RDoc, not with the RDoc of that time, and not with the one in your bundle.

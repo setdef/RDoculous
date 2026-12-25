@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class FrontParts < Data.define(:look, :template)
     def to_a = [page, MarkdownFiles::FrontPage.new(look:), llms_txt]

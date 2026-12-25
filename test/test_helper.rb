@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Minitest's -W fails a run on a warning only once the tests run. Loading this
 # first makes a warning while loading the rest fail it too.
 require "minitest"

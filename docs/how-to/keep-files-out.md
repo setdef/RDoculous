@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How to keep files out of your docs
 
 [RDoculous gives a page to every Markdown and RDoc file](../reference/site.md#files-that-get-pages) at the root of your repository and in `doc/` and `docs/`, and to every class in `lib/` and `sig/`. Some of those aren't for your readers: instructions for AI agents, notes for contributors, drafts, or the insides of your library.
@@ -19,17 +24,29 @@ If your README links to the file, `hide` it. If nothing does, `exclude` it.
 
 [Give the paths from the root of the repository](../reference/settings.md#patterns). A folder covers everything in it.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 exclude "AGENTS.md" "CLAUDE.md" "docs/drafts"
 ```
+<!-- SPDX-SnippetEnd -->
 
 If the build now stops at a link that leads nowhere, [a page links to a file that you left out](fix-a-build-that-stops.md#links-to--which-leads-nowhere). Take out the link, or `hide` the file instead.
 
 ## Hide pages
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 hide "CONTRIBUTING.md" "docs/contributors"
 ```
+<!-- SPDX-SnippetEnd -->
 
 This tidies the sidebar, and keeps nothing secret: anyone with the address can read the page, and [the index of its folder](../reference/site.md#addresses-in-a-version) lists it.
 
@@ -37,22 +54,40 @@ This tidies the sidebar, and keeps nothing secret: anyone with the address can r
 
 To leave out all the classes that a folder defines, exclude the folder:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 exclude "lib/shop/internal"
 ```
+<!-- SPDX-SnippetEnd -->
 
 When your project is an app that nobody calls from Ruby, leave out the whole API reference:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 exclude "lib" "sig"
 ```
+<!-- SPDX-SnippetEnd -->
 
 To leave out one class or method, mark it in the code with RDoc's `:nodoc:`, on the same line as its name:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 class Shop::Hidden # :nodoc:
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 RDoc doesn't show methods that are `private` in Ruby, so you don't have to mark those.
 

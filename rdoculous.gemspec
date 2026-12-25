@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 Gem::Specification.new do |spec|
   spec.name = "rdoculous"
   # The version lib/rdoculous/version.rb gives, read with a pattern so that
@@ -9,11 +12,12 @@ Gem::Specification.new do |spec|
   spec.authors = ["Kerrick Long"]
   spec.summary = "Build a Ruby project's docs site with RDoc"
   spec.homepage = "https://github.com/setdef/RDoculous"
-  spec.license = "MIT-0"
+  # Most of the code is under the first. Each file's license is in its header or in REUSE.toml.
+  spec.licenses = ["AGPL-3.0-or-later", "MIT", "MIT-0"]
 
   spec.required_ruby_version = ">= 4.0"
 
-  spec.files = Dir["exe/*", "lib/**/*.{rb,erb,rhtml,css,js,mjs}", "lib/rdoculous/theme/aliki-license.txt", "lib/rdoculous/libraries/mermaid/THIRD_PARTY_NOTICES", "lib/rdoculous/libraries/*/licenses/**/*{LICENSE,License,license}*", "sig/**/*.rbs", "rdoculous.usage.kdl", "rdoculous.schema.kdl", "CHANGELOG.md", "REUSE.toml", "LICENSES/*.txt"].select { File.file?(it) }
+  spec.files = Dir["exe/*", "lib/**/*.{rb,erb,rhtml,css,js,mjs}", "lib/rdoculous/theme/{aliki,rdoculous}-license.txt", "lib/rdoculous/libraries/mermaid/THIRD_PARTY_NOTICES", "lib/rdoculous/libraries/*/licenses/**/*{LICENSE,License,license}*", "sig/**/*.rbs", "rdoculous.usage.kdl", "rdoculous.schema.kdl", "CHANGELOG.md", "REUSE.toml", "LICENSES/*.txt"].select { File.file?(it) }
   spec.bindir = "exe"
   spec.executables = ["rdoculous"]
   spec.require_paths = ["lib"]

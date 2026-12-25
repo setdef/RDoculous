@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # The text of a comment and the markup it's in. +Markup+ is String when the
   # markup is sure to be known.

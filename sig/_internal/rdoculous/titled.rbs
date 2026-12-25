@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # A page whose text can have HTML right under its title. RDoc's files are such
   # pages.

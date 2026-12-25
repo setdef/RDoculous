@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How RDoculous builds its app
 
 This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. Fledge's, mise's, and Rust's documentation say what those tools do; this page says how RDoculous uses them, and why. The steps that build the app are in the `app` job of `.github/workflows/ci.yml`, after `bin/setup`. `.github/workflows/macos.yml` has them for macOS, for which no release has an app ([the weekly run on macOS](releasing.md#the-weekly-run-on-macos)).

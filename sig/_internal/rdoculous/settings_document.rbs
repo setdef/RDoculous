@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # The settings in a KDL document that has no fault a SettingsFile finds. Each
   # method answers for a setting that the document doesn't give, too.

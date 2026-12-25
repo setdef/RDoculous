@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # The ids that the page of a class or module has, in every theme.
   class ClassAnchors < Data

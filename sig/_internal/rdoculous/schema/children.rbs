@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   class Schema
     # The rules for the settings in one block: the top of the file, or the

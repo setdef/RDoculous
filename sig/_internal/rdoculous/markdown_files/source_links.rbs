@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   module MarkdownFiles
     # The links from a Markdown file to a version's files on the web. Each is a

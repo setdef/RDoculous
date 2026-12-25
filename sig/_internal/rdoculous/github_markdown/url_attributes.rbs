@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   class GitHubMarkdown
     # The attributes that an allowlist keeps a URL in.

@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+#++
+
 module RDoculous
   module UnderTitle
     def put_under_title(html) = @under_title = html

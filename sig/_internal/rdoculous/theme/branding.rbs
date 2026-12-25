@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   class Theme
     # Swaps the title in a run's options for the one that partials show

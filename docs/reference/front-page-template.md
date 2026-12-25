@@ -1,9 +1,19 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # The front page template
 
 The [`version-index`](settings.md#version-index) setting takes the path of an [ERB](https://docs.ruby-lang.org/en/master/ERB.html) template, and RDoculous writes the site's `index.html` with it in place of its list of versions. The template is a whole HTML page.
 
 This one has everything that RDoculous's page has but the links in its head:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```erb
 <!DOCTYPE html>
 <html lang="en">
@@ -32,6 +42,7 @@ This one has everything that RDoculous's page has but the links in its head:
 </body>
 </html>
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Variables
 
@@ -65,6 +76,12 @@ Each of `versions` has:
 
 [An error in the template fails the build](../how-to/fix-a-build-that-stops.md#a-line-of-your-front-page-template), with the template's line:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 rdoculous: docs/.front-page.html.erb:1: undefined local variable or method 'nope' for main
 ```
+<!-- SPDX-SnippetEnd -->

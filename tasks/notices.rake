@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # LICENSE-crates.txt changes only when a gem that compiles crates moves, so
 # this task runs then, by hand, and a test of the gate fails until it has.
 desc "Write LICENSE-crates.txt, the licenses of the crates that the app's gems compile in"

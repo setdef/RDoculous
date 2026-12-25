@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # The repository that a clone fetches from. It never holds the user name or
   # the password in the remote's address.

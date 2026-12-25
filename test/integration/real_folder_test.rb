@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require_relative "../test_helper"
 
 # On GitHub's Windows runners, TMP is a path with a short 8.3 name, and Dir.glob

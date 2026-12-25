@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # The part of html-pipeline that RDoculous calls: a pipeline of filters
 # over HTML, which sanitizes it with selma.
 class HTMLPipeline

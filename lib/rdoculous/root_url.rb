@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+#++
+
 module RDoculous
   class RootUrl < Data.define(:text, :page)
     # Two slashes lead to another host, and one alone leads to no file.

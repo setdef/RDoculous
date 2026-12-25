@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # The comment of a Ruby file that its page shows before the source: the first
   # that may lead the file (CommentBlock#leads?) and has text.

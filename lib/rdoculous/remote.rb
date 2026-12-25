@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Remote < Data.define(:host, :repository)
     # An address can hold a password, so the groups take only what a page can

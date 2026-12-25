@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How RDoculous builds a site
 
 This page is for people who change how RDoculous builds a site. The doc comments in `sig/` say what each class does, and the tests say how the site behaves. This page says how the parts fit, why they have the shape they do, and where a change goes wrong.
@@ -14,6 +19,8 @@ Two rules hold everywhere RDoculous changes RDoc:
 
 - **Each change to an RDoc class is a module prepended to it.** The project pins RDoc at an exact release, so a move of the pin that changes a method a module overrides fails the tests. The prepends are in one list, in `lib/rdoculous.rb`, because their order matters, and a file that prepended its module as it loaded would leave the order to Zeitwerk.
 - **RDoculous never edits HTML that RDoc wrote.** A page is output, and a change that searches it for a marker breaks silently when RDoc moves the marker.
+
+Code that RDoculous would delete if RDoc did the same is under MIT-0, so that RDoc can take it, and most of the rest is under the AGPL. Each file's header says which, because whoever copies a file has to see what they owe. When you add a file, ask which it is.
 
 ## Running RDoc
 
@@ -143,7 +150,8 @@ The default theme is RDoc's Aliki theme with some of its partials replaced throu
 
 - **`Theme::Factory` stands in for a generator's class,** because RDoc makes a run's generator with only its store and options, and a theme also needs the switcher and the sidebar of the version it renders. The settings are the one place that chooses the theme.
 - **A templated theme's files are in the site once,** in `theme/` beside the versions, since every version is built by the same RDoculous. The fonts are among them, so that a reader's browser loads nothing from another server.
-- **Aliki's license notice is in every version's folder,** because RDoc copies Aliki's files there without the notice that the MIT license requires, and a copy of a version's folder has to keep it.
+- **A site has nothing under the AGPL,** so that nobody's docs come under it. RDoculous's templates, style sheets, and scripts are under MIT, and `REUSE.toml` finds them by their file types. Markup that a Ruby file writes isn't found that way, so put markup in a template.
+- **The license notices of Aliki and of RDoculous are in every version's folder,** because RDoc copies Aliki's files there without the notice that the MIT license requires, RDoculous's are under that license too, and a copy of a version's folder has to keep both.
 - **The switcher is a `<details>` outside Aliki's header.** It works without JavaScript, and a switcher inside the header would need a copy of Aliki's. A site with one version has none, and the header shows the version instead, so a page shows it once.
 - **On a phone, the browser decides whether the header has one row or two,** because only it knows how wide the project's name is in the reader's font. RDoculous puts Aliki's header, the switcher, and the sidebar's button in one element, which is a wrapping flex container on a phone and has no box on a wider window. So the header is right when it first shows, and without JavaScript. A script that measures the name and picks a layout would leave readers without JavaScript the wrong one.
 - **A script measures the header's height,** because CSS can't give one element's height to another, and the places of the sidebar and of a heading that a link leads to depend on it. It is in the page, not in `rdoculous.js`, which runs after the browser may have scrolled to the heading in the page's URL. Without JavaScript the sidebar can't open, and headings leave room for a header of two rows.

@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Versions < Data.define(:trunk, :releases, :latest_folder)
     def self.of(checkout:, sources:, settings:) = settings.lineup.listing.new(trunk: trunk(checkout, sources, settings), releases: releases(checkout, sources, settings), latest_folder: settings.root.latest_folder)

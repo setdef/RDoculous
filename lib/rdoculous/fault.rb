@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Fault < Data.define(:span, :message)
     def self.at(part, message) = new(span: part.span, message:)

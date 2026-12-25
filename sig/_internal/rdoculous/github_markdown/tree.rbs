@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   class GitHubMarkdown
     # What gives the URLs of a page in one form of it, HTML or a Markdown file.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # The _Canonical of a site whose pages don't give canonical addresses.
   class NoCanonicalRoot

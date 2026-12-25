@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # The comments of a Ruby source that have lines to themselves. Text in a
   # string or a heredoc never counts as one, nor does an =begin block.

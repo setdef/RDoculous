@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Section < Data.define(:title, :pattern, :naming, :groups, :file_types)
     def initialize(title:, pattern:, naming: Naming::PAGES, groups: Holders::NONE, file_types: FileTypes::NONE) = super

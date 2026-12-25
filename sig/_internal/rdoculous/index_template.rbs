@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # An ERB template of the site's front page. Its locals are name, the
   # project's; versions, each an Index::Entry; style_sheets, paths from the

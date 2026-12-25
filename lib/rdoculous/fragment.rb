@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+#++
+
 module RDoculous
   class Fragment < Data.define(:text)
     # The HTML standard leads these to the top of any page.

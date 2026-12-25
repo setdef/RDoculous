@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # Reference
 
 These pages state what RDoculous takes and what it makes. Look things up here while you work.

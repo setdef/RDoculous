@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+#++
+
 module RDoculous
   module IncludedFiles
     def find_include_file(name) = super&.tap { raise Error, "#{page} includes #{name}, which is outside the version's files" unless inside?(it) }

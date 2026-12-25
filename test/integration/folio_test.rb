@@ -102,6 +102,8 @@ class FolioFilesTest < Minitest::Test
 
   def test_writes_the_notice_of_the_code_colors_license_beside_the_style_sheet = assert_includes File.read(File.join(@site, "theme", "a11y-syntax-highlighting-license.txt")), "Copyright (c) 2017 Eric Bailey"
 
+  def test_writes_the_notice_of_rdoculous_s_license_beside_the_style_sheet = assert_includes File.read(File.join(@site, "theme", "rdoculous-license.txt")), "Copyright (c) 2026 setdef"
+
   def test_finds_each_font_its_style_sheet_loads_beside_the_style_sheet
     fonts = File.read(File.join(@site, "theme", "folio.css")).scan(%r{url\("(fonts/[^"]+)"\)}).flatten
 

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # Explanation
 
 These pages are about the ideas behind RDoculous. None of them has steps to follow, so read them whenever you're curious.

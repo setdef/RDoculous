@@ -1,7 +1,17 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # The settings file
 
 RDoculous reads a project's settings from `.config/rdoculous/config.kdl`, at the root of the repository. The file is optional, and so is every setting in it. It's written in [KDL](https://kdl.dev/), version 2. To build with another file in its place, give [the command](command.md) [`--config`](command.md#--config-file).
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 name "Shop"
 theme "folio"
@@ -11,6 +21,7 @@ exclude "AGENTS.md" "docs/drafts"
 section "Guides" path="docs/**"
 section "Examples" path="examples/**" with-files="rb"
 ```
+<!-- SPDX-SnippetEnd -->
 
 | Setting | What you choose with it | Default |
 | - | - | - |
@@ -36,10 +47,16 @@ section "Examples" path="examples/**" with-files="rb"
 - **Give each setting once,** except `exclude`, `hide`, `section`, and `call`, which you can repeat.
 - **Any mistake stops the build** before it writes a page. RDoculous prints the line of each one:
 
+  <!--
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT-0
+  SPDX-SnippetCopyrightText: 2026 setdef
+  -->
   ```text
   rdoculous: .config/rdoculous/config.kdl:1: RDoculous has no setting named nmae
   rdoculous: .config/rdoculous/config.kdl:4: theme takes aliki or folio or kumiko, not "sepia"
   ```
+  <!-- SPDX-SnippetEnd -->
 
 Each release of RDoculous includes `rdoculous.schema.kdl`, the [KDL Schema](https://github.com/kdl-org/kdl/blob/main/SCHEMA-SPEC.md) that it checks the file against.
 
@@ -65,17 +82,29 @@ A pattern that matches a folder covers everything in it, so `docs/drafts` and `d
 
 The project's name, in the title of every page and on the front page.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 name "Shop"
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### `main-page`
 
 The path of the Markdown or RDoc file that opens each version's docs, as its `index.html`.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 main-page "profile/README.md"
 ```
+<!-- SPDX-SnippetEnd -->
 
 Without it, the main page is the first of `README.md`, `README.markdown`, `README.rdoc`, `README.txt`, and `README` at the repository's root. A version that lacks the file you give uses its README too.
 
@@ -88,9 +117,15 @@ Without it, the main page is the first of `README.md`, `README.markdown`, `READM
 
 Patterns of files to leave out of the site. An excluded file doesn't get a page, [isn't copied when a page links to it](site.md#files-that-get-pages), and isn't read for the API reference.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 exclude "AGENTS.md" "docs/drafts" "sig/vendor"
 ```
+<!-- SPDX-SnippetEnd -->
 
 A link to an excluded file leads nowhere, [so it fails the build](../how-to/fix-a-build-that-stops.md#links-to--which-leads-nowhere). To keep such links working, use `hide`.
 
@@ -98,14 +133,25 @@ A link to an excluded file leads nowhere, [so it fails the build](../how-to/fix-
 
 Patterns of pages to leave out of the sidebar and [of `llms.txt`](site.md#files-for-ai-agents). A hidden page keeps its address, links to it work, and the index page of its folder still lists it.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 hide "CONTRIBUTING.md" "docs/contributors"
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### `section`
 
 [A section of the sidebar](../how-to/arrange-the-sidebar.md). The sections come in the order in which you write them.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 section "Guides" path="docs/{how-to,reference}/**" {
     group "Money" path="*/pay*"
@@ -113,6 +159,7 @@ section "Guides" path="docs/{how-to,reference}/**" {
 section "Examples" path="examples/**" mode="files" with-files="rb,js"
 section "More"
 ```
+<!-- SPDX-SnippetEnd -->
 
 | Part | Meaning |
 | - | - |
@@ -136,10 +183,16 @@ The pattern starts from the section's folder: the whole folder names before the 
 
 What the sidebar calls a page or a folder. It takes two forms:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 call "docs/reference" "Look it up"
 call (regex)#"\s+Example$"# ""
 ```
+<!-- SPDX-SnippetEnd -->
 
 - **With a pattern,** the page or folder that matches is called by the second string, as you wrote it. The first match wins.
 - **With `(regex)`,** RDoculous replaces every match of the Ruby regular expression with the second string, where `\1` stands for the first capture. It looks in the text of a page's first heading, or in the name of a source file or folder as you wrote it. Every such `call` applies, in order.
@@ -171,9 +224,15 @@ Changing the value moves releases to other folders, so links to the old folders 
 
 The lowest version that has docs, as RubyGems reads a version, without the `v`.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 oldest-version "1.0.0"
 ```
+<!-- SPDX-SnippetEnd -->
 
 A prerelease is lower than its release, so this leaves out `v1.0.0.rc1` too. Trunk always stays.
 
@@ -201,17 +260,29 @@ With `latest` or `trunk`, the site has no front page. The build stops when a fil
 
 The path of a CSS file that every page of every version links after the theme's.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 style-sheet "docs/shop.css"
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### `version-index`
 
 The path of an ERB template [to write the front page with](../how-to/replace-the-front-page.md). It has no effect with `root "latest"` or `root "trunk"`.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 version-index "docs/.front-page.html.erb"
 ```
+<!-- SPDX-SnippetEnd -->
 
 > [!WARNING]
 > [RDoculous runs the Ruby in this template](../explanation/your-code.md#it-reads-and-doesnt-run) when it builds the site. It's the only file of your project whose code a build runs.
@@ -226,8 +297,14 @@ Whether the build fails when a link in your pages or comments leads to a page, h
 
 The address of the site that search engines should show, for [docs that you publish at more than one address](../how-to/publish-your-docs.md#when-your-docs-are-at-two-addresses).
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 canonical-root "https://example.com/docs/"
 ```
+<!-- SPDX-SnippetEnd -->
 
 Each page then gives its address under that root in a `<link rel="canonical">`. The address starts with `http` or `https`, and has no query or fragment. A build with this setting writes the latest version's docs twice, so it takes longer.

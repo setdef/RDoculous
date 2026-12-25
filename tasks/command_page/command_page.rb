@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require "ferro/usage_lib"
 
 # The reference page of the rdoculous command, written from the spec that the

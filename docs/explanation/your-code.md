@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # About what RDoculous does with your code
 
 RDoculous reads your whole project, every release of it, and makes something that you'll probably put on the internet. It's fair to ask what it does along the way.

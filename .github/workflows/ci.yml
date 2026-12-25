@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # The full build, for pushes to trunk in batches, for each pushed version
 # tag, and for runs that Cutter's workflows start: the gate on every
 # platform a release ships an app for, and the app built on each and run

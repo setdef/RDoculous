@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   module MarkdownFiles
     # A Markdown page as a Markdown file, made from the text of the page's

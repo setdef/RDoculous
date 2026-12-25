@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 setdef
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // The settings of RDoculous's docs site, which CI's Docs site job publishes
 // to GitHub Pages after each release (docs/contributors/releasing.md).
 name "RDoculous"

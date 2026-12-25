@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Switcher < Data.define(:versions, :latest, :current, :latest_files)
     def self.of(project) = new(versions: project.versions, latest: project.latest, current: nil)

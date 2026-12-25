@@ -1,12 +1,29 @@
-{#- The page of the command in the reference. usage-lib's templates repeat the
-    exit statuses for each command, and open with the author and the license. -#}
+{#- SPDX-FileCopyrightText: 2026 setdef
+    SPDX-License-Identifier: AGPL-3.0-or-later
+
+    The page of the command in the reference. usage-lib's templates repeat the
+    exit statuses for each command, and open with the author and the license.
+
+    REUSE-IgnoreStart: the page's header, not this file's. -#}
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+{#- REUSE-IgnoreEnd #}
+
 # The `{{ spec.bin }}` command
 
 {{ spec.about_long }}
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 {{ spec.bin }} {{ spec.cmd.usage }}
 ```
+<!-- SPDX-SnippetEnd -->
 
 Without a command, `{{ spec.bin }}` prints its short help on standard error.
 {%- for cmd in all_commands %}
@@ -15,9 +32,15 @@ Without a command, `{{ spec.bin }}` prints its short help on standard error.
 
 {{ cmd.help_md }}
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 {{ spec.bin }} {{ cmd.usage }}
 ```
+<!-- SPDX-SnippetEnd -->
 {%- for flag in cmd.flags %}
 
 ### `{{ flag.usage }}`
@@ -34,9 +57,15 @@ Default: `{{ flag.default | first }}`
 
 {{ example.help }}:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 {{ example.code }}
 ```
+<!-- SPDX-SnippetEnd -->
 {%- endfor %}
 {%- endfor %}
 {%- for flag in spec.cmd.flags %}

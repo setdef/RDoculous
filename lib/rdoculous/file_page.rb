@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+#++
+
 module RDoculous
   class FilePage < Data.define(:file, :store)
     def self.located(current) = current.path.then { (it == Page::MAIN) ? current.http_url : it }

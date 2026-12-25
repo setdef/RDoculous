@@ -1,12 +1,23 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How to fix a build that stops
 
 When a build stops, RDoculous prints the reason last, and leaves your old site as it was. Find the message here by its words. If the build works but the site is wrong, [go to the end of this page](#when-the-build-works-but-the-site-is-wrong).
 
 ## "links to …, which leads nowhere"
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 rdoculous: trunk/README_md.html links to docs/brewin.md, which leads nowhere
 ```
+<!-- SPDX-SnippetEnd -->
 
 Each line has the page, with its version first, and the link as RDoculous read it. `README_md.html` is the page of `README.md`, and a class's page is the class's name. A broken link in the main page shows twice, since `index.html` is that page too.
 
@@ -41,9 +52,15 @@ RDoculous couldn't replace a file of the old site. On Windows, that happens whil
 
 ## A line of `config.kdl`
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 rdoculous: .config/rdoculous/config.kdl:4: theme takes aliki or folio or kumiko, not "sepia"
 ```
+<!-- SPDX-SnippetEnd -->
 
 The number is the line of the mistake. [The settings file](../reference/settings.md) has what each setting takes. Two of these messages have causes elsewhere:
 

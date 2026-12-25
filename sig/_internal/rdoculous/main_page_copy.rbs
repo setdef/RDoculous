@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # The main page's file as a page at its own path, such as README_md.html,
   # besides index.html. It satisfies _PageFile.

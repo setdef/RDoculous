@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require "simplecov"
 
 # Only a run of every test can reach these minimums, so `rake test` loads this

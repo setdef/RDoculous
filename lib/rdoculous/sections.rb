@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Sections < Data.define(:all, :catch_all)
     def initialize(all:, catch_all: all.find(&:catch_all?) || CatchAllSection::PAGES) = super

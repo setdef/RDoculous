@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require "zlib"
 
 # One of the shards into which CI splits Poka-Yoke Mutation's scope, so that

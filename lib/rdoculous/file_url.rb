@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+#++
+
 module RDoculous
   class FileUrl < Data.define(:text, :folder)
     NO_PATH = Regexp.union(Url::ELSEWHERE, /\A(?:[?#]|\z)/)

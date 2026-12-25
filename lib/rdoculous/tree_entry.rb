@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class TreeEntry < Data.define(:mode, :id, :path)
     REGULAR_FILES = %w[100644 100755].freeze

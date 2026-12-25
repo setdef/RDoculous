@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How to check your docs before you publish them
 
 [A build fails when a link in your docs is broken](fix-a-build-that-stops.md#links-to--which-leads-nowhere), in any version. Find out on your computer or in a pull request, and the docs of your next release won't have to wait for a fix.
@@ -7,17 +12,29 @@
 1. Commit your change. RDoculous builds the last commit, so an uncommitted change isn't on the site.
 2. Build the site:
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```sh
    rdoculous build
    ```
+   <!-- SPDX-SnippetEnd -->
 
 3. Open `tmp/site/index.html` in a browser.
 
 If your docs have Mermaid diagrams, serve the folder with a web server instead, since [browsers don't draw them from files on disk](../reference/markdown.md#where-a-page-differs-from-github). Any server works. With Python installed, this one serves the site at <http://localhost:8000>:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 python3 -m http.server --directory tmp/site
 ```
+<!-- SPDX-SnippetEnd -->
 
 Add `tmp/` to your `.gitignore`, or choose another folder with [`--output`](../reference/command.md#-o---output-dir).
 
@@ -27,6 +44,11 @@ If you're still writing, you don't have to keep a commit for each try: commit on
 
 Have CI build the site and throw it away. This is a GitHub Actions workflow, `.github/workflows/check-docs.yml`:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```yaml
 name: Check the docs
 
@@ -56,6 +78,7 @@ jobs:
       - name: Build the site
         run: '"${RUNNER_TEMP}/rdoculous-x86_64-linux/rdoculous" build --output "${RUNNER_TEMP}/site"'
 ```
+<!-- SPDX-SnippetEnd -->
 
 In another CI service, do the same three things: fetch every tag and the whole history, install RDoculous, and run `rdoculous build`.
 
@@ -68,10 +91,16 @@ To hear of a broken link sooner, build in a `pre-push` hook. A `pre-commit` hook
 
 Save this as `.git/hooks/pre-push`, and make the file executable:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 #!/bin/sh
 exec rdoculous build
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## What a build doesn't check
 

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Theme
+    # The notices of the licenses of the files that a site gets from RDoculous
+    # and from Aliki. Anything that holds those files needs a copy.
+    module Notices
+      # The notice for RDoculous's markup, style sheets, and scripts.
+      RDOCULOUS: String
+
+      # The notice for Aliki's files.
+      ALIKI: String
+
+      # Both, for each version's docs.
+      ALL: Array[String]
+    end
+  end
+end

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # Has RDoc's HTML formatter write HTML of a theme's right under the title of a
   # text, which is a heading of the first level that the text opens with. The

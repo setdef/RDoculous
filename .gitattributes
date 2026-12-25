@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Check files out with LF on every system, whatever core.autocrlf says, so
 # that RuboCop's Layout/EndOfLine and the tests see the same bytes everywhere.
 * text=auto eol=lf

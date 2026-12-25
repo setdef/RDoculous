@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # The folder that a site is built into. A build fills it with the site's
   # files, replacing those of the same name and leaving the rest.

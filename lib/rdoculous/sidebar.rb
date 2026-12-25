@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Sidebar < Data.define(:hidden, :sections)
     def initialize(hidden:, sections: Sections::DEFAULT) = super

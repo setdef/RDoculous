@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # The patch version that releases share. Those of equal versions, such as 1
   # and 1.0.0, are equal. It satisfies _SeriesVersion.

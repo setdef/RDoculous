@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 # Ruby warns of a circular require when RDoc::Generator::Aliki is named before
 # this file has loaded.
 require "rdoc/rdoc"
@@ -13,8 +18,6 @@ module RDoculous
     STYLESHEET = "#{FOLDER}/rdoculous.css"
 
     SCRIPT = "#{FOLDER}/rdoculous.js"
-
-    ALIKI_LICENSE = "#{FOLDER}/aliki-license.txt"
 
     ALIKI_STYLE_SHEET = "css/rdoc.css"
 
@@ -57,7 +60,7 @@ module RDoculous
 
     private def look = @branding.look
 
-    private def write_rdoculous_files = FileUtils.cp([SCRIPT, ALIKI_LICENSE], ".", noop: dry_run)
+    private def write_rdoculous_files = FileUtils.cp([SCRIPT, *Notices::ALL], ".", noop: dry_run)
 
     private def added_pages = @navigation.run.added.map { AddressedPage.of(it, look) }
   end

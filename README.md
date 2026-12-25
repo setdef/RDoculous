@@ -1,8 +1,13 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # RDoculous
 
 RDoculous builds a documentation site for a Ruby project, with the docs of its releases side by side.
 
-[![Release](https://img.shields.io/github/v/release/setdef/RDoculous?color=a2c93e)](https://github.com/setdef/RDoculous/releases/latest) [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-a2c93e)](#compatibility) [![Tests](https://img.shields.io/github/actions/workflow/status/setdef/RDoculous/gate.yml?branch=trunk&label=tests)](https://github.com/setdef/RDoculous/actions/workflows/gate.yml?query=branch%3Atrunk) [![Downloads](https://img.shields.io/github/downloads/setdef/RDoculous/total?color=a2c93e)](https://github.com/setdef/RDoculous/releases)  
+[![Release](https://img.shields.io/github/v/release/setdef/RDoculous?color=a2c93e)](https://github.com/setdef/RDoculous/releases/latest) [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-a2c93e)](#compatibility) [![Tests](https://img.shields.io/github/actions/workflow/status/setdef/RDoculous/gate.yml?branch=trunk&label=tests)](https://github.com/setdef/RDoculous/actions/workflows/gate.yml?query=branch%3Atrunk) [![Downloads](https://img.shields.io/github/downloads/setdef/RDoculous/total?color=a2c93e)](https://github.com/setdef/RDoculous/releases) [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-a2c93e)](#license)  
 [![Docs](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Frdoculous.setdef.com%2Fdocs%2Fllms.txt&search=v%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B&label=docs&color=1d4ed8&logo=readthedocs&logoColor=white)](https://rdoculous.setdef.com/docs/) [![For agents: llms.txt](https://img.shields.io/badge/for%20agents-llms.txt-6d28d9?logo=markdown&logoColor=white)](https://rdoculous.setdef.com/docs/llms.txt) [![RDoc inside](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsetdef%2FRDoculous%2Ftrunk%2Frdoculous.gemspec&search=%22rdoc%22%2C%20%22(.%2B)%22&replace=%241&label=RDoc%20inside&color=CC342D&logo=ruby&logoColor=white)](docs/explanation/which-rdoc.md)  
 [![Forum: Discussion](https://img.shields.io/badge/forum-discussion-5865F2.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/discussion) [![Forum: Bug Reports](https://img.shields.io/badge/forum-bug_reports-4954d5.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/bug) [![Forum: Announcements](https://img.shields.io/badge/forum-announcements-3b44ac.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/announcement) [![Certified Shovelware](https://justin.searls.co/img/shovelware.svg)](https://justin.searls.co/shovelware/)
 
@@ -26,6 +31,11 @@ Every release makes your docs wrong for somebody. Until you publish them again, 
 
 These commands make a project of two files, commit it, and tag a release:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 mkdir -p teapot/lib && cd teapot
 echo "# Teapot" > README.md
@@ -39,14 +49,21 @@ RUBY
 git init --quiet && git add . && git commit --quiet -m "Brew tea"
 git tag v1.0.0
 ```
+<!-- SPDX-SnippetEnd -->
 
 With RDoculous [installed](#installation), run `rdoculous build` there. It builds the project's site, and prints:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 rdoculous: building v1.0.0
 rdoculous: building trunk
 rdoculous: wrote the site to /home/you/teapot/tmp/site
 ```
+<!-- SPDX-SnippetEnd -->
 
 Open `tmp/site/index.html` in a browser. The page lists v1.0.0 and trunk, which is RDoculous's word for your latest commit. Each leads to the README, and to a page for the class `Teapot` with your comments on it. If you give `Teapot` another method, commit, and build again, trunk's docs have the method and those of v1.0.0 don't.
 
@@ -66,6 +83,11 @@ The site is a folder of static files, which any web host can serve.
 
 On Linux on x86_64, these commands download the latest release, check it, and put `rdoculous` in `~/.local/bin`:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 curl --location --remote-name-all https://github.com/setdef/RDoculous/releases/latest/download/{rdoculous-x86_64-linux.tar.gz,SHA256SUMS}
 sha256sum --check --ignore-missing SHA256SUMS
@@ -73,6 +95,7 @@ mkdir -p ~/.local/opt ~/.local/bin
 tar -xzf rdoculous-x86_64-linux.tar.gz -C ~/.local/opt
 ln -sf ~/.local/opt/rdoculous-x86_64-linux/rdoculous ~/.local/bin/rdoculous
 ```
+<!-- SPDX-SnippetEnd -->
 
 [How to install RDoculous](docs/how-to/install-rdoculous.md) has the commands for ARM64 and for Windows, and the settings for a project that installs its tools with [mise](https://mise.jdx.dev/).
 
@@ -84,12 +107,18 @@ The first build may stop at a link that leads nowhere, perhaps in a release from
 
 When you want to arrange the site, write `.config/rdoculous/config.kdl`, a settings file in the [KDL](https://kdl.dev/) format. It's optional, and so is every line in it:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 theme "folio"
 exclude "AGENTS.md"
 section "Guides" path="docs/**"
 section "Examples" path="examples/**" with-files="rb"
 ```
+<!-- SPDX-SnippetEnd -->
 
 With these lines, the site has the theme in the picture, and `AGENTS.md` isn't on it. The sidebar has a section for your guides and another for your example programs, where every Ruby file has a page with its source.
 
@@ -116,9 +145,9 @@ Ask questions and report problems on [the RDoculous forum](https://forum.setdef.
 
 ## License
 
-RDoculous's files are under open-source licenses. [REUSE.toml](REUSE.toml) has the license of each file, in the format of the [REUSE Specification](https://reuse.software/), and [LICENSES](https://github.com/setdef/RDoculous/tree/trunk/LICENSES) has their texts.
+RDoculous is free software under the [GNU Affero General Public License](LICENSES/AGPL-3.0-or-later.txt), version 3 or later, and its documentation is under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). You can copy the code examples in the documentation into your project without giving credit, since they're under [MIT-0](LICENSES/MIT-0.txt). So is the code that [RDoc](https://ruby.github.io/rdoc/) could use, for its maintainers to take. The folio and kumiko themes are under the [MIT License](LICENSES/MIT.txt). Each file's license is in its header or in [REUSE.toml](REUSE.toml), as the [REUSE Specification](https://reuse.software/) describes.
 
-A site that you build is made from your files, which stay under your license. It also has files from RDoculous and from other projects, such as RDoc's theme and [MathJax](https://www.mathjax.org/), with the notices that their licenses ask for.
+None of this limits what you do with your docs. The text of a site that you build stays under your license, and nothing in the site is under the AGPL. What RDoculous adds is under the MIT License, and files from other projects, such as [MathJax](https://www.mathjax.org/), are under theirs. RDoculous puts the notices that these licenses ask for into the site, so publish it whole.
 
 ## How this was made
 

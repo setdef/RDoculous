@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How to make your docs look like your website
 
 [Choose the theme](../reference/settings.md#theme) that is nearest to what you want, then change its colors and details with a style sheet of yours. All of this goes in `.config/rdoculous/config.kdl`.
@@ -8,9 +13,15 @@ To change the page at the root of the site, which lists the versions, see [How t
 
 Build your site once with each, and compare the same page: a guide if your readers mostly read guides, or a class if they look up methods.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 theme "folio"
 ```
+<!-- SPDX-SnippetEnd -->
 
 | Theme | A guide | A class |
 | - | - | - |
@@ -25,9 +36,15 @@ Your style sheet depends on the theme, so choose the theme first.
 1. Save a CSS file in your repository, such as `docs/site.css`.
 2. Give its path from the root of the repository:
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```kdl
    style-sheet "docs/site.css"
    ```
+   <!-- SPDX-SnippetEnd -->
 
 3. Commit both, and build. Commit again after each change to the CSS: [RDoculous uses the file as it is in your last commit](../reference/settings.md#how-rdoculous-reads-the-file).
 
@@ -37,14 +54,25 @@ Your style sheet depends on the theme, so choose the theme first.
 
 Each theme keeps its accent color in a CSS variable. Give it a color for the light scheme and one for the dark. For folio:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```css
 :root {
   --folio-tint: light-dark(#9d174d, #f9a8d4);
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 For kumiko, the variable is `--kumiko-red`. For aliki, set the two schemes apart:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```css
 :root {
   --color-accent-primary: #9d174d;
@@ -54,6 +82,7 @@ For kumiko, the variable is `--kumiko-red`. For aliki, set the two schemes apart
   --color-accent-primary: #f9a8d4;
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 Look at the result in both schemes. The themes' colors have enough contrast to read easily, and yours need it too.
 

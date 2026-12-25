@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # Tutorials
 
 A tutorial teaches you RDoculous by having you use it. You work on a practice project that you make as you go, so nothing you do can harm a real one, and you can start over whenever you like.

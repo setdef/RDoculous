@@ -1,31 +1,82 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 version = 1
 
+# A file under the AGPL or CC BY-SA states its license in an SPDX header, so
+# that whoever copies it sees what they owe, and one under MIT-0 does so that
+# they see they owe nothing. An SPDX snippet around each code example in the
+# documentation says that the example is under MIT-0. MIT-0 is for the examples
+# and for what RDoculous would delete if RDoc did it, so that RDoc can take it.
+# No table here covers every file, so `reuse lint` fails on a file that has
+# neither a header nor a table.
+
+# These have no header: the project's rules, its changelog, and its security
+# policy begin as they were written.
 [[annotations]]
-path = "**"
+path = ["AGENTS.md", "CHANGELOG.md", "CLAUDE.md", "CONTRIBUTING.md", "SECURITY.md"]
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Bundler writes each Gemfile.lock, in a format that has no comments. Alibi
+# writes each file of .config/alibi/ and seals it, so a header added by hand
+# would break the seal.
+[[annotations]]
+path = ["Gemfile.lock", "build/Gemfile.lock", ".config/alibi/*.kdl", ".rubycritic.yml"]
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# What a built site contains, and the folio and kumiko themes. The patterns of
+# file types cover every template, style sheet, and script, so that none gets
+# into a site under the AGPL.
+[[annotations]]
+path = [
+  "lib/rdoculous/**/*.css",
+  "lib/rdoculous/**/*.erb",
+  "lib/rdoculous/**/*.js",
+  "lib/rdoculous/**/*.rhtml",
+  "lib/rdoculous/theme/rdoculous-license.txt",
+  "**/rdoculous/theme/folio.rb*",
+  "**/rdoculous/theme/folio/**",
+  "**/rdoculous/theme/kumiko.rb*",
+  "**/rdoculous/theme/kumiko/**",
+  "test/integration/folio_test.rb",
+  "test/integration/kumiko_test.rb",
+  "test/kumiko_overview_test.rb",
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 setdef"
-SPDX-License-Identifier = "MIT-0"
+SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["**/*.md", "Gemfile.lock"]
+path = ["docs/contributors/folio.md", "docs/contributors/kumiko.md"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 setdef"
-SPDX-License-Identifier = "CC0-1.0"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The notices of other projects' licenses that a site gets.
+[[annotations]]
+path = "lib/rdoculous/theme/aliki-license.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Stan Lo"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "lib/rdoculous/theme/code_colors/a11y-syntax-highlighting-license.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2017 Eric Bailey"
+SPDX-License-Identifier = "MIT"
 
 # .rubocop_baseline.yml is a copy of a file from Kerrick/ruby_quality, under MIT,
-# and keeps its own SPDX header. The last table that matches a file is
-# the only one REUSE uses for it, so this table, with no license or copyright
-# of its own, leaves the header as the file's only information instead of
-# adding setdef's copyright and MIT-0 to it, as the table for "**" would.
+# and keeps its own SPDX header. This table has no license or copyright, which
+# leaves the header as the file's only information.
 [[annotations]]
 path = ".rubocop_baseline.yml"
 precedence = "closest"
 
 # lib/rdoculous/libraries holds the scripts that a built site serves to render
 # math and diagrams, copied unchanged from the npm packages named below, and
-# under their authors' licenses. The last table that matches a file is the
-# only one REUSE uses for it, so these tables leave setdef's copyright and
-# MIT-0 off them, as the table for .rubocop_baseline.yml does.
+# under their authors' licenses.
 #
 # MathJax 4.1.3 (npm package mathjax): its tex-svg-nofont.js, which bundles
 # @xmldom/xmldom (MIT), mhchemparser, speech-rule-engine, and
@@ -118,7 +169,7 @@ SPDX-License-Identifier = "MIT AND ISC AND BSD-3-Clause AND Apache-2.0"
 path = "build/notices/selectors-0.37.0/NOTE"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 setdef"
-SPDX-License-Identifier = "CC0-1.0"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # The license files of crates that ship none, as their repositories give them:
 # rb-allocator 0.9.6's from oxidize-rb/rb-sys at d76a298d0841c8e15bf9ff0ec167a1dc576e3b68,

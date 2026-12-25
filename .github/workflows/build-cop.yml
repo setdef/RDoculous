@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Cutter's build cop (setdef/Cutter, docs/reference/build-cop.md at the tag
 # pinned here). When a run of Gate or CI on trunk fails, it runs the failed
 # jobs again, and when they fail again, it finds the commit that broke trunk,

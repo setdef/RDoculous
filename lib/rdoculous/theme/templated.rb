@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Theme
     class Templated < Theme
@@ -24,7 +29,7 @@ module RDoculous
       def self.beside_versions
         # A browser reads a font's URL from its style sheet's, so together they
         # need one path, whatever folder a version is in.
-        [Shared.new([*shared_style_sheets, CodeColors::NOTICE, *scripts, "#{folder}/fonts"])]
+        [Shared.new([*shared_style_sheets, Notices::RDOCULOUS, CodeColors::NOTICE, *scripts, "#{folder}/fonts"])]
       end
 
       def self.partials(_store) = Partials.new(changed: Hash.new)

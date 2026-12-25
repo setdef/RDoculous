@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # Trunk, with the files of the commit that HEAD points to, or of the folder
   # of a project that git can't read. It satisfies _Version.

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How to install RDoculous
 
 RDoculous is an app that brings its own Ruby and RDoc, so it doesn't touch your project's Ruby or bundle. It needs [Git](https://git-scm.com/) on your `PATH`.
@@ -17,6 +22,11 @@ Find the archive for your system. Each one is in [the latest release](https://gi
 
 Add RDoculous to the project's `mise.toml`, with [the version you want](https://github.com/setdef/RDoculous/releases):
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```toml
 [tools."github:setdef/RDoculous"]
 version = "0.10.2"
@@ -29,6 +39,7 @@ linux-arm64 = { asset_pattern = "rdoculous-aarch64-linux.tar.gz" }
 windows-x64 = { asset_pattern = "rdoculous-x64-mingw-ucrt.zip" }
 windows-arm64 = { asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip" }
 ```
+<!-- SPDX-SnippetEnd -->
 
 Then run `mise install`. Everyone on the project gets the same version, on any of these systems. [mise](https://mise.jdx.dev/) downloads the archive, checks it, and puts `rdoculous` on your `PATH`.
 
@@ -36,23 +47,41 @@ Then run `mise install`. Everyone on the project gets the same version, on any o
 
 1. Download the archive and the checksums. On ARM64, write `aarch64` for `x86_64` in every command here.
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```sh
    curl --location --remote-name-all https://github.com/setdef/RDoculous/releases/latest/download/{rdoculous-x86_64-linux.tar.gz,SHA256SUMS}
    ```
+   <!-- SPDX-SnippetEnd -->
 
 2. Check the archive. The command prints `rdoculous-x86_64-linux.tar.gz: OK`.
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```sh
    sha256sum --check --ignore-missing SHA256SUMS
    ```
+   <!-- SPDX-SnippetEnd -->
 
 3. Unpack it where you keep such apps, and link its command into a folder on your `PATH`:
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```sh
    mkdir -p ~/.local/opt ~/.local/bin
    tar -xzf rdoculous-x86_64-linux.tar.gz -C ~/.local/opt
    ln -sf ~/.local/opt/rdoculous-x86_64-linux/rdoculous ~/.local/bin/rdoculous
    ```
+   <!-- SPDX-SnippetEnd -->
 
    Keep the unpacked folder whole: the command needs the files beside it.
 
@@ -62,33 +91,57 @@ In PowerShell:
 
 1. Download the archive and the checksums. On ARM64, write `aarch64` for `x64` in every command here.
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```powershell
    $release = "https://github.com/setdef/RDoculous/releases/latest/download"
    Invoke-WebRequest "$release/rdoculous-x64-mingw-ucrt.zip" -OutFile rdoculous-x64-mingw-ucrt.zip
    Invoke-WebRequest "$release/SHA256SUMS" -OutFile SHA256SUMS
    ```
+   <!-- SPDX-SnippetEnd -->
 
 2. Check the archive. The command prints `True`.
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```powershell
    (Select-String "rdoculous-x64-mingw-ucrt.zip" SHA256SUMS).Line.StartsWith((Get-FileHash rdoculous-x64-mingw-ucrt.zip).Hash.ToLower())
    ```
+   <!-- SPDX-SnippetEnd -->
 
 3. Unpack it, and add its folder to your `Path`:
 
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
    ```powershell
    Expand-Archive rdoculous-x64-mingw-ucrt.zip -DestinationPath "$env:LOCALAPPDATA\Programs"
    $path = [Environment]::GetEnvironmentVariable("Path", "User")
    [Environment]::SetEnvironmentVariable("Path", "$path;$env:LOCALAPPDATA\Programs\rdoculous-x64-mingw-ucrt", "User")
    ```
+   <!-- SPDX-SnippetEnd -->
 
 4. Open a new PowerShell window, so that it reads the new `Path`.
 
 ## Check the installation
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 rdoculous --version
 ```
+<!-- SPDX-SnippetEnd -->
 
 It prints the version, such as `rdoculous 0.10.2`.
 

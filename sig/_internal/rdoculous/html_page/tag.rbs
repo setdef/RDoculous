@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   module HtmlPage
     # A start tag, read as a browser reads it: never in a comment, a script, or

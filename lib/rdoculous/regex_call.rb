@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class RegexCall < Data.define(:pattern, :replacement, :place)
     def self.from(strings, place:) = new(pattern: Regexp.new(strings.fetch(0)), replacement: strings.fetch(1), place:)

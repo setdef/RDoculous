@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # Markdown
 
 RDoculous renders `.md` files as GitHub renders the files of a repository, so a page reads the same in both places. This page lists what works, and where the site differs.

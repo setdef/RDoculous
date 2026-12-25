@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   class GitHubMarkdown
     # Keeps a page's raw HTML from reaching the page around the text.

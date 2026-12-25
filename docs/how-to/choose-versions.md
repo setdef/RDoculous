@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # How to choose which versions readers see
 
 Without settings, your site has trunk and [the highest release of each minor version](../explanation/versions.md#why-a-minor-version-and-not-each-release), and it opens with a list of them. Change that when the list is long, when old releases aren't worth reading about, or when most readers want only the latest.
@@ -14,9 +19,15 @@ Without settings, your site has trunk and [the highest release of each minor ver
 
 These go in `.config/rdoculous/config.kdl`:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 versions "major"
 ```
+<!-- SPDX-SnippetEnd -->
 
 RDoculous finds your releases by their Git tags: `v`, then a version, such as `v1.2.0`. It doesn't see a tag such as `1.2.0` or `release-1.2.0`.
 
@@ -24,9 +35,15 @@ RDoculous finds your releases by their Git tags: `v`, then a version, such as `v
 
 Keep the docs of a release as long as people use it. To start from a version, name it without the `v`:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 oldest-version "1.0.0"
 ```
+<!-- SPDX-SnippetEnd -->
 
 This also helps when [an old release has a broken link that stops your build](fix-a-build-that-stops.md#when-the-link-is-in-an-old-release).
 
@@ -36,9 +53,15 @@ This also helps when [an old release has a broken link that stops your build](fi
 - **The latest release,** with [`root "latest"`](../reference/settings.md#root). Readers arrive at your README, and switch versions from there. It suits a site that people reach from your repository or a search engine.
 - **Trunk,** with `root "trunk"`. It suits a project whose readers follow its development.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```kdl
 root "latest"
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Link to the docs from elsewhere
 

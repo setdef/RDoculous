@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # Leads each link and image in RDoc's markup from the page, where GitHub
   # would lead it from the root of the repository or from the main page's

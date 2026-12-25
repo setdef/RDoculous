@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # A call that rewrites the anchor text derived for each folder and page it
   # applies to. It satisfies _Call.

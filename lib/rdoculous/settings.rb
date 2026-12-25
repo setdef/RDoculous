@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
 module RDoculous
   class Settings < Data.define(:name, :check_links, :style, :version_index, :main_page, :excluded, :sidebar, :root, :lineup, :oldest_version, :canonical_root)
     def self.of(document) = SettingsDocument.new(document).settings

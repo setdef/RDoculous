@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Each version's docs, and the `theme/` folder of a site with the folio or kumiko theme, have a `rdoculous-license.txt`. It holds the MIT license that RDoculous's markup, style sheets, and scripts come under, which asks that a copy of them include its text.
+
+### Changed
+
+- RDoculous is under the GNU Affero General Public License, version 3 or later, in place of MIT-0, and its documentation is under CC BY-SA 4.0, in place of CC0. The code examples in the documentation stay free to copy without credit, under MIT-0, and so does the code that RDoc could use. The folio and kumiko themes, and all that RDoculous puts into a site, are under the MIT license, so your site doesn't come under the AGPL. Each file's license is in its header or in `REUSE.toml`. Releases up to 0.10.2 stay under the licenses that they came with.
+
 ## [0.10.2] - 2026-12-25
 
 ### Added

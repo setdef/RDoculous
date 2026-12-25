@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   module HtmlPage
     # The value of a srcset attribute: URLs of images, each with an optional

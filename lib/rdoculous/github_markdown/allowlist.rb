@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+#++
+
 require "html_pipeline"
 # html-pipeline 3.2.4's NodeFilter assigns a variable it never reads, and the
 # tests fail on Ruby's warning about it.

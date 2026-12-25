@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Reek checks for every smell it knows at its own limits, but two.
 detectors:
   # IrresponsibleModule asks for a comment directly above each class and

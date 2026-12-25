@@ -106,7 +106,7 @@ Ask the maintainer before you change any of these:
 
 ## Copyright and licenses
 
-The project follows the [REUSE Specification](https://reuse.software/spec-3.3/). Its code is MIT-0 and its documentation CC0-1.0, so that anyone, RDoc's maintainers included, can take any of it without owing anything for it. `REUSE.toml` declares the copyright and license of the project's files, so they have no SPDX headers.
+The project follows the [REUSE Specification](https://reuse.software/spec-3.3/). Most of its code is AGPL-3.0-or-later, and its documentation is CC-BY-SA-4.0. Code that RDoculous would delete if RDoc did the same is MIT-0, so that RDoc's maintainers can take it. Code examples in the documentation are also MIT-0. RDoculous's custom themes, and the RDoculous assets added to a built site, are MIT for code and CC-BY-4.0 for creative work.
 
 A file under a copyleft or share-alike license must not be copied from elsewhere without permission from the maintainer. A file copied from elsewhere, with that permission or under a permissive or public-domain license, has its license in its SPDX header, and the license's text goes in `LICENSES/`. Run `reuse lint` before you push when copying or porting code.
 

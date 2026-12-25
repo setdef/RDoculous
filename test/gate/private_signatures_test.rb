@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require_relative "../test_helper"
 
 # RBS doesn't load a library's signatures from folders whose names start with an

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # The gate, `bundle exec rake`, on Linux, for each push to trunk, so that
 # each push gets a separate verdict within minutes. CI (ci.yml) runs the
 # gate on every platform a release ships an app for, and more, and tests

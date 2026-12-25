@@ -1,6 +1,9 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require_relative "../lib/rdoculous"
 
 exit RDoculous::CommandLine.new(out: $stdout, err: $stderr, folder: Dir.pwd).run(ARGV)

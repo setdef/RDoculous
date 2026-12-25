@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   class GitHubMarkdown
     # The ids and names on a page that a link's fragment can lead to.

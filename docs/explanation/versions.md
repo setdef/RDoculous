@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # About docs for every version
 
 Most docs sites describe one thing: the latest release, or whatever was on the main branch when somebody last published. RDoculous builds docs for your releases side by side, and builds all of them again each time. Both choices have a price, so here is what they buy.

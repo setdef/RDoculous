@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 require "rubocop/rake_task"
 
 # A cop that raises RuboCop::Warning, as one with a setting it can't read

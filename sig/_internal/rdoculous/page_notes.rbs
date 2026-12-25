@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # The links on a run's pages and the anchors that a link can lead to, for the
   # link check. Paths of pages are in the version's docs.

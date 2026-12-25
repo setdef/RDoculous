@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # RDoculous documentation
 
 RDoculous builds a docs site for a Ruby project from its Git repository: the README, the guides, and the API reference, for your latest commit and for your releases.

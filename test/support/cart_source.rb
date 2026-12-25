@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # A class whose page has every kind of id that Aliki's class page gives.
 module CartSource
   RUBY = <<~RUBY

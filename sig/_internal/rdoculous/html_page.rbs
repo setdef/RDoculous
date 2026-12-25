@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   # What RDoculous reads of the HTML of a page or a part of one.
   module HtmlPage

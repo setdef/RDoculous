@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # About Markdown and RDoc markup
 
 On an RDoculous site, two kinds of text live side by side. Your guides look as they do on GitHub. The comments in your code look as RDoc shows them. Write `Shop::Cart` in a comment, and it becomes a link to the class. Write it in a guide, and it stays plain text. That seems inconsistent until you ask where else each text is read.

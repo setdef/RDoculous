@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # The site
 
 `rdoculous build` writes a folder of static files that any web server can serve. This page says which of a project's files reach the site, and where each one is.
@@ -36,9 +41,15 @@ A file that a page links to or shows, such as an image or a `LICENSE`, is copied
 
 When RDoc can't parse a file, RDoculous leaves the file out, prints why, and goes on:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 rdoculous: v2: leaving out sig/broken.rbs, which RDoc can't parse: 1:6...1:7: Syntax error: …
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Outside a Git repository
 
@@ -69,6 +80,10 @@ In your Markdown, link to the files, not to these addresses: [a link to `docs/gu
 - **The project's summary is in each `llms.txt`** when the repository's root has one gemspec, whose `summary` is a plain string.
 
 When a page links to a file of yours at the address of a Markdown copy, your file is there and the page has no copy. RDoculous prints which.
+
+## License notices
+
+A site has files from RDoculous and from other projects, all under licenses that let you publish them as long as their notices stay. RDoculous writes each notice beside the files that it's for, such as `rdoculous-license.txt` and `aliki-license.txt` in a version's folder, and `licenses/` in `libraries/`. Publish them with the rest. [Your text stays under your license.](../../README.md#license)
 
 ## What the search finds
 

@@ -1,10 +1,21 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # The `rdoculous` command
 
 Build a Ruby project's docs site with RDoc: its README, its guides, and its API reference, for trunk and for its releases.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 rdoculous [--help] [--version] [SUBCOMMAND]
 ```
+<!-- SPDX-SnippetEnd -->
 
 Without a command, `rdoculous` prints its short help on standard error.
 
@@ -16,9 +27,15 @@ In a git repository, RDoculous builds the docs of the commit that HEAD points to
 
 RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. Unless you turn the link check off there, the build fails when a link leads nowhere.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 rdoculous build [-o --output <dir>] [--config <file>]
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### `-o --output <dir>`
 
@@ -34,21 +51,39 @@ Read the settings from this file, a path from the current folder, and ignore .co
 
 Build the site into tmp/site:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 rdoculous build
 ```
+<!-- SPDX-SnippetEnd -->
 
 Build it into public:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 rdoculous build --output public
 ```
+<!-- SPDX-SnippetEnd -->
 
 Build it with settings from outside the project:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 rdoculous build --config ../website/rdoculous.kdl
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## `--help`
 

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Builds a Ruby project's docs site with RDoc, for trunk and each released
 # minor version, and renders a project's Markdown files as GitHub renders
 # them, so a README or a doc/ page reads the same on GitHub and on the docs

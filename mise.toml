@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # The tools RDoculous needs, pinned exactly.
 # Run each command through mise, as `mise x -- bundle exec rake`, and mise
 # installs what this file pins first.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 # The part of RDoc that RDoculous changes or calls.
 module RDoc
   # What RDoc raises when it can't go on: when a page it generates fails,

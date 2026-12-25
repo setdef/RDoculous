@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
 module RDoculous
   class GitHubMarkdown
     # The classes that color code in a page, for a theme's style sheet to

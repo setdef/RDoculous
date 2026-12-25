@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # The files of a run that get pages of their own: Markdown and RDoc files,
   # and those with a page showing their source.

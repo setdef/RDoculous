@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 module RDoculous
   # The files of a project that git can't read, taken from its folder. Trunk is
   # its only version. It satisfies _Checkout.
