@@ -56,5 +56,5 @@ exit_code 130 "You stopped the build with Ctrl-C"
 after_help "Documentation: https://rdoculous.setdef.com/docs/"
 after_long_help """
 Documentation: https://rdoculous.setdef.com/docs/
-Report a problem: https://github.com/setdef/RDoculous/issues
+Ask a question or report a problem: https://forum.setdef.com/c/rdoculous
 """
