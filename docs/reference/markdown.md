@@ -43,6 +43,7 @@ A page goes by the text of its first heading, of any level, [in the sidebar](set
 ## Where a page differs from GitHub
 
 - **The name of a class or method is plain text.** [RDoc turns such names into links in comments](../explanation/markup.md#a-guide-has-another-reader), and not in `.md` files.
+- **Raw HTML can look like an alert.** `<div class="markdown-alert markdown-alert-warning">` keeps its classes, which GitHub removes.
 - **Math and diagrams need JavaScript,** and [diagrams need a web server too](../how-to/check-your-docs.md#look-at-the-site-on-your-computer). Without them, a reader sees the source.
 - **A diagram that asks for Mermaid's ELK layout** stays as its source.
 - **An image attached on GitHub, alone in its paragraph as a bare address, shows as a video player** that plays nothing, because the address doesn't tell the two apart. Write it as an image, `![Alt text](…)`.

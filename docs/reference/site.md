@@ -53,7 +53,9 @@ rdoculous: v2: leaving out sig/broken.rbs, which RDoc can't parse: 1:6...1:7: Sy
 
 ### Outside a Git repository
 
-When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, [built from the files on disk](../explanation/your-code.md#what-it-could-publish-by-accident). RDoculous reads the files that `rdoc` would: those that each folder's `.document` lists, or else every file that RDoc can parse, without hidden files, `test/`, `spec/`, and what [`exclude`](settings.md#exclude) in `.rdoc_options` covers. It says so before it builds.
+When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, [built from the files on disk](../explanation/your-code.md#what-it-could-publish-by-accident). RDoculous reads the files that `rdoc` would: those that each folder's `.document` lists, or else every file that RDoc can parse, without hidden files, `test/`, `spec/`, and what `exclude` in `.rdoc_options` covers. It says so before it builds.
+
+[The settings file](settings.md) works as in a repository, except that `style-sheet` and `version-index` take a file in the folder, and not one that is hidden or in a hidden folder. RDoculous ignores `main_page` and `title` in `.rdoc_options`, so set [`main-page`](settings.md#main-page) and [`name`](settings.md#name) instead.
 
 ## Addresses in a version
 
