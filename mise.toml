@@ -123,6 +123,10 @@ platforms.windows-arm64 = { url = "https://github.com/setdef/PokaYokeMutation/re
 RDOCULOUS_LIBCLANG = { value = '{% if tools["http:libclang"] is defined %}{{ tools["http:libclang"].path }}/libclang-18.1.1.data/platlib/clang/native{% elif tools["http:msys2"] is defined %}{{ tools["http:msys2"].path }}/clangarm64/bin{% endif %}', tools = true }
 # The path of Poka-Yoke Mutation's gem, for bin/setup, where the platform has one.
 RDOCULOUS_PYM_GEM = { value = '{% if tools["http:pym"] is defined %}{{ tools["http:pym"].path }}/pym{% endif %}', tools = true }
+# The release of Poka-Yoke Mutation that `rake pym` asks RubyGems for, since
+# the Ruby that this file pins is every project's that pins it, and may have a
+# newer release of another project's.
+RDOCULOUS_PYM_VERSION = { value = '{% if tools["http:pym"] is defined %}{{ tools["http:pym"].version }}{% endif %}', tools = true }
 # The folder of the MSYS2 above, for .config/mise/msys2.env.
 RDOCULOUS_MSYS2 = { value = '{% if tools["http:msys2"] is defined %}{{ tools["http:msys2"].path }}{% endif %}', tools = true }
 # The wheel carries libclang without clang's headers (stddef.h, stdbool.h),

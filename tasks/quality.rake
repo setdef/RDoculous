@@ -109,8 +109,11 @@ task :pym, %i[shard shards] do |_, args|
   end
   # pym starts the project's Ruby and sets up the project's bundle itself, so
   # it runs outside the bundle that runs this task (its documentation:
-  # "Run pym by name ... not through bundle exec").
-  Bundler.with_unbundled_env { sh "pym", "verify", *(["-s", *scope] unless scope.empty?) }
+  # "Run pym by name ... not through bundle exec"). By name alone, RubyGems
+  # runs the newest release the Ruby has, so the first word asks it for the
+  # release that mise.toml pins.
+  release = ENV.fetch("RDOCULOUS_PYM_VERSION") { abort "mise.toml sets RDOCULOUS_PYM_VERSION: run rake under mise, as `mise x -- bundle exec rake pym`" }
+  Bundler.with_unbundled_env { sh "pym", "_#{release}_", "verify", *(["-s", *scope] unless scope.empty?) }
 end
 
 namespace :rbs do

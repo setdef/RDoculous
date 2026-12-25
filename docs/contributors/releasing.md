@@ -75,4 +75,5 @@ To publish the site again, put the cause right, then run only the failed run's D
 - **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml`, `ci.yml`, and `macos.yml`, and in `ci.yml`'s `app` job, the URL that the "Start manylinux" step downloads mise from and each Linux row's `mise` archive and its `mise-sha256`. Move them together.
 - **Each lockfile, `build/Gemfile.lock` included, lists every platform that CI and `macos.yml` build on,** since both install with `BUNDLE_FROZEN`.
 - **`macos.yml` repeats steps of CI's `app` job.** Make a change to one of those steps in both.
+- **`pym` by name runs the newest release its Ruby has,** and the Ruby that `mise.toml` pins also has the releases that other projects with the same pin install. So `rake pym` asks RubyGems for the release `mise.toml` pins. To verify by hand, do the same: `pym "_${RDOCULOUS_PYM_VERSION}_" verify`, under mise.
 - **When you move Poka-Yoke Mutation to a later release,** read its changelog for options that `.config/pym/config.kdl` uses.

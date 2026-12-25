@@ -50,6 +50,8 @@ class MiseTest < Minitest::Test
 
   def test_arm64_windows_runs_alibi_s_x64_build = assert_match(/^platforms\.windows-arm64 = \{ asset_pattern = "alibi-x64-mingw-ucrt\.zip", #{SHA256} \}$/, ALIBI)
 
+  def test_mise_tells_rake_the_release_of_poka_yoke_mutation_it_installs = assert_includes MISE, %(RDOCULOUS_PYM_VERSION = { value = '{% if tools["http:pym"] is defined %}{{ tools["http:pym"].version }}{% endif %}', tools = true })
+
   def test_mise_installs_no_other_ruby = refute_match(/^ruby = /, MISE)
 
   def test_windows_compiles_with_a_mingw_toolchain_of_the_same_rust
