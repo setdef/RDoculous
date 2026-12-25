@@ -141,7 +141,7 @@ Ask questions and report problems on [the RDoculous forum](https://forum.setdef.
 
 ## Contributing
 
-[CONTRIBUTING.md](https://github.com/setdef/RDoculous/blob/trunk/CONTRIBUTING.md) has the rules for changing RDoculous, which are the same for people and for AI agents. To send a patch, post it on [the forum](https://forum.setdef.com/c/rdoculous). GitHub Issues are open to the project's collaborators only.
+[CONTRIBUTING.md](https://github.com/setdef/RDoculous/blob/trunk/CONTRIBUTING.md) has the rules for changing RDoculous, which are the same for people and for AI agents. To send a patch, email it with `git send-email` to `replies+rdoculous@forum.setdef.com`, and it becomes a topic on [the forum](https://forum.setdef.com/c/rdoculous). [git-send-email.io](https://git-send-email.io) shows how to set that up. GitHub Issues are open to the project's collaborators only.
 
 ## License
 
