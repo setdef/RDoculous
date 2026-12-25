@@ -34,7 +34,8 @@ module RDoculous
     def self.unicode: (String text) -> String
 
     # The cleaned HTML of +root+, a parsed document, for the page at +page+, a
-    # path in the version's docs. Raises RuntimeError for HTML that a browser
+    # path in the version's docs, which ends no element around it and leaves none
+    # open. Raises RuntimeError for HTML that a browser
     # could read in more than one way, unlike Origin#html.
     def html: (Commonmarker::Node root, page: String) -> String
   end

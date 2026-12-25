@@ -1,0 +1,22 @@
+module RDoculous
+  class GitHubMarkdown
+    class Enclosure
+      # A tag that starts an element.
+      class StartTag < Data
+        # The tag as written.
+        attr_reader text: String
+
+        # The element.
+        attr_reader element: Element
+
+        # The start tag +text+ of +element+.
+        def self.new: (text: String, element: Element) -> instance
+
+        def initialize: (text: String, element: Element) -> void
+
+        # The tag as written. Starts the element in +open+.
+        def read: (OpenElements open) -> String
+      end
+    end
+  end
+end

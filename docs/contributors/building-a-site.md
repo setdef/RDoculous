@@ -77,6 +77,8 @@ GitHub keeps some raw HTML and removes the rest, and commonmarker 3.0.1 has no t
 
 A page keeps only the classes that commonmarker and the colors of code need, since a project's class would restyle the page with the theme's rules.
 
+The text of a page can't reach the page around it. commonmarker and selma keep an end tag of an element that the text never started, such as `</div>` or `</main>`, and an element that the text never ends (checked 2026-12-24 with commonmarker 3.0.1 and selma 0.5.4). The first would end the column that holds the text, and the second would take in the rest of the page. So RDoculous removes the first and ends the second. It pairs the tags by the HTML Standard's rules, because a page can leave out an end tag correctly, as after an `<li>`.
+
 Traps:
 
 - An id in raw HTML that starts with `user-content-`, or looks like a footnote's (`fn-1`), stays as written, since RDoculous can't tell it from one commonmarker wrote.

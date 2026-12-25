@@ -1,0 +1,33 @@
+module RDoculous
+  class GitHubMarkdown
+    class Enclosure
+      # The elements that a browser has open as it reads a text's tags in order.
+      class OpenElements
+        @elements: Array[Element]
+
+        # No element is open yet.
+        def initialize: () -> void
+
+        # Notes that +element+ starts.
+        def start: (Element element) -> void
+
+        # Notes an end tag of +element+. Whether the tag can stay, because it
+        # ends an open element or never ends one around it.
+        def finish: (Element element) -> bool
+
+        # An end tag for each open element, the innermost first.
+        def end_tags: () -> String
+
+        private
+
+        def reached?: (Element element) -> bool
+
+        def close: (Element element) -> Array[Element]
+
+        def inside: (Element element) -> Array[Element]
+
+        def around: (Element element) -> Array[Element]
+      end
+    end
+  end
+end

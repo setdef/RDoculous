@@ -1,0 +1,23 @@
+module RDoculous
+  class GitHubMarkdown
+    class Enclosure
+      # A tag that ends an element.
+      class EndTag < Data
+        # The tag as written.
+        attr_reader text: String
+
+        # The element.
+        attr_reader element: Element
+
+        # The end tag +text+ of +element+.
+        def self.new: (text: String, element: Element) -> instance
+
+        def initialize: (text: String, element: Element) -> void
+
+        # The tag as written, or an empty string when the text didn't start the
+        # element. Ends the element in +open+.
+        def read: (OpenElements open) -> String
+      end
+    end
+  end
+end

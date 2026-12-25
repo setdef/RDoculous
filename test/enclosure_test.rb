@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+require_relative "test_helper"
+
+class EnclosureTest < Minitest::Test
+  # Each stays as written, since a browser closes what it opens.
+  BALANCED = [
+    "<p>One<br>two <img src=\"a/b.png\"></p>",
+    "<ul><li>One<li>Two</ul>",
+    "<div><b>One</div>two</b>",
+    "<table><tr><td><div>One</div><tr><td>Two</table>",
+    "<h1>One</h2>",
+    "<p>One<p>Two</p>",
+    "One</p>two</br>",
+  ].freeze
+
+  def test_keeps_html_that_stays_inside_the_text = BALANCED.each { assert_equal it, enclosed(it) }
+
+  def test_ends_what_the_text_leaves_open_innermost_first = assert_equal "<div><details><a href=\"b\">c</a></details></div>", enclosed("<div><details><a href=\"b\">c")
+
+  def test_ends_formatting_that_outlives_the_element_around_it = assert_equal "<div><b>One</div> two</b>", enclosed("<div><b>One</div> two")
+
+  def test_removes_an_end_tag_that_would_end_an_element_around_the_text = assert_equal "One two", enclosed("One</div></MAIN > two</body>")
+
+  def test_removes_an_end_tag_that_a_table_keeps_from_its_element = assert_equal "<div><table><tr><td>One</td></tr></table></div>", enclosed("<div><table><tr><td>One</div></td></tr></table>")
+
+  def test_ends_a_table_from_inside_a_cell_that_holds_another = assert_equal "<table><td><table><td>One</table></td></table>", enclosed("<table><td><table><td>One</table>")
+
+  def test_removes_the_end_of_a_row_from_a_table_inside_it = assert_equal "<table><tr><td><table>One</table></td></tr></table>", enclosed("<table><tr><td><table>One</tr>")
+
+  private def enclosed(html) = RDoculous::GitHubMarkdown::Enclosure.around(html)
+end

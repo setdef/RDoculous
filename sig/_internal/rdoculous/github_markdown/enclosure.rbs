@@ -1,0 +1,45 @@
+module RDoculous
+  class GitHubMarkdown
+    # Keeps a page's raw HTML from reaching the page around the text.
+    class Enclosure
+      # A tag of the text.
+      interface _Tag
+        # The tag as the text should have it, once +open+ notes what it does.
+        def read: (OpenElements open) -> String
+      end
+
+      # What makes a tag.
+      interface _TagKind
+        # The tag +text+ of +element+.
+        def new: (text: String, element: Element) -> _Tag
+      end
+
+      @open: OpenElements
+
+      # Captures the slash of an end tag and the name of the element in each tag
+      # of cleaned HTML.
+      TAG: Regexp
+
+      # The kind of tag, by what TAG captures as the slash.
+      KINDS: Hash[String, _TagKind]
+
+      # +html+, cleaned HTML, without the end tags that would end an element
+      # around it, and with an end tag for each element that it leaves open.
+      def self.around: (String html) -> String
+
+      # The tag +text+ of the element that it calls +name+. +slash+ is what TAG
+      # captures as the slash.
+      def self.tag: (String text, String slash, String name) -> _Tag
+
+      # An enclosure for one text.
+      def initialize: () -> void
+
+      # Like ::around.
+      def around: (String html) -> String
+
+      private
+
+      def read: (String html) -> String
+    end
+  end
+end
