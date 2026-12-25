@@ -9,9 +9,10 @@ require "zlib"
 # in any shard fails that shard's job, so the shards' jobs together pass only
 # what a single verification of the whole scope would pass.
 #
-# CI splits the scope because pym 0.2.0 can't verify all of it within the
-# job's 60 minutes (setdef/PokaYokeMutation#170). Delete this file once a
-# release of pym that can is in mise.toml.
+# CI splits the scope because verifying all of it with pym 0.2.0 takes about
+# two hours on one runner (docs/contributors/releasing.md). Delete this file
+# once a release of pym that verifies it all on one runner within 30 minutes is
+# in mise.toml.
 PymShard = Data.define(:number, :count) do
   def initialize(number:, count:)
     number = Integer(number)

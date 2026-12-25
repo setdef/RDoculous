@@ -252,11 +252,8 @@ jobs:
   # .config/pym/config.kdl, and the release waits for it. pym already runs
   # as many processes as a runner has processors, so each job verifies one
   # shard of the scope (tasks/pym/shard.rb), and the jobs run at once. To
-  # split the scope further, add a shard to the list. The shards are there
-  # because pym 0.2.0 can't verify the whole scope within the job's 60
-  # minutes (setdef/PokaYokeMutation#170); once a release of pym that can
-  # is in mise.toml, go back to one job that runs `rake pym`, and delete
-  # tasks/pym/shard.rb and its test.
+  # split the scope further, add a shard to the list.
+  # docs/contributors/releasing.md says why there are shards, and how many.
   pym:
     name: Poka-Yoke Mutation (shard ${{ matrix.shard }})
     runs-on: ubuntu-24.04
@@ -264,7 +261,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
