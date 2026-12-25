@@ -2,13 +2,17 @@
 
 Most docs sites describe one thing: the latest release, or whatever was on the main branch when somebody last published. RDoculous builds docs for your releases side by side, and builds all of them again each time. Both choices have a price, so here is what they buy.
 
-## The reader has a version
+## What a release does to your docs
 
-Someone who looks up a method has a version of your gem installed, and it's often not the latest. Their `Gemfile.lock` says so, or their employer does. If your docs describe a method that came later, that person writes a call that fails, and can't tell whether they or the docs are wrong.
+Suppose that your site has one set of docs, and you release 2.0. Until you publish the docs again, they're too old for the people who upgraded. Once you do, they're too new for everyone who didn't. Someone who runs 1.4 looks up a method and finds one that they don't have, or one that works differently now. Their code hasn't changed, and yesterday the docs were right.
+
+Publishing sooner shortens the first problem and starts the second one earlier. So the more often you release, the more people your docs fail, and if you care about those people, that's a reason to release less.
+
+Docs for each version take that reason away. A release adds docs to the site and leaves the others as they were, so the person on 1.4 can switch to 1.4, and read what was true when you released it.
 
 A note such as "since 2.3" helps with a method that was added. It doesn't help with one that you removed, renamed, or changed, unless you keep every note forever. Docs built from the release's files don't need notes: they say what was true, because they are what you wrote then.
 
-It frees you, too. If each version has its docs, you can change trunk's docs as boldly as trunk's code. You can release as often as you like, and nobody reads about a gem they don't have.
+It frees you, too. If each version has its docs, you can change trunk's docs as boldly as trunk's code, and release as often as you like.
 
 ## Why a minor version, and not each release
 
