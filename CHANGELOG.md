@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-25
+
 ### Added
 
 - Each version's docs, and the `theme/` folder of a site with the folio or kumiko theme, have a `rdoculous-license.txt`. It holds the MIT license that RDoculous's markup, style sheets, and scripts come under, which asks that a copy of them include its text.
@@ -411,7 +413,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.10.2...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.10.3...HEAD
+[0.10.3]: https://github.com/setdef/RDoculous/releases/tag/v0.10.3
 [0.10.2]: https://github.com/setdef/RDoculous/releases/tag/v0.10.2
 [0.10.1]: https://github.com/setdef/RDoculous/releases/tag/v0.10.1
 [0.10.0]: https://github.com/setdef/RDoculous/releases/tag/v0.10.0
