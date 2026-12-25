@@ -1,0 +1,83 @@
+# How to publish your docs
+
+`rdoculous build` writes a folder of static files, so any web host can serve your docs. On GitHub Pages, RDoculous has a workflow that builds the site and publishes it. On any other host, you run the same build and upload the folder.
+
+Build the site [on your computer](check-your-docs.md) first, so that you publish one that works.
+
+## To GitHub Pages
+
+1. In your repository on GitHub, open **Settings**, then **Pages**. Under **Build and deployment**, choose **GitHub Actions** as the **Source**.
+
+2. Save this as `.github/workflows/docs.yml`:
+
+   ```yaml
+   name: Docs
+
+   on:
+     push:
+       branches: [main]
+       tags: ["v*"]
+     workflow_dispatch:
+
+   permissions: {}
+
+   jobs:
+     docs:
+       uses: setdef/RDoculous/.github/workflows/github-pages.yml@v0.10.1
+       permissions:
+         contents: read
+         pages: write
+         id-token: write
+   ```
+
+   Change `main` if your default branch has another name, and `v0.10.1` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest).
+
+3. Commit the file and push it. When the run ends, its page has the address of your site.
+
+The workflow builds every version each time, from your default branch and your release tags. It reads the same `.config/rdoculous/config.kdl` as a build on your computer.
+
+### Choose when to publish
+
+- **On each push and each release,** as here: trunk's docs are always up to date.
+- **Only on a release:** delete the `branches` line. A fix to your docs then waits for the next release.
+- **After your release job:** when a workflow makes your releases, put the `docs` job in it, with `needs:` and the name of the release job. GitHub doesn't start a workflow for a tag that another workflow pushed with its `GITHUB_TOKEN`.
+
+If GitHub refuses to deploy a tag, the `github-pages` environment allows only your default branch. Open **Settings**, then **Environments**, then **github-pages**, and add a rule for tags that match `v*`.
+
+### Choose the version of RDoculous
+
+The part after `@` is the release of RDoculous that builds your site, so a new RDoculous reaches your site only when you change it. Give a release: a tag such as `v0.10.1`, or the commit of one. With a branch such as `trunk`, the workflow stops.
+
+A commit can't be moved, and a tag can. To pin the commit, get its ID from the line that ends with `^{}`, or from the only line:
+
+```sh
+git ls-remote https://github.com/setdef/RDoculous "refs/tags/v0.10.1*"
+```
+
+Then write the ID after `@`, with the version in a comment, so that you and your update tool can read it.
+
+## To another host
+
+In your CI service or on your computer:
+
+1. Fetch the whole history, with every tag. A shallow clone lacks your releases, and RDoculous builds a site without them.
+2. [Install RDoculous](install-rdoculous.md), at a version that you choose.
+3. Build into a folder that doesn't exist yet, so that nothing from an older site is left in it:
+
+   ```sh
+   rdoculous build --output public
+   ```
+
+4. Upload the contents of `public`.
+
+The site works at any address, in a folder of a larger site too, because the links between its pages are relative.
+
+## When your docs are at two addresses
+
+You might publish to GitHub Pages and to your website. Search engines then find every page twice. Tell them which copy to show, with this line in `.config/rdoculous/config.kdl`:
+
+```kdl
+canonical-root "https://example.com/docs/"
+```
+
+Publish both copies from builds with this setting. Each page then gives its address on the site that you chose. If you have a template for the front page, write that link in it yourself.

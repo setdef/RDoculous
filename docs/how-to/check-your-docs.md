@@ -1,0 +1,80 @@
+# How to check your docs before you publish them
+
+A build fails when a link in your docs is broken, in any version. Find out on your computer or in a pull request, and the docs of your next release won't have to wait for a fix.
+
+## Look at the site on your computer
+
+1. Commit your change. RDoculous builds the last commit, so an uncommitted change isn't on the site.
+2. Build the site:
+
+   ```sh
+   rdoculous build
+   ```
+
+3. Open `tmp/site/index.html` in a browser.
+
+If your docs have Mermaid diagrams, serve the folder with a web server instead, since browsers don't draw them from files on disk. Any server works. With Python installed, this one serves the site at <http://localhost:8000>:
+
+```sh
+python3 -m http.server --directory tmp/site
+```
+
+Add `tmp/` to your `.gitignore`, or choose another folder with `--output`.
+
+If you're still writing, you don't have to keep a commit for each try: commit once, and use `git commit --amend` before each build.
+
+## Check every pull request
+
+Have CI build the site and throw it away. This is a GitHub Actions workflow, `.github/workflows/check-docs.yml`:
+
+```yaml
+name: Check the docs
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Keep this the version that you publish with.
+      RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.10.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # RDoculous builds each release from its tag.
+          fetch-depth: 0
+      - name: Install RDoculous
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --remote-name-all "${RDOCULOUS}/rdoculous-x86_64-linux.tar.gz" "${RDOCULOUS}/SHA256SUMS"
+          sha256sum --check --ignore-missing SHA256SUMS
+          tar -xzf rdoculous-x86_64-linux.tar.gz
+      - name: Build the site
+        run: '"${RUNNER_TEMP}/rdoculous-x86_64-linux/rdoculous" build --output "${RUNNER_TEMP}/site"'
+```
+
+In another CI service, do the same three things: fetch every tag and the whole history, install RDoculous, and run `rdoculous build`.
+
+> [!WARNING]
+> Many CI services fetch only the latest commit. RDoculous then builds a site without your releases, and the build passes. On GitHub Actions, `fetch-depth: 0` prevents that.
+
+## Check before each push
+
+To hear of a broken link sooner, build in a `pre-push` hook. A `pre-commit` hook runs too early: the commit isn't there yet, so RDoculous would build the one before it.
+
+Save this as `.git/hooks/pre-push`, and make the file executable:
+
+```sh
+#!/bin/sh
+exec rdoculous build
+```
+
+## What a build doesn't check
+
+- **Links to other sites.** RDoculous never sends a request to check one.
+- **Whether every class has a comment.** `rdoc --coverage-report` lists those without one.
+- **How the pages look.** After you update RDoculous, or change the theme or your style sheet, look at a few pages yourself.
