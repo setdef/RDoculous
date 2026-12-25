@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - In the default theme, on a window less than 480 pixels wide, the header of a site with several versions is one row, as on a wider window, when the project's name fits beside the version switcher and the buttons. A longer name has a row to itself over them, as wide as the window, and wraps there instead of between the buttons. Before, the switcher always had a second row, which made the header 108 pixels high in place of 65.
+- Raw HTML in a Markdown page, a README included, stays inside the page's text. When the HTML has an end tag without a start tag, such as `</div>` or `</main>`, the page leaves it out, and when an element has no end tag, such as an `<a>` or a `<table>`, the page ends it after the text. Before, an extra `</div>` or `</main>` could end the page's column, so that "On this page" or the index lost its place, and an `<a>` or a `<b>` without an end tag went on into the rest of the page. HTML that a browser reads correctly without an end tag, such as an `<li>`, stays as you wrote it.
 
 ## [0.10.0] - 2026-12-25
 
