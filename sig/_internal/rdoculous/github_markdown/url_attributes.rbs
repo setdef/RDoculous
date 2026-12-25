@@ -28,12 +28,8 @@ module RDoculous
       # The attributes whose URLs the allowlist limits by scheme, by element.
       def by_element: () -> Hash[String, Array[String]]
 
-      # The names of all that hold a URL on some element, srcset included.
+      # The names of all of these, each once.
       def names: () -> Array[String]
-
-      private
-
-      def srcsets: () -> Array[String]
     end
   end
 end

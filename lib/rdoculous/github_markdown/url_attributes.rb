@@ -18,9 +18,7 @@ module RDoculous
 
       def by_element = @allowlist[:protocols].transform_values(&:keys)
 
-      def names = by_element.values.flatten | srcsets
-
-      private def srcsets = @allowlist[:attributes].values.flatten.grep(SRCSET)
+      def names = by_element.values.flatten.uniq
     end
   end
 end
