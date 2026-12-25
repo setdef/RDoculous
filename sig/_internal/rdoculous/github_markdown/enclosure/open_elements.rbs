@@ -8,7 +8,7 @@ module RDoculous
         # No element is open yet.
         def initialize: () -> void
 
-        # Notes that +element+ starts.
+        # Notes a start tag of +element+, which can end the element before it.
         def start: (Element element) -> void
 
         # Notes an end tag of +element+. Whether the tag can stay, because it
@@ -19,6 +19,8 @@ module RDoculous
         def end_tags: () -> String
 
         private
+
+        def replaced_by: (Element element) -> Array[Element]
 
         def reached?: (Element element) -> bool
 

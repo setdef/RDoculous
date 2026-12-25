@@ -1,0 +1,26 @@
+module RDoculous
+  class GitHubMarkdown
+    class Enclosure
+      # The names of the elements that a page may have, by how a browser reads
+      # their tags.
+      module Names
+        # The elements that a browser starts again after the element around them
+        # ends.
+        FORMATTING: Array[String]
+
+        # The other parts of a line.
+        INLINE: Array[String]
+
+        # The elements that hold parts of a page, other than a table and its
+        # parts.
+        BLOCKS: Array[String]
+
+        # The rows of a table and the groups of them.
+        ROWS: Array[String]
+
+        # The parts of a table that hold a page's text.
+        CELLS: Array[String]
+      end
+    end
+  end
+end

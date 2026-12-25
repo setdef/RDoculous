@@ -16,6 +16,9 @@ module RDoculous
 
       @open: OpenElements
 
+      # Matches what follows the name in a tag.
+      ATTRIBUTES: Regexp
+
       # Captures the slash of an end tag and the name of the element in each tag
       # of cleaned HTML.
       TAG: Regexp

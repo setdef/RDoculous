@@ -3,29 +3,25 @@
 module RDoculous
   class GitHubMarkdown
     class Enclosure
-      class Element < Data.define(:name)
+      class Element < Data.define(:name, :rules)
         ALONE = %w[br hr img input p source wbr].freeze
 
-        FORMATTING = %w[a b code em i s small strike strong tt].freeze
-
-        CELLS = %w[caption td th].freeze
-
-        TABLE_PARTS = ["table", *CELLS, "tbody", "tfoot", "thead", "tr"].freeze
-
+        # The end tag of any heading ends a heading of any level.
         HEADING = /\Ah[1-6]\z/
 
-        def self.named(name)
-          # The end tag of any heading ends a heading of any level.
-          new(name: name.downcase.sub(HEADING, "h1"))
-        end
+        def self.named(name) = name.downcase.sub(HEADING, "h1").then { new(name: it, rules: Rulebook.of(it)) }
 
         def alone? = ALONE.include?(name)
 
-        def outlasts_its_parent? = FORMATTING.include?(name)
+        def stopped_by?(inner) = rules.walls.include?(inner.name)
 
-        def stops_the_end_of?(outer) = name == "table" || (CELLS.include?(name) && !outer.table_part?)
+        def spares?(inner) = rules.spares.include?(inner.name)
 
-        def table_part? = TABLE_PARTS.include?(name)
+        def passes?(outer) = rules.passes.include?(outer.name)
+
+        def replaces?(outer) = rules.replaces.include?(outer.name)
+
+        def fits?(open) = (rules.needs - open.map(&:name)).empty?
 
         def end_tag = "</#{name}>"
       end

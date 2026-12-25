@@ -1,20 +1,11 @@
 module RDoculous
   class GitHubMarkdown
     class Enclosure
-      # An element, by what the HTML Standard's rules for parsing do with its
-      # name.
+      # An element that a tag starts or ends. Of two elements, the inner one is
+      # inside the outer one.
       class Element < Data
         # The elements whose end tag never ends an element around it.
         ALONE: Array[String]
-
-        # The elements that a browser carries past the end of their parent.
-        FORMATTING: Array[String]
-
-        # The elements that most end tags inside them don't reach past.
-        CELLS: Array[String]
-
-        # The elements that make up a table.
-        TABLE_PARTS: Array[String]
 
         # Matches the name of a heading.
         HEADING: Regexp
@@ -22,26 +13,35 @@ module RDoculous
         # The name, in lowercase. A heading of any level is an h1.
         attr_reader name: String
 
+        # What a browser does with its tags.
+        attr_reader rules: Rules
+
         # The element that a tag calls +name+, in any case.
         def self.named: (String name) -> instance
 
-        # The element +name+, in lowercase, or h1 for a heading of any level.
-        def self.new: (name: String) -> instance
+        # The element +name+, in lowercase, or h1 for a heading of any level,
+        # whose tags follow +rules+.
+        def self.new: (name: String, rules: Rules) -> instance
 
-        def initialize: (name: String) -> void
+        def initialize: (name: String, rules: Rules) -> void
 
         # Whether an end tag of it never ends an element around it.
         def alone?: () -> bool
 
-        # Whether it stays open after its parent ends.
-        def outlasts_its_parent?: () -> bool
+        # Whether an end tag of this element inside +inner+ doesn't end it.
+        def stopped_by?: (Element inner) -> bool
 
-        # Whether an end tag of +outer+ inside this element doesn't end
-        # +outer+, which is around it.
-        def stops_the_end_of?: (Element outer) -> bool
+        # Whether +inner+ stays open when this element ends.
+        def spares?: (Element inner) -> bool
 
-        # Whether it is a table or a part of one.
-        def table_part?: () -> bool
+        # Whether its start tag looks past +outer+ for an element to end.
+        def passes?: (Element outer) -> bool
+
+        # Whether its start tag ends +outer+.
+        def replaces?: (Element outer) -> bool
+
+        # Whether a browser starts it inside the elements +open+.
+        def fits?: (Array[Element] open) -> bool
 
         # The tag that ends it.
         def end_tag: () -> String

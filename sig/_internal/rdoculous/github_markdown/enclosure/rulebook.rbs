@@ -1,0 +1,24 @@
+module RDoculous
+  class GitHubMarkdown
+    class Enclosure
+      # The rules for each element, from the HTML Standard's section on parsing.
+      module Rulebook
+        # The rules for a block, and for any element that has no others.
+        BLOCK: Rules
+
+        # The elements that the start tag of a list's item looks past.
+        LOOSE: Array[String]
+
+        # The rules for single elements, by name.
+        SPECIAL: Hash[String, Rules]
+
+        # The rules that several elements share, by the name of each.
+        SHARED: Hash[String, Rules]
+
+        # The rules for the element +name+, in lowercase, or h1 for a heading of
+        # any level.
+        def self.of: (String name) -> Rules
+      end
+    end
+  end
+end

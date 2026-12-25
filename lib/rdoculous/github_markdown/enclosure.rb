@@ -3,8 +3,12 @@
 module RDoculous
   class GitHubMarkdown
     class Enclosure
-      # The sanitizer escapes each < and > in text and in attributes.
-      TAG = %r{<(/?)([a-z][a-z0-9]*)[^<>]*>}i
+      # The sanitizer escapes each < and > in text, and in an attribute unless an
+      # earlier one of the tag has its name, so an attribute is read as a browser
+      # reads it.
+      ATTRIBUTES = %r{(?:[\s/]|[^\s/>][^\s/>=]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"'][^\s>]*)?)?)*+}
+
+      TAG = %r{<(/?)([a-z][^\s/>]*)#{ATTRIBUTES}>}i
 
       KINDS = { "" => StartTag, "/" => EndTag }.freeze
 

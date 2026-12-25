@@ -1,0 +1,29 @@
+module RDoculous
+  class GitHubMarkdown
+    class Enclosure
+      # What a browser does with the tags of an element, as the names of other
+      # elements.
+      class Rules < Data
+        # The elements that the end tag doesn't reach past.
+        attr_reader walls: Array[String]
+
+        # The elements that stay open when the element around them ends.
+        attr_reader spares: Array[String]
+
+        # The elements that the start tag looks past for one to end.
+        attr_reader passes: Array[String]
+
+        # The elements that the start tag ends.
+        attr_reader replaces: Array[String]
+
+        # The elements that the element has to be in.
+        attr_reader needs: Array[String]
+
+        # Rules that are those of a block where nothing else is given.
+        def self.new: (?walls: Array[String], ?spares: Array[String], ?passes: Array[String], ?replaces: Array[String], ?needs: Array[String]) -> instance
+
+        def initialize: (?walls: Array[String], ?spares: Array[String], ?passes: Array[String], ?replaces: Array[String], ?needs: Array[String]) -> void
+      end
+    end
+  end
+end

@@ -28,5 +28,26 @@ class EnclosureTest < Minitest::Test
 
   def test_removes_the_end_of_a_row_from_a_table_inside_it = assert_equal "<table><tr><td><table>One</table></td></tr></table>", enclosed("<table><tr><td><table>One</tr>")
 
+  # Each expectation holds what Chromium, Firefox, and WebKit have open after the
+  # text, which fuzz tests against those browsers found.
+  ENDED = {
+    "<b><div>One</b>" => "<b><div>One</b></div>",
+    "<strong><div><span><section></strong>" => "<strong><div><span><section></strong></section></div>",
+    "<span><div>One</span>" => "<span><div>One</div></span>",
+    "<ul><li><div>One<li>Two</div></ul>" => "<ul><li><div>One<li>Two</ul>",
+    "<dl><dt><div>One<dd>Two</div></dl>" => "<dl><dt><div>One<dd>Two</dl>",
+    "<li><i>One<ul></li>" => "<li><i>One<ul></ul></i></li>",
+    "<li><section><li></section>" => "<li><section><li></section></li>",
+    "<h1>One<h2>Two</h2><div></h1>" => "<h1>One<h2>Two</h2><div></div>",
+    "<h1><div><h1>One</h1></div>" => "<h1><div><h1>One</h1></div></h1>",
+    "<td><div></td>" => "<td><div></div>",
+    "<table><tr><table></table><td><div></td>" => "<table><tr><table></table><td><div></div>",
+    "<table><td><table><td>One</table></table>" => "<table><td><table><td>One</table></table>",
+    "<div title=\"One\" title='</div>'>" => "<div title=\"One\" title='</div>'></div>",
+    "<div =\"></div title=\">\"></div-x>" => "<div =\"></div title=\">\">",
+  }.freeze
+
+  def test_ends_what_a_browser_has_open_after_the_text = ENDED.each { |html, expected| assert_equal expected, enclosed(html) }
+
   private def enclosed(html) = RDoculous::GitHubMarkdown::Enclosure.around(html)
 end
