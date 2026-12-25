@@ -1,0 +1,45 @@
+# Markdown
+
+RDoculous renders `.md` files as GitHub renders the files of a repository, so a page reads the same in both places. This page lists what works, and where the site differs.
+
+It's about `.md` files alone. RDoc renders the comments in your Ruby and RBS files, `.rdoc` files, and a README named `README.markdown`, each in [RDoc's markup](https://ruby.github.io/rdoc/doc/markup_reference/rdoc_rdoc.html) or in RDoc's version of Markdown.
+
+## What works
+
+Everything in [GitHub Flavored Markdown](https://github.github.com/gfm/) works: tables, task lists, strikethrough, and bare addresses that become links. So do these:
+
+| Feature | How you write it |
+| - | - |
+| Alerts | `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, or `[!CAUTION]` |
+| Footnotes | `Text[^1]`, and `[^1]: The note.` |
+| Emoji | `:tada:` |
+| Math | `$x^2$`, `$$` around a block, or a block fenced as `math` |
+| Diagrams | A block fenced as `mermaid` |
+| Colored code | A fence with a language, such as `ruby` or `json` |
+| Videos | The address of a video attached on GitHub, `https://github.com/user-attachments/assets/…`, alone in its paragraph |
+| Front matter | YAML between two lines of `---` at the start of the file, shown as a table |
+| Raw HTML | The elements that GitHub keeps, such as `<details>`, `<picture>`, `<kbd>`, and `<p align="center">` |
+
+RDoculous removes what GitHub removes from raw HTML: `<script>`, `<iframe>`, `style`, handlers such as `onclick`, and your classes and most other attributes. It removes comments too.
+
+## Links and images
+
+- **A relative path starts from the file's folder, and a path that starts with `/` from the repository's root,** as on GitHub.
+- **A link to a file leads to its page,** or to a copy of the file when it doesn't have a page.
+- **Every heading has the id that GitHub gives it:** its text in lowercase, with hyphens for spaces and without other punctuation. `## Some *heading*, twice_here` is `#some-heading-twice_here`, and a second heading with the same text is `#some-heading-twice_here-1`.
+- **An `id` or a `name` in raw HTML** works in a link as you wrote it, such as `#spot` for `<a name="spot"></a>`.
+
+In the page's HTML, each of these ids starts with `user-content-`, as on GitHub. You need the prefix only in a style sheet or a script.
+
+## The page's title
+
+A page goes by the text of its first heading, of any level, in the sidebar and in `llms.txt`. A file without a heading goes by its name.
+
+## Where a page differs from GitHub
+
+- **The name of a class or method is plain text.** RDoc turns such names into links in comments, and not in `.md` files.
+- **Math and diagrams need JavaScript,** and diagrams need a web server too. Without them, a reader sees the source.
+- **A diagram that asks for Mermaid's ELK layout** stays as its source.
+- **An image attached on GitHub, alone in its paragraph as a bare address, shows as a video player** that plays nothing, because the address doesn't tell the two apart. Write it as an image, `![Alt text](…)`.
+- **HTML that a browser could read in more than one way stops the build,** such as a `<script>` inside an open `<frameset>`.
+- **Bytes that aren't UTF-8** show as `�`.
