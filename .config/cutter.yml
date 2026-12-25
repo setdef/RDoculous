@@ -8,13 +8,37 @@ title: RDoculous
 # releases it, so that `rdoculous --version`, in the apps and on trunk,
 # says the version of the release it is in. Gemfile.lock states the
 # gemspec's version too, and Bundler refuses a frozen install when the two
-# differ.
+# differ. The guides give the version in what a reader copies, so that the
+# docs built from a release's tag give that release. Cutter takes the first
+# line of the file that has the version between the two texts, and an empty
+# `after` is the line's end.
 version-files:
   - path: lib/rdoculous/version.rb
     kind: version.rb
   - path: Gemfile.lock
     kind: Gemfile.lock
     name: rdoculous
+  - path: docs/how-to/install-rdoculous.md
+    before: 'version = "'
+    after: '"'
+  - path: docs/how-to/install-rdoculous.md
+    before: "`rdoculous "
+    after: "`"
+  - path: docs/how-to/publish-your-docs.md
+    before: "setdef/RDoculous/.github/workflows/github-pages.yml@v"
+    after: ""
+  - path: docs/how-to/publish-your-docs.md
+    before: "`v"
+    after: "` to [the latest release of RDoculous]"
+  - path: docs/how-to/publish-your-docs.md
+    before: "a tag such as `v"
+    after: "`"
+  - path: docs/how-to/publish-your-docs.md
+    before: "refs/tags/v"
+    after: "*"
+  - path: docs/how-to/check-your-docs.md
+    before: "https://github.com/setdef/RDoculous/releases/download/v"
+    after: ""
 
 build-cop:
   per-push-workflow: gate.yml
