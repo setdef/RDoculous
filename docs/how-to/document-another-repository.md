@@ -1,0 +1,46 @@
+# How to document a project without changing its repository
+
+You can build a site for a project whose repository you can't change, or don't want to: a dependency without a docs site, say, or a library whose docs you host for your team. The settings stay in a repository of yours.
+
+If you'll put the site where others can read it, check first that the project's license lets you.
+
+## Set it up
+
+1. Clone the project beside your repository, with its whole history, so that RDoculous finds its releases:
+
+   ```sh
+   git clone https://github.com/example/shop.git
+   ```
+
+2. In your repository, write the settings, for example in `docs-sites/shop.kdl`:
+
+   ```kdl
+   name "Shop"
+   exclude "AGENTS.md"
+   ```
+
+   Write every path in the file as you would in the project's own settings: from the root of the project, not of your repository.
+
+3. Build from the project's folder, with your file:
+
+   ```sh
+   cd shop
+   rdoculous build --config ../my-site/docs-sites/shop.kdl --output ../my-site/public/shop
+   ```
+
+If the project has a `.config/rdoculous/config.kdl`, RDoculous ignores it when you give `--config`. Copy from it what you need.
+
+## Keep it up to date
+
+Fetch the project's changes and its new tags, then build again:
+
+```sh
+git pull --tags
+rdoculous build --config ../my-site/docs-sites/shop.kdl --output ../my-site/public/shop
+```
+
+## What you can't set from outside
+
+`style-sheet` and `version-index` take files that are committed in the project itself. Without changing the project, choose among RDoculous's themes, and use its front page or `root "latest"`.
+
+You can't mend the project's broken links either. When one stops the build, `exclude` the page that has it, or turn the check off with `check-links #false`.
