@@ -15,6 +15,8 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_keeps_the_file_s_text_for_aliki_s_description = assert_equal "# Guide\n\nRead this.", file("doc/guide.md", "# Guide\n\nRead this.\n").comment.text
 
+  def test_leaves_html_comments_out_of_the_text_for_aliki_s_description = assert_equal "# Guide\n\nRead  this.", file("doc/guide.md", "<!--\nVersion 4.0 of the guide.\n-->\n\n# Guide\n\nRead <!-- TODO --> this.\n").comment.text
+
   def test_renders_the_page_as_github_does = assert_includes html("> [!NOTE]\n> Read this.\n"), %(<div class="markdown-alert markdown-alert-note">)
 
   def test_shows_rdoc_s_other_formatters_an_empty_page = assert_equal "", file("doc/guide.md", "Read this.\n").search_snippet

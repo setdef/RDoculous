@@ -7,6 +7,11 @@ module RDoculous
     class Parser < RDoc::Parser
       include RDoc::Parser::Text
 
+      # Matches an HTML comment. A file's comment has its text without these,
+      # because a theme takes the page's description from it. The page comes
+      # from the document.
+      HIDDEN: Regexp
+
       @file: RDoc::TopLevel
       @text: String
       @markdown: GitHubMarkdown
@@ -22,6 +27,8 @@ module RDoculous
       private
 
       def comment: () -> RDoc::Comment
+
+      def document: () -> Document
     end
   end
 end

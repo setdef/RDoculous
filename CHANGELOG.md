@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - RDoculous is under the GNU Affero General Public License, version 3 or later, in place of MIT-0, and its documentation is under CC BY-SA 4.0, in place of CC0. The code examples in the documentation stay free to copy without credit, under MIT-0, and so does the code that RDoc could use. The folio and kumiko themes, and all that RDoculous puts into a site, are under the MIT license, so your site doesn't come under the AGPL. Each file's license is in its header or in `REUSE.toml`. Releases up to 0.10.2 stay under the licenses that they came with.
 
+### Fixed
+
+- The description that a Markdown page gives search engines and link previews leaves out the file's HTML comments. Before, a page whose file starts with a license header had a description such as "CC-BY-SA-4. How to install Shop".
+
 ## [0.10.2] - 2026-12-25
 
 ### Added
