@@ -53,8 +53,35 @@ class CheckLinksTest < Minitest::Test
     assert_equal 0, build.first
   end
 
+  LOOKALIKE = { "README.md" => "# Shop\n", "lib/shop.rb" => "# Reads row[i].\nmodule Shop\nend\n" }.freeze
+
+  def test_builds_a_site_with_text_that_only_looks_like_a_link_and_prints_it_once_for_every_version
+    @repository.write(LOOKALIKE).commit(tag: "v1.0.0")
+    status, err = build
+
+    assert_equal 0, status
+    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: row[i]", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(3)
+    assert_includes File.read(File.join(output, "trunk", "Shop.html")), %(<p>Reads <a href="i">row</a>.</p>)
+  end
+
+  def test_doesn_t_print_such_text_when_the_settings_turn_the_check_off
+    settings("check-links #false\n")
+    @repository.write(LOOKALIKE).commit
+
+    refute_includes build.last, "row[i]"
+  end
+
+  def test_stops_a_build_with_the_broken_links_alone
+    @repository.write(LOOKALIKE.merge("README.md" => "# Shop\n\nSee [the guide](gide.md).\n", "docs/notes.rdoc" => "See {the till}[till].\n")).commit
+    status, err = build
+
+    assert_equal 1, status
+    assert_equal ["trunk/README_md.html links to ./gide.md, which leads nowhere", "trunk/docs/notes_rdoc.html links to till, which leads nowhere", "trunk/index.html links to ./gide.md, which leads nowhere"], err.lines(chomp: true).last(3).map { it.delete_prefix("rdoculous: ") }
+    refute_includes err, "row[i]"
+  end
+
   def test_finds_a_link_whose_percent_sign_starts_no_escape
-    @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads row[i%size].\nmodule Shop\nend\n").commit
+    @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads {the row}[i%size].\nmodule Shop\nend\n").commit
 
     assert_equal ["rdoculous: trunk/Shop.html links to i%size, which leads nowhere"], broken_links
   end

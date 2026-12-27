@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # A word with text in brackets after it, word[target], in RDoc's markup. RDoc
+  # makes a link to the target of each, and code looks the same, as in row[i].
+  class BracketedWord < Data
+    # Matches a target that is an address: a URL, or one that starts with www., a
+    # # and an id, a path with a slash, or the name of a file.
+    ADDRESS: Regexp
+
+    # The word.
+    attr_reader word: String
+
+    # The text in the brackets, without RDoc's escapes.
+    attr_reader target: String
+
+    # The word and its target in +node+, RDoc's node of the link that it makes.
+    def self.of: (Hash[Symbol, untyped] node) -> BracketedWord
+
+    # The +word+ with +target+ in brackets.
+    def self.new: (word: String, target: String) -> instance
+
+    def initialize: (word: String, target: String) -> void
+
+    # The whole text, as in row[i], when it only looks like a link: when the
+    # target isn't an address, such as a name, a number, a string in quotes, or a
+    # glob. Nil when it is one, whether or not it leads anywhere.
+    def lookalike: () -> String?
+
+    private
+
+    def to_s: () -> String
+  end
+end

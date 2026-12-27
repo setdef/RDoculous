@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # Text on a page of a built site that RDoc's rules make a link, and that nobody
+  # meant as one, such as row[i].
+  class Lookalike < Data
+    # The link that RDoc made of the text.
+    attr_reader link: Link
+
+    # The text, as its author wrote it.
+    attr_reader text: String
+
+    # The +text+ that is +link+ on the page.
+    def self.new: (link: Link, text: String) -> instance
+
+    def initialize: (link: Link, text: String) -> void
+
+    # The page's path in the site.
+    def page: () -> String
+
+    # The same when +folder+ holds the page (Link#in).
+    def in: (SiteFolder folder) -> Lookalike
+
+    # Whether +pages+, the site's, have what the link leads to.
+    def leads_within?: (Pages pages) -> bool
+
+    # A line with the page and the text.
+    def to_s: () -> String
+  end
+end

@@ -344,9 +344,13 @@ version-index "docs/.front-page.html.erb"
 
 ### `check-links`
 
-Whether the build fails when a link in your pages or comments leads to a page, heading, or file that the site doesn't have. `check-links #false` turns the check off. RDoculous never checks links to other sites.
+Whether the build fails when a link in your pages or comments leads to a page, heading, or file that the site doesn't have. RDoculous never checks links to other sites.
 
-In a file of plain text, such as a `Gemfile` or a `LICENSE`, RDoc reads code such as `ENV['PORT']` as a link too. Nothing there fails the build, since such a file isn't written in RDoc's markup. The files that are have a name that ends with `.rdoc` or `.txt`, or are called `README`.
+RDoc also makes links of code, such as `row[i]` in a comment. [The build fails only at a link that someone meant](../how-to/fix-a-build-that-stops.md#what-counts-as-a-link). Of the others, it prints those that lead nowhere, each text once, however many pages and versions have it.
+
+In a file of plain text, such as a `Gemfile` or a `LICENSE`, nothing fails the build and nothing is printed, since such a file isn't written in RDoc's markup. The files that are have a name that ends with `.rdoc` or `.txt`, or are called `README`.
+
+`check-links #false` turns off the check, and what it prints.
 
 ### `canonical-root`
 

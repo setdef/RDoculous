@@ -419,6 +419,14 @@ So the check covers the links that a project writes, and [its images from outsid
 
 RDoc's parser of plain text takes each file that no other parser does, such as a `Gemfile`, and makes a link of a word with brackets after it. Code is full of brackets, and nobody writes RDoc's markup there. So the check skips the links of such a file, a `PlainFile` (#259), and its headings still count as anchors.
 
+RDoc also makes a link of code in a comment, such as `row[i]`, which leads to a page named `i`. It stays on the page (#246), so the check has to tell it from a link that someone meant (#259). If a build stopped at such text in a release, nobody could mend it.
+
+- **The rule goes by the text alone,** never by the files that a version has. The same text would otherwise stop the build of one version and not of another. `BracketedWord` has the rule.
+- **A dot counts only before an extension that files have,** since code has dots too, as in `row[user.id]`. In the comments and `.rdoc` files of 677 gems and Ruby's library, `word[target]` had 1,249 texts. Where someone meant a link, the target was a URL or in one of RDoc's schemes, and never a path or a file's name (checked 2026-12-27 with a pattern, not with RDoc). So a list of extensions costs little when it lacks one.
+- **RDoc's nodes don't say whether a link's text had braces,** and `{row}[i]` is a link that someone meant. `BracketedWords` marks the others where RDoc's parser reads them.
+- **RDoc leads `www.example.com` in a text to a page of that name on the site.** Nobody meant that link, so the check treats the address as it does `row[i]`.
+- **A build prints each text once, with trunk's page when trunk has it,** since that is the page that the maintainer can change. A build that stops prints the broken links alone, so that the reason it stopped isn't lost among texts that didn't stop it.
+
 A link off the site is skipped, so the check never makes a network request. The check and the copy of linked files read a URL the same way, so they agree on where it leads. selma reads what a `<noscript>` holds as text, as a browser with scripting on does, so RDoculous reads that text again as HTML for readers without scripts.
 
 Trap: a page that no run noted, such as a folder's index, has no anchors, so a link to an id on it counts as broken.

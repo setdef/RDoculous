@@ -43,9 +43,9 @@ class LinkNotesTest < Minitest::Test
   FETCH = "= Set up\n\nTakes ENV['rack'].\n\nrdoc-image:../../logo.png\n"
 
   # Code is full of brackets, and RDoc reads such a file as text in its markup.
-  def test_notes_no_link_in_a_file_that_rdoc_takes_as_plain_text = assert_empty %w[Gemfile LICENSE web/shop.js README.adoc README/Gemfile notes.txt.erb].flat_map { plain(it).links }
+  def test_notes_no_link_in_a_file_that_rdoc_takes_as_plain_text = assert_empty %w[Gemfile LICENSE web/shop.js README.adoc README/Gemfile notes.txt.erb].flat_map { [*plain(it).links, *plain(it).lookalikes] }
 
-  def test_notes_the_links_of_a_file_in_rdoc_s_markup = %w[README doc/README NOTES.TXT notes.txt doc/guide.rdoc].each { assert_equal ["'rack'", "../../logo.png"], plain(it).links.map(&:href), it }
+  def test_notes_the_links_of_a_file_in_rdoc_s_markup = %w[README doc/README NOTES.TXT notes.txt doc/guide.rdoc].each { assert_equal ["page.html: ENV['rack']", "page.html shows ../../logo.png, which is outside the project's root"], [*plain(it).lookalikes, *plain(it).links].map(&:to_s), it }
 
   def test_notes_the_anchors_of_a_file_that_rdoc_takes_as_plain_text = assert_equal Set["set-up", "label-Set+up"], plain("Rakefile").anchors["page.html"]
 

@@ -27,6 +27,9 @@ module RDoculous
     # Each link noted, in order, with its page's path in the site.
     def links: () -> Array[Link]
 
+    # Each lookalike noted, in order, with its page's path in the site.
+    def lookalikes: () -> Array[Lookalike]
+
     # The anchors noted for each page, by the page's path in the site.
     def anchors: () -> Hash[String, Set[String]]
   end

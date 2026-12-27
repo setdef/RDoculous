@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The methods of RDoc's HTML formatter that write a line's nodes and links.
+  interface _WritingNodes
+    # Writes +nodes+, plain strings and nodes of markup (RDoc's InlineParser).
+    def traverse_inline_nodes: (Array[String | Hash[Symbol, untyped]] nodes) -> untyped
+
+    # The HTML of a link to +url+, which is escaped for HTML, with the label
+    # +text+.
+    def gen_url: (String url, String text) -> String
+  end
+
+  # Has LinkNotes note each text that only looks like a link as a Lookalike: a
+  # node with a :lookalike (BracketedWords), and an address without a scheme.
+  # RDoc's HTML doesn't change.
+  module LookalikeNotes : _WritingNodes, LinkNotes
+    # Matches an address without a scheme that RDoc makes a link of.
+    BARE: Regexp
+
+    @lookalike: String?
+
+    # Writes +nodes+ as RDoc does.
+    def traverse_inline_nodes: (Array[String | Hash[Symbol, untyped]] nodes) -> untyped
+
+    # RDoc's link.
+    def gen_url: (String url, String text) -> String
+
+    private
+
+    def as: [T] (String? text) { () -> T } -> T
+
+    def note_links: (String html) -> untyped
+  end
+end

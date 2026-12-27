@@ -33,7 +33,9 @@ module RDoculous
 
     private
 
-    def note_written: (String html) -> String?
+    def note_written: (String html) -> untyped
+
+    def note_links: (String html) -> untyped
 
     def noted_page: () -> NotedPage
   end

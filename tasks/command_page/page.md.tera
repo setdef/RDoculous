@@ -77,7 +77,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 
 ## Output
 
-- **On standard error,** a build prints its progress, and the reason when it fails.
+- **On standard error,** a build prints its progress, [text that RDoc took for a link](../how-to/fix-a-build-that-stops.md#what-counts-as-a-link), and the reason when it fails.
 - **On standard output,** it ends with what RDoc counts in trunk, as `rdoc` does: the files, the classes, the methods, and how much of the code has comments. A build that fails doesn't print them, and neither does one of a site without trunk's docs, since nobody can add a comment to a release. Some of RDoc's warnings are on standard output too, and so is what `--help` and `--version` print.
 
 ## Exit statuses

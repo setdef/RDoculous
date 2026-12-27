@@ -6,6 +6,7 @@ module RDoculous
   class NotedPage
     @tag_links: TagLinks
     @links: Set[Link]
+    @lookalikes: Set[Lookalike]
 
     # The anchors noted.
     attr_reader anchors: Set[String]
@@ -17,11 +18,18 @@ module RDoculous
     # Each link and OutsideImage noted, in order, once.
     def links: () -> Array[Link]
 
+    # Each lookalike noted, in order, once.
+    def lookalikes: () -> Array[Lookalike]
+
     # Notes each link, anchor, and image from outside the project's root in
     # +text+, HTML of the page, and returns +text+.
     # Raises RuntimeError for HTML that a browser could read in more than one
     # way (HtmlPage::Ambiguity.guard).
     def html: (String text) -> String
+
+    # Notes that +html+ is the link that RDoc made of +text+, as its author wrote
+    # it, which nobody meant as one.
+    def lookalike: (String html, String text) -> Set[Lookalike]
 
     # Notes +names+ as anchors.
     def anchor: (*String names) -> Set[String]

@@ -7,6 +7,9 @@ module RDoculous
     # Each link that the build noted.
     attr_reader links: Array[Link]
 
+    # Each text that only RDoc's rules make a link, those of the first run first.
+    attr_reader lookalikes: Array[Lookalike]
+
     # The site's pages.
     attr_reader pages: Pages
 
@@ -14,13 +17,15 @@ module RDoculous
     # its pages.
     def self.of: (String folder, Array[LedNotes] notes) -> LinkCheck
 
-    # The check of +links+ in a site with +pages+.
-    def self.new: (links: Array[Link], pages: Pages) -> instance
+    # The check of +links+ and +lookalikes+ in a site with +pages+.
+    def self.new: (links: Array[Link], lookalikes: Array[Lookalike], pages: Pages) -> instance
 
-    def initialize: (links: Array[Link], pages: Pages) -> void
+    def initialize: (links: Array[Link], lookalikes: Array[Lookalike], pages: Pages) -> void
 
     # Raises Error, with a line for each broken link, when there are any.
-    def run: () -> void
+    # Otherwise reports on +console+ the lookalikes that lead nowhere
+    # (Lookalikes#report_to).
+    def run: (_Console console) -> void
 
     # A line for each link that leads nowhere, by the pages' paths, and in the
     # order noted within a page.
@@ -28,6 +33,8 @@ module RDoculous
 
     private
 
-    def leading_nowhere: () -> Array[Link]
+    def report_lookalikes: (_Console console) -> void
+
+    def leading_nowhere: [T < _Leading] (Array[T] some) -> Array[T]
   end
 end

@@ -16,7 +16,9 @@ module RDoculous
 
     def note_page(html) = noted_page.html(html)
 
-    private def note_written(html) = (noted_page.html(html) unless PlainFile.text_of?(@context))
+    private def note_written(html) = (note_links(html) unless PlainFile.text_of?(@context))
+
+    private def note_links(html) = noted_page.html(html)
 
     private def noted_page = @context.store.page_notes.of(@from_path)
   end

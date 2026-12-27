@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The method that BracketedWords needs of RDoc's parser of inline markup.
+  interface _ScanningTokens
+    # The next token of the text: its type, its text, and what it stands for, such
+    # as a node.
+    def scan_token: () -> [Symbol, String?, untyped]
+  end
+
+  # Keeps in RDoc's node of a link the text of one that only looks like a link
+  # (BracketedWord#lookalike). RDoc's HTML doesn't change.
+  module BracketedWords : _ScanningTokens
+    # The text kept in +node+, plain text or a node of RDoc's. Nil for any other
+    # than such a link.
+    def self.lookalike: (String | Hash[Symbol, untyped] node) -> String?
+
+    # Keeps the text in +node+, which RDoc made of one token, when it is such a
+    # link.
+    def self.keep_lookalike: (Hash[Symbol, untyped] node) -> String?
+
+    private
+
+    # RDoc's token.
+    def scan_token: () -> [Symbol, String?, untyped]
+  end
+end

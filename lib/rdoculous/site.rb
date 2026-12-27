@@ -30,6 +30,6 @@ module RDoculous
 
     private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, console: @console), others: BesideVersions.new(project: @project, look:).to_a)
 
-    private def check(folder, notes) = (LinkCheck.of(folder, notes).run if @project.check_links?)
+    private def check(folder, notes) = (LinkCheck.of(folder, notes).run(@console) if @project.check_links?)
   end
 end

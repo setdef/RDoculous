@@ -17,6 +17,9 @@ module RDoculous
     # Each link and OutsideImage noted, by page, once for each page that has it.
     def links: () -> Array[Link]
 
+    # Each lookalike noted, by page, once for each page that has it.
+    def lookalikes: () -> Array[Lookalike]
+
     # The anchors noted for each page, by its path.
     def anchors: () -> Hash[String, Set[String]]
 
