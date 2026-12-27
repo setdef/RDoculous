@@ -56,6 +56,14 @@ class ListingTest < Minitest::Test
 
   def test_makes_a_page_of_a_signature_in_sig_examples_with_a_listing_and_adds_its_classes = assert_equal [true, %w[Shop Shop::Cart]], page_and_classes(CART_TYPES, "sig/examples/cart.rbs")
 
+  def test_makes_a_page_of_a_ruby_file_with_a_listing_that_its_section_keeps_out_of_the_reference_and_adds_no_class = assert_equal [true, []], page_and_classes(CART, "lib/shop/cart.rb", part: quiet(RDoculous::FileTypes::RUBY))
+
+  def test_leaves_a_ruby_file_anywhere_without_a_listing_to_rdoc = assert_instance_of RDoc::Parser::Ruby, parser(name: "app/shop.rb", part: Parts.docs)
+
+  def test_reads_no_code_that_its_section_keeps_out_of_the_reference = assert_equal([nil, nil], { "lib/shop/cart.rb" => CART, "sig/shop/cart.rbs" => CART_TYPES }.map { |name, source| parser(source, name:, part: quiet) })
+
+  def test_leaves_each_page_of_a_section_that_keeps_its_code_out_of_the_reference_to_rdoc = assert_equal [RDoc::Parser::Simple, RDoculous::GitHubMarkdown::Parser], %w[lib/shop/NOTES lib/shop/notes.md].map { parser("Notes\n", name: it, part: quiet).class }
+
   def test_shows_the_source_of_a_ruby_file_of_the_reference_with_a_listing = assert_equal [[:ruby, CART]], verbatims(CART, name: "lib/shop/cart.rb", part: CODE).map { [it.format, it.text] }
 
   def test_makes_a_page = assert_predicate file, :text?
@@ -134,5 +142,7 @@ class ListingTest < Minitest::Test
 
   private def html_of(source, **) = file(source, **).description
 
-  private def page_and_classes(source, name) = file(source, name:, part: CODE).then { [it.text?, it.store.all_classes_and_modules.map(&:full_name).sort] }
+  private def quiet(listed = RDoculous::FileTypes::NONE) = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_rules: RDoculous::FileRules.new(listed:, referenced: RDoculous::FileTypes::NONE))]))
+
+  private def page_and_classes(source, name, part: CODE) = file(source, name:, part:).then { [it.text?, it.store.all_classes_and_modules.map(&:full_name).sort] }
 end

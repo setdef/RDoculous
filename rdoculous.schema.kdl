@@ -66,6 +66,9 @@ document {
         prop with-files {
             type string
         }
+        prop reference {
+            type boolean
+        }
         value {
             min 0
             max 1

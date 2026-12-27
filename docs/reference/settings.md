@@ -182,12 +182,14 @@ section "More"
 | The title | Optional. Without one, the title comes from the pattern: `docs/how-to/**` gives How To. |
 | `path` | The pattern of the files whose pages the section lists. A page is in the first section whose pattern covers it. |
 | `with-files` | Extensions without the dot, separated by commas or spaces. Case matters. Each file of these types that the section covers gets a page that shows its source. |
+| `reference` | `#true`, the default, or `#false` to keep the code in the files that the section covers out of the API reference. Their pages stay. |
 | `mode` | `pages`, the default, lists pages by title. `files` lists files and folders by name, as an editor does, and closes the other sections while a reader is on one of its pages. |
 
 - **A section with a `path` gives every Markdown and RDoc file it covers a page,** wherever the file is. Without such a section, [only the files at the project's root and in `doc/` and `docs/` have pages](site.md#files-that-get-pages).
 - **A section without a `path` lists every page that no other section covers.** When you don't write one, those pages are in a section titled Pages, after yours.
 - **A section without pages doesn't show.**
-- **A Ruby file in `lib/` or a signature in `sig/` stays in the API reference** when `with-files` gives it a page.
+- **A Ruby file in `lib/` or a signature in `sig/` stays in the API reference** when `with-files` gives it a page. To have the page alone, add `reference=#false`.
+- **A section with `reference=#false` and without a `path`** keeps the code in every file that no other section covers out of the API reference.
 
 #### `group`
 

@@ -66,6 +66,10 @@ module RDoculous
     # its source.
     def listing?: (String path) -> bool
 
+    # Whether the code in the file at +path+, a path in the version, is in the
+    # reference. A file with a listing can be in the run for that page alone.
+    def reference?: (String path) -> bool
+
     # The repository around the project's root.
     def surroundings: () -> Surroundings
 

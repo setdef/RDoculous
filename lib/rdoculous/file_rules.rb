@@ -6,11 +6,13 @@
 #++
 
 module RDoculous
-  class FileRules < Data.define(:listed)
-    def initialize(listed: FileTypes::NONE) = super
+  class FileRules < Data.define(:listed, :referenced)
+    def initialize(listed: FileTypes::NONE, referenced: EveryFile) = super
 
     DEFAULT = new
 
     def lists?(path) = listed.include?(path)
+
+    def references?(path) = referenced.include?(path)
   end
 end

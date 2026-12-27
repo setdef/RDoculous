@@ -42,6 +42,10 @@ module RDoculous
     # its source. Never true for a Markdown or RDoc file.
     def lists_file?: (String path) -> bool
 
+    # Whether the code in the file at +path+, a path in the version, is in the
+    # reference, by the rules of the section that holds the file.
+    def reference?: (String path) -> bool
+
     private
 
     def holder: (String path) -> _Section

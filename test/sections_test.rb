@@ -39,6 +39,10 @@ class SectionsTest < Minitest::Test
 
   def test_lists_no_file_without_sections = assert_equal false, RDoculous::Sections::DEFAULT.lists_file?("demos/cart.rb")
 
+  def test_references_a_file_by_the_rules_of_the_first_section_whose_pattern_covers_it = assert_equal [false, true, true], %w[demos/cart.rb demos/shop/cart.rb lib/cart.rb].map { quiet.reference?(it) }
+
+  def test_references_a_file_no_section_covers_by_the_rules_of_the_catch_all_section = assert_equal [true, false], %w[demos/shop/cart.rb lib/cart.rb].map { RDoculous::Sections.new(all: [*quiet.all, RDoculous::CatchAllSection.new(title: "Code", file_rules: QUIET)]).reference?(it) }
+
   def test_selects_a_markdown_or_rdoc_file_that_a_section_s_pattern_covers = assert_equal [true, true, false, false], %w[demos/README.md demos/drafts/notes.rdoc demos/notes.txt test/README.md].map { listing.selects?(it) }
 
   def test_selects_a_file_that_a_section_lists_by_its_type = assert_equal [true, false], %w[demos/cart.rb demos/drafts/cart.rb].map { listing.selects?(it) }
@@ -55,6 +59,14 @@ class SectionsTest < Minitest::Test
       RDoculous::CatchAllSection.new(title: "Learn More", file_rules: RDoculous::FileRules.new(listed: ruby)),
     ])
   end
+
+  QUIET = RDoculous::FileRules.new(referenced: RDoculous::FileTypes::NONE)
+
+  # The code in demos/shop is in the reference, and the rest in demos isn't.
+  private def quiet = RDoculous::Sections.new(all: [
+    RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/shop/**")),
+    RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: QUIET),
+  ])
 
   private def reference_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.rb .rbs])))])
 

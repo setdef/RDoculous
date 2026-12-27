@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A `section` of the settings can have `reference=#false`, which keeps the classes in the files that it covers out of the API reference, in every version. The files' pages stay, those that `with-files` gives them too.
+
 ### Fixed
 
 - A method keeps its type when its signature in `sig/` doesn't get docs, as with `rdoc`, such as with `exclude "sig"`. The signature still doesn't add a class, a method, or a comment. Before, the method lost its type.

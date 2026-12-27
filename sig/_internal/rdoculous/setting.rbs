@@ -40,6 +40,9 @@ module RDoculous
     # node lacks it.
     def property: (String key) -> String?
 
+    # Whether the property +key+ is #false. False when the node lacks it.
+    def off?: (String key) -> bool
+
     # Whether the node has the property +key+, whatever its value.
     def property?: (String key) -> bool
 

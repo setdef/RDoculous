@@ -8,7 +8,14 @@
 module RDoculous
   class Listing
     module Choice
-      def for(top_level, content, options, stats) = options.listing_for?(top_level) ? Listing.new(top_level, content, options, stats, reference: (super if Sources.reference?(top_level.relative_name))) : super
+      def self.without_code(parser) = (parser if parser.class.include?(RDoc::Parser::Text))
+
+      def for(top_level, content, options, stats)
+        referenced = options.reference_from?(top_level)
+        return Listing.new(top_level, content, options, stats, reference: (super if referenced)) if options.listing_for?(top_level)
+
+        referenced ? super : Choice.without_code(super)
+      end
     end
   end
 end

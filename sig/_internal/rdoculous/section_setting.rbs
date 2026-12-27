@@ -34,6 +34,8 @@ module RDoculous
 
     def file_rules: () -> FileRules
 
+    def referenced: () -> _PathSet
+
     def mode: () -> String?
 
     def groups: () -> Holders

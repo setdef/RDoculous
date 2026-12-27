@@ -21,6 +21,8 @@ module RDoculous
 
     def lists_file?(path) = holder(path).file_rules.lists?(path)
 
+    def reference?(path) = holder(path).file_rules.references?(path)
+
     private def holder(path) = holders.holder(path) || catch_all
 
     private def holders = Holders.new(all:)

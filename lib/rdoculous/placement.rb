@@ -9,6 +9,8 @@ module RDoculous
   module Unplaced
     def self.listing?(_path) = false
 
+    def self.reference?(_path) = true
+
     def self.surroundings = Surroundings::NONE
 
     def self.read(_paths) = {}
@@ -22,6 +24,8 @@ module RDoculous
     def listing?(path) = part.listing?(path)
 
     def listing_for?(file) = listing?(file.relative_name)
+
+    def reference_from?(file) = part.reference?(file.relative_name)
 
     def surroundings = part.surroundings
 

@@ -78,6 +78,18 @@ exclude "lib" "sig"
 ```
 <!-- SPDX-SnippetEnd -->
 
+To keep a page of each file and leave out only the classes, give the folder a section [with `reference=#false`](../reference/settings.md#section):
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+section "Inside Shop" path="{lib,sig}/shop/internal/**" with-files="rb,rbs" reference=#false
+```
+<!-- SPDX-SnippetEnd -->
+
 ### Leave out one class
 
 If nothing else is in the class's files, exclude them, as with a folder: `exclude "lib/shop/hidden.rb" "sig/shop/hidden.rbs"`.

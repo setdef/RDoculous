@@ -18,6 +18,8 @@ class SectionSettingTest < Minitest::Test
   def test_gives_a_catch_all_section_the_file_types_of_its_with_files = assert_equal %w[.rb], of(%(section "Learn More" with-files="rb"
 )).file_rules.listed.extensions
 
+  def test_keeps_its_files_out_of_the_reference_only_when_its_setting_says_so = assert_equal [true, true, false, false], ["", " reference=#true", " reference=#false", %( path="examples/**" reference=#false)].map { of("section \"Examples\"#{it}\n").file_rules.references?("examples/cart.rb") }
+
   def test_is_titled_by_its_setting_s_first_argument = assert_equal "Guides", of(%(section "Guides" "More" path="docs/**"\n)).title
 
   def test_reads_its_groups_from_its_setting_in_order_from_its_folder = assert_equal(

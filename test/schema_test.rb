@@ -53,6 +53,10 @@ section "Learn More" with-files="rb"
   def test_finds_with_files_of_the_wrong_type = assert_equal ["1: with-files takes a string, not #true"], faults(%(section path="demos/**" with-files=#true
 ))
 
+  def test_passes_a_section_s_reference = assert_empty faults(%(section path="examples/**" reference=#false\nsection "Learn More" reference=#true\n))
+
+  def test_finds_a_reference_of_the_wrong_type = assert_equal ['1: reference takes a boolean, not "no"'], faults(%(section path="examples/**" reference="no"\n))
+
   def test_passes_a_section_s_mode = assert_empty faults(%(section path="examples/**" mode="files"\nsection path="docs/**" mode="pages"\nsection "Learn More" mode="files"\n))
 
   def test_finds_a_mode_it_doesn_t_list = assert_equal ['1: mode takes pages or files, not "file"'], faults(%(section path="examples/**" mode="file"\n))

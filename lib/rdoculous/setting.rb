@@ -27,6 +27,8 @@ module RDoculous
 
     def property(key) = @node.get(key)&.as_string&.to_s
 
+    def off?(key) = @node.get(key)&.as_bool == false
+
     def property?(key) = @node.entry(key) ? true : false
 
     def children? = @node.iter_children.any?

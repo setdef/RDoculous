@@ -11,14 +11,22 @@ module RDoculous
     # The types of the files that get a page showing their source.
     attr_reader listed: FileTypes
 
-    # The rules of a section with a listing for each of the types +listed+, by
-    # default none.
-    def self.new: (?listed: FileTypes) -> instance
+    # The files whose code is in the reference.
+    attr_reader referenced: _PathSet
 
-    def initialize: (?listed: FileTypes) -> void
+    # The rules of a section with a listing for each file of the types +listed+,
+    # by default none, and the code of the files +referenced+, by default all of
+    # them, in the reference.
+    def self.new: (?listed: FileTypes, ?referenced: _PathSet) -> instance
+
+    def initialize: (?listed: FileTypes, ?referenced: _PathSet) -> void
 
     # Whether the file at +path+, a path in the version, gets a page showing its
     # source.
     def lists?: (String path) -> bool
+
+    # Whether the code in the file at +path+, a path in the version, is in the
+    # reference.
+    def references?: (String path) -> bool
   end
 end

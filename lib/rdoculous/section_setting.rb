@@ -27,7 +27,9 @@ module RDoculous
 
     private def pattern = @setting.property("path")&.then { around.pattern(it) }
 
-    private def file_rules = FileRules.new(listed: FileTypes.of(@setting.property("with-files")))
+    private def file_rules = FileRules.new(listed: FileTypes.of(@setting.property("with-files")), referenced:)
+
+    private def referenced = @setting.off?("reference") ? FileTypes::NONE : EveryFile
 
     private def folders = pattern&.folders || []
 
