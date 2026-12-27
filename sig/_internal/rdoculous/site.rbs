@@ -37,6 +37,8 @@ module RDoculous
 
     def write: (String folder, String sheets) -> void
 
+    def review: (String folder, Array[LedNotes] notes) -> void
+
     def check: (String folder, Array[LedNotes] notes) -> void
   end
 end

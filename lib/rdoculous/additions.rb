@@ -11,7 +11,9 @@ module RDoculous
 
     def left_out = [*version.rdoc_options.left_out, *run.left_out, *markdown.left_out]
 
-    def page_files = markdown.page_files
+    def notes(store, files) = LedNotes.of(store, markdown.page_files, version_paths(files))
+
+    private def version_paths(files) = VersionPaths.of(version, run.paths, files.keys)
 
     private def linked = version.copies(run.linked_files)
 

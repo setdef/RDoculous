@@ -6,8 +6,10 @@
 #++
 
 module RDoculous
-  class LedNotes < Data.define(:notes, :folder, :files)
-    def self.of(store, folder, files) = new(notes: store.page_notes.anchor_all(ClassPageAnchors.new(store).to_h), folder:, files:)
+  class LedNotes < Data.define(:notes, :files, :version_paths)
+    def self.of(store, files, version_paths) = new(notes: store.page_notes.anchor_all(ClassPageAnchors.new(store).to_h), files:, version_paths:)
+
+    def folder = version_paths.folder
 
     def links = notes.links.map { it.in(folder) }
 

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # Two files that are one on their disk, so that the folder has only one of them.
+  class FileMerge < Merge
+    # The message about files, before the list of them.
+    HEADING: String
+
+    # HEADING.
+    def heading: () -> String
+
+    # The place of files in a list of merges.
+    def rank: () -> Integer
+
+    # The two names, as a line of a message has them.
+    def to_s: () -> String
+  end
+end

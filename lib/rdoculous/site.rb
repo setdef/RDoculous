@@ -25,10 +25,15 @@ module RDoculous
 
     private def write(folder, sheets)
       look = Theme::Look.of(@project, sheets)
-      check(folder, assembly(folder, look).write)
+      review(folder, assembly(folder, look).write)
     end
 
     private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, console: @console), others: BesideVersions.new(project: @project, look:).to_a)
+
+    private def review(folder, notes)
+      check(folder, notes)
+      MergeReport.of(folder, notes).report_to(@console)
+    end
 
     private def check(folder, notes) = (LinkCheck.of(folder, notes).run(@console) if @project.check_links?)
   end

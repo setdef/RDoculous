@@ -95,6 +95,8 @@ In your CI service or on your computer:
 
 4. Upload the contents of `public`.
 
+Build the site that you publish on Linux, as CI services do. The disks of macOS and Windows usually ignore case, and [a site built there can lose pages](../reference/site.md#disks-that-ignore-case) on a server.
+
 The site works at any address, in a folder of a larger site too, because the links between its pages are relative.
 
 ## When your docs are at two addresses

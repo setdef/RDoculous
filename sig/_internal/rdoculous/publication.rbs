@@ -23,13 +23,12 @@ module RDoculous
     # and writes a Markdown file beside each page and the llms.txt, except where
     # a copied file is. Reports each file that the run left out, and each page
     # without a Markdown file. Returns the pages' links, anchors, and Markdown
-    # files, by paths in the version's own folder of the site.
+    # files, by paths in the version's own folder of the site, with the paths of
+    # its pages and copied files.
     def publish: (RDoc::Store store, Pathname folder) -> LedNotes
 
     private
 
     def additions: (RDoc::Store store) -> Additions
-
-    def notes: (RDoc::Store store, Additions added) -> LedNotes
   end
 end

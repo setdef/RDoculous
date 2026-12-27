@@ -37,6 +37,8 @@ RDoc also makes links of some text that you never meant as one, such as `row[i]`
 
 `rdoc` writes some broken links itself. When a file's name has a `?` or a `#`, the links to its page in the sidebar and from an `rdoc-ref:` lead nowhere, and so does the page's canonical address, because a browser takes the character for the end of the path. On your site, each of them has an escape in place of the character, and leads to the page.
 
+On a disk that ignores case, `rdoc` writes folders such as `Docs/` and `docs/` as one, and says nothing. RDoculous writes them as one too, and [prints each pair](../reference/site.md#disks-that-ignore-case) when the build ends.
+
 ## Files from elsewhere stay out
 
 An `:include:` can have the path of any file on your computer, and a symbolic link in your project can lead to one. `rdoc` follows both. RDoculous builds releases that you may not have looked at in years, for a site on the internet, and a private key shouldn't end up there. So [it skips the symbolic links and stops at the `:include:`](your-code.md#what-it-could-publish-by-accident).

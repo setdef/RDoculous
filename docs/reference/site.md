@@ -136,6 +136,27 @@ In your Markdown, link to the files, not to these addresses: [a link to `docs/gu
 
 In a comment or an `.rdoc` file, an address leads from the comment's page, as with `rdoc`. One that starts with `/` leads from [the project's root](settings.md#the-projects-root) when a file is there, so `rdoc-image:/docs/chart.png` shows that image from a comment on any class. When there is no such file, or you [exclude](settings.md#exclude) it, the address leads from the root of your website, as with `rdoc`. So `{About us}[/about.html]` can lead to a page outside your docs, and RDoculous doesn't check that the page is there. To link to a heading of a Markdown file from any class, write `docs/guide.md@Set+up`, or `{setting up}[rdoc-ref:docs/guide.md@Set+up]` to choose the words.
 
+## Disks that ignore case
+
+The disks of macOS and Windows usually ignore case: `Docs` and `docs` are one name there. A project with the module `Docs` and pages in `docs/` needs a folder of each name, and such a disk has one folder for both. On a server that tells case apart, as most do, the links to one of the two lead nowhere. Of two files whose names differ only in case, such as the pages of the classes `Shop::Api` and `Shop::API`, the site has only one.
+
+The build finishes and puts the site in place, and prints each pair, with the versions that it's in:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+rdoculous: this disk ignores case, so each of these pairs of folders is one folder on it. On a server that tells case apart, as most do, links to one folder of each pair lead nowhere. A build on Linux, as in CI, gives a site that works everywhere:
+  Docs/ and docs/, in trunk and v1.2.0
+rdoculous: this disk ignores case, so each of these pairs of files is one file on it, and the site has only one of the two. On a server that tells case apart, as most do, links to one of each pair lead nowhere. A build on Linux, as in CI, gives a site that works everywhere:
+  Shop/API.html and Shop/Api.html, in trunk
+```
+<!-- SPDX-SnippetEnd -->
+
+Each path is from the folder of a version, such as `trunk/`.
+
 ## Files for AI agents
 
 - **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. The copy of a page with hundreds of lists inside each other has a link to the page in place of the text. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.

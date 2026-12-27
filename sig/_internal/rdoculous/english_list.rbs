@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # A list as a sentence has it: "a and b", or "a, b, and c".
+  class EnglishList < Data
+    # What the list is of, in order.
+    attr_reader items: Array[String]
+
+    # The list of +items+.
+    def self.new: (items: Array[String]) -> instance
+
+    def initialize: (items: Array[String]) -> void
+
+    # The list.
+    def to_s: () -> String
+
+    private
+
+    def series: () -> String
+  end
+end

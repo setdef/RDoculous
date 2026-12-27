@@ -438,6 +438,15 @@ Traps:
 - Never write through a link in the output folder, which can lead anywhere on the computer.
 - On Windows, a rename onto a file that another process has open fails (checked 2026-12-17 with Ruby 4.1.0-preview2 on NTFS), so a web server that has a page open stops the build partway through the move.
 
+### Names that a disk takes for one
+
+A disk that ignores case can't have both `Docs/`, the folder of a module's classes, and `docs/`, a folder of pages. RDoc writes one folder, and a server that tells case apart then finds nothing at the other name. The build says so, and finishes, because the site works where it was built and nobody can rename what is in a release.
+
+- **RDoculous asks the disk** whether each path of a run is in its folder under that name, and doesn't compare letters itself. Disks differ in which names they take for one, and a disk that keeps every name has each path as it is, so there the build says nothing.
+- **The paths come from the run,** because a folder has lost the second name once both are written.
+- **The check reads the hidden folder,** which has only what this build writes. A file that an earlier build left in the output folder keeps its name there, whatever this build calls it.
+- **Only the versions' folders are checked.** The latest folder, and a root that has the latest docs, repeat a version.
+
 ## Settings
 
 Settings come from the checkout before any version builds, so a wrong file stops the build first, and every version has the same settings.

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- When the disk that you build on ignores case, as on macOS and Windows, and two folders or files of the site differ only in case, the build prints each pair and the versions that it's in. Such a site can lose pages on a server that tells case apart. The build still finishes.
+
 ## [0.12.4] - 2026-12-27
 
 ### Fixed

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The paths of a version's pages and of its other files, in the folder that
+  # the site has for them.
+  class VersionPaths < Data
+    # The version's label.
+    attr_reader label: String
+
+    # The folder of the site.
+    attr_reader folder: SiteFolder
+
+    # The paths, from the folder.
+    attr_reader paths: Array[String]
+
+    # The paths of +version+, whose docs have the pages +pages+ and the files
+    # +files+. A page's Markdown file is left out.
+    def self.of: (_Version version, Set[String] pages, Array[String] files) -> VersionPaths
+
+    # The +paths+ of the version +label+ in +folder+.
+    def self.new: (label: String, folder: SiteFolder, paths: Array[String]) -> instance
+
+    def initialize: (label: String, folder: SiteFolder, paths: Array[String]) -> void
+
+    def self.names: (Set[String] pages, Array[String] files) -> Array[String]
+
+    # The merges among the paths, in the site in the folder +site+, each as the
+    # line of this version.
+    def merge_lines: (String site) -> Array[MergeLine]
+
+    private
+
+    def merges: (String site) -> Array[Merge]
+  end
+end
