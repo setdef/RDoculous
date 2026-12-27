@@ -5,23 +5,10 @@
 
 require "stringio"
 require_relative "../test_helper"
+require_relative "../support/version_in_memory"
 require_relative "../support/cart_source"
 
 class ReferenceTest < Minitest::Test
-  Version = Data.define(:files, :others, :main_page) do
-    def folder = RDoculous::SiteFolder.new(["v1.2"])
-    def label = "v1.2.3"
-    def copies(paths) = files.merge(others).slice(*paths)
-    def publishable = RDoculous::PublishableFiles.new(listed: files.keys + others.keys, sources: RDoculous::Sources::DEFAULT)
-    def hosting = RDoculous::NoHosting::NONE
-    def surroundings = RDoculous::Surroundings::NONE
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def documented = files
-    def supplies = RDoculous::Supplies::NONE
-    def summary = nil
-    def released? = true
-  end
-
   def test_makes_the_readme_the_main_page = in_folder do |site, folder|
     write({ "README.md" => "# Shop\n\nThe shop's README.\n", "doc/guide.md" => "# Guide\n" }, site)
 
@@ -242,7 +229,7 @@ class ReferenceTest < Minitest::Test
 
   def test_says_which_example_rdoc_can_t_parse_after_the_docs = in_folder do |site, _folder|
     err = StringIO.new
-    version = Version.new({ "sig/shop.rbs" => "class Shop\n  def a: (\nend\n", "examples/cart/README.md" => "# Cart\n" }, {}, RDoculous::MainPage::DEFAULT)
+    version = version({ "sig/shop.rbs" => "class Shop\n  def a: (\nend\n", "examples/cart/README.md" => "# Cart\n" })
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
     RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:), version:, console: RDoculous::Console.new(out: StringIO.new, err:)).write(site)
 
@@ -293,10 +280,12 @@ class ReferenceTest < Minitest::Test
   CODE = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.rb .rbs])))]))
 
   private def write(files, site, others: {}, style_sheets: [], main_page: nil, sidebar: RDoculous::Sidebar::DEFAULT)
-    version = Version.new(files, others, RDoculous::MainPage.new(names: [main_page].compact))
+    version = version(files, others:, sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(names: [main_page].compact), sections: sidebar.sections))
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
     RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: style_sheets), sidebar:), version:).write(site)
   end
+
+  private def version(files, **) = VersionInMemory.new("v1.2.3", RDoculous::SiteFolder.new(["v1.2"]), files, **)
 
   private def with_style_sheet(text)
     Dir.mktmpdir do |folder|

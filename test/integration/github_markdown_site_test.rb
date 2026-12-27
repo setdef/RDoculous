@@ -4,21 +4,9 @@
 # SPDX-License-Identifier: MIT-0
 
 require_relative "../test_helper"
+require_relative "../support/version_in_memory"
 
 class GitHubMarkdownSiteTest < Minitest::Test
-  Version = Data.define(:label, :folder, :files) do
-    def main_page = RDoculous::MainPage::DEFAULT
-    def copies(paths) = files.merge(IMAGES).slice(*paths)
-    def hosting = RDoculous::NoHosting::NONE
-    def surroundings = RDoculous::Surroundings::NONE
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def documented = files
-    def publishable = RDoculous::PublishableFiles.new(listed: files.keys, sources: RDoculous::Sources::DEFAULT)
-    def supplies = RDoculous::Supplies::NONE
-    def summary = nil
-    def released? = true
-  end
-
   FILES = {
     "README.md" => "# Shop\n\nSee [the guide](doc/guide.md).\n",
     "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n\n```ruby\ndef shop = 1\n```\n",
@@ -30,7 +18,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
 
   IMAGES = { "doc/images/chart.png" => "PNG" }.freeze
 
-  VERSION = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES)
+  VERSION = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES, others: IMAGES)
 
   def setup
     @site = Dir.mktmpdir("rdoculous-github-markdown-test-")

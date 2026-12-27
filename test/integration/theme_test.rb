@@ -210,7 +210,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
 end
 
 class ThemeOfOneVersionTest < Minitest::Test
-  VERSION = ThemedDocs::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES)
+  VERSION = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES)
 
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")

@@ -93,7 +93,7 @@ class MarkdownVersionsTest < Minitest::Test
       repository.write(release).commit(tag:)
     end
     repository.write(files.merge(RDoculous::SettingsFile::PATH => %(name "Shop"\n#{settings}))).commit
-    RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)), output: @public, console: RDoculous::NoConsole::NONE).build
+    RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")), output: @public, console: RDoculous::NoConsole::NONE).build
   ensure
     repository&.delete
   end

@@ -5,25 +5,10 @@
 
 require "stringio"
 require_relative "../test_helper"
+require_relative "../support/version_in_memory"
 require_relative "../support/nested_lists"
 
 class UnparseableFilesTest < Minitest::Test
-  Version = Data.define(:files) do
-    def folder = RDoculous::SiteFolder.new(["v0.9"])
-    def label = "v0.9.1"
-    def main_page = RDoculous::MainPage::DEFAULT
-    def read(paths) = files.slice(*paths)
-    def copies(paths) = read(paths)
-    def hosting = RDoculous::NoHosting::NONE
-    def surroundings = RDoculous::Surroundings::NONE
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def documented = files
-    def publishable = RDoculous::PublishableFiles.new(listed: files.keys, sources: RDoculous::Sources::DEFAULT)
-    def supplies = RDoculous::Supplies::NONE
-    def summary = nil
-    def released? = true
-  end
-
   BROKEN_SIGNATURE = "class Event\n  def name: (\nend\n"
 
   def setup
@@ -101,7 +86,7 @@ class UnparseableFilesTest < Minitest::Test
   end
 
   private def build(files)
-    version = Version.new(files)
+    version = VersionInMemory.new("v0.9.1", RDoculous::SiteFolder.new(["v0.9"]), files)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
     RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:), version:, console: RDoculous::Console.new(out: StringIO.new, err: @err)).write(@site)
   end

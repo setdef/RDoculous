@@ -5,22 +5,9 @@
 
 require "stringio"
 require_relative "../test_helper"
+require_relative "../support/version_in_memory"
 
 class MarkdownFilesTest < Minitest::Test
-  Version = Data.define(:files, :others, :hosting) do
-    def surroundings = RDoculous::Surroundings::NONE
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def documented = files
-    def supplies = RDoculous::Supplies::NONE
-    def folder = RDoculous::SiteFolder.new(["v1.2"])
-    def label = "v1.2.3"
-    def main_page = RDoculous::MainPage::DEFAULT
-    def copies(paths) = files.merge(others).slice(*paths)
-    def publishable = RDoculous::PublishableFiles.new(listed: [*files, *others].map(&:first), sources: RDoculous::Sources::DEFAULT)
-    def summary = nil
-    def released? = true
-  end
-
   FILES = {
     "README.md" => "# Shop\n\nRead [the guide](doc/guide.md#start), and see Shop.\n",
     "doc/guide.md" => "# The guide\n\n## Start\n\nBack to [the README](../README.md).\n",
@@ -142,7 +129,7 @@ class MarkdownFilesTest < Minitest::Test
   private def build(files = FILES, others: {}, theme: RDoculous::Theme, hosting: RDoculous::NoHosting::NONE)
     FileUtils.rm_rf(path("."))
     err = StringIO.new
-    version = Version.new(files, others, hosting)
+    version = VersionInMemory.new("v1.2.3", RDoculous::SiteFolder.new(["v1.2"]), files, others:, hosting:)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
     @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, console: RDoculous::Console.new(out: StringIO.new, err:)).write(@site)
     err.string

@@ -247,7 +247,7 @@ class SettingsFileTest < Minitest::Test
   def test_s_given_file_reads_the_style_sheet_from_the_project
     repository = Repository.new.write("README.md" => "# Shop\n", "doc/custom.css" => "body {}\n").commit
     File.write(File.join(@root, "site.kdl"), %(style-sheet "doc/custom.css"\n))
-    checkout = RDoculous::Checkout.at(repository.root, output: nil)
+    checkout = RDoculous::Checkout.at(repository.root, output: "doc")
     project = RDoculous::Project.of(checkout, RDoculous::SettingsFile::Given.new("site.kdl", folder: @root, head: checkout.head))
 
     Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.style(folder).sheets.map { File.read(it) } }
@@ -281,7 +281,7 @@ class SettingsFileTest < Minitest::Test
     repository.write(files).commit
     tags.each { repository.git("tag", it) }
     write(repository.root, text) if text
-    yield RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+    yield RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc"))
   ensure
     repository&.delete
   end
@@ -291,7 +291,7 @@ class SettingsFileTest < Minitest::Test
     File.symlink(link.last, File.join(repository.root, link.first)) if link
     repository.commit
     write(repository.root, text.sub("ROOT", repository.root))
-    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)) }.message
+    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")) }.message
   ensure
     repository&.delete
   end

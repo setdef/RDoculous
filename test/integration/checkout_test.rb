@@ -8,7 +8,7 @@ require_relative "../test_helper"
 require_relative "../support/shop"
 
 class CheckoutTest < Minitest::Test
-  def test_reads_a_repository_from_git_at_its_root = assert_equal [RDoculous::GitCheckout, Shop.repository.root], RDoculous::Checkout.at(File.join(Shop.repository.root, "doc"), output: nil).then { [it.class, it.root] }
+  def test_reads_a_repository_from_git_at_its_root = assert_equal [RDoculous::GitCheckout, Shop.repository.root], RDoculous::Checkout.at(File.join(Shop.repository.root, "doc"), output: "doc").then { [it.class, it.root] }
 
   def test_takes_the_nearest_folder_with_a_settings_file_as_the_root
     repository = Repository.new.write({ "gems/cart/lib/cart.rb" => "", "gems/tea/README.md" => "# Tea\n" }.merge(settings("", "gems/cart", "gems/cart/lib/old")))
@@ -32,13 +32,13 @@ class CheckoutTest < Minitest::Test
     File.write(path, "")
     system("git", "init", "--quiet", File.join(folder, "shop"), exception: true)
 
-    assert_equal RDoculous::RealFolder.of(File.join(folder, "shop")).path, RDoculous::Checkout.at(File.join(folder, "shop"), output: nil).root
+    assert_equal RDoculous::RealFolder.of(File.join(folder, "shop")).path, RDoculous::Checkout.at(File.join(folder, "shop"), output: "doc").root
   end
 
-  def test_says_nothing_of_where_it_reads_a_repository = assert_empty announced(RDoculous::Checkout.at(Shop.repository.root, output: nil))
+  def test_says_nothing_of_where_it_reads_a_repository = assert_empty announced(RDoculous::Checkout.at(Shop.repository.root, output: "doc"))
 
   def test_reads_a_folder_that_no_repository_holds_from_the_folder = Dir.mktmpdir do |folder|
-    assert_equal "rdoculous: reading the files in #{RDoculous::RealFolder.of(folder).path}, since no git repository holds it\n", announced(RDoculous::Checkout.at(folder, output: nil))
+    assert_equal "rdoculous: reading the files in #{RDoculous::RealFolder.of(folder).path}, since no git repository holds it\n", announced(RDoculous::Checkout.at(folder, output: "doc"))
   end
 
   def test_leaves_the_output_folder_out_of_a_folder_that_no_repository_holds = Dir.mktmpdir do |folder|
@@ -51,7 +51,7 @@ class CheckoutTest < Minitest::Test
   private def settings(*folders) = folders.to_h { [File.join(*it, RDoculous::SettingsFile::PATH).delete_prefix("/"), ""] }
 
   # Each root by the folder that it's found from, both from the repository's root.
-  private def roots(repository, *folders) = folders.to_h { [it, RDoculous::Checkout.at(File.join(repository.root, it), output: nil).root.delete_prefix(repository.root).delete_prefix("/")] }
+  private def roots(repository, *folders) = folders.to_h { [it, RDoculous::Checkout.at(File.join(repository.root, it), output: "doc").root.delete_prefix(repository.root).delete_prefix("/")] }
 
   private def announced(checkout) = StringIO.new.tap { checkout.announce(RDoculous::Console.new(out: StringIO.new, err: it)) }.string
 end

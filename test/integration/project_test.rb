@@ -30,7 +30,7 @@ class ProjectTest < Minitest::Test
 
   def test_has_a_folder_for_each_release_with_versions_patch
     repository = Repository.new.write(README.merge(RDoculous::SettingsFile::PATH => "versions patch\n")).commit(tag: "v1.0.0").commit(tag: "v1.0.1.rc1").commit(tag: "v1.0.1")
-    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc"))
 
     assert_equal [%w[trunk trunk], %w[v1.0.1 v1.0.1], %w[v1.0.0 v1.0.0]], project.versions.map { [it.label, it.folder.path] }
   ensure
@@ -39,7 +39,7 @@ class ProjectTest < Minitest::Test
 
   def test_has_only_trunk_as_its_latest_version_with_versions_trunk
     repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions trunk\n").commit(tag: "v1.0.0")
-    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc"))
 
     assert_equal [%w[trunk trunk]], project.versions.map { [it.label, it.folder.path] }
     assert_same project.versions.first, project.latest
@@ -49,7 +49,7 @@ class ProjectTest < Minitest::Test
 
   def test_has_only_its_latest_release_in_latest_with_versions_latest
     repository = Repository.new.write(README.merge(RDoculous::SettingsFile::PATH => "versions latest\n")).commit(tag: "v1.0.0").commit(tag: "v1.1.0").commit(tag: "v1.2.0.rc1")
-    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc"))
 
     assert_equal [%w[v1.1.0 latest]], project.versions.map { [it.label, it.folder.path] }
     assert_same project.versions.first, project.latest
@@ -59,7 +59,7 @@ class ProjectTest < Minitest::Test
 
   def test_has_only_trunk_with_versions_latest_before_its_first_release
     repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\n").commit
-    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
+    project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc"))
 
     assert_equal [%w[trunk trunk]], project.versions.map { [it.label, it.folder.path] }
   ensure
@@ -92,10 +92,10 @@ class ProjectTest < Minitest::Test
   def test_stops_at_a_repository_that_git_can_t_read
     repository = Repository.new
 
-    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)).versions.first.files }
+    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")).versions.first.files }
   ensure
     repository&.delete
   end
 
-  private def project = RDoculous::Project.of(RDoculous::Checkout.at(File.join(Shop.repository.root, "doc"), output: nil))
+  private def project = RDoculous::Project.of(RDoculous::Checkout.at(File.join(Shop.repository.root, "doc"), output: "doc"))
 end

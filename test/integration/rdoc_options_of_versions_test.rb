@@ -228,5 +228,5 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
   private def with_options(options) = { **FILES, ".rdoc_options" => options }
 
-  private def site(root, output) = RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(root, output: nil)), output:, console: RDoculous::Console.new(out: StringIO.new, err: @err = StringIO.new))
+  private def site(root, output) = RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(root, output: "doc")), output:, console: RDoculous::Console.new(out: StringIO.new, err: @err = StringIO.new))
 end

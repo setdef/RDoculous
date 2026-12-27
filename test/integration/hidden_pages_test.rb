@@ -4,22 +4,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "../test_helper"
+require_relative "../support/version_in_memory"
 
 class HiddenPagesTest < Minitest::Test
-  Version = Data.define(:label, :folder, :files) do
-    def main_page = RDoculous::MainPage::DEFAULT
-    def copies(paths) = files.slice(*paths)
-    def hosting = RDoculous::NoHosting::NONE
-    def surroundings = RDoculous::Surroundings::NONE
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def documented = files
-    def publishable = RDoculous::PublishableFiles.new(listed: files.keys, sources: RDoculous::Sources::DEFAULT)
-    def supplies = RDoculous::Supplies::NONE
-    def summary = nil
-    def released? = true
-  end
-
-  VERSION = Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), {
+  VERSION = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), {
     "README.md" => "# Shop\n\nSee [the archived notes](docs/archived/notes.md).\n",
     "AGENTS.md" => "# Agents\n",
     "docs/guide.md" => "# Guide\n",
