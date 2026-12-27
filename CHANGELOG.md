@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `with-files` gives a page to each file of the types it lists, `.erb`, `.yml`, and `.svg` files included. Before, the build skipped files of the types that RDoc drops, without saying so. A link to such a file leads to its page. A page that shows it, such as with `![logo](docs/logo.svg)`, has a copy of the file, and so does a link in raw HTML in a comment. Before, the build stopped at such a link to a file that had a page, such as a `.rb` file, as at a link that leads nowhere. For a file whose bytes aren't text, the build leaves out the page and names the file.
+- In a Markdown file, an `id` of raw HTML that starts like a footnote's, with `fn-` or `fnref-`, gets the `user-content-` prefix, as other ids do and as on GitHub, and a link on the page to it follows. So beside a footnote with the id `fn-1`, raw HTML can have `id="fn-1"` too, and each link leads to its own. Before, the `id` stayed as written, and links to the two led to whichever came first. The address of such an element on your site ends in `#user-content-fn-1`, and before, in `#fn-1`.
+
 ## [0.12.0] - 2026-12-27
 
 ### Changed
