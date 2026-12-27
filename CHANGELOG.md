@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- In the default theme, "On This Page" has the text of each heading alone, as with `rdoc`. Since 0.10.4, it had the member's name before a heading from a member's comment, as in "#open: Example". On a page without headings, it is there without entries, as with `rdoc`, where it was missing.
 - Raw HTML in a comment in Markdown is on the page as `rdoc` writes it, also when a browser could read it in more than one way, such as a `<script>` after an open `<frameset>`. The build says that it can't check the links in such HTML. Before, it stopped the build.
 - A build prints how many files, classes, and methods trunk has, and how much of them is documented, on standard output, as `rdoc` does. Before, it didn't print these counts.
 

@@ -387,11 +387,6 @@ header.top-navbar .navbar-brand {
   height: 100%;
 }
 
-/* Aliki lists each heading that has an id, and without any, its script leaves "On This Page" over an empty list. */
-body:not(:has(main :is(h1, h2, h3)[id])) .rdoculous-aside #table-of-contents {
-  display: none;
-}
-
 .rdoculous-actions-first {
   display: none;
 }
