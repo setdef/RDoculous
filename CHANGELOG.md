@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** In a Git repository, each version of your site has docs of [the files that `rdoc` documents](docs/reference/site.md#files-that-get-pages). Before, it had the README, the Markdown and RDoc files at the project's root and in `doc/` and `docs/`, the Ruby files in `lib/`, and the signatures in `sig/`, whatever a `.document` file or the `exclude` in `.rdoc_options` said.
@@ -18,8 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `with-files` gives a page to each file of the types it lists, `.erb`, `.yml`, and `.svg` files included. Before, the build skipped files of the types that RDoc drops, without saying so. A link to such a file leads to its page. A page that shows it, such as with `![logo](docs/logo.svg)`, still has a copy of the file, and so does a link in raw HTML in a comment. For a file whose bytes aren't text, the build leaves out the page and names the file.
-- A footnote in a Markdown file can have a name, such as `[^issue]`, as on GitHub. Before, a build stopped at it, as at a link that leads nowhere, unless the name started with a digit. When raw HTML on the page has the id of a footnote, such as `fn-1`, each link leads to its own. Before, both led to whichever came first.
+- A footnote in a Markdown file can have a name, such as `[^issue]`, as on GitHub. Before, a build stopped at it, as at a link that leads nowhere, unless the name started with a digit.
 - A build leaves out a file whose lists nest too deep for RDoc, and names it, as it does with a file that RDoc can't parse. RDoc can read such lists in a long AsciiDoc file, and `rdoc` then stops with "stack level too deep". The Markdown copy of a page whose lists nest too deep for Markdown has a link to the page in place of its text. Before, each of them ended the build with a Ruby backtrace.
 - A build doesn't stop at code in a comment or an `.rdoc` file that RDoc makes a link of, such as `row[i]` or `ENV['PORT']`. It prints the texts that lead nowhere, each once with a page that has it, says how to write them as code, and goes on. `{text}[target]` counts as a link whatever its target is, and `word[target]` only when the target is a URL, or a file's path or name with its extension, such as `docs/guide.md`. A web address without `https://` by itself in the text, such as `www.example.com`, doesn't count either. `check-links #false` turns off these lines too.
 - In a gem's folder, a link in RDoc's `link:` scheme to a file elsewhere in the repository, such as `link:../../CONTRIBUTING.md`, leads to it on GitHub, GitLab.com, or Codeberg, as other links do. Before, it stopped the build as a link that leads nowhere.
@@ -489,7 +490,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/setdef/RDoculous/releases/tag/v0.12.0
 [0.11.1]: https://github.com/setdef/RDoculous/releases/tag/v0.11.1
 [0.11.0]: https://github.com/setdef/RDoculous/releases/tag/v0.11.0
 [0.10.4]: https://github.com/setdef/RDoculous/releases/tag/v0.10.4
