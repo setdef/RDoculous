@@ -34,6 +34,8 @@ module RDoculous
 
     def hosted: () -> String?
 
+    def as_read: () -> FileLink
+
     def unpaged: () -> String?
   end
 end

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # RDoc's link: scheme, as in link:docs/guide_md.html.
+  module LinkScheme
+    # Matches a URL in the scheme, and captures its path.
+    PATH: Regexp
+
+    # When the URL of +link+ is in the scheme, the link to its path, read from
+    # the root of the version's docs. Otherwise +link+.
+    def self.read: (FileLink link) -> FileLink
+  end
+end

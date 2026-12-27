@@ -19,7 +19,9 @@ module RDoculous
 
     private def led = store.linked_page(link) || hosted || unpaged
 
-    private def hosted = (store.hosted(link) unless IMAGE.match?(link.url))
+    private def hosted = (store.hosted(as_read) unless IMAGE.match?(link.url))
+
+    private def as_read = LinkScheme.read(link)
 
     # RDoc leaves the path of a link: URL as it is.
     private def unpaged = ("link:#{link.from_root}" if PAGE.match?(link.in_version.to_s))

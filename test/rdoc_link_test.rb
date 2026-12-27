@@ -17,6 +17,8 @@ class RDocLinkTest < Minitest::Test
 
   def test_leads_to_the_address_of_what_the_repository_has_outside_the_project = assert_equal %w[https://example.com/CONTRIBUTING.md#tests https://example.com/lib/shop.rb https://example.com/docs], %w[../../../CONTRIBUTING.md#tests ../../../lib/shop.rb ../../../docs/].map { url(it, part: AROUND) }
 
+  def test_reads_the_path_of_a_link_url_from_the_root_to_lead_it_to_the_host = assert_equal "https://example.com/CONTRIBUTING.md#tests", url("link:../../CONTRIBUTING.md#tests", part: AROUND)
+
   def test_leaves_a_link_to_what_the_repository_lacks_as_written = assert_equal "../../../gone.md", url("../../../gone.md", part: AROUND)
 
   def test_leaves_an_image_from_outside_the_project_as_written = assert_equal "../../../logo.png", url("../../../logo.png", part: AROUND)
