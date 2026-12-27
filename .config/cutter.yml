@@ -8,9 +8,9 @@
 
 title: RDoculous
 
-# Cutter writes each version into these in a commit on trunk before it
-# releases it, so that `rdoculous --version`, in the apps and on trunk,
-# says the version of the release it is in. Gemfile.lock states the
+# Cutter writes each version into these in a commit before it releases it,
+# so that `rdoculous --version`, in the apps and on the branch it releases
+# from, says the version of the release it is in. Gemfile.lock states the
 # gemspec's version too, and Bundler refuses a frozen install when the two
 # differ. The guides give the version in what a reader copies, so that the
 # docs built from a release's tag give that release. Cutter takes the first
