@@ -272,7 +272,9 @@ jobs:
 
   # The macOS app, built on Linux, so that no release waits for a macOS runner.
   # Only a Mac compiles the app's gems for macOS, so the job takes them from
-  # the newest run of macos.yml that compiled this commit's. macos.yml also runs
+  # the newest run of macos.yml that compiled this commit's. It passes over the
+  # artifacts of runs for a fork's commits, such as a pull request's, since
+  # anyone can upload one under that name. macos.yml also runs
   # the gate and the app on macOS. docs/contributors/building-the-app.md says
   # what to do before a commit that moves one of those gems, or Fledge.
   mac-app:
@@ -312,7 +314,7 @@ jobs:
           name=$(mise x -- bundle exec rake mac_gems)
           echo "Looking for the artifact ${name} of ${GH_REPO}" >&2
           run=$(gh api "repos/${GH_REPO}/actions/artifacts?name=${name}&per_page=100" \
-            --jq '[.artifacts[] | select(.expired | not)] | max_by(.created_at) | .workflow_run.id // empty')
+            --jq '[.artifacts[] | select((.expired | not) and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.created_at) | .workflow_run.id // empty')
           if [[ -z ${run} ]]; then
             echo "::error title=No gems compiled for macOS::No run of macos.yml has uploaded ${name}, the app's gems at this commit's versions. Start macos.yml on this commit, and run this job again once it passes."
             exit 1
