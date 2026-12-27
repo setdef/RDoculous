@@ -12,6 +12,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In folio and kumiko, a window 320 pixels wide shows all of the front page's text. Before, folio cut off the word "documentation" in the heading, and both cut off a long name of a project or a version. A template of yours gets this too, when it links `style_sheets` and keeps the `rdoculous-front-page` class on its `<body>`.
 - A release with nothing to document, such as the tag of a commit from before your project had a README or any code, isn't on your site, and the build prints that it leaves it out. Before, the release had a folder without an `index.html`, and the front page and the version switcher led to it.
 
+## [0.11.2] - 2026-12-27
+
+### Added
+
+- A `section` of the settings can have `reference=#false`, which keeps the classes in the files that it covers out of the API reference, in every version. The files' pages stay, those that `with-files` gives them too.
+
+### Fixed
+
+- The page of a class such as `Docs::Index` is on the site when your project has pages in `docs/`, also when you build on macOS or Windows. The index of the folder is at `docs/index.folder.html` then, and a link to `docs/` leads to it. Before, on a disk that ignores case, the index replaced the class's page, and nothing said so.
+- A build doesn't stop at text that looks like a link in a file of plain text, such as `ENV['PORT']` in a `Gemfile`, which RDoc reads as the word "ENV" with a link. Such a file has a page when you build a folder outside a Git repository, or when it's a README such as `README.adoc`. Links in Markdown, in comments, and in files called `README` or that end with `.rdoc` or `.txt` count as before.
+- A method keeps its type when its signature in `sig/` doesn't get docs, as with `rdoc`, such as with `exclude "sig"`. The signature still doesn't add a class, a method, or a comment. Before, the method lost its type.
+- A build prints each of RDoc's warnings once. Before, it printed them twice for the latest version when the settings had a `canonical-root` or a `root` other than `index`, and for a page whose Markdown file a file of yours replaces.
+- In the default theme's header, your project's name has the size that it has with `rdoc`. Before, it was smaller, however short it was. A name too long for one line still wraps, onto two lines, or three on a window narrower than 1024 pixels.
+- In the default theme, "On This Page" has the text of each heading alone, as with `rdoc`. Since 0.10.4, it had the member's name before a heading from a member's comment, as in "#open: Example". On a page without headings, it is there without entries, as with `rdoc`, where it was missing.
+- Raw HTML in a comment in Markdown is on the page as `rdoc` writes it, also when a browser could read it in more than one way, such as a `<script>` after an open `<frameset>`. The build says that it can't check the links in such HTML. Before, it stopped the build.
+- Outside a Git repository, a hidden file that a `.document` file lists, such as `.github/NOTES.md`, has docs, and an `:include:` puts in the text of a hidden file, as with `rdoc`. The settings `style-sheet` and `version-index` can take a hidden file there too, such as `docs/.front-page.html.erb`. Before, RDoculous didn't find hidden files there.
+- A build ends with how many files, classes, and methods trunk has, and how much of them is documented, on standard output, as `rdoc` does. Before, it didn't print these counts.
+- In a comment or an `.rdoc` file, an address that starts with `/` leads to the file at that path from your project's root, when your project has it, so `rdoc-image:/docs/chart.png` shows that image from any class. In 0.11.0, a browser looked for it at the root of your website, so the image was missing. An address without such a file, such as `{About us}[/about.html]`, still leads there, as with `rdoc`.
+
+### Security
+
+- **RDoculous 0.11.1 could publish a private hidden file, such as `.env`.** When it built a folder outside a Git repository, it copied a hidden file to the site for a link or an image that led to the file, such as `[settings](.env)` in a README, and for text such as `ENV[.env]` in a comment or a `Gemfile`, which RDoc reads as a link. If you built a site of such a folder with 0.11.1, look for files in it whose name or folder starts with a dot, take them off your web server, and change any password or key in them. Sites of Git repositories, and those that another version built, aren't affected. The build now stops at such a link and says why. In a file of plain text, such as a `Gemfile`, it leaves the hidden file out and goes on. A hidden file is on a site only when a `.document` file lists it, or [your options or settings have its name](docs/reference/site.md#hidden-files).
+- **RDoculous 0.11.1 could also publish a private hidden file that a `section` of the settings covers.** Outside a Git repository, `with-files` gave a page to each hidden file of its types that the section covered, though the file's name wasn't in the settings. With `path="config/**" with-files="json"`, `config/prod/.keys.json` had one. A section without a `path` gave one to such files in any folder.
+  - **Who is affected:** you, if you built a folder outside a Git repository with 0.11.1 and `with-files` in the settings. Sites of Git repositories, and those that 0.11.0 or an earlier version built, aren't affected.
+  - **What to look for:** pages on your site whose name, or whose folder's name, starts with an underscore, such as `config/prod/_keys_json.html`. Each has a copy that ends with `.md` beside it.
+  - **What to do:** if one of them is private, change any password or key in it. Then delete the output folder, since a build doesn't delete old pages, build again with this version, and replace the whole site on your web server.
+  - **What is different now:** `with-files` gives a hidden file a page only when [the section's pattern has the file's hidden names written out](docs/reference/settings.md#patterns), as `.config/**` has for `.config/shop.rb`. The build stops at a link to a hidden file that has none.
+
 ## [0.12.2] - 2026-12-27
 
 ### Fixed
@@ -521,6 +549,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
 [Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.2...HEAD
+[0.11.2]: https://github.com/setdef/RDoculous/releases/tag/v0.11.2
 [0.12.2]: https://github.com/setdef/RDoculous/releases/tag/v0.12.2
 [0.12.1]: https://github.com/setdef/RDoculous/releases/tag/v0.12.1
 [0.12.0]: https://github.com/setdef/RDoculous/releases/tag/v0.12.0
