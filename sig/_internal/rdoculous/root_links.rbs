@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # On the main page, which is at the root of the docs whatever folder its file
-  # is in, leads each relative link and image in RDoc's markup from that folder.
-  # Leaves every other link and image as RDoc writes it.
-  module MainPageLinks : _LinkingAndShowing
+  # Leads each link and image in RDoc's markup from the page, where a path from
+  # the project's root or from the main page's folder leads to a file. Leaves
+  # every other link and image as RDoc writes it.
+  module RootLinks : _LinkingAndShowing
     @from_path: String
 
     @context: PageUrl::_File
@@ -17,6 +17,8 @@ module RDoculous
     def handle_RDOCLINK: (String url) -> String?
 
     private
+
+    def to_file: (String url) -> String
 
     def from_folder: (String url) -> String
 

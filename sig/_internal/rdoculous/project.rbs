@@ -28,6 +28,9 @@ module RDoculous
     # don't exclude, by its path.
     def copies: (Array[String] paths) -> Hash[String, String]
 
+    # The version's files that the settings don't exclude.
+    def publishable: () -> PublishableFiles
+
     # Where the version's files are on the web.
     def hosting: () -> _Hosting
 

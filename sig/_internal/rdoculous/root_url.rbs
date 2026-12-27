@@ -2,10 +2,16 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # A URL on a page, where a leading slash means the root of the repository.
+  # A URL on a page, where a leading slash means a root.
   class RootUrl < Data
-    # Matches a URL of one slash and a path, and captures the path and the
-    # rest.
+    # The root that a leading slash means.
+    interface _Root
+      # The path from the project's root of what +path+, a path from this root,
+      # leads to, or nil when it leads to nothing.
+      def from_project: (String path) -> String?
+    end
+
+    # Matches the start of a URL of one slash and a path, and captures the path.
     FROM_ROOT: Regexp
 
     # The URL as written.
@@ -14,20 +20,22 @@ module RDoculous
     # The page's path in the version's docs.
     attr_reader page: String
 
-    # The repository around the project's root.
-    attr_reader surroundings: Surroundings
+    # The root.
+    attr_reader root: _Root
 
-    # The URL +text+ on +page+, of a project with +surroundings+.
-    def self.new: (text: String, page: String, surroundings: Surroundings) -> instance
+    # The URL +text+ on +page+, from +root+.
+    def self.new: (text: String, page: String, root: _Root) -> instance
 
-    def initialize: (text: String, page: String, surroundings: Surroundings) -> void
+    def initialize: (text: String, page: String, root: _Root) -> void
 
     # The URL from the page, with its query and fragment. Unchanged unless it
-    # is one slash and a path.
+    # is one slash and a path that leads to something.
     def relative: () -> String
 
     private
 
-    def from_page: (String path) -> String
+    def from_page: () -> String?
+
+    def from_project: () -> String?
   end
 end

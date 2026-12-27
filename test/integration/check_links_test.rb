@@ -86,6 +86,15 @@ class CheckLinksTest < Minitest::Test
     assert_includes File.read(File.join(output, "trunk", "docs/guide_md.html")), %(<a id="label-Set+up" name="set-up" class="legacy-anchor"></a>\n<h2 )
   end
 
+  def test_leads_an_address_from_the_root_in_a_comment_to_the_project_s_file_or_else_as_rdoc_does
+    settings(%(exclude "old.html"\n))
+    @repository.write("README.md" => "# Shop\n", "docs/guide.md" => "# Guide\n", "docs/chart.png" => "PNG", "old.html" => "Old", "lib/shop.rb" => "module Shop\n  # {A}[/about.html] {B}[/old.html] {C}[/docs/guide.md] rdoc-image:/docs/chart.png\n  class Cart\n  end\nend\n").commit
+
+    assert_equal 0, build.first
+    assert_equal %w[/about.html /old.html ../docs/guide_md.html ../docs/chart.png], File.read(File.join(output, "trunk", "Shop/Cart.html"))[%r{<p><a.*?</p>}m].scan(/(?:href|src)="([^"]*)"/).flatten
+    assert_equal "PNG", File.read(File.join(output, "trunk", "docs/chart.png"))
+  end
+
   def test_finds_a_link_in_a_comment_to_a_heading_that_a_markdown_file_doesn_t_have
     @repository.write("README.md" => "# Shop\n", "docs/guide.md" => "# Guide\n", "lib/shop.rb" => "# See {set up}[docs/guide.md#set-up].\nmodule Shop\nend\n").commit
 

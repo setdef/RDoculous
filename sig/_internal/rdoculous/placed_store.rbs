@@ -4,6 +4,8 @@
 module RDoculous
   # Finds, for a run's store, where a URL on a page leads.
   module PlacedStore : FilePage::_TextPages
+    @publishable: PublishableFiles?
+
     # The URL that +link+ has on its page when it leads to another place than the
     # file itself: #linked_page, or else #hosted. Nil for any other.
     def destination: (FileLink link) -> String?
@@ -26,8 +28,15 @@ module RDoculous
     # repository (RootUrl).
     def from_page: (String url, String page) -> String
 
+    # +url+ in RDoc's markup as it leads from the page at +page+. One that starts
+    # with a slash leads to the file at that path from the project's root, or
+    # doesn't change when the docs can't hold such a file (PublishableFiles).
+    def to_file: (String url, String page) -> String
+
     private
 
     def surroundings: () -> Surroundings
+
+    def publishable: () -> PublishableFiles
   end
 end

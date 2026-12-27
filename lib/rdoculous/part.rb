@@ -24,5 +24,7 @@ module RDoculous
     def read(paths) = version.read(paths)
 
     def pages_folder = version.rdoc_options.pages_folder
+
+    def publishable = version.publishable
   end
 end

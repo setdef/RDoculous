@@ -23,5 +23,9 @@ class DocumentedTest < Minitest::Test
 
   def test_has_no_summary_from_a_gemspec_that_the_settings_exclude = assert_nil summary({ "shop.gemspec" => TEA }, excluded: [RDoculous::PathPattern.new(text: "*.gemspec")])
 
-  private def summary(files, **) = Version.new(files, RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, **)).summary
+  def test_copies_the_files_that_it_has_and_the_settings_don_t_exclude = assert_equal({ "chart.png" => "PNG" }, version({ "chart.png" => "PNG", "old.html" => "" }, excluded: [RDoculous::PathPattern.new(text: "old.html")]).copies(%w[chart.png old.html about.html]))
+
+  private def summary(files, **) = version(files, **).summary
+
+  private def version(files, **) = Version.new(files, RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, **))
 end

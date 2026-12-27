@@ -16,6 +16,8 @@ module RDoculous
     def self.read(_paths) = {}
 
     def self.pages_folder = PagesFolder::NONE
+
+    def self.publishable = PublishableFiles::NONE
   end
 
   module Placement

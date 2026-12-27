@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The files of a version that its docs can hold: all but those that the
+  # settings exclude. As a RootUrl::_Root, it is the project's root.
+  class PublishableFiles < Data
+    # Those of a run that wasn't given a part: none.
+    NONE: PublishableFiles
+
+    # The path of each of the version's files, from the project's root.
+    attr_reader listed: Array[String]
+
+    # What the settings exclude.
+    attr_reader sources: Sources
+
+    # Those of +listed+ that +sources+ doesn't exclude.
+    def self.new: (listed: Array[String], sources: Sources) -> instance
+
+    def initialize: (listed: Array[String], sources: Sources) -> void
+
+    # Those of +paths+, from the project's root, that are among the files.
+    def among: (Array[String] paths) -> Array[String]
+
+    # +path+, a percent-encoded path from the project's root, or nil when it
+    # leads to none of the files.
+    def from_project: (String path) -> String?
+  end
+end

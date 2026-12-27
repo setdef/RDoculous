@@ -12,6 +12,7 @@ class ReferenceTest < Minitest::Test
     def folder = RDoculous::SiteFolder.new(["v1.2"])
     def label = "v1.2.3"
     def copies(paths) = files.merge(others).slice(*paths)
+    def publishable = RDoculous::PublishableFiles.new(listed: files.keys + others.keys, sources: RDoculous::Sources::DEFAULT)
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
@@ -139,18 +140,12 @@ class ReferenceTest < Minitest::Test
     assert_equal %w[chart cart], %w[docs/images/chart.png docs/images/cart.png].map { File.read(File.join(folder, it)) }
   end
 
-  def test_shows_an_image_in_a_comment_and_publishes_its_file = in_folder do |site, folder|
-    write({ "examples/cart/app.rb" => "# Prints the cart.\n#\n# rdoc-image:../../doc/images/cart.png\nputs 1\n" }, site, others: { "doc/images/cart.png" => "cart" }, sidebar: EXAMPLES)
+  def test_shows_an_image_from_the_root_of_the_version_on_the_pages_of_an_example_and_a_class = in_folder do |site, folder|
+    write({ "examples/cart/app.rb" => "# Prints the cart.\n#\n# rdoc-image:/doc/images/cart.png\nputs 1\n", "lib/shop.rb" => "# A shop.\n#\n# rdoc-image:/doc/images/cart.png\nmodule Shop\nend\n" }, site, others: { "doc/images/cart.png" => "cart" }, sidebar: EXAMPLES)
 
     assert_includes File.read(File.join(folder, "examples/cart/app_rb.html")), 'src="../../doc/images/cart.png"'
+    assert_includes File.read(File.join(folder, "Shop.html")), 'src="doc/images/cart.png"'
     assert_path_exists File.join(folder, "doc/images/cart.png")
-  end
-
-  def test_leaves_an_image_from_the_root_of_the_server_in_a_comment_as_rdoc_does = in_folder do |site, folder|
-    write({ "lib/shop.rb" => "# A shop.\n#\n# rdoc-image:/doc/images/cart.png\nmodule Shop\nend\n" }, site, others: { "doc/images/cart.png" => "cart" })
-
-    assert_includes File.read(File.join(folder, "Shop.html")), 'src="/doc/images/cart.png"'
-    refute_path_exists File.join(folder, "doc/images/cart.png")
   end
 
   CART = "module Shop\n  # A cart.\n  class Cart\n  end\nend\n"

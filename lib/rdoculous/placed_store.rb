@@ -15,8 +15,12 @@ module RDoculous
 
     def page_path(file) = FilePage.new(file:, store: self).path
 
-    def from_page(url, page) = RootUrl.new(text: url, page:, surroundings:).relative
+    def from_page(url, page) = RootUrl.new(text: url, page:, root: surroundings).relative
+
+    def to_file(url, page) = RootUrl.new(text: url, page:, root: publishable).relative
 
     private def surroundings = options.part.surroundings
+
+    private def publishable = @publishable ||= options.part.publishable
   end
 end

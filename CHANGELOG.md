@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Raw HTML in a comment in Markdown is on the page as `rdoc` writes it, also when a browser could read it in more than one way, such as a `<script>` after an open `<frameset>`. The build says that it can't check the links in such HTML. Before, it stopped the build.
 - Outside a Git repository, a hidden file that a `.document` file lists, such as `.github/NOTES.md`, has docs, and an `:include:` puts in the text of a hidden file, as with `rdoc`. The settings `style-sheet` and `version-index` can take a hidden file there too, such as `docs/.front-page.html.erb`. Before, RDoculous didn't find hidden files there.
 - A build ends with how many files, classes, and methods trunk has, and how much of them is documented, on standard output, as `rdoc` does. Before, it didn't print these counts.
+- In a comment or an `.rdoc` file, an address that starts with `/` leads to the file at that path from your project's root, when your project has it, so `rdoc-image:/docs/chart.png` shows that image from any class. In 0.11.0, a browser looked for it at the root of your website, so the image was missing. An address without such a file, such as `{About us}[/about.html]`, still leads there, as with `rdoc`.
 
 ## [0.11.0] - 2026-12-27
 

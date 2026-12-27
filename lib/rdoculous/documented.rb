@@ -9,7 +9,9 @@ module RDoculous
   module Documented
     def files = read(chosen.among(listed))
 
-    def copies(paths) = read(paths.reject { sources.excludes?(it) })
+    def copies(paths) = read(publishable.among(paths))
+
+    def publishable = PublishableFiles.new(listed:, sources:)
 
     def supplies = Supplies.of(self)
 

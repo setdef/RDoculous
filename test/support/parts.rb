@@ -13,6 +13,7 @@ module Parts
     def main_page = RDoculous::MainPage::DEFAULT
     def read(paths) = all.slice(*paths)
     def copies(_paths) = {}
+    def publishable = RDoculous::PublishableFiles.new(listed: all.keys, sources: RDoculous::Sources::DEFAULT)
     def summary = nil
     def released? = true
   end

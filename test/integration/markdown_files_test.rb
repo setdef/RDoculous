@@ -15,6 +15,7 @@ class MarkdownFilesTest < Minitest::Test
     def label = "v1.2.3"
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.merge(others).slice(*paths)
+    def publishable = RDoculous::PublishableFiles.new(listed: [*files, *others].map(&:first), sources: RDoculous::Sources::DEFAULT)
     def summary = nil
     def released? = true
   end

@@ -79,5 +79,8 @@ module RDoculous
 
     # The folder that the version's RDoc options give for its pages.
     def pages_folder: () -> PagesFolder
+
+    # The version's files that the settings don't exclude.
+    def publishable: () -> PublishableFiles
   end
 end
