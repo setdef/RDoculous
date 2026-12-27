@@ -2,9 +2,13 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # What MergedNames asks of a disk: DiskFolder's methods.
-  interface _Tree
-    include _Entries
+  # What MergedNames asks of a folder: DiskFolder's methods.
+  interface _Entries
+    # The names of what the folder +path+ has, or none when it isn't there.
+    def names: (String path) -> Array[String]
+
+    # Whether the folder has one entry for +path+ and +other+.
+    def one?: (String path, String other) -> bool
 
     # Whether +path+ is a folder.
     def folder?: (String path) -> bool
@@ -13,14 +17,14 @@ module RDoculous
   # The names that were written into a folder and that its disk doesn't keep,
   # since it takes each for another name that it has.
   class MergedNames
-    @disk: _Tree
-    @names: NamesOnDisk
+    @folder: _Entries
+    @entries: Hash[Pathname, Set[String]]
 
     # The names of the folder at +path+, on its disk.
     def self.of: (Pathname | String path) -> MergedNames
 
-    # The names of the folder +disk+.
-    def initialize: (_Tree disk) -> void
+    # The names of +folder+.
+    def initialize: (_Entries folder) -> void
 
     # Each Merge of a file of +paths+, or of a folder that leads to one. A path
     # that isn't in the folder under any name is passed over.
@@ -33,6 +37,12 @@ module RDoculous
     def descent: (String path) -> Array[String]
 
     def merge: (String path) -> Merge?
+
+    def other_name: (String path) -> String?
+
+    def entries_beside: (String path) -> Set[String]
+
+    def listing: (Pathname parent) -> Set[String]
 
     def kind: (String path) -> (singleton(FolderMerge) | singleton(FileMerge))
   end

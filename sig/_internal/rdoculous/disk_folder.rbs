@@ -3,7 +3,7 @@
 
 module RDoculous
   # A folder's entries, by paths from it, as its disk gives them. It satisfies
-  # _Tree.
+  # _Entries.
   class DiskFolder
     @path: Pathname
 
@@ -13,10 +13,8 @@ module RDoculous
     # The names of what the folder +path+ has, or none when it isn't there.
     def names: (String path) -> Array[String]
 
-    # The numbers by which the disk knows the file, folder, or link at +path+, or
-    # nil when nothing is there. Two paths have the same ones when the disk takes
-    # them for one, or when they are hard links to one file.
-    def entry: (String path) -> [Integer, Integer]?
+    # Whether the disk has one entry for +path+ and +other+.
+    def one?: (String path, String other) -> bool
 
     # Whether +path+ is a folder.
     def folder?: (String path) -> bool
