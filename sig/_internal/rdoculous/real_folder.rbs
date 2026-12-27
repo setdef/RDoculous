@@ -3,30 +3,9 @@
 
 module RDoculous
   # A folder by its real path, to compare other real paths with.
-  class RealFolder < Data
+  class RealFolder < FolderPath
     # The folder at +folder+, with links followed and Windows' short names made
     # long. It must exist.
     def self.of: (String folder) -> RealFolder
-
-    # The folder's real path.
-    attr_reader path: String
-
-    # The folder at +path+, which must be real already. Use RealFolder.of for
-    # any other path.
-    def self.new: (path: String) -> instance
-                | (String path) -> instance
-
-    def initialize: (path: String) -> void
-                  | (String path) -> void
-
-    # Whether +file+, a real path, is inside the folder, at any depth.
-    def holds?: (String file) -> bool
-
-    # The path in the folder of +file+, a real path inside it.
-    def relative: (String file) -> String
-
-    private
-
-    def prefix: () -> String
   end
 end

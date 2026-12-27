@@ -8,17 +8,10 @@ module RDoculous
   # RDoc hands its preprocessor nothing else of a run but this list, so the list
   # knows the run's root.
   class IncludePath < SimpleDelegator
-    @root: String
+    # The folder that the run's files are under.
+    attr_reader root: FolderPath
 
     # The path of +folders+, in a run whose files are under +root+.
-    def initialize: (Array[String] folders, root: String) -> void
-
-    # Whether +file+ is under the root, at any depth, as its path says: links
-    # aren't followed.
-    def holds?: (String file) -> bool
-
-    # The path of +file+ from the root. It starts with .. for a file outside
-    # the root.
-    def relative: (String file) -> String
+    def initialize: (Array[String] folders, root: FolderPath) -> void
   end
 end

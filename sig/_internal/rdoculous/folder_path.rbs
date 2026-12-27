@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # A folder by its full path, to compare the paths of files with. It compares
+  # paths alone, and doesn't follow a link in either.
+  class FolderPath < Data
+    # The folder's full path.
+    attr_reader path: String
+
+    # The folder at +path+, a full path.
+    def self.new: (path: String) -> instance
+                | (String path) -> instance
+
+    def initialize: (path: String) -> void
+                  | (String path) -> void
+
+    # Whether +file+, a full path, is inside the folder, at any depth.
+    def holds?: (String file) -> bool
+
+    # The path in the folder of +file+, a full path. That of a file outside the
+    # folder stays full.
+    def relative: (String file) -> String
+
+    private
+
+    def prefix: () -> String
+  end
+end

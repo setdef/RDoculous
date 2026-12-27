@@ -9,7 +9,7 @@ require "fileutils"
 
 module RDoculous
   class Copy
-    def initialize(folder) = @folder = folder
+    def initialize(folder) = @folder = FolderPath.new(folder)
 
     def write(files) = files.filter_map { |path, bytes| place(path, bytes) }
 
@@ -22,8 +22,6 @@ module RDoculous
       file
     end
 
-    private def inside(path) = File.expand_path(path, @folder).tap { raise Error, "#{path} names a file outside the version's folder" unless inside?(it) }
-
-    private def inside?(file) = file.start_with?(File.join(@folder, ""))
+    private def inside(path) = File.expand_path(path, @folder.path).tap { raise Error, "#{path} names a file outside the version's folder" unless @folder.holds?(it) }
   end
 end

@@ -9,13 +9,11 @@ require "delegate"
 
 module RDoculous
   class IncludePath < SimpleDelegator
+    attr_reader :root
+
     def initialize(folders, root:)
       super(folders)
-      @root = File.expand_path(root)
+      @root = root
     end
-
-    def holds?(file) = File.expand_path(file).start_with?(File.join(@root, ""))
-
-    def relative(file) = Pathname.new(File.expand_path(file)).relative_path_from(@root).to_s
   end
 end

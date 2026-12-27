@@ -5,7 +5,7 @@ module RDoculous
   # Writes files into a folder, and never outside it or over a file already
   # there.
   class Copy
-    @folder: String
+    @folder: FolderPath
 
     # A copy into +folder+, a full path.
     def initialize: (String folder) -> void
@@ -21,7 +21,5 @@ module RDoculous
     def place: (String path, String bytes) -> String?
 
     def inside: (String path) -> String
-
-    def inside?: (String file) -> bool
   end
 end
