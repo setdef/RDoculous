@@ -35,18 +35,12 @@ module RDoculous
       # The file's path in the version, such as doc/guide_md.md.
       def path: () -> String
 
-      # The file's text: a line that gives the project and the version and
-      # leads to the first page of the docs, with what Standing#nodes adds, then
-      # what the page has.
+      # The file's text: the FirstLine, then what the page has.
       def text: () -> String
 
       private
 
-      def version_line: () -> Commonmarker::Node
-
-      def home: () -> Commonmarker::Node
-
-      def first_page: () -> String
+      def first_line: () -> Commonmarker::Node
     end
   end
 end

@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module MarkdownFiles
+    # The line that a page's Markdown file starts with. It gives the project and
+    # the version, and leads to the first page of the docs.
+    class FirstLine < Data
+      # The title of the version's docs, such as Shop v1.2.0.
+      attr_reader title: String
+
+      # The path of the page, in the version.
+      attr_reader page: String
+
+      # What the line says of the version.
+      attr_reader standing: Standing
+
+      # The first line of the Markdown file of +page+ in the docs titled +title+,
+      # of a version with +standing+.
+      def self.new: (title: String, page: String, standing: Standing) -> instance
+
+      def initialize: (title: String, page: String, standing: Standing) -> void
+
+      # The line, with what Standing#nodes adds.
+      def node: () -> Commonmarker::Node
+
+      private
+
+      def home: () -> Commonmarker::Node
+
+      def first_page: () -> String
+    end
+  end
+end
