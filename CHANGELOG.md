@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A build prints how many files, classes, and methods trunk has, and how much of them is documented, on standard output, as `rdoc` does. Before, it didn't print these counts.
+
+## [0.11.0] - 2026-12-27
+
 ### Added
 
 - The `tags` setting says which Git tags are your releases, with `*` where the version goes, as in `tags "shop-cart/v*"`, so a repository can tag releases by another form than `v1.2.0`. A project whose tags changed form can give several. The site calls each release `v` and its version, whatever its tag, and links on the repository's host use the whole tag. Without the setting, releases are the tags of `v` and a version.
@@ -20,15 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- In a Markdown file in a folder with a dot in its name, such as `docs/v1.x/old.md`, a relative link or image leads from the file's folder, as on GitHub. Before, a link to another file of the folder stopped the build as a link that leads nowhere, and an image was missing.
-- Each version's docs have [RDoc's options](docs/reference/rdoc-options.md) from its `.rdoc_options`, as with `rdoc`: `markup`, `visibility`, `hyperlink_all`, `show_hash`, `line_numbers`, `embed_mixins`, `autolink_excluded_words`, `footer_content`, `charset`, and `warn_missing_rdoc_ref`. The pages have its `title`, with the version after it, unless the settings give a `name`, and the docs open with its `main_page`, unless the settings give a `main-page`. Its `canonical_root` is the root of the pages' canonical addresses, with the version's folder after it, unless the settings give a `canonical-root`. The files that its `static_path` gives are copied into the version's folder. The Markdown and RDoc files in its `page_dir` have pages, whose addresses leave the folder out. Trunk's `title` is also the project's name on the front page. Before, RDoculous ignored the file, except for its `exclude` and `apply_default_exclude` outside a Git repository. On trunk, options that RDoc can't read stop the build, as they stop `rdoc`. A release with such options gets RDoc's defaults, and the build says so. It also prints a line for a `generator_name` other than `aliki` and an `encoding` other than UTF-8, which it leaves out.
+- Each version's docs have [RDoc's options](docs/reference/rdoc-options.md) from its `.rdoc_options`, as with `rdoc`: `markup`, `visibility`, `hyperlink_all`, `show_hash`, `line_numbers`, `embed_mixins`, `autolink_excluded_words`, `footer_content`, `charset`, and `warn_missing_rdoc_ref`. The pages have its `title`, with the version after it, unless the settings give a `name`, and the docs open with its `main_page`, unless the settings give a `main-page`. Its `canonical_root` is the root of the pages' canonical addresses, with the version's folder after it, unless the settings give a `canonical-root`. Trunk's `title` is also the project's name on the front page. Before, RDoculous ignored the file, except for its `exclude` and `apply_default_exclude` outside a Git repository. On trunk, options that RDoc can't read stop the build, as they stop `rdoc`. A release with such options gets RDoc's defaults, and the build says so.
 - In a Markdown file, a link in raw HTML leads where the same link in Markdown does, as on GitHub: `<a href="docs/guide.md">` to that file's page, and `<a href="#install">` to that heading. Before, each of them stopped the build as a link that leads nowhere.
 - On a main page in a folder, such as `profile/README.md`, a link or an image in raw HTML leads from the file's folder, as on GitHub, and so does the thumbnail of a video. Before, it led from the root of the docs on `index.html`, so a reader saw a broken image there.
 - In a Git repository, a file's name can have letters such as "é". Before, a page or a Ruby file with such a name, such as `doc/guía.md`, stopped the build with an error from RDoc, and a link to any other file with such a name counted as broken.
 - RDoc's options in the `RDOCOPT` environment variable that choose how links look, such as `--show-hash` and `--hyperlink-all`, apply to every page. Before, the main page at its file's path, such as `README_rdoc.html`, and the Markdown copies of pages didn't follow them.
 - A build prints each warning about a link on the main page once. Before, it printed it twice.
 - An `:include:` in a comment or an `.rdoc` file puts in the text of any file of your project, as `rdoc` does. Before, the text was missing when the file had no page on the site, such as `MIT-LICENSE`, and the build only printed a warning. Files that you leave out with `exclude` count too, so if a page includes one, its text is on the site. The folders in `rdoc_include` in `.rdoc_options` apply, as with `rdoc`.
-- A build prints how many files, classes, and methods trunk has, and how much of them is documented, on standard output, as `rdoc` does. Before, it didn't print these counts.
 - In the default theme, the sidebar has "Classes and Modules" when a version has none, as with `rdoc`. Before, the section was missing.
 - In the default theme, the sidebar's section of pages has the id `fileindex-section`, as with `rdoc`, so a style sheet or a script of yours that selects the id works. With `section` settings, the section of the pages that no other section covers has it.
 - A link in a comment or an `.rdoc` file to a heading of a Markdown file leads to that heading, as with `rdoc`: `{set up}[docs/guide.md#set-up]` and `docs/guide.md@Set+up`. So does a link from another site with an id that `rdoc` gives the heading, such as `guide_md.html#label-Set+up`. Before, the first stopped the build as a link that leads nowhere, the second led there only with JavaScript, and `label-Set+up` opened the page at its top.
@@ -448,7 +452,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.10.4...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/setdef/RDoculous/releases/tag/v0.11.0
 [0.10.4]: https://github.com/setdef/RDoculous/releases/tag/v0.10.4
 [0.10.3]: https://github.com/setdef/RDoculous/releases/tag/v0.10.3
 [0.10.2]: https://github.com/setdef/RDoculous/releases/tag/v0.10.2
