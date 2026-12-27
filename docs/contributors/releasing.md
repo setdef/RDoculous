@@ -19,15 +19,17 @@ Poka-Yoke Mutation takes far longer than the gate, so it runs in none of the thr
 
 ### Tiers of the gate
 
-Nobody can push more often than the commit hook lets them, so the hook runs only the gate's fast tier, `rake gate:fast`, which has to take under a minute. It has the static checks and the unit tests. The Gate workflow runs every check, the fast tier's included.
+`bin/setup` installs two hooks. Before each commit, git runs the gate's fast tier, `rake gate:fast`: the static checks and the unit tests. Before each push, it runs the whole gate, `rake`, and the Gate workflow runs the same after it. Nobody can push more often than the hooks let them, so the fast tier has to take under a minute, and the whole gate about one.
 
+- **git doesn't run the commit hook for a rebase,** so the push has a hook too. It also finds two commits that each passed the commit hook and fail together.
+- **The push hook runs every test, not only those that the push affects.** SimpleCov's `affected` command can choose them, from a recording of the lines that each test runs. It chooses every test when a file that the recording lacks has changed, such as a signature, a page of the docs, or a file that the push adds. That is so for 233 of the 245 commits that changed code among the last 300 (checked 2026-12-27).
+- **Eight processes share the tests,** which would take longer than a minute in one. The whole gate takes about 40 seconds on Linux with four processors, and took four and a half minutes on a Windows computer with 16 cores (checked 2026-12-27).
+- **Both hooks check the files of your checkout,** with the changes that you haven't staged set aside until the hook ends. So push the commit that you have checked out, and don't edit files while a hook runs.
 - **A test's tier comes from its folder.** A test directly in `test/` never uses a file, a process, a thread, or a socket, and only those tests are in the fast tier. `test/integration/` has the rest of the tests of `lib/`, and `test/gate/` has the tests of the project's tools. A list of the slow tests would need an edit for each new one, and a mark inside a test can be read only after Ruby has loaded every test.
 - **The folders divide the tests by what they use, not by how long they take.** A time limit would put one test in different tiers on different computers. So a test that writes one file in a millisecond is out of the fast tier too.
-- **A test in the wrong folder fails the fast tier,** which refuses it the calls that use files, processes, threads, and sockets. In any other run it would pass, and nobody would learn that it slows the hook.
-- **The coverage floor is outside the fast tier,** since only a run of every test can meet it. A commit that leaves a line of `lib/` untested passes the hook, and its Gate run fails.
-- **So is the build of RDoculous's site,** `rake site`. A broken link in a doc comment also fails only the Gate run.
-
-To find such a failure before the push, run `rake`.
+- **A test in the wrong folder fails the fast tier,** which refuses it the calls that use files, processes, threads, and sockets. In any other run it would pass, and nobody would learn that it slows the commit hook.
+- **The coverage floor is outside the fast tier,** since only a run of every test can meet it. The commit hook passes a commit that leaves a line of `lib/` untested, and the push hook stops it.
+- **So is the build of RDoculous's site,** `rake site`. A broken link in a doc comment also stops only the push.
 
 ## Releases
 

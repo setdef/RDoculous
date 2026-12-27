@@ -10,8 +10,8 @@ require_relative "site/staged_checkout"
 # in a doc comment that leads nowhere, so the gate builds the site too. A
 # build reads trunk's files from HEAD, so this task makes a checkout whose
 # HEAD has the files about to be committed, and builds it with the RDoculous
-# in those files: the commit hook then fails a commit that adds a broken link,
-# and passes one that fixes it. CI's checkout has no tags, so CI builds only
+# in those files: the task then fails while a link that is staged is broken, and
+# passes once its fix is staged. CI's checkout has no tags, so CI builds only
 # trunk's docs, and the checkout has none either, whatever tags this
 # repository has.
 desc "Fail when RDoculous can't build its site from the files about to be committed, as CI's app job builds it"

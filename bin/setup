@@ -27,9 +27,10 @@ install_git_hook() {
 # sets it chose where hooks live, so this leaves hooks to them.
 install_git_hooks() {
   if hooks_path=$(git config --get core.hooksPath); then
-    echo "core.hooksPath is ${hooks_path}, so pre-commit's hook is not installed." >&2
+    echo "core.hooksPath is ${hooks_path}, so pre-commit's hooks are not installed." >&2
   else
     install_git_hook pre-commit
+    install_git_hook pre-push
   fi
 }
 

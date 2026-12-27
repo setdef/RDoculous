@@ -14,8 +14,8 @@ require "open3"
 # docs/contributors/releasing.md says what goes in which tier.
 FAST_TIER = %w[test:unit rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint reuse:lint alibi].freeze
 
-# test:ruby runs the unit tests again, because the coverage floor is over every
-# test.
+# The checks that run before every push, and again on GitHub after it. test:ruby
+# runs the unit tests again, because the coverage floor is over every test.
 GATE = [*FAST_TIER, "test:ruby", "site"].freeze
 
 # Each check runs in a rake of its own, and the output of that rake is printed

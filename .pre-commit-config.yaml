@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# bin/setup installs these for git to run. A rebase makes commits without the
+# commit hook, so the push hook is what every commit passes on its way to trunk.
+default_stages: [pre-commit]
 repos:
   - repo: local
     hooks:
@@ -15,3 +18,11 @@ repos:
           entry: bundle exec rake gate:fast
           language: system
           pass_filenames: false
+      -   id: gate
+          name: Run the gate
+          entry: bundle exec rake
+          language: system
+          pass_filenames: false
+          stages: [pre-push]
+          # Without it, pre-commit skips a push that only deletes files.
+          always_run: true

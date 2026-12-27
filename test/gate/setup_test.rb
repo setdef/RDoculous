@@ -75,47 +75,55 @@ class SetupTest < Minitest::Test
     assert_equal stamp, File.mtime(installed)
   end
 
-  def test_installs_pre_commit_s_hook_and_installs_it_again = in_repository do |repository, hook|
+  HOOKS = %w[pre-commit pre-push].freeze
+
+  def test_installs_pre_commit_s_hooks_and_installs_them_again = in_repository do |repository, folder|
     2.times do
       output, status = setup_with(folder: repository.root)
 
       assert_predicate status, :success?, output
-      assert_includes output, "pre-commit installed at"
+      assert_equal HOOKS.size, output.scan("pre-commit installed at").size, output
+      assert_equal HOOKS, hooks_in(folder)
     end
-
-    assert_path_exists hook
-    refute_path_exists "#{hook}.legacy"
   end
 
-  def test_leaves_a_hook_that_pre_commit_didn_t_write_as_it_is_and_says_so = in_repository do |repository, hook|
-    File.write(hook, "#!/bin/sh\n")
-    output, status = setup_with(folder: repository.root)
+  HOOKS.each do |hook|
+    define_method(:"test_leaves_a_#{hook.tr('-', '_')}_hook_that_pre_commit_didn_t_write_as_it_is_and_says_so") do
+      in_repository do |repository, folder|
+        File.write(File.join(folder, hook), "#!/bin/sh\n")
+        output, status = setup_with(folder: repository.root)
 
-    assert_predicate status, :success?, output
-    assert_includes output, "hooks/pre-commit isn't pre-commit's, so it stays, and pre-commit's is not installed."
-    assert_equal "#!/bin/sh\n", File.read(hook)
-    refute_path_exists "#{hook}.legacy"
+        assert_predicate status, :success?, output
+        assert_includes output, "hooks/#{hook} isn't pre-commit's, so it stays, and pre-commit's is not installed."
+        assert_equal "#!/bin/sh\n", File.read(File.join(folder, hook))
+        assert_equal HOOKS, hooks_in(folder)
+      end
+    end
   end
 
-  def test_installs_no_hook_where_git_reads_hooks_from_another_folder = in_repository do |repository, hook|
+  def test_installs_no_hook_where_git_reads_hooks_from_another_folder = in_repository do |repository, folder|
     repository.git("config", "core.hooksPath", "hooks")
     output, status = setup_with(folder: repository.root)
 
     assert_predicate status, :success?, output
-    assert_includes output, "core.hooksPath is hooks, so pre-commit's hook is not installed."
-    refute_path_exists hook
+    assert_includes output, "core.hooksPath is hooks, so pre-commit's hooks are not installed."
+    assert_empty hooks_in(folder)
   end
 
   # Yields a repository for bin/setup to run in, with a mise that runs only
-  # pre-commit, and the path of the repository's commit hook.
+  # pre-commit, and the path of the repository's folder of hooks.
   private def in_repository
     stub("mise", %([ "$3" != pre-commit ] || { shift 2; "$@"; }\n))
     repository = Repository.new
-    FileUtils.mkdir_p(File.join(repository.root, ".git/hooks"))
-    yield repository, File.join(repository.root, ".git/hooks/pre-commit")
+    folder = File.join(repository.root, ".git/hooks")
+    FileUtils.mkdir_p(folder)
+    yield repository, folder
   ensure
     repository&.delete
   end
+
+  # git init can put samples of hooks there.
+  private def hooks_in(folder) = Dir.children(folder).grep_v(/\.sample\z/).sort
 
   private def mise_calls = File.readlines(File.join(@bin, "mise.log"), chomp: true)
 
