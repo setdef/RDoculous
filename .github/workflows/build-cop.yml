@@ -3,10 +3,10 @@
 
 # Cutter's build cop (setdef/Cutter, docs/reference/build-cop.md at the tag
 # pinned here). When a run of Gate or CI on trunk fails, it runs the failed
-# jobs again, and when they fail again, it finds the commit that broke trunk,
-# pushes a revert of it, and starts both workflows on trunk.
-# .config/cutter.yml lists Gate as its per-push workflow, whose red run shows
-# the commit, and docs/contributors/releasing.md says how the three fit.
+# jobs again, and when they fail again, it looks for the commit that broke
+# trunk, by trying commits on bisect/ branches. Once the failed jobs have passed
+# on the commit before, it pushes a revert, and starts both workflows on trunk.
+# docs/contributors/releasing.md says how the three fit.
 
 name: Build cop
 
@@ -31,7 +31,7 @@ permissions: {}
 jobs:
   build-cop:
     name: Build cop
-    uses: setdef/Cutter/.github/workflows/build-cop.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
+    uses: setdef/Cutter/.github/workflows/build-cop.yml@c41af2bd8b5912cf8029a16388043864e177ecee # v2.8.0
     # contents: write, to push a revert and bisect/ branches. actions: write,
     # to run failed jobs again and start CI, Gate, and, for the watch, this
     # workflow. issues: write, to file the issues that say what it left for
@@ -43,10 +43,15 @@ jobs:
     with:
       revert: true
       watch: true
+      # A red run of Gate shows the commit that broke trunk. The name is here
+      # and not in .config/cutter.yml, where Cutter's release workflow would
+      # read it too and start Gate on each commit it writes, which would test
+      # the code of a release again.
+      per-push-workflow: gate.yml
       # The App's token lets it revert a commit that changes a workflow
-      # file, which GitHub refuses the run's token. Its key is a secret of
-      # the release environment, which runs for trunk may use; this
-      # workflow runs for trunk, the default branch.
+      # file, and try the commit before one, where GitHub refuses the run's
+      # token. Its key is a secret of the release environment, which runs for
+      # trunk may use; this workflow runs for trunk, the default branch.
       app-id: ${{ vars.RELEASE_APP_ID }}
       app-environment: release
     secrets:

@@ -56,6 +56,16 @@ class CIWorkflowTest < Minitest::Test
 
   def test_the_tag_that_ci_refuses_does_nothing_again = assert_equal [false, false, false], work(ANY.merge("github.ref_type" => "tag"))
 
+  # Cutter names 1.0.0 in a branch's run too, for a commit that the tag is on,
+  # and leaves the release to the tag's run.
+  def test_a_1_0_0_tag_fails_its_run_and_not_the_run_of_the_branch
+    checks = [%w[tag 1.0.0], %w[branch 1.0.0], %w[branch 1.0.1], ["branch", ""]].map do |type, version|
+      value(JOBS.dig("zero", "steps", 0, "if"), "github.ref_type" => type, "needs.version.outputs.version" => version)
+    end
+
+    assert_equal [true, false, true, true], checks
+  end
+
   # Whether a run does the gate, the apps, and the macOS app.
   private def work(context)
     app, mac_app = JOBS.values_at("app", "mac-app").each { assert_includes Array(it["needs"]), "proven" }

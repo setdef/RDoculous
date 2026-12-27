@@ -37,7 +37,7 @@ Before a release, Cutter writes its version into `version.rb`, `Gemfile.lock`, a
 
 `.config/cutter.yml` has the text around the version on each of those lines, and Cutter releases nothing while it can't find one. When you reword such a line, or give the version on another line of those guides, change the file too. `test/gate/guide_versions_test.rb` fails until the two agree.
 
-RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0. `v1.0.0` is the one tag that CI runs for, so that its run fails, and Cutter files an issue that says why nothing was released.
+RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0. `v1.0.0` is the one tag that CI runs for, so that its run fails, and Cutter files an issue that says why nothing was released. Cutter then waits for the release of 1.0.0, and releases nothing from trunk until someone deletes the tag.
 
 A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so the code of each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
 
@@ -55,7 +55,9 @@ Otherwise a run does everything, as when someone pushed while the run before wen
 
 CI's `proven` job, which is Cutter's proven-commit workflow, tells these apart. It compares each file of the commit with its parent's, so a commit that only has the message of one of Cutter's gets a whole run.
 
-On a `bisect/` branch, a run does everything, whatever `proven` says. The build cop looks there for the commit that broke trunk, by the jobs that failed on trunk, and a job or step that GitHub skipped doesn't show whether the commit fails it. The commit before the first push after a release is Cutter's record commit, so without a whole run of it, the build cop couldn't tell which of the two broke trunk.
+On a `bisect/` branch, a run does everything, whatever `proven` says. The build cop looks there for the commit that broke trunk, and checks that the failed jobs pass on the commit before it, which a job or step that GitHub skipped can't show. The commit before the first push after a release is Cutter's record commit, so if CI skipped the apps there, the build cop would revert nothing, and trunk would stay red.
+
+Gate doesn't run for Cutter's version and record commits, since each run would test the release's code again. Cutter would start it there if `.config/cutter.yml` had its name as the per-push workflow, so the build cop gets the name from `build-cop.yml` instead. When the first push after a release breaks trunk, the commit before it then has no Gate run to compare with, and the build cop waits for CI's run of the push.
 
 ### Runs that Cutter starts
 
@@ -63,7 +65,9 @@ Cutter puts each of its commits on top of trunk's newest push. GitHub doesn't st
 
 So a run that Cutter starts is in the concurrency group of the pushes, where it replaces the waiting run, and tests both commits at once. In a separate group, which Cutter's reference asks for so that no push replaces the run, the two would test the same code beside each other. Here a push may replace Cutter's run, because the push's run tests Cutter's commit too, and releases the version that the commit wrote.
 
-When trunk's newest commit is Cutter's and no run of CI has tested it, the release waits for the next push. To release sooner, start CI: `gh workflow run ci.yml --ref trunk`.
+GitHub sometimes starts the run that Cutter asked for at the commit before Cutter's. Once that run passes, Cutter finds that the version commit on trunk's tip has no run, and starts CI there.
+
+When GitHub fails a request, the release job passes with a warning, and the next run for trunk releases what it left. To release before the next push, start CI: `gh workflow run ci.yml --ref trunk`. When a later run can't put it right, Cutter files an issue that says what to do.
 
 ### Yanking a release
 
@@ -115,7 +119,7 @@ A fix to this workflow reaches a project only when its maintainers move their pi
 
 RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release from trunk, by the release just published, as every project's is. The comments on CI's `docs` job say why it is a job of CI, and why it calls the workflow by its path.
 
-The build cop can't put a failed **Docs site** job right: no revert unpublishes a release, and the job doesn't run on the build cop's `bisect/` branches. Cutter also closes the build cop's issue once a newer run on trunk passes, whether or not the site was published. So CI's next job, **Docs site issue**, keeps a separate issue open until a later attempt or release publishes the site.
+The build cop can't put a failed **Docs site** job right: no revert unpublishes a release, and the job doesn't run on the build cop's `bisect/` branches. The build cop finds that out from a run of CI on one, and then files an issue. Cutter also closes the build cop's issue once a newer run on trunk passes, whether or not the site was published. So CI's next job, **Docs site issue**, keeps a separate issue open until a later attempt or release publishes the site.
 
 Two mistakes fail the job:
 
@@ -126,11 +130,12 @@ To publish the site again, put the cause right, then run only the failed run's D
 
 ## Traps
 
-- **Don't rename a job of CI or Gate, or change a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed.
+- **Don't rename a job of CI or Gate, or change a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed. At any time, it takes a renamed job, or a row added to a matrix, for a job that wasn't there before, and reverts the commit that brought it when the job fails.
 - **In a run that may release, skip steps and not jobs.** Cutter counts a skipped job as one that didn't pass, and releases nothing. CI skips whole jobs only for a record commit, which has nothing to release, and for the tag `v1.0.0`.
 - **Moving or renaming `github-pages.yml` breaks every caller,** since GitHub doesn't follow a reusable workflow that moved. So does dropping the `x86_64-linux` row from CI's `app` job, or renaming its archive or the folder inside it, which the workflow installs.
 - **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment's secrets include the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
-- **A changelog entry that you write or reword while a release is under way can leave `## [Unreleased]` without being released.** Cutter's record commit takes out each entry that the released commit listed, reworded since or not, and each one that it can't tell from those, such as an entry written right after a reworded one. Cutter releases only what the changelog lists, so after the record commit, check that `## [Unreleased]` still lists your change, and if it doesn't, add it again. Cutter's release reference has the rules, under "The record commit".
+- **A changelog entry that you reword while a release is under way can leave `## [Unreleased]` without being released.** Cutter's record commit takes out each entry that the released commit listed. If a commit that changes only documentation has reworded such an entry since, Cutter takes the entry out all the same, and warns on the run's page. So don't extend or replace a released entry to cover a later change. Write another entry for that change, in the commit that makes it, and in words that no released entry has, since Cutter takes out an entry with a released one's words without a warning. Cutter's `docs/explanation/versions.md` has the rules, under "An entry reworded after its release".
+- **A rebase over Cutter's record commit can put your changelog entry under the released version's heading,** without a conflict, because git finds the lines beside it there. After such a rebase, move the entry back under `## [Unreleased]` before you push. If you push it where it is, the next release lists it when your commit changes more than documentation, and otherwise Cutter files an issue.
 - **Never write a higher version into `version.rb` by hand.** Cutter would stop releasing until the changelog calls for a higher one.
 - **Keep the hidden line that starts the body of the Docs site issue, and of the mutation testing one,** when you edit the issue. The workflow finds its issue by that line, and opens another without it.
 - **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml`, `ci.yml`, `macos.yml`, and `mutation.yml`, and in `ci.yml`'s `app` job, the URL that the "Start manylinux" step downloads mise from and each Linux row's `mise` archive and its `mise-sha256`. Move them together.

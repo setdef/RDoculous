@@ -1,8 +1,9 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# The settings of setdef/Cutter's release, version, and build cop
-# workflows, which .github/workflows/ci.yml and build-cop.yml call.
+# The settings of setdef/Cutter's workflows, which .github/workflows/ci.yml
+# and build-cop.yml call. The build cop's settings are in build-cop.yml, with
+# the reason, and it ignores them once this file has a build-cop key.
 # docs/contributors/releasing.md says how RDoculous releases.
 
 title: RDoculous
@@ -48,6 +49,3 @@ version-files:
   - path: docs/how-to/document-several-gems.md
     before: "`v"
     after: "` to [the latest release of RDoculous]"
-
-build-cop:
-  per-push-workflow: gate.yml
