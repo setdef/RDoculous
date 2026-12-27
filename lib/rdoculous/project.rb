@@ -24,9 +24,9 @@ module RDoculous
 
     def canonical_root = @settings.canonical_root
 
-    def style(folder) = @settings.style.copied { Copy.new(folder).write(committed(*it)) }
+    def style(folder) = given_files.style(folder)
 
-    def version_index = committed(@settings.version_index).first&.then { |path, text| IndexTemplate.of(path, text) } || IndexTemplate::DEFAULT
+    def version_index = given_files.version_index
 
     def front_pages(look) = @settings.root.front_pages { FrontParts.new(look:, template: version_index).to_a }
 
@@ -38,7 +38,7 @@ module RDoculous
 
     def latest_folder = all_versions.latest_folder
 
-    private def committed(*paths) = paths.compact.then { it.empty? ? {} : all_versions.trunk.read(it) }
+    private def given_files = GivenFiles.new(settings: @settings, head: @checkout.head)
 
     private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources: @settings.sources(@checkout.documented), settings: @settings)
   end

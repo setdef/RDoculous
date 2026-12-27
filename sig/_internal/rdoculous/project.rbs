@@ -103,7 +103,7 @@ module RDoculous
 
     private
 
-    def committed: (*String? paths) -> Hash[String, String]
+    def given_files: () -> GivenFiles
 
     def all_versions: () -> Versions
   end

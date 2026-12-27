@@ -28,7 +28,8 @@ module RDoculous
       def arguments: () -> Array[String]
 
       # The style with the paths that the block returns in place of #sheets,
-      # which it takes.
+      # which it takes. Without sheets, the style itself, and the block isn't
+      # called.
       def copied: () { (Array[String] sheets) -> Array[String] } -> Style
 
       # The path in the site of every style sheet that the pages in the folder
