@@ -6,7 +6,6 @@
 require "fileutils"
 require "tmpdir"
 require_relative "../test_helper"
-require_relative "../support/refusal"
 
 class TakenFileTest < Minitest::Test
   # Another program, which has files open until a build pauses.
@@ -18,21 +17,22 @@ class TakenFileTest < Minitest::Test
     def sleep(_seconds) = @files.each(&:close)
   end
 
-  # A disk that has trunk/docs under the name Docs, which an earlier build gave
-  # it.
-  class OldName < Module
-    def initialize
-      super
-      @there = true
+  # Refuses to put a file at a path that ends with +name+, as Windows does while
+  # another program has the file open, until a build pauses. Ruby can't undo a
+  # prepend, so #let_go ends its effect.
+  class Refusal < Module
+    def initialize(name)
+      super()
+      @taken = true
       shape = self
-      define_method(:of) { |site, folder| super(site, folder).then { shape.there? ? it.with(on_disk: shape) : it } }
+      define_method(:rename) { |from, to| (shape.taken? && to.end_with?(name)) ? raise(Errno::EACCES, to) : super(from, to) }
     end
 
-    def in_place_of(path) = ("trunk/Docs" if path == "trunk/docs")
+    def taken? = @taken
 
-    def there? = @there
+    def let_go = @taken = false
 
-    def let_go = @there = false
+    def sleep(_seconds) = let_go
   end
 
   # Another program that keeps what it has, however long a build pauses.
@@ -47,7 +47,7 @@ class TakenFileTest < Minitest::Test
   end
 
   def teardown
-    [@refusal, @old_name].compact.each(&:let_go)
+    @refusal&.let_go
     @program.sleep(0)
     FileUtils.rm_rf(@parent)
   end
@@ -67,36 +67,6 @@ class TakenFileTest < Minitest::Test
 
     assert_equal "New.", read("libraries/chart.js")
   end
-
-  def test_gives_a_folder_its_new_name_when_another_program_has_a_file_in_it_open_for_a_moment
-    write({ "Docs/usage_md.html" => "Old." })
-    @program.open(File.join(@path, "Docs/usage_md.html"))
-    write({ "docs/usage_md.html" => "New." }, patience: pausing(@program))
-
-    assert_includes Dir.children(@path), "docs"
-    assert_equal "New.", read("docs/usage_md.html")
-  end
-
-  def test_goes_on_with_the_old_name_of_a_folder_that_another_program_keeps
-    keeper = Keeper.new([])
-    keep_an_old_name
-    kept = write({ "index.html" => "New.", "trunk/docs/usage_md.html" => "New." }, patience: RDoculous::Patience.on(windows: true).with(clock: keeper))
-
-    assert_equal [RDoculous::NameChange.new(folder: @path, old: "trunk/Docs", new: "trunk/docs")], kept.changes
-    assert_equal %w[New. New.], [read("index.html"), read("trunk/docs/usage_md.html")]
-    assert_in_delta 10, keeper.pauses.sum
-  end
-
-  def test_ends_the_wait_for_a_folder_s_name_at_ctrl_c
-    keep_an_old_name
-    person = Object.new
-    person.define_singleton_method(:sleep) { |_| Thread.current.raise(Interrupt) }
-
-    assert_raises(Interrupt) { write({ "trunk/docs/usage_md.html" => "New." }, patience: RDoculous::Patience.new(pauses: [1, 2], clock: person)) }
-    assert_equal "New.", read("trunk/docs/usage_md.html")
-  end
-
-  def test_has_no_old_name_to_tell_of_in_a_new_folder = assert_empty write({ "docs/usage_md.html" => "New." }).changes
 
   def test_waits_until_a_file_is_free
     @refusal = refuse("trunk/index.html")
@@ -171,10 +141,5 @@ class TakenFileTest < Minitest::Test
 
   private def read(path) = File.read(File.join(@path, path))
 
-  private def keep_an_old_name
-    @refusal = refuse("docs")
-    @old_name = OldName.new.tap { RDoculous::NameChanges.singleton_class.prepend(it) }
-  end
-
-  private def refuse(name) = Refusal.of(name)
+  private def refuse(name) = Refusal.new(name).tap { File.singleton_class.prepend(it) }
 end

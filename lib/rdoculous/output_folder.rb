@@ -11,7 +11,6 @@ module RDoculous
   class OutputFolder
     def initialize(path, patience: Patience::HERE)
       @path = File.expand_path(path)
-      @patience = patience
       @place = OutputPath.new(path: @path, patience:)
       @rdoc = RDocFolder.new(@path)
     end
@@ -26,10 +25,8 @@ module RDoculous
 
     private def fill(stage, started)
       yield stage
-      changes = NameChanges.of(stage, @path)
       # A signal during the move would leave a mix of the old site and the new.
       Thread.handle_interrupt(SignalException => :never) { publish(stage, started) }
-      OldNames.new(changes: changes.make(@patience))
     end
 
     private def publish(stage, started)

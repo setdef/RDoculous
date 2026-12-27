@@ -435,7 +435,7 @@ The site is built in a hidden folder beside the output folder and moved in once 
 
 On Windows, a program that has a file open can keep a build from moving it, and a virus scanner, for one, can have a file of a new site open for a moment (#257). Beside a program that opened one file after another for 2 ms each, 36 of 40 builds that renamed whole folders and never waited stopped, and 0 of 40 that follow these two rules (checked 2026-12-27 with Ruby 4.1.0-preview2):
 
-- **Each file moves by itself, never a folder with what is in it.** Windows refuses to rename a folder while any file in it is open, even in a program that lets others move the file, and a program that goes through a folder nearly always has one of its files open. With one file at a time, the build also knows which one is in the way. In return, moving a site of 5,000 files into a new folder takes about 0.1 s on Linux and 4 s on a busy Windows computer, where whole folders took 12 ms (checked 2026-12-27). Over an earlier site, whose folders are there already, each file moves by itself in any case. A folder [whose name changes only in case](#names-from-an-earlier-build) is the exception.
+- **Each file moves by itself, never a folder with what is in it.** Windows refuses to rename a folder while any file in it is open, even in a program that lets others move the file, and a program that goes through a folder nearly always has one of its files open. With one file at a time, the build also knows which one is in the way. In return, moving a site of 5,000 files into a new folder takes about 0.1 s on Linux and 4 s on a busy Windows computer, where whole folders took 12 ms (checked 2026-12-27). Over an earlier site, whose folders are there already, each file moves by itself in any case.
 - **A build waits up to 10 seconds for a file, on Windows alone.** A scanner is done with it long before that, and a web server can keep it until someone stops the server, so a longer wait would only put off the message. Ctrl-C waits as long, since the move holds back signals. No other system refuses to move an open file. There, the same error means that the person can't write to the folder, and a wait wouldn't change that.
 
 RDoculous passes `--force-output` to every run, which turns off RDoc's check for the folder it built itself. RDoc's check guards the output folder instead.
@@ -446,7 +446,7 @@ Traps:
 - `FileUtils.mv` puts a folder inside an existing folder of the same name, so the move walks the two trees.
 - Never write through a link in the output folder, which can lead anywhere on the computer.
 - On Windows, a rename onto a file that another process has open fails (checked 2026-12-17 with Ruby 4.1.0-preview2 on NTFS), so a web server that keeps a page open stops the build partway through the move.
-- On Windows, Ruby raises `Errno::EXDEV`, "Improper link", when a folder can't move into another folder because a file in it is open, though both paths are on one disk. For a folder that gets another name where it is, and for the file itself, it raises `Errno::EACCES` (checked 2026-12-27 with Ruby 4.1.0).
+- On Windows, Ruby raises `Errno::EXDEV`, "Improper link", when a folder can't be renamed because a file in it is open, though both paths are on one disk. For the file itself, it raises `Errno::EACCES` (checked 2026-12-27 with Ruby 4.1.0-preview2).
 - On Windows, `Dir.mktmpdir` deletes what it can of its folder, and says nothing of a file or folder that another program keeps (checked 2026-12-27 with Ruby 4.1.0-preview2). So a hidden folder can stay beside the output folder.
 
 ### Names that a disk takes for one
@@ -455,19 +455,8 @@ A disk that ignores case can't have both `Docs/`, the folder of a module's class
 
 - **RDoculous asks the disk** whether each path of a run is in its folder under that name, and doesn't compare letters itself. Disks differ in which names they take for one, and a disk that keeps every name has each path as it is, so there the build says nothing.
 - **The paths come from the run,** because a folder has lost the second name once both are written.
-- **The check reads the hidden folder,** which has only what this build writes. The output folder can still have [names from an earlier build](#names-from-an-earlier-build) then.
+- **The check reads the hidden folder,** which has only what this build writes. A file or folder that an earlier build left in the output folder can keep its name there, whatever this build calls it. RDoculous leaves such a name, as `rdoc` does, because the case is rare and a build into a new folder has the right names (#286).
 - **Only the versions' folders are checked.** The latest folder, and a root that has the latest docs, repeat a version.
-
-### Names from an earlier build
-
-When a page's name changes only in case, as from `Usage_md.html` to `usage_md.html`, a disk that ignores case takes the earlier build's file for the page. macOS then keeps the old name when the new file moves there. Windows gives a file the new name, and neither system gives a folder one because a file moves into it (checked 2026-12-27 with Ruby 4.1.0 on APFS and NTFS). The links have the new names, and would lead nowhere on a server that tells case apart (#286). `rdoc` leaves the old names (checked 2026-12-27 with RDoc 8.1.0 on macOS). RDoculous corrects them once the site is in the output folder.
-
-- **RDoculous lists each folder and looks for the site's names in it.** Here too, it asks the disk and doesn't compare letters itself. One listing of a folder costs little beside the moves, and nearly always has every name.
-- **It renames what is there, from the old name to the new one,** in one step, so a page is never missing. On macOS, a rename from the new name to itself does nothing, though the disk has the file under the old one. So RDoculous has to find the old name, by the numbers that the disk has for the file.
-- **It looks for the old name after the files have moved.** Before that, a hard link that someone added beside a page has the same numbers as the page, and RDoculous couldn't tell the two apart.
-- **A folder is renamed with what is in it,** so a file that someone added stays there. Moving the files out and back would put someone's file in the hidden folder, which goes away when a build fails.
-- **A folder that Windows doesn't let it rename keeps its old name, and the build goes on,** because `rdoc`, which never renames one, finishes there, and [what RDoc does stays](#the-shape-of-a-build). Windows refuses while a file in the folder is open, or while a terminal is open in the folder (checked 2026-12-27 with Ruby 4.1.0). A file that can't take its place still stops a build, since the site would lack it.
-- **The build waits once for all such folders,** so that several don't take 10 seconds each. The whole site is in place by then, so Ctrl-C ends the wait.
 
 ## Settings
 

@@ -7,16 +7,13 @@
 
 module RDoculous
   class DiskFolder
-    def initialize(path, encoding: Encoding::UTF_8)
-      @path = Pathname(path)
-      # The disk's bytes are UTF-8, as the pages' paths are, whatever the locale
-      # says.
-      @encoding = encoding
-    end
+    def initialize(path) = @path = Pathname(path)
 
     def names(path)
       folder = @path.join(path)
-      folder.directory? ? Dir.children(folder, encoding: @encoding) : []
+      # The disk's bytes are UTF-8, as the pages' paths are, whatever the
+      # locale says.
+      folder.directory? ? Dir.children(folder, encoding: Encoding::UTF_8) : []
     end
 
     def entry(path)

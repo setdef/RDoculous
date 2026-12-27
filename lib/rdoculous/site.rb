@@ -17,7 +17,7 @@ module RDoculous
 
     def build
       report_left_out
-      Dir.mktmpdir { |sheets| @output.write { write(it, sheets) } }.report_to(@console)
+      Dir.mktmpdir { |sheets| @output.write { write(it, sheets) } }
       @console.say "wrote the site to #{@output}"
     end
 

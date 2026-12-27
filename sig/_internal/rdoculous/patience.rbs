@@ -8,10 +8,6 @@ module RDoculous
     # Yields, and gives what the block returns. When the block raises +error+, may
     # yield again. Lets any other error through.
     def outlast: [T] (singleton(Exception) error) { () -> T } -> T
-
-    # The patience that several tasks share, so that together they wait no longer
-    # than one of them could.
-    def shared: () -> _Patience
   end
 
   # A _Patience that pauses between its tries.
@@ -26,12 +22,6 @@ module RDoculous
       def sleep: (Integer | Float seconds) -> untyped
     end
 
-    # The seconds of pauses, as an Array or an Enumerator has them.
-    interface _Pauses
-      # Gives the pauses one after another.
-      def each: () -> Enumerator[Integer | Float, untyped]
-    end
-
     # Ten seconds of pauses.
     TEN_SECONDS: Patience
 
@@ -39,7 +29,7 @@ module RDoculous
     HERE: _Patience
 
     # The seconds of each pause between two tries, in order.
-    attr_reader pauses: _Pauses
+    attr_reader pauses: Array[Integer | Float]
 
     # What pauses.
     attr_reader clock: _Clock
@@ -49,18 +39,14 @@ module RDoculous
     def self.on: (windows: bool) -> _Patience
 
     # The patience that pauses for each of +pauses+, in seconds, by +clock+.
-    def self.new: (pauses: _Pauses, clock: _Clock) -> instance
+    def self.new: (pauses: Array[Integer | Float], clock: _Clock) -> instance
 
-    def initialize: (pauses: _Pauses, clock: _Clock) -> void
+    def initialize: (pauses: Array[Integer | Float], clock: _Clock) -> void
 
     # Yields, and gives what the block returns. When the block raises +error+,
     # pauses and yields again. Raises Spent when it does after the last pause too.
     # Lets any other error through at once.
     def outlast: [T] (singleton(Exception) error) { () -> T } -> T
-
-    # A patience with these pauses, of which each #outlast leaves the next one those
-    # that it didn't take.
-    def shared: () -> Patience
 
     private
 
