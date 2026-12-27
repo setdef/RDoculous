@@ -71,11 +71,13 @@ When GitHub fails a request, the release job passes with a warning, and the next
 
 ### Yanking a release
 
-Yank a release that nobody should install anymore, such as one that can publish a private file.
+The maintainer decides whether to yank a release. Nobody yanks one, or marks its section `[YANKED]`, without that decision, and an issue that someone else wrote or accepted isn't enough.
+
+A yank is for a release that nobody should install anymore, such as one that can publish a private file. Once the maintainer has decided:
 
 1. Release the version that replaces it, with a `CHANGELOG.md` entry that says what is wrong with the old one. Trunk's how-to guides give the newest release's version, so if you delete the newest release first, they give a version that nobody can install.
 2. Delete the release on GitHub and keep its tag, as `gh release delete vX.Y.Z` does without `--cleanup-tag`. Cutter counts the tag when it picks the next version. Without the tag of the newest release, it could pick that version again, and [GitHub never lets the name of an immutable release's tag be used again](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases).
-3. Add ` [YANKED]` to the end of the release's heading in `CHANGELOG.md`, as [Keep a Changelog](https://keepachangelog.com/en/1.1.0/#yanked) has it, and change nothing else in the section. [CONTRIBUTING.md](../../CONTRIBUTING.md#writing-things-down) keeps dated sections as they are, so the issue for the yank has to allow the mark. Keep the heading's link, since the tag's page stays.
+3. Add ` [YANKED]` to the end of the release's heading in `CHANGELOG.md`, as [Keep a Changelog](https://keepachangelog.com/en/1.1.0/#yanked) has it, and change nothing else in the section, since [CONTRIBUTING.md](../../CONTRIBUTING.md#writing-things-down) keeps dated sections as they are. Keep the heading's link, since the tag's page stays.
 
 People who have pinned the version find out when something next downloads it:
 
