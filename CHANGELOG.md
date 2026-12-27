@@ -37,7 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **RDoculous 0.11.1 could publish a private hidden file, such as `.env`.** When it built a folder outside a Git repository, a link or an image that led to a hidden file, such as `[settings](.env)` in a README, copied the file to the site. So did text such as `ENV[.env]` in a comment or a `Gemfile`, which RDoc reads as a link. If you built a site of such a folder with 0.11.1, look for files in it whose name or folder starts with a dot, take them off your web server, and change any password or key in them. Sites of Git repositories, and those that another version built, aren't affected. The build now stops at such a link and says why. A hidden file is on a site only when a `.document` file lists it or your options or settings give its path.
 
-## [0.11.1] - 2026-12-27
+## [0.11.1] - 2026-12-27 [YANKED]
 
 ### Added
 
