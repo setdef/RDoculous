@@ -35,7 +35,7 @@ RDoc doesn't check your links. RDoculous does, and when one leads nowhere, it st
 
 RDoc also makes links of some text that you never meant as one, such as `row[i]`. Your site has them, as with `rdoc`, and the build doesn't stop there. It lists them, so that you can [write them as code](../how-to/fix-a-build-that-stops.md#when-the-build-works-but-the-site-is-wrong). To hear nothing of either, turn the check off with [`check-links #false`](../reference/settings.md#check-links).
 
-`rdoc` writes some broken links itself. When a file's name has a `?` or a `#`, the link to its page in the sidebar leads nowhere, because a browser takes the character for the end of the path. On your site, that link has an escape in place of the character, and leads to the page.
+`rdoc` writes some broken links itself. When a file's name has a `?` or a `#`, the links to its page in the sidebar and from an `rdoc-ref:` lead nowhere, because a browser takes the character for the end of the path. On your site, those links have an escape in place of the character, and lead to the page.
 
 ## Files from elsewhere stay out
 

@@ -26,5 +26,7 @@ class MarkdownSheetTest < Minitest::Test
 
   def test_leads_to_a_page_whose_text_nests_too_deep_for_ruby_s_stack = assert_equal REFERRAL, text(Endless.new("docs/teas_txt.html"))
 
+  def test_leads_to_such_a_page_whatever_its_file_is_called = assert_includes text(Endless.new("docs/ready? #1_txt.html")), "[the page in HTML](ready%3F%20%231_txt.html)."
+
   private def text(subject) = RDoculous::MarkdownFiles::Sheet.new(title: "Shop trunk", subject:, standing: Alone.new).text
 end

@@ -13,6 +13,6 @@ module RDoculous
 
     def self.below(folder, path) = "#{folder}/#{PercentEscapes.write(path)}"
 
-    def self.folder(page, file) = File.dirname(between(page, file))
+    def self.folder(page, file) = File.dirname(to_file(page, file))
   end
 end

@@ -30,7 +30,7 @@ module RDoculous
     def from_root: () -> String
 
     # The URL from the page of +path+, a path in the version's docs, with the
-    # link's query and fragment.
+    # escapes of a URL and the link's query and fragment.
     def with_rest: (String path) -> String
 
     # +address+ with the link's query and fragment.

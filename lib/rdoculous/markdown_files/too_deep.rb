@@ -10,7 +10,9 @@ module RDoculous
     class TooDeep < Data.define(:path)
       REASON = "This page has lists that nest too deep for Markdown. Its text is on "
 
-      def blocks = [Nodes.paragraph([Nodes.text(REASON), Nodes.named_link(File.basename(path), "the page in HTML"), Nodes.text(".")])]
+      def blocks = [Nodes.paragraph([Nodes.text(REASON), page, Nodes.text(".")])]
+
+      private def page = Nodes.named_link(RelativeUrl.to_file(path, path), "the page in HTML")
     end
   end
 end

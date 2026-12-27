@@ -214,6 +214,7 @@ module RDoc
     include ::RDoculous::Titled
     include ::RDoculous::PlainFile
     prepend ::RDoculous::ShortAddress
+    prepend ::RDoculous::EscapedAddress
 
     # What writes the file's text as HTML.
     def formatter: () -> Markup::ToHtmlCrossref

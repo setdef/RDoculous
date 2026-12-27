@@ -56,9 +56,12 @@ class DriftTest < Minitest::Test
   private def assert_same_page(page)
     theirs, ours = [@rdoc, site].map { read(it, page) }
 
-    assert_empty links(theirs[PAGES]) - links(ours[PAGES]), "#{page} lists fewer pages than RDoc's"
+    assert_empty pages(theirs) - links(ours[PAGES]), "#{page} lists fewer pages than RDoc's"
     assert_in_order(*[theirs, ours].map { tokens(it.sub(PAGES, "<pages>")) }, page)
   end
+
+  # RDoc lists a page by its path, without the escapes that a URL needs.
+  private def pages(html) = links(html[PAGES]).map { RDoculous::PercentEscapes.write(it) }
 
   # Whether +ours+ has each of +theirs+, in their order, whatever is between them.
   private def assert_in_order(theirs, ours, page)

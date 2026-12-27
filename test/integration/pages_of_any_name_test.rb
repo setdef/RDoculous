@@ -14,7 +14,9 @@ class PagesOfAnyNameTest < Minitest::Test
 
   FOLDER = "why #1"
 
-  FILES = { "README.md" => "# Shop\n", **NAMES.to_h { ["#{FOLDER}/#{it}.md", "# #{it}\n"] } }.freeze
+  README = "# Shop\n\n#{NAMES.map { "[It](#{RDoculous::PercentEscapes.write("#{FOLDER}/#{it}.md")})\n" }.join}".freeze
+
+  FILES = { "README.md" => README, **NAMES.to_h { ["#{FOLDER}/#{it}.md", "# #{it}\n"] } }.freeze
 
   PAGES = NAMES.map { "#{FOLDER}/#{it}_md.html" }.sort.freeze
 
@@ -36,6 +38,8 @@ class PagesOfAnyNameTest < Minitest::Test
     assert_equal PAGES, reached("index.html", in_sidebar("index.html")) & PAGES, "The sidebar"
     assert_equal PAGES, reached("#{FOLDER}/index.html", in_text("#{FOLDER}/index.html")) & PAGES, "The folder's index"
     assert_equal MARKDOWN_FILES, reached("#{FOLDER}/index.md", in_markdown("#{FOLDER}/index.md")) & MARKDOWN_FILES, "The Markdown file of the folder's index"
+    assert_equal PAGES, reached("index.html", in_text("index.html")) & PAGES, "The text of a page"
+    assert_equal MARKDOWN_FILES, reached("index.md", in_markdown("index.md")) & MARKDOWN_FILES, "The text of a page's Markdown file"
   end
 
   private def build(theme)

@@ -139,6 +139,22 @@ class CheckLinksTest < Minitest::Test
     assert_includes File.read(File.join(output, "trunk", "docs/guide_md.html")), %(<a id="label-Set+up" name="set-up" class="legacy-anchor"></a>\n<h2 )
   end
 
+  def test_leads_each_form_of_rdoc_s_links_in_a_comment_to_a_file_of_any_name
+    @repository.write("README.md" => "# Shop\n", "docs/c#.md" => "# The language\n\n## Set up\n", "lib/shop.rb" => "module Shop\n  # See {A}[../docs/c%23.md], {B}[/docs/c%23.md], and {C}[rdoc-ref:docs/c#.md@Set+up].\n  class Cart\n  end\nend\n").commit
+
+    assert_equal 0, build.first
+    assert_equal %w[../docs/c%23_md.html ../docs/c%23_md.html ../docs/c%23_md.html#set-up], File.read(File.join(output, "trunk", "Shop/Cart.html")).scan(%r{<a href="([^"]*)">[ABC]</a>}).flatten
+  end
+
+  def test_leads_the_links_of_a_main_page_from_its_folder_whatever_it_is_called
+    settings(%(main-page "why #1/README.md"\n))
+    @repository.write("README.md" => "# Shop\n", "why #1/README.md" => "# Org\n\n[The guide](guide.md) ![A chart](chart.png)\n", "why #1/guide.md" => "# Guide\n", "why #1/chart.png" => "PNG\x00").commit
+
+    assert_equal 0, build.first
+    assert_equal %w[why%20%231/guide_md.html why%20%231/chart.png], File.read(File.join(output, "trunk", "index.html"))[%r{<main.*</main>}m].scan(/(?:href|src)="(why[^"]*)"/).flatten
+    assert_path_exists File.join(output, "trunk", "why #1/chart.png")
+  end
+
   def test_leads_an_address_from_the_root_in_a_comment_to_the_project_s_file_or_else_as_rdoc_does
     settings(%(exclude "old.html"\n))
     @repository.write("README.md" => "# Shop\n", "docs/guide.md" => "# Guide\n", "docs/chart.png" => "PNG\x00", "old.html" => "Old", "lib/shop.rb" => "module Shop\n  # {A}[/about.html] {B}[/old.html] {C}[/docs/guide.md] rdoc-image:/docs/chart.png\n  class Cart\n  end\nend\n").commit

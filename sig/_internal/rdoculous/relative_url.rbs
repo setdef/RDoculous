@@ -18,7 +18,8 @@ module RDoculous
     def self.below: (Pathname | String folder, String path) -> String
 
     # The URL of the folder of +file+, a path in the docs, from the page at
-    # +page+, without a slash at its end. It is . when they share a folder.
+    # +page+, with the same escapes and without a slash at its end. It is . when
+    # they share a folder.
     def self.folder: (String page, String file) -> String
   end
 end

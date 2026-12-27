@@ -16,6 +16,8 @@ class FileLinkTest < Minitest::Test
 
   def test_leads_to_a_path_in_the_version_from_the_page_keeping_the_query_and_fragment = assert_equal "../demos/app_js.html?plain=1#top", link("../demos/app.js?plain=1#top").with_rest("demos/app_js.html")
 
+  def test_leads_to_a_path_whatever_it_is_called = assert_equal "why%3F/c%23_md.html?plain=1#top", link("why%3F/c%23.md?plain=1#top").with_rest("doc/why?/c#_md.html")
+
   def test_leads_to_a_path_from_a_page_in_another_folder = assert_equal "../../demos/app_js.html", link("../../demos/app.js", page: "doc/guides/start_md.html").with_rest("demos/app_js.html")
 
   def test_leads_out_of_the_root_by_a_path_from_it = assert_equal ["../../app.js", "../my docs/a.md", ".."], %w[../../../app.js?plain=1#top ../../my%20docs/a.md ../..].map { link(it).out_of_root }

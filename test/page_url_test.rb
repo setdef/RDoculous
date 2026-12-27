@@ -11,6 +11,8 @@ class PageUrlTest < Minitest::Test
 
   def test_leads_a_relative_path_on_the_main_page_from_its_file_s_folder = assert_equal "profile/images/logo.png", url("images/logo.png", "index.html", "profile/README.md").from_page
 
+  def test_leads_a_relative_path_on_the_main_page_from_its_file_s_folder_whatever_it_is_called = assert_equal "why%3F%20%231/a%20b.png", url("a%20b.png", "index.html", "why? #1/README.md").from_page
+
   def test_leaves_a_relative_path_on_the_main_page_at_the_root_as_it_is = assert_equal "images/logo.png", url("images/logo.png", "index.html", "README.md").from_page
 
   def test_leaves_a_relative_path_on_another_page_as_it_is = assert_equal "./images/logo.png", url("./images/logo.png", "profile/README_md.html", "profile/README.md").from_page

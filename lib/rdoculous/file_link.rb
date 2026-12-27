@@ -17,7 +17,7 @@ module RDoculous
 
     def at(address) = UrlPath.new(url).replaced(address)
 
-    private def from_page(path) = RelativeUrl.between(page, path)
+    private def from_page(path) = RelativeUrl.to_file(page, path)
 
     private def outside? = Url::OUTSIDE.match?(target)
 

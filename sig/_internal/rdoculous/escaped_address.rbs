@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # Escapes the path of a file's page where RDoc writes it as a URL, since the
+  # name of a file can have characters that mean something else there, such as ?
+  # and #.
+  module EscapedAddress : _Placed
+    # What the module needs of RDoc's file.
+    interface _Placed
+      # The URL of the file's page from the page at +from_path+.
+      def as_href: (String from_path) -> String
+    end
+
+    # The URL of the file's page from the page at +from_path+, with the escapes of
+    # a URL.
+    def as_href: (String from_path) -> String
+  end
+end

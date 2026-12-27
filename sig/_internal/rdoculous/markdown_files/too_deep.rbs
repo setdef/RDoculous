@@ -19,6 +19,10 @@ module RDoculous
 
       # A sentence that leads to the page.
       def blocks: () -> Array[Commonmarker::Node]
+
+      private
+
+      def page: () -> Commonmarker::Node
     end
   end
 end

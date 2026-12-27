@@ -25,7 +25,8 @@ module RDocShowcase
 
     {The cart}[rdoc-ref:Shop::Cart], {its prices}[rdoc-ref:Shop::Cart@Prices],
     {the website}[https://example.com/], {about us}[/about.html],
-    docs/guide.md@Set+up, and {setting up}[guide.md#set-up].
+    docs/guide.md@Set+up, {setting up}[guide.md#set-up], and
+    {the extension}[c%23.rdoc].
   RDOC
 
   RUBY = <<~RUBY
@@ -191,6 +192,7 @@ module RDocShowcase
     "rdoc.rdoc" => of_rdoc_s("doc/markup_reference/rdoc.rdoc"),
     "docs/usage.rdoc" => USAGE,
     "docs/guide.md" => "# Guide\n\n## Set up\n",
+    "docs/c#.rdoc" => "= The extension\n",
     "docs/.notice.txt" => "Included text.\n",
     "lib/shop.rb" => RUBY,
     "lib/markdown.rb" => commented("Markdown", of_rdoc_s("doc/markup_reference/markdown.md")),
