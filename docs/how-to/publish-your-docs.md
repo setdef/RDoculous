@@ -35,7 +35,7 @@ If your repository holds several gems, follow [How to document a repository that
 
    jobs:
      docs:
-       uses: setdef/RDoculous/.github/workflows/github-pages.yml@v0.10.5
+       uses: setdef/RDoculous/.github/workflows/github-pages.yml@v0.11.0
        permissions:
          contents: read
          pages: write
@@ -43,7 +43,7 @@ If your repository holds several gems, follow [How to document a repository that
    ```
    <!-- SPDX-SnippetEnd -->
 
-   Change `main` if your default branch has another name, and `v0.10.5` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest). If your settings give [other `tags`](../reference/settings.md#tags), write them in place of `"v*"`.
+   Change `main` if your default branch has another name, and `v0.11.0` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest). If your settings give [other `tags`](../reference/settings.md#tags), write them in place of `"v*"`.
 
 3. Commit the file and push it. When the run ends, its page has the address of your site.
 
@@ -59,7 +59,7 @@ If GitHub refuses to deploy a tag, the `github-pages` environment allows only yo
 
 ### Choose the version of RDoculous
 
-The part after `@` is the release of RDoculous that builds your site, so [a new RDoculous reaches your site only when you change it](../explanation/which-rdoc.md#what-it-means-for-you). Give a release: a tag such as `v0.10.5`, or the commit of one. With a branch such as `trunk`, the workflow stops.
+The part after `@` is the release of RDoculous that builds your site, so [a new RDoculous reaches your site only when you change it](../explanation/which-rdoc.md#what-it-means-for-you). Give a release: a tag such as `v0.11.0`, or the commit of one. With a branch such as `trunk`, the workflow stops.
 
 A commit can't be moved, and a tag can. To pin the commit, get its ID from the line that ends with `^{}`, or from the only line:
 
@@ -69,7 +69,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```sh
-git ls-remote https://github.com/setdef/RDoculous "refs/tags/v0.10.5*"
+git ls-remote https://github.com/setdef/RDoculous "refs/tags/v0.11.0*"
 ```
 <!-- SPDX-SnippetEnd -->
 
