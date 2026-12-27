@@ -9,6 +9,8 @@ module RDoculous
   module AtRevision
     def listed = revision.listed
 
+    def documented = revision.documented
+
     def read(paths) = revision.read(paths)
 
     def hosting = revision.hosting

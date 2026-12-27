@@ -28,6 +28,8 @@ module RDoculous
 
     def listed = @listed ||= paths.select { kept?(File.join(root, it)) }
 
+    def documented = @documented ||= among(RDocFiles.new(root, rdoc_options).to_a).to_set
+
     def among(files) = files.map { @folder.relative(it) } & listed
 
     def read(paths) = (listed & paths).to_h { [it, File.binread(File.join(root, it))] }

@@ -6,7 +6,6 @@ module RDoculous
   # its only version. It satisfies _Checkout.
   class FolderCheckout
     @reason: String
-    @documented: Set[String]?
 
     # The folder's files, as trunk's.
     attr_reader head: FolderFiles
@@ -23,13 +22,5 @@ module RDoculous
 
     # No releases, whatever the arguments are.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> NoReleases
-
-    # The path of each file that RDoc chooses in the folder. Raises Error when
-    # RDoc can't read the folder's options.
-    def documented: () -> Set[String]
-
-    private
-
-    def chosen: () -> Array[String]
   end
 end

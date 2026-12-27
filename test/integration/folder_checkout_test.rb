@@ -34,7 +34,7 @@ class FolderCheckoutTest < Minitest::Test
   def test_stops_on_rdoc_options_that_rdoc_can_t_read
     write(".rdoc_options" => "--- !ruby/object:Object {}\n")
 
-    assert_equal "RDoc can't read .rdoc_options: Tried to load unspecified class: Object", assert_raises(RDoculous::Error) { checkout.documented }.message
+    assert_equal "RDoc can't read .rdoc_options: Tried to load unspecified class: Object", assert_raises(RDoculous::Error) { checkout.head.documented }.message
   end
 
   def test_lists_every_file_hidden_or_not
@@ -54,7 +54,7 @@ class FolderCheckoutTest < Minitest::Test
     write(FILES.slice("README.md").merge("tmp/site/index.html" => "<p>Site</p>\n", "tmp/site/notes.md" => "# Notes\n"))
     checkout = checkout(output: File.join(@root, "tmp/site"))
 
-    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, checkout.documented.to_a]
+    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, checkout.head.documented.to_a]
   end
 
   def test_lists_a_symbolic_link_to_a_file_inside_the_folder
@@ -68,7 +68,7 @@ class FolderCheckoutTest < Minitest::Test
     write(FILES.slice("README.md"))
     File.symlink(__FILE__, File.join(@root, "secret.rb"))
 
-    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, checkout.documented.to_a]
+    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, checkout.head.documented.to_a]
   end
 
   def test_reads_only_the_files_it_lists
@@ -98,7 +98,7 @@ class FolderCheckoutTest < Minitest::Test
 
   private def documented(files)
     write(files)
-    checkout.documented.to_a.sort
+    checkout.head.documented.to_a.sort
   end
 
   private def write(files)

@@ -19,9 +19,5 @@ module RDoculous
     def announce(console) = console.say("reading the files in #{root}, since #{@reason}")
 
     def releases(_sources, _latest_folder, _selection) = NoReleases::NONE
-
-    def documented = @documented ||= head.among(chosen).to_set
-
-    private def chosen = RDocFiles.new(root, head.rdoc_options).to_a
   end
 end

@@ -56,9 +56,9 @@ module RDoculous
     # Whether a broken link stops a build.
     def check_links?: () -> bool
 
-    # Which files each version's docs are built from: those of +documented+, and
-    # those that the main page and the sections add, but the excluded.
-    def sources: (_PathSet documented) -> Sources
+    # What the main page and the sections add to the files that each version's
+    # docs are built from, and what the site leaves out.
+    def sources: () -> Sources
 
     # Which releases the site has docs for, by the lineup, the tags, and the
     # oldest version.

@@ -18,8 +18,6 @@ module RDoculous
 
     def releases(sources, latest_folder, selection) = Releases.new(Git::Tags.new(git), places: ReleasePlaces.new(selection:, latest_folder:)) { |tag, folder| Release.new(revision: tagged(tag), tag:, sources:, folder:) }
 
-    def documented = Sources::DOCUMENTED
-
     def tagged(tag) = Revision.new(git:, point: tag)
   end
 end

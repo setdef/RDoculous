@@ -16,6 +16,8 @@ module RDoculous
 
     def listed = tree.paths
 
+    def documented = Sources::DOCUMENTED
+
     def read(paths) = tree.where { paths.include?(it) }.read(@git)
 
     def rdoc_options = @rdoc_options ||= RDocOptions.new(read([RDocOptions::PATH]).values.join)

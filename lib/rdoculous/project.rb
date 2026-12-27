@@ -40,6 +40,6 @@ module RDoculous
 
     private def given_files = GivenFiles.new(settings: @settings, head: @checkout.head)
 
-    private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources: @settings.sources(@checkout.documented), settings: @settings)
+    private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources: @settings.sources, settings: @settings)
   end
 end

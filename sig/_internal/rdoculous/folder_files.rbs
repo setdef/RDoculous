@@ -9,6 +9,7 @@ module RDoculous
     @folder: RealFolder
     @outputs: Array[RealFolder]
     @listed: Array[String]?
+    @documented: Set[String]?
 
     # The files in +root+, but those in +output+, if it exists.
     def initialize: (root: String, output: String?) -> void
@@ -32,6 +33,10 @@ module RDoculous
     # in .git, files in the output folder, and links to files outside the
     # folder. The list is made once.
     def listed: () -> Array[String]
+
+    # The path of each file that RDoc chooses in the folder. Raises Error when
+    # RDoc can't read the folder's options.
+    def documented: () -> Set[String]
 
     # The path in the folder of each of +files+, full paths inside the folder,
     # that #listed has.

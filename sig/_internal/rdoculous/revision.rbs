@@ -7,6 +7,10 @@ module RDoculous
     # The path of each file, from the project's root.
     def listed: () -> Array[String]
 
+    # The paths of the files that the docs are built from unless the settings
+    # say otherwise.
+    def documented: () -> _PathSet
+
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
@@ -54,6 +58,9 @@ module RDoculous
 
     # The path of each file.
     def listed: () -> Array[String]
+
+    # Sources::DOCUMENTED.
+    def documented: () -> GlobPattern
 
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
