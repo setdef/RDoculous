@@ -117,6 +117,16 @@ class KumikoFilesTest < Minitest::Test
   def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "kumiko.css"))[/^  & video\s*\{[^}]*\}/], "max-width: min(100%, 72ch); height: auto;"
 
   def test_lets_code_tables_and_diagrams_in_a_list_reach_past_its_measure = assert_includes File.read(File.join(@site, "theme", "kumiko.css")), ".kumiko-text :is(li, dd) > :is(pre, .rdoculous-table, .rdoculous-diagram) { margin-right: calc(-1 * var(--kumiko-spare)); }"
+
+  # The box, its margin, and the space after it have to be as wide as the indent,
+  # or the lines of a task start apart.
+  def test_hangs_the_box_of_a_task_in_the_indent_of_its_list
+    css = File.read(File.join(@site, "theme", "kumiko.css"))
+
+    assert_match(/:is\(ul, ol\) \{[^}]*padding-left: var\(--kumiko-indent\);/, css)
+    assert_match(/text-indent: calc\(-1 \* var\(--kumiko-indent\)\);\s*& > \* \{ text-indent: 0; \}/, css)
+    assert_match(/input\[type="checkbox"\] \{[^}]*\bwidth: ([\d.]+em);[^}]*margin: 0 calc\(var\(--kumiko-indent\) - \1 - 0\.28em\)[^}]*font-size: inherit;/, css)
+  end
 end
 
 class KumikoOfOneVersionTest < Minitest::Test

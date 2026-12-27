@@ -120,6 +120,16 @@ class FolioFilesTest < Minitest::Test
   def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column video\s*\{[^}]*\}/], "max-width: min(100%, var(--folio-measure)); height: auto;"
 
   def test_lets_code_tables_and_diagrams_in_a_list_reach_past_its_measure = assert_includes File.read(File.join(@site, "theme", "folio.css")), ".folio-column :is(li, dd) > :is(pre, .rdoculous-table, .rdoculous-diagram) { margin-right: calc(-1 * var(--folio-spare)); }"
+
+  # The box, its margin, and the space after it have to be as wide as the indent,
+  # or the lines of a task start apart.
+  def test_hangs_the_box_of_a_task_in_the_indent_of_its_list
+    css = File.read(File.join(@site, "theme", "folio.css"))
+
+    assert_match(/:is\(ul, ol\) \{[^}]*padding-left: var\(--folio-indent\);/, css)
+    assert_match(/text-indent: calc\(-1 \* var\(--folio-indent\)\);\s*& > \* \{ text-indent: 0; \}/, css)
+    assert_match(/input\[type="checkbox"\] \{[^}]*\bwidth: ([\d.]+em);[^}]*margin: 0 calc\(var\(--folio-indent\) - \1 - 0\.21em\)[^}]*font-size: inherit;/, css)
+  end
 end
 
 class FolioOfOneVersionTest < Minitest::Test

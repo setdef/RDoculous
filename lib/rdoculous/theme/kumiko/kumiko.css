@@ -118,6 +118,7 @@
   --kumiko-sans: "Kumiko Punctuation", "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
   --kumiko-mono: "Iosevka", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  --kumiko-indent: 1.4em;
   --kumiko-edge: 20px;
   --kumiko-gap: 16px;
   --kumiko-rail: 13.5rem;
@@ -657,7 +658,7 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
   & p { margin: 0 0 1em; }
 
-  & :is(ul, ol) { margin: 0 0 1em; padding-left: 1.4em; }
+  & :is(ul, ol) { margin: 0 0 1em; padding-left: var(--kumiko-indent); }
 
   & li { margin: 0.2em 0; }
 
@@ -734,9 +735,28 @@ ul.kumiko-tree ul { padding-left: 12px; }
 
   & :is(th, td):not([align], [style]) { text-align: left; }
 
-  & li:has(> input[type="checkbox"]:first-child, > p:first-child > input[type="checkbox"]:first-child) { margin-left: -1.4em; list-style: none; }
+  /*
+   * A task's box is where a bullet would be. The first line of the task starts
+   * further left by the list's indent, and the box, its margin, and the space
+   * after it, which is 0.28em wide in Zen Kaku Gothic New, are as wide as the
+   * indent. The blocks in the item would inherit that start, so it is set back
+   * for them.
+   */
+  & li:has(> input[type="checkbox"]:first-child, > p:first-child > input[type="checkbox"]:first-child) { list-style: none; }
 
-  & input[type="checkbox"] { margin: 0 0.5em 0 0; vertical-align: -0.1em; }
+  & :is(li, li > p:first-child):has(> input[type="checkbox"]:first-child) {
+    text-indent: calc(-1 * var(--kumiko-indent));
+
+    & > * { text-indent: 0; }
+  }
+
+  & input[type="checkbox"] {
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 calc(var(--kumiko-indent) - 0.8em - 0.28em) 0.1em 0;
+    font-size: inherit;
+    vertical-align: middle;
+  }
 
   & kbd {
     padding: 0.05em 0.35em;
