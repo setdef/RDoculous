@@ -69,6 +69,15 @@ GitHub sometimes starts the run that Cutter asked for at the commit before Cutte
 
 When GitHub fails a request, the release job passes with a warning, and the next run for trunk releases what it left. To release before the next push, start CI: `gh workflow run ci.yml --ref trunk`. When a later run can't put it right, Cutter files an issue that says what to do.
 
+### Stopping a release
+
+Until Cutter tags a commit, a push to trunk can stop the commit's release, even while its run of CI goes on. Cutter looks at trunk's tip right before it makes the tag.
+
+- **To take one change out, revert its whole commit with `git revert`.** Cutter then doesn't release any commit that contains the change, and the next run that passes releases the others. You may reword the message, as to `revert: <description>`, but keep git's line `This reverts commit <SHA>.`, since Cutter tells a revert by it. A fix on top of the commit doesn't stop its release.
+- **To hold every release, add `release-without-tag: false` to `.config/cutter.yml`.** Do that when you don't know which commit is at fault, or when git stops the revert at a conflict, since Cutter may not take a revert that you finished by hand for one. Take the line out to release again.
+
+If Cutter has written the version into the files by then, they may give a higher version than the changes that are left call for, as when you revert the only breaking one. Cutter never lowers a version, so it releases nothing until you also revert its commit `chore: write vX.Y.Z into the version files`.
+
 ### Yanking a release
 
 The maintainer decides whether to yank a release. Nobody yanks one, or marks its section `[YANKED]`, without that decision, and an issue that someone else wrote or accepted isn't enough.
