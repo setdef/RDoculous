@@ -9,8 +9,8 @@ module RDoculous
   class NotedPage
     attr_reader :anchors
 
-    def initialize(path, surroundings)
-      @tag_links = TagLinks.new(page: path, surroundings:)
+    def initialize(tag_links)
+      @tag_links = tag_links
       @links = Set.new
       @lookalikes = Set.new
       @anchors = Set.new

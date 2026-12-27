@@ -11,7 +11,9 @@ module RDoculous
 
     def copies(paths) = read(publishable.among(paths))
 
-    def publishable = PublishableFiles.new(listed:, sources:)
+    def given(paths) = read(publishable.given(paths))
+
+    def publishable = PublishableFiles.new(listed:, sources:, withheld: WithheldFiles.new(doubtful:, documented:))
 
     def supplies = Supplies.of(self)
 

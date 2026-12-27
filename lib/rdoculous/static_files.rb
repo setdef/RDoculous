@@ -9,7 +9,7 @@ module RDoculous
   class StaticFiles < Data.define(:paths, :contents)
     def self.of(version) = at(version.rdoc_options.static_path, version)
 
-    def self.at(paths, version) = new(paths:, contents: version.copies(paths.among(version.listed)))
+    def self.at(paths, version) = new(paths:, contents: version.given(paths.among(version.listed)))
 
     def arguments(folder)
       Copy.new(folder).write(contents)

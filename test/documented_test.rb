@@ -11,6 +11,8 @@ class DocumentedTest < Minitest::Test
 
     def listed = all.keys
     def read(paths) = all.slice(*paths)
+    def documented = all
+    def doubtful = Set[]
   end
 
   TEA = %(spec.summary = "Sells tea.")

@@ -32,7 +32,7 @@ This is the part to think about, because RDoculous can't know which of your file
 - **It has more than your docs.** RDoc takes every text file for a page, so the site also has your `Rakefile`, your scripts, and your notes, unless [a `.document` file or the settings](../how-to/keep-files-out.md) leave them out.
 - **Old releases have old files.** Something that you removed last year is still in the release before that. Leaving it out with [`exclude`](../reference/settings.md#exclude) takes it out of every version of the site, though not out of Git. Its text stays in a page or a comment that has an `:include:` of it.
 - **Hiding isn't leaving out.** A page that you [`hide`](../reference/settings.md#hide) is still on the site for anyone who has its address.
-- **Outside a Git repository, everything counts.** There, RDoculous can't tell what's committed, so [it reads the files in the folder as they are](../reference/site.md#outside-a-git-repository).
+- **Outside a Git repository, everything counts.** There, RDoculous can't tell what's committed, so [it reads the files in the folder as they are](../reference/site.md#outside-a-git-repository). It keeps [hidden files](../reference/site.md#hidden-files), such as `.env`, off the site unless you list them.
 
 RDoculous does guard against a few accidents that you couldn't easily see. A symbolic link in your repository, or an `:include:` in a comment, can point to a file elsewhere on your computer, such as a key. RDoculous skips the first and [stops at the second](../how-to/fix-a-build-that-stops.md#includes--which-is-outside-the-versions-files). When it links to your source on GitHub, it takes the address from your Git remote, and leaves out any password that's in it.
 

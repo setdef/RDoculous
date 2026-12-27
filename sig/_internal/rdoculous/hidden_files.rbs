@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The set of the paths of hidden files, those whose name or a folder's starts
+  # with a dot. It satisfies _PathSet.
+  module HiddenFiles
+    # Whether the file at +path+, from the project's root, is hidden.
+    def self.include?: (String path) -> bool
+  end
+end

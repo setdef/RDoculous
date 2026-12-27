@@ -6,8 +6,14 @@
 #++
 
 module RDoculous
-  class PublishableFiles < Data.define(:listed, :sources)
-    def among(paths) = (paths & listed).reject { sources.excludes?(it) }
+  class PublishableFiles < Data.define(:listed, :sources, :withheld)
+    def initialize(listed:, sources:, withheld: WithheldFiles::NONE) = super
+
+    def among(paths) = given(paths).reject { withheld.include?(it) }
+
+    def given(paths) = (paths & listed).reject { sources.excludes?(it) }
+
+    def withholds?(path) = withheld.include?(path) && given([path]).any?
 
     def from_project(path) = (path if among([PercentEscapes.read(path)]).any?)
 

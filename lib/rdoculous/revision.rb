@@ -16,6 +16,9 @@ module RDoculous
 
     def listed = tree.paths
 
+    # Whoever committed a file chose who can see it.
+    def doubtful = NoFile
+
     def documented(options) = Worktree.holding(read(listed)) { it.documented(options) }
 
     def read(paths) = tree.where { paths.include?(it) }.read(@git)

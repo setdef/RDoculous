@@ -11,6 +11,9 @@ module RDoculous
     # any. Raises Error when RDoc can't read the options.
     def documented: (RDocOptions options) -> Array[String]
 
+    # The files that can be private, which a link alone doesn't put on a site.
+    def doubtful: () -> _PathSet
+
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
@@ -63,6 +66,9 @@ module RDoculous
     # commit. Writes every file into a temporary folder for it, each time. Raises
     # Error when RDoc can't read the options.
     def documented: (RDocOptions options) -> Array[String]
+
+    # None, since whoever committed a file chose who can see it.
+    def doubtful: () -> singleton(NoFile)
 
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.

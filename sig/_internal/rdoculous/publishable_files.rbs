@@ -14,13 +14,25 @@ module RDoculous
     # What the settings exclude.
     attr_reader sources: Sources
 
-    # Those of +listed+ that +sources+ doesn't exclude.
-    def self.new: (listed: Array[String], sources: Sources) -> instance
+    # The files that a link or an image alone doesn't publish.
+    attr_reader withheld: WithheldFiles
 
-    def initialize: (listed: Array[String], sources: Sources) -> void
+    # Those of +listed+ that +sources+ doesn't exclude, but +withheld+, by default
+    # none, for a link.
+    def self.new: (listed: Array[String], sources: Sources, ?withheld: WithheldFiles) -> instance
 
-    # Those of +paths+, from the project's root, that are among the files.
+    def initialize: (listed: Array[String], sources: Sources, ?withheld: WithheldFiles) -> void
+
+    # Those of +paths+, from the project's root, that a link or an image puts on
+    # the site.
     def among: (Array[String] paths) -> Array[String]
+
+    # Those of +paths+, from the project's root, that an option or a setting that
+    # gives them puts on the site: #among, and the withheld.
+    def given: (Array[String] paths) -> Array[String]
+
+    # Whether only being withheld keeps the file at +path+ from a link.
+    def withholds?: (String path) -> bool
 
     # +path+, a percent-encoded path from the project's root, or nil when it
     # leads to none of the files.

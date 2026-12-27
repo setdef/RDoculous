@@ -75,6 +75,17 @@ rdoculous: v2: leaving out sig/broken.rbs, which RDoc can't parse: 1:6...1:7: Sy
 
 RDoculous leaves out a page in the same way when it has hundreds of lists inside each other, too deep for RDoc to follow. RDoc can find that many in a long file of another markup, such as AsciiDoc, and `rdoc` stops there with "stack level too deep".
 
+### Hidden files
+
+Outside a Git repository, a link or an image doesn't put a hidden file on your site, because such a file can be private, as `.env` often is. [The build stops at the link](../how-to/fix-a-build-that-stops.md#leads-to--a-hidden-file). These do put one there:
+
+- a `.document` file that lists it, or a [`section`](settings.md#section) or a [`main-page`](settings.md#main-page) that gives it a page
+- [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site), when it has the file's path, and not only that of its folder
+- [`style-sheet`](settings.md#style-sheet), with the file's path
+- an `:include:`, which puts the file's text on a page
+
+In a Git repository, a link copies a hidden file that you've committed, as it does any other.
+
 ### Outside a Git repository
 
 When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, [built from the files on disk](../explanation/your-code.md#what-it-could-publish-by-accident). [The same files get pages](#files-that-get-pages) as in a repository, committed or not. RDoculous says so before it builds.

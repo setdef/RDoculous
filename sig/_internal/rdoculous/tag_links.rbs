@@ -10,21 +10,30 @@ module RDoculous
     # What the repository has around the project.
     attr_reader surroundings: Surroundings
 
-    # The links on +page+, of a project with +surroundings+.
-    def self.new: (page: String, surroundings: Surroundings) -> instance
+    # The version's files that its docs can hold.
+    attr_reader publishable: PublishableFiles
 
-    def initialize: (page: String, surroundings: Surroundings) -> void
+    # The links on +page+, of a project with +surroundings+ and +publishable+
+    # files.
+    def self.new: (page: String, surroundings: Surroundings, publishable: PublishableFiles) -> instance
+
+    def initialize: (page: String, surroundings: Surroundings, publishable: PublishableFiles) -> void
 
     # The link that +tag+ makes, if any, and each image that it shows from outside
-    # the project's root.
+    # the project's root. One to a file that a link alone doesn't publish is a
+    # WithheldLink.
     def of: (HtmlPage::Tag tag) -> Array[Link]
 
     private
 
-    def link: (String? href) -> Array[Link]
+    def links: (Array[String] hrefs) -> Array[Link]
 
     def images: (Array[String] urls) -> Array[Link]
 
-    def outside?: (String url) -> bool?
+    def withheld: (String href) -> WithheldLink?
+
+    def outside: (String href) -> OutsideImage?
+
+    def leading_to: (String url) -> FileLink
   end
 end

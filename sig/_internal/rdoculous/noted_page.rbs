@@ -11,9 +11,8 @@ module RDoculous
     # The anchors noted.
     attr_reader anchors: Set[String]
 
-    # The page at +path+, a path in the version's docs, of a project with
-    # +surroundings+, before anything is noted.
-    def initialize: (String path, Surroundings surroundings) -> void
+    # The page of +tag_links+, before anything is noted.
+    def initialize: (TagLinks tag_links) -> void
 
     # Each link, OutsideImage, and MissingReference noted, in order, once.
     def links: () -> Array[Link]
