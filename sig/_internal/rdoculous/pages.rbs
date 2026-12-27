@@ -2,24 +2,16 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The pages of a built site, and what the build noted of their links and
-  # anchors.
+  # What a built site has for a link to lead to: its pages, with the anchors that
+  # the build noted, and its other files.
   class Pages
     @folder: String
     @pages: Set[String]
-    @links: Array[Link]
     @anchors: Hash[String, Set[String]]
 
     # The pages of the site in +folder+, with the +notes+ of each run that
     # wrote them. A page without notes has no anchors.
     def initialize: (String folder, Array[LedNotes] notes) -> void
-
-    # Raises Error, with a line for each broken link, when there are any.
-    def check_links: () -> void
-
-    # A line for each link that leads nowhere, by the pages' paths, and in the
-    # order noted within a page.
-    def broken_links: () -> Array[String]
 
     # The anchors of the page at +path+, a path in the site, or of the
     # index.html in the folder there. Nil when there is no page.

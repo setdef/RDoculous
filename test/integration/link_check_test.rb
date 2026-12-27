@@ -5,8 +5,8 @@
 
 require_relative "../test_helper"
 
-class PagesTest < Minitest::Test
-  def setup = @site = Dir.mktmpdir("rdoculous-pages-test-")
+class LinkCheckTest < Minitest::Test
+  def setup = @site = Dir.mktmpdir("rdoculous-link-check-test-")
 
   def teardown = FileUtils.rm_rf(@site)
 
@@ -15,57 +15,57 @@ class PagesTest < Minitest::Test
     "trunk/index.html" => %(<h1 id="shop">Shop</h1><a href="doc/guide.html#install">Install</a> <a href="#shop">Top</a> <a href="../index.html">Versions</a>),
     "trunk/doc/guide.html" => %(<h2 id="install">Install</h2><img src="chart.png"><a href="chart.png">Chart</a> <a href="#">Top</a>),
     "trunk/doc/chart.png" => "A chart."
-  ) { assert_empty pages.broken_links }
+  ) { assert_empty check.broken }
 
   def test_finds_a_link_to_a_page_that_isn_t_there = write("trunk/index.html" => %(<a href="doc/gide.html">Guide</a>)) do
-    assert_equal ["trunk/index.html links to doc/gide.html, which leads nowhere"], pages.broken_links
+    assert_equal ["trunk/index.html links to doc/gide.html, which leads nowhere"], check.broken
   end
 
   def test_finds_a_link_to_a_heading_that_isn_t_there = write("trunk/index.html" => %(<a href="doc/guide.html#instal">Install</a>), "trunk/doc/guide.html" => %(<h2 id="install">Install</h2>)) do
-    assert_equal ["trunk/index.html links to doc/guide.html#instal, which leads nowhere"], pages.broken_links
+    assert_equal ["trunk/index.html links to doc/guide.html#instal, which leads nowhere"], check.broken
   end
 
   def test_finds_a_link_to_a_heading_of_its_own_page_that_isn_t_there = write("trunk/doc/guide.html" => %(<h2 id="install">Install</h2><a href="#usage">Usage</a>)) do
-    assert_equal ["trunk/doc/guide.html links to #usage, which leads nowhere"], pages.broken_links
+    assert_equal ["trunk/doc/guide.html links to #usage, which leads nowhere"], check.broken
   end
 
   def test_finds_a_link_out_of_the_site = write("index.html" => %(<a href="../secret.txt">Secret</a> <a href="..">Up</a>)) do
     File.write(File.join(File.dirname(@site), "secret.txt"), "") unless File.exist?(File.join(File.dirname(@site), "secret.txt"))
 
-    assert_equal ["index.html links to ../secret.txt, which leads nowhere", "index.html links to .., which leads nowhere"], pages.broken_links
+    assert_equal ["index.html links to ../secret.txt, which leads nowhere", "index.html links to .., which leads nowhere"], check.broken
   end
 
   def test_finds_a_link_to_a_folder_without_an_index = write("index.html" => %(<a href="trunk/">Trunk</a>), "trunk/notes.txt" => "") do
-    assert_equal ["index.html links to trunk/, which leads nowhere"], pages.broken_links
+    assert_equal ["index.html links to trunk/, which leads nowhere"], check.broken
   end
 
-  def test_passes_a_site_without_a_broken_link = write("index.html" => %(<a href="#">Top</a>)) { assert_nil pages.check_links }
+  def test_passes_a_site_without_a_broken_link = write("index.html" => %(<a href="#">Top</a>)) { assert_nil check.run }
 
   def test_stops_on_a_broken_link_with_each_page_and_link = write("index.html" => %(<a href="a.html">A</a>), "b.html" => %(<a href="c.html#d">C</a>)) do
-    error = assert_raises(RDoculous::Error) { pages.check_links }
+    error = assert_raises(RDoculous::Error) { check.run }
 
     assert_equal "b.html links to c.html#d, which leads nowhere\nindex.html links to a.html, which leads nowhere", error.message
   end
 
   def test_keeps_the_links_of_a_page_in_the_order_the_build_noted_them = write("index.html" => %(<a href="z.html">Z</a><a href="a.html">A</a>)) do
-    assert_equal ["index.html links to z.html, which leads nowhere", "index.html links to a.html, which leads nowhere"], pages.broken_links
+    assert_equal ["index.html links to z.html, which leads nowhere", "index.html links to a.html, which leads nowhere"], check.broken
   end
 
   def test_finds_a_link_to_a_heading_on_a_page_of_another_run = write("v1/index.html" => %(<a href="../v2/guide.html#start">Guide</a>), "v2/guide.html" => "") do
-    assert_equal ["v1/index.html links to ../v2/guide.html#start, which leads nowhere"], pages.broken_links
+    assert_equal ["v1/index.html links to ../v2/guide.html#start, which leads nowhere"], check.broken
 
     @notes.of("v2/guide.html").anchor("start")
 
-    assert_empty pages.broken_links
+    assert_empty check.broken
   end
 
   def test_reads_the_links_of_every_run = write("a.html" => %(<a href="missing.html">M</a>), "b.html" => "") do
     other = RDoculous::PageNotes.new.tap { it.of("b.html").html(%(<a href="gone.html">G</a>)) }
 
-    assert_equal ["a.html links to missing.html, which leads nowhere", "b.html links to gone.html, which leads nowhere"], RDoculous::Pages.new(@site, [@notes, other]).broken_links
+    assert_equal ["a.html links to missing.html, which leads nowhere", "b.html links to gone.html, which leads nowhere"], RDoculous::LinkCheck.of(@site, [@notes, other]).broken
   end
 
-  private def pages = RDoculous::Pages.new(@site, [@notes])
+  private def check = RDoculous::LinkCheck.of(@site, [@notes])
 
   private def write(files)
     @notes = RDoculous::PageNotes.new

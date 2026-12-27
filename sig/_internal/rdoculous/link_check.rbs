@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The check of the links that a site's pages have in their text.
+  class LinkCheck < Data
+    # Each link that the build noted.
+    attr_reader links: Array[Link]
+
+    # The site's pages.
+    attr_reader pages: Pages
+
+    # The check of the site in +folder+, with the +notes+ of each run that wrote
+    # its pages.
+    def self.of: (String folder, Array[LedNotes] notes) -> LinkCheck
+
+    # The check of +links+ in a site with +pages+.
+    def self.new: (links: Array[Link], pages: Pages) -> instance
+
+    def initialize: (links: Array[Link], pages: Pages) -> void
+
+    # Raises Error, with a line for each broken link, when there are any.
+    def run: () -> void
+
+    # A line for each link that leads nowhere, by the pages' paths, and in the
+    # order noted within a page.
+    def broken: () -> Array[String]
+
+    private
+
+    def leading_nowhere: () -> Array[Link]
+  end
+end
