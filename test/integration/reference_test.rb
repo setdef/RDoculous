@@ -174,7 +174,7 @@ class ReferenceTest < Minitest::Test
 
     assert_includes File.read(File.join(folder, "doc/guide_md.html")), %(<a href="../lib/shop/cart_rb.html">the cart</a> <a href="../sig/shop/cart_rbs.html">its types</a>)
     refute_path_exists File.join(folder, "lib/shop/cart.rb")
-    assert_empty RDoculous::Pages.new(site, [notes]).broken_links
+    assert_empty RDoculous::LinkCheck.of(site, [notes]).broken
   end
 
   def test_lists_the_page_of_a_source_file_of_the_reference_in_its_section_and_its_class_in_the_reference = in_folder do |site, folder|
@@ -204,7 +204,7 @@ class ReferenceTest < Minitest::Test
   def test_leads_every_link_between_the_docs_and_the_examples_to_a_page_or_file_that_exists = in_folder do |site, _folder|
     notes = write(CROSSING, site, others: { "doc/images/cart.png" => "cart", "examples/cart/icon.png" => "icon" }, sidebar: EXAMPLES)
 
-    assert_empty RDoculous::Pages.new(site, [notes]).broken_links
+    assert_empty RDoculous::LinkCheck.of(site, [notes]).broken
   end
 
   def test_leads_a_link_from_an_example_to_a_source_file_to_a_copy_of_it = in_folder do |site, folder|

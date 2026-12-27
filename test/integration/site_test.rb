@@ -207,7 +207,7 @@ class SiteTest < Minitest::Test
     notes = RDoculous::PageNotes.new
     Dir.glob("**/*.html", base: output).each { notes.of(it).html(File.read(File.join(output, it))) }
 
-    assert_empty RDoculous::Pages.new(output, [notes]).broken_links
+    assert_empty RDoculous::LinkCheck.of(output, [notes]).broken
   end
 
   def test_leaves_out_a_file_no_page_shows = refute_path_exists File.join(output, "trunk/doc/images/unused.png")
@@ -469,7 +469,7 @@ puts 1
     notes = RDoculous::PageNotes.new
     Dir.glob("**/*.html", base: public).each { notes.of(it).html(File.read(File.join(public, it))) }
 
-    assert_empty RDoculous::Pages.new(public, [notes]).broken_links
+    assert_empty RDoculous::LinkCheck.of(public, [notes]).broken
   end
 
   # RDoc writes the dot in a page's path as an underscore, so only a copied file
@@ -560,7 +560,7 @@ puts 1
     notes = RDoculous::PageNotes.new
     Dir.glob("**/*.html", base: public).each { notes.of(it).html(File.read(File.join(public, it))) }
 
-    assert_empty RDoculous::Pages.new(public, [notes]).broken_links
+    assert_empty RDoculous::LinkCheck.of(public, [notes]).broken
   end
 
   def test_puts_the_latest_release_s_pages_at_the_root_with_the_root_setting_of_latest = in_folder do |public|
