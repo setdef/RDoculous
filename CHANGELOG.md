@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - In the folio and kumiko themes, a path under "Defined in" on a class's page breaks after a folder. Before, it broke anywhere, such as in "release.r" and "b".
 - In the default theme, the button that copies a block of code is beside the code. Before, it covered the end of a long line.
+- In the default theme, "On This Page" gives the member's name before each heading from a member's comment, as in "#open: Example". Before, a class whose methods each have an "Example" had a list of "Example" alone.
 - The description that a Markdown page gives search engines and link previews is the words of its first paragraph, with a link's text in the link's place, cut after a whole word when it is over 150 characters. Before, a link, a colon, or a slash in the paragraph cut it into pieces, such as "mise. jdx.", and the page's title could be a part of it.
 
 ## [0.10.3] - 2026-12-25
