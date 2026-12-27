@@ -53,6 +53,8 @@ If you'll put the site where others can read it, check first that the project's 
 
 If the project has a `.config/rdoculous/config.kdl`, RDoculous ignores it when you give [`--config`](../reference/command.md#--config-file). Copy from it what you need.
 
+For one gem of a repository that holds several, save an empty `.config/rdoculous/config.kdl` in the gem's folder of your clone, and build from there. RDoculous then takes [that folder as the project's root](../reference/settings.md#the-projects-root), and your settings from the file that you give. You don't have to commit the empty file. In your settings, give [the form of the gem's tags](../reference/settings.md#tags).
+
 ## Keep it up to date
 
 Fetch the project's changes and its new tags, then build again:
