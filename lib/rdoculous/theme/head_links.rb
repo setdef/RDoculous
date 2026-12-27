@@ -10,11 +10,9 @@ module RDoculous
     class HeadLinks < Data.define(:scheme_scripts, :style_sheets)
       ALIKI_STYLE_SHEET = "css/rdoc.css"
 
-      ALIKI_SCHEME_SCRIPT = "js/theme-toggle.js"
-
       # Aliki's style sheets have their dark colors under data-theme="dark", and
-      # so does a project's, so only Aliki's script makes a page dark.
-      def self.of_aliki(docs) = new(scheme_scripts: [docs.join(ALIKI_SCHEME_SCRIPT)], style_sheets: [docs.join(ALIKI_STYLE_SHEET), docs.copy_of(STYLESHEET)])
+      # so does a project's, so only a script makes the page dark.
+      def self.of_aliki(docs) = new(scheme_scripts: [docs.copy_of(FRONT_SCHEME_SCRIPT)], style_sheets: [docs.join(ALIKI_STYLE_SHEET), docs.copy_of(STYLESHEET)])
 
       def with_sheets(sheets) = with(style_sheets: style_sheets + sheets)
     end

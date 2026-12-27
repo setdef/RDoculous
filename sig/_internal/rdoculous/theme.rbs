@@ -50,10 +50,17 @@ module RDoculous
     # RDoculous' script, which every page loads.
     SCRIPT: String
 
+    # The script that gives the front page of a site of this theme the reader's
+    # color scheme.
+    FRONT_SCHEME_SCRIPT: String
+
 
     # The style sheets for RDoc to copy into each version's docs, in the order
     # pages link them.
     def self.style_sheets: () -> Array[String]
+
+    # RDoculous' files that each version's folder gets a copy of.
+    def self.version_files: () -> Array[String]
 
     # What a page outside the folder +docs+ links to look like the pages in it.
     def self.head_links: (SiteFolder docs) -> HeadLinks

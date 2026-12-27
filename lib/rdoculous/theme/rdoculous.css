@@ -476,6 +476,23 @@ body.rdoculous-front-page {
 }
 
 /*
+ * Without scripts, nothing sets data-theme, under which Aliki has its dark
+ * colors, so the front page takes those that it uses from the system. A test
+ * fails when Aliki's move.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]):has(> body.rdoculous-front-page) {
+    --color-text-primary: var(--color-neutral-50);
+    --color-text-secondary: var(--color-neutral-200);
+    --color-background-primary: var(--color-neutral-900);
+    --color-border-default: var(--color-neutral-600);
+    --color-link-default: var(--color-neutral-50);
+    --color-link-hover: var(--color-primary-500);
+    --color-accent-primary: var(--color-primary-500);
+  }
+}
+
+/*
  * Alerts, as GitHub draws them: a colored bar down the left, and a title in
  * the alert's color. The colors are GitHub's, for each of Aliki's themes.
  */

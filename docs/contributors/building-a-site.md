@@ -412,7 +412,12 @@ Traps:
 
 The front page is HTML that RDoculous writes outside RDoc's templates, since Aliki's layout assumes a header and a sidebar. A test keeps its style sheets the same as those of the latest version's pages.
 
-The front page takes its color scheme as those pages do, so that a reader doesn't pass from a light page to a dark one. Folio's and kumiko's style sheets follow the reader's system by themselves. Aliki's have the dark colors under `data-theme="dark"`, where a project's style sheet [puts its own](../how-to/match-your-website.md#use-your-color), so the front page loads Aliki's script, which sets that attribute. A media query that repeated Aliki's colors would leave out the project's.
+The front page has the color scheme that the reader chose with the theme's button, or else their system's. Each theme has a script for it, which `scheme_scripts` lists, so that a project's template gets it too. The scripts of the versions' pages don't fit: Aliki's stores the system's scheme as though the reader had chosen it, and stops where a page can store nothing, and `theme.js` works the button and the meta element of a version's page. Each script runs before the style sheets, so that nothing paints in the other scheme, and again on `pageshow`, because a browser keeps a page for the Back button.
+
+- **Folio's and kumiko's style sheets follow the system by themselves,** so their script does something only for a choice.
+- **Aliki has its dark colors under `data-theme="dark"`,** where a project's style sheet [puts its own](../how-to/match-your-website.md#use-your-color), so the default theme's script sets that attribute. Without scripts nothing does, so `rdoculous.css` repeats the Aliki colors that the front page uses, and a project's dark colors don't apply there. The default theme's versions' pages stay light then.
+
+Trap: Aliki's script stores the scheme that a version's page first shows (RDoc 8.1.0, checked 2026-12-27), so after that the default theme's front page can't tell it from a choice, and keeps it when the system's scheme changes.
 
 A project can replace it with an ERB template, because a style sheet can't add markup such as a website's navigation. It is the one file of a project whose Ruby RDoculous runs, in the same process. RDoculous reads it from the commit that `HEAD` points to, never from a release, and loads nothing else of the project. RDoculous's template has the same locals, so it is an example.
 

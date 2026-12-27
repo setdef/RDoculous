@@ -18,6 +18,10 @@ module RDoculous
       # The script that every page of these themes loads.
       THEME_SCRIPT: String
 
+      # The script that gives the front page of a site of these themes the color
+      # scheme that the reader chose.
+      FRONT_SCHEME_SCRIPT: String
+
       # The names of Aliki's scripts that every page loads.
       ALIKI_SCRIPTS: Array[String]
 
@@ -49,6 +53,10 @@ module RDoculous
       # The paths in the site's theme folder of the fonts that a browser should
       # fetch first. Only a subclass defines it.
       def self.preloaded_fonts: () -> Array[String]
+
+      # The script and the license notices, since the front page's script is in the
+      # site's theme folder.
+      def self.version_files: () -> Array[String]
 
       # The theme's style sheets in the site's theme folder, whatever folder the
       # docs are in.

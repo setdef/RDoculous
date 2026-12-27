@@ -14,6 +14,8 @@ module RDoculous
 
       THEME_SCRIPT = "#{FOLDER}/theme.js"
 
+      FRONT_SCHEME_SCRIPT = "#{FOLDER}/front-scheme.js"
+
       ALIKI_SCRIPTS = %w[search_navigation.js search_ranker.js search_controller.js c_highlighter.js bash_highlighter.js].freeze
 
       def self.folder = File.expand_path(basename, __dir__)
@@ -22,14 +24,16 @@ module RDoculous
 
       def self.shared_style_sheets = [CodeColors::STYLE_SHEET, "#{folder}/#{basename}.css"]
 
-      def self.head_links(_docs) = HeadLinks.new(scheme_scripts: [], style_sheets: shared_style_sheets.map { Shared::FOLDER.copy_of(it) })
+      def self.version_files = [SCRIPT, *Notices::ALL]
+
+      def self.head_links(_docs) = HeadLinks.new(scheme_scripts: [Shared::FOLDER.copy_of(FRONT_SCHEME_SCRIPT)], style_sheets: shared_style_sheets.map { Shared::FOLDER.copy_of(it) })
 
       def self.scripts = [THEME_SCRIPT]
 
       def self.beside_versions
         # A browser reads a font's URL from its style sheet's, so together they
         # need one path, whatever folder a version is in.
-        [Shared.new([*shared_style_sheets, Notices::RDOCULOUS, CodeColors::NOTICE, *scripts, "#{folder}/fonts"])]
+        [Shared.new([*shared_style_sheets, Notices::RDOCULOUS, CodeColors::NOTICE, *scripts, FRONT_SCHEME_SCRIPT, "#{folder}/fonts"])]
       end
 
       def self.partials = Partials::NONE

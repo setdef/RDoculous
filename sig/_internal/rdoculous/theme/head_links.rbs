@@ -9,16 +9,11 @@ module RDoculous
       # The path in a version's docs of Aliki's style sheet.
       ALIKI_STYLE_SHEET: String
 
-      # The path in a version's docs of Aliki's script that sets a page's color
-      # scheme.
-      ALIKI_SCHEME_SCRIPT: String
-
       # What a page of the default theme's docs in the folder +docs+ links.
       def self.of_aliki: (SiteFolder docs) -> HeadLinks
 
-      # The paths in the site of the scripts that set the color scheme, which a
-      # page loads before the style sheets. There are none where the style sheets
-      # follow the reader's system.
+      # The paths in the site of the scripts that give a page the reader's color
+      # scheme, which it loads before the style sheets.
       attr_reader scheme_scripts: Array[String]
 
       # The paths in the site of the style sheets, in order.

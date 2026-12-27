@@ -53,7 +53,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 | - | - |
 | `name` | The project's name |
 | `versions` | Every version of the site: trunk, then the releases, highest first |
-| `scheme_scripts` | The paths of the scripts that give the page the color scheme of the latest version's pages. The default theme has one. `folio` and `kumiko` have none, since their style sheets follow the reader's system |
+| `scheme_scripts` | The paths of the scripts that give the page the color scheme that the reader chose with the button on a version's page, or else their system's |
 | `style_sheets` | The paths of the style sheets that the latest version's pages link, yours last |
 | `canonical_url` | The page's address under [`canonical-root`](settings.md#canonical-root), or `nil` without that setting |
 | `markdown_actions` | The HTML of the "Copy as Markdown" and "View as Markdown" actions; copying needs `rdoculous.js`, as in the example |
@@ -70,6 +70,17 @@ Each of `versions` has:
 | `latest` | `true` for the latest version, or `false` | The same |
 | `semver` | `"1.2.3"`, or `nil` when the version isn't in SemVer's form, such as `2` | `nil` |
 | `gem_version` | `"1.2.3"`, as RubyGems writes it | `nil` |
+
+## Color scheme
+
+With the loops over `scheme_scripts` and `style_sheets`, the page follows its reader, as the versions' pages do:
+
+| | `aliki`, the default | `folio` and `kumiko` |
+| - | - | - |
+| The reader pressed the button on a version's page | The scheme they chose | The scheme they chose |
+| They didn't, and haven't been on a version's page | Their system's | Their system's |
+| They didn't, and have been on a version's page | The one that the page first showed, which `aliki` stores as a choice, as with `rdoc` | Their system's |
+| Scripts are off, or the browser lets a page store nothing | Their system's | Their system's |
 
 ## Rules
 

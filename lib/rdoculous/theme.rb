@@ -19,7 +19,11 @@ module RDoculous
 
     SCRIPT = "#{FOLDER}/rdoculous.js"
 
+    FRONT_SCHEME_SCRIPT = "#{FOLDER}/front-scheme.js"
+
     def self.style_sheets = [STYLESHEET]
+
+    def self.version_files = [SCRIPT, FRONT_SCHEME_SCRIPT, *Notices::ALL]
 
     def self.head_links(docs) = HeadLinks.of_aliki(docs)
 
@@ -60,7 +64,7 @@ module RDoculous
 
     private def look = @branding.look
 
-    private def write_rdoculous_files = FileUtils.cp([SCRIPT, *Notices::ALL], ".", noop: dry_run)
+    private def write_rdoculous_files = FileUtils.cp(self.class.version_files, ".", noop: dry_run)
 
     private def added_pages = @navigation.run.added.map { AddressedPage.of(it, look) }
   end
