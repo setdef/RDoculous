@@ -71,7 +71,7 @@ Open `tmp/site/index.html` in a browser. The page lists v1.0.0 and trunk, which 
 
 ## Compatibility
 
-RDoculous is an app that brings its own Ruby. It reads your project's code without running it, so the project can use any version of Ruby, and you don't add anything to its `Gemfile`. It has [RDoc](https://ruby.github.io/rdoc/) inside, so comments that you wrote for `rdoc` mean what they always have. Types come from [RBS](https://github.com/ruby/rbs) signatures, and YARD's tags, such as `@param`, show as plain text.
+RDoculous is an app that brings its own Ruby. It reads your project's code without running it, so the project can use any version of Ruby, and you don't add anything to its `Gemfile`. It has [RDoc](https://ruby.github.io/rdoc/) inside, so comments that you wrote for `rdoc` mean what they always have. [What else is different from `rdoc`, and why](docs/explanation/moving-from-rdoc.md), is on a page of its own. Types come from [RBS](https://github.com/ruby/rbs) signatures, and YARD's tags, such as `@param`, show as plain text.
 
 | System | What RDoculous needs there |
 | - | - |

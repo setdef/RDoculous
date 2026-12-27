@@ -11,6 +11,7 @@ RDoculous builds a docs site for a Ruby project from its Git repository: the REA
 
 - **If you haven't used RDoculous yet,** follow [Build a docs site](tutorials/build-a-docs-site.md). You make a small Ruby project, build its site, and see a release get docs that stay as they were while the code moves on.
 - **If you have a project to document,** [install RDoculous](how-to/install-rdoculous.md), then [publish your docs](how-to/publish-your-docs.md). If its repository holds several gems, [give each gem a site](how-to/document-several-gems.md).
+- **If you build your docs with `rdoc` today,** read [what's different, and why](explanation/moving-from-rdoc.md), before you switch.
 - **If a build has stopped,** find its message in [How to fix a build that stops](how-to/fix-a-build-that-stops.md).
 
 ## Find the page you need

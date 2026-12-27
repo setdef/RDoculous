@@ -1,0 +1,54 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
+# About moving from `rdoc`
+
+If you build your docs with `rdoc` today, you can run `rdoculous build` in the same project, and your comments mean what they always have. RDoc is inside RDoculous. It reads your code, its directives, and [your `.rdoc_options`](../reference/rdoc-options.md), and it writes your pages in its default theme. RDoculous adds to those pages, with a switcher between versions, for example, and a Markdown copy of each page for AI agents.
+
+Some things are different all the same. Each of these has a reason, and you may want to know them before you switch.
+
+Look at [which files get docs](../reference/site.md#files-that-get-pages) too. In a Git repository, RDoculous reads the README, `doc/`, `docs/`, `lib/`, and `sig/`, and not your `.document` files.
+
+## Your docs have versions
+
+`rdoc` documents the files in front of it. RDoculous documents your project as it is and as each release left it, side by side, and [that's its main idea](versions.md). Two things follow.
+
+**It reads what you've committed.** A release is only in Git, not on your disk, and RDoculous reads your latest commit in the same way. So a comment that you've just edited isn't on the site until you commit it. Without Git, [it reads the folder as it is](../reference/site.md#outside-a-git-repository), as `rdoc` does.
+
+**An address starts with the version.** `rdoc` writes the page of `Shop::Cart` at `Shop/Cart.html`. RDoculous writes it at `trunk/Shop/Cart.html`, `v1.2/Shop/Cart.html`, and so on. If other sites link to the docs that you have online, those links would break. The setting [`root "trunk"`](../reference/settings.md#root) keeps them working: the docs of your latest commit are then at the top of the site, where `rdoc` has them, and the releases are in folders beside them.
+
+## The first page is your README
+
+Unless you name a main page, `rdoc` opens your docs with one sentence, such as "This is the API documentation for Shop." That tells someone who has just arrived very little, so RDoculous opens them with your README.
+
+The sidebar has the same reader in mind. RDoc lists a page by its file's name. RDoculous lists it by its first heading, because people look for "How to install Shop" and not for `install`. The README is in the list as well. Folders are inside folders, as in your project, with their names in words. The list stays open on a class's page, where RDoc closes it, so that readers of the reference see that there are guides.
+
+## Your guides look as they do on GitHub
+
+RDoc has a Markdown of its own, and shows your `.md` files in it. RDoculous shows them as GitHub does, because that's where you and your readers see them first. [Markdown and RDoc markup](markup.md) has the whole story. In short, a guide gains alerts, footnotes, math, and diagrams, and loses what only RDoc's Markdown has, such as a link on the name of a class. Your comments and your `.rdoc` files stay RDoc's.
+
+## A broken link stops the build
+
+RDoc doesn't check your links. RDoculous does, and when one leads nowhere, it stops before it changes your site. Docs are often built by a machine after a release, when nobody is looking at them, so a reader would be the first to find the mistake.
+
+RDoc also makes links of some text that you never meant as one, such as `row[i]`. [Write it as code](../how-to/fix-a-build-that-stops.md#links-to--which-leads-nowhere), or turn the check off with [`check-links #false`](../reference/settings.md#check-links).
+
+## Files from elsewhere stay out
+
+An `:include:` can have the path of any file on your computer, and a symbolic link in your project can lead to one. `rdoc` follows both. RDoculous builds releases that you may not have looked at in years, for a site on the internet, and a private key shouldn't end up there. So [it skips the symbolic links and stops at the `:include:`](your-code.md#what-it-could-publish-by-accident).
+
+## The choice of themes is short
+
+A site has RDoc's default theme, Aliki, or one of RDoculous's, [folio and kumiko](../reference/settings.md#theme). It can't have Darkfish, which RDoc says it will remove in version 9, or a theme from a gem of yours, because [RDoculous is an app that never loads your gems](which-rdoc.md#why-not-the-rdoc-in-your-bundle). It writes a website and nothing else, so keep `rdoc --ri` for the docs that `ri` shows. Pages are in UTF-8, with RDoc's words in English.
+
+In Aliki, RDoculous repairs three places where a reader can't read something. A project's name that is too long for one line wraps, where it would run under the search box. An image or a video that is wider than the text shrinks to fit. The button that copies a block of code is beside the code, not over it. The rest of RDoc's design is as RDoc made it.
+
+## Options are in files
+
+`rdoculous build` has two options, one for where the site goes and one for [the settings](../reference/settings.md). It has none of `rdoc`'s, because each version of your docs has its own: RDoculous takes them from the `.rdoc_options` of that version. If you give `rdoc` options in a Rake task or a script, `rdoc --write-options` with the same ones writes the file.
+
+## A folder in a repository isn't a project by itself
+
+`rdoc` documents the folder that you run it in. RDoculous looks for your project from there up: the nearest folder with a settings file, or else the whole repository, so that you can build your docs from any folder of it. In a repository that holds several gems, [each gem gets its own site](../how-to/document-several-gems.md) once its folder has a settings file.
