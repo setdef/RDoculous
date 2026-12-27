@@ -39,6 +39,8 @@ In a Git repository, RDoculous reads only committed files in [the project's root
 
 A file that a page links to or shows, such as an image or a `LICENSE`, is copied to the site. Files that no page uses aren't.
 
+An `:include:` in a comment or an `.rdoc` file puts the text of another file into the page, as with `rdoc`. RDoc looks for that file from the folder of the file with the `:include:`, then from each folder that [`rdoc_include`](rdoc-options.md) lists, and then from the project's root. The file can be any that RDoculous reads, with a page or without, and an `:include:` alone doesn't copy it to the site.
+
 When RDoc can't parse a file, RDoculous leaves the file out, prints why, and goes on:
 
 <!--

@@ -10,6 +10,8 @@ module RDoculous
     def self.listing?(_path) = false
 
     def self.surroundings = Surroundings::NONE
+
+    def self.read(_paths) = {}
   end
 
   module Placement
@@ -21,7 +23,7 @@ module RDoculous
 
     def surroundings = part.surroundings
 
-    def rdoc_include = IncludePath.new(super, root: FolderPath.new(root.to_s))
+    def rdoc_include = IncludePath.new(super, root: StageFolder.new(root.to_s, part))
 
     private def part = @part || Unplaced
   end

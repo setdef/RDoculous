@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The folder that RDoc reads a part of a version in. It has the files of the
+  # part's Stage, and can get any other file of the version.
+  class StageFolder < SimpleDelegator
+    @part: _Placing
+
+    # The folder at +path+, a full path, with the files of the version that
+    # +part+ is of.
+    def initialize: (String path, _Placing part) -> void
+
+    # The folder's full path.
+    def path: () -> String
+
+    # Whether +file+, a full path, is inside the folder, at any depth.
+    def holds?: (String file) -> bool
+
+    # +file+, a full path inside the folder. For any other, raises Error with the
+    # message that the block gives.
+    def confine: (String file) { () -> String } -> String
+
+    # The path in the folder of +file+, a full path. That of a file outside the
+    # folder stays full.
+    def relative: (String file) -> String
+
+    # Writes each of +files+, full paths, that the version has and the folder
+    # lacks. One that the settings exclude counts as the version's: it has no
+    # page, and a page can still show its text.
+    def supply: (Array[String] files) -> void
+
+    private
+
+    def missing: (Array[String] files) -> Array[String]
+  end
+end

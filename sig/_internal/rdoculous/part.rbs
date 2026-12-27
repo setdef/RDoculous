@@ -68,5 +68,9 @@ module RDoculous
 
     # The repository around the project's root.
     def surroundings: () -> Surroundings
+
+    # The contents, as bytes, of each of +paths+ that the version has, by its
+    # path, whether or not the settings exclude it.
+    def read: (Array[String] paths) -> Hash[String, String]
   end
 end

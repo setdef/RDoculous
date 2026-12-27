@@ -36,6 +36,8 @@ exclude "AGENTS.md" "CLAUDE.md" "docs/drafts"
 
 If the build now stops at a link that leads nowhere, [a page links to a file that you left out](fix-a-build-that-stops.md#links-to--which-leads-nowhere). Take out the link, or `hide` the file instead.
 
+A page or a comment that has an `:include:` of the file still shows its text. Take out the `:include:`, or `exclude` the file that has it too.
+
 ## Hide pages
 
 <!--

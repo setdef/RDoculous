@@ -97,6 +97,8 @@ class ListingTest < Minitest::Test
 
   def test_includes_a_file_from_the_root_of_the_version_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: NOTES.txt\nputs 1\n", files: { "NOTES.txt" => "From the root.\n" }), "<p>From the root.</p>"
 
+  def test_includes_a_file_without_a_page_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: notes.txt\nputs 1\n", part: Parts.examples(all: { "examples/cart/notes.txt" => "Run it with <tt>ruby</tt>.\n" })), "<p>Run it with <code>ruby</code>.</p>"
+
   def test_stops_at_a_file_the_leading_comment_includes_from_outside_the_version
     error = assert_raises(RDoculous::Error) { html_of("# Prints the cart.\n#\n# :include: ../../../secret.txt\nputs 1\n", files: { "../secret.txt" => "A secret.\n" }) }
 

@@ -9,9 +9,16 @@ module RDoculous
   # knows the run's root.
   class IncludePath < SimpleDelegator
     # The folder that the run's files are under.
-    attr_reader root: FolderPath
+    attr_reader root: StageFolder
 
     # The path of +folders+, in a run whose files are under +root+.
-    def initialize: (Array[String] folders, root: FolderPath) -> void
+    def initialize: (Array[String] folders, root: StageFolder) -> void
+
+    # Each path where RDoc looks for the file that an :include: gives as +name+
+    # in the file +page+, in RDoc's order.
+    def places: (String name, String page) -> Array[String]
+
+    # The folders.
+    def to_a: () -> Array[String]
   end
 end

@@ -7,7 +7,12 @@
 
 module RDoculous
   class IncludeDirective < Data.define(:name, :page, :path)
-    def found = confined(yield)
+    def found
+      supply
+      confined(yield)
+    end
+
+    private def supply = root.supply(path.places(name, page))
 
     private def confined(file) = (root.confine(file) { outside } if file)
 

@@ -9,8 +9,8 @@ module RDoculous
     def find_include_file: (String name) -> String?
   end
 
-  # Keeps an :include: directive from reading a file outside the version.
-  # RDoc's warnings give the page's path in the version.
+  # Lets an :include: directive read any file of the version, and none outside
+  # it. RDoc's warnings give the page's path in the version.
   module IncludedFiles : _FindingIncludedFiles
     @input_file_name: String
     @include_path: IncludePath

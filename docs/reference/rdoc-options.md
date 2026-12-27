@@ -53,4 +53,4 @@ A setting of RDoculous counts over the option for the same thing, in every versi
 | `op_dir` | The folder that [`--output`](command.md) gives |
 | `encoding` | Pages in UTF-8. RDoc reads a file as UTF-8 too, unless a comment at its start gives another encoding. When the option isn't UTF-8, `charset` has no effect either. |
 | `exclude`, `apply_default_exclude` | [The files that RDoculous chooses](site.md#files-that-get-pages). Outside a Git repository, both options apply. |
-| `page_dir`, `rdoc_include`, `static_path` | No files from these folders but those that RDoculous chooses |
+| `page_dir`, `static_path` | No files from these folders but those that RDoculous chooses |

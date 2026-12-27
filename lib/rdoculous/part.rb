@@ -18,5 +18,7 @@ module RDoculous
     def listing?(path) = sections.lists_file?(path)
 
     def surroundings = version.surroundings
+
+    def read(paths) = version.read(paths)
   end
 end

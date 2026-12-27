@@ -4,12 +4,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Parts
-  Version = Data.define(:surroundings) do
-    def initialize(surroundings: RDoculous::Surroundings::NONE) = super
+  Version = Data.define(:all, :surroundings) do
+    def initialize(all: {}, surroundings: RDoculous::Surroundings::NONE) = super
 
     def label = "v1.0"
     def rdoc_options = RDoculous::RDocOptions.new("")
     def main_page = RDoculous::MainPage::DEFAULT
+    def read(paths) = all.slice(*paths)
     def copies(_paths) = {}
     def summary = nil
     def released? = true
@@ -24,7 +25,7 @@ module Parts
 
   def self.gem(*paths, **) = docs(surroundings: RDoculous::Surroundings.new(root: RDoculous::RootPath.new("gems/cart/"), files: Around.new(paths)), **)
 
-  def self.examples = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]))
+  def self.examples(**) = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]), **)
 
   def self.scripts = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.js]))]))
 end

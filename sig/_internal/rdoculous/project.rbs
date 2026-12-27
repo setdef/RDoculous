@@ -20,6 +20,10 @@ module RDoculous
     # version.
     def files: () -> Hash[String, String]
 
+    # The contents, as bytes, of each of +paths+ that the version has, by its
+    # path.
+    def read: (Array[String] paths) -> Hash[String, String]
+
     # The contents of each of +paths+ that the version has and the settings
     # don't exclude, by its path.
     def copies: (Array[String] paths) -> Hash[String, String]

@@ -10,6 +10,10 @@ module RDoculous
 
     # The repository around the project's root.
     def surroundings: () -> Surroundings
+
+    # The contents, as bytes, of each of +paths+ that the version has, by its
+    # path, whether or not the settings exclude it.
+    def read: (Array[String] paths) -> Hash[String, String]
   end
 
   # A run that wasn't given a part, where no file gets a listing.
@@ -19,6 +23,9 @@ module RDoculous
 
     # Surroundings::NONE.
     def self.surroundings: () -> Surroundings
+
+    # An empty hash.
+    def self.read: (Array[String] _paths) -> Hash[String, String]
   end
 
   # What Placement needs of the options of a run.
@@ -47,8 +54,7 @@ module RDoculous
     # The repository around the project's root.
     def surroundings: () -> Surroundings
 
-    # The folders that RDoc looks in for an included file, which know the run's
-    # root.
+    # The folders that RDoc looks in for an included file, with the run's root.
     def rdoc_include: () -> IncludePath
 
     private

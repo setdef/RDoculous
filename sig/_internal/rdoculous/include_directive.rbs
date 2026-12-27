@@ -18,15 +18,18 @@ module RDoculous
 
     def initialize: (name: String, page: String, path: IncludePath) -> void
 
-    # The file that the block finds, by its path, or nil when it finds none.
+    # The file that the block finds, by its path, or nil when it finds none. The
+    # block looks among all of the version's files that the directive can mean.
     # Raises Error when the file is outside the run's root.
     def found: () { () -> String? } -> String?
 
     private
 
+    def supply: () -> void
+
     def confined: (String? file) -> String?
 
-    def root: () -> FolderPath
+    def root: () -> StageFolder
 
     def outside: () -> String
   end

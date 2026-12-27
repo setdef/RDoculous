@@ -15,5 +15,8 @@ module RDoculous
       super(folders)
       @root = root
     end
+
+    # RDoc takes the file from the first of them that has it.
+    def places(name, page) = [File.dirname(page), *to_a].map { File.join(it, name) }
   end
 end

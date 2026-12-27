@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In a Git repository, a file's name can have letters such as "é". Before, a page or a Ruby file with such a name, such as `doc/guía.md`, stopped the build with an error from RDoc, and a link to any other file with such a name counted as broken.
 - RDoc's options in the `RDOCOPT` environment variable that choose how links look, such as `--show-hash` and `--hyperlink-all`, apply to every page. Before, the main page at its file's path, such as `README_rdoc.html`, and the Markdown copies of pages didn't follow them.
 - A build prints each warning about a link on the main page once. Before, it printed it twice.
+- An `:include:` in a comment or an `.rdoc` file puts in the text of any file of your project, as `rdoc` does. Before, the text was missing when the file had no page on the site, such as `MIT-LICENSE`, and the build only printed a warning. Files that you leave out with `exclude` count too, so if a page includes one, its text is on the site. The folders in `rdoc_include` in `.rdoc_options` apply, as with `rdoc`.
 
 ## [0.10.4] - 2026-12-27
 
