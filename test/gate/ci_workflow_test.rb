@@ -59,6 +59,8 @@ class CIWorkflowTest < Minitest::Test
     assert_equal [true, false, true, true], checks
   end
 
+  def test_the_docs_site_is_built_by_the_release_that_the_run_published = assert_equal({ "commit" => "${{ needs.release.outputs.commit }}" }, JOBS.dig("docs", "with"))
+
   # Whether a run does the gate, the apps, and the macOS app.
   private def work(context)
     app, mac_app = JOBS.values_at("app", "mac-app").each { assert_includes Array(it["needs"]), "proven" }

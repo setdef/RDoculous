@@ -16,6 +16,16 @@ name: GitHub Pages
 
 on:
   workflow_call:
+    inputs:
+      # RDoculous's CI calls this workflow in the run that publishes a release,
+      # so its call can't pin the release.
+      commit:
+        description: >-
+          For RDoculous's CI alone, which gives the full SHA of the commit of the release that it has just
+          published. Leave it out: the workflow installs the release that you pinned.
+        required: false
+        type: string
+        default: ""
 
 # The calling job grants the token's permissions, and each job here takes
 # only what it needs of them.
@@ -54,20 +64,33 @@ jobs:
 
       # job.workflow_sha is the commit of this file that the caller pinned,
       # by tag, branch, or SHA. The release is the vMAJOR.MINOR.PATCH tag
-      # that points at that commit, annotated (its peeled ^{} line) or not.
+      # that points at that commit, or at the commit input, annotated (its
+      # peeled ^{} line) or not.
       - name: Find the release of RDoculous that the caller pinned
         id: release
         timeout-minutes: 2
         env:
           WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
           WORKFLOW_SHA: ${{ job.workflow_sha }}
+          COMMIT: ${{ inputs.commit }}
         run: |
+          if [[ -n ${COMMIT} && ! ${COMMIT} =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error title=Not a commit::The commit input isn't the full SHA of a commit. It's for RDoculous's CI, so leave it out: the workflow installs the release that you pinned."
+            exit 1
+          fi
+          if [[ -n ${COMMIT} ]]; then
+            sha=${COMMIT}
+            origin="the commit input."
+          else
+            sha=${WORKFLOW_SHA}
+            origin="the commit of this workflow that the caller pinned. Pin a release, as in uses: ${WORKFLOW_REPOSITORY}/.github/workflows/github-pages.yml@vX.Y.Z, or the SHA of its commit."
+          fi
           echo "Listing the tags of https://github.com/${WORKFLOW_REPOSITORY}" >&2
           tags=$(git ls-remote --tags "https://github.com/${WORKFLOW_REPOSITORY}.git")
-          version=$(awk -v sha="${WORKFLOW_SHA}" '$1 == sha { sub(/^refs\/tags\/v/, "", $2); sub(/\^\{\}$/, "", $2); print $2 }' <<<"${tags}" |
+          version=$(awk -v sha="${sha}" '$1 == sha { sub(/^refs\/tags\/v/, "", $2); sub(/\^\{\}$/, "", $2); print $2 }' <<<"${tags}" |
             grep -E '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' | sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1 || true)
           if [[ -z ${version} ]]; then
-            echo "::error title=Not a release of RDoculous::No release tag of ${WORKFLOW_REPOSITORY} points at ${WORKFLOW_SHA}, the commit of this workflow that the caller pinned. Pin a release, as in uses: ${WORKFLOW_REPOSITORY}/.github/workflows/github-pages.yml@vX.Y.Z, or the SHA of its commit."
+            echo "::error title=Not a release of RDoculous::No release tag of ${WORKFLOW_REPOSITORY} points at ${sha}, ${origin}"
             exit 1
           fi
           echo "version=${version}" >>"${GITHUB_OUTPUT}"
