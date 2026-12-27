@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The front page of your site has the color scheme that a reader chose with the button on a version's page, in folio and kumiko too, and it still has it after the Back button. Without a choice, it follows the reader's system, also with scripts off and where the browser lets a page store nothing. Before, folio and kumiko ignored the choice, and the default theme's front page kept the scheme of the reader's first visit and stayed light where it couldn't run or store anything. In the default theme, a version's page still stores the scheme that it first shows, as with `rdoc`, and the front page then has that one. A template of yours with the loop over `scheme_scripts` gets this without a change.
+
+## [0.12.3] - 2026-12-27
+
+### Fixed
+
 - In the default theme, the front page of your site is dark when the version pages are, such as when the reader's system has a dark color scheme. Before, it stayed light. If you have [a template for the front page](docs/reference/front-page-template.md), add its loop over `scheme_scripts` to get the same.
 - In a task list with blank lines between its items, each checkbox is on the line where its text starts, as on GitHub. Before, it was on a line of its own, above the text. There, the checkbox is now inside the item's first `<p>`, so a style sheet of yours that selects it as a child of its `<li>` has to select it in the `<p>` too.
 - In folio and kumiko, a window 320 pixels wide shows all of the front page's text. Before, folio cut off the word "documentation" in the heading, and both cut off a long name of a project or a version. A template of yours gets this too, when it links `style_sheets` and keeps the `rdoculous-front-page` class on its `<body>`.
@@ -551,7 +556,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.2...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.3...HEAD
+[0.12.3]: https://github.com/setdef/RDoculous/releases/tag/v0.12.3
 [0.11.2]: https://github.com/setdef/RDoculous/releases/tag/v0.11.2
 [0.12.2]: https://github.com/setdef/RDoculous/releases/tag/v0.12.2
 [0.12.1]: https://github.com/setdef/RDoculous/releases/tag/v0.12.1
