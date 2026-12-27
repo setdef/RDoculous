@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The methods of RDoc's HTML formatter that write links to names.
+  interface _WritingNames
+    # The HTML of a link to the class, method, or file +name+, or nil when RDoc
+    # finds nothing by that name. +rdoc_ref+ is whether the text has rdoc-ref:
+    # before the name.
+    def link: (String name, *untyped, **untyped) -> String?
+
+    # The HTML of a link for +code+, a text in <tt>, or nil when RDoc writes the
+    # text as code alone.
+    def tt_cross_reference: (String code) -> String?
+  end
+
+  # Notes the link that RDoc makes of a name with a heading after an @
+  # (HeadingReference), since the page may lack the heading. LinkNotes notes it
+  # for the link check, or LookalikeNotes as text that only looks like a link,
+  # which a name in code always is. RDoc's HTML doesn't change.
+  module HeadingNotes : _WritingNames, LookalikeNotes
+    @trying: bool
+
+    # RDoc's link to a name. Notes it when the name has a label and no
+    # rdoc-ref: before it.
+    def link: (String name, *untyped, **untyped) -> String?
+
+    # RDoc's link for code. Notes it when RDoc writes one and +code+ has a label.
+    def tt_cross_reference: (String code) -> String?
+
+    private
+
+    def note_heading: (String text, String? html, lookalike: String?) -> untyped
+
+    def trying: () { () -> String? } -> String?
+  end
+end

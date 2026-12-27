@@ -131,6 +131,39 @@ class CheckLinksTest < Minitest::Test
     assert_equal %w[README_md index].map { "rdoculous: trunk/#{it}.html links to doc/notes_rdoc.html#label-Usage, which leads nowhere" }, broken_links
   end
 
+  # RDoc links each of these to a heading that the page has.
+  RIGHT = "Shop@Big+prices, Shop@Money-off+days, Shop@Opening+hours, Shop.pay@Gift+cards, Till@Small+change, README@Set+up, README.md@Set+up, docs/guide.md@Set+up, docs/notes.rdoc@Set+up, and Shop@Big+prices again"
+
+  HEADED = {
+    "README.md" => "# Shop\n\n## Set up\n",
+    "docs/guide.md" => "# Guide\n\n## Set up\n",
+    "docs/notes.rdoc" => "= Notes\n\n== Set up\n",
+    "lib/shop.rb" => "# See #{RIGHT}.\n#\n# == Big prices\n#\n# == Money-off days\nmodule Shop\n  # :section: Opening hours\n\n  # == Gift cards\n  def self.pay = nil\n\n  # == Small change\n  class Till\n  end\nend\n",
+  }.freeze
+
+  LED = "Shop.html#module-shop-big-prices Shop.html#module-shop-money-off-days Shop.html#opening-hours Shop.html#method-c-pay-gift-cards Shop/Till.html#class-shop-till-small-change index.html#set-up index.html#set-up docs/guide_md.html#set-up docs/notes_rdoc.html#set-up Shop.html#module-shop-big-prices".split.freeze
+
+  def test_leads_a_name_with_a_heading_to_that_heading_of_its_page
+    @repository.write(HEADED).commit
+
+    assert_equal 0, build.first
+    assert_equal LED, File.read(File.join(output, "trunk", "Shop.html")).scan(/<a href="([^"]*)">[^<]* at </).flatten
+  end
+
+  def test_stops_a_build_at_a_name_with_a_heading_that_its_page_doesn_t_have
+    @repository.write(HEADED.merge("lib/shop.rb" => "#{HEADED['lib/shop.rb']}\n# See README@no-such-heading.\nmodule Stall\nend\n")).commit
+
+    assert_equal ["rdoculous: trunk/Stall.html links to index.html#no-such-heading, which leads nowhere"], broken_links
+  end
+
+  def test_prints_a_name_that_only_looks_like_a_link_with_a_heading
+    @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads Shop@v7 and <tt>Shop@Nowhere</tt>.\nmodule Shop\nend\n").commit
+    status, err = build
+
+    assert_equal 0, status
+    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: Shop@v7", "  trunk/Shop.html: Shop@Nowhere", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(4)
+  end
+
   def test_leads_each_form_of_rdoc_s_links_in_a_comment_to_a_heading_of_a_markdown_file
     @repository.write("README.md" => "# Shop\n", "docs/guide.md" => "# Guide\n\n## Set up\n", "lib/shop.rb" => "# See {set up}[docs/guide.md#set-up], docs/guide.md@Set+up, and {it}[link:docs/guide_md.html#label-Set+up].\nmodule Shop\nend\n").commit
 

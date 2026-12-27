@@ -47,7 +47,23 @@ class LinkNotesTest < Minitest::Test
 
   def test_notes_where_a_reference_without_braces_leads = assert_equal ["Shop.html links to Shop/Cart.html, which leads nowhere", "Shop.html links to Shop.html#module-shop-prices, which leads nowhere"], references("See rdoc-ref:Cart and rdoc-ref:Shop@Prices")
 
-  def test_notes_no_name_of_a_class_that_rdoc_links_or_doesn_t_find = assert_empty references("See Cart, Shop::Till, and +Cart+.")
+  def test_notes_no_name_of_a_class_without_a_heading_that_rdoc_links_or_doesn_t_find = assert_empty references("See Cart, Shop::Till, and +Cart+.")
+
+  def test_notes_where_a_name_with_a_heading_leads = assert_equal ["Shop.html links to Shop.html#module-shop-big-prices, which leads nowhere"], references("See Shop@Big+prices.")
+
+  def test_notes_nothing_for_an_e_mail_address_or_a_name_that_rdoc_doesn_t_find_or_that_a_backslash_is_before = assert_empty [*notes_of_text("Ask support@shop.example to use actions/checkout@v7, \\Shop@Prices, or <tt>\\Shop@Prices</tt>.").then { [*it.links, *it.lookalikes] }]
+
+  def test_takes_a_name_with_a_version_for_text_that_only_looks_like_a_link = assert_equal [[], ["Shop.html: Shop@v7"]], named("See Shop@v7.")
+
+  def test_takes_a_name_with_a_heading_that_is_code_for_text_that_only_looks_like_a_link = assert_equal [[], ["Shop.html: Shop@Prices"]], named("See <tt>Shop@Prices</tt> and <code>Shop@Prices</code>.")
+
+  def test_notes_no_link_for_a_name_in_code_that_a_backslash_is_before_in_a_file_s_form = assert_equal [[], []], named("See <tt>\\Shop@Prices</tt> and <tt>\\Shop#till@v7</tt>.")
+
+  def test_takes_a_name_after_code_for_what_it_reads_as = assert_equal [["Shop.html links to Shop.html#module-shop-big-prices, which leads nowhere"], ["Shop.html: Shop@usage"]], named("See <tt>Shop@usage</tt> and Shop@Big+prices.")
+
+  def test_takes_a_reference_with_rdoc_ref_before_it_for_a_link_whatever_follows_the_at = assert_equal [["Shop.html links to Shop.html#module-shop-v7, which leads nowhere"], []], named("See rdoc-ref:Shop@v7.")
+
+  def test_takes_a_name_in_backticks_for_code = assert_equal [[], ["Shop.html: Shop@Prices"]], named(RDoc::Markdown.parse("See `Shop@Prices`."))
 
   # The image is outside the project's root, so it's noted as a link is.
   FETCH = "= Set up\n\nTakes ENV['rack'].\n\nrdoc-image:../../logo.png {the till}[rdoc-ref:Till]\n"
@@ -72,11 +88,15 @@ class LinkNotesTest < Minitest::Test
     store.page_notes
   end
 
-  private def references(text, options = RDoc::Options.new)
+  private def references(text, options = RDoc::Options.new) = notes_of_text(text, options).links.map(&:to_s)
+
+  private def named(text) = notes_of_text(text).then { [it.links.map(&:to_s), it.lookalikes.map(&:to_s)] }
+
+  private def notes_of_text(text, options = RDoc::Options.new)
     store = RDoc::Store.new(options)
     shop = store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop").tap { it.add_class(RDoc::NormalClass, "Cart") }
-    RDoc::Markup::ToHtmlCrossref.new("Shop.html", shop, warn_missing_rdoc_ref: false).convert(RDoc::Markup.parse(text))
-    store.page_notes.links.map(&:to_s)
+    RDoc::Markup::ToHtmlCrossref.new("Shop.html", shop, warn_missing_rdoc_ref: false).convert(text.is_a?(String) ? RDoc::Markup.parse(text) : text)
+    store.page_notes
   end
 
   private def links(text) = notes_of(RDoc::Markdown.parse(text)).links.map { [it.page, it.href] }

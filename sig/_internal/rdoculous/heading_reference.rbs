@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # A name in RDoc's markup that may have an @ and a heading after it, such as
+  # README@Set+up. RDoc links it when it finds the name, whatever follows the @,
+  # so the same form has e-mail addresses, branches, and versions.
+  class HeadingReference < Data
+    # Matches a text with something after its @, which is the label. An @ after a
+    # # or a : is a part of a method's name, as in #-@.
+    LABEL: Regexp
+
+    # Matches a label that reads as a version or a commit id, with or without a
+    # suffix after a hyphen.
+    VERSION_OR_COMMIT: Regexp
+
+    # Matches a label that reads as a heading: one with a capital, or words joined
+    # with + or -.
+    HEADING: Regexp
+
+    # The whole text, as its author wrote it.
+    attr_reader text: String
+
+    # The name, its @, and what follows it, in +text+.
+    def self.new: (text: String) -> instance
+
+    def initialize: (text: String) -> void
+
+    # Whether the text has a label.
+    def labeled?: () -> bool
+
+    # The text, when its author needn't have meant a link: its label is a
+    # lowercase word, a version, or a commit id, or it has no label. Nil when the
+    # label reads as a heading, whether or not the page has it.
+    def lookalike: () -> String?
+
+    private
+
+    def heading?: () -> bool
+
+    def label: () -> String
+  end
+end

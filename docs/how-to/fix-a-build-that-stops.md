@@ -23,14 +23,14 @@ Each line has the page, with its version first, and the link as RDoculous read i
 
 Look for the cause in this order:
 
-1. **The path or the heading is wrong.** A path starts from the folder of the file that has the link. For a link to a heading, compare it with the heading's text: `#old-name` breaks when someone renames the heading.
+1. **The path or the heading is wrong.** A path starts from the folder of the file that has the link. For a link to a heading, compare it with the heading's text: `#old-name` breaks when someone renames the heading. When the heading is the title of a `:section:`, the capitals have to match too. After the `@` of `README@Set+up`, `+` stands for a space, and you leave out punctuation such as `'`. There, RDoc also stops reading the heading at a letter outside ASCII, such as `é`, and at a `+` after a `.`. For such a heading, use braces, as in `{the notes}[rdoc-ref:README@Version+2.0+notes]`.
 2. **RDoc can't find the name after `rdoc-ref:`.** It has to be a class, a method, a constant, or a page of your project. RDoc takes what comes right after a name as a part of it, so in `See rdoc-ref:Shop::Cart.` it looks for `Shop::Cart.` with the period. Write `See {Shop::Cart}[rdoc-ref:Shop::Cart].` If the names are of classes in another gem, turn this check off in each version from now on with `warn_missing_rdoc_ref: false` in [`.rdoc_options`](../reference/rdoc-options.md#options-that-differ-on-your-site).
 3. **You haven't committed the file.** RDoculous sees only what is committed.
 4. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Use [`hide`](../reference/settings.md#hide) instead: the page stays, and only the sidebar leaves it out.
 5. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.
 6. **The link leads out of the repository,** such as `../../issues`. Write the whole address.
 7. **The link leads out of [the project's root](../reference/settings.md#the-projects-root), and RDoculous doesn't know the address.** [It leads such a link to the repository's host](../reference/markdown.md#links-and-images) when `git remote -v` shows an address at GitHub, GitLab.com, or Codeberg. With another host, write the whole address.
-8. **It isn't meant as a link.** A build passes over most code that RDoc makes a link of, such as `row[i]`, but [braces count as a link](#what-counts-as-a-link): in a comment, RDoc reads `{ |cup| cup }[0]` as the text "|cup| cup" with a link to `0`. Write it as code: `<tt>{ |cup| cup }[0]</tt>`.
+8. **It isn't meant as a link.** A build passes over most code that RDoc makes a link of, such as `row[i]`, but [braces count as a link](#what-counts-as-a-link): in a comment, RDoc reads `{ |cup| cup }[0]` as the text "|cup| cup" with a link to `0`. Write it as code: `<tt>{ |cup| cup }[0]</tt>`. For a name with an `@`, such as `Shop@Home`, [code isn't enough to keep RDoc from linking it](#when-the-build-works-but-the-site-is-wrong): put a backslash before it, as in `\Shop@Home`.
 
 ### What counts as a link
 
@@ -40,13 +40,21 @@ A build stops only at a link that someone meant:
 | - | - |
 | In a `.md` file | Every link |
 | In raw HTML | Every `href` of an `<a>` |
-| In a comment, in an `.rdoc` or `.txt` file, and in a README without an extension | `{text}[target]`, `link:target`, `rdoc-ref:Name`, and `word[target]` when the target is a URL or a file |
+| In a comment, in an `.rdoc` or `.txt` file, and in a README without an extension | `{text}[target]`, `link:target`, `rdoc-ref:Name`, `word[target]` when the target is a URL or a file, and `Name@Heading` when what follows the `@` reads as a heading |
 | In a comment in Markdown, and in `README.markdown` | The same, and `[text](target)` |
 | In any other file of plain text, such as a `Gemfile` or a `LICENSE` | Nothing |
 
 A file is a path or a name with a common extension, such as `docs/guide.md`, `Cart.html#top`, or `prices.csv`.
 
 With anything else in its brackets, `word[target]` can be code, so it doesn't count: `row[i]`, `list[0]`, `heap[i/2]`, `ENV['PORT']`, `Dir['*.c']`, `param[#write]`, `row[user.id]`. Neither does a web address without `https://`, such as `www.example.com`, by itself in the text. RDoc makes links of all these. [The build prints those that lead nowhere](#when-the-build-works-but-the-site-is-wrong), and goes on.
+
+RDoc links `Name@Heading` to a heading on the page of a class, a method, or a page of your project. What follows the `@` reads as a heading when it has a capital, or words joined with `+` or `-`, as in `Cart@Set+up`, `README@Usage`, and `README@no-such-heading`. None of these counts:
+
+- A lowercase word, which can be a branch: `Shop@main`, `README@usage`.
+- A version or a commit: `Shop@v7`, `Shop@7-beta`, `Shop@708656c7`.
+- A name in code, in `<tt>`, `<code>`, or backticks: `<tt>Cart@Set+up</tt>`.
+
+The build prints those of them that lead nowhere, and goes on. RDoc doesn't link an e-mail address with a dot after its `@`, or a name that your project doesn't have, such as `actions/checkout@v7`, so the build says nothing of those.
 
 An image counts when it's [outside the project's root](#shows--which-is-outside-the-projects-root).
 
@@ -139,7 +147,7 @@ That's a bug in RDoculous. Post the whole output on [the RDoculous forum](https:
 - **A class or page is there that you don't want.** [Keep the file out of your docs](keep-files-out.md), or only [an example's classes](show-your-examples.md#keep-the-examples-classes-out-of-the-api-reference).
 - **The text of an `:include:` is missing.** RDoc prints "Couldn't find file to include" when the file isn't [where it looks](../reference/site.md#files-that-get-pages). Correct the path, or commit the file. An `:include:` of a symbolic link finds nothing in a Git repository, so give the path that the link leads to.
 - **The build prints "leaving the raw HTML on … out of the link check".** A comment in Markdown has raw HTML with a tag where a browser doesn't expect one. The page has the HTML as `rdoc` writes it, but RDoculous can't read its links, so check them yourself, or take out the element that comes after `on_tag_name`.
-- **The build prints "RDoc made links of these, and they lead nowhere".** Each line has a page and a text on it, such as `row[i]`, that [looks like a link to RDoc](#what-counts-as-a-link). The page has it as `rdoc` writes it: the word "row", with a link that leads nowhere. Write it as code, `<tt>row[i]</tt>`, which works in RDoc's markup and in a comment in Markdown. If you did mean a link, put the text in braces, as in `{row}[#rows]`, and the next build checks it. For `www.example.com`, write `https://www.example.com`. A line has trunk's page when trunk has the text. Any other is about a release, which you can't change.
+- **The build prints "RDoc made links of these, and they lead nowhere".** Each line has a page and a text on it, such as `row[i]`, that [looks like a link to RDoc](#what-counts-as-a-link). The page has it as `rdoc` writes it: the word "row", with a link that leads nowhere. Write it as code, `<tt>row[i]</tt>`, which works in RDoc's markup and in a comment in Markdown. A name with an `@` needs a backslash too, since RDoc links it in code: `<tt>\Shop@v7</tt>` shows as `Shop@v7`, without a link. In a comment in Markdown, put a name that starts with `#` in backticks instead, as in `` `\#pay@v7` ``. If you did mean a link, put the text in braces, as in `{row}[#rows]` or `{usage}[rdoc-ref:README@usage]`, and the next build checks it. For `www.example.com`, write `https://www.example.com`. A line has trunk's page when trunk has the text. Any other is about a release, which you can't change.
 - **An image in a comment is missing.** When its address starts with `/`, as in `rdoc-image:/docs/chart.png`, and [the project's root](../reference/settings.md#the-projects-root) has no such file, a browser looks for the image [at the root of your website](../reference/site.md#addresses-in-a-version). Correct the path, or commit the file.
 - **Old folders are still there.** [A build never deletes anything](../reference/site.md#the-output-folder). Delete the output folder, and build again.
 - **Diagrams show as text.** [Open the site through a web server](check-your-docs.md#look-at-the-site-on-your-computer), not from files on disk.

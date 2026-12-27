@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On Windows, a build doesn't stop because another program, such as a virus scanner, has a file of the site open for a moment. It waits up to 10 seconds for the file. Before, a build could end with "couldn't put the site in place: Improper link" after all its work.
 - When a build [couldn't put the site in place](docs/how-to/fix-a-build-that-stops.md#couldnt-put-the-site-in-place), the message starts with the path of the file that was in the way. On Windows, it also says what to do when another program keeps the file open.
+- A build stops at a reference to a heading that its page doesn't have, such as `README@no-such-heading` in a comment, so a build that passed before can stop now. What follows the `@` has to read as a heading, with a capital or with words joined by `+` or `-`. The build prints the others that lead nowhere, such as `Shop@v7`, and any that is written as code, and goes on. To keep RDoc from linking such a text, put a backslash before it, as in `<tt>\Shop@v7</tt>`. When the reference is in an old release, [choose what to give up](docs/how-to/fix-a-build-that-stops.md#when-the-link-is-in-an-old-release).
 
 ## [0.12.4] - 2026-12-27
 
