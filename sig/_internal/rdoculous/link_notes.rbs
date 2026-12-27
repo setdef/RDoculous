@@ -29,7 +29,8 @@ module RDoculous
     def gen_url: (String url, String text) -> String
 
     # RDoc's link to a name. Notes it when it's an rdoc-ref:, unless the text is a
-    # PlainFile's: the link, or that RDoc found nothing.
+    # PlainFile's: the link, or that RDoc found nothing, unless the run's options
+    # turn RDoc's warning of that off.
     def link: (String name, *untyped, **untyped) -> String?
 
     # RDoc's id for a heading. Notes it as an anchor.
@@ -43,6 +44,8 @@ module RDoculous
     private
 
     def note_reference: (String name, String? html) -> untyped
+
+    def note_missing: (String name) -> untyped
 
     def note_written: (String html) -> untyped
 

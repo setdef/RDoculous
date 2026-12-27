@@ -80,10 +80,23 @@ class CheckLinksTest < Minitest::Test
     refute_includes err, "row[i]"
   end
 
-  def test_stops_a_build_at_a_reference_that_rdoc_finds_nothing_for_whatever_the_options_say
-    @repository.write("README.md" => "# Shop\n", ".rdoc_options" => "warn_missing_rdoc_ref: false\n", "lib/shop.rb" => "# See rdoc-ref:Shop and {the till}[rdoc-ref:Shop::Till].\nmodule Shop\nend\n").commit
+  REFERENCE = { "README.rdoc" => "= Shop\n\nSee rdoc-ref:Counter for more.\n", "lib/shop.rb" => "# See rdoc-ref:Shop and {the till}[rdoc-ref:Shop::Till].\nmodule Shop\nend\n" }.freeze
 
-    assert_equal ["rdoculous: trunk/Shop.html links to rdoc-ref:Shop::Till, which leads nowhere"], broken_links
+  def test_stops_a_build_at_a_reference_that_rdoc_finds_nothing_for
+    without_readme.write(REFERENCE).commit
+
+    assert_equal ["trunk/README_rdoc.html links to rdoc-ref:Counter", "trunk/Shop.html links to rdoc-ref:Shop::Till", "trunk/index.html links to rdoc-ref:Counter"], broken_links.map { it[/rdoculous: (.*), which/, 1] }
+  end
+
+  def test_passes_over_such_a_reference_in_each_version_whose_options_turn_rdoc_s_warning_off
+    quiet = { ".rdoc_options" => "warn_missing_rdoc_ref: false\n" }
+    without_readme.write(REFERENCE.merge(quiet)).commit(tag: "v1.0.0")
+
+    assert_equal [0, 0], build.then { |status, err| [status, err.scan("rdoc-ref").size] }
+
+    @repository.write(".rdoc_options" => "").commit
+
+    assert_equal %w[trunk], broken_links.map { it[/rdoculous: (\w+)/, 1] }.uniq
   end
 
   def test_finds_a_link_whose_percent_sign_starts_no_escape
@@ -205,9 +218,21 @@ class CheckLinksTest < Minitest::Test
     refute_path_exists output
   end
 
+  private def without_readme
+    @repository.delete
+    @repository = Repository.new
+  end
+
   private def settings(text) = @repository.write(RDoculous::SettingsFile::PATH => text)
 
-  private def broken_links = build.last.lines(chomp: true).grep(/leads nowhere/)
+  private def broken_links = quietly.last.lines(chomp: true).grep(/leads nowhere/)
+
+  # RDoc prints its warnings on Ruby's own streams.
+  private def quietly
+    result = [0, ""]
+    capture_io { result = build }
+    result
+  end
 
   private def output = File.join(@repository.root, "tmp", "site")
 

@@ -24,7 +24,7 @@ Each line has the page, with its version first, and the link as RDoculous read i
 Look for the cause in this order:
 
 1. **The path or the heading is wrong.** A path starts from the folder of the file that has the link. For a link to a heading, compare it with the heading's text: `#old-name` breaks when someone renames the heading.
-2. **RDoc can't find the name after `rdoc-ref:`.** It has to be a class, a method, a constant, or a page of your project. RDoc takes what comes right after a name as a part of it, so in `See rdoc-ref:Shop::Cart.` it looks for `Shop::Cart.` with the period. Write `See {Shop::Cart}[rdoc-ref:Shop::Cart].`
+2. **RDoc can't find the name after `rdoc-ref:`.** It has to be a class, a method, a constant, or a page of your project. RDoc takes what comes right after a name as a part of it, so in `See rdoc-ref:Shop::Cart.` it looks for `Shop::Cart.` with the period. Write `See {Shop::Cart}[rdoc-ref:Shop::Cart].` If the names are of classes in another gem, turn this check off in each version from now on with `warn_missing_rdoc_ref: false` in [`.rdoc_options`](../reference/rdoc-options.md#options-that-differ-on-your-site).
 3. **You haven't committed the file.** RDoculous sees only what is committed.
 4. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Use [`hide`](../reference/settings.md#hide) instead: the page stays, and only the sidebar leaves it out.
 5. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.

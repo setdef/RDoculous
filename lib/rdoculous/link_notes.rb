@@ -18,7 +18,10 @@ module RDoculous
 
     def note_page(html) = noted_page.html(html)
 
-    private def note_reference(name, html) = html ? note_written(html) : in_markup { noted_page.missing_reference(name) }
+    private def note_reference(name, html) = html ? note_written(html) : in_markup { note_missing(name) }
+
+    # AnotherPage turns off the option that the formatter has.
+    private def note_missing(name) = (noted_page.missing_reference(name) if @context.store.options.warn_missing_rdoc_ref)
 
     private def note_written(html) = in_markup { note_links(html) }
 

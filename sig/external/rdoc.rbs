@@ -90,6 +90,9 @@ module RDoc
     # directive, after the folder of the file that holds the directive.
     def rdoc_include: () -> Array[String]
 
+    # Whether RDoc prints a warning when it can't find the name of an rdoc-ref:.
+    attr_accessor warn_missing_rdoc_ref: bool
+
     # What RDoc makes a run's generator with: anything that, as a generator's
     # class does, answers new(store, options).
     interface _GeneratorClass

@@ -41,6 +41,8 @@ class LinkNotesTest < Minitest::Test
 
   def test_notes_a_reference_that_rdoc_finds_nothing_for_with_braces_or_without = assert_equal ["Shop.html links to rdoc-ref:Till, which leads nowhere", "Shop.html links to rdoc-ref:Shop#till, which leads nowhere"], references("See {the till}[rdoc-ref:Till], rdoc-ref:Till and rdoc-ref:Shop#till")
 
+  def test_notes_no_such_reference_when_the_options_of_the_run_turn_rdoc_s_warning_off = assert_equal ["Shop.html links to Shop/Cart.html, which leads nowhere"], references("See rdoc-ref:Till and rdoc-ref:Cart", RDoc::Options.new.tap { it.warn_missing_rdoc_ref = false })
+
   def test_finds_nothing_for_such_a_reference_whatever_the_site_has = refute RDoculous::MissingReference.new(page: "Shop.html", href: "rdoc-ref:Till").leads_within?(nil)
 
   def test_notes_where_a_reference_without_braces_leads = assert_equal ["Shop.html links to Shop/Cart.html, which leads nowhere", "Shop.html links to Shop.html#module-shop-prices, which leads nowhere"], references("See rdoc-ref:Cart and rdoc-ref:Shop@Prices")
@@ -70,8 +72,8 @@ class LinkNotesTest < Minitest::Test
     store.page_notes
   end
 
-  private def references(text)
-    store = RDoc::Store.new(RDoc::Options.new)
+  private def references(text, options = RDoc::Options.new)
+    store = RDoc::Store.new(options)
     shop = store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop").tap { it.add_class(RDoc::NormalClass, "Cart") }
     RDoc::Markup::ToHtmlCrossref.new("Shop.html", shop, warn_missing_rdoc_ref: false).convert(RDoc::Markup.parse(text))
     store.page_notes.links.map(&:to_s)
