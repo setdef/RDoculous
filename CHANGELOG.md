@@ -9,10 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A release with nothing to document, such as the tag of a commit from before your project had a README or any code, isn't on your site, and the build prints that it leaves it out. Before, the release had a folder without an `index.html`, and the front page and the version switcher led to it.
+
+## [0.12.2] - 2026-12-27
+
+### Fixed
+
 - A link in the sidebar or in a folder's index leads to its page whatever the file is called. Before, it led nowhere when the file's path had a `?` or `#`, as in `docs/ready?.md`, and could lead nowhere with a `%`. So could the link in the index's Markdown copy.
 - A link in your text to a file whose path has a `?` or `#`, such as `[Are you ready?](docs/ready%3F.md)`, leads to the file's page, as with `rdoc`. Before, the build stopped at it, as at a link that leads nowhere. The same goes for `rdoc-ref:docs/c#.md`, and for the links and images of a main page in a folder with such a name.
 - The canonical address of a page leads to it whatever its file is called, as `https://example.com/docs/trunk/docs/ready%3F_md.html` does to the page of `docs/ready?.md`. Before, it led nowhere when the file's path had a `?`, `#`, or `"`, and it had a space or a `%` without an escape.
-- A release with nothing to document, such as the tag of a commit from before your project had a README or any code, isn't on your site, and the build prints that it leaves it out. Before, the release had a folder without an `index.html`, and the front page and the version switcher led to it.
 - A site has the same releases whatever your Git configuration is. Before, with `column.ui` or `column.tag` set to `always`, a build left out some or all of your releases without saying so.
 - In folio, and on a class's page in kumiko, code, a table, or a diagram in a list is as wide as it can be outside the list, less the list's indent. Before, it was no wider than the list's text, so a long command in a numbered step scrolled sideways beside empty space.
 
@@ -514,7 +519,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.1...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.2...HEAD
+[0.12.2]: https://github.com/setdef/RDoculous/releases/tag/v0.12.2
 [0.12.1]: https://github.com/setdef/RDoculous/releases/tag/v0.12.1
 [0.12.0]: https://github.com/setdef/RDoculous/releases/tag/v0.12.0
 [0.11.1]: https://github.com/setdef/RDoculous/releases/tag/v0.11.1
