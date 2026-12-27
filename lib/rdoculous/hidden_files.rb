@@ -7,6 +7,6 @@
 
 module RDoculous
   module HiddenFiles
-    def self.include?(path) = path.split("/").any? { it.start_with?(".") }
+    def self.include?(path) = HiddenNames.of(path).any?
   end
 end

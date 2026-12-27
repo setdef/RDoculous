@@ -39,6 +39,8 @@ class HoldersTest < Minitest::Test
 
   def test_selects_no_file_that_no_holder_covers = assert_same false, RDoculous::Holders.new(all: [group("demos/app_*")]).selects?("docs/README.md")
 
+  def test_has_the_patterns_of_its_holders_in_order = assert_equal %w[demos/app_* demos/**], RDoculous::Holders.new(all: [group("demos/app_*"), group("demos/**")]).patterns.map(&:text)
+
   RUBY = RDoculous::FileTypes.new(extensions: %w[.rb])
 
   private def gather(*groups) = RDoculous::Holders.new(all: groups).gather(SECTION)

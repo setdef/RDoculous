@@ -20,10 +20,17 @@ module RDoculous
     # that it is in.
     def covers?: (String path) -> bool
 
+    # Whether the pattern covers +path+, a path in the version, and has each of
+    # its HiddenNames written out (WrittenNames) where it matches them. A folder
+    # around a hidden name isn't enough.
+    def names?: (String path) -> bool
+
     # The part before the first wildcard.
     def stem: () -> Stem
 
     private
+
+    def written: () -> WrittenNames
 
     def matches?: (Pathname path) -> bool
   end

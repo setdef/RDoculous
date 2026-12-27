@@ -22,5 +22,19 @@ class PathPatternTest < Minitest::Test
 
   def test_covers_no_folder_above_the_one_it_names = refute covers?("docs/contributors/**", "docs/guide.md")
 
+  def test_names_a_hidden_file_that_it_has_the_name_of = assert_equal [true, true, true, true], [%w[.github/** .github/notes.md], %w[.github .github/a/notes.md], %w[docs/.draft.md docs/.draft.md], %w[**/.github/** a/b/.github/notes.md]].map { |pattern, path| names?(pattern, path) }
+
+  def test_names_a_hidden_file_whose_name_is_one_of_those_in_braces = assert_equal [true, true, false], %w[.github/a.md .gitlab/a.md .gitea/a.md].map { names?("{.github,.gitlab}/**", it) }
+
+  def test_names_no_hidden_file_that_it_covers_by_a_folder_above = assert_equal [false, false, false], [%w[docs docs/.draft.md], %w[docs/** docs/how-to/.draft.md], %w[.github .github/.draft.md]].map { |pattern, path| names?(pattern, path) }
+
+  def test_names_no_hidden_file_that_it_covers_by_a_wildcard = assert_equal [false, false, false], [%w[.git*/** .github/notes.md], %w[docs/.* docs/.draft.md], %w[docs/.draf[t].md docs/.draft.md]].map { |pattern, path| names?(pattern, path) }
+
+  def test_names_no_file_whose_hidden_name_it_has_for_another_folder = assert_equal [false, false], [%w[docs/{.drafts,how-to}/** docs/how-to/.drafts/new.md], %w[.config/** .config/shop/.config/a.md]].map { |pattern, path| names?(pattern, path) }
+
+  def test_names_a_file_that_isn_t_hidden_when_it_covers_it = assert_equal [true, false], %w[docs/guide.md lib/shop.rb].map { names?("docs", it) }
+
+  private def names?(pattern, path) = RDoculous::PathPattern.new(text: pattern).names?(path)
+
   private def covers?(pattern, path) = RDoculous::PathPattern.new(text: pattern).covers?(path)
 end

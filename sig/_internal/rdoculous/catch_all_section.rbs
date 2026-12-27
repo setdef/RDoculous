@@ -37,6 +37,9 @@ module RDoculous
     # that covers it.
     def selects?: (String path) -> bool
 
+    # The patterns of its groups, in the settings' order.
+    def patterns: () -> Array[PathPattern]
+
     # True.
     def catch_all?: () -> bool
 

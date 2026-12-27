@@ -16,6 +16,8 @@ class SectionTest < Minitest::Test
 
   def test_selects_each_markdown_or_rdoc_file_it_holds_and_each_file_of_its_types = assert_equal [true, true, true, false], %w[demos/README.md demos/notes.rdoc demos/app.rb demos/app.js].map { RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY)).selects?(it) }
 
+  def test_has_its_pattern_and_those_of_its_groups = assert_equal %w[docs docs/.drafts/**], section("docs", groups: [section("docs/.drafts/**")]).patterns.map(&:text)
+
   def test_lists_no_file_by_default = assert_equal RDoculous::FileTypes::NONE, section("docs/**").file_rules.listed
 
   def test_doesn_t_catch_all = assert_equal false, section("docs/**").catch_all?

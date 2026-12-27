@@ -21,6 +21,6 @@ module RDoculous
 
     def main_page = sources.main_page.or(*rdoc_options.main_pages)
 
-    private def chosen = ChosenFiles.new(sources:, main_page:, documented:)
+    private def chosen = ChosenFiles.new(sources:, main_page:, documented:, doubtful:)
   end
 end

@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A site has the same releases whatever your Git configuration is. Before, with `column.ui` or `column.tag` set to `always`, a build left out some or all of your releases without saying so.
 - In folio, and on a class's page in kumiko, code, a table, or a diagram in a list is as wide as it can be outside the list, less the list's indent. Before, it was no wider than the list's text, so a long command in a numbered step scrolled sideways beside empty space.
 
+### Security
+
+- **RDoculous 0.11.1, 0.12.0, and 0.12.1 could publish a private hidden file that a `section` of the settings covers.** Outside a Git repository, they gave the file a page, though its name wasn't in the settings. 0.12.0's changelog said that a hidden file is on a site only when a `.document` file lists it or your options or settings give its path. That was wrong for a `section` and a `group`.
+  - **Who is affected:** you, if you built a folder outside a Git repository with a `section` or a `group` in the settings. In 0.12.0 and 0.12.1, `path="docs"` gave a page to `docs/.draft.md`, as to any Markdown or RDoc file. In all three, `with-files` gave one to each hidden file of its types that the section covered, such as `.json` or `.rb`, and without a `path`, in any folder. 0.12.1 did so for every type, `.yml` included, as with `config/prod/.secrets.yml` for `path="config/**" with-files="yml"`. Sites of Git repositories aren't affected.
+  - **What to look for:** pages on your site whose name, or whose folder's name, starts with an underscore, such as `docs/_draft_md.html`. Each has a copy that ends with `.md` beside it, and its title is in the sidebar and in `llms.txt`.
+  - **What to do:** if one of them is private, change any password or key in it. Then delete the output folder, since a build doesn't delete old pages, build again with this version, and replace the whole site on your web server.
+  - **What is different now:** a `section` or a `group` gives a hidden file a page only when [its pattern has the file's hidden names written out](docs/reference/settings.md#patterns), as `.github/**` has for `.github/notes.md`. The build stops at a link to a hidden file that has none.
+
 ## [0.12.1] - 2026-12-27
 
 ### Fixed

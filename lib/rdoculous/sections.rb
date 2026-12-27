@@ -19,6 +19,8 @@ module RDoculous
 
     def selects?(path) = holder(path).selects?(path)
 
+    def names?(path) = holder(path).patterns.any? { it.names?(path) }
+
     def lists_file?(path) = holder(path).file_rules.lists?(path)
 
     def reference?(path) = holder(path).file_rules.references?(path)

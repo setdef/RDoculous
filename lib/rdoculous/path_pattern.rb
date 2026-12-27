@@ -11,7 +11,11 @@ module RDoculous
 
     def covers?(path) = Pathname(path).ascend.any? { matches?(it) }
 
+    def names?(path) = written.all?(HiddenNames.of(path).names) && HiddenNames.places(path).any? { matches?(it) }
+
     def stem = Stem.new(pattern: text)
+
+    private def written = WrittenNames.new(pattern: text)
 
     private def matches?(path) = Glob.match?(text, path.to_s)
   end

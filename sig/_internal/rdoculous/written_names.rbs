@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The names that a path pattern has written out, alone or among those in
+  # braces. One with a wildcard isn't written out, nor is one that braces divide.
+  class WrittenNames < Data
+    # Matches each text that a pattern has between slashes, braces, and commas.
+    NAME: Regexp
+
+    # The pattern's whole text.
+    attr_reader pattern: String
+
+    # Those of +pattern+.
+    def self.new: (pattern: String) -> instance
+
+    def initialize: (pattern: String) -> void
+
+    # Whether each of +names+ is one of them.
+    def all?: (Array[String] names) -> bool
+  end
+end

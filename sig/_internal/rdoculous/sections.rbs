@@ -38,6 +38,11 @@ module RDoculous
     # version, by the rule of the section that holds it.
     def selects?: (String path) -> bool
 
+    # Whether one of the patterns of the section that holds the file at +path+, a
+    # path in the version, names the file (PathPattern#names?). Those of the
+    # section's groups count.
+    def names?: (String path) -> bool
+
     # Whether the file at +path+, a path in the version, gets a page showing
     # its source. Never true for a Markdown or RDoc file.
     def lists_file?: (String path) -> bool

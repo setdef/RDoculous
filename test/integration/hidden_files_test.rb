@@ -62,6 +62,45 @@ class HiddenFilesTest < Minitest::Test
     assert_path_exists File.join(@folder, "tmp/site/trunk/.site.css")
   end
 
+  PATTERNS = <<~KDL
+    section "Named" path="{.github,docs/.named}/**" with-files="yml"
+    section "Guides" path="docs" {
+      group "Drafts" path="docs/a"
+    }
+    section "Config" path="config/**" with-files="yml"
+    section "Rest" with-files="rb" {
+      group "Notes" path=".notes/**"
+    }
+  KDL
+
+  # The files that each pattern covers, by whether it has their hidden names.
+  UNNAMED = %w[.github/.a.md config/prod/.secrets.yml docs/.draft.md docs/a/.b/c.md lib/.c.rb].freeze
+
+  NAMED = %w[.github/a.md .github/ci.yml .notes/a.md docs/.named/a.md].freeze
+
+  def test_gives_a_hidden_file_a_page_only_for_a_pattern_that_has_its_name
+    build({ "README.md" => "# Shop\n", "docs/guide.md" => "# Guide\n" }.merge([*UNNAMED, *NAMED].to_h { [it, "# #{it}\n"] }), PATTERNS)
+
+    assert_equal NAMED, [*UNNAMED, *NAMED].select { page?(it) }
+    assert_empty UNNAMED.select { |file| texts.any? { it.include?(file) } }
+  end
+
+  def test_stops_at_a_link_to_a_hidden_file_that_only_a_folder_s_pattern_covers
+    status, err = build({ "README.md" => "# Shop\n\n[draft](docs/.draft.md) [named](.github/a.md)\n", "docs/.draft.md" => "# Draft\n", ".github/a.md" => "# A\n" }, PATTERNS)
+
+    assert_equal 1, status
+    assert_equal %w[docs/.draft.md], err.scan(%r{^rdoculous: trunk/index\.html leads to (\S+), a hidden file}).flatten
+  end
+
+  def test_gives_a_page_to_each_hidden_file_of_a_repository_that_a_pattern_covers
+    repository = Repository.new.write("README.md" => "# Shop\n", "docs/.draft.md" => "# Draft\n", RDoculous::SettingsFile::PATH => PATTERNS).commit
+
+    assert_equal 0, run_in(repository.root).first
+    assert_path_exists File.join(repository.root, "tmp/site/trunk/docs/_draft_md.html")
+  ensure
+    repository&.delete
+  end
+
   # Whoever committed a file chose to show it to everyone who has the repository.
   def test_copies_a_hidden_file_of_a_repository_that_a_link_leads_to
     repository = Repository.new.write("README.md" => "# Shop\n\n[the workflow](.github/ci.yml)\n", ".github/ci.yml" => "on: push\n").commit
@@ -85,6 +124,10 @@ class HiddenFilesTest < Minitest::Test
     err = StringIO.new
     [RDoculous::CommandLine.new(out: StringIO.new, err:, folder:).run(["build"]), err.string]
   end
+
+  private def page?(file) = File.exist?(File.join(@folder, "tmp/site/trunk", "#{file.tr('.', '_')}.html"))
+
+  private def texts = Dir.glob("tmp/site/trunk/**/*.{html,md,txt,js}", base: @folder).map { File.read(File.join(@folder, it)) }
 
   # The paths on the site of the files that have the secret.
   private def secrets

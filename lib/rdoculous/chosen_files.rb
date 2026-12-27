@@ -6,11 +6,15 @@
 #++
 
 module RDoculous
-  class ChosenFiles < Data.define(:sources, :main_page, :documented)
+  class ChosenFiles < Data.define(:sources, :main_page, :documented, :doubtful)
     def among(paths) = with_main_page(paths.reject { sources.excludes?(it) })
 
     private def with_main_page(kept) = main_page.opening(kept.select { selected?(it) }, from: kept)
 
-    private def selected?(path) = documented.include?(path) || sources.sections.selects?(path)
+    private def selected?(path) = documented.include?(path) || (sections.selects?(path) && cleared?(path))
+
+    private def cleared?(path) = !doubtful.include?(path) || sections.names?(path)
+
+    private def sections = sources.sections
   end
 end

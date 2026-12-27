@@ -20,6 +20,8 @@ module RDoculous
 
     def selects?(path) = holder(path)&.selects?(path) || false
 
+    def patterns = all.flat_map(&:patterns)
+
     def holder(path) = all.find { it.covers?(path) } || rest
 
     private def held(pages) = pages.group_by { holder(it.file) }.slice(*all, *rest)

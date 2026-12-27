@@ -90,6 +90,15 @@ A wildcard at the start of a name doesn't match a name that starts with a dot.
 
 A pattern that matches a folder covers everything in it, so `docs/drafts` and `docs/drafts/**` mean the same. `call` is the exception: its pattern has to match the page's or the folder's whole path.
 
+Outside a Git repository, a pattern that covers [a hidden file](site.md#hidden-files) isn't enough to give it a page, because the file can be private. The pattern of the `section` or the `group` needs every name in the file's path that starts with a dot, written out:
+
+| The file | Patterns that give it a page | Patterns that only cover it |
+| - | - | - |
+| `.github/notes.md` | `.github`, `.github/**`, `{.github,docs}/**` | `.git*/**`, `.git{hub,lab}/**` |
+| `docs/.draft.md` | `docs/.draft.md` | `docs`, `docs/.*` |
+
+When two sections cover the file, the pattern of the first counts.
+
 ## The project
 
 ### `name`
@@ -186,6 +195,7 @@ section "More"
 | `mode` | `pages`, the default, lists pages by title. `files` lists files and folders by name, as an editor does, and closes the other sections while a reader is on one of its pages. |
 
 - **A section with a `path` gives every `.md` and `.rdoc` file it covers a page,** also one that [RDoc leaves out](site.md#files-that-get-pages), such as `test/README.md`. The pages of other files that the pattern covers are in the section too.
+- **Outside a Git repository, a hidden file gets a page only when the pattern [has its name written out](#patterns),** with `with-files` too. A section without a `path` doesn't give one to any, though a `group` in it can.
 - **A section without a `path` lists every page that no other section covers.** When you don't write one, those pages are in a section titled Pages, after yours.
 - **A section without pages doesn't show.**
 - **`with-files` takes nothing out of the API reference.** A Ruby file that RDoc chooses has its classes there, and a page with its source. To have the page alone, add `reference=#false`. A file that RDoc leaves out, such as one in `test/`, has the page alone.

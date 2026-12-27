@@ -91,12 +91,18 @@ RDoculous leaves out a page in the same way when it has hundreds of lists inside
 
 ### Hidden files
 
-Outside a Git repository, a link or an image doesn't put a hidden file on your site, because such a file can be private, as `.env` often is. [The build stops at the link](../how-to/fix-a-build-that-stops.md#leads-to--a-hidden-file). These do put one there:
+A hidden file has a name that starts with a dot, or is in a folder whose name does. Outside a Git repository, such a file can be private, as `.env` often is. There, a hidden file is on your site only when:
 
-- a `.document` file that lists it, or a [`section`](settings.md#section) or a [`main-page`](settings.md#main-page) that gives it a page
-- [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site), when it has the file's path, and not only that of its folder
-- [`style-sheet`](settings.md#style-sheet), with the file's path
-- an `:include:`, which puts the file's text on a page
+- a `.document` file lists it
+- the `path` of a [`section`](settings.md#section) or a [`group`](settings.md#group) covers it and [has its hidden names written out](settings.md#patterns), as `.github/**` has for `.github/notes.md`
+- [`main-page`](settings.md#main-page), or [`main_page` in RDoc's options](rdoc-options.md#options-that-have-a-setting), has its path
+- [`page_dir`](rdoc-options.md#options-that-differ-on-your-site) has the path of the hidden folder that it's in
+- [`static_path`](rdoc-options.md#options-that-differ-on-your-site) has its path, or that of the hidden folder that it's in
+- [`style-sheet`](settings.md#style-sheet) has its path
+
+With the path of a folder, RDoc leaves out what is hidden inside it. An `:include:` of a hidden file puts its text on the page.
+
+A link or an image isn't enough: [the build stops at it](../how-to/fix-a-build-that-stops.md#leads-to--a-hidden-file).
 
 In a Git repository, a link copies a hidden file that you've committed, as it does any other.
 

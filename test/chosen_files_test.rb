@@ -36,14 +36,18 @@ class ChosenFilesTest < Minitest::Test
 
   def test_builds_from_every_markdown_or_rdoc_file_a_group_covers_in_a_section_without_a_path = assert_equal %w[proofs/README.md proofs/induction/lemma-1.rdoc], chosen(sections: GROUPED).among(%w[proofs/README.md proofs/induction/lemma-1.rdoc proofs/notes.txt test/README.md])
 
+  def test_builds_from_a_file_that_can_be_private_only_when_a_section_s_pattern_names_it = assert_equal %w[.github/NOTES.md docs/guide.md], chosen(sections: sections(".github/**", "docs"), doubtful: RDoculous::HiddenFiles).among(%w[.github/NOTES.md .github/a/.new.md docs/guide.md docs/.draft.md])
+
+  def test_builds_from_a_file_that_can_be_private_when_rdoc_or_the_main_page_s_setting_chooses_it = assert_equal %w[docs/.draft.md .github/README.md], chosen(main_page: RDoculous::MainPage.new(names: [".github/README.md"]), documented: %w[docs/.draft.md], doubtful: RDoculous::HiddenFiles).among(%w[.github/README.md .github/NOTES.md docs/.draft.md])
+
   GROUPED = RDoculous::Settings.of(Ferro::Kdl::KdlDocument.parse(%(section "Learn More" {\n  group "Proofs" path="proofs/**"\n}\n))).sidebar.sections
 
   LISTING = RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.of("rb,js")))])
 
   private def sections(*patterns) = RDoculous::Sections.new(all: patterns.map { RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: it)) })
 
-  private def chosen(main_page: README, documented: Set[], excluded: [], **)
+  private def chosen(main_page: README, documented: Set[], doubtful: Set[], excluded: [], **)
     sources = RDoculous::Sources.new(main_page:, excluded: excluded.map { RDoculous::PathPattern.new(text: it) }, **)
-    RDoculous::ChosenFiles.new(sources:, main_page:, documented:)
+    RDoculous::ChosenFiles.new(sources:, main_page:, documented:, doubtful:)
   end
 end
