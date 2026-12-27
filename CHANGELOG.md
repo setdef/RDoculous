@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking:** In a Git repository, `rdoculous build` builds the project of the nearest folder with a `.config/rdoculous/config.kdl`, from the current folder up to the repository's root, so a repository that holds several gems can have a docs site for each. That folder is the project's root in every version: each path in the settings starts there, also with `--config`, and RDoculous never publishes a file from outside it. A release whose commit doesn't have the folder isn't on the site, and the build prints which one it leaves out. When no folder has the file, the project is the whole repository. Before, it always was, and the build ignored a settings file in a folder without saying so.
 
+### Fixed
+
+- In a Markdown file, a link in raw HTML leads where the same link in Markdown does, as on GitHub: `<a href="docs/guide.md">` to that file's page, and `<a href="#install">` to that heading. Before, each of them stopped the build as a link that leads nowhere.
+- On a main page in a folder, such as `profile/README.md`, a link or an image in raw HTML leads from the file's folder, as on GitHub, and so does the thumbnail of a video. Before, it led from the root of the docs on `index.html`, so a reader saw a broken image there.
+
 ## [0.10.4] - 2026-12-27
 
 ### Fixed

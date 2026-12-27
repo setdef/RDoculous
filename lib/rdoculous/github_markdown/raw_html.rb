@@ -10,12 +10,7 @@ module RDoculous
     class RawHtml < Data.define(:node, :html)
       def self.of(node) = new(node:, html: node.literal)
 
-      def lead_from(rendering)
-        note_files(rendering)
-        node.literal = HtmlPage::LedUrls.in(html) { rendering.root(it) }
-      end
-
-      private def note_files(rendering) = HtmlPage::Tag.urls(html).each { rendering.note(rendering.root(it)) }
+      def lead_from(rendering) = node.literal = HtmlPage::LedUrls.in(html) { |url, attribute| (attribute == "href") ? rendering.href(url) : rendering.lead(url) }
     end
   end
 end

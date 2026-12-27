@@ -14,12 +14,12 @@ module RDoculous
 
       def initialize(allowlist = Allowlist::CONFIG)
         super()
-        @attributes = UrlAttributes.new(allowlist).by_element
+        @attributes = UrlAttributes.new(allowlist)
       end
 
-      def selector = Selma::Selector.new(match_element: @attributes.flat_map { |element, names| names.map { "#{element}[#{it}]" } }.join(", "))
+      def selector = @attributes.selector
 
-      def handle_element(element) = HtmlPage::UrlAttribute.of(element, @attributes.fetch(element.tag_name)).each { |attribute| attribute.map_urls { RelativeUrls.led(it) } }
+      def handle_element(element) = @attributes.of(element).each { |attribute| attribute.map_urls { RelativeUrls.led(it) } }
 
       def self.led(url) = BARE.match?(url) ? "./#{url}" : url
     end

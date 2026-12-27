@@ -17,7 +17,7 @@ module RDoculous
       # The classes of the values that aren't a SingleUrl, by attribute.
       VALUES: Hash[String, singleton(HtmlPage::Srcset)]
 
-      @allowlist: Hash[Symbol, untyped]
+      @by_element: Hash[String, Array[String]]
 
       # The value +text+ of the attribute +name+.
       def self.value: (String name, String text) -> _Value
@@ -25,10 +25,14 @@ module RDoculous
       # The attributes of +allowlist+, selma's configuration.
       def initialize: (?Hash[Symbol, untyped] allowlist) -> void
 
-      # The attributes whose URLs the allowlist limits by scheme, by element.
-      def by_element: () -> Hash[String, Array[String]]
+      # Matches each element that has an attribute whose URLs the allowlist
+      # limits by scheme.
+      def selector: () -> Selma::Selector
 
-      # The names of all of these, each once.
+      # Those attributes of +element+, which #selector matches.
+      def of: (Selma::HTML::Element element) -> Array[HtmlPage::UrlAttribute]
+
+      # The names of those attributes, for every element, each once.
       def names: () -> Array[String]
     end
   end

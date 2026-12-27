@@ -58,7 +58,7 @@ Traps:
 
 - **The order of the prepends to RDoc's link formatter.** A URL has to be led from the root before anything else reads it, and the file it leads to noted before it is sent to a page, or the page would be copied as a file.
 - **RDoc gives `gen_url` a URL escaped for HTML,** and writes what its `gen_url` gets unchanged. A module that sends a link elsewhere has to escape the URL, or a quote in a path ends the `href`.
-- In a comment, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the site.
+- In a comment, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the site. In a Markdown file, such a URL follows the rules for the rest of the file: RDoculous leads the URLs of links, images, and raw HTML alike on the nodes of the parsed document, before the sanitizer.
 
 ## Markdown
 
@@ -112,7 +112,6 @@ GitHub also makes a player of a link in raw HTML, such as `<p><a href="…">`, a
 Traps:
 
 - selma removes the `src` of a `<video>` unless the allowlist lists a protocol for it.
-- The player is raw HTML, so a linked thumbnail inside it keeps its relative URL, which on a main page in a folder leads from the root on `index.html`, and the link check passes it (checked 2026-12-22).
 
 ### Math and diagrams
 

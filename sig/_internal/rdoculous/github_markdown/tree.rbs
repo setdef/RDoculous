@@ -10,12 +10,6 @@ module RDoculous
 
       # The URL for an image at +url+. Notes the file it leads to.
       def lead: (String url) -> String
-
-      # The URL for +url+ in raw HTML.
-      def root: (String url) -> String
-
-      # Notes the file that +url+ leads to.
-      def note: (String url) -> Set[String]?
     end
 
     # Part of a page that holds URLs.

@@ -115,6 +115,10 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leads_the_url_of_a_tag_in_a_paragraph_that_starts_with_a_slash_from_the_root = assert_includes html(%(See <a href="/LICENSE">the license</a>.\n)), '<a href="../LICENSE">'
 
+  def test_sends_a_link_in_raw_html_to_a_page_and_its_heading = assert_includes file("doc/guide.md", %(<p><a href="tour.md?a=1&amp;b=2#start">Tour</a></p>\n), others: { "doc/tour.md" => "## Start\n" }).description, 'href="tour_md.html?a=1&amp;b=2#user-content-start"'
+
+  def test_leads_a_link_in_raw_html_to_a_heading_of_the_page_to_its_id = assert_includes html(%(<a href="#start">Start</a>\n\n## Start\n)), 'href="#user-content-start"'
+
   def test_keeps_the_url_of_a_tag_that_starts_with_two_slashes_as_written = assert_includes html(%(<img src="//example.com/raw.png">\n)), '<img src="//example.com/raw.png">'
 
   def test_notes_the_file_a_tag_leads_to_from_the_root = assert_equal %w[data/prices.csv], noted(%(<a href="/data/prices.csv">prices</a>\n))
@@ -130,7 +134,7 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leads_each_url_of_a_page_from_the_repository_s_root = assert_equal(
     ['href="tour_md.html"', 'src="logo.png"', 'src="logo.png"'],
-    file("doc/guide.md", %([the tour](/gems/cart/doc/tour.md) ![](/gems/cart/doc/logo.png) <img src="/gems/cart/doc/logo.png">\n), part: Parts.docs(surroundings: RDoculous::Surroundings.new(prefix: "gems/cart/")), others: TOUR).description.scan(/(?:href|src)="[^"]*"/).map { it.sub('"./', '"') }
+    file("doc/guide.md", %([the tour](/gems/cart/doc/tour.md) ![](/gems/cart/doc/logo.png) <img src="/gems/cart/doc/logo.png">\n), part: Parts.docs(surroundings: RDoculous::Surroundings::NONE.with(prefix: "gems/cart/")), others: TOUR).description.scan(/(?:href|src)="[^"]*"/).map { it.sub('"./', '"') }
   )
 
   def test_notes_the_file_a_link_leads_to = assert_equal %w[data/prices.csv], noted("[prices](/data/prices.csv)")
@@ -153,6 +157,17 @@ class GitHubMarkdownPageTest < Minitest::Test
     assert_includes page.description, '<img src="profile/images/logo.png"'
     assert_includes page.description, 'href="profile/guide_md.html"'
   end
+
+  def test_leads_raw_html_on_a_main_page_in_a_folder_from_the_file_s_folder
+    page = file("profile/README.md", %(<p><img src="images/logo.png"> <a href="guide.md">Guide</a></p>\n), main_page: "profile/README.md", others: { "profile/guide.md" => "# Guide\n" })
+
+    assert_equal %w[profile/images/logo.png profile/guide_md.html], page.description.scan(/(?:src|href)="([^"]*)"/).flatten
+    assert_equal %w[images/logo.png guide_md.html], RDoculous::MainPageCopy.new(page).description.scan(/(?:src|href)="([^"]*)"/).flatten.map { it.delete_prefix("./") }
+  end
+
+  def test_leads_a_video_s_thumbnail_on_a_main_page_in_a_folder_from_the_file_s_folder = assert_includes file("profile/README.md", "[![Demo](demo.png)](https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef)\n", main_page: "profile/README.md").description, 'src="profile/demo.png"'
+
+  def test_notes_no_file_that_only_removed_html_leads_to = assert_empty noted(%(<link href="site.css"><noscript><img src="a.png"></noscript>\n))
 
   def test_leads_the_main_page_s_copy_from_its_own_path
     page = file("profile/README.md", "![A logo](images/logo.png)", main_page: "profile/README.md")

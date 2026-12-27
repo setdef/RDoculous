@@ -17,9 +17,8 @@ module RDoculous
       # which can be in an earlier piece.
       ENDS = %w[</video>].freeze
 
-      def initialize(sanitizer, **context)
+      def initialize(sanitizer)
         @sanitizer = sanitizer
-        @context = context
         @open = ""
       end
 
@@ -36,7 +35,7 @@ module RDoculous
 
       private def swallows?(text, probe) = clean("#{text}#{probe}") == clean(text)
 
-      private def clean(html) = @sanitizer.clean(html, **@context)
+      private def clean(html) = @sanitizer.clean(html)
     end
   end
 end

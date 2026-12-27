@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module HtmlPage
+    # A URL as HTML has it, with its special characters escaped.
+    class EscapedUrl < Data
+      # The URL as the HTML has it.
+      attr_reader text: String
+
+      # The URL +text+.
+      def self.new: (text: String) -> instance
+
+      def initialize: (text: String) -> void
+
+      # What the block returns, escaped for HTML, or #text when that is the same
+      # URL. The block gets the URL unescaped, and returns one that is too.
+      def map: () { (String url) -> String } -> String
+
+      private
+
+      def url: () -> String
+    end
+  end
+end

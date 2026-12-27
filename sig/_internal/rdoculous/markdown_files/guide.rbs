@@ -42,17 +42,9 @@ module RDoculous
       # to.
       def lead: (String url) -> String
 
-      # The URL for +url+ in raw HTML, as on the page.
-      def root: (String url) -> String
-
-      # Notes the file that +url+ leads to.
-      def note: (String url) -> Set[String]?
-
       private
 
-      def led: () -> GitHubMarkdown::Tree
-
-      def html: () -> VisibleHtml
+      def root: () -> Commonmarker::Node
     end
   end
 end

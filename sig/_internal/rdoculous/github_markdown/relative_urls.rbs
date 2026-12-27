@@ -6,7 +6,7 @@ module RDoculous
     # A filter that writes ./ before a URL such as chart.png, which selma would
     # otherwise remove. Run it before the sanitizer.
     class RelativeUrls < HTMLPipeline::NodeFilter
-      @attributes: Hash[String, Array[String]]
+      @attributes: UrlAttributes
 
       # Matches a relative URL without a slash.
       BARE: Regexp

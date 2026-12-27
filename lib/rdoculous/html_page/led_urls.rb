@@ -10,9 +10,10 @@ require "selma"
 module RDoculous
   module HtmlPage
     class LedUrls
-      ATTRIBUTES = GitHubMarkdown::UrlAttributes.new.names.freeze
+      # Attributes that the sanitizer would remove lead nowhere on the page.
+      ATTRIBUTES = GitHubMarkdown::UrlAttributes.new.freeze
 
-      SELECTOR = Selma::Selector.new(match_element: ATTRIBUTES.map { "[#{it}]" }.join(", "))
+      SELECTOR = ATTRIBUTES.selector
 
       def self.in(html, &) = Selma::Rewriter.new(sanitizer: nil, handlers: [new(&)]).rewrite(html)
 
@@ -20,7 +21,9 @@ module RDoculous
 
       def selector = SELECTOR
 
-      def handle_element(element) = UrlAttribute.of(element, ATTRIBUTES).each { it.map_urls(&@lead) }
+      def handle_element(element) = ATTRIBUTES.of(element).each { lead(it) }
+
+      private def lead(attribute) = attribute.map_urls { @lead.call(it, attribute.name) }
     end
   end
 end

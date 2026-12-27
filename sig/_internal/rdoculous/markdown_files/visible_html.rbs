@@ -13,11 +13,10 @@ module RDoculous
       ENDS: Array[String]
 
       @sanitizer: GitHubMarkdown::Sanitizer
-      @context: Hash[Symbol, untyped]
       @open: String
 
-      # The raw HTML of one page, cleaned by +sanitizer+ with +context+.
-      def initialize: (GitHubMarkdown::Sanitizer sanitizer, **untyped context) -> void
+      # The raw HTML of one page, cleaned by +sanitizer+.
+      def initialize: (GitHubMarkdown::Sanitizer sanitizer) -> void
 
       # Whether what comes after the pieces read is hidden, as in a script.
       def hides?: () -> bool

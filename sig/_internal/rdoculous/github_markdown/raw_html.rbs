@@ -19,14 +19,10 @@ module RDoculous
 
       def initialize: (node: Commonmarker::Node, html: String) -> void
 
-      # Changes the URLs of the HTML's tags to those that +rendering+ gives, and
-      # has it note the files they lead to. Raises RuntimeError for HTML that a
+      # Changes the URLs in the HTML to those that +rendering+ gives for a link
+      # and for an image, as in Markdown. Raises RuntimeError for HTML that a
       # browser could read in more than one way, unlike Document#lead_from.
       def lead_from: (_Leading rendering) -> String
-
-      private
-
-      def note_files: (_Leading rendering) -> Array[String]
     end
   end
 end

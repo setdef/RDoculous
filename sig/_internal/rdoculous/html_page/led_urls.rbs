@@ -3,32 +3,36 @@
 
 module RDoculous
   module HtmlPage
-    # Rewrites the URLs of the tags in some HTML, which can be part of a page,
-    # and leaves the rest as written. It satisfies selma's interface of a
-    # handler.
+    # Rewrites the URLs in some HTML that a page keeps of raw HTML, and leaves
+    # the rest as written. The HTML can be part of a page. It satisfies selma's
+    # interface of a handler.
     class LedUrls
-      # The attributes that hold a URL.
-      ATTRIBUTES: Array[String]
+      # The attributes that hold such a URL.
+      ATTRIBUTES: GitHubMarkdown::UrlAttributes
 
       # Matches the elements that have such an attribute.
       SELECTOR: Selma::Selector
 
-      @lead: ^(String url) -> String
+      @lead: ^(String url, String attribute) -> String
 
       # +html+ with what the block returns for each URL in its place. The block
-      # gets each URL with its character references unread, and returns one that
-      # is escaped the same way. Raises RuntimeError for HTML that a browser
-      # could read in more than one way (Ambiguity.guard).
-      def self.in: (String html) { (String url) -> String } -> String
+      # gets each URL, not escaped for HTML, and the name of its attribute, and
+      # returns one that isn't either. Raises RuntimeError for HTML that a
+      # browser could read in more than one way (Ambiguity.guard).
+      def self.in: (String html) { (String url, String attribute) -> String } -> String
 
       # The handler that has the block give each URL.
-      def initialize: () { (String url) -> String } -> void
+      def initialize: () { (String url, String attribute) -> String } -> void
 
       # The elements to handle.
       def selector: () -> Selma::Selector
 
       # Rewrites each URL of +element+.
       def handle_element: (Selma::HTML::Element element) -> void
+
+      private
+
+      def lead: (UrlAttribute attribute) -> String
     end
   end
 end

@@ -14,7 +14,18 @@ class LedUrlsTest < Minitest::Test
 
   def test_gives_each_url_of_a_srcset_to_the_block = assert_equal %(<source srcset="up:a.png 1x, up:b.png 2x">), led(%(<source srcset="a.png 1x, b.png 2x">))
 
-  def test_gives_the_block_a_url_with_its_character_references_unread = assert_equal %(<a href="up:x?a=1&amp;b=2">x</a>), led(%(<a href="x?a=1&amp;b=2">x</a>))
+  def test_gives_the_block_a_url_as_the_browser_reads_it_and_escapes_what_it_returns
+    given = []
+
+    assert_equal %(<a href="up:x?a=1&amp;b=2">x</a>), RDoculous::HtmlPage::LedUrls.in(%(<a href="x?a=1&amp;b=2">x</a>)) { "up:#{it.tap { |url| given << url }}" }
+    assert_equal %w[x?a=1&b=2], given
+  end
+
+  def test_gives_the_block_the_name_of_the_attribute = assert_equal %(<a href="href:a"><img src="src:b.png"></a>), RDoculous::HtmlPage::LedUrls.in(%(<a href="a"><img src="b.png"></a>)) { |url, attribute| "#{attribute}:#{url}" }
+
+  def test_leaves_a_url_as_written_when_the_block_returns_it = assert_equal %(<a href='x?a=1&b=2'>x</a>), RDoculous::HtmlPage::LedUrls.in(%(<a href='x?a=1&b=2'>x</a>)) { it }.tr('"', "'")
+
+  def test_leaves_a_url_that_a_page_would_lose_as_written = assert_equal %(<link href="a.css"><p src="b.png">x</p>), led(%(<link href="a.css"><p src="b.png">x</p>))
 
   def test_leaves_the_rest_of_the_html_as_written = [%(<p align='center'>One &amp; two</P>\n), "<!-- /a -->", "</div>", "<details>", ""].each { assert_equal it, led(it) }
 

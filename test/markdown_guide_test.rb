@@ -49,6 +49,8 @@ class MarkdownGuideTest < Minitest::Test
 
   def test_leads_the_urls_of_raw_html_as_the_page_does = assert_equal %(See <a href="./tour_md.md" id="tour">the tour</a> <img src="../a.png">.\n), markdown(%(See <a href="tour_md.html" id="tour">the tour</a> <img src="/a.png">.\n))
 
+  def test_leads_a_link_in_raw_html_to_the_markdown_file_of_its_page = assert_equal %(<a href="tour_md.md#start">Tour</a>\n), markdown(%(<a href="tour.md#start">Tour</a>\n))
+
   def test_notes_the_files_that_raw_html_leads_to = assert_equal %w[data/prices.csv images/chart.png], store.tap { written(%(<a href="/data/prices.csv"><img src="/images/chart.png"></a>\n), it) }.linked_files.sort
 
   def test_leaves_out_a_comment = assert_equal "One.\n\nTwo.\n", markdown("One.\n\n<!-- secret -->\n\nTwo<!-- secret -->.\n")

@@ -41,14 +41,9 @@ module RDoculous
       # to.
       def lead: (String url) -> String
 
-      # +url+ led from the page when it starts with one slash, or else +url+.
-      def root: (String url) -> String
-
-      # Notes the file that +url+, from the page, leads to, unless the run
-      # writes a page of it.
-      def note: (String url) -> Set[String]?
-
       private
+
+      def note: (String url) -> Set[String]?
 
       def led: (String url) -> Href
 
