@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The files of a version that its docs are built from: those that get docs
+  # without a setting, with what a project's settings add and leave out.
+  class ChosenFiles < Data
+    # What the settings add and leave out.
+    attr_reader sources: Sources
+
+    # The version's choice of a main page.
+    attr_reader main_page: MainPage
+
+    # The files that get docs unless the settings exclude them.
+    attr_reader documented: _PathSet
+
+    # The folder whose pages the docs have too.
+    attr_reader pages_folder: PagesFolder
+
+    # Those that +documented+, +main_page+, the sections of +sources+, and
+    # +pages_folder+ select, and that +sources+ doesn't exclude.
+    def self.new: (sources: Sources, main_page: MainPage, documented: _PathSet, pages_folder: PagesFolder) -> instance
+
+    def initialize: (sources: Sources, main_page: MainPage, documented: _PathSet, pages_folder: PagesFolder) -> void
+
+    # Each of +paths+, a version's files from the project's root, that the docs
+    # are built from. A file that a pattern excludes is left out, whatever
+    # selects it.
+    def among: (Array[String] paths) -> Array[String]
+
+    private
+
+    def selected?: (String path) -> bool
+
+    def selectors: () -> [MainPage, Sections, PagesFolder]
+  end
+end

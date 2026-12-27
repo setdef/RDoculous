@@ -54,6 +54,6 @@ module RDoculous
 
     private
 
-    def chosen: () -> Sources
+    def chosen: () -> ChosenFiles
   end
 end
