@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # One run of the build command.
+  class Build < Data
+    # The command line.
+    attr_reader request: Request
+
+    # The folder that the command runs in.
+    attr_reader folder: String
+
+    # The stream for progress.
+    attr_reader err: IO
+
+    # The build that +request+ asks for, in +folder+, with progress reported on
+    # +err+.
+    def self.new: (request: Request, folder: String, err: IO) -> instance
+
+    def initialize: (request: Request, folder: String, err: IO) -> void
+
+    # Builds the site of the project that holds #folder. Raises Error when it
+    # can't.
+    def run: () -> void
+
+    private
+
+    def site: (_Checkout checkout) -> Site
+
+    def output: () -> String
+
+    def settings_file: (_Checkout checkout) -> _SettingsFile
+
+    def given: (_Revision head) -> _SettingsFile?
+  end
+end

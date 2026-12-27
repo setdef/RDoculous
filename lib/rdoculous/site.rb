@@ -28,9 +28,7 @@ module RDoculous
       check(folder, assembly(folder, look).write)
     end
 
-    private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, err: @err), others: beside_versions(look))
-
-    private def beside_versions(look) = [*LatestFolder.parts(@project.latest, look:, folder: @project.latest_folder), *@project.front_pages(look), Libraries.new, *look.beside_versions]
+    private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, err: @err), others: BesideVersions.new(project: @project, look:).to_a)
 
     private def check(folder, notes) = (Pages.new(folder, notes).check_links if @project.check_links?)
   end

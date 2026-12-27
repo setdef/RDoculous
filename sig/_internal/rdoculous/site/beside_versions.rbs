@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Site
+    # The parts of a site that no version's folder has.
+    class BesideVersions < Data
+      # The project.
+      attr_reader project: Project
+
+      # How the pages look.
+      attr_reader look: Theme::Look
+
+      # The parts of the site of +project+, whose pages have +look+.
+      def self.new: (project: Project, look: Theme::Look) -> instance
+
+      def initialize: (project: Project, look: Theme::Look) -> void
+
+      # The latest folder, the front page and its files, the libraries, and the
+      # theme's files.
+      def to_a: () -> Array[_SitePart]
+
+      private
+
+      def latest: () -> Array[LatestFolder]
+    end
+  end
+end

@@ -33,24 +33,11 @@ module RDoculous
     end
 
     private def build(request)
-      site(request).build
+      Build.new(request:, folder: @folder, err: @err).run
       0
     rescue Interrupt
       stopped
     end
-
-    private def site(request)
-      folder = File.expand_path(request.output, @folder)
-      Site.new(project: project(folder, request.config), output: folder, err: @err)
-    end
-
-    private def project(output, config)
-      checkout = Checkout.at(@folder, output:)
-      checkout.announce(@err)
-      Project.of(checkout, settings_file(checkout, config))
-    end
-
-    private def settings_file(checkout, config) = config ? SettingsFile::Given.new(config, folder: @folder, head: checkout.head) : SettingsFile.in(checkout)
 
     private def say(text)
       @out.puts(text)

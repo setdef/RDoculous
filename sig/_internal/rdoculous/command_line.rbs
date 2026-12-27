@@ -28,12 +28,6 @@ module RDoculous
 
     def build: (Request request) -> Integer
 
-    def site: (Request request) -> Site
-
-    def project: (String output, String? config) -> Project
-
-    def settings_file: (_Checkout checkout, String? config) -> _SettingsFile
-
     def say: (String text) -> Integer
 
     def stopped: () -> Integer

@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+#--
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#++
+
+module RDoculous
+  class Build < Data.define(:request, :folder, :err)
+    def run
+      checkout = Checkout.at(folder, output:)
+      checkout.announce(err)
+      site(checkout).build
+    end
+
+    private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output:, err:)
+
+    private def output = File.expand_path(request.output, folder)
+
+    private def settings_file(checkout) = given(checkout.head) || SettingsFile.in(checkout)
+
+    private def given(head) = request.config&.then { SettingsFile::Given.new(it, folder:, head:) }
+  end
+end

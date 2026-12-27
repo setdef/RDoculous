@@ -37,8 +37,6 @@ module RDoculous
 
     def write: (String folder, String sheets) -> void
 
-    def beside_versions: (Theme::Look look) -> Array[_SitePart]
-
     def check: (String folder, Array[LedNotes] notes) -> void
   end
 end
