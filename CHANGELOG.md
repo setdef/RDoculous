@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Raw HTML in a comment in Markdown is on the page as `rdoc` writes it, also when a browser could read it in more than one way, such as a `<script>` after an open `<frameset>`. The build says that it can't check the links in such HTML. Before, it stopped the build.
 - A build prints how many files, classes, and methods trunk has, and how much of them is documented, on standard output, as `rdoc` does. Before, it didn't print these counts.
 
 ## [0.11.0] - 2026-12-27

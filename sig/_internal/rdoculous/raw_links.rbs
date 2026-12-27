@@ -2,27 +2,35 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The methods that RawLinks needs of RDoc's HTML formatter with FileLinks.
+  # The methods that RawLinks needs of RDoc's HTML formatter with FileLinks and
+  # LinkNotes.
   interface _ShowingRaw
     # Writes +raw+, a block of raw HTML.
     def accept_raw: (RDoc::Markup::Raw raw) -> untyped
 
     # Notes the file that +url+, from the page being rendered, leads to.
     def note: (String url) -> untyped
+
+    # The notes of the page being rendered.
+    def noted_page: () -> NotedPage
   end
 
-  # Notes in the run's store each file that a tag of raw HTML in RDoc's markup
-  # shows or links to (LinkedFiles). RDoc's HTML doesn't change.
+  # Notes in the run's store the links and anchors of raw HTML in RDoc's markup
+  # (NotedPages), and each file that it shows or links to (LinkedFiles). RDoc's
+  # HTML doesn't change.
   module RawLinks : _ShowingRaw
     @from_path: String
+    @context: RDoc::CodeObject
 
-    # Writes +raw+ as RDoc does. Notes the files its tags lead to. Raises
-    # HtmlPage::Ambiguity for HTML that a browser could read in more than one
-    # way.
+    # Writes +raw+ as RDoc does. Notes the links, the anchors, and the files that
+    # its tags have. Of HTML that a browser could read in more than one way, notes
+    # only that nobody reads it (LeftOut).
     def accept_raw: (RDoc::Markup::Raw raw) -> untyped
 
     private
 
-    def note_tags: (String html) -> Array[String]
+    def note_tags: (String html) -> untyped
+
+    def read: (String html) -> Array[String]
   end
 end

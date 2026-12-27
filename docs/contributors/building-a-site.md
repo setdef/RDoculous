@@ -175,7 +175,9 @@ Traps:
 
 **A file that RDoc can't parse is left out, and the build goes on.** RDoc stops at the first file whose parser raises, and old releases have files that today's parsers can't read, such as a signature that RBS rejects. A release can't change, so its project could never build a site. RDoculous's `Error` has to pass that rescue: a build that left out a file whose `:include:` leads outside the version would publish the rest.
 
-**HTML that a browser could read in more than one way stops the build.** lol-html, which selma wraps, refuses HTML such as a `<script>` after an open `<frameset>`. It has a setting to read it anyway, and selma 0.5.4 never sets it (checked 2026-12-15 in both sources). selma raises a plain `RuntimeError`, so `HtmlPage::Ambiguity` is the one place that matches its message, and a test fails when selma rewords it.
+**In a Markdown file, HTML that a browser could read in more than one way stops the build.** lol-html, which selma wraps, refuses HTML such as a `<script>` after an open `<frameset>`. It has a setting to read it anyway, and selma 0.5.4 never sets it (checked 2026-12-15 in both sources). selma raises a plain `RuntimeError`, so `HtmlPage::Ambiguity` is the one place that matches its message, and a test fails when selma rewords it.
+
+**In a comment, the page has such HTML as RDoc writes it.** RDoculous reads the raw HTML of a comment in Markdown only for what it adds, the link check and the copies of files, so it goes on without them for that HTML, and says so. The page's Markdown file leaves the HTML out, since RDoculous can't tell which of it the page hides.
 
 Traps:
 

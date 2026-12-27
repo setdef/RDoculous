@@ -7,13 +7,10 @@
 
 module RDoculous
   module LinkNotes
-    # RDoc's formatter passes each URL, block of raw HTML, and heading's id
-    # through these three. A cross-reference skips gen_url, and leads only to a
-    # page that RDoc has.
+    # RDoc's formatter passes each URL and heading's id through these two. A
+    # cross-reference skips gen_url, and leads only to a page that RDoc has.
 
     def gen_url(url, text) = super.tap { noted_page.html(it) }
-
-    def accept_raw(raw) = super.tap { noted_page.html(raw.parts.join("\n")) }
 
     def deduplicate_heading_id(id) = super.tap { noted_page.anchor(it) }
 

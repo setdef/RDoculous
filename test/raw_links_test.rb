@@ -18,6 +18,8 @@ class RawLinksTest < Minitest::Test
 
   def test_leaves_out_what_a_raw_html_block_links_to_that_leads_to_no_file_to_copy = assert_equal %w[doc/logo.png], linked(%(<p><img src="logo.png"> <a href="https://example.com/a.png">web</a> <a href="#install">here</a> <a href="tour.md">the tour</a> <img src="../../secret.png"></p>\n))
 
+  def test_notes_no_file_of_a_raw_html_block_that_a_browser_could_read_in_more_than_one_way = assert_equal %w[doc/b.png], linked(%(<div><img src="a.png"><frameset><script>1</script></div>\n\n<p><img src="b.png"></p>\n))
+
   def test_reads_a_tag_that_continues_in_the_next_part_of_a_raw_block
     store = RDoc::Store.new(RDoc::Options.new)
     formatter = RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", store.add_file("doc/guide.md"))

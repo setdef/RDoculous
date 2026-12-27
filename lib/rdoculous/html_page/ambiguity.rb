@@ -12,13 +12,15 @@ module RDoculous
       # RuntimeError.
       SIGNAL = /\AParsingAmbiguity\(/
 
-      def self.guard(origin)
+      def self.guard(origin, &) = tolerate(-> (reason) { raise new("#{origin} has HTML that a browser could read in more than one way, so RDoculous can't read it: #{reason}") }, &)
+
+      def self.tolerate(otherwise)
         yield
       rescue RuntimeError => error
         reason = error.message
         raise unless SIGNAL.match?(reason)
 
-        raise new("#{origin} has HTML that a browser could read in more than one way, so RDoculous can't read it: #{reason}")
+        otherwise.call(reason)
       end
     end
   end

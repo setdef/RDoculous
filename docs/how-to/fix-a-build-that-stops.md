@@ -78,7 +78,7 @@ With [`root "latest"`](../reference/settings.md#root) or `root "trunk"`, your do
 
 ## "has HTML that a browser could read in more than one way"
 
-The page has raw HTML with a tag where a browser doesn't expect one, such as a `<script>` after a `<frameset>`. Take out the element in the message, which comes after `on_tag_name`. For a comment, the message has the class's page, not the file.
+The Markdown file has raw HTML with a tag where a browser doesn't expect one, such as a `<script>` after a `<frameset>`. Take out the element in the message, which comes after `on_tag_name`.
 
 ## "includes …, which is outside the version's files"
 
@@ -109,6 +109,7 @@ That's a bug in RDoculous. Post the whole output on [the RDoculous forum](https:
 - **Releases are missing.** `git tag` has to list them, with a `v` and a version, such as `v1.2.0`, or in a form that [the `tags` setting](../reference/settings.md#tags) gives. [A shallow clone, which many CI services make](check-your-docs.md#check-every-pull-request), has no tags. Then check [`versions`](../reference/settings.md#versions) and [`oldest-version`](../reference/settings.md#oldest-version) in your settings. When the build prints "leaving out v1.2.0, whose commit doesn't have the project's folder", the release is older than [the folder that your settings are in](../reference/settings.md#the-projects-root).
 - **A class or page is missing.** Look for a line in the output that starts with "leaving out". RDoc couldn't parse that file, and the line says where.
 - **The text of an `:include:` is missing.** RDoc prints "Couldn't find file to include" when the file isn't [where it looks](../reference/site.md#files-that-get-pages). Correct the path, or commit the file. An `:include:` of a symbolic link finds nothing in a Git repository, so give the path that the link leads to.
+- **The build prints "leaving the raw HTML on … out of the link check".** A comment in Markdown has raw HTML with a tag where a browser doesn't expect one. The page has the HTML as `rdoc` writes it, but RDoculous can't read its links, so check them yourself, or take out the element that comes after `on_tag_name`.
 - **An image in a comment is missing.** With a `/` at its start, as in `rdoc-image:/docs/chart.png`, a browser looks for the image at the root of your website, not of your docs. Give the path [from the comment's page](../reference/site.md#addresses-in-a-version): for `Shop::Cart`, `rdoc-image:../docs/chart.png`.
 - **Old folders are still there.** [A build never deletes anything](../reference/site.md#the-output-folder). Delete the output folder, and build again.
 - **Diagrams show as text.** [Open the site through a web server](check-your-docs.md#look-at-the-site-on-your-computer), not from files on disk.

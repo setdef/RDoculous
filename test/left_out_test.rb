@@ -20,5 +20,10 @@ class LeftOutTest < Minitest::Test
 
   def test_says_why_it_left_a_file_out_in_one_line = assert_equal(Set["leaving out sig/event.rbs, which RDoc can't parse: Syntax error"], @store.tap { it.leave_out("sig/event.rbs", RuntimeError.new("Syntax error\nat 3:4")) }.left_out)
 
+  def test_says_once_what_it_doesn_t_do_with_a_page_s_html_that_a_browser_could_read_in_more_than_one_way = assert_equal(
+    Set["leaving the raw HTML on Cart.html out of the link check, the files to copy, and the page's Markdown file, since a browser could read it in more than one way: Two ways"],
+    @store.tap { |store| 2.times { store.leave_html_unread("Cart.html", "Two ways") } }.left_out
+  )
+
   def test_leaves_out_nothing_at_first = assert_empty @store.left_out
 end

@@ -2,32 +2,26 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The methods of RDoc's HTML formatter that write links, raw HTML, and
-  # headings' ids.
+  # The methods of RDoc's HTML formatter that write links and headings' ids.
   interface _WritingLinks
     # The HTML of a link to +url+, which is escaped for HTML, with the label
     # +text+.
     def gen_url: (String url, String text) -> String
-
-    # Writes +raw+, a block of raw HTML.
-    def accept_raw: (RDoc::Markup::Raw raw) -> untyped
 
     # +id+, changed when another heading of the page has it.
     def deduplicate_heading_id: (String id) -> String
   end
 
   # Notes each link and anchor in a page's text in the run's store
-  # (NotedPages), for the link check. RDoc's HTML doesn't change. Links that
-  # RDoc makes of the names of classes and methods aren't noted.
+  # (NotedPages), for the link check, but those in raw HTML, which RawLinks
+  # notes. RDoc's HTML doesn't change. Links that RDoc makes of the names of
+  # classes and methods aren't noted.
   module LinkNotes : _WritingLinks
     @from_path: String
     @context: RDoc::CodeObject
 
     # RDoc's link. Notes the link.
     def gen_url: (String url, String text) -> String
-
-    # Writes +raw+ as RDoc does. Notes its links and anchors.
-    def accept_raw: (RDoc::Markup::Raw raw) -> untyped
 
     # RDoc's id for a heading. Notes it as an anchor.
     def deduplicate_heading_id: (String id) -> String

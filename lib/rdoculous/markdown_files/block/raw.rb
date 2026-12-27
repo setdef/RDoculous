@@ -14,7 +14,11 @@ module RDoculous
 
         def nodes(prose) = [shown(prose.counterpart)].reject(&:empty?).map { Nodes.html(it) }
 
-        private def shown(counterpart) = SANITIZER.clean(element.parts.join("\n"), counterpart:).strip
+        # Nothing can tell what a page hides of HTML that a browser could read in
+        # more than one way.
+        private def shown(counterpart) = HtmlPage::Ambiguity.tolerate(-> (_reason) { "" }) { clean(counterpart) }
+
+        private def clean(counterpart) = SANITIZER.clean(element.parts.join("\n"), counterpart:).strip
       end
     end
   end

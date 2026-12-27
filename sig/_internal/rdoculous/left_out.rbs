@@ -20,5 +20,10 @@ module RDoculous
     # Removes the file at +path+, a path in the version, as #remove_file does,
     # and notes that RDoc couldn't parse it, with the reason from +error+.
     def leave_out: (String path, StandardError error) -> void
+
+    # Notes that +page+, a path in the version's docs, has raw HTML in RDoc's
+    # markup that a browser could read in more than one way, with selma's
+    # +reason+.
+    def leave_html_unread: (String page, String reason) -> void
   end
 end

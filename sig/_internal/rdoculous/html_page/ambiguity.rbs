@@ -13,6 +13,11 @@ module RDoculous
       # selma read such HTML, with +origin+, where the HTML came from, in the
       # message.
       def self.guard: [T] (String origin) { () -> T } -> T
+
+      # Returns what the block returns. When the block has selma read such HTML,
+      # returns what +otherwise+ does, called with selma's message, which has the
+      # name of the element at fault.
+      def self.tolerate: [T] (^(String) -> T otherwise) { () -> T } -> T
     end
   end
 end

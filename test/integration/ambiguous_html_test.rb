@@ -16,10 +16,13 @@ class AmbiguousHtmlTest < Minitest::Test
 
   def teardown = @repository.delete
 
-  def test_stops_a_build_on_raw_html_in_a_ruby_comment_with_the_page_and_the_version
-    @repository.write("README.md" => "# Shop\n", "lib/a.rb" => "# :markup: markdown\n# Docs.\n#\n# #{AMBIGUOUS}\nclass A; end\n").commit
+  def test_writes_raw_html_in_a_ruby_comment_as_rdoc_does_and_says_what_it_can_t_do_with_it
+    @repository.write("README.md" => "# Shop\n", "lib/a.rb" => "# :markup: markdown\n# Docs.\n#\n# <div>#{AMBIGUOUS}</div>\n#\n# See [the shop](README.md).\nclass A; end\n").commit
+    status, said = build
 
-    assert_equal [1, stopped("trunk: A.html")], build
+    assert_equal 0, status
+    assert_includes File.read(File.join(@repository.root, "tmp/site/trunk/A.html")), %(<div>#{AMBIGUOUS}</div>\n<p>See <a href="index.html">the shop</a>.</p>)
+    assert_equal ["rdoculous: building trunk\n", "rdoculous: trunk: leaving the raw HTML on A.html out of the link check, the files to copy, and the page's Markdown file, since a browser could read it in more than one way: #{SELMA}\n"], said.lines.first(2)
   end
 
   def test_stops_a_build_on_raw_html_in_a_markdown_page_with_the_file_and_the_version

@@ -23,6 +23,8 @@ class AmbiguityTest < Minitest::Test
     assert_equal %(README.md has HTML that a browser could read in more than one way, so RDoculous can't read it: ParsingAmbiguity(ParsingAmbiguityError { on_tag_name: "script" })), error.message
   end
 
+  def test_gives_what_to_do_otherwise_selma_s_message = assert_equal %(Otherwise: ParsingAmbiguity(ParsingAmbiguityError { on_tag_name: "script" })), RDoculous::HtmlPage::Ambiguity.tolerate(-> (reason) { "Otherwise: #{reason}" }) { Selma::Rewriter.new.rewrite(AMBIGUOUS) }
+
   def test_leaves_other_errors_alone = assert_instance_of RuntimeError, assert_raises(RuntimeError) { RDoculous::HtmlPage::Ambiguity.guard("a.html") { raise "other" } }
 
   def test_leaves_an_error_alone_that_only_mentions_the_ambiguity_later = assert_instance_of(

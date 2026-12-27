@@ -77,6 +77,8 @@ class MarkdownProseTest < Minitest::Test
 
   def test_leaves_out_what_the_page_hides = assert_equal ["<p>Tea.</p>\n", ""], ["<!-- secret --><p>Tea.<script>secret()</script></p>", "<!-- secret -->"].map { written(RDoc::Markup::Raw.new(it)) }
 
+  def test_writes_nothing_of_raw_html_that_a_browser_could_read_in_more_than_one_way = assert_equal "", written(RDoc::Markup::Raw.new("<p>Tea.</p><frameset><script>1</script>"))
+
   def test_writes_nothing_of_comments_on_lines_of_their_own = assert_equal "", written(RDoc::Markup::Raw.new("<!-- secret -->", "<!-- secret -->"))
 
   def test_keeps_only_a_video_that_is_an_attachment_on_github = assert_equal "Tea.\n", written(RDoc::Markup::Raw.new(%(<video src="https://example.com/tea.mp4">Tea.</video>)))
