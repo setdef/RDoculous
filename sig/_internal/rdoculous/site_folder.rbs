@@ -33,6 +33,9 @@ module RDoculous
     # The path in the site of +page+, a path in the folder.
     def join: (String page) -> String
 
+    # The path in the site of a copy of +file+ in the folder.
+    def copy_of: (String file) -> String
+
     # The path to the site's root from a page whose path to this folder is
     # +prefix+: ../.. for .. in v1.2.
     def root_from: (Pathname | String prefix) -> Pathname

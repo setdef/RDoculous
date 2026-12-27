@@ -22,7 +22,7 @@ module RDoculous
 
       def self.shared_style_sheets = [CodeColors::STYLE_SHEET, "#{folder}/#{basename}.css"]
 
-      def self.head_links(_docs) = HeadLinks.new(scheme_scripts: [], style_sheets: shared_style_sheets.map { Shared::FOLDER.join(File.basename(it)) })
+      def self.head_links(_docs) = HeadLinks.new(scheme_scripts: [], style_sheets: shared_style_sheets.map { Shared::FOLDER.copy_of(it) })
 
       def self.scripts = [THEME_SCRIPT]
 

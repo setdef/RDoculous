@@ -19,6 +19,8 @@ module RDoculous
 
     def join(page) = [*names, page].join("/")
 
+    def copy_of(file) = join(File.basename(file))
+
     def root_from(prefix) = Pathname(prefix).join(*names.map { ".." })
   end
 end

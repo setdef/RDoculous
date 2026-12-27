@@ -24,6 +24,8 @@ class SiteFolderTest < Minitest::Test
 
   def test_leaves_a_page_s_path_as_it_is_at_the_root = assert_equal "doc/guide_md.html", ROOT.join("doc/guide_md.html")
 
+  def test_has_the_path_of_a_copy_of_a_file_by_the_file_s_name = assert_equal "v1.2/custom.css", RELEASE.copy_of("/sheets/custom.css")
+
   def test_leads_from_a_page_up_out_of_the_folder_to_the_site_s_root = assert_equal Pathname("../.."), RELEASE.root_from("..")
 
   def test_leads_from_a_page_at_the_folder_s_top_to_the_site_s_root = assert_equal Pathname(".."), RELEASE.root_from(".")
