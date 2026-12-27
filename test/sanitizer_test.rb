@@ -138,6 +138,8 @@ class SanitizerTest < Minitest::Test
 
   def test_prefixes_the_id_and_the_name_of_one_tag = assert_equal %(<a id="user-content-a" name="user-content-b"></a>), clean(%(<a id="a" name="b"></a>))
 
+  def test_prefixes_the_id_of_an_element_that_only_has_the_class_of_rdoc_s_anchors = assert_equal %(<div id="user-content-a">Text.</div>), clean(%(<div class="legacy-anchor" id="a">Text.</div>))
+
   def test_leaves_an_id_that_has_the_prefix_as_it_is = assert_equal %(<h2 id="user-content-install">Install</h2>), clean(%(<h2 id="user-content-install">Install</h2>))
 
   def test_leaves_the_ids_of_a_footnote_as_they_are = assert_equal %(<li id="fn-1"></li><a href="#fn-1" id="fnref-1"></a>), clean(%(<li id="fn-1"></li><a href="#fn-1" id="fnref-1"></a>))

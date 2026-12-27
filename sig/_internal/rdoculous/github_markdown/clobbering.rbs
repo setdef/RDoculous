@@ -6,7 +6,7 @@ module RDoculous
     # A filter that gives each id and name GitHub's prefix, so that none is an
     # id of the theme's.
     class Clobbering < HTMLPipeline::NodeFilter
-      # Every element with an id or a name, but not an RDocAnchor.
+      # Every element with an id or a name, but not an RDocAnchor's <a>.
       SELECTOR: Selma::Selector
 
       # The attributes that get the prefix.

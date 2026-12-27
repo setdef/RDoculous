@@ -12,7 +12,7 @@ module RDoculous
 
       # RDoc's older ids aren't the theme's, and no script or style sheet finds an
       # <a> by its name as it does an element by its id.
-      SELECTOR = Selma::Selector.new(match_element: ATTRIBUTES.map { "[#{it}]:not(.#{RDocAnchor::CLASS})" }.join(", "))
+      SELECTOR = Selma::Selector.new(match_element: ATTRIBUTES.map { "[#{it}]:not(a), a[#{it}]:not(.#{RDocAnchor::CLASS})" }.join(", "))
 
       def selector = SELECTOR
 
