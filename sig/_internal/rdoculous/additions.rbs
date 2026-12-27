@@ -25,8 +25,8 @@ module RDoculous
     def files: () -> Hash[String, String]
 
     # What the docs leave out and why, a sentence for each: RDoc's options that
-    # they don't have, then the files that RDoc couldn't parse, then the pages
-    # without a Markdown file.
+    # they don't have, then RunPages#left_out, then the pages without
+    # a Markdown file.
     def left_out: () -> Array[String]
 
     # MarkdownFiles::Delivery#page_files.
@@ -35,8 +35,6 @@ module RDoculous
     private
 
     def linked: () -> Hash[String, String]
-
-    def unparsed: () -> Array[String]
 
     def markdown: () -> MarkdownFiles::Delivery
   end

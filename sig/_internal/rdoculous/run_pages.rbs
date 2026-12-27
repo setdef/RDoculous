@@ -41,5 +41,8 @@ module RDoculous
     # The path of each file of the version that the pages written so far link
     # to and that has no page.
     def linked_files: () -> Array[String]
+
+    # What the run leaves out and why, a sentence for each (LeftOut).
+    def left_out: () -> Array[String]
   end
 end

@@ -25,7 +25,7 @@ module RDoculous
       @store: RDoc::Store
 
       # Parses the file into the store. When the parser fails, takes the file
-      # out of the store and notes why (LeftOutFiles). Raises only RDoculous'
+      # out of the store and notes why (LeftOut). Raises only RDoculous'
       # Error, for a file that must stop the build.
       def scan: () -> untyped
     end

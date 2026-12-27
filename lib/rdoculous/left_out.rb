@@ -6,12 +6,12 @@
 #++
 
 module RDoculous
-  module LeftOutFiles
-    def left_out_files = @left_out_files ||= {}
+  module LeftOut
+    def left_out = @left_out ||= Set.new
 
     def leave_out(path, error)
       remove_file(path)
-      left_out_files[path] = ParseFailure.new(error:).reason
+      left_out << "leaving out #{path}, which RDoc can't parse: #{ParseFailure.new(error:).reason}"
     end
   end
 end

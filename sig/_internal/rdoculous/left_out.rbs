@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The method of RDoc's store that removes a file.
+  interface _RemovingFiles
+    # Removes the file at +relative_name+, a path in the version, and every
+    # class and module that it defines, with what other files add to them.
+    def remove_file: (String relative_name) -> void
+  end
+
+  # Keeps, in a run's store, what the run leaves out.
+  module LeftOut : _RemovingFiles
+    @left_out: Set[String]?
+
+    # What the run leaves out and why, a sentence for each. A run can write a page
+    # twice, so what a page leaves out is noted once.
+    def left_out: () -> Set[String]
+
+    # Removes the file at +path+, a path in the version, as #remove_file does,
+    # and notes that RDoc couldn't parse it, with the reason from +error+.
+    def leave_out: (String path, StandardError error) -> void
+  end
+end

@@ -333,7 +333,7 @@ module RDoc
     prepend ::RDoculous::LinkedFiles
     prepend ::RDoculous::NotedPages
     prepend ::RDoculous::NamedPages
-    prepend ::RDoculous::LeftOutFiles
+    prepend ::RDoculous::LeftOut
     prepend ::RDoculous::PlacedStore
 
     # The settings of the run that made the store.
