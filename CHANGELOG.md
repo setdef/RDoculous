@@ -20,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On Windows, a build finishes when another program has a page of the old site open and lets others write to it, as a program written in Ruby does. The page gets its new text, as with `rdoc`. Before, the build stopped with "couldn't put the site in place: Permission denied".
 
+### Security
+
+- **RDoculous 0.8.0 to 0.12.4 and 0.13.0 could publish a private hidden file, such as `.env`, when a symbolic link in your project leads to it.** Outside a Git repository, they put the file on the site under the link's name, though this isn't one of [the cases in which a hidden file is there](docs/reference/site.md#hidden-files).
+  - **Who is affected:** you, if you built a folder outside a Git repository, or without Git on your `PATH`, and a symbolic link in the folder leads to a hidden file in it, as when `settings.txt` leads to `.env`. On Linux and macOS, `find . -type l -exec ls -l {} +` lists the links. A build of a Git repository skips symbolic links, so its site isn't affected.
+  - **What to look for:** a page with the link's name, such as `trunk/settings_txt.html` for `settings.txt`, or a copy of the file with that name, such as `trunk/logo.png`. A copy is there when one of your pages links to that name or shows it, or when the link is in a folder of `static_path`. For a link that ends with `.rb`, look for the pages of the classes in the file. `latest/` can have the same pages and copies again.
+  - **What to do:** if one of them is private, change any password or key in it. Then delete the output folder, since a build doesn't delete old pages, build again with this version, and replace the whole site on your web server.
+  - **What is different now:** RDoculous leaves out a symbolic link that leads to a hidden file, unless the link's path has the same hidden names, as from one file in `.github` to another. The build stops at a link in your text to such a name, and an `:include:` of it finds no file. To put a hidden file's text on a page, give the file's own path in the `:include:`.
+
 ## [0.13.0] - 2026-12-27
 
 ### Added

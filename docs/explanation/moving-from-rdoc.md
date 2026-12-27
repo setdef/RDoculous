@@ -39,7 +39,7 @@ RDoc also makes links of some text that you never meant as one, such as `row[i]`
 
 ## Files from elsewhere stay out
 
-An `:include:` can have the path of any file on your computer, and a symbolic link in your project can lead to one. `rdoc` follows both. RDoculous builds releases that you may not have looked at in years, for a site on the internet, and a private key shouldn't end up there. So [it skips the symbolic links and stops at the `:include:`](your-code.md#what-it-could-publish-by-accident).
+An `:include:` can have the path of any file on your computer, and a symbolic link in your project can lead to one. `rdoc` follows both. RDoculous builds releases that you may not have looked at in years, for a site on the internet, and a private key shouldn't end up there. So [it skips the symbolic links and stops at the `:include:`](your-code.md#what-it-could-publish-by-accident). Outside a Git repository, it also skips a symbolic link to a hidden file of your project, such as `.env`, because such a file can be private.
 
 ## The choice of themes is short
 

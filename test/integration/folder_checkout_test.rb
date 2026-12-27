@@ -64,6 +64,13 @@ class FolderCheckoutTest < Minitest::Test
     assert_equal({ "INDEX.md" => "# Shop\n", "README.md" => "# Shop\n" }, checkout.head.read(checkout.head.listed))
   end
 
+  def test_leaves_out_a_symbolic_link_that_doesn_t_have_the_hidden_names_of_the_file_that_it_leads_to
+    write(".env" => "TOKEN=1\n", ".keys/token" => "1\n", "README.md" => "# Shop\n")
+    { "settings.txt" => ".env", "token.txt" => ".keys/token", ".settings" => ".env", ".keys/env" => "../.env", ".keys/copy" => "token", ".readme" => "README.md" }.each { |link, file| File.symlink(file, File.join(@root, link)) }
+
+    assert_equal %w[.env .keys/copy .keys/token README.md], checkout.head.listed.sort
+  end
+
   def test_leaves_out_a_symbolic_link_to_a_file_outside_the_folder
     write(FILES.slice("README.md"))
     File.symlink(__FILE__, File.join(@root, "secret.rb"))
@@ -94,7 +101,7 @@ class FolderCheckoutTest < Minitest::Test
 
   def test_names_the_folder_where_a_file_must_be = assert_equal "the project's folder", checkout.head.place
 
-  private def checkout(output: nil) = RDoculous::FolderCheckout.new(root: @root, output:, reason: "git isn't on PATH")
+  private def checkout(output: File.join(@root, "tmp/site")) = RDoculous::FolderCheckout.new(root: @root, output:, reason: "git isn't on PATH")
 
   private def documented(files)
     write(files)

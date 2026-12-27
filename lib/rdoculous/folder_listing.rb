@@ -13,14 +13,17 @@ module RDoculous
 
     def initialize(folder, output:)
       @folder = folder
-      @outputs = [output].compact.select { File.exist?(it) }.map { RealFolder.of(it) }
+      @outputs = [output].select { File.exist?(it) }.map { RealFolder.of(it) }
     end
 
     def to_a = paths.select { kept?(File.join(@folder.path, it)) }
 
     private def paths = Dir.glob("**/*", File::FNM_DOTMATCH, base: @folder.path).grep_v(REPOSITORY)
 
-    private def kept?(file) = File.file?(file) && inside?(File.realpath(file))
+    private def kept?(file) = File.file?(file) && shown?(file, File.realpath(file))
+
+    # A link's name can hide that the file behind it is private, as .env can be.
+    private def shown?(file, real) = inside?(real) && HiddenNames.of(file) == HiddenNames.of(real)
 
     private def inside?(file) = @folder.holds?(file) && @outputs.none? { it.holds?(file) }
   end

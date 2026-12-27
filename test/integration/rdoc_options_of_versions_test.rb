@@ -192,7 +192,7 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
   def test_reads_the_options_of_a_folder_that_git_can_t_read = Dir.mktmpdir do |folder|
     with_options("show_hash: true\n").each { |path, text| File.join(folder, path).then { FileUtils.mkdir_p(File.dirname(it)) && File.write(it, text) } }
-    checkout = RDoculous::FolderCheckout.new(root: folder, output: nil, reason: "")
+    checkout = RDoculous::FolderCheckout.new(root: folder, output: File.join(folder, "public"), reason: "")
     RDoculous::Site.new(project: RDoculous::Project.of(checkout), output: File.join(folder, "public"), console: RDoculous::NoConsole::NONE).build
 
     assert_includes File.read(File.join(folder, "public/trunk/Shop.html")), "<code>#open</code>"
