@@ -9,9 +9,8 @@ module RDoculous
   class NotedPage
     attr_reader :anchors
 
-    def initialize(path, surroundings)
-      @path = path
-      @surroundings = surroundings
+    def initialize(tag_links)
+      @tag_links = tag_links
       @links = Set.new
       @anchors = Set.new
     end
@@ -24,12 +23,7 @@ module RDoculous
 
     private def note(tag)
       anchor(*tag.anchors)
-      link(tag.href)
-      images(tag.shown)
+      @links.merge(@tag_links.of(tag))
     end
-
-    private def link(href) = (@links << Link.new(page: @path, href:) if href)
-
-    private def images(urls) = urls.select { @surroundings.around?(FileLink.new(url: it, page: @path)) }.each { @links << OutsideImage.new(page: @path, href: it) }
   end
 end

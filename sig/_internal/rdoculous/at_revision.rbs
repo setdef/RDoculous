@@ -24,6 +24,9 @@ module RDoculous
     # Where the version's files are on the web.
     def hosting: () -> _Hosting
 
+    # The version's files that can be private.
+    def doubtful: () -> _PathSet
+
     # The repository around the project's root.
     def surroundings: () -> Surroundings
 

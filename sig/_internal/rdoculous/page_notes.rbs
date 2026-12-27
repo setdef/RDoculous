@@ -6,15 +6,20 @@ module RDoculous
   # link check. Paths of pages are in the version's docs.
   class PageNotes
     @surroundings: Surroundings
+    @publishable: PublishableFiles
     @pages: Hash[String, NotedPage]
 
-    # Notes without any page, of a project with +surroundings+.
-    def initialize: (?Surroundings surroundings) -> void
+    # Notes without any page, of the version and the project that +part+ is of.
+    def self.of: (_Placing part) -> PageNotes
+
+    # Notes without any page, of a project with +surroundings+ and a version with
+    # +publishable+ files, by default neither.
+    def initialize: (?Surroundings surroundings, ?PublishableFiles publishable) -> void
 
     # The notes of +page+, without a link or an anchor when it's new.
     def of: (String page) -> NotedPage
 
-    # Each link and OutsideImage noted, by page, once for each page that has it.
+    # Each link noted, of any kind, by page, once for each page that has it.
     def links: () -> Array[Link]
 
     # The anchors noted for each page, by its path.

@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A build ends with how many files, classes, and methods trunk has, and how much of them is documented, on standard output, as `rdoc` does. Before, it didn't print these counts.
 - In a comment or an `.rdoc` file, an address that starts with `/` leads to the file at that path from your project's root, when your project has it, so `rdoc-image:/docs/chart.png` shows that image from any class. In 0.11.0, a browser looked for it at the root of your website, so the image was missing. An address without such a file, such as `{About us}[/about.html]`, still leads there, as with `rdoc`.
 
+### Security
+
+- **RDoculous 0.11.1 could publish a private hidden file, such as `.env`.** When it built a folder outside a Git repository, it copied a hidden file to the site for a link or an image that led to the file, such as `[settings](.env)` in a README, and for text such as `ENV[.env]` in a comment or a `Gemfile`, which RDoc reads as a link. If you built a site of such a folder with 0.11.1, look for files in it whose name or folder starts with a dot, take them off your web server, and change any password or key in them. Sites of Git repositories, and those that another version built, aren't affected. The build now stops at such a link and says why. In a file of plain text, such as a `Gemfile`, it leaves the hidden file out and goes on. A hidden file is on a site only when a `.document` file lists it, or [your options or settings give its path or its type](docs/reference/site.md#hidden-files).
+
 ## [0.11.0] - 2026-12-27
 
 ### Added

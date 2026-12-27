@@ -11,6 +11,9 @@ module RDoculous
     # say otherwise.
     def documented: () -> _PathSet
 
+    # The version's files that can be private.
+    def doubtful: () -> _PathSet
+
     # The contents, as bytes, of each of +paths+ that the version has, by its
     # path.
     def read: (Array[String] paths) -> Hash[String, String]
@@ -28,9 +31,13 @@ module RDoculous
     # version.
     def files: () -> Hash[String, String]
 
-    # The contents of each of +paths+ that the version has and the settings
-    # don't exclude, by its path.
+    # The contents of each of +paths+ that a link or an image puts on the site,
+    # by its path (PublishableFiles#among).
     def copies: (Array[String] paths) -> Hash[String, String]
+
+    # The contents of each of +paths+ that an option or a setting puts on the
+    # site, by its path (PublishableFiles#given).
+    def given: (Array[String] paths) -> Hash[String, String]
 
     # The version's files that the settings don't exclude.
     def publishable: () -> PublishableFiles

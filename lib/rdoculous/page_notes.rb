@@ -7,12 +7,15 @@
 
 module RDoculous
   class PageNotes
-    def initialize(surroundings = Surroundings::NONE)
+    def self.of(part) = new(part.surroundings, part.publishable)
+
+    def initialize(surroundings = Surroundings::NONE, publishable = PublishableFiles::NONE)
       @surroundings = surroundings
+      @publishable = publishable
       @pages = {}
     end
 
-    def of(page) = @pages[page] ||= NotedPage.new(page, @surroundings)
+    def of(page) = @pages[page] ||= NotedPage.new(TagLinks.new(page:, surroundings: @surroundings, publishable: @publishable))
 
     def links = @pages.values.flat_map(&:links)
 

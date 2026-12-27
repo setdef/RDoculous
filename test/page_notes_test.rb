@@ -27,6 +27,15 @@ class PageNotesTest < Minitest::Test
     assert_equal ["doc/guide.html shows ../../../a.png, which is outside the project's root", "doc/guide.html shows ../../../b.png, which is outside the project's root"], notes.links.map(&:to_s)
   end
 
+  def test_notes_a_link_and_an_image_that_lead_to_a_withheld_file = assert_equal(
+    ["../.env", "../.keys/a.png"].map { RDoculous::WithheldLink.new(page: "doc/guide.html", href: it) } + [RDoculous::Link.new(page: "doc/guide.html", href: ".gone")],
+    RDoculous::PageNotes.new(RDoculous::Surroundings::NONE, WITHHOLDING).tap { it.of("doc/guide.html").html(%(<a href="../.env">E</a><img src="../.keys/a.png"><a href=".gone">G</a>)) }.links
+  )
+
+  WITHHOLDING = RDoculous::PublishableFiles.new(listed: %w[.env .keys/a.png .github/NOTES.md README.md], sources: RDoculous::Sources::DEFAULT, withheld: RDoculous::WithheldFiles.new(doubtful: RDoculous::HiddenFiles, documented: %w[.github/NOTES.md README.md]))
+
+  def test_withholds_a_hidden_file_from_a_link_and_not_from_a_setting = assert_equal [%w[.github/NOTES.md README.md], WITHHOLDING.listed], [WITHHOLDING.among(WITHHOLDING.listed).sort, WITHHOLDING.given(WITHHOLDING.listed)]
+
   def test_notes_no_image_of_a_project_that_is_a_whole_repository = assert_empty RDoculous::PageNotes.new.tap { it.of("index.html").html(%(<img src="../a.png">)) }.links
 
   def test_notes_the_id_of_each_tag_and_the_name_of_each_link_as_anchors_of_the_page

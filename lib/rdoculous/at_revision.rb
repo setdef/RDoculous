@@ -11,6 +11,8 @@ module RDoculous
 
     def documented = revision.documented
 
+    def doubtful = revision.doubtful
+
     def read(paths) = revision.read(paths)
 
     def hosting = revision.hosting

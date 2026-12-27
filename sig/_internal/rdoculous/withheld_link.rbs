@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A link or an image that leads to one of a version's WithheldFiles.
+  class WithheldLink < Link
+    # False.
+    def leads_within?: (Pages _pages) -> bool
+
+    # What to tell the project's maintainer of it.
+    def to_s: () -> String
+  end
+end

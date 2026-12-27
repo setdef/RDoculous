@@ -60,6 +60,20 @@ When no Git repository holds the folder, or Git isn't on `PATH`, the site has tr
 
 [The settings file](settings.md) works as in a repository, except that `style-sheet` and `version-index` take a file in the folder, committed or not.
 
+### Hidden files
+
+A hidden file has a name that starts with a dot, or is in a folder whose name does. Outside a Git repository, RDoculous doesn't copy one to your site for a link or an image, because such a file can be private, as `.env` often is. [The build stops at the link](../how-to/fix-a-build-that-stops.md#leads-to--a-hidden-file). There, a hidden file is on your site only when:
+
+- a `.document` file lists it
+- [`main-page`](settings.md#main-page), or [`main_page` in RDoc's options](rdoc-options.md#options-that-have-a-setting), has its path
+- a [`section`](settings.md#section) covers it and has its type in `with-files`, as `section "Examples" path="examples/**" with-files="rb"` does for `examples/cart/.setup.rb`
+- [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) has its path, or that of a hidden folder it's in
+- [`style-sheet`](settings.md#style-sheet) has its path
+
+An `:include:` of a hidden file puts its text on the page.
+
+In a Git repository, a link copies a hidden file that you've committed, as it does any other.
+
 ## Addresses in a version
 
 A page keeps its file's folders, and the dots in their names and the file's become underscores.

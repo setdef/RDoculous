@@ -4,22 +4,20 @@
 module RDoculous
   # The links on one page and the anchors that a link can lead to.
   class NotedPage
-    @path: String
-    @surroundings: Surroundings
+    @tag_links: TagLinks
     @links: Set[Link]
 
     # The anchors noted.
     attr_reader anchors: Set[String]
 
-    # The page at +path+, a path in the version's docs, of a project with
-    # +surroundings+, before anything is noted.
-    def initialize: (String path, Surroundings surroundings) -> void
+    # The page of +tag_links+, before anything is noted.
+    def initialize: (TagLinks tag_links) -> void
 
-    # Each link and OutsideImage noted, in order, once.
+    # Each link noted, of any kind, in order, once.
     def links: () -> Array[Link]
 
-    # Notes each link, anchor, and image from outside the project's root in
-    # +text+, HTML of the page, and returns +text+.
+    # Notes each anchor in +text+, HTML of the page, and each link and image that
+    # TagLinks#of gives, and returns +text+.
     # Raises RuntimeError for HTML that a browser could read in more than one
     # way (HtmlPage::Ambiguity.guard).
     def html: (String text) -> String
@@ -30,9 +28,5 @@ module RDoculous
     private
 
     def note: (HtmlPage::Tag tag) -> void
-
-    def link: (String? href) -> Set[Link]?
-
-    def images: (Array[String] urls) -> Array[String]
   end
 end

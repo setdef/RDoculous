@@ -11,6 +11,9 @@ module RDoculous
     # say otherwise.
     def documented: () -> _PathSet
 
+    # The files that can be private, which a link alone doesn't put on a site.
+    def doubtful: () -> _PathSet
+
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
@@ -61,6 +64,9 @@ module RDoculous
 
     # Sources::DOCUMENTED.
     def documented: () -> GlobPattern
+
+    # None, since whoever committed a file chose who can see it.
+    def doubtful: () -> singleton(NoFile)
 
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.

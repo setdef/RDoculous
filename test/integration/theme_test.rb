@@ -13,6 +13,7 @@ class ThemeTest < Minitest::Test
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def publishable = RDoculous::PublishableFiles.new(listed: files.keys, sources: RDoculous::Sources::DEFAULT)
     def supplies = RDoculous::Supplies::NONE
     def summary = nil
     def released? = true
@@ -208,6 +209,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def publishable = RDoculous::PublishableFiles.new(listed: files.keys, sources: RDoculous::Sources::DEFAULT)
     def supplies = RDoculous::Supplies::NONE
     def summary = nil
     def released? = true

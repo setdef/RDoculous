@@ -42,6 +42,9 @@ module RDoculous
     # that #listed has.
     def among: (Array[String] files) -> Array[String]
 
+    # HiddenFiles, since nothing tells which of them are for others to see.
+    def doubtful: () -> singleton(HiddenFiles)
+
     # The contents, as bytes, of each of +paths+ that #listed has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
 

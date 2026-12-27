@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The files of a version that a link or an image alone doesn't put on a site,
+  # because they can be private and nothing says that they aren't. It satisfies
+  # _PathSet.
+  class WithheldFiles < Data
+    # None.
+    NONE: WithheldFiles
+
+    # The files that can be private.
+    attr_reader doubtful: _PathSet
+
+    # The files that get docs without a setting, such as those that a .document
+    # lists.
+    attr_reader documented: _PathSet
+
+    # The files that are among +doubtful+ and not among +documented+.
+    def self.new: (doubtful: _PathSet, documented: _PathSet) -> instance
+
+    def initialize: (doubtful: _PathSet, documented: _PathSet) -> void
+
+    # Whether the file at +path+, from the project's root, is one of them.
+    def include?: (String path) -> bool
+  end
+end
