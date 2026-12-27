@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A build doesn't stop at text that looks like a link in a file of plain text, such as `ENV['PORT']` in a `Gemfile`, which RDoc reads as the word "ENV" with a link. Such a file has a page when you build a folder outside a Git repository, or when it's a README such as `README.adoc`. Links in Markdown, in comments, and in files called `README` or that end with `.rdoc` or `.txt` count as before.
 - A method keeps its type when its signature in `sig/` doesn't get docs, as with `rdoc`, such as with `exclude "sig"`. The signature still doesn't add a class, a method, or a comment. Before, the method lost its type.
 - A build prints each of RDoc's warnings once. Before, it printed them twice for the latest version when the settings had a `canonical-root` or a `root` other than `index`, and for a page whose Markdown file a file of yours replaces.
 - In the default theme's header, your project's name has the size that it has with `rdoc`. Before, it was smaller, however short it was. A name too long for one line still wraps, onto up to three.

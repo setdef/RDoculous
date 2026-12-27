@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT-0
 
 require_relative "test_helper"
+require_relative "support/parts"
 
 class LinkNotesTest < Minitest::Test
   def test_notes_the_href_a_link_in_markup_has_on_the_page = assert_equal [["doc/guide_md.html", "tour_md.html#start"]], links("[the tour](tour.md#start)")
@@ -37,6 +38,29 @@ class LinkNotesTest < Minitest::Test
   end
 
   def test_notes_the_id_of_each_heading_with_the_ids_rdoc_gives_a_repeated_one = assert_equal Set["intro", "label-Intro", "intro-1", "label-Intro-1", "usage", "label-Usage"], notes_of(RDoc::Markup.parse("= Intro\n\n= Intro\n\n== Usage\n")).anchors["doc/guide_md.html"]
+
+  # The image is outside the project's root, so it's noted as a link is.
+  FETCH = "= Set up\n\nTakes ENV['rack'].\n\nrdoc-image:../../logo.png\n"
+
+  # Code is full of brackets, and RDoc reads such a file as text in its markup.
+  def test_notes_no_link_in_a_file_that_rdoc_takes_as_plain_text = assert_empty %w[Gemfile LICENSE web/shop.js README.adoc README/Gemfile notes.txt.erb].flat_map { plain(it).links }
+
+  def test_notes_the_links_of_a_file_in_rdoc_s_markup = %w[README doc/README NOTES.TXT notes.txt doc/guide.rdoc].each { assert_equal ["'rack'", "../../logo.png"], plain(it).links.map(&:href), it }
+
+  def test_notes_the_anchors_of_a_file_that_rdoc_takes_as_plain_text = assert_equal Set["set-up", "label-Set+up"], plain("Rakefile").anchors["page.html"]
+
+  # RDoc::Parser::C reads the classes of such a file, and has no page of it.
+  def test_notes_the_links_in_the_comment_of_a_class_whatever_its_file = assert_equal(%w[gone.html], RDoc::Store.new(RDoc::Options.new).then do |store|
+    shop = store.add_file("ext/shop.c", parser: RDoc::Parser::C).add_class(RDoc::NormalClass, "Shop")
+    RDoc::Markup::ToHtmlCrossref.new("Shop.html", shop).convert("See {the till}[gone.html].")
+    store.page_notes.links.map(&:href)
+  end)
+
+  private def plain(name)
+    store = RDoc::Store.new(RDoc::Options.new.tap { it.place(Parts.gem("logo.png")) })
+    RDoc::Markup::ToHtmlCrossref.new("page.html", store.add_file(name, parser: RDoc::Parser::Simple)).convert(FETCH)
+    store.page_notes
+  end
 
   private def links(text) = notes_of(RDoc::Markdown.parse(text)).links.map { [it.page, it.href] }
 

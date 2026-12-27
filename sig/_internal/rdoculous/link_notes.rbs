@@ -20,7 +20,7 @@ module RDoculous
     @from_path: String
     @context: RDoc::CodeObject
 
-    # RDoc's link. Notes the link.
+    # RDoc's link. Notes the link, unless the text is a PlainFile's.
     def gen_url: (String url, String text) -> String
 
     # RDoc's id for a heading. Notes it as an anchor.
@@ -32,6 +32,8 @@ module RDoculous
     def note_page: (String html) -> String
 
     private
+
+    def note_written: (String html) -> String?
 
     def noted_page: () -> NotedPage
   end

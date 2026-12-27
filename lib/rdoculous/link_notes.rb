@@ -10,11 +10,13 @@ module RDoculous
     # RDoc's formatter passes each URL and heading's id through these two. A
     # cross-reference skips gen_url, and leads only to a page that RDoc has.
 
-    def gen_url(url, text) = super.tap { noted_page.html(it) }
+    def gen_url(url, text) = super.tap { note_written(it) }
 
     def deduplicate_heading_id(id) = super.tap { noted_page.anchor(it) }
 
     def note_page(html) = noted_page.html(html)
+
+    private def note_written(html) = (noted_page.html(html) unless PlainFile.text_of?(@context))
 
     private def noted_page = @context.store.page_notes.of(@from_path)
   end

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # Tells a file whose text is in some markup from one that RDoc only takes as
+  # plain text, such as a Gemfile. RDoc's files have it.
+  module PlainFile : _Parsed
+    # What the module needs of a file.
+    interface _Parsed
+      # The class that parsed the file, or nil before one does.
+      def parser: () -> singleton(RDoc::Parser)?
+
+      # The file's path, relative to the root.
+      def relative_name: () -> String
+    end
+
+    # Matches the path of a file in RDoc's markup.
+    MARKUP: Regexp
+
+    # Whether the text that +object+ has is that of such a file.
+    def self.text_of?: (RDoc::CodeObject object) -> bool
+
+    # Whether nobody writes RDoc's markup in the file, though RDoc reads its text
+    # as that. Code there can look like a link, as ENV['rack'] does.
+    def plain?: () -> bool
+  end
+end

@@ -59,6 +59,13 @@ class CheckLinksTest < Minitest::Test
     assert_equal ["rdoculous: trunk/Shop.html links to i%size, which leads nowhere"], broken_links
   end
 
+  def test_builds_a_site_with_code_that_rdoc_reads_as_a_link_in_a_file_of_plain_text
+    @repository.write("README.md" => "# Shop\n", "README.adoc" => "Takes ENV['rack'].\n").commit
+
+    assert_equal 0, build.first
+    assert_equal %(<p>Takes <a href="&#39;rack&#39;">ENV</a>.</p>), File.read(File.join(output, "trunk", "README_adoc.html"))[/<p>Takes.*/]
+  end
+
   def test_finds_a_link_to_an_id_a_class_page_doesn_t_have
     @repository.write("README.md" => "# Shop\n\nSee [the price](Shop/Cart.html#method-i-price) and [the cost](Shop/Cart.html#method-i-cost).\n", "lib/shop/cart.rb" => CartSource::RUBY).commit
 

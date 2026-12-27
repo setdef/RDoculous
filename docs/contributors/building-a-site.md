@@ -413,6 +413,8 @@ Each run of RDoc notes the links and anchors of its pages while it writes them, 
 
 So the check covers the links that a project writes, and [its images from outside the root](#links), and not the theme's. A test reads every page of a built site for those, so a broken link in a template fails RDoculous's tests and never a project's build. RDoc's class template has no hook, so RDoculous lists the ids it writes, and a test compares that list with a built page.
 
+RDoc's parser of plain text takes each file that no other parser does, such as a `Gemfile`, and makes a link of a word with brackets after it. Code is full of brackets, and nobody writes RDoc's markup there. So the check skips the links of such a file, a `PlainFile` (#259), and its headings still count as anchors.
+
 A link off the site is skipped, so the check never makes a network request. The check and the copy of linked files read a URL the same way, so they agree on where it leads. selma reads what a `<noscript>` holds as text, as a browser with scripting on does, so RDoculous reads that text again as HTML for readers without scripts.
 
 Trap: a page that no run noted, such as a folder's index, has no anchors, so a link to an id on it counts as broken.

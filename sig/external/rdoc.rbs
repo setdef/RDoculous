@@ -197,6 +197,7 @@ module RDoc
   # A file that RDoc parsed.
   class TopLevel < CodeObject
     include ::RDoculous::Titled
+    include ::RDoculous::PlainFile
     prepend ::RDoculous::ShortAddress
 
     # What writes the file's text as HTML.
@@ -211,6 +212,9 @@ module RDoc
 
     # The settings of the run that read the file.
     def options: () -> Options
+
+    # The class that parsed the file, or nil before one does.
+    def parser: () -> singleton(Parser)?
 
     # The file's path, relative to the root.
     def full_name: () -> String
@@ -311,6 +315,11 @@ module RDoc
 
     # Marks a parser whose file is a page, not code.
     module Text
+    end
+
+    # The parser of plain text, which takes each file that no other parser does.
+    class Simple < Parser
+      include Text
     end
 
     # RDoc's colorizer of Ruby, which reads tokens with Prism.

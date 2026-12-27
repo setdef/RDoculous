@@ -346,6 +346,8 @@ version-index "docs/.front-page.html.erb"
 
 Whether the build fails when a link in your pages or comments leads to a page, heading, or file that the site doesn't have. `check-links #false` turns the check off. RDoculous never checks links to other sites.
 
+In a file of plain text, such as a `Gemfile` or a `LICENSE`, RDoc reads code such as `ENV['PORT']` as a link too. Nothing there fails the build, since such a file isn't written in RDoc's markup. The files that are have a name that ends with `.rdoc` or `.txt`, or are called `README`.
+
 ### `canonical-root`
 
 The address of the site that search engines should show, for [docs that you publish at more than one address](../how-to/publish-your-docs.md#when-your-docs-are-at-two-addresses).

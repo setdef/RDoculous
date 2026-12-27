@@ -13,9 +13,9 @@ module RDoculous
   end
 
   # Notes in the run's store each file that a link or an image in RDoc's markup
-  # leads to (LinkedFiles), and the images for the link check (NotedPages).
-  # RDoc's HTML doesn't change.
-  module FileLinks : _LinkingAndShowing
+  # leads to (LinkedFiles), and the images for the link check (NotedPages), but
+  # those in the text of a PlainFile. RDoc's HTML doesn't change.
+  module FileLinks : _LinkingAndShowing, LinkNotes
     @from_path: String
     @context: RDoc::CodeObject
 
@@ -27,7 +27,7 @@ module RDoculous
 
     private
 
-    def note_image: (String url, String html) -> String
+    def note_image: (String url, String html) -> String?
 
     def note: (String url) -> Set[String]?
   end

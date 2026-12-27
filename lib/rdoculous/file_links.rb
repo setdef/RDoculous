@@ -15,7 +15,7 @@ module RDoculous
 
     private def note_image(url, html)
       note(url)
-      @context.store.page_notes.of(@from_path).html(html)
+      note_written(html)
     end
 
     private def note(url) = @context.store.note_file(FileLink.new(url:, page: @from_path))
