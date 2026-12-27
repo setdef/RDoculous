@@ -27,8 +27,8 @@ RDoculous also reads [the options of RDoc in `.rdoc_options`](rdoc-options.md), 
 
 | Setting | What you choose with it | Default |
 | - | - | - |
-| [`name`](#name) | The project's name | The `title` in [RDoc's options](rdoc-options.md#options-that-have-a-setting), or the name of the project's folder |
-| [`main-page`](#main-page) | The first page of each version's docs | The README |
+| [`name`](#name) | The project's name | The `title` in [RDoc's options](rdoc-options.md#options-that-have-a-setting), or else the name of the project's folder |
+| [`main-page`](#main-page) | The first page of each version's docs | The `main_page` in [RDoc's options](rdoc-options.md#options-that-have-a-setting), or else the README |
 | [`exclude`](#exclude) | Files that the site leaves out | None |
 | [`hide`](#hide) | Pages that the sidebar leaves out | None |
 | [`section`](#section) | How the sidebar groups pages, and which more files get pages | One section, Pages |
@@ -106,7 +106,7 @@ name "Shop"
 ```
 <!-- SPDX-SnippetEnd -->
 
-Without it, the pages of a version have the `title` in [the version's RDoc options](rdoc-options.md#options-that-have-a-setting), or else the name of the project's folder, which the front page always has.
+Without it, the project's name is the `title` that [RDoc's options](rdoc-options.md#options-that-have-a-setting) have on trunk, or else the name of the project's folder. The pages of a release whose options have another title have that one.
 
 ### `main-page`
 
@@ -122,10 +122,10 @@ main-page "profile/README.md"
 ```
 <!-- SPDX-SnippetEnd -->
 
-Without it, the main page is the first of `README.md`, `README.markdown`, `README.rdoc`, `README.txt`, and `README` at [the project's root](#the-projects-root). A version that lacks the file you give uses its README too.
+Without it, the main page is the `main_page` that [the version's RDoc options](rdoc-options.md#options-that-have-a-setting) have, or else the first of `README.md`, `README.markdown`, `README.rdoc`, `README.txt`, and `README` at [the project's root](#the-projects-root). A version that lacks the file you give opens with that page too.
 
 > [!WARNING]
-> RDoculous can't tell a misspelled path from a file that an old version lacks. With a misspelled path, every version opens with its README, and the build says nothing about it.
+> RDoculous can't tell a misspelled path from a file that an old version lacks. With a misspelled path, every version opens as if you had given none, and the build says nothing about it.
 
 ## What readers find
 

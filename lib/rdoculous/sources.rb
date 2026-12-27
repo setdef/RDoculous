@@ -25,6 +25,8 @@ module RDoculous
 
     def include?(path) = selected?(path) && !excludes?(path)
 
+    def among(paths) = paths.select { include?(it) }
+
     def excludes?(path) = excluded.any? { it.covers?(path) }
 
     private def selected?(path) = documented.include?(path) || main_page.selects?(path) || sections.selects?(path)

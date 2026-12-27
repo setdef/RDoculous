@@ -26,6 +26,10 @@ module RDoculous
     # The title of the docs, or nil without one.
     def title: () -> String?
 
+    # The path of the file that opens the docs, from the project's root, or the
+    # name of anything else, or nil without one.
+    def main_page: () -> String?
+
     # #loaded with RDoculous's Overrides, for a run that builds a version's docs.
     def for_a_run: () -> RDoc::Options
 

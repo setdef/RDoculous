@@ -6,11 +6,11 @@
 #++
 
 module RDoculous
-  class ProjectName < Data.define(:given, :folder)
-    def initialize(given:, folder: "") = super
+  class ProjectName < Data.define(:given, :fallback)
+    def self.at(root, given) = new(given:, fallback: File.basename(root))
 
-    def in(version) = with(given: given || version.rdoc_options.title)
+    def in(version) = with(fallback: version.rdoc_options.title || fallback)
 
-    def to_s = given || folder
+    def to_s = given || fallback
   end
 end

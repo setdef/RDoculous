@@ -31,7 +31,7 @@ class ReleaseTest < Minitest::Test
 
   def test_reads_no_file_the_docs_aren_t_built_from_without_a_main_page = refute_includes release("v1.1.0").files, "test/shop_test.rb"
 
-  def test_gives_the_release_the_main_page = assert_equal RDoculous::MainPage.new(named: "profile/README.md"), release("v1.1.0", main_page: "profile/README.md").main_page
+  def test_gives_the_release_the_main_page = assert_equal RDoculous::MainPage.new(names: ["profile/README.md"]), release("v1.1.0", main_page: "profile/README.md").main_page
 
   def test_reads_any_plain_file_the_tag_has_among_the_paths_asked = assert_equal(
     { "doc/images/cart.png" => "A picture of the cart.\n", "doc/old.md" => "# Old\n" },
@@ -47,7 +47,7 @@ class ReleaseTest < Minitest::Test
     assert_equal 1, git.tree_listings
   end
 
-  private def release(tag, main_page: nil) = release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new(tag, tag.delete_prefix("v")), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
+  private def release(tag, main_page: nil) = release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new(tag, tag.delete_prefix("v")), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(names: [main_page].compact)))
 
   private def release_at(git, tag, folder: RDoculous::SiteFolder.new(["v1.1"]), **) = RDoculous::Release.new(revision: RDoculous::GitCheckout.new(root: Shop.repository.root, git:).tagged(tag), tag:, folder:, **)
 end

@@ -43,7 +43,7 @@ A maintainer who moves from `rdoc` keeps what `.rdoc_options` says (#222), so a 
 - **RDoc's loader reads the file,** so an option that a later RDoc adds works without a change here. The loader can't take a text. It reads the file in the current folder, so RDoculous writes a version's file into a temporary folder for it.
 - **RDoc runs in the folder that holds the version's files,** because it finds the folders that some options give from the current one. Anywhere else, a release would get files of the checkout that nobody committed.
 - **`RDocOptions::Overrides` has the options that a run has whatever the file says.** Everything else in the file reaches RDoc as it is.
-- **A setting counts over the option for the same thing,** because the settings are for every version, and nobody can change the options in a release.
+- **A setting counts over the option for the same thing,** because the settings are for every version, and nobody can change the options in a release. Without the setting, the option counts over RDoculous's default, such as the README for the main page.
 - **Options that RDoc can't read stop a build only when they're trunk's.** `rdoc` stops there too, and a site without the options could show what they hide. A release can't change, and its file can be one that RDoc once took and no longer does, such as one with a `!ruby/regexp` (RDoc 8.1.0, checked 2026-12-26), so it gets RDoc's defaults and a message.
 
 Traps:
@@ -389,7 +389,7 @@ Settings come from the checkout before any version builds, so a wrong file stops
 
 Traps:
 
-- A misspelled `main-page` stops nothing. Each version looks for the file among its files, and falls back to its README.
+- A misspelled `main-page` stops nothing. Each version looks for the file among its files, and falls back to its RDoc options' `main_page`, and then to its README.
 - ferro-kdl gives byte offsets, so counting characters misplaces the line of a fault after a multibyte character.
 
 ## The link check

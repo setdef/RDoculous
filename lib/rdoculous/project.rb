@@ -16,7 +16,7 @@ module RDoculous
 
     def root = @checkout.root
 
-    def name = ProjectName.new(given: @settings.name, folder: File.basename(root))
+    def name = ProjectName.at(root, @settings.name).in(all_versions.trunk)
 
     def check_links? = @settings.check_links?
 

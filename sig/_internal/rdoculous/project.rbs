@@ -64,7 +64,9 @@ module RDoculous
     # The project's folder.
     def root: () -> String
 
-    # The name in the settings, or else that of the project's folder.
+    # The name in the settings, or else the title that trunk's RDoc options give,
+    # or else the name of the project's folder. Raises Error when RDoc can't read
+    # trunk's options.
     def name: () -> ProjectName
 
     # Whether a broken link stops a build.

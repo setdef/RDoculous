@@ -226,7 +226,7 @@ class SiteTest < Minitest::Test
     def released? = true
   end
 
-  CART = RDoculous::ProjectName.new(given: "Cart")
+  CART = RDoculous::ProjectName.at("shop", "Cart")
 
   Project = Data.define(:name, :versions) do
     def latest = versions.first

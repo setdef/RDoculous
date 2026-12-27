@@ -40,7 +40,8 @@ module RDoculous
     # Gemspecs#summary of the version.
     def summary: () -> String?
 
-    # The version's choice of a main page.
+    # The version's choice of a main page: the settings', then its RDoc
+    # options'.
     def main_page: () -> MainPage
   end
 end

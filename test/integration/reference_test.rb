@@ -232,7 +232,7 @@ class ReferenceTest < Minitest::Test
     err = StringIO.new
     version = Version.new({ "sig/shop.rbs" => "class Shop\n  def a: (\nend\n", "examples/cart/README.md" => "# Cart\n" }, {}, RDoculous::MainPage::DEFAULT)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:), version:, err:).write(site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:), version:, err:).write(site)
 
     assert_match(%r{\Ardoculous: v1\.2\.3: leaving out sig/shop\.rbs}, err.string)
   end
@@ -281,9 +281,9 @@ class ReferenceTest < Minitest::Test
   CODE = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))]))
 
   private def write(files, site, others: {}, style_sheets: [], main_page: nil, sidebar: RDoculous::Sidebar::DEFAULT)
-    version = Version.new(files, others, RDoculous::MainPage.new(named: main_page))
+    version = Version.new(files, others, RDoculous::MainPage.new(names: [main_page].compact))
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: style_sheets), sidebar:), version:).write(site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: style_sheets), sidebar:), version:).write(site)
   end
 
   private def with_style_sheet(text)

@@ -18,7 +18,7 @@ class SourcesTest < Minitest::Test
 
   def test_leaves_out_a_file_a_pattern_of_the_settings_covers = assert_equal %w[README.md docs/setup.rdoc], %w[README.md AGENTS.md docs/setup.rdoc docs/drafts/new.md].select { EXCLUDING.include?(it) }
 
-  def test_leaves_out_the_main_page_when_a_pattern_covers_it = refute RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: "AGENTS.md"), excluded: [RDoculous::PathPattern.new(text: "AGENTS.md")]).include?("AGENTS.md")
+  def test_leaves_out_the_main_page_when_a_pattern_covers_it = refute RDoculous::Sources.new(main_page: RDoculous::MainPage.new(names: ["AGENTS.md"]), excluded: [RDoculous::PathPattern.new(text: "AGENTS.md")]).include?("AGENTS.md")
 
   def test_leaves_out_a_signature_a_pattern_of_the_settings_covers = refute RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, excluded: [RDoculous::PathPattern.new(text: "sig/examples/**")]).include?("sig/examples/cart/app.rbs")
 

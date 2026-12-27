@@ -42,7 +42,7 @@ class MarkdownFrontPageTest < Minitest::Test
   private def written(*versions)
     versions.each { |version| version.folder.in(@site).tap(&:mkpath).join("index.md").binwrite(version.written) }
     switcher = RDoculous::Switcher.new(versions:, latest: versions.last, current: nil)
-    RDoculous::MarkdownFiles::FrontPage.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:)).write(@site)
+    RDoculous::MarkdownFiles::FrontPage.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:)).write(@site)
     File.read(File.join(@site, "index.md"))
   end
 

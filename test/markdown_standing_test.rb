@@ -40,7 +40,7 @@ class MarkdownStandingTest < Minitest::Test
 
   private def line(version, page, latest: NEWEST, folder: version.folder)
     switcher = RDoculous::Switcher.new(versions: [TRUNK, latest, OLDER], latest:, current: nil)
-    look = RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:).knowing(Notes.new(RDoculous::MarkdownFiles::PageFiles.new(FILES))).showing(version, folder)
+    look = RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:).knowing(Notes.new(RDoculous::MarkdownFiles::PageFiles.new(FILES))).showing(version, folder)
     nodes = RDoculous::MarkdownFiles::Standing.new(look:).nodes(page)
     RDoculous::MarkdownFiles::Manuscript.new(blocks: [RDoculous::MarkdownFiles::Nodes.paragraph(nodes)]).text.strip
   end

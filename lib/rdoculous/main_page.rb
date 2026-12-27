@@ -6,15 +6,17 @@
 #++
 
 module RDoculous
-  class MainPage < Data.define(:named)
+  class MainPage < Data.define(:names)
     READMES = %w[README.md README.markdown README.rdoc README.txt README].freeze
 
-    DEFAULT = new(named: nil)
+    DEFAULT = new(names: [])
+
+    def or(name) = with(names: [*names, *name])
 
     def arguments(paths) = file(paths)&.then { ["--main", it] }.to_a
 
-    def selects?(path) = path == named
+    def selects?(path) = names.include?(path)
 
-    private def file(paths) = [named, *READMES].find { paths.include?(it) }
+    private def file(paths) = [*names, *READMES].find { paths.include?(it) }
   end
 end

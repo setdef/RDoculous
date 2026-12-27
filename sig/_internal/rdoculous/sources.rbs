@@ -50,6 +50,9 @@ module RDoculous
     # out.
     def include?: (String path) -> bool
 
+    # Each of +paths+, from the project's root, that the docs are built from.
+    def among: (Array[String] paths) -> Array[String]
+
     # Whether the site leaves out the file at +path+, of any kind, from the
     # project's root.
     def excludes?: (String path) -> bool

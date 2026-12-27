@@ -4,21 +4,23 @@
 module RDoculous
   # What the pages of a project's site call it.
   class ProjectName < Data
-    # The name that the settings give, or in the docs of a version, that its
-    # RDoc options do. Nil for neither.
+    # The name that the settings give, or nil without one.
     attr_reader given: String?
 
-    # The name of the project's folder.
-    attr_reader folder: String
+    # What the pages call a project whose settings don't give a name.
+    attr_reader fallback: String
 
-    # The project that the settings call +given+, or nothing, in a folder whose
-    # name is +folder+.
-    def self.new: (given: String?, ?folder: String) -> instance
+    # The project in the folder at +root+, which the settings call +given+, or
+    # else the folder's name.
+    def self.at: (String root, String? given) -> ProjectName
 
-    def initialize: (given: String?, ?folder: String) -> void
+    # The project that the settings call +given+, or else +fallback+.
+    def self.new: (given: String?, fallback: String) -> instance
 
-    # The name in the docs of +version+: the title that its RDoc options give,
-    # unless the settings give a name.
+    def initialize: (given: String?, fallback: String) -> void
+
+    # The name in the docs of +version+: its RDoc options' title, when they have
+    # one, takes the place of the fallback.
     def in: (_Version version) -> ProjectName
 
     # The name.

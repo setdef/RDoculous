@@ -22,5 +22,9 @@ class MainPageTest < Minitest::Test
 
   def test_selects_no_file_without_a_name = refute RDoculous::MainPage::DEFAULT.selects?("README.md")
 
-  private def page = RDoculous::MainPage.new(named: "profile/README.md")
+  def test_takes_another_file_where_the_named_one_is_missing = assert_equal [%w[--main profile/README.md], %w[--main TEA.md]], [%w[profile/README.md TEA.md README.md], %w[TEA.md README.md]].map { page.or("TEA.md").arguments(it) }
+
+  def test_stays_the_same_without_another_file = assert_equal page, page.or(nil)
+
+  private def page = RDoculous::MainPage.new(names: ["profile/README.md"])
 end

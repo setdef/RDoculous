@@ -75,7 +75,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_stops_with_the_line_of_a_root_of_trunk_with_versions_latest = assert_equal ".config/rdoculous/config.kdl:1: root trunk puts trunk's docs at the site's root, and versions latest leaves trunk out of the site; write root latest to put the latest release's docs there", failure(%(root trunk\nversions latest\n))
 
-  def test_reads_the_main_page = assert_equal RDoculous::MainPage.new(named: "profile/README.md"), settings(%(main-page "profile/README.md"\n)).main_page
+  def test_reads_the_main_page = assert_equal RDoculous::MainPage.new(names: ["profile/README.md"]), settings(%(main-page "profile/README.md"\n)).main_page
 
   def test_stops_with_the_line_of_an_examples_setting = assert_equal ".config/rdoculous/config.kdl:2: RDoculous has no setting named examples", failure(%(name "Shop"\nexamples {\n  group "app_*"\n}\n))
 
@@ -197,7 +197,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_reads_no_git_for_a_style_sheet_without_a_setting = assert_empty RDoculous::Project.new(RDoculous::GitCheckout.new(root: File.join(@root, "missing"))).style(@root).sheets
 
-  def test_s_project_gives_its_versions_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(named: "profile/README.md"), it.versions.first.main_page }
+  def test_s_project_gives_its_versions_the_main_page_of_its_settings = in_repository(%(main-page "profile/README.md"\n)) { assert_equal RDoculous::MainPage.new(names: ["profile/README.md"]), it.versions.first.main_page }
 
   def test_s_project_names_no_main_page_without_a_setting = in_repository(nil) { assert_equal RDoculous::MainPage::DEFAULT, it.versions.first.main_page }
 

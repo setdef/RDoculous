@@ -2,29 +2,32 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # The choice of a version's main page: the file that the settings give, or
-  # else the README.
+  # The choice of a version's main page: the first of the files given for it that
+  # the version has, or else the README.
   class MainPage < Data
     # The names that a README may have, the preferred ones first.
     READMES: Array[String]
 
-    # The choice when the settings don't give one.
+    # The choice of the README.
     DEFAULT: MainPage
 
-    # The path in the version that the settings give, or nil.
-    attr_reader named: String?
+    # The paths of the files given for it, the preferred ones first.
+    attr_reader names: Array[String]
 
-    # The choice of the file at +named+, where a version has it.
-    def self.new: (named: String?) -> instance
+    # The choice of the first file of +names+ that a version has.
+    def self.new: (names: Array[String]) -> instance
 
-    def initialize: (named: String?) -> void
+    def initialize: (names: Array[String]) -> void
+
+    # The choice that takes the file at +name+, if not nil, where a version has
+    # none of #names.
+    def or: (String? name) -> MainPage
 
     # RDoc's arguments for the main page among +paths+, a version's files;
     # empty when none of them can be it.
     def arguments: (Array[String] paths) -> Array[String]
 
-    # Whether +path+ is the file that the settings give. Not true of a README
-    # they don't give.
+    # Whether +path+ is one of #names. Not true of a README that isn't.
     def selects?: (String path) -> bool
 
     private

@@ -50,6 +50,6 @@ class RunTest < Minitest::Test
 
   private def look
     version = Parts::Version.new
-    RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version))
+    RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version))
   end
 end

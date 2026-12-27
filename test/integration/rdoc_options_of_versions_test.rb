@@ -10,6 +10,8 @@ require_relative "../support/repository"
 class RDocOptionsOfVersionsTest < Minitest::Test
   FILES = {
     "README.rdoc" => "= Shop\n\nSee Cart and #open.\n",
+    "doc/tea.rdoc" => "= Tea\n",
+    "guides/start.rdoc" => "= Start\n",
     "lib/shop.rb" => <<~RUBY,
       # Sells **fine tea**, not a Cart. Call #open, or +open+.
       #
@@ -80,10 +82,27 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     public = build(releases: { "v1.0.0" => "title: Tea\n" }, trunk: "title: Tea and Cups\n")
 
     assert_equal ["class Shop - Tea v1.0.0", "class Shop - Tea and Cups trunk"], %w[v1.0 trunk].map { title(public, "#{it}/Shop.html") }
+    assert_includes File.read(File.join(public, "index.html")), "<title>Tea and Cups documentation</title>"
     assert_match %r{class="navbar-brand">\s*Tea and Cups\s*</a>}, File.read(File.join(public, "trunk/Shop.html"))
   end
 
-  def test_titles_every_page_with_the_name_in_the_settings_whatever_the_options_give = assert_equal("class Shop - Shop trunk", capture_io { @built = build(settings: "name \"Shop\"\n", trunk: "title: Tea\n") }.then { title(@built, "trunk/Shop.html") })
+  def test_titles_the_pages_of_a_version_without_a_title_with_trunk_s = assert_equal("class Shop - Tea v1.0.0", quietly(releases: { "v1.0.0" => "" }, trunk: "title: Tea\n").then { title(it, "v1.0/Shop.html") })
+
+  def test_titles_every_page_with_the_name_in_the_settings_whatever_the_options_give = assert_equal "class Shop - Shop trunk", title(quietly(settings: "name \"Shop\"\n", trunk: "title: Tea\n"), "trunk/Shop.html")
+
+  def test_opens_each_version_with_its_own_main_page
+    public = build(releases: { "v1.0.0" => "main_page: guides/start.rdoc\n", "v1.1.0" => "main_page: guides/gone.rdoc\n" }, trunk: "main_page: doc/tea.rdoc\n")
+
+    assert_equal ["Start", "Shop", "Tea"], %w[v1.0 v1.1 trunk].map { first_heading(public, "#{it}/index.html") }
+    assert_equal "Start", first_heading(public, "v1.0/guides/start_rdoc.html")
+  end
+
+  def test_opens_every_version_with_the_main_page_in_the_settings_where_the_version_has_it
+    options = "main_page: guides/start.rdoc\n"
+
+    assert_equal "Tea", first_heading(quietly(settings: "main-page \"doc/tea.rdoc\"\n", trunk: options), "trunk/index.html")
+    assert_equal "Start", first_heading(quietly(settings: "main-page \"doc/gone.rdoc\"\n", trunk: options), "trunk/index.html")
+  end
 
   def test_builds_a_release_whose_options_rdoc_can_t_read_with_rdoc_s_defaults_and_says_so
     public = build(releases: { "v1.0.0" => "exclude:\n- !ruby/regexp /tea/\nshow_hash: true\n" }, trunk: "")
@@ -118,9 +137,14 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
   private def title(public, page) = File.read(File.join(public, page))[%r{<title>(.*)</title>}, 1]
 
-  private def pages(options) = capture_io { @built = build(trunk: options) }.then { Dir.glob("trunk/**/*.html", base: @built).sort }
+  private def first_heading(public, page) = File.read(File.join(public, page))[%r{<main.*?<h1[^>]*>(.*?)</h1>}m, 1].gsub(/<[^>]*>/, "")
 
-  private def page(options) = capture_io { @built = build(trunk: options) }.then { File.read(File.join(@built, "trunk/Shop.html")) }
+  private def pages(options) = Dir.glob("trunk/**/*.html", base: quietly(trunk: options)).sort
+
+  private def page(options) = File.read(File.join(quietly(trunk: options), "trunk/Shop.html"))
+
+  # Without RDoc's warning of a reference that leads nowhere.
+  private def quietly(**) = capture_io { @built = build(**) }.then { @built }
 
   private def build(releases: {}, settings: "", **versions)
     repository = Repository.new

@@ -57,7 +57,7 @@ class TrunkTest < Minitest::Test
 
   private def trunk(main_page: nil, excluded: [])
     root = Shop.repository.root
-    sources = RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page), excluded: excluded.map { RDoculous::PathPattern.new(text: it) })
+    sources = RDoculous::Sources.new(main_page: RDoculous::MainPage.new(names: [main_page].compact), excluded: excluded.map { RDoculous::PathPattern.new(text: it) })
     RDoculous::Trunk.new(revision: RDoculous::GitCheckout.new(root:).head, sources:)
   end
 end
