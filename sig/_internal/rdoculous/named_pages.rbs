@@ -23,6 +23,8 @@ module RDoculous
   # Has RDoc's store find a page by its path in the PagesFolder too, as RDoc
   # names such a page.
   module NamedPages : _FindingFiles
+    @pages_folder: PagesFolder?
+
     # The file whose path from the project's root, or else in the folder, is
     # +name+, or nil.
     def find_file_named: (String name) -> RDoc::TopLevel?

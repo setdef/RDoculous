@@ -21,18 +21,12 @@ module RDoculous
   module Placement
     def place(part) = @part = part
 
-    def listing?(path) = part.listing?(path)
+    def part = @part || Unplaced
 
-    def listing_for?(file) = listing?(file.relative_name)
+    def listing_for?(file) = part.listing?(file.relative_name)
 
     def reference_from?(file) = part.reference?(file.relative_name)
 
-    def surroundings = part.surroundings
-
-    def pages_folder = @pages_folder ||= part.pages_folder
-
     def rdoc_include = IncludePath.new(super, root: StageFolder.new(root.to_s, part))
-
-    private def part = @part || Unplaced
   end
 end

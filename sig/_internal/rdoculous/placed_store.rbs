@@ -25,5 +25,9 @@ module RDoculous
     # where GitHub leads one that starts with a slash from the root of the
     # repository (RootUrl).
     def from_page: (String url, String page) -> String
+
+    private
+
+    def surroundings: () -> Surroundings
   end
 end

@@ -7,6 +7,6 @@
 
 module RDoculous
   module NotedPages
-    def page_notes = @page_notes ||= PageNotes.new(options.surroundings)
+    def page_notes = @page_notes ||= PageNotes.new(options.part.surroundings)
   end
 end

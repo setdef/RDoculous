@@ -11,10 +11,12 @@ module RDoculous
 
     def linked_page(link) = link.in_version&.then { page_path(it) }&.then { link.with_rest(it) }
 
-    def hosted(link) = options.surroundings.destination(link)
+    def hosted(link) = surroundings.destination(link)
 
     def page_path(file) = FilePage.new(file:, store: self).path
 
-    def from_page(url, page) = RootUrl.new(text: url, page:, surroundings: options.surroundings).relative
+    def from_page(url, page) = RootUrl.new(text: url, page:, surroundings:).relative
+
+    private def surroundings = options.part.surroundings
   end
 end

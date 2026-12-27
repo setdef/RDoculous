@@ -14,6 +14,6 @@ module RDoculous
     # A file at the root can have the name already.
     def short_name(file) = pages_folder.short(file.relative_name)&.then { |name| name if find_file_named(name).equal?(file) }
 
-    private def pages_folder = options.pages_folder
+    private def pages_folder = @pages_folder ||= options.part.pages_folder
   end
 end
