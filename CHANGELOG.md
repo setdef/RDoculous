@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.4] - 2026-12-27
+
 ### Fixed
 
 - The front page of your site has the color scheme that a reader chose with the button on a version's page, in folio and kumiko too, and it still has it after the Back button. Without a choice, it follows the reader's system, also with scripts off and where the browser lets a page store nothing. Before, folio and kumiko ignored the choice, and the default theme's front page kept the scheme of the reader's first visit and stayed light where it couldn't run or store anything. In the default theme, a version's page still stores the scheme that it first shows, as with `rdoc`, and the front page then has that one. A template of yours with the loop over `scheme_scripts` gets this without a change.
@@ -556,7 +558,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.3...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.12.4...HEAD
+[0.12.4]: https://github.com/setdef/RDoculous/releases/tag/v0.12.4
 [0.12.3]: https://github.com/setdef/RDoculous/releases/tag/v0.12.3
 [0.11.2]: https://github.com/setdef/RDoculous/releases/tag/v0.11.2
 [0.12.2]: https://github.com/setdef/RDoculous/releases/tag/v0.12.2
