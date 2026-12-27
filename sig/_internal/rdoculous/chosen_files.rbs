@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The files of a version that its docs are built from: those that RDoc chooses,
+  # with what a project's settings add and leave out.
+  class ChosenFiles < Data
+    # What the settings add and leave out.
+    attr_reader sources: Sources
+
+    # The version's choice of a main page.
+    attr_reader main_page: MainPage
+
+    # The files that RDoc chooses.
+    attr_reader documented: _PathSet
+
+    # Those that +documented+, +main_page+, and the sections of +sources+ select,
+    # and that +sources+ doesn't exclude.
+    def self.new: (sources: Sources, main_page: MainPage, documented: _PathSet) -> instance
+
+    def initialize: (sources: Sources, main_page: MainPage, documented: _PathSet) -> void
+
+    # Each of +paths+, a version's files from the project's root, that the docs
+    # are built from. A file that a pattern excludes is left out, whatever
+    # selects it. When none of the others can be the main page, the README is
+    # there too.
+    def among: (Array[String] paths) -> Array[String]
+
+    private
+
+    def with_main_page: (Array[String] kept) -> Array[String]
+
+    def selected?: (String path) -> bool
+  end
+end

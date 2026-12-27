@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # Which files of a version its docs are built from: those that RDoc chooses,
-  # with what a project's settings add and leave out.
+  # What a project's settings add to the files that RDoc chooses in each version,
+  # and leave out of them.
   class Sources < Data
     # The extensions of Markdown and RDoc files.
     PAGES: Array[String]
@@ -23,29 +23,14 @@ module RDoculous
     # The sidebar's sections, which can select more files.
     attr_reader sections: Sections
 
-    # The files that RDoc chooses.
-    attr_reader documented: _PathSet
+    # The sources with +main_page+. By default, nothing is excluded, and sections
+    # don't select any files.
+    def self.new: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections) -> instance
 
-    # The sources with +main_page+. By default, nothing is excluded, sections
-    # don't select any files, and RDoc hasn't chosen any.
-    def self.new: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections, ?documented: _PathSet) -> instance
-
-    def initialize: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections, ?documented: _PathSet) -> void
-
-    # Each of +paths+, a version's files from the project's root, that the docs
-    # are built from. A file that a pattern excludes is left out, whatever
-    # selects it. When none of the others can be the main page, the README is
-    # there too.
-    def among: (Array[String] paths) -> Array[String]
+    def initialize: (main_page: MainPage, ?excluded: Array[PathPattern], ?sections: Sections) -> void
 
     # Whether the site leaves out the file at +path+, of any kind, from the
     # project's root.
     def excludes?: (String path) -> bool
-
-    private
-
-    def with_main_page: (Array[String] kept) -> Array[String]
-
-    def selected?: (String path) -> bool
   end
 end

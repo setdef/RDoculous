@@ -52,7 +52,7 @@ A maintainer who moves from `rdoc` keeps docs of the same files (#173), so RDoc 
 - **The run gets a folder with only the files that have docs,** not that copy. A project that git can't read has the same kind of run, and a copy of its folder could take gigabytes, for a `node_modules`.
 - **The copy lacks a file whose name the disk can't have,** as a checkout there does. Any other fault stops the build, or a full disk would take pages off a site without a word.
 - **`exclude` in RDoc's options matches the path from the project's root.** RDoc matches the whole path on the computer, so `exclude: [tmp]` would leave out every file in Linux's temporary folder, and a site would depend on where someone keeps their clone. `RDocOptions#for_a_choice` takes off the folders above the project and keeps the slash after them, so that `/bin/` and `^lib` match, or don't, as with `rdoc`.
-- **The settings come after RDoc's choice.** `Sources` adds what the main page and the sections select, and then takes out what `exclude` covers.
+- **The settings come after RDoc's choice.** `ChosenFiles` adds what the main page and the sections select, and then takes out what `exclude` covers.
 - **The README has a page also when RDoc doesn't choose one,** because a site opens with it (#246), and `rdoc` opens with an empty page then.
 - **The reference has the code of the files that RDoc chooses, and of no others.** So `with-files` gives an example a page and leaves its classes where `rdoc` has them, and it gives a test a page without adding the test's classes.
 
