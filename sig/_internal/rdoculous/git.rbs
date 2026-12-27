@@ -2,25 +2,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # Runs git in one folder.
+  # What git says of the repository that holds one folder.
   class Git
-    @folder: String
-    @program: String
+    @program: Program
 
     # git isn't on PATH, or no repository holds the folder.
     class Unavailable < Error
     end
 
-    # The environment variables that git runs with. git's messages are in
-    # English.
-    ENVIRONMENT: Hash[String, String]
-
     # git, run as +program+, in +folder+.
     def initialize: (String folder, ?program: String) -> void
 
     # Runs git with +arguments+ and +input+ on its standard input, and returns
-    # its output, as bytes. Raises Unavailable when git isn't on PATH or no
-    # repository holds the folder, and Error for any other failure.
+    # its output, as bytes. Raises as Program#run does.
     def run: (*String arguments, ?input: String) -> String
 
     # Runs git with +arguments+, which must make it separate items with NUL
@@ -45,11 +39,7 @@ module RDoculous
 
     private
 
-    def place: (String flag) -> String
-
-    def capture: (Array[String] arguments, String input) -> [String, String, Process::Status]
-
-    def failure: (Array[String] arguments, String said) -> Error
+    def text: (Array[String] arguments) -> String
 
     def lines: (Array[String] ids) -> String
   end

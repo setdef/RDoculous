@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Git
+    # The git program, run in one folder.
+    class Program < Data
+      # The environment variables that git runs with. git's messages are in
+      # English.
+      ENVIRONMENT: Hash[String, String]
+
+      # The program's name or path.
+      attr_reader name: String
+
+      # The folder.
+      attr_reader folder: String
+
+      # The program +name+, run in +folder+.
+      def self.new: (String name, String folder) -> instance
+                  | (name: String, folder: String) -> instance
+
+      def initialize: (name: String, folder: String) -> void
+
+      # Runs the program with +arguments+ and +input+ on its standard input, and
+      # returns its output, as bytes. Raises Unavailable when the program isn't
+      # on PATH or no repository holds the folder, and Error for any other
+      # failure.
+      def run: (Array[String] arguments, String input) -> String
+
+      private
+
+      def capture: (Array[String] arguments, String input) -> [String, String, Process::Status]
+
+      def failure: (Array[String] arguments, String said) -> Error
+    end
+  end
+end
