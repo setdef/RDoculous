@@ -6,7 +6,9 @@
 #++
 
 module RDoculous
-  class Holders < Data.define(:all)
+  class Holders < Data.define(:all, :rest)
+    def initialize(all:, rest: nil) = super
+
     NONE = new(all: [])
 
     def gather(folder)
@@ -14,12 +16,12 @@ module RDoculous
       folder.with(pages: pages.reject { holder(it.file) }, groups: folders(pages))
     end
 
-    def folders(pages, rest = nil) = held(pages, rest).map { |holder, inside| holder.folder(inside) }
-
-    def held(pages, rest) = pages.group_by { holder(it.file) || rest }.slice(*all, rest).except(nil)
+    def folders(pages) = held(pages).map { |holder, inside| holder.folder(inside) }
 
     def selects?(path) = holder(path)&.selects?(path) || false
 
-    def holder(path) = all.find { it.covers?(path) }
+    def holder(path) = all.find { it.covers?(path) } || rest
+
+    private def held(pages) = pages.group_by { holder(it.file) }.slice(*all, *rest)
   end
 end

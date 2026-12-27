@@ -3,7 +3,7 @@
 
 module RDoculous
   # Sections or groups that divide pages among themselves: the first whose
-  # pattern covers a page's file holds the page.
+  # pattern covers a page's file holds the page, or else one that holds the rest.
   class Holders < Data
     # No holders.
     NONE: Holders
@@ -12,24 +12,23 @@ module RDoculous
     # CatchAllSection.
     attr_reader all: Array[untyped]
 
-    # The holders +all+, first come first served.
-    def self.new: (all: Array[untyped]) -> instance
+    # The section that holds what no pattern covers, or nil.
+    attr_reader rest: untyped
 
-    def initialize: (all: Array[untyped]) -> void
+    # The holders +all+, first come first served, and then +rest+, by default
+    # nil.
+    def self.new: (all: Array[untyped], ?rest: untyped) -> instance
+
+    def initialize: (all: Array[untyped], ?rest: untyped) -> void
 
     # +folder+ with the pages that a holder holds moved into a folder for that
     # holder, among its groups.
     def gather: (Folder folder) -> Folder
 
     # The folder of each holder that holds any of +pages+, in the holders'
-    # order, then that of +rest+, a section, for the pages that none holds.
-    # Without +rest+, those pages are left out. Equal holders have one folder.
-    def folders: (Array[Page] pages, ?untyped rest) -> Array[Folder]
-
-    # +pages+ by the holder that holds each, in the holders' order, with those
-    # that none holds under +rest+, or left out when +rest+ is nil. A holder
-    # without pages is left out.
-    def held: (Array[Page] pages, untyped rest) -> Hash[untyped, Array[Page]]
+    # order, with that of #rest last when it isn't among #all. Pages that none
+    # holds are left out. Equal holders have one folder.
+    def folders: (Array[Page] pages) -> Array[Folder]
 
     # Whether the docs have a page of the file at +path+, a path in the
     # version, by the rule of the holder that holds it. False when none does.
@@ -37,5 +36,9 @@ module RDoculous
 
     # The holder of the file at +path+, a path in the version, or nil.
     def holder: (String path) -> untyped
+
+    private
+
+    def held: (Array[Page] pages) -> Hash[untyped, Array[Page]]
   end
 end
