@@ -175,6 +175,8 @@ The search finds classes, modules, constants, and methods. It doesn't find guide
 
 ## The output folder
 
-A build writes into a hidden folder beside the output folder, and moves the files into place once everything has built and the links are checked. A build that fails leaves the old site as it was, or a new folder with only `created.rid` in it.
+A build writes into a hidden folder beside the output folder, and moves the files into place once everything has built and the links are checked. A build that fails leaves the old site as it was, or a new folder with only `created.rid` in it. Only a build that [couldn't put the site in place](../how-to/fix-a-build-that-stops.md#couldnt-put-the-site-in-place) can leave a mix of the old site and the new one, until the next build.
+
+The name of the hidden folder starts with `.rdoculous-`. On Windows, it can stay after the build when another program has something in it open. No later build uses it, so you can delete it.
 
 A build never deletes files from the output folder, so a file that you add, such as a `CNAME`, stays. So do the folders of versions that the site no longer has, until you delete them.

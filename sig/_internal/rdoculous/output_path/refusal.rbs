@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class OutputPath
+    # The system's refusal to put something at a path of the output folder.
+    class Refusal < Data
+      # The system's error for a file that another program has open, among others.
+      TAKEN: singleton(Errno::EACCES)
+
+      # What a person can do when another program may have the file open.
+      ADVICE: String
+
+      # The full path.
+      attr_reader path: String
+
+      # What the system said.
+      attr_reader reason: SystemCallError
+
+      # The Error to raise when another program may still have the file at +path+
+      # open, with what the person can do about it.
+      def self.of_a_taken_file: (String path) -> Error
+
+      # The refusal of +path+ for +reason+.
+      def self.new: (path: String, reason: SystemCallError) -> instance
+
+      def initialize: (path: String, reason: SystemCallError) -> void
+
+      # The Error to raise, with #message.
+      def error: () -> Error
+
+      # The path and the reason.
+      def message: () -> String
+
+      private
+
+      def reason_alone: () -> String
+    end
+  end
+end

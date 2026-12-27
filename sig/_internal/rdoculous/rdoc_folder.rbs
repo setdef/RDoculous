@@ -16,6 +16,9 @@ module RDoculous
     # created.rid.
     def admit: () -> void
 
+    # The full path of created.rid.
+    def record: () -> String
+
     # Writes created.rid, with +time+ as the time of the run.
     def mark: (Time time) -> void
   end

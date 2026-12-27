@@ -51,6 +51,30 @@ class OutputFolderTest < Minitest::Test
     assert_equal %w[index.html old.html], Dir.children(File.join(@path, "trunk")).sort
   end
 
+  def test_puts_an_empty_folder_in_place
+    RDoculous::OutputFolder.new(@path).write { FileUtils.mkdir_p(File.join(it, "docs/images")) }
+
+    assert_empty Dir.children(File.join(@path, "docs/images"))
+  end
+
+  def test_puts_a_link_in_place_as_a_link
+    RDoculous::OutputFolder.new(@path).write do
+      write_file(it, "docs/guide.html", "New.")
+      File.symlink("guide.html", File.join(it, "docs/start.html"))
+      File.symlink("docs", File.join(it, "guides"))
+    end
+
+    assert_equal %w[guide.html docs], %w[docs/start.html guides].map { File.readlink(File.join(@path, it)) }
+    assert_equal "New.", File.read(File.join(@path, "guides/start.html"))
+  end
+
+  def test_makes_folders_with_the_permissions_that_a_folder_has_here
+    Dir.mkdir(File.join(@parent, "any"))
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "docs/images/cart.svg", "New.") }
+
+    assert_equal [File.stat(File.join(@parent, "any")).mode], %w[docs docs/images].map { File.stat(File.join(@path, it)).mode }.uniq
+  end
+
   def test_refuses_an_empty_folder_as_rdoc_does
     Dir.mkdir(@path)
     error = assert_raises(RDoculous::Error) { write("New.") }
@@ -128,10 +152,10 @@ class OutputFolderTest < Minitest::Test
 
   def test_says_what_it_couldn_t_put_in_place
     write("Old.")
-    Dir.mkdir(File.join(@path, "index.html.d"))
-    error = assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path).write { write_file(it, "index.html.d", "New.") } }
+    File.write(File.join(@path, "docs"), "mine")
+    error = assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path).write { write_file(it, "docs/guide.html", "New.") } }
 
-    assert_match(/\A#{Regexp.escape(@path)}: couldn't put the site in place: /, error.message)
+    assert_equal "#{@path}/docs: couldn't put the site in place: File exists", error.message
   end
 
   def test_writes_into_a_folder_inside_the_output_folder_not_through_a_link_to_another

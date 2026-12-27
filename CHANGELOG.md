@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - When the disk that you build on ignores case, as on macOS and Windows, and two folders or files of the site differ only in case, the build prints each pair and the versions that it's in. Such a site can lose pages on a server that tells case apart. The build still finishes.
 
+### Fixed
+
+- On Windows, a build doesn't stop because another program, such as a virus scanner, has a file of the site open for a moment. It waits up to 10 seconds for the file. Before, a build could end with "couldn't put the site in place: Improper link" after all its work.
+- When a build [couldn't put the site in place](docs/how-to/fix-a-build-that-stops.md#couldnt-put-the-site-in-place), the message starts with the path of the file that was in the way. On Windows, it also says what to do when another program keeps the file open.
+
 ## [0.12.4] - 2026-12-27
 
 ### Fixed

@@ -9,16 +9,17 @@ module RDoculous
     attr_reader from: String
 
     # The path that it leads to.
-    attr_reader into: String
+    attr_reader into: OutputPath
 
-    # The move of what the folder +from+ has into the folder +into+, on the same
-    # file system.
-    def self.new: (from: String, into: String) -> instance
+    # The move of what the folder +from+ has into the folder +into+, which has to
+    # exist, on the same file system.
+    def self.new: (from: String, into: OutputPath) -> instance
 
-    def initialize: (from: String, into: String) -> void
+    def initialize: (from: String, into: OutputPath) -> void
 
-    # Moves the files. Raises SystemCallError at the first that can't take its
-    # place, which leaves the files before it moved.
+    # Moves each file by itself, and leaves the folders of +from+ empty. Raises
+    # Error at the first file that can't take its place, which leaves the files
+    # before it moved.
     def run: () -> void
 
     # Moves the file or the folder at +from+ to +into+.
@@ -28,6 +29,8 @@ module RDoculous
 
     def beneath: (String name) -> Move
 
-    def folders?: () -> bool
+    def folder?: () -> bool
+
+    def merge: () -> void
   end
 end

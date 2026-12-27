@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # How long a build tries again to do something that another program can be in
+  # the way of.
+  interface _Patience
+    # Yields, and gives what the block returns. When the block raises +error+, may
+    # yield again. Lets any other error through.
+    def outlast: [T] (singleton(Exception) error) { () -> T } -> T
+  end
+
+  # A _Patience that pauses between its tries.
+  class Patience < Data
+    # What #outlast raises when the last try fails too.
+    class Spent < StandardError
+    end
+
+    # Something that can pause, as Kernel does.
+    interface _Clock
+      # Returns after +seconds+.
+      def sleep: (Integer | Float seconds) -> untyped
+    end
+
+    # Ten seconds of pauses.
+    TEN_SECONDS: Patience
+
+    # The patience for the system that RDoculous runs on.
+    HERE: _Patience
+
+    # The seconds of each pause between two tries, in order.
+    attr_reader pauses: Array[Integer | Float]
+
+    # What pauses.
+    attr_reader clock: _Clock
+
+    # The patience for Windows, where another program can keep a build from a
+    # file, or for another system, where none can.
+    def self.on: (windows: bool) -> _Patience
+
+    # The patience that pauses for each of +pauses+, in seconds, by +clock+.
+    def self.new: (pauses: Array[Integer | Float], clock: _Clock) -> instance
+
+    def initialize: (pauses: Array[Integer | Float], clock: _Clock) -> void
+
+    # Yields, and gives what the block returns. When the block raises +error+,
+    # pauses and yields again. Raises Spent when it does after the last pause too.
+    # Lets any other error through at once.
+    def outlast: [T] (singleton(Exception) error) { () -> T } -> T
+
+    private
+
+    def pause: (Enumerator[Integer | Float, untyped] left) -> void
+  end
+end

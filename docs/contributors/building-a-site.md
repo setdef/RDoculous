@@ -429,6 +429,11 @@ RDoculous takes or refuses an output folder by calling RDoc's check, so a person
 
 The site is built in a hidden folder beside the output folder and moved in once every link is checked, so a failed build leaves the old site alone. Files are moved, not copied, because a rename replaces a file whole, and a reader never finds a page half written. RDoculous holds back signals during the move. SIGKILL can still leave a mix of two sites, and the hidden folder.
 
+On Windows, a program that has a file open can keep a build from moving it, and a virus scanner, for one, can have a file of a new site open for a moment (#257). Beside a program that opened one file after another for 2 ms each, 36 of 40 builds that renamed whole folders and never waited stopped, and 0 of 40 that follow these two rules (checked 2026-12-27 with Ruby 4.1.0-preview2):
+
+- **Each file moves by itself, never a folder with what is in it.** Windows refuses to rename a folder while any file in it is open, even in a program that lets others move the file, and a program that goes through a folder nearly always has one of its files open. With one file at a time, the build also knows which one is in the way. In return, moving a site of 5,000 files into a new folder takes about 0.1 s on Linux and 4 s on a busy Windows computer, where whole folders took 12 ms (checked 2026-12-27). Over an earlier site, whose folders are there already, each file moves by itself in any case.
+- **A build waits up to 10 seconds for a file, on Windows alone.** A scanner is done with it long before that, and a web server can keep it until someone stops the server, so a longer wait would only put off the message. Ctrl-C waits as long, since the move holds back signals. No other system refuses to move an open file. There, the same error means that the person can't write to the folder, and a wait wouldn't change that.
+
 RDoculous passes `--force-output` to every run, which turns off RDoc's check for the folder it built itself. RDoc's check guards the output folder instead.
 
 Traps:
@@ -436,7 +441,9 @@ Traps:
 - `Dir.mktmpdir` makes a folder that only its owner can read, so move what the hidden folder holds, never the folder itself.
 - `FileUtils.mv` puts a folder inside an existing folder of the same name, so the move walks the two trees.
 - Never write through a link in the output folder, which can lead anywhere on the computer.
-- On Windows, a rename onto a file that another process has open fails (checked 2026-12-17 with Ruby 4.1.0-preview2 on NTFS), so a web server that has a page open stops the build partway through the move.
+- On Windows, a rename onto a file that another process has open fails (checked 2026-12-17 with Ruby 4.1.0-preview2 on NTFS), so a web server that keeps a page open stops the build partway through the move.
+- On Windows, Ruby raises `Errno::EXDEV`, "Improper link", when a folder can't be renamed because a file in it is open, though both paths are on one disk. For the file itself, it raises `Errno::EACCES` (checked 2026-12-27 with Ruby 4.1.0-preview2).
+- On Windows, `Dir.mktmpdir` deletes what it can of its folder, and says nothing of a file or folder that another program keeps (checked 2026-12-27 with Ruby 4.1.0-preview2). So a hidden folder can stay beside the output folder.
 
 ### Names that a disk takes for one
 

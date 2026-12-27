@@ -76,7 +76,11 @@ The output folder has files that neither RDoculous nor `rdoc` put there, or it's
 
 ## "couldn't put the site in place"
 
-RDoculous couldn't replace a file of the old site. On Windows, that happens while another program, such as a web server, has the file open. Stop the program, and build again. Until you do, the folder can have a mix of the old site and the new one.
+RDoculous couldn't put the file at the start of the message into the output folder. Until a build ends without this message, the folder can have a mix of the old site and the new one. The message ends with the reason:
+
+- **"Permission denied" on Windows:** another program, such as a web server, has the file open. RDoculous waits up to 10 seconds for it, so a virus scanner that reads the file for a moment doesn't stop a build. Close the program, and build again.
+- **"Permission denied" on Linux or macOS:** you can't write to the folder that the file is in. After a build in a container, its owner can be another user. Make it yours, as with `sudo chown -R "$USER" tmp/site`, and build again.
+- **"File exists":** your site has a folder where the output folder has a file or a symbolic link, and [a build never deletes anything](../reference/site.md#the-output-folder). Delete the file or the link, and build again.
 
 ## A line of `config.kdl`
 

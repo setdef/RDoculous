@@ -21,6 +21,8 @@ module RDoculous
       raise Refusal.new(error.message).error
     end
 
+    def record = @rdoc.output_flag_file(@path)
+
     def mark(time) = @rdoc.update_output_dir(@path, time)
   end
 end
