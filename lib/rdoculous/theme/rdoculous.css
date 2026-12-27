@@ -618,3 +618,19 @@ main video {
   max-width: 100%;
   height: auto;
 }
+
+/*
+ * Aliki puts its copy button over the top right corner of a block of code,
+ * where it covers the end of a long line. So the block keeps a strip for the
+ * button beside the code, and its box is around both.
+ */
+.code-block-wrapper {
+  padding-right: 3rem;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
+  border-radius: var(--radius-md);
+}
+
+main .code-block-wrapper > pre {
+  border: 0;
+}

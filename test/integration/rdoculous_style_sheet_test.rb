@@ -18,6 +18,12 @@ class RDoculousStyleSheetTest < Minitest::Test
 
   def test_fits_a_diagram_to_the_width_of_the_page = assert_match(/\.rdoculous-diagram svg\s*\{[^}]*max-width:\s*100%/, rdoculous)
 
+  # Aliki's button takes its padding, its icon, and its distance from the corner.
+  def test_keeps_a_strip_beside_a_block_of_code_for_aliki_s_copy_button
+    assert_match(/^\.code-block-wrapper\s*\{\s*padding-right:\s*3rem/, rdoculous)
+    assert_match(/^\.copy-code-button\s*\{\s*position:\s*absolute;\s*top:\s*var\(--space-2\);\s*right:\s*var\(--space-2\);\s*padding:\s*var\(--space-2\)/, File.read(ALIKI))
+  end
+
   def test_leaves_the_punctuation_of_a_highlighted_block_in_the_text_s_color = refute_match(/\.hl-punctuation/, rdoculous)
 
   def test_repeats_aliki_s_header_height_in_the_phone_layout
