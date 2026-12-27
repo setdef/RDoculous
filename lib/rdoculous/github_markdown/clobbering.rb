@@ -8,9 +8,11 @@
 module RDoculous
   class GitHubMarkdown
     class Clobbering < HTMLPipeline::NodeFilter
-      SELECTOR = Selma::Selector.new(match_element: "[id], [name]")
-
       ATTRIBUTES = %w[id name].freeze
+
+      # RDoc's older ids aren't the theme's, and no script or style sheet finds an
+      # <a> by its name as it does an element by its id.
+      SELECTOR = Selma::Selector.new(match_element: ATTRIBUTES.map { "[#{it}]:not(.#{RDocAnchor::CLASS})" }.join(", "))
 
       def selector = SELECTOR
 

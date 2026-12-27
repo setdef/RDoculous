@@ -16,7 +16,7 @@ module RDoculous
         @origin = origin
         # commonmarker raises when a file's parts nest too deep, and RDoculous
         # leaves out only a file that raises while RDoc reads it.
-        @shown = Tree.new(Rewrites.rewrite(CONVERTER.parse(text)))
+        @shown = Tree.new(RDocAnchors.new(text).put_in(Rewrites.rewrite(CONVERTER.parse(text))))
       end
 
       def accept(visitor) = visitor.is_a?(RDoc::Markup::ToHtmlCrossref) ? Rendering.of(self, visitor).html.then { visitor.titled(visitor.note_page(it)) } : super

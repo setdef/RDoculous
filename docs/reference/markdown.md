@@ -39,6 +39,8 @@ RDoculous removes what GitHub removes from raw HTML: `<script>`, `<iframe>`, `st
 
 In the page's HTML, each of these ids starts with `user-content-`, as on GitHub. You need the prefix only in a style sheet or a script.
 
+The ids that `rdoc` gives a heading work too. For `## Set up`, they are `set-up` and `label-Set+up`, so a link on another site to that heading, in docs that `rdoc` built, still leads there.
+
 ## The page's title
 
 A page goes by the text of its first heading, of any level, [in the sidebar](settings.md#call) and [in `llms.txt`](site.md#files-for-ai-agents). A file without a heading goes by its name.
@@ -46,6 +48,7 @@ A page goes by the text of its first heading, of any level, [in the sidebar](set
 ## Where a page differs from GitHub
 
 - **The name of a class or method is plain text.** [RDoc turns such names into links in comments](../explanation/markup.md#a-guide-has-another-reader), and not in `.md` files.
+- **A link with an id that only `rdoc` gives a heading,** such as `guide.md#label-Set+up`, works on the site. On GitHub it opens the page at its top.
 - **Raw HTML can look like an alert.** `<div class="markdown-alert markdown-alert-warning">` keeps its classes, which GitHub removes.
 - **Math and diagrams need JavaScript,** and [diagrams need a web server too](../how-to/check-your-docs.md#look-at-the-site-on-your-computer). Without them, a reader sees the source.
 - **A diagram that asks for Mermaid's ELK layout** stays as its source.

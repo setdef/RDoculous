@@ -36,7 +36,7 @@ module RDoculous
 
       CLASSES = {
         "pre" => [Colors::SCOPE],
-        "a" => %w[anchor footnote-backref],
+        "a" => ["anchor", "footnote-backref", RDocAnchor::CLASS],
         "sup" => %w[footnote-ref],
         "section" => %w[footnotes],
         "div" => %w[markdown-alert markdown-alert-note markdown-alert-tip markdown-alert-important markdown-alert-warning markdown-alert-caution],

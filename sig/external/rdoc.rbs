@@ -584,6 +584,14 @@ module RDoc
 
       # The heading's text, as HTML.
       def plain_html: () -> String
+
+      # The id of the heading on a page, such as set-up, which is empty when the
+      # text has no ASCII letter, digit, space, or hyphen.
+      def label: () -> String
+
+      # The heading's older id, such as label-Set+up, which RDoc writes before
+      # the heading, for the links that have it.
+      def legacy_label: () -> String
     end
 
     # Adds +pattern+ to the patterns of markup that a formatter renders with
@@ -645,6 +653,15 @@ module RDoc
       # The path from the page at +path+ to +target+, both relative to the
       # root of the output.
       def self.gen_relative_url: (String path, String target) -> String
+
+      # A formatter, with nothing written.
+      def initialize: () -> void
+
+      # Starts a page: empties what is written, and forgets the ids given.
+      def start_accepting: () -> void
+
+      # +id+, with a number after it when the page has it already.
+      def deduplicate_heading_id: (String id) -> String
 
       # Renders +document+ as HTML.
       def convert: (Document document) -> String

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # What a link with one of RDoc's ids for a heading leads to. It is an <a>,
+    # since a browser leads a fragment to the element with that id, or else to
+    # an <a> with that name.
+    class RDocAnchor < Data
+      # The class of the element, which is RDoc's.
+      CLASS: String
+
+      # RDoc's id for the heading, such as set-up, or an empty string for a
+      # heading without an ASCII letter, digit, space, or hyphen. An element of
+      # the theme's can have the same id.
+      attr_reader name: String
+
+      # RDoc's older id for the heading, such as label-Set+up.
+      attr_reader id: String
+
+      # The anchor of +heading+, as if no other heading were on its page.
+      def self.of: (RDoc::Markup::Heading heading) -> instance
+
+      # The anchor with +name+ and +id+.
+      def self.new: (name: String, id: String) -> instance
+
+      def initialize: (name: String, id: String) -> void
+
+      # The anchor on the page that +formatter+ writes, where RDoc puts a number
+      # after an id that an earlier heading has.
+      def numbered: (RDoc::Markup::ToHtml formatter) -> self
+
+      # Puts the anchor before the node +heading+ in its document. Leaves out a
+      # name that is empty.
+      def put_before: (Commonmarker::Node heading) -> void
+
+      private
+
+      def html: () -> String
+    end
+  end
+end

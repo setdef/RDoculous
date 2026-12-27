@@ -18,7 +18,7 @@ class UnderTitleTest < Minitest::Test
 
   def test_puts_html_in_one_place_of_a_text_with_two_titles = assert_equal 1, opened("= Notes\n\n= More\n").scan(LINK).size
 
-  def test_puts_html_under_the_title_of_a_markdown_page = assert_match %r{\A<h1 [^>]*>Notes<a [^>]*></a></h1>#{LINK}\n<p>One.</p>}, opened("# Notes\n\nOne.\n", name: "notes.md")
+  def test_puts_html_under_the_title_of_a_markdown_page = assert_match %r{\A<a [^>]*></a>\n<h1 [^>]*>Notes<a [^>]*></a></h1>#{LINK}\n<p>One.</p>}, opened("# Notes\n\nOne.\n", name: "notes.md")
 
   def test_leaves_the_next_text_alone = assert_equal page("One.\n").description, page("One.\n").tap { it.with_under_title(LINK).description }.description
 

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # The anchors with RDoc's ids for the headings of a Markdown file, so that a
+    # link that leads to a heading on a site of RDoc's does on a page too.
+    class RDocAnchors
+      @anchors: Array[Array[RDocAnchor]]
+
+      # commonmarker with OPTIONS, but without shortcodes.
+      CONVERTER: Commonmarker
+
+      # RDoc's reading of every heading that a page has had.
+      HEADINGS: RDocHeadings
+
+      # The nodes of the headings in the document of +root+, in order.
+      def self.headings: (Commonmarker::Node root) -> Array[Commonmarker::Node]
+
+      # The anchors for the headings of +text+, the UTF-8 text of a file.
+      def initialize: (String text) -> void
+
+      # Puts each heading's anchor before the heading in the document of
+      # +root+, which has the headings of the same text, and returns +root+. A
+      # heading that RDoc doesn't read as one doesn't get any.
+      def put_in: (Commonmarker::Node root) -> Commonmarker::Node
+
+      private
+
+      def put: (Array[RDocAnchor] anchors, Commonmarker::Node heading) -> void
+
+      def numbered: () -> Array[Array[RDocAnchor]]
+    end
+  end
+end

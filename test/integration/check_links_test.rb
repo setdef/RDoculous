@@ -71,6 +71,20 @@ class CheckLinksTest < Minitest::Test
     assert_equal %w[README_md index].map { "rdoculous: trunk/#{it}.html links to doc/notes_rdoc.html#label-Usage, which leads nowhere" }, broken_links
   end
 
+  def test_leads_each_form_of_rdoc_s_links_in_a_comment_to_a_heading_of_a_markdown_file
+    @repository.write("README.md" => "# Shop\n", "docs/guide.md" => "# Guide\n\n## Set up\n", "lib/shop.rb" => "# See {set up}[docs/guide.md#set-up], docs/guide.md@Set+up, and {it}[link:docs/guide_md.html#label-Set+up].\nmodule Shop\nend\n").commit
+
+    assert_equal 0, build.first
+    assert_equal %w[set-up set-up label-Set+up], File.read(File.join(output, "trunk", "Shop.html")).scan(%r{href="docs/guide_md\.html#([^"]*)"}).flatten
+    assert_includes File.read(File.join(output, "trunk", "docs/guide_md.html")), %(<a id="label-Set+up" name="set-up" class="legacy-anchor"></a>\n<h2 )
+  end
+
+  def test_finds_a_link_in_a_comment_to_a_heading_that_a_markdown_file_doesn_t_have
+    @repository.write("README.md" => "# Shop\n", "docs/guide.md" => "# Guide\n", "lib/shop.rb" => "# See {set up}[docs/guide.md#set-up].\nmodule Shop\nend\n").commit
+
+    assert_equal ["rdoculous: trunk/Shop.html links to docs/guide_md.html#set-up, which leads nowhere"], broken_links
+  end
+
   def test_finds_a_link_in_raw_html_and_reaches_an_id_in_it
     @repository.write("README.md" => %(# Shop\n\n<a name="here"></a> [here](#here) <a href="gone.html">gone</a>\n)).commit
 

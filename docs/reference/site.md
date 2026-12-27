@@ -68,6 +68,7 @@ A page keeps its file's folders, and the dots in their names and the file's beco
 | The main page, such as `README.md` | `index.html`, and also `README_md.html` |
 | `docs/guide.md` | `docs/guide_md.html` |
 | `docs/v1.x/old.md` | `docs/v1_x/old_md.html` |
+| The heading `## Set up` in `docs/guide.md` | `docs/guide_md.html#set-up`, and also `docs/guide_md.html#label-Set+up` |
 | `examples/app.rb`, when a `section` gives it a page | `examples/app_rb.html` |
 | The class `Shop::Cart` | `Shop/Cart.html` |
 | The method `Shop::Cart#add` | `Shop/Cart.html#method-i-add` |
@@ -77,7 +78,7 @@ A page keeps its file's folders, and the dots in their names and the file's beco
 
 In your Markdown, link to the files, not to these addresses: [a link to `docs/guide.md` leads to its page](markdown.md#links-and-images). To link to a class, use its address, relative to the page: a link to `lib/shop/cart.rb` leads to a copy of the file, not to `Shop::Cart`.
 
-In a comment or an `.rdoc` file, an address leads where it does with `rdoc`: from the comment's page, or from the root of your website when it starts with `/`. So `{About us}[/about.html]` leads to a page outside your docs, and RDoculous doesn't check that the page is there.
+In a comment or an `.rdoc` file, an address leads where it does with `rdoc`: from the comment's page, or from the root of your website when it starts with `/`. So `{About us}[/about.html]` leads to a page outside your docs, and RDoculous doesn't check that the page is there. To link to a heading of a Markdown file from any class, write `docs/guide.md@Set+up`, or `{setting up}[rdoc-ref:docs/guide.md@Set+up]` to choose the words.
 
 ## Files for AI agents
 

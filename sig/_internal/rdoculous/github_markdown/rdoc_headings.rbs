@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # The headings of Markdown files as RDoc reads them. It reads each heading
+    # once, however many pages have it.
+    class RDocHeadings
+      @anchors: Hash[String, Array[RDocAnchor]]
+
+      # Matches a character that commonmarker escapes and RDoc doesn't
+      # unescape, and captures it.
+      ESCAPED: Regexp
+
+      # No headings read.
+      def initialize: () -> void
+
+      # The anchor of the heading +node+, in an array, which is empty when RDoc
+      # doesn't read the node as a heading.
+      def anchors: (Commonmarker::Node node) -> Array[RDocAnchor]
+
+      private
+
+      def read: (String markdown) -> Array[RDocAnchor]
+    end
+  end
+end

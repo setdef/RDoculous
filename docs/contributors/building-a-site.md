@@ -96,6 +96,12 @@ RDoculous reads a Markdown file's bytes itself, with replacement characters wher
 
 Headings keep GitHub's ids, with GitHub's `user-content-` prefix, so no heading can take an id that a theme uses. commonmarker's nodes don't expose ids, so RDoculous takes them from a rendering of the page.
 
+Before each heading is an empty `<a>` with the two ids that RDoc gives the heading, such as `set-up` and `label-Set+up`. So the links that RDoc makes in comments lead to the heading, and so do links on other sites to docs that `rdoc` built (#248).
+
+- **The page has RDoc's ids, and RDoc's links stay as they are.** Changing the links would do nothing for other sites, and a module could change the link of `docs/guide.md@Set+up` only by editing the HTML that RDoc's formatter returns.
+- **The newer id is the `<a>`'s `name`,** because a theme can have the same id, as Aliki has `table-of-contents`, and its style sheet and scripts look for ids. A browser takes an element with the id over one with the name, so in that case `rdoculous.js` is what scrolls to the heading.
+- **RDoc reads each heading alone, from the Markdown that commonmarker writes of it.** In 337 Markdown files of gems, 8,126 of the 8,131 headings got the ids that RDoc gives them when it reads the whole file, in a tenth of the time (checked 2026-12-27 with RDoc 8.1.0 and commonmarker 3.0.1).
+
 ### Front matter
 
 GitHub's file view shows YAML front matter as a table (checked 2026-12-17 on a file of setdef/CrossLint's ADRs and one of github/docs), though its Markdown API renders the same text as a thematic break and a heading. RDoculous follows the file view, because a page is listed by its first heading, and the sidebar would otherwise list every ADR by its `status` and `date`.
@@ -120,7 +126,8 @@ Traps:
 
 - No browser is part of the gate. After a change to how RDoculous pairs tags, parse random raw HTML in a browser, and look for text that ends an element around it or leaves one open.
 - A browser gives up on an end tag such as `</b>` with eight blocks open inside its element, so an unclosed `<b>` around that many can still reach the rest of the page.
-- An id in raw HTML that starts with `user-content-`, or looks like a footnote's (`fn-1`), stays as written, since RDoculous can't tell it from one commonmarker wrote.
+- An id in raw HTML that starts with `user-content-`, or looks like a footnote's (`fn-1`), stays as written, since RDoculous can't tell it from one commonmarker wrote. So does each id and name of an `<a class="legacy-anchor">`, which is the class of the `<a>` with RDoc's ids.
+- A browser ends an `<a>` where another starts, so raw HTML that puts a link around a Markdown heading doesn't make the heading a link.
 - html-pipeline caps the sanitizer's memory at 5 MB for a page (#62).
 - selma 0.5.4 removes a relative URL without a slash, such as `chart.png` (#56), so RDoculous writes `./` before it. A URL that is only a query, such as `?plain=1`, is still lost.
 - selma reads a whole `srcset` as one URL, so it checks the scheme of the first alone (checked 2026-12-25 with selma 0.5.4).

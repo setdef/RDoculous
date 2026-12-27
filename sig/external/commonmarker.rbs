@@ -73,6 +73,9 @@ class Commonmarker
     # node out.
     def replace: (Node other) -> void
 
+    # Puts +other+ before this node in the node that holds this one.
+    def insert_before: (Node other) -> void
+
     # Takes this node out of its document.
     def delete: () -> void
 
