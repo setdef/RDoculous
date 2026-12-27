@@ -9,7 +9,7 @@ require "digest"
 # The app's gems that a Mac compiles with `fledge vendor`, for Linux to build
 # the macOS app from. macos.yml uploads them as a workflow artifact whose name
 # says what they were compiled from, so that a commit which moves one of them
-# never gets another commit's. docs/contributors/releasing.md says when.
+# never gets another commit's. docs/contributors/building-the-app.md says why.
 module MacGems
   # The version in mise.toml of the Fledge that builds the macOS app.
   FLEDGE = %r{^\[\[tools\."github:setdef/Fledge"\]\]\nversion = "([^"]+)"\nos = \[[^\]]*"macos/arm64"}

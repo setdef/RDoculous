@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # The full build, for pushes to trunk in batches, for each pushed version
-# tag, and for runs that Cutter's workflows start: the gate on every
-# platform a release ships an app for, and the app built on each and run
-# from its archive, and the verification of the tests by Poka-Yoke
-# Mutation. Its last job calls Cutter's release workflow, which
+# tag, and for runs that Cutter's workflows start: the gate on Linux and
+# Windows, and the app built on each and run from its archive; the macOS app,
+# built on Linux; and the verification of the tests by Poka-Yoke Mutation. Its
+# last job calls Cutter's release workflow, which
 # releases the run's commit when every other job passed and CHANGELOG.md
 # lists something new. docs/contributors/releasing.md says how it fits
 # with the Gate workflow (gate.yml) and the build cop (build-cop.yml).
@@ -244,6 +244,70 @@ jobs:
           # The archive is compressed already.
           compression-level: 0
 
+  # The macOS app, built on Linux, so that no release waits for a macOS runner.
+  # Only a Mac compiles the app's gems for macOS, so the job takes them from
+  # the newest run of macos.yml that compiled this commit's. macos.yml also runs
+  # the gate and the app on macOS. docs/contributors/building-the-app.md says
+  # what to do before a commit that moves one of those gems, or Fledge.
+  mac-app:
+    name: App (arm64-darwin)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # As in gate.yml.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        env:
+          LOCKS: ${{ hashFiles('Gemfile.lock') }}
+        with:
+          version: 2026.12.7
+          install: false
+          cache_save_post: true
+          cache_key: "{{default}}-{{env.LOCKS}}"
+
+      - name: Set up
+        run: bin/setup
+
+      - name: Download the gems that a Mac compiled
+        timeout-minutes: 5
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(mise x -- bundle exec rake mac_gems)
+          echo "Looking for the artifact ${name} of ${GH_REPO}" >&2
+          run=$(gh api "repos/${GH_REPO}/actions/artifacts?name=${name}&per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not)] | max_by(.created_at) | .workflow_run.id // empty')
+          if [[ -z ${run} ]]; then
+            echo "::error title=No gems compiled for macOS::No run of macos.yml has uploaded ${name}, the app's gems at this commit's versions. Start macos.yml on this commit, and run this job again once it passes."
+            exit 1
+          fi
+          echo "Downloading ${name} from the run ${run} of ${GH_REPO}" >&2
+          gh run download "${run}" --name "${name}" --dir vendor/fledge
+
+      - name: Download the source of the crates under MPL-2.0
+        run: mise x -- bundle exec rake sources
+
+      # Fledge stops when a gem's file is damaged, or was compiled from
+      # anything but what this commit has.
+      - name: Build the app
+        run: BUNDLE_WITHOUT=check mise x -- fledge build --target arm64-darwin --out build/dist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-arm64-darwin
+          path: build/dist/rdoculous-arm64-darwin.tar.gz
+          if-no-files-found: error
+          # As in the app job.
+          overwrite: true
+          compression-level: 0
+
   # Poka-Yoke Mutation runs the tests once for each defect it puts into the
   # code, far longer than the gate takes, so it runs apart from the gate, on
   # Linux alone. `rake pym` fails when the miss rate is over andon in
@@ -297,7 +361,7 @@ jobs:
   # publishes. Its pattern leaves out Cutter's cutter-version artifact.
   collect:
     name: Collect the apps
-    needs: [app]
+    needs: [app, mac-app]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -319,7 +383,7 @@ jobs:
   # nothing, passes no environment.
   release:
     name: Release
-    needs: [version, zero, app, collect, pym]
+    needs: [version, zero, app, mac-app, collect, pym]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
     permissions:

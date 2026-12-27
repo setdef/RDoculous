@@ -10,7 +10,7 @@ This page is for people who change RDoculous's GitHub Actions workflows or its r
 ## Three workflows
 
 - **Gate** (`gate.yml`) runs the gate on Linux, once for each push to trunk.
-- **CI** (`ci.yml`) runs the gate on every platform a release ships an app for, builds and runs each app, and runs Poka-Yoke Mutation. Then it releases, and publishes RDoculous's docs site. Pushes that arrive during a run are tested together in the next one.
+- **CI** (`ci.yml`) runs the gate on Linux and Windows, builds the app for each platform and runs all but the macOS one, and runs Poka-Yoke Mutation. Then it releases, and publishes RDoculous's docs site. Pushes that arrive during a run are tested together in the next one.
 - **Build cop** (`build-cop.yml`) finds and reverts the commit that broke trunk after either of the others fails.
 
 Gate is separate from CI so that each push has a verdict within minutes. GitHub ends a run only when its slowest job ends, and CI's app builds take minutes after the gate. The build cop needs that verdict too, since a red CI run can cover several commits.
@@ -47,11 +47,11 @@ Before a release, Cutter writes its version into `version.rb`, `Gemfile.lock`, a
 
 RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0, but it would release a `v1.0.0` tag that a person pushed, so a job of CI fails that tag's run.
 
-A release ships an app for Linux and for Windows, each on x86_64 and ARM64. It ships an app only for a platform on which CI runs the gate, so every app passed its tests on the system it ships for. Each platform is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row.
+A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
 
 ## The weekly run on macOS
 
-A release has no macOS app, and CI doesn't run on macOS, since GitHub often has no macOS runner for a job, and a release would wait for one. `macos.yml` runs the gate on macOS, builds the app there, and runs it from its archive, once a week and when a maintainer starts it, so that a change that breaks RDoculous on macOS doesn't go unnoticed. Nothing waits for it: no push, no release, and not the build cop, which reads only the runs of CI and Gate. It also uploads the app's gems, compiled for macOS, as a workflow artifact, since only a Mac can compile them.
+CI doesn't run on macOS, since GitHub often has no macOS runner for a job, and a release would wait for one. `macos.yml` runs the gate on macOS, builds the app there, and runs it from its archive, once a week and when a maintainer starts it, so that a change that breaks RDoculous on macOS doesn't go unnoticed. Nothing waits for it: no push, no release, and not the build cop, which reads only the runs of CI and Gate. It also uploads the app's gems, compiled for macOS, which CI [builds the macOS app from](building-the-app.md#the-macos-app-is-built-on-linux). Start it by hand [before you move Fledge or a gem with an extension](building-the-app.md#before-you-move-fledge-or-a-gem-with-an-extension).
 
 A failed run doesn't file an issue. GitHub notifies the account that created the workflow, or that changed its cron line since, and, for a run started by hand, whoever started it. Anyone else finds the failure among the workflow's runs in the repository's Actions tab.
 

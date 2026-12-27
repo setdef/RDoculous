@@ -23,10 +23,11 @@ class NoticesTest < Minitest::Test
     assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write LICENSE-crates.txt again"
   end
 
-  def test_the_notices_cover_every_platform_of_ci_s_app_job
-    rows = YAML.safe_load_file(File.join(ROOT, ".github/workflows/ci.yml")).dig("jobs", "app", "strategy", "matrix", "include")
+  def test_the_notices_cover_every_platform_that_ci_builds_an_app_for
+    jobs = YAML.safe_load_file(File.join(ROOT, ".github/workflows/ci.yml")).fetch("jobs")
+    platforms = jobs.dig("app", "strategy", "matrix", "include").map { it["platform"] } << jobs.dig("mac-app", "steps").last.dig("with", "name").delete_prefix("app-")
 
-    assert_equal rows.map { it["platform"] }.sort, Notices::TARGETS.keys.sort
+    assert_equal platforms.sort, Notices::TARGETS.keys.sort
   end
 
   def test_the_app_s_gems_that_compile_crates_are_found_by_their_cargo_lock

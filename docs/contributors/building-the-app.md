@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How RDoculous builds its app
 
-This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. Fledge's, mise's, and Rust's documentation say what those tools do; this page says how RDoculous uses them, and why. The steps that build the app are in the `app` job of `.github/workflows/ci.yml`, after `bin/setup`. `.github/workflows/macos.yml` has them for macOS, for which no release has an app ([the weekly run on macOS](releasing.md#the-weekly-run-on-macos)).
+This page is for people who change how RDoculous becomes a [Fledge](https://github.com/setdef/Fledge) app. Fledge's, mise's, and Rust's documentation say what those tools do; this page says how RDoculous uses them, and why. The steps that build the app are in `.github/workflows/ci.yml`, after `bin/setup`: in the `app` job for Linux and Windows, and in the `mac-app` job for macOS.
 
 ## What goes into the app
 
@@ -37,6 +37,23 @@ The `aarch64-linux` app needs glibc 2.39, as Fledge's default runtime for that p
 
 - **Fledge's opt-in runtime for ARM64 Linux** runs on glibc 2.28. Every platform's app would then build on an opt-in runtime, which contains components under the LGPL, CPL-1.0, MPL-2.0, and CC-BY-2.5, and the ARM64 app would also carry glibc's start code and about 19 MB of its source (Fledge's `fledge.kdl` reference, "accept-additional-license-obligations").
 - **Dropping `aarch64-linux`** would leave every ARM64 Linux user without an app.
+
+## The macOS app is built on Linux
+
+GitHub often has no macOS runner for a job, so a release that needed one would wait for it. Fledge builds the macOS app on Linux, all but the extensions of commonmarker, selma, ferro-kdl, and ferro-usage_lib, which only a Mac can compile. `macos.yml` compiles them with `fledge vendor` and uploads them as a workflow artifact, and CI's `mac-app` job downloads them.
+
+- **The artifact's name says what the gems were compiled from.** `rake mac_gems` makes it from what Fledge compiles a gem again for: the versions of the gems with an extension, those of the gems they depend on, and the version of Fledge, since each one brings its Ruby. So a commit that moves one of them doesn't get the gems of another commit, and the commits before it still get theirs.
+- **The gems are an artifact, not a cache entry or files of the repository.** GitHub evicts cache entries once a repository has more than 10 GB of them, and a commit that moved nothing would then fail. Committed, the gems would add several megabytes to the repository's history with each move, and selma's contains crates under MPL-2.0, a copyleft license.
+- **GitHub keeps an artifact of a public repository for 90 days at most,** and each weekly run of `macos.yml` uploads another. So a commit that moved nothing finds its gems unless `macos.yml` has failed for 90 days.
+- **CI doesn't run the macOS app,** which takes a Mac. `macos.yml` runs an app that Fledge built from the same files. The app that CI builds has other signatures, since Fledge signs a macOS app ad hoc on Linux.
+
+### Before you move Fledge or a gem with an extension
+
+When a commit moves one of these, and `macos.yml` hasn't compiled the gems for it, CI's `mac-app` job fails, and the build cop reverts the commit. So run `macos.yml` before you push it to trunk:
+
+1. Run `bundle exec rake mac_gems` on trunk and on your commit. If it prints the same name for both, you're done.
+2. Push your commit to a throwaway branch, and start `macos.yml` on it: `gh workflow run macos.yml --ref BRANCH`.
+3. When the run has passed, push the commit to trunk, and delete the branch. When GitHub can't find a macOS runner for a run, it ends the run as failed, which took it 33 minutes on 2026-12-27, and the run's page says that the job "was not acquired by Runner". Run it again until a runner takes it.
 
 ## The Windows app is built with mise's MSYS2
 

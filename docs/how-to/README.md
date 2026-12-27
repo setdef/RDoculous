@@ -9,7 +9,7 @@ Each guide takes you to one goal in your project. All but the first assume that 
 
 ## Get your docs online
 
-- [How to install RDoculous](install-rdoculous.md) on Linux or Windows, or on a CI runner.
+- [How to install RDoculous](install-rdoculous.md) on Linux, macOS, or Windows, or on a CI runner.
 - [How to publish your docs](publish-your-docs.md) to GitHub Pages or another web host, each time you release. If the same docs are at two addresses, it also covers which one search engines show.
 - [How to check your docs before you publish them](check-your-docs.md), on your computer and in CI, so that a broken link doesn't hold up the docs of a release.
 

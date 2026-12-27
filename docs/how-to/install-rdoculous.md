@@ -13,10 +13,11 @@ Find the archive for your system. Each one is in [the latest release](https://gi
 | - | - |
 | Linux on x86_64, with glibc 2.28 or later | `rdoculous-x86_64-linux.tar.gz` |
 | Linux on ARM64, with glibc 2.39 or later | `rdoculous-aarch64-linux.tar.gz` |
+| macOS 26 or later, on Apple silicon | `rdoculous-arm64-darwin.tar.gz` |
 | Windows on x64 | `rdoculous-x64-mingw-ucrt.zip` |
 | Windows on ARM64 | `rdoculous-aarch64-mingw-ucrt.zip` |
 
-`ldd --version` prints your glibc version. Debian 10 has 2.28, and Ubuntu 24.04 has 2.39. Alpine and other systems with musl can't run RDoculous.
+`ldd --version` prints your glibc version. Debian 10 has 2.28, and Ubuntu 24.04 has 2.39. Alpine and other systems with musl can't run RDoculous, and neither can a Mac with an Intel processor.
 
 ## If your project uses mise
 
@@ -36,6 +37,7 @@ bin_path = "."
 [tools."github:setdef/RDoculous".platforms]
 linux-x64 = { asset_pattern = "rdoculous-x86_64-linux.tar.gz" }
 linux-arm64 = { asset_pattern = "rdoculous-aarch64-linux.tar.gz" }
+macos-arm64 = { asset_pattern = "rdoculous-arm64-darwin.tar.gz" }
 windows-x64 = { asset_pattern = "rdoculous-x64-mingw-ucrt.zip" }
 windows-arm64 = { asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip" }
 ```
@@ -43,9 +45,9 @@ windows-arm64 = { asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip" }
 
 Then run `mise install`. Everyone on the project gets the same version, on any of these systems. [mise](https://mise.jdx.dev/) downloads the archive, checks it, and puts `rdoculous` on your `PATH`.
 
-## On Linux
+## On Linux or macOS
 
-1. Download the archive and the checksums. On ARM64, write `aarch64` for `x86_64` in every command here.
+1. Download the archive and the checksums. In every command here, write `aarch64-linux` for `x86_64-linux` on ARM64 Linux, and `arm64-darwin` on macOS.
 
    <!--
    SPDX-SnippetBegin
@@ -57,7 +59,7 @@ Then run `mise install`. Everyone on the project gets the same version, on any o
    ```
    <!-- SPDX-SnippetEnd -->
 
-2. Check the archive. The command prints `rdoculous-x86_64-linux.tar.gz: OK`.
+2. Check the archive. The command prints `rdoculous-x86_64-linux.tar.gz: OK`. On macOS, write `shasum -a 256` for `sha256sum`.
 
    <!--
    SPDX-SnippetBegin
@@ -84,6 +86,30 @@ Then run `mise install`. Everyone on the project gets the same version, on any o
    <!-- SPDX-SnippetEnd -->
 
    Keep the unpacked folder whole: the command needs the files beside it.
+
+4. If your shell doesn't find `rdoculous`, put `~/.local/bin` on your `PATH`, as a new Mac needs. In zsh, the shell of macOS, add this line to `~/.zshrc` and open a new terminal:
+
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
+   ```sh
+   export PATH="$HOME/.local/bin:$PATH"
+   ```
+   <!-- SPDX-SnippetEnd -->
+
+If you download the archive for macOS in a web browser instead, macOS ends `rdoculous` before it prints anything, because the browser marks what it downloads. Take the mark off the unpacked folder:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+xattr -dr com.apple.quarantine ~/.local/opt/rdoculous-arm64-darwin
+```
+<!-- SPDX-SnippetEnd -->
 
 ## On Windows
 

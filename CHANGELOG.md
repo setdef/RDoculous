@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A release has an app for macOS 26 and later on Apple silicon, `rdoculous-arm64-darwin.tar.gz`, as releases up to 0.9.2 had. [How to install RDoculous](docs/how-to/install-rdoculous.md) has the commands. If your project installs RDoculous with mise and gives each platform's archive, add `macos-arm64 = { asset_pattern = "rdoculous-arm64-darwin.tar.gz" }`.
+
 ### Fixed
 
 - In the folio and kumiko themes, a path under "Defined in" on a class's page breaks after a folder. Before, it broke anywhere, such as in "release.r" and "b".

@@ -29,13 +29,14 @@ module Notices
   # available as source: MPL-2.0's section 3.2(a).
   SOURCE_LICENSES = %w[MPL-2.0].freeze
 
-  # The platforms that a release ships an app for, the rows of ci.yml's app
-  # job, by the target that Rust compiles each one's extensions for.
+  # The platforms that a release ships an app for, each with the target that
+  # Rust compiles its extensions for.
   TARGETS = {
     "x86_64-linux" => "x86_64-unknown-linux-gnu",
     "aarch64-linux" => "aarch64-unknown-linux-gnu",
     "x64-mingw-ucrt" => "x86_64-pc-windows-gnu",
     "aarch64-mingw-ucrt" => "aarch64-pc-windows-gnullvm",
+    "arm64-darwin" => "aarch64-apple-darwin",
   }.freeze
 
   # A gem of the app whose extension cargo builds from the Cargo.lock that the
