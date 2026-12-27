@@ -26,7 +26,7 @@ module RDoculous
         # page whose Markdown file one of them replaces is written again,
         # without a link to it.
         @left_out = @clashes.pages
-        @drafts.fetch_values(*@left_out.to_a).each(&:call)
+        Silence.during { @drafts.fetch_values(*@left_out.to_a).each(&:call) }
       end
     end
   end

@@ -41,8 +41,8 @@ module RDoculous
 
     private def rewrite(site)
       # The run that wrote the version's own folder has reported what it left
-      # out.
-      Reference.new(look: @look, version: @version, folder:).write(site)
+      # out, and printed RDoc's warnings.
+      Silence.during { Reference.new(look: @look, version: @version, folder:).write(site) }
     end
   end
 end

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Keeps RDoc quiet while a build repeats work whose warnings it has printed.
+  module Silence
+    # Returns what the block returns. Drops what the block writes on $stdout and
+    # $stderr.
+    def self.during: [T] () { () -> T } -> T
+
+    # Has Ruby print on +out+ and +err+.
+    def self.direct: (IO out, IO err) -> void
+  end
+end
