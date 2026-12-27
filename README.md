@@ -25,7 +25,7 @@ Every release makes your docs wrong for somebody. Until you publish them again, 
 - **Write for GitHub, and you're done.** With `rdoc`, a GitHub warning is a quotation that starts with "[!WARNING]". With RDoculous, alerts, footnotes, emoji, math, and [Mermaid](https://mermaid.js.org/) diagrams look the way they do on GitHub.
 - **Your address, your look.** [RubyDoc.info](https://www.rubydoc.info/) puts your docs on its site, in its design. With RDoculous, they're at an address of yours, in one of three themes, with your style sheet and your sidebar.
 - **One site for your guides and your classes.** With [Jekyll](https://jekyllrb.com/) or [VitePress](https://vitepress.dev/), you get your guides, and have to find another tool for your API reference. With RDoculous, both share a sidebar, and a guide can link to a class.
-- **AI agents welcome, too.** Every guide and every class has a copy in Markdown to paste into a conversation, with each method's signature and types. Every version has an `llms.txt` that leads an agent to the right one.
+- **AI agents welcome, too.** Every guide and every class has a copy in Markdown to paste into a conversation, with each method's signature and types. Every version has an `llms.txt` that lists its copies for an agent.
 
 ## Example
 
