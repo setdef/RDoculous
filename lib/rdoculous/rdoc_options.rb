@@ -19,15 +19,17 @@ module RDoculous
 
     def loaded = @text.empty? ? RDoc::Options.new : Dir.mktmpdir { Folder.new(it).holding(@text).options }
 
-    def title = loaded.title
+    def title = for_a_site.title
 
-    def main_pages = [loaded.main_page].compact.flat_map { [it, pages_folder.whole(it)] }
+    def main_pages = for_a_site.main_pages
 
-    def pages_folder = PagesFolder.at(loaded.page_dir || ".")
+    def pages_folder = for_a_site.pages_folder
 
-    def canonical_root = loaded.canonical_root
+    def canonical_root = for_a_site.canonical_root
 
-    def static_path = OptionPaths.new(paths: loaded.static_path)
+    def static_path = for_a_site.static_path
+
+    def for_a_site = @for_a_site ||= ForASite.new(options: loaded)
 
     def for_a_run = loaded.tap { it.override(Overrides.of(it)) }
 
