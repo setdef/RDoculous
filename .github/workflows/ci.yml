@@ -56,7 +56,7 @@ jobs:
   # releases only what this job named, and both pin one commit of Cutter.
   version:
     name: Version
-    uses: setdef/Cutter/.github/workflows/version.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
+    uses: setdef/Cutter/.github/workflows/version.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
     permissions:
       contents: read
 
@@ -93,7 +93,7 @@ jobs:
   # is false and kind is empty for every commit.
   proven:
     name: Proven already
-    uses: setdef/Cutter/.github/workflows/proven.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
+    uses: setdef/Cutter/.github/workflows/proven.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
     permissions:
       contents: read
       actions: read
@@ -374,7 +374,7 @@ jobs:
     name: Release
     needs: [version, zero, proven, app, mac-app, collect]
     if: ${{ !cancelled() }}
-    uses: setdef/Cutter/.github/workflows/release.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
+    uses: setdef/Cutter/.github/workflows/release.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
     permissions:
       contents: write
       actions: write
