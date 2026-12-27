@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to keep files out of your docs
 
-Your site has docs of [every file that `rdoc` would document](../reference/site.md#files-that-get-pages): the classes in your Ruby and C files, a page for each Markdown file, and a page for each other text file, such as `LICENSE` or `Rakefile`, in every folder but `test` and `spec`. Some of those aren't for your readers: tools, instructions for AI agents, notes for contributors, drafts, or the insides of your library.
+Your site has docs of [every file that `rdoc` would document](../reference/site.md#files-that-get-pages): the classes in your Ruby and C files, a page for each Markdown file, and a page for each other text file, such as `LICENSE` or `Rakefile`, in every folder but `test` and `spec`. Some of those aren't for your readers: code of other projects, tools, instructions for AI agents, notes for contributors, drafts, or the insides of your library.
 
 Everything here goes in `.config/rdoculous/config.kdl`, except a `.document` file and `:nodoc:`.
 
@@ -40,9 +40,11 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```kdl
-exclude "Gemfile*" "LICENSE" "Rakefile" "bin" "ext" "web"
+exclude "Gemfile*" "LICENSE" "Rakefile" "bin" "ext" "vendor" "web"
 ```
 <!-- SPDX-SnippetEnd -->
+
+Start with code of other projects, such as in `vendor/`, since that can be most of a repository. In a gem whose old releases each have about 120 such files, a site of 14 releases has 2,763 pages and takes 59 seconds to build. With `exclude` for them and the project's tools, it has 691 pages and takes 29 seconds.
 
 ## Decide between leaving out and hiding
 
