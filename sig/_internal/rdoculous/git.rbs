@@ -34,7 +34,7 @@ module RDoculous
     def prefix: () -> String
 
     # The contents, as bytes, of the blobs named +ids+, in that order, read by
-    # one run of git. Each must exist.
+    # one run of git, or by none without +ids+. Each must exist.
     def blobs: (Array[String] ids) -> Array[String]
 
     private

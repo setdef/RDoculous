@@ -23,7 +23,7 @@ module RDoculous
 
     def prefix = text(%w[rev-parse --show-prefix]).chomp
 
-    def blobs(ids) = Blobs.new(run("cat-file", "--batch", input: lines(ids))).to_a
+    def blobs(ids) = ids.empty? ? [] : Blobs.new(run("cat-file", "--batch", input: lines(ids))).to_a
 
     private def lines(ids) = ids.map { "#{it}\n" }.join
   end
