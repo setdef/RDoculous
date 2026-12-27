@@ -5,6 +5,7 @@ module RDoculous
   # Trunk, with the files of the commit that HEAD points to, or of the folder
   # of a project that git can't read. It satisfies _Version.
   class Trunk
+    include AtRevision
     include Documented
 
     # The site's folder for trunk's docs, unless the root setting gives

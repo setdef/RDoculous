@@ -7,6 +7,7 @@
 
 module RDoculous
   class Trunk
+    include AtRevision
     include Documented
 
     FOLDER = SiteFolder.new(["trunk"])

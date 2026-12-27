@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What AtRevision needs of a version.
+  interface _Revised
+    # The version's files.
+    def revision: () -> _Revision
+  end
+
+  # What a version has as its revision has it.
+  module AtRevision : _Revised
+    # The path of each of the version's files, from the project's root.
+    def listed: () -> Array[String]
+
+    # The contents, as bytes, of each of +paths+ that the version has, by its
+    # path.
+    def read: (Array[String] paths) -> Hash[String, String]
+
+    # Where the version's files are on the web.
+    def hosting: () -> _Hosting
+
+    # The repository around the project's root.
+    def surroundings: () -> Surroundings
+
+    # RDoc's options in the version's .rdoc_options.
+    def rdoc_options: () -> RDocOptions
+  end
+end

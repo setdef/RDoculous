@@ -7,6 +7,7 @@
 
 module RDoculous
   class Release
+    include AtRevision
     include Documented
 
     attr_reader :revision, :sources, :folder

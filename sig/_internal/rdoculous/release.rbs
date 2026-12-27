@@ -5,6 +5,7 @@ module RDoculous
   # A released version of a project, with the files of its tag. It satisfies
   # _Version.
   class Release
+    include AtRevision
     include Documented
 
     @tag: Tag

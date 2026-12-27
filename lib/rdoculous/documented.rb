@@ -7,16 +7,6 @@
 
 module RDoculous
   module Documented
-    def listed = revision.listed
-
-    def read(paths) = revision.read(paths)
-
-    def hosting = revision.hosting
-
-    def surroundings = revision.surroundings
-
-    def rdoc_options = revision.rdoc_options
-
     def files = read(sources.with(main_page:).among(listed))
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })
