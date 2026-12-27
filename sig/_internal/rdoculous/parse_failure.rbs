@@ -8,12 +8,12 @@ module RDoculous
     BUFFER_NAME: String
 
     # The failure that raised +error+.
-    def self.new: (error: StandardError) -> instance
+    def self.new: (error: Exception) -> instance
 
-    def initialize: (error: StandardError) -> void
+    def initialize: (error: Exception) -> void
 
     # What the parser raised.
-    attr_reader error: StandardError
+    attr_reader error: Exception
 
     # The reason in one line, without a file name. It starts with the line and
     # column when RBS gives them.

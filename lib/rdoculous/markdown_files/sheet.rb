@@ -13,10 +13,13 @@ module RDoculous
       def path = Counterpart.path(page)
 
       def text
-        # The version comes first for a reader who gets only the start of the
-        # file.
-        Manuscript.new(blocks: [first_line, *subject.blocks]).text
+        written
+      rescue Commonmarker::NestingDepthExceededError, SystemStackError
+        with(subject: TooDeep.new(path: page)).text
       end
+
+      # The version comes first for a reader who gets only the start of the file.
+      private def written = Manuscript.new(blocks: [first_line, *subject.blocks]).text
 
       private def first_line = FirstLine.new(title:, page:, standing:).node
     end

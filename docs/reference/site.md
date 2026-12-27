@@ -73,6 +73,8 @@ rdoculous: v2: leaving out sig/broken.rbs, which RDoc can't parse: 1:6...1:7: Sy
 ```
 <!-- SPDX-SnippetEnd -->
 
+RDoculous leaves out a page in the same way when it has hundreds of lists inside each other, too deep for RDoc to follow. RDoc can find that many in a long file of another markup, such as AsciiDoc, and `rdoc` stops there with "stack level too deep".
+
 ### Outside a Git repository
 
 When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, [built from the files on disk](../explanation/your-code.md#what-it-could-publish-by-accident). [The same files get pages](#files-that-get-pages) as in a repository, committed or not. RDoculous says so before it builds.
@@ -103,7 +105,7 @@ In a comment or an `.rdoc` file, an address leads from the comment's page, as wi
 
 ## Files for AI agents
 
-- **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.
+- **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. The copy of a page with hundreds of lists inside each other has a link to the page in place of the text. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.
 - **Every version has an `llms.txt`,** in the format of [the llms.txt proposal](https://llmstxt.org/), with a link to each copy in the order of the sidebar.
 - **The project's summary is in each `llms.txt`** when the project's root has one gemspec, whose `summary` is a plain string.
 

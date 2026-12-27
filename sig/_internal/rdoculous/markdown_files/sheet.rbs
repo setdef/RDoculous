@@ -35,10 +35,13 @@ module RDoculous
       # The file's path in the version, such as doc/guide_md.md.
       def path: () -> String
 
-      # The file's text: the FirstLine, then what the page has.
+      # The file's text: the FirstLine, then what the page has, or TooDeep when
+      # commonmarker or Ruby's stack can't take how deep the page's lists nest.
       def text: () -> String
 
       private
+
+      def written: () -> String
 
       def first_line: () -> Commonmarker::Node
     end

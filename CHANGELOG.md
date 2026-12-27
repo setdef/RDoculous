@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A build leaves out a file whose lists nest too deep for RDoc, and names it, as it does with a file that RDoc can't parse. RDoc can read such lists in a long AsciiDoc file, and `rdoc` then stops with "stack level too deep". The Markdown copy of a page whose lists nest too deep for Markdown has a link to the page in place of its text. Before, each of them ended the build with a Ruby backtrace.
 - A build doesn't stop at code in a comment or an `.rdoc` file that RDoc makes a link of, such as `row[i]` or `ENV['PORT']`. It prints the texts that lead nowhere, each once with a page that has it, says how to write them as code, and goes on. `{text}[target]` counts as a link whatever its target is, and `word[target]` only when the target is a URL, or a file's path or name with its extension, such as `docs/guide.md`. A web address without `https://` by itself in the text, such as `www.example.com`, doesn't count either. `check-links #false` turns off these lines too.
 - In a gem's folder, a link in RDoc's `link:` scheme to a file elsewhere in the repository, such as `link:../../CONTRIBUTING.md`, leads to it on GitHub, GitLab.com, or Codeberg, as other links do. Before, it stopped the build as a link that leads nowhere.
 - In a Markdown file, the `id` or `name` of raw HTML with the class `legacy-anchor` gets the `user-content-` prefix, as on GitHub, unless it is on an `<a>`. Before, an element such as `<div class="legacy-anchor" id="search">` kept the id as written.

@@ -10,6 +10,11 @@ module RDoculous
 
   # Makes a run leave out a file that RDoc can't parse, and go on.
   module UnparseableFiles : _ChoosingParsersOfFiles
+    # Goes through the text of +file+, a page, as deep as its lists nest. Raises
+    # SystemStackError when they nest deeper than RDoc can follow. Does nothing for
+    # a file of code.
+    def self.follow: (RDoc::TopLevel file) -> untyped
+
     # RDoc's parser of a file, with Scanning, or nil when RDoc has none.
     def for: (*untyped) -> RDoc::Parser?
 
@@ -24,8 +29,9 @@ module RDoculous
       @top_level: RDoc::TopLevel
       @store: RDoc::Store
 
-      # Parses the file into the store. When the parser fails, takes the file
-      # out of the store and notes why (LeftOut). Raises only RDoculous'
+      # Parses the file into the store. When the parser fails, or the file is a
+      # page that RDoc can't write (UnparseableFiles.follow), takes the file out of
+      # the store and notes why (LeftOut). Raises only RDoculous'
       # Error, for a file that must stop the build.
       def scan: () -> untyped
     end

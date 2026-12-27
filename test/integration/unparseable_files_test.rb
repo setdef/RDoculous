@@ -5,6 +5,7 @@
 
 require "stringio"
 require_relative "../test_helper"
+require_relative "../support/nested_lists"
 
 class UnparseableFilesTest < Minitest::Test
   Version = Data.define(:files) do
@@ -52,6 +53,14 @@ class UnparseableFilesTest < Minitest::Test
 
     refute_includes @err.string, "a.rbs"
     assert_match(%r{leaving out sig/event\.rbs, which RDoc can't parse: 3:0\.\.\.3:3: Syntax error}, @err.string)
+  end
+
+  # rdoc stops with "stack level too deep".
+  def test_leaves_out_a_page_whose_lists_nest_deeper_than_rdoc_can_follow
+    build("README.md" => "# Shop\n", "teas.txt" => NestedLists.of(2500))
+
+    assert_equal "rdoculous: v0.9.1: leaving out teas.txt, which RDoc can't parse: stack level too deep\n", @err.string
+    assert_equal %w[README_md.html index.html], Dir.glob("*.html", base: File.join(@site, "v0.9")).sort
   end
 
   def test_keeps_the_classes_of_the_files_it_can_parse

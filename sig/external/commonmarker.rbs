@@ -4,6 +4,10 @@
 # The part of commonmarker, Ruby's wrapper of comrak, a converter of GitHub
 # Flavored Markdown, that RDoculous calls.
 class Commonmarker
+  # Raised when a document's nodes nest deeper than commonmarker allows.
+  class NestingDepthExceededError < StandardError
+  end
+
   # A converter that parses and renders with +options+, a hash of comrak's
   # parse, render, and extension options.
   def initialize: (?options: Hash[Symbol, Hash[Symbol, bool | String]]) -> void

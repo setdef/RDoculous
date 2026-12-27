@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module MarkdownFiles
+    # What stands in the Markdown file of a page for a text that Markdown can't
+    # hold. It satisfies Sheet::_Subject.
+    class TooDeep < Data
+      # The start of the sentence that leads to the page.
+      REASON: String
+
+      # The page's path in the version.
+      attr_reader path: String
+
+      # What stands for the text of the page at +path+.
+      def self.new: (path: String) -> instance
+
+      def initialize: (path: String) -> void
+
+      # A sentence that leads to the page.
+      def blocks: () -> Array[Commonmarker::Node]
+    end
+  end
+end

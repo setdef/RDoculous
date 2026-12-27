@@ -196,6 +196,10 @@ Traps:
 
 **A file that RDoc can't parse is left out, and the build goes on.** RDoc stops at the first file whose parser raises, and old releases have files that today's parsers can't read, such as a signature that RBS rejects. A release can't change, so its project could never build a site. RDoculous's `Error` has to pass that rescue: a build that left out a file whose `:include:` leads outside the version would publish the rest.
 
+**A page whose lists nest too deep for RDoc is left out too.** RDoc takes AsciiDoc and code for text in its markup, and can find hundreds of lists inside each other there: 1,980 in RuboCop's `cops_style.adoc`, where `rdoc` 8.1.0 stops with a `SystemStackError` as it writes the pages (checked 2026-12-27). By then, other pages list the page, so RDoculous goes through each page's text once when RDoc has parsed it. That fails where writing the page would. On Linux and macOS, both `rdoc` and RDoculous get 1,912 lists deep. On Windows, whose stack is smaller, `rdoc` gets to 574 and RDoculous to 439, since its calls of RDoc start deeper in the stack.
+
+**A Markdown copy can hold less than its page,** because commonmarker allows 1,000 nodes inside each other, which is 500 lists. The page stays, as with `rdoc`, and its copy leads to it.
+
 **In a Markdown file, HTML that a browser could read in more than one way stops the build.** lol-html, which selma wraps, refuses HTML such as a `<script>` after an open `<frameset>`. It has a setting to read it anyway, and selma 0.5.4 never sets it (checked 2026-12-15 in both sources). selma raises a plain `RuntimeError`, so `HtmlPage::Ambiguity` is the one place that matches its message, and a test fails when selma rewords it.
 
 **In a comment, the page has such HTML as RDoc writes it.** RDoculous reads the raw HTML of a comment in Markdown only for what it adds, the link check and the copies of files, so it goes on without them for that HTML, and says so. The page's Markdown file leaves the HTML out, since RDoculous can't tell which of it the page hides.
