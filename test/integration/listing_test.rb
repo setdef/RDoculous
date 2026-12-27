@@ -27,13 +27,13 @@ class ListingTest < Minitest::Test
     rsync -a public/ shop:/var/www/
   SH
 
-  SCRIPTS = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.sh]))]))
+  SCRIPTS = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.sh])))]))
 
   CART = "module Shop\n  # A cart.\n  class Cart\n  end\nend\n"
 
   CART_TYPES = "module Shop\n  class Cart\n  end\nend\n"
 
-  CODE = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))]))
+  CODE = Parts.docs(sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.rb .rbs])))]))
 
   def test_parses_a_ruby_file_in_examples_as_an_example = assert_instance_of RDoculous::Listing, parser
 

@@ -19,7 +19,7 @@ module RDoculous
 
     def selects?(path) = holder(path).selects?(path)
 
-    def lists_file?(path) = holder(path).file_types.include?(path)
+    def lists_file?(path) = holder(path).file_rules.lists?(path)
 
     private def holder(path) = holders.holder(path) || catch_all
 

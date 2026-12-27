@@ -20,14 +20,14 @@ module RDoculous
     # The groups inside the section.
     attr_reader groups: Holders
 
-    # The types of the files that get a page showing their source.
-    attr_reader file_types: FileTypes
+    # What the docs have of the section's files.
+    attr_reader file_rules: FileRules
 
-    # The section titled +title+, named by Naming::PAGES, without groups or
-    # file types, unless they're given.
-    def self.new: (title: String?, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> instance
+    # The section titled +title+, named by Naming::PAGES, without groups and
+    # with FileRules::DEFAULT, unless they're given.
+    def self.new: (title: String?, ?naming: Naming::_Naming, ?groups: Holders, ?file_rules: FileRules) -> instance
 
-    def initialize: (title: String?, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> void
+    def initialize: (title: String?, ?naming: Naming::_Naming, ?groups: Holders, ?file_rules: FileRules) -> void
 
     # False.
     def covers?: (String _path) -> bool

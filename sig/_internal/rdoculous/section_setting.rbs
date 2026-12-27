@@ -32,7 +32,7 @@ module RDoculous
 
     def pattern: () -> PathPattern?
 
-    def file_types: () -> FileTypes
+    def file_rules: () -> FileRules
 
     def mode: () -> String?
 

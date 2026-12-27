@@ -29,7 +29,7 @@ class MarkdownFilesTest < Minitest::Test
 
   HOSTING = RDoculous::Hosting.new(root: "https://github.com/shop/shop/blob", ref: "v1.2.3", prefix: "")
 
-  SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)]))
+  SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))]))
 
   def setup = @site = Dir.mktmpdir("rdoculous-markdown-files-test-")
 

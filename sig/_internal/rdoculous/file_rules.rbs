@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What the docs have of the files that a section of the sidebar holds, besides
+  # the pages of its Markdown and RDoc files.
+  class FileRules < Data
+    # The rules of a section whose settings don't give any.
+    DEFAULT: FileRules
+
+    # The types of the files that get a page showing their source.
+    attr_reader listed: FileTypes
+
+    # The rules of a section with a listing for each of the types +listed+, by
+    # default none.
+    def self.new: (?listed: FileTypes) -> instance
+
+    def initialize: (?listed: FileTypes) -> void
+
+    # Whether the file at +path+, a path in the version, gets a page showing its
+    # source.
+    def lists?: (String path) -> bool
+  end
+end

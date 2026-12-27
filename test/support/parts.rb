@@ -26,7 +26,7 @@ module Parts
 
   def self.gem(*paths, **) = docs(surroundings: RDoculous::Surroundings.new(root: RDoculous::RootPath.new("gems/cart/"), files: Around.new(paths)), **)
 
-  def self.examples(**) = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]), **)
+  def self.examples(**) = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))]), **)
 
-  def self.scripts = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.js]))]))
+  def self.scripts = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.js])))]))
 end

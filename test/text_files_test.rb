@@ -19,7 +19,7 @@ class TextFilesTest < Minitest::Test
     Parsed.new(path: "test/cart_test_rb.html", http_url: "test/cart_test_rb.html", full_name: "test/cart_test.rb", page_name: "cart_test", comment: "# `cart_test.rb`\n"),
   ].freeze
 
-  SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: "Tests", pattern: RDoculous::PathPattern.new(text: "test/**"), file_types: RDoculous::FileTypes::RUBY)]))
+  SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: "Tests", pattern: RDoculous::PathPattern.new(text: "test/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))]))
 
   def test_names_a_section_s_source_file_by_its_name_and_any_other_page_by_its_title = assert_equal(
     [["Tests", ["Cart Test"]], ["Pages", ["Shop", "The guide", "<code>app.rb</code>"]]],

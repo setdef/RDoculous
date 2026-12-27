@@ -6,8 +6,8 @@
 #++
 
 module RDoculous
-  class CatchAllSection < Data.define(:title, :naming, :groups, :file_types)
-    def initialize(title:, naming: Naming::PAGES, groups: Holders::NONE, file_types: FileTypes::NONE) = super
+  class CatchAllSection < Data.define(:title, :naming, :groups, :file_rules)
+    def initialize(title:, naming: Naming::PAGES, groups: Holders::NONE, file_rules: FileRules::DEFAULT) = super
 
     PAGES_TITLE = "Pages"
 
@@ -15,7 +15,7 @@ module RDoculous
 
     def covers?(_path) = false
 
-    def selects?(path) = file_types.include?(path) || groups.selects?(path)
+    def selects?(path) = file_rules.lists?(path) || groups.selects?(path)
 
     def catch_all? = true
 

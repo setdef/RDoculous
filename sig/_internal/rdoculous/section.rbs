@@ -16,8 +16,8 @@ module RDoculous
     # version. False without a pattern.
     def covers?: (String path) -> bool
 
-    # The types of the files that get a page showing their source.
-    def file_types: () -> FileTypes
+    # What the docs have of the section's files.
+    def file_rules: () -> FileRules
 
     # Whether the docs have a page of the file at +path+, a path in the
     # version. Ask only the section that holds the file.
@@ -47,22 +47,23 @@ module RDoculous
     # The groups inside the section.
     attr_reader groups: Holders
 
-    # The types of the files that get a page showing their source.
-    attr_reader file_types: FileTypes
+    # What the docs have of the section's files.
+    attr_reader file_rules: FileRules
 
     # The section titled +title+ of the pages that +pattern+ covers, named by
-    # Naming::PAGES, without groups or file types, unless they're given.
-    def self.new: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> instance
+    # Naming::PAGES, without groups and with FileRules::DEFAULT, unless they're
+    # given.
+    def self.new: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_rules: FileRules) -> instance
 
-    def initialize: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_types: FileTypes) -> void
+    def initialize: (title: String?, pattern: PathPattern, ?naming: Naming::_Naming, ?groups: Holders, ?file_rules: FileRules) -> void
 
     # Whether the section's pattern covers the file at +path+, a path in the
     # version.
     def covers?: (String path) -> bool
 
     # Whether the docs have a page of the file at +path+, a path in the version
-    # that the section holds: true for a Markdown or RDoc file, or one of the
-    # section's file types.
+    # that the section holds: true for a Markdown or RDoc file, or one that its
+    # rules list.
     def selects?: (String path) -> bool
 
     # False.

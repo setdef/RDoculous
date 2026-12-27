@@ -51,14 +51,14 @@ class SectionsTest < Minitest::Test
     ruby = RDoculous::FileTypes.new(extensions: %w[.rb])
     RDoculous::Sections.new(all: [
       RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/drafts/**")),
-      RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: ruby),
-      RDoculous::CatchAllSection.new(title: "Learn More", file_types: ruby),
+      RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: ruby)),
+      RDoculous::CatchAllSection.new(title: "Learn More", file_rules: RDoculous::FileRules.new(listed: ruby)),
     ])
   end
 
-  private def reference_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.rb .rbs]))])
+  private def reference_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.rb .rbs])))])
 
-  private def page_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_types: RDoculous::FileTypes.new(extensions: %w[.md .rdoc .rb]))])
+  private def page_listing = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Code", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.md .rdoc .rb])))])
 
   private def sections(patterns, titles: []) = RDoculous::Sections.new(all: patterns.each_with_index.map { |pattern, index| RDoculous::Section.new(title: titles[index], pattern: RDoculous::PathPattern.new(text: pattern)) })
 

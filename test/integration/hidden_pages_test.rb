@@ -29,7 +29,7 @@ class HiddenPagesTest < Minitest::Test
 
   HIDDEN = %w[AGENTS.md docs/archived examples/verify_*].map { RDoculous::PathPattern.new(text: it) }
 
-  EXAMPLES = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)])
+  EXAMPLES = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))])
 
   # Each test builds its own docs. With a shared build, Poka-Yoke Mutation would
   # check the code that renders them with the first test alone.

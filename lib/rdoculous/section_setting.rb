@@ -17,7 +17,7 @@ module RDoculous
 
     private attr_reader :around
 
-    def section = pattern&.then { Section.new(title:, pattern: it, naming:, groups:, file_types:) } || CatchAllSection.new(title:, naming:, groups:, file_types:)
+    def section = pattern&.then { Section.new(title:, pattern: it, naming:, groups:, file_rules:) } || CatchAllSection.new(title:, naming:, groups:, file_rules:)
 
     private def naming = Naming.of(mode, @calls)
 
@@ -27,7 +27,7 @@ module RDoculous
 
     private def pattern = @setting.property("path")&.then { around.pattern(it) }
 
-    private def file_types = FileTypes.of(@setting.property("with-files"))
+    private def file_rules = FileRules.new(listed: FileTypes.of(@setting.property("with-files")))
 
     private def folders = pattern&.folders || []
 

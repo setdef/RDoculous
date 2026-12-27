@@ -6,12 +6,12 @@
 #++
 
 module RDoculous
-  class Section < Data.define(:title, :pattern, :naming, :groups, :file_types)
-    def initialize(title:, pattern:, naming: Naming::PAGES, groups: Holders::NONE, file_types: FileTypes::NONE) = super
+  class Section < Data.define(:title, :pattern, :naming, :groups, :file_rules)
+    def initialize(title:, pattern:, naming: Naming::PAGES, groups: Holders::NONE, file_rules: FileRules::DEFAULT) = super
 
     def covers?(path) = pattern.covers?(path)
 
-    def selects?(path) = Sources.page?(path) || file_types.include?(path)
+    def selects?(path) = Sources.page?(path) || file_rules.lists?(path)
 
     def catch_all? = false
 
