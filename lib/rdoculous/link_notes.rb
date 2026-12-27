@@ -11,14 +11,14 @@ module RDoculous
     # through these three. A cross-reference skips gen_url, and leads only to a
     # page that RDoc has.
 
-    def gen_url(url, text) = super.tap { page_notes.html(@from_path, it) }
+    def gen_url(url, text) = super.tap { noted_page.html(it) }
 
-    def accept_raw(raw) = super.tap { page_notes.html(@from_path, raw.parts.join("\n")) }
+    def accept_raw(raw) = super.tap { noted_page.html(raw.parts.join("\n")) }
 
-    def deduplicate_heading_id(id) = super.tap { page_notes.anchor(@from_path, it) }
+    def deduplicate_heading_id(id) = super.tap { noted_page.anchor(it) }
 
-    def note_page(html) = page_notes.html(@from_path, html)
+    def note_page(html) = noted_page.html(html)
 
-    private def page_notes = @context.store.page_notes
+    private def noted_page = @context.store.page_notes.of(@from_path)
   end
 end

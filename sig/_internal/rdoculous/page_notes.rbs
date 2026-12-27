@@ -6,38 +6,21 @@ module RDoculous
   # link check. Paths of pages are in the version's docs.
   class PageNotes
     @surroundings: Surroundings
-    @links: Set[Link]
-    @anchors: Hash[String, Set[String]]
-
-    # The anchors noted for each page, by its path. Looking up a page without
-    # any adds it, with an empty set.
-    attr_reader anchors: Hash[String, Set[String]]
+    @pages: Hash[String, NotedPage]
 
     # Notes without any page, of a project with +surroundings+.
     def initialize: (?Surroundings surroundings) -> void
 
-    # Each link and OutsideImage noted, in order, once for each page that has
-    # it.
+    # The notes of +page+, without a link or an anchor when it's new.
+    def of: (String page) -> NotedPage
+
+    # Each link and OutsideImage noted, by page, once for each page that has it.
     def links: () -> Array[Link]
 
-    # Notes each link, anchor, and image from outside the project's root in
-    # +text+, HTML of +page+, and returns +text+.
-    # Raises RuntimeError for HTML that a browser could read in more than one
-    # way (HtmlPage::Ambiguity.guard).
-    def html: (String page, String text) -> String
-
-    # Notes +names+ as anchors of +page+.
-    def anchor: (String page, *String names) -> Set[String]
+    # The anchors noted for each page, by its path.
+    def anchors: () -> Hash[String, Set[String]]
 
     # Notes the anchors in +pages+, by their page, and returns the notes.
     def anchor_all: (Hash[String, Array[String]] pages) -> PageNotes
-
-    private
-
-    def note: (String page, HtmlPage::Tag tag) -> void
-
-    def link: (String page, String? href) -> Set[Link]?
-
-    def images: (String page, Array[String] urls) -> Array[String]
   end
 end

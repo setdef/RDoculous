@@ -205,7 +205,7 @@ class SiteTest < Minitest::Test
   # The build's own check doesn't read the links that templates write.
   def test_leads_every_link_of_every_page_of_every_version_somewhere
     notes = RDoculous::PageNotes.new
-    Dir.glob("**/*.html", base: output).each { notes.html(it, File.read(File.join(output, it))) }
+    Dir.glob("**/*.html", base: output).each { notes.of(it).html(File.read(File.join(output, it))) }
 
     assert_empty RDoculous::Pages.new(output, [notes]).broken_links
   end
@@ -467,7 +467,7 @@ puts 1
   def test_leads_every_link_of_a_site_with_a_version_at_the_root_somewhere = in_folder do |public|
     build_into(public, project: RootedProject.new(CART, [ROOT_TRUNK, RELEASE]))
     notes = RDoculous::PageNotes.new
-    Dir.glob("**/*.html", base: public).each { notes.html(it, File.read(File.join(public, it))) }
+    Dir.glob("**/*.html", base: public).each { notes.of(it).html(File.read(File.join(public, it))) }
 
     assert_empty RDoculous::Pages.new(public, [notes]).broken_links
   end
@@ -558,7 +558,7 @@ puts 1
   def test_leads_every_link_of_a_site_with_the_latest_release_at_the_root_somewhere = in_folder do |public|
     build_into(public, project: LatestRootedProject.new(CART, [TRUNK, RELEASE]))
     notes = RDoculous::PageNotes.new
-    Dir.glob("**/*.html", base: public).each { notes.html(it, File.read(File.join(public, it))) }
+    Dir.glob("**/*.html", base: public).each { notes.of(it).html(File.read(File.join(public, it))) }
 
     assert_empty RDoculous::Pages.new(public, [notes]).broken_links
   end

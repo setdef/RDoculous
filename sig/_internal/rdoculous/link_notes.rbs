@@ -39,6 +39,6 @@ module RDoculous
 
     private
 
-    def page_notes: () -> PageNotes
+    def noted_page: () -> NotedPage
   end
 end
