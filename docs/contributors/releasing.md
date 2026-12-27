@@ -39,7 +39,21 @@ Before a release, Cutter writes its version into `version.rb`, `Gemfile.lock`, a
 
 RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0. `v1.0.0` is the one tag that CI runs for, so that its run fails, and Cutter files an issue that says why nothing was released.
 
-A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
+A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so the code of each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
+
+### The runs of a release
+
+A release takes three runs of CI, which test its code once between them:
+
+| The run's commit | What the run does |
+| - | - |
+| One that someone pushed | Everything. When the changelog calls for a release, Cutter then puts the version commit on trunk. |
+| Cutter's version commit | Builds and runs the apps again, since they state the version, and Cutter releases these. It leaves out the gate when the run of the commit's parent has passed. |
+| Cutter's record commit, which dates the release in the changelog | Nothing, when the run of the commit's parent has passed. |
+
+Otherwise a run does everything, as when someone pushed while the run before went on: Cutter's commit then has a parent that no run has tested, and its run tests both.
+
+CI's `proven` job, which is Cutter's proven-commit workflow, tells these apart. It compares each file of the commit with its parent's, so a commit that only has the message of one of Cutter's gets a whole run.
 
 ### Runs that Cutter starts
 
@@ -95,6 +109,7 @@ To publish the site again, put the cause right, then run only the failed run's D
 ## Traps
 
 - **Don't rename a job of CI or Gate, or change a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed.
+- **In a run that may release, skip steps and not jobs.** Cutter counts a skipped job as one that didn't pass, and releases nothing. CI skips whole jobs only for a record commit, which has nothing to release, and for the tag `v1.0.0`.
 - **Moving or renaming `github-pages.yml` breaks every caller,** since GitHub doesn't follow a reusable workflow that moved. So does dropping the `x86_64-linux` row from CI's `app` job, or renaming its archive or the folder inside it, which the workflow installs.
 - **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment's secrets include the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
 - **Never write a higher version into `version.rb` by hand.** Cutter would stop releasing until the changelog calls for a higher one.

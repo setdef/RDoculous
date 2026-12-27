@@ -78,10 +78,25 @@ jobs:
             exit 1
           fi
 
+  # Whether the run's commit is Cutter's and changes only what Cutter writes,
+  # and its parent's run passed. Its kind is then version, for a commit that
+  # writes a version into the version files, or record, for one that dates a
+  # release in the changelog. The jobs below do again only what such a commit
+  # changes. Otherwise kind is empty, and they do everything
+  # (docs/contributors/releasing.md).
+  proven:
+    name: Proven already
+    uses: setdef/Cutter/.github/workflows/proven.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
+    permissions:
+      contents: read
+      actions: read
+
   # Each platform has a runner, which runs the gate before it builds the app,
-  # so that every app passed its tests on the system it ships for. The app
-  # states the version lib/rdoculous/version.rb gives, which
-  # Cutter writes before it releases (.config/cutter.yml).
+  # so that every app's code passed its tests on the system it ships for. The
+  # app states the version lib/rdoculous/version.rb gives, which Cutter writes
+  # before it releases (.config/cutter.yml), so the run of Cutter's version
+  # commit builds the apps again, without the gate. Its record commit leaves
+  # nothing to build, and the zero job refuses the only tag that starts a run.
   #
   # On Linux the gate runs on the runner, and the app is built and run in
   # the row's image, by its digest: PyPA's manylinux_2_28 (AlmaLinux 8, glibc
@@ -92,6 +107,8 @@ jobs:
   # docs/contributors/building-the-app.md says why.
   app:
     name: Gate and app (${{ matrix.platform }})
+    needs: proven
+    if: ${{ github.ref_type != 'tag' && needs.proven.outputs.kind != 'record' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -150,6 +167,7 @@ jobs:
         run: bin/setup
 
       - name: Run the gate
+        if: ${{ needs.proven.outputs.proven != 'true' }}
         run: mise x -- bundle exec rake
 
       # On the runner for every row, since the container mounts the checkout.
@@ -259,6 +277,9 @@ jobs:
   # what to do before a commit that moves one of those gems, or Fledge.
   mac-app:
     name: App (arm64-darwin)
+    needs: proven
+    # As in the app job.
+    if: ${{ github.ref_type != 'tag' && needs.proven.outputs.kind != 'record' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -342,7 +363,7 @@ jobs:
   # nothing, passes no environment.
   release:
     name: Release
-    needs: [version, zero, app, mac-app, collect]
+    needs: [version, zero, proven, app, mac-app, collect]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
     permissions:
