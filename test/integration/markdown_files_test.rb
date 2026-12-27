@@ -24,7 +24,7 @@ class MarkdownFilesTest < Minitest::Test
     "lib/shop.rb" => "# The shop. See {the README}[rdoc-ref:README.md].\nmodule Shop\nend\n",
   }.freeze
 
-  HOSTING = RDoculous::Hosting.new(root: "https://github.com/shop/shop/blob", ref: "v1.2.3")
+  HOSTING = RDoculous::Hosting.new(root: "https://github.com/shop/shop/blob", ref: "v1.2.3", prefix: "")
 
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_types: RDoculous::FileTypes::RUBY)]))
 

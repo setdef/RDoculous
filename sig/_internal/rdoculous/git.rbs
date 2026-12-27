@@ -31,11 +31,21 @@ module RDoculous
     # does.
     def tags: () -> Array[String]
 
+    # The top folder of the repository that holds the folder, as a full path.
+    # Raises as #run does.
+    def top: () -> String
+
+    # The folder's path from the top of the repository, with a slash after it.
+    # Empty at the top. Raises as #run does.
+    def prefix: () -> String
+
     # The contents, as bytes, of the blobs named +ids+, in that order, read by
     # one run of git. Each must exist.
     def blobs: (Array[String] ids) -> Array[String]
 
     private
+
+    def place: (String flag) -> String
 
     def capture: (Array[String] arguments, String input) -> [String, String, Process::Status]
 

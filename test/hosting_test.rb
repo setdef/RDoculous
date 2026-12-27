@@ -16,5 +16,7 @@ class HostingTest < Minitest::Test
 
   def test_leads_nowhere_without_a_host = assert_equal [nil, nil], RDoculous::NoHosting::NONE.then { [it.file("README.md"), it.lines(Lines.new("lib/shop.rb", [3]))] }
 
-  private def hosting(ref = "v1.0") = RDoculous::Hosting.new(root: "https://github.com/setdef/shop/blob", ref:)
+  def test_leads_to_a_file_of_a_project_in_a_folder_of_the_repository = assert_equal "https://github.com/setdef/shop/blob/v1.0/gems/tea%20cart/lib/cart.rb#L3", hosting(prefix: "gems/tea cart/").lines(Lines.new("lib/cart.rb", [3]))
+
+  private def hosting(ref = "v1.0", prefix: "") = RDoculous::Hosting.new(root: "https://github.com/setdef/shop/blob", ref:, prefix:)
 end

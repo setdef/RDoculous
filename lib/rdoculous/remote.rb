@@ -22,8 +22,8 @@ module RDoculous
 
     def self.at(address) = ADDRESS.match(address)&.then { new(host: it[:host], repository: it[:repository]) }
 
-    def hosting(ref) = folder&.then { Hosting.new(root: "https://#{host}/#{repository}/#{it}", ref:) }
+    def hosting(ref, prefix) = files&.then { Hosting.new(root: "https://#{host}/#{repository}/#{it}", ref:, prefix:) }
 
-    private def folder = Hosting::HOSTS[host]
+    private def files = Hosting::HOSTS[host]
   end
 end

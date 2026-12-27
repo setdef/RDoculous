@@ -29,12 +29,13 @@ module RDoculous
 
     def initialize: (host: String?, repository: String?) -> void
 
-    # Where the host has the files of +ref+, a tag's name or a commit's id, or
-    # nil when it isn't one of Hosting::HOSTS.
-    def hosting: (String ref) -> Hosting?
+    # Where the host has the files of +ref+, a tag's name or a commit's id, for
+    # a project whose root is at +prefix+ (Git#prefix). Nil when the host isn't
+    # one of Hosting::HOSTS.
+    def hosting: (String ref, String prefix) -> Hosting?
 
     private
 
-    def folder: () -> String?
+    def files: () -> String?
   end
 end

@@ -32,7 +32,14 @@ module RDoculous
     # A tag's name is compared with text of the settings file, which is UTF-8.
     def tags = run("tag", "--list").force_encoding(Encoding::UTF_8).scrub.split("\n")
 
+    def top = place("--show-toplevel")
+
+    def prefix = place("--show-prefix")
+
     def blobs(ids) = Blobs.new(run("cat-file", "--batch", input: lines(ids))).to_a
+
+    # A path is joined to those of RDoc's pages, which are UTF-8.
+    private def place(flag) = run("rev-parse", flag).force_encoding(Encoding::UTF_8).chomp
 
     private def capture(arguments, input)
       Open3.capture3(ENVIRONMENT, @program, "-C", @folder, *arguments, stdin_data: input, binmode: true)

@@ -34,12 +34,15 @@ module RDoculous
     # The tag's name or the commit's id.
     attr_reader ref: String
 
-    # The files of +ref+ under +root+.
-    def self.new: (root: String, ref: String) -> instance
+    # The path of the project's root in the repository (Git#prefix).
+    attr_reader prefix: String
 
-    def initialize: (root: String, ref: String) -> void
+    # The files of +ref+ under +root+, for the project at +prefix+.
+    def self.new: (root: String, ref: String, prefix: String) -> instance
 
-    # The address of the file at +path+.
+    def initialize: (root: String, ref: String, prefix: String) -> void
+
+    # The address of the file at +path+, from the project's root.
     def file: (String path) -> String
 
     # The address of the lines of +excerpt+.

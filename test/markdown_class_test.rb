@@ -210,7 +210,7 @@ class MarkdownClassTest < Minitest::Test
 
   def test_leaves_out_a_list_of_signatures_without_a_member_that_has_one = assert_equal "# class Teapot::Cup\n\n## Description\n\nNothing.\n\n## Definition\n\nAncestors: `Object` (superclass)\n\nDefined in: `lib/teapot.rb`\n", markdown("Teapot::Cup")
 
-  HOSTING = RDoculous::Hosting.new(root: "https://github.com/tea/pot/blob", ref: "v1.0")
+  HOSTING = RDoculous::Hosting.new(root: "https://github.com/tea/pot/blob", ref: "v1.0", prefix: "")
 
   def test_leads_each_method_to_the_lines_that_define_it = assert_equal(
     { "::new" => "43-45", "#brew" => "56", "#steep" => "56", "#heat" => "61", "#rinse" => "67" }.to_h { |method, lines| [method, "[`lib/teapot.rb:#{lines}`](https://github.com/tea/pot/blob/v1.0/lib/teapot.rb##{lines.split('-').map { "L#{it}" }.join('-')})"] },

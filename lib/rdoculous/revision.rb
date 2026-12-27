@@ -18,7 +18,7 @@ module RDoculous
 
     def read(paths) = tree.where { paths.include?(it) }.read(@git)
 
-    def hosting = Remote.of(@git)&.hosting(@point.ref) || NoHosting::NONE
+    def hosting = Remote.of(@git)&.hosting(@point.ref, @git.prefix) || NoHosting::NONE
 
     private def tree = @tree ||= Tree.listed(@git.list(["ls-tree", "-r", "-z", @point.id]))
   end

@@ -15,6 +15,14 @@ class HostingOfVersionsTest < Minitest::Test
 
   def test_leads_a_release_s_files_to_its_tag = add("origin", "setdef").then { assert_equal "https://codeberg.org/setdef/shop/src/v1.0.0/README.md", readmes.last }
 
+  def test_leads_the_files_of_a_project_in_a_folder_through_the_folder
+    add("origin", "setdef")
+    @repository.write("gems/cart/README.md" => "# Cart\n").commit(tag: "v1.1.0")
+    checkout = RDoculous::GitCheckout.new(root: File.join(@repository.root, "gems/cart"))
+
+    assert_equal "https://codeberg.org/setdef/shop/src/v1.1.0/gems/cart/README.md", RDoculous::Project.new(checkout).latest.hosting.file("README.md")
+  end
+
   def test_takes_the_remote_that_the_branch_follows
     add("origin", "fork")
     add("upstream", "setdef")

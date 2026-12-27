@@ -6,11 +6,11 @@
 #++
 
 module RDoculous
-  class Hosting < Data.define(:root, :ref)
+  class Hosting < Data.define(:root, :ref, :prefix)
     # Each host's folder for the files of a tag or a commit.
     HOSTS = { "github.com" => "blob", "gitlab.com" => "-/blob", "codeberg.org" => "src" }.freeze
 
-    def file(path) = "#{root}/#{PercentEscapes.write(ref)}/#{PercentEscapes.write(path)}"
+    def file(path) = "#{root}/#{PercentEscapes.write(ref)}/#{PercentEscapes.write(prefix + path)}"
 
     def lines(excerpt) = "#{file(excerpt.path)}##{excerpt.ends.map { "L#{it}" }.join('-')}"
   end

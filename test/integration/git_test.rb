@@ -41,6 +41,14 @@ class GitTest < Minitest::Test
     ENV["LC_ALL"] = locale
   end
 
+  def test_gives_the_top_of_its_repository_and_its_folder_s_place_below_it
+    @repository.write("gems/thé/README.md" => "# Tea\n")
+    folder = RDoculous::Git.new(File.join(@repository.root, "gems/thé"))
+
+    assert_equal [@repository.root, "gems/thé/"], [folder.top, folder.prefix]
+    assert_equal "", git.prefix
+  end
+
   def test_runs_in_its_folder = assert_equal "#{@repository.root}\n", git.run("rev-parse", "--show-toplevel")
 
   def test_raises_what_git_said_when_it_fails
