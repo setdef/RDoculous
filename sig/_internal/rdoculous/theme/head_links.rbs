@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Theme
+    # What a page outside a version's docs links, to look like the pages in
+    # them.
+    class HeadLinks < Data
+      # The path in a version's docs of Aliki's style sheet.
+      ALIKI_STYLE_SHEET: String
+
+      # What a page of the default theme's docs in the folder +docs+ links.
+      def self.of_aliki: (SiteFolder docs) -> HeadLinks
+
+      # The paths in the site of the style sheets, in order.
+      attr_reader style_sheets: Array[String]
+
+      # Links to the style sheets at the paths +style_sheets+.
+      def self.new: (style_sheets: Array[String]) -> instance
+
+      def initialize: (style_sheets: Array[String]) -> void
+
+      # These links, with the style sheets at the paths +sheets+ after the
+      # others.
+      def with_sheets: (Array[String] sheets) -> HeadLinks
+
+      # A copy of these links, with +style_sheets+ in place of its own.
+      def with: (?style_sheets: Array[String]) -> HeadLinks
+
+      # The paths by the names that a front page's template knows them by.
+      def to_h: () -> Hash[Symbol, Array[String]]
+    end
+  end
+end

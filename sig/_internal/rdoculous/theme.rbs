@@ -51,16 +51,12 @@ module RDoculous
     SCRIPT: String
 
 
-    # The path in a version's docs of Aliki's style sheet.
-    ALIKI_STYLE_SHEET: String
-
     # The style sheets for RDoc to copy into each version's docs, in the order
     # pages link them.
     def self.style_sheets: () -> Array[String]
 
-    # The paths in the site of the theme's style sheets, in the order that the
-    # pages in the folder +docs+ link them.
-    def self.linked_style_sheets: (SiteFolder docs) -> Array[String]
+    # What a page outside the folder +docs+ links to look like the pages in it.
+    def self.head_links: (SiteFolder docs) -> HeadLinks
 
     # What a site of the theme holds besides its versions' docs.
     def self.beside_versions: () -> Array[_SitePart]

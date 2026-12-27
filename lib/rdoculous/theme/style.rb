@@ -14,7 +14,7 @@ module RDoculous
 
       def copied = sheets.empty? ? self : with(sheets: yield(sheets))
 
-      def linked(docs) = [*theme.linked_style_sheets(docs), *sheets.map { docs.join(File.basename(it)) }]
+      def head_links(docs) = theme.head_links(docs).with_sheets(sheets.map { docs.join(File.basename(it)) })
 
       DEFAULT = new(theme: Theme, sheets: [])
     end

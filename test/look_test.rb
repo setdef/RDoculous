@@ -9,7 +9,7 @@ require_relative "support/parts"
 class LookTest < Minitest::Test
   Restyled = Class.new(RDoculous::Theme) do
     def self.style_sheets = %w[/themes/restyled.css]
-    def self.linked_style_sheets(docs) = [docs.join("restyled.css")]
+    def self.head_links(docs) = RDoculous::Theme::HeadLinks.new(style_sheets: [docs.join("restyled.css")])
   end
 
   def test_renders_with_rdoculous_s_theme_and_no_other_style_sheet_by_default = assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: []), look.style
@@ -28,9 +28,9 @@ class LookTest < Minitest::Test
     look(theme: RDoculous::Theme::Folio, sheets: ["/sheets/custom.css"]).arguments(Parts.docs).drop(2)
   )
 
-  def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css v1.2/custom.css], style(RDoculous::Theme).linked(RDoculous::SiteFolder.new(["v1.2"]))
+  def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css v1.2/custom.css], style(RDoculous::Theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).style_sheets
 
-  def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).linked(RDoculous::SiteFolder::ROOT)
+  def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).head_links(RDoculous::SiteFolder::ROOT).style_sheets
 
   def test_copies_the_project_s_style_sheets_where_the_block_says = assert_equal %w[/site/custom.css], style(RDoculous::Theme).copied { |sheets| sheets.map { it.sub("/sheets", "/site") } }.sheets
 

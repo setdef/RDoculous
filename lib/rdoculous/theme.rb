@@ -19,11 +19,9 @@ module RDoculous
 
     SCRIPT = "#{FOLDER}/rdoculous.js"
 
-    ALIKI_STYLE_SHEET = "css/rdoc.css"
-
     def self.style_sheets = [STYLESHEET]
 
-    def self.linked_style_sheets(docs) = [ALIKI_STYLE_SHEET, File.basename(STYLESHEET)].map { docs.join(it) }
+    def self.head_links(docs) = HeadLinks.of_aliki(docs)
 
     def self.partials = Partials::ALIKI
 

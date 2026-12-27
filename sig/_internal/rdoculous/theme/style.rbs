@@ -32,9 +32,9 @@ module RDoculous
       # called.
       def copied: () { (Array[String] sheets) -> Array[String] } -> Style
 
-      # The path in the site of every style sheet that the pages in the folder
-      # +docs+ link, in order. The project's come last.
-      def linked: (SiteFolder docs) -> Array[String]
+      # The theme's HeadLinks for the pages in the folder +docs+, with the
+      # project's style sheets last.
+      def head_links: (SiteFolder docs) -> HeadLinks
     end
   end
 end

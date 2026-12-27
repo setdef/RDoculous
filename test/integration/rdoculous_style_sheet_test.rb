@@ -6,7 +6,7 @@
 require_relative "../test_helper"
 
 class RDoculousStyleSheetTest < Minitest::Test
-  ALIKI = File.join(Gem.loaded_specs.fetch("rdoc").full_gem_path, "lib/rdoc/generator/template/aliki", RDoculous::Theme::ALIKI_STYLE_SHEET)
+  ALIKI = File.join(Gem.loaded_specs.fetch("rdoc").full_gem_path, "lib/rdoc/generator/template/aliki", RDoculous::Theme::HeadLinks::ALIKI_STYLE_SHEET)
 
   TITLE = /^header\.top-navbar \.navbar-brand\s*\{[^}]*\}/
   NARROW_TITLE = /^  header\.top-navbar \.navbar-brand\s*\{[^}]*\}/

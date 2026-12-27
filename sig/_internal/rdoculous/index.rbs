@@ -27,9 +27,11 @@ module RDoculous
 
     private
 
+    def locals: () -> Hash[Symbol, untyped]
+
     def versions: () -> Array[Entry]
 
-    def style_sheets: () -> Array[String]
+    def head_links: () -> Theme::HeadLinks
 
     def latest: () -> _Version
 
