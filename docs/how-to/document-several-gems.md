@@ -165,7 +165,7 @@ The script leaves out a gem without a settings file, so you can take the gems on
        permissions:
          contents: read
        env:
-         RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.11.0
+         RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.11.1
        steps:
          - uses: actions/checkout@v7
            with:
@@ -202,7 +202,7 @@ The script leaves out a gem without a settings file, so you can take the gems on
    ```
    <!-- SPDX-SnippetEnd -->
 
-   Change `main` if your default branch has another name, `"*/v*"` if your tags have another form, and `v0.11.0` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest).
+   Change `main` if your default branch has another name, `"*/v*"` if your tags have another form, and `v0.11.1` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest).
 
 3. Commit the workflow, the script, and the settings, and push them. When the run ends, its page has the address of the list of gems. Each gem's site is in its folder there.
 
