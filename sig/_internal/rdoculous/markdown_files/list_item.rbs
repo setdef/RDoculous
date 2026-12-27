@@ -18,9 +18,6 @@ module RDoculous
 
       # Whether the item has at most one block that isn't a list.
       def tight?: () -> bool
-
-      # An item without blocks.
-      def self.empty: () -> Commonmarker::Node
     end
   end
 end

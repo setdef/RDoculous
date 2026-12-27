@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # An item of a list without blocks.
+    module EmptyItem
+      # A node of one, in no list.
+      def self.node: () -> Commonmarker::Node
+    end
+  end
+end
