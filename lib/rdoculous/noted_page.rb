@@ -10,8 +10,7 @@ module RDoculous
     attr_reader :anchors
 
     def initialize(path, surroundings)
-      @path = path
-      @surroundings = surroundings
+      @tag_links = TagLinks.new(page: path, surroundings:)
       @links = Set.new
       @anchors = Set.new
     end
@@ -24,13 +23,7 @@ module RDoculous
 
     private def note(tag)
       anchor(*tag.anchors)
-      @links.merge(links_of(tag))
+      @links.merge(@tag_links.of(tag))
     end
-
-    private def links_of(tag) = link(tag.href) + images(tag.shown)
-
-    private def link(href) = href ? [Link.new(page: @path, href:)] : []
-
-    private def images(urls) = urls.select { @surroundings.around?(FileLink.new(url: it, page: @path)) }.map { OutsideImage.new(page: @path, href: it) }
   end
 end

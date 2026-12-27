@@ -4,8 +4,7 @@
 module RDoculous
   # The links on one page and the anchors that a link can lead to.
   class NotedPage
-    @path: String
-    @surroundings: Surroundings
+    @tag_links: TagLinks
     @links: Set[Link]
 
     # The anchors noted.
@@ -30,11 +29,5 @@ module RDoculous
     private
 
     def note: (HtmlPage::Tag tag) -> void
-
-    def links_of: (HtmlPage::Tag tag) -> Array[Link]
-
-    def link: (String? href) -> Array[Link]
-
-    def images: (Array[String] urls) -> Array[Link]
   end
 end
