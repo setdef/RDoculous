@@ -9,6 +9,8 @@ module RDoculous
   class NoPatience
     def outlast(_error) = yield
 
+    def shared = self
+
     NONE = new.freeze
   end
 end

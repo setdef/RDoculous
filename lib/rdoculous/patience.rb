@@ -28,6 +28,12 @@ module RDoculous
       end
     end
 
+    def shared
+      # Without a block, an enumerator's #each gives the enumerator itself, so
+      # every #outlast goes on with the pauses that are left.
+      with(pauses: pauses.each)
+    end
+
     private def pause(left)
       clock.sleep(left.next)
     rescue StopIteration

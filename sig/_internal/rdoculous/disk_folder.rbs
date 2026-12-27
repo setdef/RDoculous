@@ -6,9 +6,11 @@ module RDoculous
   # _Tree.
   class DiskFolder
     @path: Pathname
+    @encoding: Encoding?
 
-    # The folder at +path+.
-    def initialize: (Pathname | String path) -> void
+    # The folder at +path+, which gives names in +encoding+, or in the encoding of
+    # the file system when that's nil.
+    def initialize: (Pathname | String path, ?encoding: Encoding?) -> void
 
     # The names of what the folder +path+ has, or none when it isn't there.
     def names: (String path) -> Array[String]

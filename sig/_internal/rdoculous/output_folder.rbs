@@ -6,11 +6,13 @@ module RDoculous
   # files, replacing those of the same name and leaving the rest.
   class OutputFolder
     @path: String
+    @patience: _Patience
     @place: OutputPath
     @rdoc: RDocFolder
 
     # The folder at +path+, relative to the current folder. A build waits as long
-    # as +patience+ has for each file that another program has open.
+    # as +patience+ has for each file that another program has open, and once for
+    # all the folders whose names it can't change.
     def initialize: (String path, ?patience: _Patience) -> void
 
     # The folder's full path.
@@ -23,12 +25,13 @@ module RDoculous
     # existed is as it was, and one that didn't holds only created.rid. A
     # signal during the move waits for its end. Raises Error when a file can't
     # take its place, which can leave part of the site moved. The next write moves
-    # all of it.
-    def write: () { (String folder) -> void } -> void
+    # all of it. Gives the names that folders kept from an earlier write, where the
+    # disk ignores case.
+    def write: () { (String folder) -> void } -> OldNames
 
     private
 
-    def fill: (String stage, Time started) { (String folder) -> void } -> void
+    def fill: (String stage, Time started) { (String folder) -> void } -> OldNames
 
     def publish: (String stage, Time started) -> void
   end

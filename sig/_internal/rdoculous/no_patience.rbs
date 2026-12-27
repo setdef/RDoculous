@@ -9,5 +9,8 @@ module RDoculous
 
     # Yields once, and gives what the block returns. Lets every error through.
     def outlast: [T] (singleton(Exception) _error) { () -> T } -> T
+
+    # Itself, as it has no pauses to share.
+    def shared: () -> NoPatience
   end
 end

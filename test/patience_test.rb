@@ -40,6 +40,18 @@ class PatienceTest < Minitest::Test
     assert_equal(:moved, RDoculous::Patience.on(windows: false).outlast(Errno::EACCES) { :moved })
   end
 
+  def test_shares_its_pauses_among_the_tasks_that_wait_with_it
+    clock = Clock.new([])
+    shared = patience(clock).shared
+    tries = 0
+
+    assert_equal(:moved, shared.outlast(Errno::EACCES) { ((tries += 1) > 1) ? :moved : raise(Errno::EACCES) })
+    2.times { assert_raises(RDoculous::Patience::Spent) { shared.outlast(Errno::EACCES) { raise Errno::EACCES } } }
+    assert_equal [1, 2, 4], clock.slept
+  end
+
+  def test_has_no_pauses_to_share_on_another_system = assert_raises(Errno::EACCES) { RDoculous::Patience.on(windows: false).shared.outlast(Errno::EACCES) { raise Errno::EACCES } }
+
   private def outlast(refusals:)
     clock = Clock.new([])
     tries = 0

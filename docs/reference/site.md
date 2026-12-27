@@ -180,3 +180,5 @@ A build writes into a hidden folder beside the output folder, and moves the file
 The name of the hidden folder starts with `.rdoculous-`. On Windows, it can stay after the build when another program has something in it open. No later build uses it, so you can delete it.
 
 A build never deletes files from the output folder, so a file that you add, such as a `CNAME`, stays. So do the folders of versions that the site no longer has, until you delete them.
+
+When a page's name changes only in case, as after you rename `docs/Usage.md` to `docs/usage.md`, a disk that ignores case takes the old file and the new one for one file, and the build gives it the new name. It gives a folder its new name in the same way, and a file that you added to the folder stays in it, under the name that you gave it. On Windows, [a folder that another program is using keeps its old name](../how-to/fix-a-build-that-stops.md#when-the-build-works-but-the-site-is-wrong) until the next build. A disk that tells case apart has the old page beside the new one, until you delete it.

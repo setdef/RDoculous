@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require "fileutils"
+require "open3"
 require "tmpdir"
 require_relative "../test_helper"
 
@@ -49,6 +50,55 @@ class OutputFolderTest < Minitest::Test
     RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/index.html", "New.") }
 
     assert_equal %w[index.html old.html], Dir.children(File.join(@path, "trunk")).sort
+  end
+
+  # On a disk that tells case apart, the file or folder of the old site stays
+  # beside the new one.
+  def test_gives_a_file_the_name_that_it_has_in_the_new_site
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "docs/Usage_md.html", "Old.") }
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "docs/usage_md.html", "New.") }
+
+    assert_equal "New.", File.read(File.join(@path, "docs/usage_md.html"))
+    assert_equal one_or_both("Usage_md.html", "usage_md.html"), Dir.children(File.join(@path, "docs")).sort
+  end
+
+  def test_gives_a_folder_the_name_that_it_has_in_the_new_site_and_keeps_a_file_that_someone_added_to_it
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/Docs/usage_md.html", "Old.") }
+    write_file(@path, "trunk/Docs/Price List.pdf", "Theirs.")
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/docs/usage_md.html", "New.") }
+    folder = one_or_both("Docs", "docs").first
+
+    assert_equal one_or_both("Docs", "docs"), Dir.children(File.join(@path, "trunk")).sort
+    assert_equal "Theirs.", File.read(File.join(@path, "trunk", folder, "Price List.pdf"))
+    assert_includes Dir.children(File.join(@path, "trunk", folder)), "Price List.pdf"
+  end
+
+  def test_leaves_a_link_that_someone_added_to_a_page_whose_name_changes
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "Usage_md.html", "Old.") }
+    File.symlink("Usage_md.html", File.join(@path, "Start.html"))
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "usage_md.html", "New.") }
+
+    assert_equal "Usage_md.html", File.readlink(File.join(@path, "Start.html"))
+    assert_includes Dir.children(@path), "usage_md.html"
+  end
+
+  def test_gives_a_page_its_new_name_beside_a_hard_link_that_someone_added_to_it
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "Usage_md.html", "Old.") }
+    File.link(File.join(@path, "Usage_md.html"), File.join(@path, "Start.html"))
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "usage_md.html", "New.") }
+
+    assert_equal ["Start.html", *one_or_both("Usage_md.html", "usage_md.html")].sort, Dir.children(@path).sort - %w[created.rid]
+    assert_equal %w[Old. New.], %w[Start.html usage_md.html].map { File.read(File.join(@path, it)) }
+  end
+
+  # A path from the command line has the encoding of the computer's locale.
+  def test_writes_again_into_a_folder_whose_name_isn_t_ascii_in_any_locale
+    folder = File.join(@parent, "señor").tap { Dir.mkdir(it) }
+    script = "require 'rdoculous'; 2.times { RDoculous::OutputFolder.new(File.join(ARGV[0], 'public')).write { File.write(File.join(it, %Q(caf\\u00e9_md.html).force_encoding(it.encoding)), it) } }"
+    output, status = Open3.capture2e({ "LC_ALL" => "C", "LANG" => "C" }, Gem.ruby, "-I", File.expand_path("../../lib", __dir__), "-e", script, folder)
+
+    assert_equal ["", true], [output, status.success?]
+    assert_equal %w[café_md.html created.rid], Dir.children(File.join(folder, "public"), encoding: Encoding::UTF_8).sort
   end
 
   def test_puts_an_empty_folder_in_place
@@ -229,6 +279,8 @@ class OutputFolderTest < Minitest::Test
       end
     end
   end
+
+  private def one_or_both(old, new) = File.exist?(File.join(@path, "CREATED.RID")) ? [new] : [new, old].sort
 
   private def write(text) = RDoculous::OutputFolder.new(@path).write { write_file(it, "index.html", text) }
 

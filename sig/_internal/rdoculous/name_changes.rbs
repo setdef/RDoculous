@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The changes that give what is in the output folder the names that a site has.
+  # Without a disk that ignores case, there are none.
+  class NameChanges < Data
+    # What matches the path of each file and folder.
+    EVERYTHING: String
+
+    # The full path of the output folder.
+    attr_reader folder: String
+
+    # The names that its disk has.
+    attr_reader on_disk: NamesOnDisk
+
+    # The site's paths, from the output folder.
+    attr_reader paths: Array[String]
+
+    # The changes that the site in the folder +site+ needs in +folder+, both full
+    # paths. The site's paths are those of now, and #make reads +folder+, so the site
+    # can move there in between.
+    def self.of: (String site, String folder) -> NameChanges
+
+    # The changes that the site of +paths+ needs in +folder+, where the disk has the
+    # names +on_disk+.
+    def self.new: (folder: String, on_disk: NamesOnDisk, paths: Array[String]) -> instance
+
+    def initialize: (folder: String, on_disk: NamesOnDisk, paths: Array[String]) -> void
+
+    # Makes each change, and waits as long as +patience+ has, once for all of them.
+    # Gives the changes that the system refused.
+    def make: (_Patience patience) -> Array[NameChange]
+
+    private
+
+    def needed: () -> Array[NameChange]
+
+    def change_to: (String path) -> NameChange?
+  end
+end
