@@ -55,6 +55,8 @@ class SidebarSectionsTest < Minitest::Test
 
   def test_shows_each_section_in_order_then_the_pages_no_section_holds = assert_equal ["Contributors", "Ready Reference", "Demos", "Samples", "Apps", "Pages", "Classes and Modules"], titles("docs/how-to/release_md.html")
 
+  def test_gives_the_pages_no_section_holds_the_id_that_aliki_gives_its_one_section_of_pages = %w[index.html Shop.html].each { assert_equal ["Pages"], sidebar(it).scan(%r{<div id="fileindex-section" class="nav-section"><details [^>]*><summary [^>]*><span class="nav-section-icon">.*?</span><span class="nav-section-title">([^<]+)}).flatten, it }
+
   def test_lists_a_section_s_pages_without_the_folders_that_hold_them_all = assert_match %r{>Contributors</span>(?:(?!</summary>).)*</summary><ul class="nav-list"><li><a href="\./docs/contributors/roles_md\.html">Roles</a></li></ul>}, sidebar("index.html")
 
   def test_opens_and_closes_a_folder_in_a_section_by_its_name_without_a_link = assert_includes sidebar("docs/how-to/release_md.html"), "<summary>How To</summary>"

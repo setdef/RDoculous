@@ -33,6 +33,10 @@ module RDoculous
 
     def initialize: (path: Array[String], pages: Array[Page], ?called: String?, ?naming: Naming::_Naming, ?groups: Array[Folder]) -> void
 
+    # Whether it shows the pages that no section with a path holds, as RDoc's one
+    # section of pages shows every page. False.
+    def catch_all?: () -> bool
+
     # The folder's name. Raises IndexError for the root.
     def name: () -> String
 

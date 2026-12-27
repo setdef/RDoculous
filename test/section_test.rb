@@ -32,6 +32,8 @@ class SectionTest < Minitest::Test
 
   def test_leaves_out_the_folders_of_a_file_it_names_whole = assert_equal [[%w[docs how-to], [HOW_TO]]], [section("docs/how-to/release.md").folder([HOW_TO])].map { [it.path, it.own_pages] }
 
+  def test_has_a_folder_that_doesn_t_catch_all = refute_predicate section("docs/**").folder([HOW_TO]), :catch_all?
+
   def test_calls_its_folder_by_its_anchor_text = assert_equal "For Contributors", section("docs/contributors/**", title: "For Contributors").folder([ROLES]).anchor_text
 
   def test_gathers_the_pages_its_groups_list_into_them = assert_equal [[["Tools", [TOOLS]]], [ROLES]], section("docs/contributors/**", groups: [section("docs/contributors/tools/**")]).folder([ROLES, TOOLS]).then { |folder| [folder.groups.map { [it.anchor_text, it.pages] }, folder.pages] }

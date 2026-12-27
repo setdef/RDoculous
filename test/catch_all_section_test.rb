@@ -29,5 +29,7 @@ class CatchAllSectionTest < Minitest::Test
 
   def test_names_its_folders_by_its_naming = assert_equal ["docs"], RDoculous::CatchAllSection.new(title: nil, naming: ByPath).folder([ROLES]).folders.map(&:anchor_text)
 
+  def test_has_a_folder_that_catches_all_unlike_those_of_its_groups = assert_equal [true, false], LEARN_MORE.with(groups: RDoculous::Holders.new(all: [RDoculous::Section.new(title: "Roles", pattern: RDoculous::PathPattern.new(text: "docs/contributors/**"))])).folder([ROLES]).then { |folder| [folder, *folder.groups].map(&:catch_all?) }
+
   def test_shows_its_pages_from_the_root_called_by_its_anchor_text = assert_equal [[], "Learn More", [ROLES]], LEARN_MORE.folder([ROLES]).then { [it.path, it.anchor_text, it.pages] }
 end

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The folder of a CatchAllSection.
+  class CatchAllFolder < Folder
+    # True.
+    def catch_all?: () -> bool
+  end
+end

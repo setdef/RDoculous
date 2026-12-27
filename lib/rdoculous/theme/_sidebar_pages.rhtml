@@ -1,6 +1,6 @@
 <%- sidebar_pages = contents(rel_prefix, defined?(current) ? current : nil) -%>
 <%- sidebar_pages.roots.each do |sidebar_root| -%>
-<div class="nav-section">
+<div<%= ' id="fileindex-section"' if sidebar_root.catch_all? %> class="nav-section">
   <details class="nav-section-collapsible"<%= " open" if sidebar_pages.open_section?(sidebar_root) %>>
     <summary class="nav-section-header">
       <span class="nav-section-icon"><svg><use href="#icon-file"></use></svg></span>

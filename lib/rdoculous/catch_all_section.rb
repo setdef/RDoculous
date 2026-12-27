@@ -21,6 +21,6 @@ module RDoculous
 
     def anchor_text = title || PAGES_TITLE
 
-    def folder(pages) = Folder.of(self, [], pages)
+    def folder(pages) = CatchAllFolder.of(self, [], pages)
   end
 end
