@@ -40,7 +40,7 @@ module TextColors
       text.scan(/"[^"]*"|'[^']*'|./m).slice_when do |before, after|
         depth += { "(" => 1, ")" => -1 }.fetch(before, 0)
         depth.zero? && (separator.match?(before) || separator.match?(after))
-      end.map { it.join.strip }.reject { it.empty? || separator.match?(it) }
+      end.map { it.join.strip }.reject { it.empty? || /\A#{separator}\z/.match?(it) }
     end
   end
 

@@ -21,6 +21,11 @@ class TextColorsTest < Minitest::Test
     pairs(":root { #{PALETTE} } body.a { color: var(--ink); background: var(--paper); } .b { color: var(--ink-2); }")
   )
 
+  def test_paints_a_text_color_on_the_ground_of_a_rule_with_a_list_inside_its_selector = assert_equal(
+    [%w[ink-2 fill]],
+    pairs(":root { #{PALETTE} } .a { color: var(--ink-2); } .b :is(h1, h2) { background: var(--fill); }")
+  )
+
   def test_reads_a_nested_rule_s_declarations_as_its_own = assert_equal(
     [%w[ink-2 fill]],
     pairs(":root { #{PALETTE} } .a { & h2 { color: var(--ink-2); } background: var(--fill); }")
