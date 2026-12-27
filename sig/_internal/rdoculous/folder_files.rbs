@@ -4,10 +4,8 @@
 module RDoculous
   # The files in a project's folder, as a _Revision.
   class FolderFiles
-    REPOSITORY: Regexp
-
     @folder: RealFolder
-    @outputs: Array[RealFolder]
+    @output: String?
     @listed: Array[String]?
     @documented: Set[String]?
 
@@ -29,9 +27,7 @@ module RDoculous
     # The options in the folder's .rdoc_options, which isn't one of the files.
     def rdoc_options: () -> RDocOptions
 
-    # The path of each file, hidden or not, but what Git keeps of a repository
-    # in .git, files in the output folder, and links to files outside the
-    # folder. The list is made once.
+    # The path of each file, by FolderListing. The list is made once.
     def listed: () -> Array[String]
 
     # The path of each file that RDoc chooses in the folder. Raises Error when
@@ -44,13 +40,5 @@ module RDoculous
 
     # The contents, as bytes, of each of +paths+ that #listed has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
-
-    private
-
-    def paths: () -> Array[String]
-
-    def kept?: (String file) -> bool
-
-    def inside?: (String file) -> bool
   end
 end
