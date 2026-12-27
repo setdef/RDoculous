@@ -17,8 +17,6 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     "static/img/logo.png" => "A logo.\n",
     "lib/shop.rb" => <<~RUBY,
       # Sells **fine tea**, not a Cart. Call #open, or +open+.
-      #
-      # See rdoc-ref:Nowhere for more.
       class Shop
         include Counting
 
@@ -70,8 +68,10 @@ class RDocOptionsOfVersionsTest < Minitest::Test
   end
 
   def test_warns_of_a_reference_that_leads_nowhere_unless_the_options_say_not_to
-    assert_output("Shop.html: `rdoc-ref:Nowhere` can't be resolved for `Nowhere`\n") { build(trunk: "") }
-    assert_silent { build(trunk: "warn_missing_rdoc_ref: false") }
+    unchecked = { settings: "check-links #false\n", files: { "lib/shop.rb" => "# See rdoc-ref:Nowhere for more.\nclass Shop\nend\n" } }
+
+    assert_output("Shop.html: `rdoc-ref:Nowhere` can't be resolved for `Nowhere`\n") { build(trunk: "", **unchecked) }
+    assert_silent { build(trunk: "warn_missing_rdoc_ref: false", **unchecked) }
   end
 
   def test_builds_each_version_with_its_own_options
@@ -182,7 +182,7 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     FileUtils.mkdir_p(File.join(folder, "locale"))
     File.write(File.join(folder, "locale/fr.po"), "")
 
-    Dir.chdir(folder) { assert_silent { build(trunk: "locale_name: fr\nwarn_missing_rdoc_ref: false\n") } }
+    Dir.chdir(folder) { assert_silent { build(trunk: "locale_name: fr\n") } }
   end
 
   def test_builds_its_theme_whatever_generator_the_options_give_and_says_so

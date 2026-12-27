@@ -8,6 +8,11 @@ module RDoculous
     # +text+.
     def gen_url: (String url, String text) -> String
 
+    # The HTML of a link to the class, method, or file +name+, with the label
+    # +html_string+, or nil when RDoc finds nothing by that name. +rdoc_ref+ is
+    # whether the text has rdoc-ref: before the name.
+    def link: (String name, String html_string, ?boolish code, ?rdoc_ref: bool) -> String?
+
     # +id+, changed when another heading of the page has it.
     def deduplicate_heading_id: (String id) -> String
   end
@@ -15,13 +20,17 @@ module RDoculous
   # Notes each link and anchor in a page's text in the run's store
   # (NotedPages), for the link check, but those in raw HTML, which RawLinks
   # notes. RDoc's HTML doesn't change. Links that RDoc makes of the names of
-  # classes and methods aren't noted.
+  # classes and methods without rdoc-ref: aren't noted.
   module LinkNotes : _WritingLinks
     @from_path: String
     @context: RDoc::CodeObject
 
     # RDoc's link. Notes the link, unless the text is a PlainFile's.
     def gen_url: (String url, String text) -> String
+
+    # RDoc's link to a name. Notes it when it's an rdoc-ref:, unless the text is a
+    # PlainFile's: the link, or that RDoc found nothing.
+    def link: (String name, *untyped, **untyped) -> String?
 
     # RDoc's id for a heading. Notes it as an anchor.
     def deduplicate_heading_id: (String id) -> String
@@ -33,7 +42,11 @@ module RDoculous
 
     private
 
+    def note_reference: (String name, String? html) -> untyped
+
     def note_written: (String html) -> untyped
+
+    def in_markup: () { () -> untyped } -> untyped
 
     def note_links: (String html) -> untyped
 

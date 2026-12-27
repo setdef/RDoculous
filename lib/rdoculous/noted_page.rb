@@ -24,6 +24,8 @@ module RDoculous
 
     def lookalike(html, text) = @lookalikes.merge(HtmlPage::Tag.all(html).flat_map { @tag_links.of(it) }.map { Lookalike.new(link: it, text:) })
 
+    def missing_reference(name) = @links << MissingReference.new(page: @tag_links.page, href: "rdoc-ref:#{name}")
+
     def anchor(*names) = anchors.merge(names)
 
     private def note(tag)

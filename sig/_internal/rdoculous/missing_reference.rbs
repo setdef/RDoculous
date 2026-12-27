@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # An rdoc-ref: on a page whose name RDoc can't find among the classes, methods,
+  # constants, and files. RDoc writes its text without a link, so its href is what
+  # the author wrote.
+  class MissingReference < Link
+    # False.
+    def leads_within?: (Pages _pages) -> bool
+  end
+end

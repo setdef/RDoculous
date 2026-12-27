@@ -80,6 +80,12 @@ class CheckLinksTest < Minitest::Test
     refute_includes err, "row[i]"
   end
 
+  def test_stops_a_build_at_a_reference_that_rdoc_finds_nothing_for_whatever_the_options_say
+    @repository.write("README.md" => "# Shop\n", ".rdoc_options" => "warn_missing_rdoc_ref: false\n", "lib/shop.rb" => "# See rdoc-ref:Shop and {the till}[rdoc-ref:Shop::Till].\nmodule Shop\nend\n").commit
+
+    assert_equal ["rdoculous: trunk/Shop.html links to rdoc-ref:Shop::Till, which leads nowhere"], broken_links
+  end
+
   def test_finds_a_link_whose_percent_sign_starts_no_escape
     @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads {the row}[i%size].\nmodule Shop\nend\n").commit
 

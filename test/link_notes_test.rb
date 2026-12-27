@@ -39,13 +39,21 @@ class LinkNotesTest < Minitest::Test
 
   def test_notes_the_id_of_each_heading_with_the_ids_rdoc_gives_a_repeated_one = assert_equal Set["intro", "label-Intro", "intro-1", "label-Intro-1", "usage", "label-Usage"], notes_of(RDoc::Markup.parse("= Intro\n\n= Intro\n\n== Usage\n")).anchors["doc/guide_md.html"]
 
+  def test_notes_a_reference_that_rdoc_finds_nothing_for_with_braces_or_without = assert_equal ["Shop.html links to rdoc-ref:Till, which leads nowhere", "Shop.html links to rdoc-ref:Shop#till, which leads nowhere"], references("See {the till}[rdoc-ref:Till], rdoc-ref:Till and rdoc-ref:Shop#till")
+
+  def test_finds_nothing_for_such_a_reference_whatever_the_site_has = refute RDoculous::MissingReference.new(page: "Shop.html", href: "rdoc-ref:Till").leads_within?(nil)
+
+  def test_notes_where_a_reference_without_braces_leads = assert_equal ["Shop.html links to Shop/Cart.html, which leads nowhere", "Shop.html links to Shop.html#module-shop-prices, which leads nowhere"], references("See rdoc-ref:Cart and rdoc-ref:Shop@Prices")
+
+  def test_notes_no_name_of_a_class_that_rdoc_links_or_doesn_t_find = assert_empty references("See Cart, Shop::Till, and +Cart+.")
+
   # The image is outside the project's root, so it's noted as a link is.
-  FETCH = "= Set up\n\nTakes ENV['rack'].\n\nrdoc-image:../../logo.png\n"
+  FETCH = "= Set up\n\nTakes ENV['rack'].\n\nrdoc-image:../../logo.png {the till}[rdoc-ref:Till]\n"
 
   # Code is full of brackets, and RDoc reads such a file as text in its markup.
   def test_notes_no_link_in_a_file_that_rdoc_takes_as_plain_text = assert_empty %w[Gemfile LICENSE web/shop.js README.adoc README/Gemfile notes.txt.erb].flat_map { [*plain(it).links, *plain(it).lookalikes] }
 
-  def test_notes_the_links_of_a_file_in_rdoc_s_markup = %w[README doc/README NOTES.TXT notes.txt doc/guide.rdoc].each { assert_equal ["page.html: ENV['rack']", "page.html shows ../../logo.png, which is outside the project's root"], [*plain(it).lookalikes, *plain(it).links].map(&:to_s), it }
+  def test_notes_the_links_of_a_file_in_rdoc_s_markup = %w[README doc/README NOTES.TXT notes.txt doc/guide.rdoc].each { assert_equal ["page.html: ENV['rack']", "page.html shows ../../logo.png, which is outside the project's root", "page.html links to rdoc-ref:Till, which leads nowhere"], [*plain(it).lookalikes, *plain(it).links].map(&:to_s), it }
 
   def test_notes_the_anchors_of_a_file_that_rdoc_takes_as_plain_text = assert_equal Set["set-up", "label-Set+up"], plain("Rakefile").anchors["page.html"]
 
@@ -58,8 +66,15 @@ class LinkNotesTest < Minitest::Test
 
   private def plain(name)
     store = RDoc::Store.new(RDoc::Options.new.tap { it.place(Parts.gem("logo.png")) })
-    RDoc::Markup::ToHtmlCrossref.new("page.html", store.add_file(name, parser: RDoc::Parser::Simple)).convert(FETCH)
+    RDoc::Markup::ToHtmlCrossref.new("page.html", store.add_file(name, parser: RDoc::Parser::Simple), warn_missing_rdoc_ref: false).convert(FETCH)
     store.page_notes
+  end
+
+  private def references(text)
+    store = RDoc::Store.new(RDoc::Options.new)
+    shop = store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop").tap { it.add_class(RDoc::NormalClass, "Cart") }
+    RDoc::Markup::ToHtmlCrossref.new("Shop.html", shop, warn_missing_rdoc_ref: false).convert(RDoc::Markup.parse(text))
+    store.page_notes.links.map(&:to_s)
   end
 
   private def links(text) = notes_of(RDoc::Markdown.parse(text)).links.map { [it.page, it.href] }

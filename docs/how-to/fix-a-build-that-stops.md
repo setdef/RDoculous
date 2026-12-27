@@ -24,12 +24,13 @@ Each line has the page, with its version first, and the link as RDoculous read i
 Look for the cause in this order:
 
 1. **The path or the heading is wrong.** A path starts from the folder of the file that has the link. For a link to a heading, compare it with the heading's text: `#old-name` breaks when someone renames the heading.
-2. **You haven't committed the file.** RDoculous sees only what is committed.
-3. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Use [`hide`](../reference/settings.md#hide) instead: the page stays, and only the sidebar leaves it out.
-4. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.
-5. **The link leads out of the repository,** such as `../../issues`. Write the whole address.
-6. **The link leads out of [the project's root](../reference/settings.md#the-projects-root), and RDoculous doesn't know the address.** [It leads such a link to the repository's host](../reference/markdown.md#links-and-images) when `git remote -v` shows an address at GitHub, GitLab.com, or Codeberg. With another host, write the whole address.
-7. **It isn't meant as a link.** A build passes over most code that RDoc makes a link of, such as `row[i]`, but [braces count as a link](#what-counts-as-a-link): in a comment, RDoc reads `{ |cup| cup }[0]` as the text "|cup| cup" with a link to `0`. Write it as code: `<tt>{ |cup| cup }[0]</tt>`.
+2. **RDoc can't find the name after `rdoc-ref:`.** It has to be a class, a method, a constant, or a page of your project. RDoc takes what comes right after a name as a part of it, so in `See rdoc-ref:Shop::Cart.` it looks for `Shop::Cart.` with the period. Write `See {Shop::Cart}[rdoc-ref:Shop::Cart].`
+3. **You haven't committed the file.** RDoculous sees only what is committed.
+4. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Use [`hide`](../reference/settings.md#hide) instead: the page stays, and only the sidebar leaves it out.
+5. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.
+6. **The link leads out of the repository,** such as `../../issues`. Write the whole address.
+7. **The link leads out of [the project's root](../reference/settings.md#the-projects-root), and RDoculous doesn't know the address.** [It leads such a link to the repository's host](../reference/markdown.md#links-and-images) when `git remote -v` shows an address at GitHub, GitLab.com, or Codeberg. With another host, write the whole address.
+8. **It isn't meant as a link.** A build passes over most code that RDoc makes a link of, such as `row[i]`, but [braces count as a link](#what-counts-as-a-link): in a comment, RDoc reads `{ |cup| cup }[0]` as the text "|cup| cup" with a link to `0`. Write it as code: `<tt>{ |cup| cup }[0]</tt>`.
 
 ### What counts as a link
 
@@ -39,7 +40,7 @@ A build stops only at a link that someone meant:
 | - | - |
 | In a `.md` file | Every link |
 | In raw HTML | Every `href` of an `<a>` |
-| In a comment, in an `.rdoc` or `.txt` file, and in a README without an extension | `{text}[target]`, `link:target`, and `word[target]` when the target is a URL or a file |
+| In a comment, in an `.rdoc` or `.txt` file, and in a README without an extension | `{text}[target]`, `link:target`, `rdoc-ref:Name`, and `word[target]` when the target is a URL or a file |
 | In a comment in Markdown, and in `README.markdown` | The same, and `[text](target)` |
 | In any other file of plain text, such as a `Gemfile` or a `LICENSE` | Nothing |
 

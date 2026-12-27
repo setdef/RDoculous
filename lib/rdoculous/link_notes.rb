@@ -7,16 +7,22 @@
 
 module RDoculous
   module LinkNotes
-    # RDoc's formatter passes each URL and heading's id through these two. A
-    # cross-reference skips gen_url, and leads only to a page that RDoc has.
+    # RDoc's formatter passes each URL, name, and heading's id through these
+    # three. A name without rdoc-ref: is a link only when RDoc finds it.
 
     def gen_url(url, text) = super.tap { note_written(it) }
+
+    def link(name, *, **options) = super.tap { note_reference(name, it) if options[:rdoc_ref] }
 
     def deduplicate_heading_id(id) = super.tap { noted_page.anchor(it) }
 
     def note_page(html) = noted_page.html(html)
 
-    private def note_written(html) = (note_links(html) unless PlainFile.text_of?(@context))
+    private def note_reference(name, html) = html ? note_written(html) : in_markup { noted_page.missing_reference(name) }
+
+    private def note_written(html) = in_markup { note_links(html) }
+
+    private def in_markup = (yield unless PlainFile.text_of?(@context))
 
     private def note_links(html) = noted_page.html(html)
 

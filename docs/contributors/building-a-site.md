@@ -443,6 +443,8 @@ RDoc also makes a link of code in a comment, such as `row[i]`, which leads to a 
 - **RDoc leads `www.example.com` in a text to a page of that name on the site.** Nobody meant that link, so the check treats the address as it does `row[i]`.
 - **A build prints each text once, with trunk's page when trunk has it,** since that is the page that the maintainer can change. A build that stops prints the broken links alone, so that the reason it stopped isn't lost among texts that didn't stop it.
 
+An `rdoc-ref:` is a link that someone meant, and RDoc writes only its text when it can't find the name. Nothing on the page then shows that there was a link, so `LinkNotes` notes a `MissingReference` where RDoc looks up the name. A class's name without `rdoc-ref:` can be an ordinary word, so the check says nothing when RDoc doesn't find one. When RDoc finds one with a heading after it, as in `README@Nowhere`, the check doesn't look for the heading (#204).
+
 A link off the site is skipped, so the check never makes a network request. The check and the copy of linked files read a URL the same way, so they agree on where it leads. selma reads what a `<noscript>` holds as text, as a browser with scripting on does, so RDoculous reads that text again as HTML for readers without scripts.
 
 Trap: a page that no run noted, such as a folder's index, has no anchors, so a link to an id on it counts as broken.

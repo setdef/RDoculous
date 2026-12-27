@@ -14,7 +14,8 @@ module RDoculous
     # The notes of +page+, without a link or an anchor when it's new.
     def of: (String page) -> NotedPage
 
-    # Each link and OutsideImage noted, by page, once for each page that has it.
+    # Each link, OutsideImage, and MissingReference noted, by page, once for each
+    # page that has it.
     def links: () -> Array[Link]
 
     # Each lookalike noted, by page, once for each page that has it.
