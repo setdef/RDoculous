@@ -22,6 +22,8 @@ module RDoculous
 
     def loaded = Dir.mktmpdir { Folder.new(it).holding(@text).options }
 
+    def title = loaded.title
+
     def for_a_run = loaded.tap { it.override(Overrides.of(it)) }
 
     def or_defaults

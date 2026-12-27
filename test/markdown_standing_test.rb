@@ -6,7 +6,8 @@
 require_relative "test_helper"
 
 class MarkdownStandingTest < Minitest::Test
-  Version = Data.define(:label, :folder, :released?)
+  Untitled = Data.define { def title = nil }
+  Version = Data.define(:label, :folder, :released?) { def rdoc_options = Untitled.new }
   Notes = Data.define(:files)
 
   def self.folder(*names) = RDoculous::SiteFolder.new(names)
@@ -39,7 +40,7 @@ class MarkdownStandingTest < Minitest::Test
 
   private def line(version, page, latest: NEWEST, folder: version.folder)
     switcher = RDoculous::Switcher.new(versions: [TRUNK, latest, OLDER], latest:, current: nil)
-    look = RDoculous::Theme::Look.new(name: "Shop", switcher:).knowing(Notes.new(RDoculous::MarkdownFiles::PageFiles.new(FILES))).showing(version, folder)
+    look = RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:).knowing(Notes.new(RDoculous::MarkdownFiles::PageFiles.new(FILES))).showing(version, folder)
     nodes = RDoculous::MarkdownFiles::Standing.new(look:).nodes(page)
     RDoculous::MarkdownFiles::Manuscript.new(blocks: [RDoculous::MarkdownFiles::Nodes.paragraph(nodes)]).text.strip
   end

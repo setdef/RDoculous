@@ -39,6 +39,7 @@ A maintainer who moves from `rdoc` keeps what `.rdoc_options` says (#222), so a 
 - **RDoc's loader reads the file,** so an option that a later RDoc adds works without a change here. The loader can't take a text. It reads the file in the current folder, so RDoculous writes a version's file into a temporary folder for it.
 - **RDoc runs in the folder that holds the version's files,** because it finds the folders that some options give from the current one. Anywhere else, a release would get files of the checkout that nobody committed.
 - **`RDocOptions::Overrides` has the options that a run has whatever the file says.** Everything else in the file reaches RDoc as it is.
+- **A setting counts over the option for the same thing,** because the settings are for every version, and nobody can change the options in a release.
 - **Options that RDoc can't read stop a build only when they're trunk's.** `rdoc` stops there too, and a site without the options could show what they hide. A release can't change, and its file can be one that RDoc once took and no longer does, such as one with a `!ruby/regexp` (RDoc 8.1.0, checked 2026-12-26), so it gets RDoc's defaults and a message.
 
 Traps:
@@ -52,7 +53,7 @@ Traps:
 
 RDoc builds docs in any folder, so RDoculous does too. Without git, or outside a repository, the project is the folder, and its one version is trunk. `Checkout.at` makes that choice once, and everything else asks the checkout it gives, so another kind of project is another checkout.
 
-- **RDoc chooses the files,** through its `gather_files`, so its rules for `.document`, `.rdoc_options`, and skipped folders apply today and after a move of the pin. The `main_page` and `title` of `.rdoc_options` don't count, since the settings file has both, and two files would disagree.
+- **RDoc chooses the files,** through its `gather_files`, so its rules for `.document`, `.rdoc_options`, and skipped folders apply today and after a move of the pin.
 - **A repository that git refuses is never read as a folder.** git exits with 128 both outside every repository and in one it refuses, such as one that another user owns, so only its message tells the two apart. RDoculous runs git with `LC_ALL=C` and matches `not a git repository (or any`, which git 2.53 on Linux and Windows and git 2.54 on macOS print (checked 2026-12-16). Any other failure stops the build.
 - **The output folder is left out,** because it defaults to a folder inside the project, and a second build would read the first one's pages.
 - **A symbolic link to a file outside the folder is left out,** since RDoc would follow it and publish that file.

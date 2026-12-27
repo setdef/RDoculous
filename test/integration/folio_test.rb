@@ -21,7 +21,7 @@ class FolioTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-folio-test-")
     switcher = RDoculous::Switcher.new(versions: [ThemeTest::TRUNK, NEWEST, ThemeTest::OLDER], latest: NEWEST, current: NEWEST)
-    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style:, sidebar: ThemeTest::SIDEBAR), version: NEWEST).write(@site)
+    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, style:, sidebar: ThemeTest::SIDEBAR), version: NEWEST).write(@site)
     RDoculous::Theme::Folio.beside_versions.each { it.write(@site) }
   end
 
@@ -127,7 +127,7 @@ class FolioOfOneVersionTest < Minitest::Test
     @site = Dir.mktmpdir("rdoculous-folio-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
     style = RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: [])
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, style:), version: VERSION).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, style:), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -149,7 +149,7 @@ class FolioFrontPageTest < Minitest::Test
 
   def test_links_folio_s_style_sheets_from_the_theme_s_folder_and_the_project_s_from_the_latest_version_s = Dir.mktmpdir do |site|
     switcher = RDoculous::Switcher.new(versions: [LATEST], latest: LATEST, current: nil)
-    look = RDoculous::Theme::Look.new(name: "Shop", switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: ["/sheets/custom.css"]))
+    look = RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, style: RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: ["/sheets/custom.css"]))
     RDoculous::Index.new(look:, template: RDoculous::IndexTemplate::DEFAULT).write(site)
 
     assert_equal %w[theme/code-colors.css theme/folio.css v1.2/custom.css], File.read(File.join(site, "index.html")).scan(/<link href="([^"]+)"/).flatten

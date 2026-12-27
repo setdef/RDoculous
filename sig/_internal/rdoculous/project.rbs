@@ -61,7 +61,7 @@ module RDoculous
     def root: () -> String
 
     # The name in the settings, or else that of the project's folder.
-    def name: () -> String
+    def name: () -> ProjectName
 
     # Whether a broken link stops a build.
     def check_links?: () -> bool

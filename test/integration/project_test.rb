@@ -9,7 +9,7 @@ require_relative "../support/shop"
 class ProjectTest < Minitest::Test
   def test_is_the_repository_that_holds_a_folder = assert_equal Shop.repository.root, project.root
 
-  def test_is_named_for_the_repository_s_folder = assert_equal File.basename(Shop.repository.root), project.name
+  def test_is_named_for_the_repository_s_folder = assert_equal File.basename(Shop.repository.root), project.name.to_s
 
   def test_has_trunk_then_the_highest_release_of_each_minor_version_highest_first = assert_equal %w[trunk v1.3.0-rc.1 v1.2.1 v1.1.0], project.versions.map(&:label)
 

@@ -35,12 +35,20 @@ With these options, RDoc reads comments as Markdown, documents private methods, 
   ```
   <!-- SPDX-SnippetEnd -->
 
+## Options that have a setting
+
+A setting of RDoculous counts over the option for the same thing, in every version. Without the setting, each version has what its options give.
+
+| Option | Setting | On your site |
+| - | - | - |
+| `title` | [`name`](settings.md#name) | The title of each page of the version, before the version, as in "class Cart - Shop v1.2.0". The front page has the setting's name, or the project's folder's, since it's no version's page. |
+
 ## Options that differ on your site
 
 | Option | What your site has |
 | - | - |
 | `footer_content` | RDoc's footer with your links, but only in the default theme. `folio` and `kumiko` have footers of their own. |
-| `title`, `main_page`, `canonical_root` | What the settings [`name`](settings.md#name), [`main-page`](settings.md#main-page), and [`canonical-root`](settings.md#canonical-root) say, or their defaults |
+| `main_page`, `canonical_root` | What the settings [`main-page`](settings.md#main-page) and [`canonical-root`](settings.md#canonical-root) say, or their defaults |
 | `generator_name` | One of [RDoculous's themes](settings.md#theme) |
 | `op_dir` | The folder that [`--output`](command.md) gives |
 | `encoding` | Pages in UTF-8. RDoc reads a file as UTF-8 too, unless a comment at its start gives another encoding. When the option isn't UTF-8, `charset` has no effect either. |

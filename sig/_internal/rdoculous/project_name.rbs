@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What the pages of a project's site call it.
+  class ProjectName < Data
+    # The name that the settings give, or in the docs of a version, that its
+    # RDoc options do. Nil for neither.
+    attr_reader given: String?
+
+    # The name of the project's folder.
+    attr_reader folder: String
+
+    # The project that the settings call +given+, or nothing, in a folder whose
+    # name is +folder+.
+    def self.new: (given: String?, ?folder: String) -> instance
+
+    def initialize: (given: String?, ?folder: String) -> void
+
+    # The name in the docs of +version+: the title that its RDoc options give,
+    # unless the settings give a name.
+    def in: (_Version version) -> ProjectName
+
+    # The name.
+    def to_s: () -> String
+  end
+end

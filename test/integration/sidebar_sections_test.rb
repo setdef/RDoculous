@@ -47,7 +47,7 @@ class SidebarSectionsTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-sidebar-sections-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    look = RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: RDoculous::Sidebar.new(hidden: [], sections: SECTIONS))
+    look = RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, sidebar: RDoculous::Sidebar.new(hidden: [], sections: SECTIONS))
     RDoculous::Reference.new(look:, version: VERSION).write(@site)
   end
 

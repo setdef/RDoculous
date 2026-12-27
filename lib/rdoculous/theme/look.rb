@@ -7,10 +7,12 @@
 
 module RDoculous
   class Theme
-    class Look < Data.define(:name, :switcher, :style, :sidebar, :location)
-      def self.of(project, sheets) = new(name: project.name, switcher: Switcher.of(project), style: project.style(sheets), sidebar: project.sidebar, location: Location.of(project))
+    class Look < Data.define(:project, :switcher, :style, :sidebar, :location)
+      def self.of(project, sheets) = new(project: project.name, switcher: Switcher.of(project), style: project.style(sheets), sidebar: project.sidebar, location: Location.of(project))
 
-      def initialize(name:, switcher:, style: Style::DEFAULT, sidebar: Sidebar::DEFAULT, location: Location.new) = super
+      def initialize(project:, switcher:, style: Style::DEFAULT, sidebar: Sidebar::DEFAULT, location: Location.new) = super
+
+      def name = project.to_s
 
       def versions = switcher.versions
 
@@ -24,7 +26,7 @@ module RDoculous
 
       def beside_versions = style.theme.beside_versions
 
-      def showing(version, folder = version.folder) = with(switcher: switcher.showing(version), location: location.at(folder))
+      def showing(version, folder = version.folder) = in_version(version).with(location: location.at(folder))
 
       def knowing(latest) = with(switcher: switcher.knowing(latest.files))
 
@@ -35,6 +37,8 @@ module RDoculous
       def brand(title) = switcher.offers_choice? ? name : title
 
       def arguments(part) = ["--title", part.title(name), *style.arguments]
+
+      private def in_version(version) = with(project: project.in(version), switcher: switcher.showing(version))
     end
   end
 end

@@ -24,6 +24,9 @@ module RDoculous
     # call reads them again, as Folder#options does.
     def loaded: () -> RDoc::Options
 
+    # The title of the docs, or nil without one.
+    def title: () -> String?
+
     # #loaded with RDoculous's Overrides, for a run that builds a version's docs.
     def for_a_run: () -> RDoc::Options
 

@@ -43,6 +43,6 @@ class LookTest < Minitest::Test
   private def look(versions: 1, **style)
     version = Parts::Version.new
     switcher = RDoculous::Switcher.new(versions: Array.new(versions, version), latest: version, current: version)
-    style.empty? ? RDoculous::Theme::Look.new(name: "Shop", switcher:) : RDoculous::Theme::Look.new(name: "Shop", switcher:, style: style(style.fetch(:theme), style.fetch(:sheets, [])))
+    style.empty? ? RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:) : RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, style: style(style.fetch(:theme), style.fetch(:sheets, [])))
   end
 end

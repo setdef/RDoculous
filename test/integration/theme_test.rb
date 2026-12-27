@@ -43,7 +43,7 @@ class ThemeTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [TRUNK, NEWEST, OLDER], latest: NEWEST, current: NEWEST)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: SIDEBAR), version: NEWEST).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, sidebar: SIDEBAR), version: NEWEST).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -218,7 +218,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -236,7 +236,7 @@ class ThemeOfOneVersionTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(name: "Shop", switcher:, sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.new(given: "Shop"), switcher:, sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)

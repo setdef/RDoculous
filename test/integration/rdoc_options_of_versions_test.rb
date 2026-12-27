@@ -76,6 +76,15 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     assert_equal({ "v1.0" => [true, false], "v1.1" => [false, false], "trunk" => [false, true] }, found)
   end
 
+  def test_titles_the_pages_of_each_version_with_its_own_title
+    public = build(releases: { "v1.0.0" => "title: Tea\n" }, trunk: "title: Tea and Cups\n")
+
+    assert_equal ["class Shop - Tea v1.0.0", "class Shop - Tea and Cups trunk"], %w[v1.0 trunk].map { title(public, "#{it}/Shop.html") }
+    assert_match %r{class="navbar-brand">\s*Tea and Cups\s*</a>}, File.read(File.join(public, "trunk/Shop.html"))
+  end
+
+  def test_titles_every_page_with_the_name_in_the_settings_whatever_the_options_give = assert_equal("class Shop - Shop trunk", capture_io { @built = build(settings: "name \"Shop\"\n", trunk: "title: Tea\n") }.then { title(@built, "trunk/Shop.html") })
+
   def test_builds_a_release_whose_options_rdoc_can_t_read_with_rdoc_s_defaults_and_says_so
     public = build(releases: { "v1.0.0" => "exclude:\n- !ruby/regexp /tea/\nshow_hash: true\n" }, trunk: "")
 
@@ -106,6 +115,8 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
     assert_includes File.read(File.join(folder, "public/trunk/Shop.html")), "<code>#open</code>"
   end
+
+  private def title(public, page) = File.read(File.join(public, page))[%r{<title>(.*)</title>}, 1]
 
   private def pages(options) = capture_io { @built = build(trunk: options) }.then { Dir.glob("trunk/**/*.html", base: @built).sort }
 

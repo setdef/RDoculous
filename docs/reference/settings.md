@@ -27,7 +27,7 @@ RDoculous also reads [the options of RDoc in `.rdoc_options`](rdoc-options.md), 
 
 | Setting | What you choose with it | Default |
 | - | - | - |
-| [`name`](#name) | The project's name | The name of the project's folder |
+| [`name`](#name) | The project's name | The `title` in [RDoc's options](rdoc-options.md#options-that-have-a-setting), or the name of the project's folder |
 | [`main-page`](#main-page) | The first page of each version's docs | The README |
 | [`exclude`](#exclude) | Files that the site leaves out | None |
 | [`hide`](#hide) | Pages that the sidebar leaves out | None |
@@ -105,6 +105,8 @@ SPDX-SnippetCopyrightText: 2026 setdef
 name "Shop"
 ```
 <!-- SPDX-SnippetEnd -->
+
+Without it, the pages of a version have the `title` in [the version's RDoc options](rdoc-options.md#options-that-have-a-setting), or else the name of the project's folder, which the front page always has.
 
 ### `main-page`
 

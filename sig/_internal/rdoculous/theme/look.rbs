@@ -11,8 +11,8 @@ module RDoculous
       # until the pages are written.
       def self.of: (Project project, String sheets) -> Look
 
-      # The project's name.
-      attr_reader name: String
+      # What the pages call the project.
+      attr_reader project: ProjectName
 
       # The versions that each page offers.
       attr_reader switcher: Switcher
@@ -26,11 +26,15 @@ module RDoculous
       # Where the pages are.
       attr_reader location: Location
 
-      # The look of the project +name+. By default, it has Style::DEFAULT, a
+      # The look of +project+. By default, it has Style::DEFAULT, a
       # sidebar of every page, and pages at the site's root.
-      def self.new: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> instance
+      def self.new: (project: ProjectName, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> instance
 
-      def initialize: (name: String, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> void
+      def initialize: (project: ProjectName, switcher: Switcher, ?style: Style, ?sidebar: Sidebar, ?location: Location) -> void
+
+      # The project's name, or in the look of a version, ProjectName#in the
+      # version.
+      def name: () -> String
 
       # Every version that the pages offer.
       def versions: () -> Array[_Version]
@@ -75,6 +79,10 @@ module RDoculous
 
       # RDoc's arguments for the title and style sheets of the pages of +part+.
       def arguments: (_Part part) -> Array[String]
+
+      private
+
+      def in_version: (_Version version) -> Look
     end
   end
 end
