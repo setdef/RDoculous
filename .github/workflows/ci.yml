@@ -417,10 +417,13 @@ jobs:
     # release job finds its release published, so its published output is
     # false and this job is skipped.
     if: ${{ github.ref == 'refs/heads/trunk' && needs.release.outputs.published == 'true' }}
-    # Called by its path, and given the release's commit, since no pin can
-    # follow the release: GitHub reads a uses: line without expressions, and
-    # a branch's tip when the run starts may be a newer commit than the one
-    # released.
+    # Called by its path, which pins the release: GitHub takes a workflow
+    # that a job calls by its path from the caller's commit, so
+    # github-pages.yml looks for the tag on the commit this run tested, which
+    # is the commit Cutter tags when it releases. A pin by tag or branch
+    # can't follow the release: GitHub reads a uses: line without
+    # expressions, and a branch's tip when the run starts may be a newer
+    # commit than the one released.
     uses: ./.github/workflows/github-pages.yml
     # A failed deploy turns the run red, since a job that calls a reusable
     # workflow can't set continue-on-error. The build cop runs the job
@@ -432,8 +435,6 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    with:
-      commit: ${{ needs.release.outputs.commit }}
 
   # An issue for a Docs site job that failed, since the build cop can't put
   # that failure right: no revert unpublishes a release, a run on a bisect/

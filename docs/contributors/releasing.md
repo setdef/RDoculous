@@ -137,7 +137,6 @@ A later release of pym isn't pinned, since from 0.2.3 on it can count a slow tes
 `github-pages.yml` is a reusable workflow for projects that build their docs with RDoculous. CI calls it too, for [RDoculous's docs site](#rdoculouss-docs-site).
 
 - **The caller's pin chooses the release.** The workflow installs the release whose tag points at the commit the caller pinned, since that commit is what tag, branch, and SHA pins share. A version file at that commit would contain the last release's version on any commit between releases, and building from source would run code no release shipped.
-- **The `commit` input is for RDoculous's CI alone.** CI calls the workflow in the run that publishes a release, so its call can't pin that release, and CI gives the release's commit instead.
 - **The app comes from the release's assets,** so the workflow needs nothing installed from the caller's project.
 - **The build starts from the caller's default branch,** whatever event started the run, because RDoculous labels the checkout `trunk`.
 
