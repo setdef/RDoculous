@@ -1176,6 +1176,7 @@ body.rdoculous-front-page {
   background: var(--folio-paper);
   color: var(--folio-ink);
   font: 400 17px/1.6 var(--folio-sans);
+  overflow-wrap: anywhere;
 }
 
 body.rdoculous-front-page h1 {
@@ -1320,6 +1321,8 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
   .folio-page .folio-column { padding-top: 24px; }
 
   .folio-column h1 { font-size: 34px; }
+
+  body.rdoculous-front-page h1 { font-size: 34px; }
 
   .folio-column h2 { font-size: 24px; }
 

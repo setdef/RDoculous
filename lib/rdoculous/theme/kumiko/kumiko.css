@@ -1220,6 +1220,7 @@ body.rdoculous-front-page {
   max-width: calc(40rem + 2 * var(--kumiko-edge));
   margin-inline: auto;
   padding: 40px var(--kumiko-edge);
+  overflow-wrap: anywhere;
 }
 
 body.rdoculous-front-page h1 {
