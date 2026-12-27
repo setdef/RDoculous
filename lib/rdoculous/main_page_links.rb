@@ -15,6 +15,8 @@ module RDoculous
 
     private def with_source(url, source) = "rdoc-image:#{from_folder(source)}#{url.delete_prefix("rdoc-image:#{source}")}"
 
-    private def from_folder(url) = PageUrl.new(text: url, path: @from_path, file: @context).from_folder
+    private def from_folder(url) = main? ? PageUrl.new(text: url, path: @from_path, file: @context).from_folder : url
+
+    private def main? = @from_path == Page::MAIN
   end
 end

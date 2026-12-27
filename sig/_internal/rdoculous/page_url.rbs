@@ -5,10 +5,9 @@ module RDoculous
   # A URL in a page's file, and the URLs that lead there from the page, as GitHub
   # and as RDoc read it.
   class PageUrl < Data
-    # What a page is rendered for: a file, or a class or module.
+    # The file that a page is rendered for.
     interface _File
-      # The path in the version of the file, or the name of the class or
-      # module.
+      # The file's path in the version.
       def full_name: () -> String
 
       # The run's store.
@@ -21,7 +20,7 @@ module RDoculous
     # The page's path in the version's docs.
     attr_reader path: String
 
-    # What the page is rendered for.
+    # The file that the page is rendered for.
     attr_reader file: _File
 
     # The URL +text+ on the page at +path+.
@@ -33,8 +32,8 @@ module RDoculous
     # slash leads from the root of the repository.
     def from_page: () -> String
 
-    # The URL from the page, with its query and fragment. On the main page, a
-    # relative URL leads from its file's folder. A URL with a leading slash
+    # The URL from the page, with its query and fragment. A relative URL leads
+    # from the file's folder, which can differ from the page's. A URL with a leading slash
     # doesn't change, so a browser leads it from the root of the server.
     def from_folder: () -> String
 

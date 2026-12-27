@@ -23,5 +23,7 @@ module RDoculous
     def with_source: (String url, String source) -> String
 
     def from_folder: (String url) -> String
+
+    def main?: () -> bool
   end
 end

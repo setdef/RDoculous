@@ -102,6 +102,15 @@ class ReferenceTest < Minitest::Test
     refute_path_exists File.join(folder, "docs/images/unused.png")
   end
 
+  def test_leads_the_links_of_a_page_in_a_folder_with_a_dot_from_its_file = in_folder do |site, folder|
+    write({ "docs/v1.x/old.md" => "# Old\n\n![Logo](logo.png)\n\n[new](new.md)\n", "docs/v1.x/new.md" => "# New\n" }, site, others: { "docs/v1.x/logo.png" => "logo" })
+    page = File.read(File.join(folder, "docs/v1_x/old_md.html"))
+
+    assert_includes page, 'src="../v1.x/logo.png"'
+    assert_includes page, 'href="./new_md.html"'
+    assert_equal "logo", File.read(File.join(folder, "docs/v1.x/logo.png"))
+  end
+
   def test_publishes_the_files_a_raw_html_block_shows_or_links_to = in_folder do |site, folder|
     write({ "README.md" => "# Shop\n\n<p align=\"center\"><img src=\"docs/images/logo.png\" alt=\"Shop\"></p>\n\n<p><a href=\"docs/prices.csv\">the prices</a></p>\n" }, site,
       others: { "docs/images/logo.png" => "logo", "docs/prices.csv" => "prices", "docs/images/unused.png" => "unused" })

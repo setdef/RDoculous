@@ -11,6 +11,8 @@ module RDoculous
 
     def from_folder = FileUrl.new(text:, folder:).from_root
 
-    private def folder = (path == Page::MAIN) ? File.dirname(file.full_name) : "."
+    # From the page's folder, that of its file. They differ for a main page in a
+    # folder, and where the file's folder has a dot in its name.
+    private def folder = RelativeUrl.folder(path, file.full_name)
   end
 end
