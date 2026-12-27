@@ -102,6 +102,32 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
+  def test_builds_the_project_of_a_folder_with_a_settings_file
+    repository = shop_and_cart
+    status, = run_with("build", folder: File.join(repository.root, "gems/cart"))
+    site = File.join(repository.root, "gems/cart/tmp/site")
+
+    assert_equal 0, status
+    assert_equal %w[Cart.html docs/guide_md.html index.html], %w[Cart.html Shop.html docs/guide_md.html index.html gems/cart/README_md.html].select { File.exist?(File.join(site, "v1.0", it)) }
+    assert_match(/The Cart/, File.read(File.join(site, "index.html")))
+    refute_path_exists File.join(repository.root, "tmp")
+  ensure
+    repository&.delete
+  end
+
+  def test_builds_the_same_project_with_the_settings_file_that_config_gives
+    repository = shop_and_cart
+    File.write(File.join(@folder, "site.kdl"), %(name "Given Cart"\nmain-page "docs/guide.md"\n))
+    status, = run_with("build", "--config", File.join(@folder, "site.kdl"), folder: File.join(repository.root, "gems/cart/lib"))
+    main_page = File.read(File.join(repository.root, "gems/cart/lib/tmp/site/trunk/index.html"))
+
+    assert_equal 0, status
+    assert_match(/Given Cart/, main_page)
+    assert_match(%r{<h1[^>]*>.*Guide.*</h1>}, main_page)
+  ensure
+    repository&.delete
+  end
+
   def test_stops_before_it_builds_when_config_gives_no_file
     repository = Repository.new.write("README.md" => "# Cart\n").commit
 
@@ -163,6 +189,16 @@ class CommandLineTest < Minitest::Test
       raise Interrupt
     end
   end
+
+  # A repository with two projects: one at its root, and one in gems/cart.
+  private def shop_and_cart = Repository.new.write(
+    "README.md" => "# Shop\n",
+    "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
+    "gems/cart/#{RDoculous::SettingsFile::PATH}" => %(name "The Cart"\n),
+    "gems/cart/README.md" => "# Cart\n\nRead [the guide](docs/guide.md).\n",
+    "gems/cart/docs/guide.md" => "# Guide\n",
+    "gems/cart/lib/cart.rb" => "# The cart.\nmodule Cart\nend\n"
+  ).commit(tag: "v1.0.0")
 
   private def help(command, long:)
     spec = RDoculous::Help::SPEC

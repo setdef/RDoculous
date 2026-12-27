@@ -65,7 +65,7 @@ rdoculous: .config/rdoculous/config.kdl:4: theme takes aliki or folio or kumiko,
 The number is the line of the mistake. [The settings file](../reference/settings.md) has what each setting takes. Two of these messages have causes elsewhere:
 
 - **"has no setting named"** can mean that your RDoculous is older than the setting. Compare `rdoculous --version` with the version in your CI.
-- **"takes the path of a plain file in the commit that HEAD points to"** means that you haven't committed the style sheet or template, or that the path doesn't start from the repository's root.
+- **"takes the path of a plain file in the commit that HEAD points to"** means that you haven't committed the style sheet or template, or that the path doesn't start from [the project's root](../reference/settings.md#the-projects-root).
 
 ## "the docs at the site's root have …"
 

@@ -9,6 +9,8 @@ module RDoculous
   class SettingsFile
     PATH = ".config/rdoculous/config.kdl"
 
+    def self.in_folder?(folder) = folder.join(PATH).file?
+
     def self.in(checkout) = new(File.join(checkout.root, PATH), head: checkout.head)
 
     def initialize(file, head:, name: PATH, schema: Schema::SETTINGS)

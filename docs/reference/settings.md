@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # The settings file
 
-RDoculous reads a project's settings from `.config/rdoculous/config.kdl`, at the root of the repository. The file is optional, and so is every setting in it. It's written in [KDL](https://kdl.dev/), version 2. To build with another file in its place, give [the command](command.md) [`--config`](command.md#--config-file).
+RDoculous reads a project's settings from `.config/rdoculous/config.kdl`, at [the project's root](#the-projects-root). The file is optional, and so is every setting in it. It's written in [KDL](https://kdl.dev/), version 2. To build with another file in its place, give [the command](command.md) [`--config`](command.md#--config-file).
 
 <!--
 SPDX-SnippetBegin
@@ -25,7 +25,7 @@ section "Examples" path="examples/**" with-files="rb"
 
 | Setting | What you choose with it | Default |
 | - | - | - |
-| [`name`](#name) | The project's name | The name of the repository's folder |
+| [`name`](#name) | The project's name | The name of the project's folder |
 | [`main-page`](#main-page) | The first page of each version's docs | The README |
 | [`exclude`](#exclude) | Files that the site leaves out | None |
 | [`hide`](#hide) | Pages that the sidebar leaves out | None |
@@ -40,6 +40,26 @@ section "Examples" path="examples/**" with-files="rb"
 | [`version-index`](#version-index) | A template of yours for the front page | A plain list of versions |
 | [`check-links`](#check-links) | Whether a broken link fails the build | `#true` |
 | [`canonical-root`](#canonical-root) | The address that search engines should show | None |
+
+## The project's root
+
+In a Git repository, the project's root is the nearest folder with a `.config/rdoculous/config.kdl`, committed or not, from the folder where you run `rdoculous build` up to the repository's root. When no folder has one, it's the repository's root. [Outside a Git repository](site.md#outside-a-git-repository), it's the folder where you run the command.
+
+- **Every path in the settings starts from the project's root,** even when you give the file with [`--config`](command.md#--config-file), which replaces the settings and not the root.
+- **The root is the same folder in every version.** RDoculous reads no file outside it, so [the docs come from the folder's README, `docs/`, `lib/`, and `sig/`](site.md#files-that-get-pages).
+
+So a repository that holds several gems can have a site for each. Put a settings file in each gem's folder, with [`tags`](#tags) for that gem's releases, and build from the folder:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+cd gems/shop-cart
+rdoculous build
+```
+<!-- SPDX-SnippetEnd -->
 
 ## How RDoculous reads the file
 
@@ -63,7 +83,7 @@ Each release of RDoculous includes `rdoculous.schema.kdl`, the [KDL Schema](http
 
 ## Patterns
 
-`exclude`, `hide`, `section`, `group`, and `call` take patterns of paths. A pattern starts from the repository's root, except inside a section.
+`exclude`, `hide`, `section`, `group`, and `call` take patterns of paths. A pattern starts from [the project's root](#the-projects-root), except inside a section.
 
 | In a pattern | Matches |
 | - | - |
@@ -107,7 +127,7 @@ main-page "profile/README.md"
 ```
 <!-- SPDX-SnippetEnd -->
 
-Without it, the main page is the first of `README.md`, `README.markdown`, `README.rdoc`, `README.txt`, and `README` at the repository's root. A version that lacks the file you give uses its README too.
+Without it, the main page is the first of `README.md`, `README.markdown`, `README.rdoc`, `README.txt`, and `README` at [the project's root](#the-projects-root). A version that lacks the file you give uses its README too.
 
 > [!WARNING]
 > RDoculous can't tell a misspelled path from a file that an old version lacks. With a misspelled path, every version opens with its README, and the build says nothing about it.
@@ -169,7 +189,7 @@ section "More"
 | `with-files` | Extensions without the dot, separated by commas or spaces. Case matters. Each file of these types that the section covers gets a page that shows its source. |
 | `mode` | `pages`, the default, lists pages by title. `files` lists files and folders by name, as an editor does, and closes the other sections while a reader is on one of its pages. |
 
-- **A section with a `path` gives every Markdown and RDoc file it covers a page,** wherever the file is. Without such a section, [only the files at the repository's root and in `doc/` and `docs/` have pages](site.md#files-that-get-pages).
+- **A section with a `path` gives every Markdown and RDoc file it covers a page,** wherever the file is. Without such a section, [only the files at the project's root and in `doc/` and `docs/` have pages](site.md#files-that-get-pages).
 - **A section without a `path` lists every page that no other section covers.** When you don't write one, those pages are in a section titled Pages, after yours.
 - **A section without pages doesn't show.**
 - **A Ruby file in `lib/` or a signature in `sig/` stays in the API reference** when `with-files` gives it a page.

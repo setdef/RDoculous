@@ -7,7 +7,7 @@
 
 module RDoculous
   class GitCheckout < Data.define(:root, :git)
-    def self.at(folder) = new(root: Git.new(folder).top)
+    def self.at(folder) = new(root: ProjectRoot.of(Git.new(folder)).path)
 
     def initialize(root:, git: Git.new(root)) = super
 

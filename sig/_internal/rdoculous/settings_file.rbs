@@ -17,6 +17,9 @@ module RDoculous
     # The path of a project's settings file, from the project's root.
     PATH: String
 
+    # Whether +folder+ has a project's settings file, committed or not.
+    def self.in_folder?: (Pathname folder) -> bool
+
     # The settings file in the folder of +checkout+, as the folder has it,
     # committed or not.
     def self.in: (_Checkout checkout) -> SettingsFile

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The root of the project that holds a folder of a repository.
+  class ProjectRoot < Data
+    # The top folder of the repository (Git#top).
+    attr_reader top: String
+
+    # The folder's place in the repository (Git#prefix).
+    attr_reader prefix: String
+
+    # The root of the project that holds the folder of +git+. Raises as Git#run
+    # does.
+    def self.of: (Git git) -> ProjectRoot
+
+    # The root of the project that holds the folder at +prefix+ in the
+    # repository at +top+.
+    def self.new: (top: String, prefix: String) -> instance
+
+    def initialize: (top: String, prefix: String) -> void
+
+    # The full path of the nearest folder with a settings file, committed or
+    # not, from the folder up to #top, or else #top.
+    def path: () -> String
+
+    private
+
+    def folder: () -> Pathname
+
+    def root?: (Pathname folder) -> bool
+  end
+end

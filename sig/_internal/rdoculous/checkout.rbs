@@ -4,8 +4,8 @@
 module RDoculous
   # Chooses where a project's files are read from.
   module Checkout
-    # The git repository that holds +folder+, or +folder+ itself when git isn't
-    # on PATH or no repository holds it. The files of a folder leave out those
+    # The project that holds +folder+ in a git repository (GitCheckout.at), or
+    # +folder+ itself when git isn't on PATH or no repository holds it. The files of a folder leave out those
     # in +output+, the folder the site is written into. Raises Error when git
     # fails otherwise, or when RDoc can't read the folder's options.
     def self.at: (String folder, output: String?) -> _Checkout

@@ -28,11 +28,11 @@ RDoculous adds nothing to a page that loads from another server. A page loads on
 
 ## Files that get pages
 
-In a Git repository, RDoculous reads only committed files, and skips symbolic links and submodules.
+In a Git repository, RDoculous reads only committed files in [the project's root](settings.md#the-projects-root), which is the repository's unless a folder has settings, and skips symbolic links and submodules.
 
 | Files | In the site |
 | - | - |
-| `.md` and `.rdoc` files at the repository's root, and at any depth in `doc/` and `docs/` | A page for each |
+| `.md` and `.rdoc` files at the project's root, and at any depth in `doc/` and `docs/` | A page for each |
 | The README at the root, also as `README.markdown`, `README.txt`, or `README` | A page, which is also the version's main page |
 | `.rb` files in `lib/` and `.rbs` files in `sig/` | A page for each class and module |
 | Any other file | Nothing, unless a page links to it or shows it, or a [`section`](settings.md#section) gives it a page |
@@ -61,7 +61,7 @@ When no Git repository holds the folder, or Git isn't on `PATH`, the site has tr
 
 A page keeps its file's folders, and the dots in their names and the file's become underscores.
 
-| In the repository | In the version's folder |
+| In the project | In the version's folder |
 | - | - |
 | The main page, such as `README.md` | `index.html`, and also `README_md.html` |
 | `docs/guide.md` | `docs/guide_md.html` |
@@ -79,7 +79,7 @@ In your Markdown, link to the files, not to these addresses: [a link to `docs/gu
 
 - **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.
 - **Every version has an `llms.txt`,** in the format of [the llms.txt proposal](https://llmstxt.org/), with a link to each copy in the order of the sidebar.
-- **The project's summary is in each `llms.txt`** when the repository's root has one gemspec, whose `summary` is a plain string.
+- **The project's summary is in each `llms.txt`** when the project's root has one gemspec, whose `summary` is a plain string.
 
 When a page links to a file of yours at the address of a Markdown copy, your file is there and the page has no copy. RDoculous prints which.
 

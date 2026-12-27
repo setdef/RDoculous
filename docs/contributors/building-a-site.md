@@ -28,6 +28,8 @@ RDoculous runs the RDoc it pins, in the same process, on every version. Running 
 
 Each version's selected files are written as plain files into a temporary folder, and RDoc reads only that folder. RDoc would otherwise follow a symbolic link and publish whatever it leads to, and it reads every `.rbs` under its root's `sig/`, whatever files it was given. The folder alone isn't enough, since RDoc follows an `:include:` path such as `../../.ssh/id_ed25519` out of it. So RDoculous stops the build when the file RDoc found is outside the folder. It checks the file, not the directive's path, so that it repeats none of RDoc's search.
 
+In a git repository, the project's root can be a folder, so that each gem of a repository that holds several can have a site. `GitCheckout.at` finds that folder once, and git then runs there: it lists the folder's files alone, by their paths from it, in every version. So nothing else asks whether the root is the repository's.
+
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what `.gitattributes` marks `export-ignore`, as a project may mark `doc/`. Every read of a version's files takes its paths from one listing of the tree, since `HEAD` could move between two.
 
 ### A project that git can't read
@@ -353,7 +355,8 @@ Settings come from the checkout before any version builds, so a wrong file stops
 
 `rdoculous.schema.kdl` is the one description of the settings file, and RDoculous checks the file against it at run time, so the schema that a release publishes is the one it enforces. No Ruby library reads KDL Schema (checked 2026-12-12 against ferro-kdl, kdl-rb, and the implementations that kdl-org/kdl's README lists), so `Schema` reads the rules these settings need, and a test fails when the schema file uses another. The schema can describe only a file's shape. Whether a style sheet is in the commit, an expression compiles, or a version is one that RubyGems reads is checked apart from it.
 
-- **A file given with `--config` replaces the project's settings file.** Merging them would take a rule for how each setting combines. The given file must exist, since a build without it would ignore what the person asked for, and its paths still lead from the project's root, so that a setting means the same in either file.
+- **The project's root is a folder with a settings file,** not one with a gemspec, nor one that an option of the command gives. Some repositories have gemspecs in folders and one site for them all, and a gem with a site to itself needs settings anyway, for the form of its tags. In a folder without settings, such as `docs/`, the command builds the project around it.
+- **A file given with `--config` replaces the project's settings, and not its root.** Merging the two files' settings would take a rule for how each setting combines. The given file must exist, since a build without it would ignore what the person asked for, and its paths lead from the project's root, so that a setting means the same in either file.
 - **A path pattern covers a file by the path of any folder it is in,** as `.gitignore` does. Matching the file's path alone would let through files two folders down, because a trailing `**` in `File.fnmatch?` matches one level only (checked 2026-12-12 on Ruby 4.1.0-preview2).
 
 Traps:
