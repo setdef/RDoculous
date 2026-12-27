@@ -25,7 +25,7 @@ Build the docs site of the project that the current folder is in.
 
 In a git repository, RDoculous builds the docs of the commit that HEAD points to, which it calls trunk, and of releases, from tags such as v1.2.0, or those that the tags setting names. It leaves out changes you haven't committed. Without a settings file, the site has trunk and the highest release of each minor version. Outside a git repository, RDoculous builds the folder's files as they are.
 
-RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. In a git repository, the project is the nearest folder with that file, from the current one up to the repository's root, or the whole repository when no folder has one. RDoculous never publishes a file from outside the project's folder. Unless you turn the link check off there, the build fails when a link leads nowhere.
+RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. In a git repository, the project's root is the nearest folder with that file, from the current one up to the repository's root, or the repository's root when no folder has one. RDoculous never publishes a file from outside the project's root. Unless you turn the link check off there, the build fails when a link leads nowhere.
 
 <!--
 SPDX-SnippetBegin
@@ -45,7 +45,7 @@ Default: `tmp/site`
 
 ### `--config <file>`
 
-Read the settings from this file, a path from the current folder, and ignore those in the project's .config/rdoculous/config.kdl. The project's folder stays the same, and the paths in the file start there, wherever the file is.
+Read the settings from this file, a path from the current folder, and ignore those in the project's .config/rdoculous/config.kdl. The project's root stays the same, and the paths in the file start there, wherever the file is.
 
 ### Examples
 

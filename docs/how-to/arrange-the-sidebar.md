@@ -110,4 +110,4 @@ rdoculous build
 ```
 <!-- SPDX-SnippetEnd -->
 
-If a page is in the wrong section, an earlier pattern covers it. If a section is missing, it has no pages: check that [its pattern starts from the root of the repository](../reference/settings.md#patterns).
+If a page is in the wrong section, an earlier pattern covers it. If a section is missing, it has no pages: check that [its pattern starts from the project's root](../reference/settings.md#patterns).

@@ -27,7 +27,7 @@ Look for the cause in this order:
 2. **You haven't committed the file.** RDoculous sees only what is committed.
 3. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Use [`hide`](../reference/settings.md#hide) instead: the page stays, and only the sidebar leaves it out.
 4. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.
-5. **The link leads out of the repository,** such as `../../issues`. Write the whole address.
+5. **The link leads out of [the project's root](../reference/settings.md#the-projects-root),** such as `../../issues`. Write the whole address.
 6. **It isn't meant as a link.** In a comment, RDoc reads `row[i%size]` as the text "row" with a link to `i%size`. Write it as code: `<tt>row[i%size]</tt>`.
 
 ### When the link is in an old release
@@ -77,7 +77,7 @@ The page has raw HTML with a tag where a browser doesn't expect one, such as a `
 
 ## "includes …, which is outside the version's files"
 
-An `:include:` leads out of your repository, and [RDoculous won't publish a file from elsewhere on your computer](../explanation/your-code.md#what-it-could-publish-by-accident). Copy the text into your repository, commit it, and include that file.
+An `:include:` leads out of [the project's root](../reference/settings.md#the-projects-root), and [RDoculous won't publish a file from elsewhere on your computer](../explanation/your-code.md#what-it-could-publish-by-accident). Copy the text into your project, commit it, and include that file.
 
 ## "git … failed"
 

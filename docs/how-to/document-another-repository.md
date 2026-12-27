@@ -36,7 +36,7 @@ If you'll put the site where others can read it, check first that the project's 
    ```
    <!-- SPDX-SnippetEnd -->
 
-   Write every path in the file as you would in the project's own settings: [from the root of the project](../reference/settings.md#patterns), not of your repository.
+   Write every path in the file as you would in the project's own settings: [from the project's root](../reference/settings.md#the-projects-root), not from your repository's.
 
 3. Build from the project's folder, with your file:
 

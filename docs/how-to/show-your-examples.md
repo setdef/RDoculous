@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to show your examples
 
-Readers often want to see your library in use before they read about it. If your repository has example programs, give each file a page that shows its source.
+Readers often want to see your library in use before they read about it. If your project has example programs, give each file a page that shows its source.
 
 ## Give the examples a section
 
@@ -35,7 +35,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-# Takes an order from start to finish. Run it from the root of the repository:
+# Takes an order from start to finish. Run it from the project's root:
 #
 #   ruby examples/checkout/app.rb
 require "shop"

@@ -33,8 +33,8 @@ Your style sheet depends on the theme, so choose the theme first.
 
 ## Add a style sheet
 
-1. Save a CSS file in your repository, such as `docs/site.css`.
-2. Give its path from the root of the repository:
+1. Save a CSS file in your project, such as `docs/site.css`.
+2. Give its path from [the project's root](../reference/settings.md#the-projects-root):
 
    <!--
    SPDX-SnippetBegin

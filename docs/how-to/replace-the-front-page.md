@@ -14,7 +14,7 @@ You may not need one:
 
 ## Write the template
 
-1. Save this in your repository as `docs/.front-page.html.erb`. A name that starts with a dot tells people that it isn't one of your docs.
+1. Save this in your project as `docs/.front-page.html.erb`, a path from [the project's root](../reference/settings.md#the-projects-root). A name that starts with a dot tells people that it isn't one of your docs.
 
    <!--
    SPDX-SnippetBegin

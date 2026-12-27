@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to keep files out of your docs
 
-[RDoculous gives a page to every Markdown and RDoc file](../reference/site.md#files-that-get-pages) at the root of your repository and in `doc/` and `docs/`, and to every class in `lib/` and `sig/`. Some of those aren't for your readers: instructions for AI agents, notes for contributors, drafts, or the insides of your library.
+[RDoculous gives a page to every Markdown and RDoc file](../reference/site.md#files-that-get-pages) at [the project's root](../reference/settings.md#the-projects-root) and in `doc/` and `docs/`, and to every class in `lib/` and `sig/`. Some of those aren't for your readers: instructions for AI agents, notes for contributors, drafts, or the insides of your library.
 
 Everything here goes in `.config/rdoculous/config.kdl`, except `:nodoc:`, which goes in your code.
 
@@ -22,7 +22,7 @@ If your README links to the file, `hide` it. If nothing does, `exclude` it.
 
 ## Leave files out
 
-[Give the paths from the root of the repository](../reference/settings.md#patterns). A folder covers everything in it.
+[Give the paths from the project's root](../reference/settings.md#patterns). A folder covers everything in it.
 
 <!--
 SPDX-SnippetBegin
