@@ -21,6 +21,10 @@ module RDoculous
     # and notes that RDoc couldn't parse it, with the reason from +error+.
     def leave_out: (String path, Exception error) -> void
 
+    # Notes that the file at +path+, a path in the version, has no page of its
+    # source, since its bytes aren't text.
+    def leave_page_out: (String path) -> void
+
     # Notes that +page+, a path in the version's docs, has raw HTML in RDoc's
     # markup that a browser could read in more than one way, with selma's
     # +reason+.

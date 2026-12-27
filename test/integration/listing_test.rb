@@ -113,6 +113,52 @@ class ListingTest < Minitest::Test
     assert_equal "examples/cart/app.rb includes ../../../secret.txt, which is outside the version's files", error.message
   end
 
+  # RDoc drops files of these types before it reads them.
+  DROPPED = %w[a.class a.eps a.erb a.scpt.txt a.svg a.ttf a.yml a.tags].map { "examples/#{it}" }
+
+  def test_makes_a_page_of_each_file_that_rdoc_drops_by_its_type_when_with_files_lists_the_type = assert_equal DROPPED.sort, parsed(DROPPED.to_h { [it, "!_TAG_ a: 1\n"] }, listed: %w[.class .eps .erb .txt .svg .ttf .yml .tags]).first
+
+  def test_drops_a_file_as_rdoc_does_without_its_type_in_with_files = assert_equal ["examples/a.rb"], parsed({ "examples/a.rb" => "puts 1\n", "examples/a.yml" => "a: 1\n" }, listed: %w[.rb]).first
+
+  def test_leaves_out_the_page_of_a_binary_file_and_says_why
+    pages, store = parsed({ "examples/logo.png" => "\x89PNG\x00".b }, listed: %w[.png])
+
+    assert_equal [[], Set["leaving out the page of examples/logo.png, whose bytes aren't text"]], [pages, store.left_out]
+  end
+
+  # RDoc looks at the first 1024 bytes alone to tell whether a file is binary.
+  # RDoc looks at the first 1024 bytes alone to tell whether a file is binary,
+  # and warns of the rest.
+  def test_leaves_out_the_page_of_a_file_whose_later_bytes_aren_t_text
+    verbose = $VERBOSE
+    $VERBOSE = nil
+    pages, store = parsed({ "examples/late.txt" => "#{'a' * 2000}\n\xff\n".b }, listed: %w[.txt])
+
+    assert_equal [[], Set["leaving out the page of examples/late.txt, whose bytes aren't text"]], [pages, store.left_out]
+  ensure
+    $VERBOSE = verbose
+  end
+
+  def test_says_nothing_of_a_binary_file_without_its_type_in_with_files = assert_empty parsed({ "examples/logo.png" => "\x89PNG\x00".b }, listed: %w[.rb]).last.left_out
+
+  # The pages that a run of +files+ writes, and its store.
+  private def parsed(files, listed:) = Dir.mktmpdir do |parent|
+    root = File.realpath(parent)
+    paths = files.map do |file, bytes|
+      File.join(root, file).tap do
+        FileUtils.mkdir_p(File.dirname(it))
+        File.binwrite(it, bytes)
+      end
+    end
+    section = RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: listed)))
+    rdoc = RDoc::RDoc.new
+    rdoc.options = RDoc::Options.new.tap { it.place(Parts.docs(documented: Set[], sections: RDoculous::Sections.new(all: [section]))) }
+    rdoc.options.root = Pathname(root)
+    rdoc.options.verbosity = 0
+    rdoc.store = RDoc::Store.new(rdoc.options)
+    [rdoc.parse_files(paths).map(&:relative_name).sort, rdoc.store]
+  end
+
   # RDoc::Parser.for reads the file on disk, to tell whether it is binary.
   private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples, files: {}, options: {}) = Dir.mktmpdir do |parent|
     run = File.join(parent, "version")

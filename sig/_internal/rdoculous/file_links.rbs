@@ -30,5 +30,9 @@ module RDoculous
     def note_image: (String url, String html) -> String?
 
     def note: (String url) -> Set[String]?
+
+    def note_itself: (String url) -> Set[String]?
+
+    def file_link: (String url) -> FileLink
   end
 end

@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT-0
 
 require_relative "test_helper"
+require_relative "support/parts"
 
 class RawLinksTest < Minitest::Test
   def test_notes_an_image_a_raw_html_block_shows = assert_equal %w[doc/images/logo.png], linked(%(<p align="center"><img src="images/logo.png" alt="Shop"></p>\n))
@@ -13,6 +14,14 @@ class RawLinksTest < Minitest::Test
   def test_notes_every_file_of_a_raw_html_block = assert_equal %w[doc/a.png doc/b.csv], linked(%(<div><img src="a.png"><a href='b.csv'>b</a></div>\n))
 
   def test_notes_the_files_the_longer_description_of_an_image_and_the_source_of_a_quote_name = assert_equal %w[doc/logo.png doc/logo.txt doc/source.html], linked(%(<p><img src="logo.png" longdesc="logo.txt"><q cite="source.html">Q</q></p>\n))
+
+  def test_notes_a_file_that_with_files_gives_a_page_since_the_block_s_url_stays_on_the_file
+    store = RDoc::Store.new(RDoc::Options.new).tap { it.options.place(Parts.scripts) }
+    store.add_file("demos/app.js", parser: RDoculous::Listing)
+    RDoc::Markup::ToHtmlCrossref.new("doc/guide_md.html", store.add_file("doc/guide.md")).convert(RDoc::Markdown.parse(%(<p><a href="../demos/app.js">the app</a></p>\n)))
+
+    assert_equal %w[demos/app.js], store.linked_files.to_a
+  end
 
   def test_reads_the_escapes_of_a_raw_html_block_s_attribute = assert_equal ["doc/a&b.png"], linked(%(<p><img src="a&amp;b.png"></p>\n))
 

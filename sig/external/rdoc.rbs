@@ -11,6 +11,7 @@ module RDoc
   # Runs RDoc: parses a project's files and writes its docs.
   class RDoc
     prepend ::RDoculous::FlaglessOutput
+    prepend ::RDoculous::Listing::Gathering
 
     # Sets the settings that the run follows.
     def options=: (Options | ::RDoculous::RDocOptions::ForAChoice options) -> void
@@ -19,6 +20,17 @@ module RDoc
     # as the run's settings say: a folder's .document lists its files, or
     # else RDoc takes every file in it that it can parse.
     def gather_files: (Array[String] files) -> Array[String]
+
+    # +files+, each a path with when it was last written, without those of the
+    # types that RDoc drops, such as .erb and .yml.
+    def remove_unparseable: (Hash[String, Time?] files) -> Hash[String, Time?]
+
+    # Reads the file at +filename+ into the store, and returns it, or nil for a
+    # file that RDoc passes over, such as one that isn't text.
+    def parse_file: (String filename) -> TopLevel?
+
+    # The path of +filename+ from the root of the run's files.
+    def relative_path_for: (String filename) -> String
 
     # Parses the files that +options+ name, and writes their docs as +options+
     # say.

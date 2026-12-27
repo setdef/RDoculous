@@ -59,7 +59,21 @@ The README at the project's root has a page also when a `.document` doesn't list
 
 A file that a page links to or shows, such as an image, is copied to the site. Files that no page uses aren't, unless [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) copies them.
 
+A link to a file with a page leads to the page. When [`with-files`](settings.md#section) gives the file that page, the file is copied too for what stays on it: an image that shows it, and a URL in a comment's raw HTML.
+
 An `:include:` in a comment or an `.rdoc` file puts the text of another file into the page, as with `rdoc`. RDoc looks for that file from the folder of the file with the `:include:`, then from each folder that [`rdoc_include`](rdoc-options.md) lists, and then from the project's root. The file can be any that RDoculous reads, with a page or without, and an `:include:` alone doesn't copy it to the site.
+
+A file of a type in [`with-files`](settings.md#section) gets no page when its bytes aren't text, and the build names it:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+rdoculous: trunk: leaving out the page of examples/shop/logo.png, whose bytes aren't text
+```
+<!-- SPDX-SnippetEnd -->
 
 When RDoc can't parse a file, RDoculous leaves the file out, prints why, and goes on:
 

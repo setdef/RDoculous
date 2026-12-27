@@ -13,7 +13,7 @@ module RDoculous
 
     private def read(html)
       noted_page.html(html)
-      HtmlPage::Tag.urls(html).each { note(it) }
+      HtmlPage::Tag.urls(html).each { note_itself(it) }
     end
   end
 end

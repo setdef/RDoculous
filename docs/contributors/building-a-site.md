@@ -94,7 +94,7 @@ Traps:
 
 ## Links
 
-A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps each page in its file's folder, so the same URL works on the site when the image is at the same path. RDoculous therefore copies each file a page shows or links to to that path, instead of gathering them in a separate folder and changing the URLs to match. It copies only what pages use: copying folders by name would publish unused images and drafts, and miss files in other folders. RDoc's `--copy-files` can't do this, because it takes its list before any page renders.
+A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps each page in its file's folder, so the same URL works on the site when the image is at the same path. RDoculous therefore copies each file a page shows or links to to that path, instead of gathering them in a separate folder and changing the URLs to match. It copies only what pages use: copying folders by name would publish unused images and drafts, and miss files in other folders. A link leads to a file's page where there is one, but an image, and a URL in a comment's raw HTML, stay on the file, so a file with a page of source is copied for them too (`LinkedFiles`). RDoc's `--copy-files` can't do this, because it takes its list before any page renders.
 
 One rule decides where a link to a file leads, in RDoc's markup and in Markdown alike: to the page that the run writes of the file, or else to a copy of the file. It never leads to the page of a class that the file defines, because on GitHub the same link leads to the file. RDoculous asks the run's store whether a page exists instead of judging by the file's type, since RDoc and the settings decide which files a run reads. RDoc's own rule would send links to pages that no run writes.
 
@@ -261,6 +261,8 @@ The sidebar divides a version's pages among sections, each a folder of pages, an
 ## Pages of source files
 
 A file gets a page of its source when its type is in the `with-files` of the section that holds it. The same `Sections` choose which files a build reads and which get such a page, so the two can't disagree. Examples are files like any others, since projects keep them under many names, and their pages come from the same run as the rest: RDoc builds a page's sidebar, search, and links to classes from the run's store, so a separate run would give them none of the version's.
+
+`with-files` names types that RDoc drops even from the files its arguments give, such as `.yml`, and RDoc says nothing of a file that isn't text. So `Listing::Gathering` gives RDoc's runner each listed file back, and names the ones that have no page.
 
 `Listing` is the parser that makes these pages. RDoc makes pages of the classes in a Ruby file, and none of the file. When the reference has the file's code, `Listing` runs RDoc's parser too, since RDoc keeps one file for each path and both have to come from it. RDoc's documented way to add a parser doesn't fit, because it matches a file's absolute path and registers the pattern for every run.
 

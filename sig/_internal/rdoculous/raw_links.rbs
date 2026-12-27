@@ -8,8 +8,8 @@ module RDoculous
     # Writes +raw+, a block of raw HTML.
     def accept_raw: (RDoc::Markup::Raw raw) -> untyped
 
-    # Notes the file that +url+, from the page being rendered, leads to.
-    def note: (String url) -> untyped
+    # Notes the file that +url+, from the page being rendered, stays on.
+    def note_itself: (String url) -> untyped
 
     # The notes of the page being rendered.
     def noted_page: () -> NotedPage

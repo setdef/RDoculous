@@ -29,6 +29,10 @@ class FileLinksTest < Minitest::Test
 
   def test_leaves_out_a_file_with_a_listing = assert_empty linked("[the app](../demos/app.js)\n", part: Parts.scripts, pages: { "demos/app.js" => RDoculous::Listing })
 
+  def test_notes_an_image_that_has_a_listing_as_well = assert_equal %w[demos/chart.svg demos/logo.svg], linked("![A chart](../demos/chart.svg)\n\n<p><img src=\"../demos/logo.svg\"></p>\n", part: Parts.scripts(".svg"), pages: %w[demos/chart.svg demos/logo.svg].to_h { [it, RDoculous::Listing] }).sort
+
+  def test_notes_an_image_in_rdoc_s_markup_that_has_a_listing_as_well = assert_equal %w[demos/chart.svg], linked("rdoc-image:../demos/chart.svg", markup: :rdoc, part: Parts.scripts(".svg"), pages: { "demos/chart.svg" => RDoculous::Listing })
+
   def test_leaves_out_a_link_off_the_version = assert_empty linked("[the web](https://example.com/a.png) and ![a secret](../../secret.png)\n")
 
   def test_leaves_out_a_label_in_rdoc_s_markup = assert_empty linked("See rdoc-label:install.\n", markup: :rdoc)

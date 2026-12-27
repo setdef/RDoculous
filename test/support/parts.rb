@@ -30,5 +30,5 @@ module Parts
   # RDoc chooses no file of these two.
   def self.examples(**) = docs(documented: Set[], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))]), **)
 
-  def self.scripts = docs(documented: Set[], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: %w[.js])))]))
+  def self.scripts(*more) = docs(documented: Set[], sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: [".js", *more])))]))
 end

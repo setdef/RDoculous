@@ -19,11 +19,15 @@ module RDoculous
 
       def link(url) = led(url).link
 
-      def lead(url) = PageUrl.new(text: url, path:, file:).from_page.tap { note(it) }
+      def lead(url) = from_page(url).tap { store.note_file_itself(file_link(it)) }
 
-      private def note(url) = store.note_file(FileLink.new(url:, page: path))
+      private def led(url) = Href.new(url: linked(url), page: path, store:, own: document)
 
-      private def led(url) = Href.new(url: lead(url), page: path, store:, own: document)
+      private def linked(url) = from_page(url).tap { store.note_file(file_link(it)) }
+
+      private def from_page(url) = PageUrl.new(text: url, path:, file:).from_page
+
+      private def file_link(url) = FileLink.new(url:, page: path)
 
       private def store = file.store
     end

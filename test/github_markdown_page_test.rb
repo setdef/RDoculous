@@ -69,6 +69,10 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_notes_the_file_a_page_shows_by_its_path_in_the_version = assert_equal %w[examples/cart/screen.png], file("examples/cart/README.md", "![The cart](screen.png)").tap(&:description).store.linked_files.to_a
 
+  def test_notes_an_image_that_has_a_listing_as_well = assert_equal %w[demos/logo.svg], file("doc/guide.md", "![Logo](../demos/logo.svg)", part: Parts.scripts(".svg"), others: { "demos/logo.svg" => "<svg/>\n" }).tap(&:description).store.linked_files.to_a
+
+  def test_keeps_an_image_that_has_a_listing_on_the_file = assert_includes file("doc/guide.md", "![Logo](../demos/logo.svg)", part: Parts.scripts(".svg"), others: { "demos/logo.svg" => "<svg/>\n" }).description, 'src="../demos/logo.svg"'
+
   def test_leaves_a_link_to_a_markdown_file_on_another_host = assert_includes html("[elsewhere](https://example.com/a.md)"), 'href="https://example.com/a.md"'
 
   def test_leaves_a_link_to_a_place_on_the_page_that_is_no_heading = assert_includes html("[below](#details)"), 'href="#details"'

@@ -37,15 +37,19 @@ module RDoculous
       # The URL that #href gives, but with the fragment as written.
       def link: (String url) -> String
 
-      # +url+ led from the page (PageUrl#from_page). Notes the file it leads
-      # to.
+      # +url+ led from the page (PageUrl#from_page), for a URL that stays on its
+      # file, such as an image's. Notes that file.
       def lead: (String url) -> String
 
       private
 
-      def note: (String url) -> Set[String]?
-
       def led: (String url) -> Href
+
+      def linked: (String url) -> String
+
+      def from_page: (String url) -> String
+
+      def file_link: (String url) -> FileLink
 
       def store: () -> RDoc::Store
     end

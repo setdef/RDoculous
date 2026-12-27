@@ -14,10 +14,14 @@ module RDoculous
     def handle_RDOCLINK(url) = super.tap { |html| RDocImage.new(text: url).source&.then { note_image(it, html.to_s) } }
 
     private def note_image(url, html)
-      note(url)
+      note_itself(url)
       note_written(html)
     end
 
-    private def note(url) = @context.store.note_file(FileLink.new(url:, page: @from_path))
+    private def note(url) = @context.store.note_file(file_link(url))
+
+    private def note_itself(url) = @context.store.note_file_itself(file_link(url))
+
+    private def file_link(url) = FileLink.new(url:, page: @from_path)
   end
 end
