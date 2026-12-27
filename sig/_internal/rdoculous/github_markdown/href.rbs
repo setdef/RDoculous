@@ -22,9 +22,8 @@ module RDoculous
 
       def initialize: (url: String, page: String, store: RDoc::Store, own: PageText::_Anchors) -> void
 
-      # The URL for the page's HTML, not escaped: that of the page that the run
-      # writes of the file (PlacedStore#linked_page), or else +url+, with the
-      # fragment led to an id that the page has.
+      # The URL for the page's HTML, not escaped: PlacedStore#destination, or
+      # else +url+, with the fragment led to an id that the page has.
       def to_s: () -> String
 
       # The same URL, with the fragment as written.

@@ -7,6 +7,9 @@ module RDoculous
     # Matches the path of a file that RDoc links to by a page's name.
     PAGE: Regexp
 
+    # Matches a URL that RDoc writes an image for in place of a link.
+    IMAGE: Regexp
+
     # The link.
     attr_reader link: FileLink
 
@@ -18,13 +21,18 @@ module RDoculous
 
     def initialize: (link: FileLink, store: PlacedStore) -> void
 
-    # The URL to give RDoc, not escaped for HTML: that of the page that the run
-    # writes of the file (PlacedStore#linked_page). For a file without a page
+    # The URL to give RDoc, not escaped for HTML: PlacedStore#destination, but
+    # never a host's address for an image. For a file of the version without a
+    # page
     # that RDoc would link to by a page's name, one in RDoc's link: scheme,
     # which leads to the file itself. For any other, the link's.
     def url: () -> String
 
     private
+
+    def led: () -> String?
+
+    def hosted: () -> String?
 
     def unpaged: () -> String?
   end

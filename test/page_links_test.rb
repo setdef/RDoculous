@@ -17,6 +17,8 @@ class PageLinksTest < Minitest::Test
 
   def test_leads_a_link_to_a_ruby_file_without_a_listing_from_a_page_in_another_folder = assert_includes link("../../test/cli/new_test.rb", from: "doc/guides/start_md.html"), 'href="../../test/cli/new_test.rb"'
 
+  def test_leads_a_link_out_of_the_project_to_the_host_with_its_label = assert_includes link(%(../../../a&b".md#top), part: Parts.gem(%(/a&b".md))), %(<a href="https://example.com/a&amp;b&quot;.md#top">the cart</a>)
+
   def test_escapes_the_url_of_a_file_for_html = assert_includes link(%(cart"s.rb)), 'href="cart&quot;s.rb"'
 
   def test_keeps_the_query_of_a_link_to_a_file = assert_includes link("../lib/shop/cart.rb?plain=1#L3"), 'href="../lib/shop/cart.rb?plain=1#L3"'

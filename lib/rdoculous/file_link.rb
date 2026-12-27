@@ -7,13 +7,19 @@
 
 module RDoculous
   class FileLink < Data.define(:url, :page)
-    def in_version = (target unless elsewhere? || Url::OUTSIDE.match?(target))
+    def in_version = (target unless elsewhere? || outside?)
+
+    def out_of_root = (target if outside? && !elsewhere?)
 
     def from_root = address.from_root
 
-    def with_rest(path) = UrlPath.new(url).replaced(from_page(path))
+    def with_rest(path) = at(from_page(path))
+
+    def at(address) = UrlPath.new(url).replaced(address)
 
     private def from_page(path) = RelativeUrl.between(page, path)
+
+    private def outside? = Url::OUTSIDE.match?(target)
 
     private def elsewhere? = address.elsewhere? || url.start_with?("#")
 

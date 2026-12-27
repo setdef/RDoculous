@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The path of a project's root in its repository.
+  class RootPath < Data
+    # Matches the .. folders that a path starts with.
+    ABOVE: Regexp
+
+    # The path, as Git#prefix gives it.
+    attr_reader prefix: String
+
+    # The root at +prefix+.
+    def self.new: (String prefix) -> instance
+                | (prefix: String) -> instance
+
+    def initialize: (prefix: String) -> void
+
+    # The path from the project's root of +path+, a path from the repository's
+    # root. It starts with .. for a file or a folder outside the project's root.
+    def to: (String path) -> String
+
+    # Whether +path+, a path from the project's root without a .. in its middle,
+    # leads to a place in the repository.
+    def in_repository?: (String path) -> bool
+
+    private
+
+    def climb: () -> String
+  end
+end

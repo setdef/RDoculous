@@ -20,7 +20,7 @@ module RDoculous
 
     def hosting = Remote.of(@git)&.hosting(@point.ref, @git.prefix) || NoHosting::NONE
 
-    def surroundings = @surroundings ||= Surroundings.new(prefix: @git.prefix)
+    def surroundings = @surroundings ||= Surroundings.new(root: RootPath.new(@git.prefix), files: HeldFiles.new(git: @git, point: @point, hosting:))
 
     private def tree = @tree ||= Tree.listed(@git.list(["ls-tree", "-r", "-z", @point.id]))
   end

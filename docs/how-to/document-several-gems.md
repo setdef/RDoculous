@@ -56,7 +56,9 @@ In a repository that holds several gems, or monorepo, each gem has a folder, and
 > [!WARNING]
 > Without a settings file in the gem's folder, RDoculous builds the docs of the whole repository there, and doesn't tell you.
 
-If the output has trunk alone, compare `tags` in your settings with what `git tag` prints. If the build stops at a link out of the gem's folder, such as `../../LICENSE`, [write the link's whole address](fix-a-build-that-stops.md#links-to--which-leads-nowhere).
+If the output has trunk alone, compare `tags` in your settings with what `git tag` prints.
+
+A link out of the gem's folder, such as `../../LICENSE`, [leads to the file on GitHub, GitLab.com, or Codeberg](../reference/markdown.md#links-and-images). If your repository is on another host, the build stops at such a link: write its whole address.
 
 ## Choose the other settings
 

@@ -27,8 +27,9 @@ Look for the cause in this order:
 2. **You haven't committed the file.** RDoculous sees only what is committed.
 3. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Use [`hide`](../reference/settings.md#hide) instead: the page stays, and only the sidebar leaves it out.
 4. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.
-5. **The link leads out of [the project's root](../reference/settings.md#the-projects-root),** such as `../../issues`. Write the whole address.
-6. **It isn't meant as a link.** In a comment, RDoc reads `row[i%size]` as the text "row" with a link to `i%size`. Write it as code: `<tt>row[i%size]</tt>`.
+5. **The link leads out of the repository,** such as `../../issues`. Write the whole address.
+6. **The link leads out of [the project's root](../reference/settings.md#the-projects-root), and RDoculous doesn't know the address.** [It leads such a link to the repository's host](../reference/markdown.md#links-and-images) when `git remote -v` shows an address at GitHub, GitLab.com, or Codeberg. With another host, write the whole address.
+7. **It isn't meant as a link.** In a comment, RDoc reads `row[i%size]` as the text "row" with a link to `i%size`. Write it as code: `<tt>row[i%size]</tt>`.
 
 ### When the link is in an old release
 

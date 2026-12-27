@@ -52,11 +52,18 @@ A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps
 
 One rule decides where a link to a file leads, in RDoc's markup and in Markdown alike: to the page that the run writes of the file, or else to a copy of the file. It never leads to the page of a class that the file defines, because on GitHub the same link leads to the file. RDoculous asks the run's store whether a page exists instead of judging by the file's type, since the settings decide which files a run reads. RDoc's own rule would send links to pages that no run writes.
 
+A link to a file or folder that the repository has outside the project's root leads to its address on the host, at the version's tag or commit, because nothing outside the root is on the site. `PlacedStore#destination` has the whole rule. RDoc's formatter asks it last, for links in RDoc's markup, and a Markdown page asks it for each link on the nodes of the parsed document, in raw HTML too. A page's Markdown file is made by the same formatter or from the same nodes, so nothing leads a link a second way.
+
+- **git says whether the commit has the file,** since a build asks the network nothing. A link that isn't led stays as written, and the link check finds it like any other.
+- **A folder's address has the form of a file's.** GitHub, GitLab.com, and Codeberg redirect it to the page of the folder (checked 2026-12-26). GitHub answers 404 for a submodule's, so a link to one isn't led.
+- **An image isn't led,** because the address of an image on a host is a page about it.
+
 GitHub leads a URL that starts with `/` from the root of the repository, and a browser from the root of the server, so RDoculous leads such a URL from the page. The repository's root can be above the project's, and `Surroundings` has the way from one to the other.
 
 Traps:
 
 - **The order of the prepends to RDoc's link formatter.** A URL has to be led from the root before anything else reads it, and the file it leads to noted before it is sent to a page, or the page would be copied as a file.
+- **RDoc writes an image for a link whose URL ends with `.png` and the like,** so in RDoc's markup such a link isn't led to the host.
 - **RDoc gives `gen_url` a URL escaped for HTML,** and writes what its `gen_url` gets unchanged. A module that sends a link elsewhere has to escape the URL, or a quote in a path ends the `href`.
 - In a comment, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the site. In a Markdown file, such a URL follows the rules for the rest of the file: RDoculous leads the URLs of links, images, and raw HTML alike on the nodes of the parsed document, before the sanitizer.
 

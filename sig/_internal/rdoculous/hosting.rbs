@@ -42,10 +42,15 @@ module RDoculous
 
     def initialize: (root: String, ref: String, prefix: String) -> void
 
-    # The address of the file at +path+, from the project's root.
+    # The address of the file or folder at +path+, from the project's root, which
+    # can lead out of that root and not out of the repository.
     def file: (String path) -> String
 
     # The address of the lines of +excerpt+.
     def lines: (_Lines excerpt) -> String
+
+    private
+
+    def from_top: (String path) -> String
   end
 end

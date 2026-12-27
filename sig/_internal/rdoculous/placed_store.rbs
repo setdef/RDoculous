@@ -4,10 +4,18 @@
 module RDoculous
   # Finds, for a run's store, where a URL on a page leads.
   module PlacedStore : FilePage::_TextPages
+    # The URL that +link+ has on its page when it leads to another place than the
+    # file itself: #linked_page, or else #hosted. Nil for any other.
+    def destination: (FileLink link) -> String?
+
     # The URL, from the link's page, of the page that the run writes of the
     # file +link+ leads to, with the link's query and fragment. Nil when the
     # run doesn't write a page of it, or the link leads off the version.
     def linked_page: (FileLink link) -> String?
+
+    # The address on the repository's host of what +link+ leads to outside the
+    # project's root (Surroundings#destination), or nil.
+    def hosted: (FileLink link) -> String?
 
     # The path in the version's docs of the page that the run writes of +file+,
     # a path in the version, or nil.

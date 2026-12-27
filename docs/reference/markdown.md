@@ -31,6 +31,7 @@ RDoculous removes what GitHub removes from raw HTML: `<script>`, `<iframe>`, `st
 
 - **A relative path starts from the file's folder, and a path that starts with `/` from the repository's root,** as on GitHub. That is so for a gem in a folder too, where [the paths in the settings start from the project's root](settings.md#the-projects-root).
 - **A link to a file leads to its page,** or to [a copy of the file](site.md#files-that-get-pages) when it doesn't have a page.
+- **A link out of [the project's root](settings.md#the-projects-root) leads to the repository's host,** at the page's tag or commit. In the README of a gem in `gems/shop-cart`, `../../CONTRIBUTING.md` leads to that file on GitHub, GitLab.com, or Codeberg, the hosts whose addresses RDoculous knows. It finds the file or folder in your clone, without asking the host. When the commit doesn't have it, or the repository's remote is on another host, the link stops the build. This is so for links in RDoc's markup too.
 - **Every heading has the id that GitHub gives it:** its text in lowercase, with hyphens for spaces and without other punctuation. `## Some *heading*, twice_here` is `#some-heading-twice_here`, and a second heading with the same text is `#some-heading-twice_here-1`.
 - **A link or an image in raw HTML** leads where the same path in Markdown leads. `<a href="docs/guide.md#install">` leads to the page of the file, and to its heading.
 - **An `id` or a `name` in raw HTML** works in a link as you wrote it, such as `#spot` for `<a name="spot"></a>`.

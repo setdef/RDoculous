@@ -2,25 +2,42 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # The repository around a project's root.
+  # The repository around a project's root, at the commit of one version.
   class Surroundings < Data
+    # Where the files and folders of a commit are on the web.
+    interface _Files
+      # The address of the file or folder at +path+, from the project's root, or
+      # nil when it has none.
+      def file: (String path) -> String?
+    end
+
     # Those of a project that is a whole repository, or that git can't read.
     NONE: Surroundings
 
-    # The path of the project's root in the repository (Git#prefix).
-    attr_reader prefix: String
+    # Where the project's root is.
+    attr_reader root: RootPath
 
-    # The repository around the root at +prefix+.
-    def self.new: (prefix: String) -> instance
+    # The files and folders of the commit.
+    attr_reader files: _Files
 
-    def initialize: (prefix: String) -> void
+    # The repository around +root+, which has +files+.
+    def self.new: (root: RootPath, files: _Files) -> instance
+
+    def initialize: (root: RootPath, files: _Files) -> void
 
     # The path from the project's root of +path+, a path from the repository's
     # root. It starts with .. for a file or a folder outside the project's root.
     def from_project: (String path) -> String
 
+    # The address on the repository's host of the file or folder that +link+
+    # leads to outside the project's root, with the link's query and fragment.
+    # Nil when the link doesn't leave that root, when it leaves the repository
+    # too, when the commit has nothing there, or when the host isn't one that
+    # RDoculous knows.
+    def destination: (FileLink link) -> String?
+
     private
 
-    def climb: () -> String
+    def address: (String path) -> String?
   end
 end

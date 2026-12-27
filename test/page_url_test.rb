@@ -21,7 +21,7 @@ class PageUrlTest < Minitest::Test
 
   def test_leads_a_relative_path_on_the_main_page_from_its_file_s_folder_in_the_project = assert_equal "profile/images/logo.png", url("images/logo.png", "index.html", "profile/README.md", part: CART).from_page
 
-  CART = Parts.docs(surroundings: RDoculous::Surroundings.new(prefix: "gems/cart/"))
+  CART = Parts.docs(surroundings: RDoculous::Surroundings::NONE.with(root: RDoculous::RootPath.new("gems/cart/")))
 
   private def url(text, path, file = "doc/guide.md", part: Parts.docs)
     options = RDoc::Options.new.tap { it.place(part) }

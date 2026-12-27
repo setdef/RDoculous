@@ -10,6 +10,11 @@ class HostingTest < Minitest::Test
 
   def test_escapes_a_path_and_a_tag_but_their_slashes = assert_equal "https://github.com/setdef/shop/blob/v1.0%2B1/doc/50%25%20off%3F%20%23%C3%A9.md", hosting("v1.0+1").file("doc/50% off? #é.md")
 
+  def test_leads_to_a_file_or_a_folder_outside_the_project = assert_equal(
+    %w[https://github.com/setdef/shop/blob/v1.0/LICENSE https://github.com/setdef/shop/blob/v1.0/gems/tea https://github.com/setdef/shop/blob/v1.0],
+    %w[../../LICENSE ../tea ../..].map { hosting(prefix: "gems/cart/").file(it) }
+  )
+
   def test_leads_to_the_first_and_the_last_line = assert_equal "https://github.com/setdef/shop/blob/v1.0/lib/shop.rb#L3-L5", hosting.lines(Lines.new("lib/shop.rb", [3, 5]))
 
   def test_leads_to_the_only_line = assert_equal "https://github.com/setdef/shop/blob/v1.0/lib/shop.rb#L3", hosting.lines(Lines.new("lib/shop.rb", [3]))

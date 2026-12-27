@@ -126,6 +126,34 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
+  def test_leads_links_out_of_the_project_to_the_host_at_the_version_s_commit
+    repository = linking_out("https://github.com/setdef/shop.git")
+    status, = run_with("build", folder: File.join(repository.root, "gems/cart"))
+    refs = { "v1.0" => "cart/v1.0.0", "trunk" => repository.git("rev-parse", "HEAD").chomp }
+
+    assert_equal 0, status
+    refs.to_a.product(%w[index.html index.md README_md.html README_md.md Cart.html Cart.md]).each do |(folder, ref), page|
+      assert_includes File.read(File.join(repository.root, "gems/cart/tmp/site", folder, page)), "https://github.com/setdef/shop/blob/#{ref}/LICENSE", "#{folder}/#{page}"
+    end
+  ensure
+    repository&.delete
+  end
+
+  def test_stops_at_a_link_out_of_the_project_when_the_host_is_unknown_or_the_repository_lacks_the_file
+    repository = linking_out("https://git.example.com/setdef/shop.git")
+    folder = File.join(repository.root, "gems/cart")
+    unknown = run_with("build", folder:)
+    repository.git("remote", "set-url", "origin", "https://github.com/setdef/shop.git")
+    repository.git("rm", "--quiet", "LICENSE").then { repository.commit }
+    lacking = run_with("build", folder:)
+
+    assert_equal [1, 1], [unknown, lacking].map(&:first)
+    assert_equal %w[Cart README_md index].map { "v1.0/#{it}.html links to ../../LICENSE, which leads nowhere" }, unknown.last.lines(chomp: true).map { it.delete_prefix("rdoculous: ") }.grep(/\Av1\.0.*leads/)
+    assert_equal %w[Cart README_md index].map { "trunk/#{it}.html links to ../../LICENSE, which leads nowhere" }, lacking.last.lines(chomp: true).map { it.delete_prefix("rdoculous: ") }.grep(/leads/)
+  ensure
+    repository&.delete
+  end
+
   def test_leaves_out_a_release_whose_commit_has_no_folder_of_the_project
     repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v0.9.0")
     repository.write("gems/cart/#{RDoculous::SettingsFile::PATH}" => "", "gems/cart/README.md" => "# Cart\n").commit(tag: "v1.0.0")
@@ -222,6 +250,14 @@ class CommandLineTest < Minitest::Test
     "gems/cart/docs/guide.md" => "# Guide\n",
     "gems/cart/lib/cart.rb" => "# The cart.\nmodule Cart\nend\n"
   ).commit(tag: "v1.0.0")
+
+  # A repository whose project in gems/cart links out of its folder.
+  private def linking_out(address) = Repository.new.write(
+    "LICENSE" => "MIT\n",
+    "gems/cart/#{RDoculous::SettingsFile::PATH}" => %(tags "cart/v*"\n),
+    "gems/cart/README.md" => "# Cart\n\n[The license](../../LICENSE).\n",
+    "gems/cart/lib/cart.rb" => "# The cart, under {the license}[../../LICENSE].\nmodule Cart\nend\n"
+  ).commit(tag: "cart/v1.0.0").tap { it.git("remote", "add", "origin", address) }.commit
 
   private def help(command, long:)
     spec = RDoculous::Help::SPEC

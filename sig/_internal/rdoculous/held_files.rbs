@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Where the files and folders of a commit are on the web, as far as the commit
+  # has them. It satisfies Surroundings::_Files.
+  class HeldFiles
+    @git: Git
+    @point: Revision::_Point
+    @hosting: _Hosting
+    @addresses: Hash[String, String?]
+
+    # Those of the commit that +point+ points to, at +hosting+.
+    def initialize: (git: Git, point: Revision::_Point, hosting: _Hosting) -> void
+
+    # The address of the file or folder at +path+, from the project's root, which
+    # can lead out of that root and not out of the repository. Nil when the
+    # commit has neither there, or when they have no address. Asks git once for
+    # each path, and only for a path that would have an address. A submodule is
+    # neither. Raises as Git#run does.
+    def file: (String path) -> String?
+
+    private
+
+    def address: (String path) -> String?
+
+    def held?: (String path) -> bool
+  end
+end

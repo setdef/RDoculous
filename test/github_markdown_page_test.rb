@@ -103,6 +103,17 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leaves_a_link_to_a_heading_on_another_host_as_written = assert_includes html("[elsewhere](https://example.com/a.md#start)\n\n## Start\n"), 'href="https://example.com/a.md#start"'
 
+  AROUND = Parts.gem("/CONTRIBUTING.md", "/docs", "/logo.png")
+
+  def test_leads_a_link_out_of_the_project_to_the_host = assert_equal(
+    %w[https://example.com/CONTRIBUTING.md?plain=1#tests https://example.com/docs https://example.com/logo.png https://example.com/CONTRIBUTING.md],
+    around(%([a](../../../CONTRIBUTING.md?plain=1#tests) [b](/docs/) [c](../../../logo.png) <a href="../../../CONTRIBUTING.md">d</a>\n))
+  )
+
+  def test_leaves_a_link_to_what_the_repository_lacks_as_written = assert_equal %w[../../../gone.md ../../../../CONTRIBUTING.md], around("[a](../../../gone.md) [b](../../../../CONTRIBUTING.md)\n")
+
+  def test_leaves_an_image_from_outside_the_project_as_written = assert_equal %w[../../../logo.png ../../../logo.png], around(%(![a](../../../logo.png) <img src="../../../logo.png">\n))
+
   def test_leaves_a_link_to_a_markdown_file_out_of_the_version = assert_includes html("[outside](../../other.md)"), 'href="../../other.md"'
 
   def test_leaves_a_link_to_another_file = assert_includes html("[prices](prices.csv)"), 'href="./prices.csv"'
@@ -134,7 +145,7 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leads_each_url_of_a_page_from_the_repository_s_root = assert_equal(
     ['href="tour_md.html"', 'src="logo.png"', 'src="logo.png"'],
-    file("doc/guide.md", %([the tour](/gems/cart/doc/tour.md) ![](/gems/cart/doc/logo.png) <img src="/gems/cart/doc/logo.png">\n), part: Parts.docs(surroundings: RDoculous::Surroundings::NONE.with(prefix: "gems/cart/")), others: TOUR).description.scan(/(?:href|src)="[^"]*"/).map { it.sub('"./', '"') }
+    file("doc/guide.md", %([the tour](/gems/cart/doc/tour.md) ![](/gems/cart/doc/logo.png) <img src="/gems/cart/doc/logo.png">\n), part: Parts.docs(surroundings: RDoculous::Surroundings::NONE.with(root: RDoculous::RootPath.new("gems/cart/"))), others: TOUR).description.scan(/(?:href|src)="[^"]*"/).map { it.sub('"./', '"') }
   )
 
   def test_notes_the_file_a_link_leads_to = assert_equal %w[data/prices.csv], noted("[prices](/data/prices.csv)")
@@ -201,6 +212,8 @@ class GitHubMarkdownPageTest < Minitest::Test
     store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop").add_class(RDoc::NormalClass, "Cart")
     store
   end
+
+  private def around(text) = file("doc/guide.md", text, part: AROUND).description.scan(/(?:href|src)="([^"]*)"/).flatten
 
   private def html(text, others: {}) = file("doc/guide.md", text, others:).description
 

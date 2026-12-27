@@ -16,6 +16,13 @@ module Parts
 
   def self.docs(sections: RDoculous::Sections::DEFAULT, **) = RDoculous::Docs.new(version: Version.new(**), files: {}, sections:)
 
+  # The host's addresses of the paths that the repository around gems/cart has.
+  Around = Data.define(:paths) do
+    def file(path) = Pathname("/gems/cart").join(path).cleanpath.to_s.then { "https://example.com#{it}" if paths.include?(it) }
+  end
+
+  def self.gem(*paths, **) = docs(surroundings: RDoculous::Surroundings.new(root: RDoculous::RootPath.new("gems/cart/"), files: Around.new(paths)), **)
+
   def self.examples = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_types: RDoculous::FileTypes::RUBY)]))
 
   def self.scripts = docs(sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_types: RDoculous::FileTypes.new(extensions: %w[.js]))]))

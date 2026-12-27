@@ -47,6 +47,7 @@ In a Git repository, the project's root is the nearest folder with a `.config/rd
 
 - **Every path in the settings starts from the project's root,** even when you give the file with [`--config`](command.md#--config-file), which replaces the settings and not the root.
 - **The root is the same folder in every version.** RDoculous never publishes a file from outside it: [the docs come from the folder's README, `docs/`, `lib/`, and `sig/`](site.md#files-that-get-pages).
+- **A link out of the root leads to the repository's host,** [when that's GitHub, GitLab.com, or Codeberg](markdown.md#links-and-images).
 - **A release whose commit doesn't have the folder isn't on the site.** The build prints which release it leaves out.
 
 So a repository that holds several gems can have a site for each, built from a settings file in each gem's folder. [How to document a repository that holds several gems](../how-to/document-several-gems.md) has the steps.

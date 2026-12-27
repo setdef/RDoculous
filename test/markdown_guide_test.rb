@@ -5,6 +5,7 @@
 
 require_relative "test_helper"
 require_relative "support/markup"
+require_relative "support/parts"
 
 class MarkdownGuideTest < Minitest::Test
   ATTACHMENT = "https://github.com/user-attachments/assets/6f7a1ed3-2f5e-4a7c-9f39-0c6e2f0d1a2b"
@@ -39,6 +40,11 @@ class MarkdownGuideTest < Minitest::Test
 
   def test_leads_a_link_to_a_file_to_the_markdown_file_of_its_page = assert_equal "[The tour](tour_md.md#start) and [the README](../index.md)\n", markdown("[The tour](tour.md#start) and [the README][r]\n\n[r]: ../README.md\n")
 
+  def test_leads_a_link_out_of_the_project_to_the_host = assert_equal(
+    %([How](https://example.com/CONTRIBUTING.md#tests) <a href="https://example.com/CONTRIBUTING.md">to</a>\n),
+    written(%([How](../../../CONTRIBUTING.md#tests) <a href="../../../CONTRIBUTING.md">to</a>\n), store(Parts.gem("/CONTRIBUTING.md")))
+  )
+
   def test_leaves_a_link_within_the_page_as_it_was = assert_equal "[Below](#start)\n\n# Start\n", markdown("[Below](#start)\n\n# Start\n")
 
   def test_leads_a_link_to_a_file_without_a_page_to_the_file = assert_equal "[Prices](../data/prices.csv)\n", markdown("[Prices](/data/prices.csv)\n")
@@ -71,8 +77,8 @@ class MarkdownGuideTest < Minitest::Test
 
   private def written(text, store) = Markup.written(guide(store.add_file("doc/guide.md", parser: RDoc::Parser::Simple), text).blocks)
 
-  private def store
-    options = RDoc::Options.new
+  private def store(part = Parts.docs)
+    options = RDoc::Options.new.tap { it.place(part) }
     options.main_page = "README.md"
     RDoc::Store.new(options).tap { |store| %w[README.md doc/tour.md].each { store.add_file(it, parser: RDoc::Parser::Simple) } }
   end

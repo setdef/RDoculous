@@ -6,11 +6,13 @@
 #++
 
 module RDoculous
-  class Surroundings < Data.define(:prefix)
-    NONE = new(prefix: "")
+  class Surroundings < Data.define(:root, :files)
+    NONE = new(root: RootPath.new(""), files: NoHosting::NONE)
 
-    def from_project(path) = path.start_with?(prefix) ? path.delete_prefix(prefix) : "#{climb}#{path}"
+    def from_project(path) = root.to(path)
 
-    private def climb = "../" * prefix.count("/")
+    def destination(link) = link.out_of_root&.then { address(it) }&.then { link.at(it) }
+
+    private def address(path) = (files.file(path) if root.in_repository?(path))
   end
 end

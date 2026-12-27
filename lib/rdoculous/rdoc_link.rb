@@ -11,7 +11,15 @@ module RDoculous
     # after the file.
     PAGE = /\.(?:rb|rdoc|md)\z/i
 
-    def url = store.linked_page(link) || unpaged || link.url
+    # It writes an image for one of these. A host's address of an image is a page
+    # about it.
+    IMAGE = /\.(?:gif|png|jpg|jpeg|bmp)\z/
+
+    def url = led || link.url
+
+    private def led = store.linked_page(link) || hosted || unpaged
+
+    private def hosted = (store.hosted(link) unless IMAGE.match?(link.url))
 
     # RDoc leaves the path of a link: URL as it is.
     private def unpaged = ("link:#{link.from_root}" if PAGE.match?(link.in_version.to_s))

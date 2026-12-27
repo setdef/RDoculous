@@ -10,7 +10,8 @@ module RDoculous
   end
 
   # Leads each link to a file of the version to the page that the run writes of
-  # it, or else to the file.
+  # it, or else to the file. Leads one to a file or folder that the repository
+  # has outside the project's root to its address on the host.
   module PageLinks : _LinkingFiles
     @from_path: String
     @context: RDoc::CodeObject

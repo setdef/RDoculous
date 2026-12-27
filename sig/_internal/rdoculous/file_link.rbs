@@ -20,6 +20,12 @@ module RDoculous
     # fragment. The version may lack the file.
     def in_version: () -> String?
 
+    # The path from the project's root, unescaped, without a query or fragment,
+    # of the file or folder that the link leads to outside that root. It starts
+    # with .., and the repository may lack what it leads to. Nil when the link
+    # leads into the version, or has a scheme or a leading slash.
+    def out_of_root: () -> String?
+
     # The URL as it leads from the root of the version (Url#from_root).
     def from_root: () -> String
 
@@ -27,9 +33,14 @@ module RDoculous
     # link's query and fragment.
     def with_rest: (String path) -> String
 
+    # +address+ with the link's query and fragment.
+    def at: (String address) -> String
+
     private
 
     def from_page: (String path) -> String
+
+    def outside?: () -> bool
 
     def elsewhere?: () -> bool
 

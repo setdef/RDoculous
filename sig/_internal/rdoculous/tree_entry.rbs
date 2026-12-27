@@ -7,7 +7,10 @@ module RDoculous
     # The modes of plain files.
     REGULAR_FILES: Array[String]
 
-    # The entry of +line+, one item of git ls-tree -r -z.
+    # The mode of a submodule.
+    SUBMODULE: String
+
+    # The entry of +line+, one item of git ls-tree -z.
     def self.parse: (String line) -> TreeEntry
 
     # The file's mode, as git writes it.
@@ -23,6 +26,9 @@ module RDoculous
     def self.new: (mode: String, id: String, path: String) -> instance
 
     def initialize: (mode: String, id: String, path: String) -> void
+
+    # Whether the entry is a submodule, whose files another repository has.
+    def submodule?: () -> bool
 
     # Whether the entry is a plain file, executable or not.
     def plain?: () -> bool

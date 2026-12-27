@@ -7,7 +7,11 @@
 
 module RDoculous
   module PlacedStore
+    def destination(link) = linked_page(link) || hosted(link)
+
     def linked_page(link) = link.in_version&.then { page_path(it) }&.then { link.with_rest(it) }
+
+    def hosted(link) = options.surroundings.destination(link)
 
     def page_path(file) = FilePage.new(file:, store: self).path
 
