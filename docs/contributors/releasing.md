@@ -31,13 +31,13 @@ To find such a failure before the push, run `rake`.
 
 ## Releases
 
-Nobody tags or publishes by hand. Cutter releases a passing CI run on trunk when `CHANGELOG.md` lists something under `## [Unreleased]`, so an entry there is a request to release. To land a change that shouldn't release yet, land it without its entry, or behind a flag.
+Nobody tags or publishes by hand. Cutter releases a passing CI run on trunk when `CHANGELOG.md` lists something under `## [Unreleased]`, so an entry there is a request to release. Cutter tags the commit in that run, so CI doesn't run for the tag, and a tag that a person pushes releases nothing. To land a change that shouldn't release yet, land it without its entry, or behind a flag.
 
 Before a release, Cutter writes its version into `version.rb`, `Gemfile.lock`, and the lines of the how-to guides that give it, all in one commit before the tag. So the docs built from a release's tag give that release. If Cutter wrote the guides after the release, the tag's docs would give the version before. From the version's commit until its release, trunk's guides give a version that nobody can install yet.
 
 `.config/cutter.yml` has the text around the version on each of those lines, and Cutter releases nothing while it can't find one. When you reword such a line, or give the version on another line of those guides, change the file too. `test/gate/guide_versions_test.rb` fails until the two agree.
 
-RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0, but it would release a `v1.0.0` tag that a person pushed, so a job of CI fails that tag's run.
+RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0. `v1.0.0` is the one tag that CI runs for, so that its run fails, and Cutter files an issue that says why nothing was released.
 
 A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
 

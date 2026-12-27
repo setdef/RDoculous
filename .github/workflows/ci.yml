@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# The full build, for pushes to trunk in batches, for each pushed version
-# tag, and for runs that Cutter's workflows start: the gate on Linux and
+# The full build, for pushes to trunk in batches, for the tag v1.0.0, and
+# for runs that Cutter's workflows start: the gate on Linux and
 # Windows, and the app built on each and run from its archive; and the macOS
 # app, built on Linux. Its last job calls Cutter's release workflow, which
 # releases the run's commit when every other job passed and CHANGELOG.md
@@ -14,7 +14,11 @@ name: CI
 on:
   push:
     branches: [trunk, "release/**"]
-    tags: ["v*"]
+    # The one version that Cutter never makes, so that the zero job can refuse
+    # it. Cutter makes each other tag in the run that releases it, some with
+    # the App's token, whose pushes start workflows, and a run for such a tag
+    # would test the same commit again.
+    tags: [v1.0.0]
   # Cutter's release workflow starts this workflow on trunk after its
   # version and record commits, and its build cop after a revert and on its
   # bisect/ branches, since GitHub starts no workflow for a push made with a
@@ -363,10 +367,8 @@ jobs:
     # Only a release from trunk deploys, since only trunk may deploy to the
     # github-pages environment, by the repository's settings. A release
     # from a release/X.Y branch is older than trunk's newest, and would
-    # replace the site with one built by an older RDoculous. A release of a
-    # tag that a person pushed doesn't deploy either; the next release from
-    # trunk does. The job doesn't run on a bisect/ branch either, where
-    # Cutter publishes nothing.
+    # replace the site with one built by an older RDoculous. The job doesn't
+    # run on a bisect/ branch either, where Cutter publishes nothing.
     #
     # Run only this job again after a failure. Run again as a whole, the
     # release job finds its release published, so its published output is
