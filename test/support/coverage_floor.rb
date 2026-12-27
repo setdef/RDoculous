@@ -10,6 +10,10 @@ require "simplecov"
 # run, and SimpleCov has the first wait for the others, and checks the minimums
 # there, over the coverage of all of them.
 SimpleCov.start do
+  # On a busy computer, the last process can end more than ten minutes after the
+  # first, and SimpleCov leaves out results older than that. The task deletes an
+  # earlier run's results, so every result is this run's, whatever its age.
+  merge_timeout 86_400
   # Counts a file that no test loads, too.
   cover "lib/**/*.rb"
   coverage :line do
