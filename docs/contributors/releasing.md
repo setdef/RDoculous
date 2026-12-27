@@ -63,6 +63,22 @@ So a run that Cutter starts is in the concurrency group of the pushes, where it 
 
 When trunk's newest commit is Cutter's and no run of CI has tested it, the release waits for the next push. To release sooner, start CI: `gh workflow run ci.yml --ref trunk`.
 
+### Yanking a release
+
+Yank a release that nobody should install anymore, such as one that can publish a private file.
+
+1. Release the version that replaces it, with a `CHANGELOG.md` entry that says what is wrong with the old one. Trunk's how-to guides give the newest release's version, so if you delete the newest release first, they give a version that nobody can install.
+2. Delete the release on GitHub and keep its tag, as `gh release delete vX.Y.Z` does without `--cleanup-tag`. Cutter counts the tag when it picks the next version. Without the tag of the newest release, it could pick that version again, and [GitHub never lets the name of an immutable release's tag be used again](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases).
+3. Add ` [YANKED]` to the end of the release's heading in `CHANGELOG.md`, as [Keep a Changelog](https://keepachangelog.com/en/1.1.0/#yanked) has it, and change nothing else in the section. [CONTRIBUTING.md](../../CONTRIBUTING.md#writing-things-down) keeps dated sections as they are, so the issue for the yank has to allow the mark. Keep the heading's link, since the tag's page stays.
+
+People who have pinned the version find out when something next downloads it:
+
+- A workflow that calls `github-pages.yml` at the release's tag or commit fails where it installs RDoculous. Nothing is deployed, so the project's site stays as it was.
+- mise, `curl`, and anything else that downloads an archive of the release gets a 404.
+- Copies that are already installed keep running, and nothing warns their users.
+
+RDoculous's [docs site](#rdoculouss-docs-site) still builds docs from the tag. While the yanked release is the highest of its minor version, the how-to guides in that version's docs tell readers to install it.
+
 ## The weekly run on macOS
 
 CI doesn't run on macOS, since GitHub often has no macOS runner for a job, and a release would wait for one. `macos.yml` runs the gate on macOS, builds the app there, and runs it from its archive, once a week and when a maintainer starts it, so that a change that breaks RDoculous on macOS doesn't go unnoticed. Nothing waits for it: no push, no release, and not the build cop, which reads only the runs of CI and Gate. It also uploads the app's gems, compiled for macOS, which CI [builds the macOS app from](building-the-app.md#the-macos-app-is-built-on-linux). Start it by hand [before you move Fledge or a gem with an extension](building-the-app.md#before-you-move-fledge-or-a-gem-with-an-extension).
