@@ -42,6 +42,12 @@ version-files:
   - path: docs/how-to/check-your-docs.md
     before: "https://github.com/setdef/RDoculous/releases/download/v"
     after: ""
+  - path: docs/how-to/document-several-gems.md
+    before: "https://github.com/setdef/RDoculous/releases/download/v"
+    after: ""
+  - path: docs/how-to/document-several-gems.md
+    before: "`v"
+    after: "` to [the latest release of RDoculous]"
 
 build-cop:
   per-push-workflow: gate.yml

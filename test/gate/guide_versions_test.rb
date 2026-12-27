@@ -12,7 +12,7 @@ require_relative "../test_helper"
 # that isn't described at the version before.
 class GuideVersionsTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
-  GUIDES = %w[docs/how-to/check-your-docs.md docs/how-to/install-rdoculous.md docs/how-to/publish-your-docs.md].freeze
+  GUIDES = %w[docs/how-to/check-your-docs.md docs/how-to/document-several-gems.md docs/how-to/install-rdoculous.md docs/how-to/publish-your-docs.md].freeze
   DESCRIBED = YAML.safe_load_file(File.join(ROOT, ".config/cutter.yml")).fetch("version-files").select { it.key?("before") }
 
   def test_cutter_writes_the_version_into_these_guides = assert_equal GUIDES, DESCRIBED.map { it.fetch("path") }.uniq.sort
