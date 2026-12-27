@@ -10,7 +10,7 @@ module RDoculous
     class Place < Data.define(:element, :attribute)
       # commonmarker has prefixed a heading's id already, and its links to a
       # footnote's id lack the prefix.
-      TAKES_PREFIX = /\A(?!#{ID_PREFIX}|fn(?:ref)?-\d)./m
+      TAKES_PREFIX = /\A(?!#{ID_PREFIX}|fn(?:ref)?-)./m
 
       def prefix = (element[attribute] = "#{ID_PREFIX}#{name}" if prefixable?)
 

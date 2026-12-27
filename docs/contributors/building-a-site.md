@@ -151,7 +151,7 @@ Traps:
 
 - No browser is part of the gate. After a change to how RDoculous pairs tags, parse random raw HTML in a browser, and look for text that ends an element around it or leaves one open.
 - A browser gives up on an end tag such as `</b>` with eight blocks open inside its element, so an unclosed `<b>` around that many can still reach the rest of the page.
-- An id in raw HTML that starts with `user-content-`, or looks like a footnote's (`fn-1`), stays as written, since RDoculous can't tell it from one commonmarker wrote. So does each id and name of an `<a class="legacy-anchor">`, which is the class of the `<a>` with RDoc's ids.
+- An id in raw HTML that starts with `user-content-`, or looks like a footnote's (`fn-1`, or `fn-issue` for `[^issue]`), stays as written, since RDoculous can't tell it from one commonmarker wrote. So does each id and name of an `<a class="legacy-anchor">`, which is the class of the `<a>` with RDoc's ids.
 - A browser ends an `<a>` where another starts, so raw HTML that puts a link around a Markdown heading doesn't make the heading a link.
 - html-pipeline caps the sanitizer's memory at 5 MB for a page (#62).
 - selma 0.5.4 removes a relative URL without a slash, such as `chart.png` (#56), so RDoculous writes `./` before it. A URL that is only a query, such as `?plain=1`, is still lost.

@@ -47,6 +47,13 @@ class CheckLinksTest < Minitest::Test
     assert_path_exists File.join(output, "trunk", "index.html")
   end
 
+  def test_reaches_a_footnote_by_any_name_and_gets_back
+    @repository.write("README.md" => "# Shop\n\nOne[^1], two[^issue], two again[^issue], and three[^Größe].\n\n[^1]: A.\n[^issue]: B.\n[^Größe]: C.\n").commit
+
+    assert_empty broken_links
+    assert_equal 0, build.first
+  end
+
   def test_builds_a_site_whose_links_all_lead_somewhere
     @repository.write("README.md" => "# Shop\n\nRead [the guide](doc/guide.md) and [the install](doc/guide.md#install).\n").commit
 
