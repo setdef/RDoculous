@@ -34,6 +34,10 @@ module RDoculous
     # without one.
     def canonical_root: () -> String?
 
+    # The files and folders to copy into the docs. RDoc leaves out one that is
+    # outside the project's root.
+    def static_path: () -> OptionPaths
+
     # #loaded with RDoculous's Overrides, for a run that builds a version's docs.
     def for_a_run: () -> RDoc::Options
 

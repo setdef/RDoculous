@@ -12,6 +12,8 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     "README.rdoc" => "= Shop\n\nSee Cart and #open.\n",
     "doc/tea.rdoc" => "= Tea\n",
     "guides/start.rdoc" => "= Start\n",
+    "static/CNAME" => "example.com\n",
+    "static/img/logo.png" => "A logo.\n",
     "lib/shop.rb" => <<~RUBY,
       # Sells **fine tea**, not a Cart. Call #open, or +open+.
       #
@@ -118,6 +120,20 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
   def test_gives_every_page_its_address_under_the_root_in_the_settings_whatever_the_options_give = assert_equal "https://example.org/trunk/Shop.html", canonical(quietly(settings: "canonical-root \"https://example.org\"\n", trunk: "canonical_root: https://example.com\n"), "trunk/Shop.html")
 
+  # As rdoc --copy-files does. In .rdoc_options, RDoc 8.1.0 looks for a relative
+  # path in the output folder.
+  def test_copies_the_files_of_each_version_that_its_options_copy
+    public = quietly(releases: { "v1.0.0" => "static_path: [static, ./doc/tea.rdoc]\n" }, trunk: "static_path: [static/img]\n")
+
+    assert_equal %w[CNAME img/logo.png tea.rdoc], copied(public, "v1.0")
+    assert_equal %w[logo.png], copied(public, "trunk")
+    assert_equal "A logo.\n", File.read(File.join(public, "v1.0/img/logo.png"))
+  end
+
+  def test_copies_no_file_that_the_settings_exclude = assert_equal %w[CNAME], copied(quietly(settings: "exclude \"static/img\"\n", trunk: "static_path: [static]\n"), "trunk")
+
+  def test_builds_a_version_without_the_files_that_its_options_copy = assert_empty copied(quietly(trunk: "static_path: [stat, gone.png, ../static]\n"), "trunk")
+
   def test_builds_a_release_whose_options_rdoc_can_t_read_with_rdoc_s_defaults_and_says_so
     public = build(releases: { "v1.0.0" => "exclude:\n- !ruby/regexp /tea/\nshow_hash: true\n" }, trunk: "")
 
@@ -129,7 +145,7 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
   def test_writes_utf_8_whatever_encoding_the_options_give = assert_includes page("encoding: ISO-8859-1\ncharset: ISO-8859-1\n"), '<meta charset="UTF-8">'
 
-  def test_documents_every_file_that_it_documents_without_options_that_choose_files = assert_equal pages(""), pages("exclude: [shop, tmp, var]\npage_dir: lib\nstatic_path: [lib]\n")
+  def test_documents_every_file_that_it_documents_without_options_that_choose_files = assert_equal pages(""), pages("exclude: [shop, tmp, var]\npage_dir: lib\n")
 
   # RDoc warns that it needs a gem when it finds a file of translations.
   def test_reads_no_file_of_the_current_folder_for_an_option = Dir.mktmpdir do |folder|
@@ -150,6 +166,8 @@ class RDocOptionsOfVersionsTest < Minitest::Test
   end
 
   private def title(public, page) = File.read(File.join(public, page))[%r{<title>(.*)</title>}, 1]
+
+  private def copied(public, folder) = %w[CNAME img/logo.png logo.png tea.rdoc].select { File.exist?(File.join(public, folder, it)) }
 
   private def canonical(public, page) = File.read(File.join(public, page))[/<link rel="canonical" href="([^"]*)">/, 1]
 

@@ -12,6 +12,7 @@ class SidebarSectionsTest < Minitest::Test
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def static_files = RDoculous::StaticFiles::NONE
     def summary = nil
     def released? = true
   end

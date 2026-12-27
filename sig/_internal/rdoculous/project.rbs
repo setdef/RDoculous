@@ -37,6 +37,9 @@ module RDoculous
     # RDoc's options in the version's .rdoc_options.
     def rdoc_options: () -> RDocOptions
 
+    # The files that the version's RDoc options have RDoc copy into the docs.
+    def static_files: () -> StaticFiles
+
     # The project's summary in the version's files, on one line, or nil for
     # none.
     def summary: () -> String?

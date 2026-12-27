@@ -37,7 +37,7 @@ In a Git repository, RDoculous reads only committed files in [the project's root
 | `.rb` files in `lib/` and `.rbs` files in `sig/` | A page for each class and module |
 | Any other file | Nothing, unless a page links to it or shows it, or a [`section`](settings.md#section) gives it a page |
 
-A file that a page links to or shows, such as an image or a `LICENSE`, is copied to the site. Files that no page uses aren't.
+A file that a page links to or shows, such as an image or a `LICENSE`, is copied to the site. Files that no page uses aren't, unless [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) copies them.
 
 An `:include:` in a comment or an `.rdoc` file puts the text of another file into the page, as with `rdoc`. RDoc looks for that file from the folder of the file with the `:include:`, then from each folder that [`rdoc_include`](rdoc-options.md) lists, and then from the project's root. The file can be any that RDoculous reads, with a page or without, and an `:include:` alone doesn't copy it to the site.
 

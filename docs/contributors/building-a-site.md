@@ -51,7 +51,7 @@ Traps:
 - RDoc matches `exclude` against the whole path of a file that it is given by name, the temporary folder's included, so an `exclude` of `tmp` would leave out every file on Linux.
 - RDoc 8.1.0 finds a theme's folder by `generator_name`, whatever generator the run has. In a file that RDoc's `--write-options` wrote as a Ruby object, the name is missing, and `rdoc` stops (checked 2026-12-26).
 - RDoc 8.1.0 can't write Aliki's pages in ISO-8859-1, since they have characters that it lacks, such as U+1F50D, so `rdoc` stops there as well (checked 2026-12-26).
-- RDoc reads a path in `static_path` from the output folder, not from the project's, unless the path is absolute (checked 2026-12-26 with RDoc 8.1.0).
+- RDoc 8.1.0 looks for a relative path in `static_path` in the output folder, and stops when it isn't there (checked 2026-12-26). `rdoc --copy-files` makes a path whole first, so RDoculous gives RDoc the paths as those arguments, and leaves out one that the version doesn't have, which would stop the build of a release that can't change.
 
 ### A project that git can't read
 

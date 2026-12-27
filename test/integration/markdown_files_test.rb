@@ -10,6 +10,7 @@ class MarkdownFilesTest < Minitest::Test
   Version = Data.define(:files, :others, :hosting) do
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def static_files = RDoculous::StaticFiles::NONE
     def folder = RDoculous::SiteFolder.new(["v1.2"])
     def label = "v1.2.3"
     def main_page = RDoculous::MainPage::DEFAULT

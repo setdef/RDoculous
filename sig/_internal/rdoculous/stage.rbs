@@ -7,10 +7,12 @@ module RDoculous
     @folder: String
     @files: Hash[String, String]
     @main_page: MainPage
+    @static: StaticFiles
 
     # A copy of +files+, contents by path, in +folder+, a full path, with a
-    # +main_page+, by default the README.
-    def initialize: (folder: String, files: Hash[String, String], ?main_page: MainPage) -> void
+    # +main_page+, by default the README, and the files +static+, by default
+    # none.
+    def initialize: (folder: String, files: Hash[String, String], ?main_page: MainPage, ?static: StaticFiles) -> void
 
     # Writes the files, and returns RDoc's arguments for them. Raises Error
     # when a path leads out of the folder. Call it or #command, once.

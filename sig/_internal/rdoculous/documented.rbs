@@ -28,6 +28,9 @@ module RDoculous
     # don't exclude, by its path.
     def copies: (Array[String] paths) -> Hash[String, String]
 
+    # The files that the version's RDoc options have RDoc copy into the docs.
+    def static_files: () -> StaticFiles
+
     # Gemspecs#summary of the version.
     def summary: () -> String?
 

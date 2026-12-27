@@ -25,6 +25,8 @@ module RDoculous
 
     def canonical_root = loaded.canonical_root
 
+    def static_path = OptionPaths.new(paths: loaded.static_path)
+
     def for_a_run = loaded.tap { it.override(Overrides.of(it)) }
 
     def or_defaults

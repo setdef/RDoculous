@@ -11,6 +11,8 @@ module RDoculous
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })
 
+    def static_files = StaticFiles.of(self)
+
     def summary = Gemspecs.new(version: self).summary
 
     def main_page = sources.main_page.or(rdoc_options.main_page)

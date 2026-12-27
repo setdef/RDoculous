@@ -23,6 +23,7 @@ autolink_excluded_words:
 With these options, RDoc reads comments as Markdown, documents private methods, and doesn't link the word "Shop" to the class. [RDoc's documentation of its options](https://ruby.github.io/rdoc/RDoc/Options.html) says what each does. If you run `rdoc` with options on its command line, `rdoc --write-options` with the same ones writes the file.
 
 - **Each version has its own options,** from the file as the version has it. You can't change the options of a release that you've tagged, unlike [the settings](settings.md#how-rdoculous-reads-the-file), which apply to every version. In a Git repository, commit the file, or trunk doesn't have it.
+- **A path in the options starts from the project's root,** and one that leads out of it has no effect.
 - **Options that RDoc can't read stop the build** when they're trunk's. For a release, RDoculous prints the reason, and builds the docs with RDoc's defaults:
 
   <!--
@@ -54,4 +55,5 @@ A setting of RDoculous counts over the option for the same thing, in every versi
 | `op_dir` | The folder that [`--output`](command.md) gives |
 | `encoding` | Pages in UTF-8. RDoc reads a file as UTF-8 too, unless a comment at its start gives another encoding. When the option isn't UTF-8, `charset` has no effect either. |
 | `exclude`, `apply_default_exclude` | [The files that RDoculous chooses](site.md#files-that-get-pages). Outside a Git repository, both options apply. |
-| `page_dir`, `static_path` | No files from these folders but those that RDoculous chooses |
+| `static_path` | Copies of the files at these paths and in the folders at them, as `rdoc --copy-files` makes them: with `static`, the file `static/img/logo.png` is at `img/logo.png` in the version's folder. RDoc itself takes only whole paths in `.rdoc_options`, such as `/home/you/shop/static`. |
+| `page_dir` | No files from this folder but those that RDoculous chooses |

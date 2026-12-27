@@ -64,6 +64,9 @@ module RDoc
     # The name of the markup of a comment that doesn't give its own.
     def markup: () -> String
 
+    # The path of each file or folder that RDoc copies into the docs.
+    def static_path: () -> Array[String]
+
     # The encoding that RDoc reads files in when they don't say another, and
     # writes pages in.
     def encoding: () -> ::Encoding?
