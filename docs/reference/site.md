@@ -63,7 +63,7 @@ A link to a file with a page leads to the page. When [`with-files`](settings.md#
 
 An `:include:` in a comment or an `.rdoc` file puts the text of another file into the page, as with `rdoc`. RDoc looks for that file from the folder of the file with the `:include:`, then from each folder that [`rdoc_include`](rdoc-options.md) lists, and then from the project's root. The file can be any that RDoculous reads, with a page or without, and an `:include:` alone doesn't copy it to the site.
 
-A file of a type in [`with-files`](settings.md#section) gets no page when its bytes aren't text, and the build names it:
+For a file of a type in [`with-files`](settings.md#section) whose bytes aren't text, the build leaves out the page and names the file:
 
 <!--
 SPDX-SnippetBegin
