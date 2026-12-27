@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Keep this the version that you publish with.
-      RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.10.3
+      RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.10.4
     steps:
       - uses: actions/checkout@v7
         with:
