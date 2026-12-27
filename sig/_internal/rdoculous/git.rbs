@@ -22,7 +22,7 @@ module RDoculous
     def text: (Array[String] arguments, ?input: String) -> String
 
     # Runs git with +arguments+, which must make it separate items with NUL
-    # bytes, and returns the items. Raises as #run does.
+    # bytes, and returns the items, as Items#to_a does. Raises as #run does.
     def list: (Array[String] arguments) -> Array[String]
 
     # The top folder of the repository that holds the folder, as a full path.

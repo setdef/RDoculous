@@ -91,6 +91,16 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
+  def test_builds_the_page_of_a_file_whose_name_has_an_accent_and_copies_such_a_file
+    repository = Repository.new.write("README.md" => "# Té\n\nLee [la guía](doc/guía.md) y [los precios](precios-del-té.csv).\n", "doc/guía.md" => "# Guía\n", "precios-del-té.csv" => "verde,2\n").commit
+    status, _, err = run_with("build", folder: repository.root)
+
+    assert_equal [0, "rdoculous: building trunk\n"], [status, err.lines.first]
+    assert_equal %w[doc/guía_md.html precios-del-té.csv], %w[doc/guía_md.html precios-del-té.csv].select { File.exist?(File.join(repository.root, "tmp/site/trunk", it)) }
+  ensure
+    repository&.delete
+  end
+
   def test_builds_with_the_settings_file_that_config_gives_relative_to_the_folder_it_runs_in
     File.write(File.join(@folder, "site.kdl"), %(name "Given Shop"\n))
     repository = Repository.new.write("README.md" => "# Cart\n", RDoculous::SettingsFile::PATH => %(name "Repository Shop"\n)).commit

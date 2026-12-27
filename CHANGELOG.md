@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - In a Markdown file, a link in raw HTML leads where the same link in Markdown does, as on GitHub: `<a href="docs/guide.md">` to that file's page, and `<a href="#install">` to that heading. Before, each of them stopped the build as a link that leads nowhere.
 - On a main page in a folder, such as `profile/README.md`, a link or an image in raw HTML leads from the file's folder, as on GitHub, and so does the thumbnail of a video. Before, it led from the root of the docs on `index.html`, so a reader saw a broken image there.
+- In a Git repository, a file's name can have letters such as "é". Before, a page or a Ruby file with such a name, such as `doc/guía.md`, stopped the build with an error from RDoc, and a link to any other file with such a name counted as broken.
 
 ## [0.10.4] - 2026-12-27
 

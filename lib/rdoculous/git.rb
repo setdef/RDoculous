@@ -17,7 +17,7 @@ module RDoculous
     # of RDoc's pages, which are UTF-8.
     def text(arguments, input: "") = run(*arguments, input:).force_encoding(Encoding::UTF_8)
 
-    def list(arguments) = run(*arguments).split("\0")
+    def list(arguments) = Items.new(run(*arguments)).to_a
 
     def top = text(%w[rev-parse --show-toplevel]).chomp
 

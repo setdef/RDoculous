@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Git
+    # The items in the output of a git command with -z, which ends each with a
+    # NUL byte.
+    class Items < Data
+      # git's output, as bytes.
+      attr_reader output: String
+
+      # The items in +output+.
+      def self.new: (String output) -> instance
+                  | (output: String) -> instance
+
+      def initialize: (output: String) -> void
+
+      # Each item, in order: as UTF-8 text, or as bytes when it isn't UTF-8.
+      def to_a: () -> Array[String]
+
+      private
+
+      def decoded: (String item) -> String
+    end
+  end
+end
