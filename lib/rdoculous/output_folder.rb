@@ -32,18 +32,9 @@ module RDoculous
     end
 
     private def move(stage)
-      merge(stage, @path)
+      Move.new(from: stage, into: @path).run
     rescue SystemCallError => error
       raise Error, "#{@path}: couldn't put the site in place: #{error.message}"
-    end
-
-    private def merge(from, into) = Dir.each_child(from) { place(File.join(from, it), File.join(into, it)) }
-
-    private def place(source, target) = folders?(source, target) ? merge(source, target) : File.rename(source, target)
-
-    private def folders?(*paths)
-      # A link can lead out of the output folder.
-      paths.all? { File.directory?(it) && !File.symlink?(it) }
     end
   end
 end

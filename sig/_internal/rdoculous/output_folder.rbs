@@ -28,11 +28,5 @@ module RDoculous
     def fill: (String stage, Time started) { (String folder) -> void } -> void
 
     def move: (String stage) -> void
-
-    def merge: (String from, String into) -> void
-
-    def place: (String source, String target) -> void
-
-    def folders?: (*String paths) -> bool
   end
 end

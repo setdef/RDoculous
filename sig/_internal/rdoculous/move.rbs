@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A move of what one folder has into another. It replaces the files of the same
+  # name there, and leaves the rest.
+  class Move < Data
+    # The path that the move is from.
+    attr_reader from: String
+
+    # The path that it leads to.
+    attr_reader into: String
+
+    # The move of what the folder +from+ has into the folder +into+, on the same
+    # file system.
+    def self.new: (from: String, into: String) -> instance
+
+    def initialize: (from: String, into: String) -> void
+
+    # Moves the files. Raises SystemCallError at the first that can't take its
+    # place, which leaves the files before it moved.
+    def run: () -> void
+
+    # Moves the file or the folder at +from+ to +into+.
+    def place: () -> void
+
+    private
+
+    def beneath: (String name) -> Move
+
+    def folders?: () -> bool
+  end
+end

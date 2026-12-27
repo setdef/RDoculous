@@ -27,10 +27,6 @@ module RDoculous
       # Moves the docs into the site in the folder +site+, which must have
       # nothing in their place, and returns their links and anchors.
       def write: (String site) -> LedNotes
-
-      private
-
-      def move: (String name, String site) -> void
     end
   end
 end
