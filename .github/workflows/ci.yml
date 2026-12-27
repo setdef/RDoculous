@@ -4,10 +4,11 @@
 # The full build, for pushes to trunk in batches, for the tag v1.0.0, and
 # for runs that Cutter's workflows start: the gate on Linux and
 # Windows, and the app built on each and run from its archive; and the macOS
-# app, built on Linux. Its last job calls Cutter's release workflow, which
-# releases the run's commit when every other job passed and CHANGELOG.md
-# lists something new. docs/contributors/releasing.md says how it fits
-# with the Gate workflow (gate.yml) and the build cop (build-cop.yml).
+# app, built on Linux. When CHANGELOG.md lists something new, its first job
+# makes the commit to release, which every job after it takes, and its last
+# job has Cutter release that commit when every other job passed.
+# docs/contributors/releasing.md says how it fits with the Gate workflow
+# (gate.yml) and the build cop (build-cop.yml).
 
 name: CI
 
@@ -19,10 +20,9 @@ on:
     # the App's token, whose pushes start workflows, and a run for such a tag
     # would test the same commit again.
     tags: [v1.0.0]
-  # Cutter's release workflow starts this workflow on trunk after its
-  # version and record commits, and its build cop after a revert and on its
-  # bisect/ branches, since GitHub starts no workflow for a push made with a
-  # run's token.
+  # Cutter's release workflow starts this workflow on trunk after its record
+  # commits, and its build cop after a revert and on its bisect/ branches,
+  # since GitHub starts no workflow for a push made with a run's token.
   workflow_dispatch:
 
 permissions:
@@ -52,45 +52,51 @@ env:
   BUNDLE_FROZEN: "true"
 
 jobs:
-  # The version this run would release, or nothing. Cutter's release job
-  # releases only what this job named, and both pin one commit of Cutter.
-  version:
-    name: Version
-    uses: setdef/Cutter/.github/workflows/version.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
+  # The commit that this run tests, builds, and releases: the run's commit
+  # with the next version written into the files that .config/cutter.yml
+  # lists. No branch has it until its release is out. When there is nothing to
+  # release, the output is empty, and the jobs below take the run's commit. On
+  # a bisect/ branch there is always a commit, with a higher version, so that
+  # the build cop can tell a version that breaks an app from a commit that
+  # does.
+  #
+  # Cutter's reference puts this job after the tests. Here it comes first, so
+  # that the gate runs on the commit that ships, in the job that builds the
+  # app (docs/contributors/releasing.md). It may write to the repository, to
+  # make the commit, and it runs none of RDoculous's code. Cutter's release job
+  # releases only what this job made, and both pin one commit of Cutter.
+  cut:
+    name: Cut
+    uses: setdef/Cutter/.github/workflows/cut.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
     permissions:
-      contents: read
+      contents: write
 
   # RDoculous releases only 0.X.Y versions for now. Cutter never picks
   # 1.0.0, but it releases a pushed v1.0.0 tag; this job fails that tag's
-  # run, and Cutter then stops the release.
-  #
-  # In trunk's run for the commit that the tag is on, the version is 1.0.0
-  # too, though Cutter leaves the release to the tag's run. The job passes
-  # there, since the build cop would revert the commit for the tag.
+  # run, and Cutter then stops the release. In trunk's run for the commit
+  # that the tag is on, Cutter leaves the release to the tag's run, and the cut
+  # job gives no version.
   zero:
     name: Version is 0.X.Y
-    needs: version
+    needs: cut
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Check the version
-        if: ${{ github.ref_type == 'tag' || needs.version.outputs.version != '1.0.0' }}
         env:
-          VERSION: ${{ needs.version.outputs.version }}
+          VERSION: ${{ needs.cut.outputs.version }}
         run: |
           if [[ -n ${VERSION} && ! ${VERSION} =~ ^0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
             echo "::error title=Not a 0.X.Y version::RDoculous releases only 0.X.Y versions, and this run would release ${VERSION}."
             exit 1
           fi
 
-  # Whether the run's commit is Cutter's and changes only what Cutter writes,
-  # and its parent's run passed. Its kind is then version, for a commit that
-  # writes a version into the version files, or record, for one that dates a
-  # release in the changelog. The jobs below do again only what such a commit
-  # changes. Otherwise kind is empty, and they do everything
-  # (docs/contributors/releasing.md).
-  # In a run for a bisect/ branch, where the build cop tries a commit, proven
-  # is false and kind is empty for every commit.
+  # Whether the run's commit is one that Cutter wrote, which dates a release
+  # in the changelog or writes its version, and its parent's run passed. Such a
+  # commit has nothing for the jobs below to test or build, unless its run has a
+  # release to make (docs/contributors/releasing.md). In a run for a
+  # bisect/ branch, where the build cop tries a commit, proven is false for
+  # every commit.
   proven:
     name: Proven already
     uses: setdef/Cutter/.github/workflows/proven.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
@@ -99,11 +105,12 @@ jobs:
       actions: read
 
   # Each platform has a runner, which runs the gate before it builds the app,
-  # so that every app's code passed its tests on the system it ships for. The
-  # app states the version lib/rdoculous/version.rb gives, which Cutter writes
-  # before it releases (.config/cutter.yml), so the run of Cutter's version
-  # commit builds the apps again, without the gate. Its record commit leaves
-  # nothing to build, and the zero job refuses the only tag that starts a run.
+  # so that every app's code passed its tests on the system it ships for. Both
+  # take the cut job's commit, whose lib/rdoculous/version.rb gives the version
+  # that the app states. The job is skipped as a whole or not at all, since
+  # Cutter releases nothing from a run that skipped a job, and wants the tests
+  # to have run in each run that releases. The zero job refuses the only tag that
+  # starts a run.
   #
   # On Linux the gate runs on the runner, and the app is built and run in
   # the row's image, by its digest: PyPA's manylinux_2_28 (AlmaLinux 8, glibc
@@ -114,8 +121,8 @@ jobs:
   # docs/contributors/building-the-app.md says why.
   app:
     name: Gate and app (${{ matrix.platform }})
-    needs: proven
-    if: ${{ github.ref_type != 'tag' && needs.proven.outputs.kind != 'record' }}
+    needs: [proven, cut]
+    if: ${{ github.ref_type != 'tag' && (needs.proven.outputs.proven != 'true' || needs.cut.outputs.commit != '') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -137,8 +144,10 @@ jobs:
           - platform: aarch64-mingw-ucrt
             runner: windows-11-arm
     steps:
+      # An empty ref, when there is nothing to release, is the run's commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.cut.outputs.commit }}
           persist-credentials: false
 
       # As in gate.yml. Every step runs its tools through `mise x`, which
@@ -174,7 +183,6 @@ jobs:
         run: bin/setup
 
       - name: Run the gate
-        if: ${{ needs.proven.outputs.proven != 'true' }}
         run: mise x -- bundle exec rake
 
       # On the runner for every row, since the container mounts the checkout.
@@ -244,6 +252,7 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
           ARCHIVE: rdoculous-${{ matrix.platform }}.${{ runner.os == 'Windows' && 'zip' || 'tar.gz' }}
           IN_IMAGE: ${{ matrix.image && 'docker exec manylinux' || '' }}
+          VERSION: ${{ needs.cut.outputs.version }}
         run: |
           mkdir "${RUNNER_TEMP}/app"
           if [[ ${RUNNER_OS} == Windows ]]; then
@@ -256,7 +265,7 @@ jobs:
             path=/usr/local/bin:/usr/bin:/bin
           fi
           app="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}/rdoculous"
-          expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
+          expected="rdoculous ${VERSION:-$(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)}"
           read -r -a in_image <<<"${IN_IMAGE}"
           home=${IN_IMAGE:+/home/ci}
           home=${home:-${HOME}}
@@ -286,17 +295,19 @@ jobs:
   # what to do before a commit that moves one of those gems, or Fledge.
   mac-app:
     name: App (arm64-darwin)
-    needs: proven
+    needs: [proven, cut]
     # As in the app job.
-    if: ${{ github.ref_type != 'tag' && needs.proven.outputs.kind != 'record' }}
+    if: ${{ github.ref_type != 'tag' && (needs.proven.outputs.proven != 'true' || needs.cut.outputs.commit != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
       actions: read
     steps:
+      # As in the app job.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.cut.outputs.commit }}
           persist-credentials: false
 
       # As in gate.yml.
@@ -372,7 +383,7 @@ jobs:
   # nothing, passes no environment.
   release:
     name: Release
-    needs: [version, zero, proven, app, mac-app, collect]
+    needs: [cut, zero, proven, app, mac-app, collect]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
     permissions:

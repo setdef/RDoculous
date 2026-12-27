@@ -8,14 +8,14 @@
 
 title: RDoculous
 
-# Cutter writes each version into these in a commit before it releases it,
-# so that `rdoculous --version`, in the apps and on the branch it releases
-# from, says the version of the release it is in. Gemfile.lock states the
-# gemspec's version too, and Bundler refuses a frozen install when the two
-# differ. The guides give the version in what a reader copies, so that the
-# docs built from a release's tag give that release. Cutter takes the first
-# line of the file that has the version between the two texts, and an empty
-# `after` is the line's end.
+# Cutter writes each version into these in the commit that it releases, and
+# then on the branch that it releases from, so that `rdoculous --version`
+# says the version of the release it is in. Gemfile.lock states the gemspec's
+# version too, and Bundler refuses a frozen install when the two differ. The
+# guides give the version in what a reader copies, so that the docs built
+# from a release's tag give that release. Cutter takes the first line of the
+# file that has the version between the two texts, and an empty `after` is
+# the line's end.
 version-files:
   - path: lib/rdoculous/version.rb
     kind: version.rb
