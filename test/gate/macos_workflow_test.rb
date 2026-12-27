@@ -37,10 +37,9 @@ class MacosWorkflowTest < Minitest::Test
   end
 
   def test_the_build_cop_doesn_t_follow_it
-    followed = self.class.load("build-cop.yml").fetch(true).dig("workflow_run", "workflows")
-    settings = YAML.safe_load_file(File.join(ROOT, ".config/cutter.yml"))
+    build_cop = self.class.load("build-cop.yml")
 
-    refute_includes followed, self.class.load("macos.yml").fetch("name")
-    refute_equal "macos.yml", settings.dig("build-cop", "per-push-workflow")
+    refute_includes build_cop.fetch(true).dig("workflow_run", "workflows"), self.class.load("macos.yml").fetch("name")
+    refute_equal "macos.yml", build_cop.dig("jobs", "build-cop", "with", "per-push-workflow")
   end
 end

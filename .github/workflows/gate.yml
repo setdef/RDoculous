@@ -12,9 +12,9 @@ name: Gate
 on:
   push:
     branches: [trunk, "release/**"]
-  # Cutter's build cop starts this workflow on trunk after it pushes a
-  # revert, since GitHub starts no workflow for a push made with a run's
-  # token.
+  # Cutter's build cop starts this workflow on a bisect/ branch, to try the
+  # commit before one that failed, and on trunk after it pushes a revert,
+  # since GitHub starts no workflow for a push made with a run's token.
   workflow_dispatch:
 
 permissions:
