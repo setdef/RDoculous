@@ -50,7 +50,7 @@
 <%- end -%>
             <div><dt>Defined in</dt><dd><ul>
 <%- klass.in_files.each do |file| -%>
-              <li><code><%= h file.relative_name %></code></li>
+              <li><code><%= breakable file.relative_name %></code></li>
 <%- end -%>
             </ul></dd></div>
           </dl>

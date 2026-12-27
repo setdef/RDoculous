@@ -698,7 +698,7 @@ body.folio {
 
 .folio-sheet .folio-ancestry dd { margin: 0; overflow-wrap: anywhere; }
 
-.folio-ancestry code { font-size: 14px; }
+.folio-ancestry code { font-size: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* The reading column: prose keeps its measure, and code, tables, and diagrams take the column. */
 

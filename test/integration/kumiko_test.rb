@@ -52,6 +52,8 @@ class KumikoTest < Minitest::Test
 
   def test_marks_the_page_being_read_in_the_index = assert_includes read("doc/tour/start_md.html"), %(<a href="../../doc/tour/start_md.html" aria-current="page">Start here</a>)
 
+  def test_lets_a_file_s_path_break_after_each_folder = assert_includes read("Shop/Cart.html"), "<code>lib/<wbr>shop/<wbr>cart.rb</code>"
+
   def test_marks_the_class_being_read_in_the_index = assert_includes read("Shop/Cart.html"), %(<a href="../Shop/Cart.html" aria-current="page"><code>::Cart</code></a>)
 
   def test_gives_a_class_page_every_id_that_rdoculous_notes_for_it

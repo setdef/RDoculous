@@ -111,6 +111,9 @@ module RDoc
       # What RDoc knows of the project.
       def store: () -> Store
 
+      # +text+ escaped for HTML.
+      def h: (String text) -> String
+
       # What a page's description says of +comment+.
       def excerpt: (Comment | String comment) -> String
 

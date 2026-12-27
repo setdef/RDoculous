@@ -74,6 +74,9 @@ module RDoculous
       # The project's name.
       def project: () -> String
 
+      # +path+ as HTML, which a browser can break after each folder.
+      def breakable: (String path) -> String
+
       # The versions that the page being rendered links.
       def versions: () -> Versions
 

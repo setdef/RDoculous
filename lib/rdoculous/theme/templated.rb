@@ -54,6 +54,8 @@ module RDoculous
 
       def project = look.name
 
+      def breakable(path) = h(path).gsub("/", "/<wbr>")
+
       def versions = Versions.new(switcher)
 
       def class_index(prefix, current) = ClassIndex.new(grouped: group_classes_by_namespace_for_sidebar(classes), prefix:, current: current&.full_name.to_s)
