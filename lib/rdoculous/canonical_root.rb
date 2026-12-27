@@ -35,6 +35,6 @@ module RDoculous
 
     def or(_url) = self
 
-    def address(folder, page) = File.join(url, folder.join(page))
+    def address(folder, page) = File.join(url, folder.join(PercentEscapes.write(page)))
   end
 end

@@ -8,5 +8,7 @@
 module RDoculous
   module EscapedAddress
     def as_href(from_path) = PercentEscapes.write(super)
+
+    def canonical_url = options.canonical_root&.then { File.join(it, PercentEscapes.write(path)) }
   end
 end

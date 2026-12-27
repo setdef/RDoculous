@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A link in the sidebar or in a folder's index leads to its page whatever the file is called. Before, it led nowhere when the file's path had a `?` or `#`, as in `docs/ready?.md`, and could lead nowhere with a `%`. So could the link in the index's Markdown copy.
 - A link in your text to a file whose path has a `?` or `#`, such as `[Are you ready?](docs/ready%3F.md)`, leads to the file's page, as with `rdoc`. Before, the build stopped at it, as at a link that leads nowhere. The same goes for `rdoc-ref:docs/c#.md`, and for the links and images of a main page in a folder with such a name.
+- The canonical address of a page leads to it whatever its file is called, as `https://example.com/docs/trunk/docs/ready%3F_md.html` does to the page of `docs/ready?.md`. Before, it led nowhere when the file's path had a `?`, `#`, or `"`, and it had a space or a `%` without an escape.
 - A site has the same releases whatever your Git configuration is. Before, with `column.ui` or `column.tag` set to `always`, a build left out some or all of your releases without saying so.
 - In folio, and on a class's page in kumiko, code, a table, or a diagram in a list is as wide as it can be outside the list, less the list's indent. Before, it was no wider than the list's text, so a long command in a numbered step scrolled sideways beside empty space.
 

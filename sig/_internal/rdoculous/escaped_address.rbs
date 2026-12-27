@@ -10,10 +10,20 @@ module RDoculous
     interface _Placed
       # The URL of the file's page from the page at +from_path+.
       def as_href: (String from_path) -> String
+
+      # The settings of the run that read the file.
+      def options: () -> RDoc::Options
+
+      # The path of the file's page in the docs.
+      def path: () -> String
     end
 
     # The URL of the file's page from the page at +from_path+, with the escapes of
     # a URL.
     def as_href: (String from_path) -> String
+
+    # The canonical address of the file's page, with the same escapes, or nil when
+    # the run's options don't give a root. The root stays as it is.
+    def canonical_url: () -> String?
   end
 end

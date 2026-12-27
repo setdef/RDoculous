@@ -47,6 +47,16 @@ class CanonicalLinkTest < Minitest::Test
     %w[trunk/index.html trunk/doc/guide_md.html latest/index.html].each { assert_equal ["#{BASE}#{it}"], canonicals(public, it), "#{theme}: #{it}" }
   end
 
+  # RDoc writes the page of a file, and RDoculous the main page's second page and
+  # the index of a folder.
+  def test_gives_a_page_its_address_whatever_its_file_is_called = %w[aliki folio kumiko].each do |theme|
+    public = build({ "README.md" => "# Shop\n", "why #1/README.md" => "# Org\n", "why #1/100% café.md" => "# Guide\n" }, %(#{SETTING}main-page "why #1/README.md"\ntheme #{theme}\n))
+
+    { "100% café_md.html" => "100%25%20caf%C3%A9_md.html", "README_md.html" => "README_md.html", "index.html" => "index.html" }.each do |file, address|
+      assert_equal ["#{BASE}trunk/why%20%231/#{address}"], canonicals(public, "trunk/why #1/#{file}"), "#{theme}: #{file}"
+    end
+  end
+
   def test_gives_no_page_an_address_without_the_setting = %w[aliki folio kumiko].each do |theme|
     public = build(FILES, "#{SETTINGS}theme #{theme}\n")
 

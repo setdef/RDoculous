@@ -56,7 +56,8 @@ module RDoculous
     def or: (String? _url) -> CanonicalRoot
 
     # The canonical address of +page+, a path in +folder+ of the site, or of
-    # the folder itself, with a slash at its end, for an empty +page+.
+    # the folder itself, with a slash at its end, for an empty +page+. The path
+    # gets the escapes of a URL, and the site's address stays as it is.
     def address: (SiteFolder folder, String page) -> String
   end
 end

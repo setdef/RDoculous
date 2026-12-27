@@ -11,5 +11,13 @@ class EscapedAddressTest < Minitest::Test
 
   def test_leaves_a_name_that_needs_no_escape_as_it_is = assert_equal "guide_md.html", file("docs/guide.md").as_href("docs/tour_md.html")
 
-  private def file(path) = RDoc::Store.new(RDoc::Options.new.tap { it.place(Parts.docs) }).add_file(path)
+  def test_gives_a_file_s_page_its_canonical_address_whatever_it_is_called = assert_equal "https://example.com/a%20b/trunk/docs/%22100%25%22%3F%20%231_md.html", file('docs/"100%"? #1.md', "https://example.com/a%20b/trunk/").canonical_url
+
+  def test_gives_a_file_s_page_no_canonical_address_without_a_root = assert_nil file("docs/guide.md").canonical_url
+
+  private def file(path, canonical_root = nil)
+    options = RDoc::Options.new.tap { it.place(Parts.docs) }
+    options.canonical_root = canonical_root
+    RDoc::Store.new(options).add_file(path)
+  end
 end
