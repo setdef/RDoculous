@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The files of a version in a folder, as a checkout has them.
+  class Worktree < Data
+    # The folder.
+    attr_reader folder: FolderPath
+
+    # The contents of each file, as bytes, by its path from the folder.
+    attr_reader contents: Hash[String, String]
+
+    # Gives the block a worktree of +contents+ in a temporary folder, and returns
+    # what the block does. The folder is gone afterward.
+    def self.holding: [T] (Hash[String, String] contents) { (Worktree worktree) -> T } -> T
+
+    # The worktree of +contents+ in +folder+, before #write.
+    def self.new: (folder: FolderPath, contents: Hash[String, String]) -> instance
+
+    def initialize: (folder: FolderPath, contents: Hash[String, String]) -> void
+
+    # Writes the files into the folder, but one whose name the disk can't have.
+    def write: () -> self
+
+    # The path of each file that RDoc chooses with +options+. Raises Error when
+    # RDoc can't read the options.
+    def documented: (RDocOptions options) -> Array[String]
+
+    private
+
+    def put: (String path, String bytes) -> Array[String]?
+  end
+end

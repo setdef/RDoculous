@@ -30,7 +30,7 @@ RDoculous runs the RDoc it pins, in the same process, on every version. Running 
 
 Each version's selected files are written as plain files into a temporary folder, and RDoc reads only that folder. RDoc would otherwise follow a symbolic link and publish whatever it leads to, and it reads every `.rbs` under its root's `sig/`, whatever files it was given. The folder alone isn't enough, since RDoc follows an `:include:` path such as `../../.ssh/id_ed25519` out of it. So RDoculous stops the build when the file RDoc found is outside the folder. It checks the file, not the directive's path, since RDoc decides which file a path gives.
 
-An `:include:` can give any file of the version, so when RDoc looks for one, RDoculous first writes the version's file at each place where RDoc looks. RDoc alone knows what counts as a directive, so finding the directives before the run would repeat how it reads comments. Writing every file of every version would slow each build for the few files that a page includes. `exclude` doesn't apply to an included file, as RDoc's `--exclude` doesn't: both say which files get docs.
+An `:include:` can give any file of the version, so when RDoc looks for one, RDoculous first writes the version's file at each place where RDoc looks. RDoc alone knows what counts as a directive, so finding the directives before the run would repeat how it reads comments. The folder that RDoc runs in doesn't have every file from the start, [because it can't in a project that git can't read](#which-files-get-docs). `exclude` doesn't apply to an included file, as RDoc's `--exclude` doesn't: both say which files get docs.
 
 RDoc takes the types of methods from every signature in `sig/`, whichever files it documents, so `rdoc -x sig` keeps them. RDoculous therefore writes them all into the folder, and gives RDoc by name only those that get docs (`Supplies`).
 
@@ -41,6 +41,23 @@ Every run is quiet, since RDoc would say that the site is in the hidden folder w
 In a git repository, the project's root can be a folder, so that each gem of a repository that holds several can have a site. `GitCheckout.at` finds that folder once, and git then runs there: it lists the folder's files alone, by their paths from it, in every version. So nothing else asks whether the root is the repository's.
 
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what `.gitattributes` marks `export-ignore`, as a project may mark `doc/`. Every read of a version's files takes its paths from one listing of the tree, since `HEAD` could move between two.
+
+### Which files get docs
+
+A maintainer who moves from `rdoc` keeps docs of the same files (#173), so RDoc chooses them, through its `gather_files`. Its rules for `.document` files, skipped folders, and types of files then apply today and after a move of the pin.
+
+- **RDoc chooses in a full copy of the version,** a `Worktree`, because it goes by the names, the folders, and the text of files, such as a `.document` or an editor's mode line. Following the same rules on the paths that git lists would be a second copy of them. A `Worktree` of RuboCop, with 2,320 files, takes under a second (checked 2026-12-27 on macOS).
+- **The run gets a folder with only the files that have docs,** not that copy. A project that git can't read has the same kind of run, and a copy of its folder could take gigabytes, for a `node_modules`.
+- **The copy lacks a file whose name the disk can't have,** as a checkout there does. Any other fault stops the build, or a full disk would take pages off a site without a word.
+- **`exclude` in RDoc's options matches the path from the project's root.** RDoc matches the whole path on the computer, so `exclude: [tmp]` would leave out every file in Linux's temporary folder, and a site would depend on where someone keeps their clone. `RDocOptions#for_a_choice` takes off the folders above the project and keeps the slash after them, so that `/bin/` and `^lib` match, or don't, as with `rdoc`.
+- **The settings come after RDoc's choice.** `Sources` adds what the main page and the sections select, and then takes out what `exclude` covers.
+- **The README has a page also when RDoc doesn't choose one,** because a site opens with it (#246), and `rdoc` opens with an empty page then.
+- **The reference has the code of the files that RDoc chooses, and of no others.** So `with-files` gives an example a page and leaves its classes where `rdoc` has them, and it gives a test a page without adding the test's classes.
+
+Traps:
+
+- RDoc's parser of plain text takes every type that no other parser does, so a new kind of file in a repository gets a page unless the settings leave it out. RDoculous's settings do that for its docs site.
+- RDoc tells an image from text by its bytes. An image in Git LFS is text in the commit, so it gets a page.
 
 ### A project's RDoc options
 
@@ -55,7 +72,7 @@ A maintainer who moves from `rdoc` keeps what `.rdoc_options` says (#222), so a 
 
 Traps:
 
-- RDoc matches `exclude` against the whole path of a file that it is given by name, the temporary folder's included, so an `exclude` of `tmp` would leave out every file on Linux.
+- RDoc applies `exclude` to a file that it is given by name as well, and matches the temporary folder's path. So `Overrides` takes `exclude` out of the options that a run has, once RDoc has chosen the files with it.
 - RDoc 8.1.0 finds a theme's folder by `generator_name`, whatever generator the run has. In a file that RDoc's `--write-options` wrote as a Ruby object, the name is missing, and `rdoc` stops (checked 2026-12-26).
 - RDoc 8.1.0 can't write Aliki's pages in ISO-8859-1, since they have characters that it lacks, such as U+1F50D, so `rdoc` stops there as well (checked 2026-12-26).
 - RDoc 8.1.0 looks for a relative path in `static_path` in the output folder, and stops when it isn't there (checked 2026-12-26). `rdoc --copy-files` makes a path whole first, so RDoculous gives RDoc the paths as those arguments, and leaves out one that the version doesn't have, which would stop the build of a release that can't change.
@@ -64,7 +81,7 @@ Traps:
 
 RDoc builds docs in any folder, so RDoculous does too. Without git, or outside a repository, the project is the folder, and its one version is trunk. `Checkout.at` makes that choice once, and everything else asks the checkout it gives, so another kind of project is another checkout.
 
-- **RDoc chooses the files,** through its `gather_files`, so its rules for `.document`, `.rdoc_options`, and skipped folders apply today and after a move of the pin.
+- **RDoc chooses the files where they are,** in the folder and not in a copy of it.
 - **A repository that git refuses is never read as a folder.** git exits with 128 both outside every repository and in one it refuses, such as one that another user owns, so only its message tells the two apart. RDoculous runs git with `LC_ALL=C` and matches `not a git repository (or any`, which git 2.53 on Linux and Windows and git 2.54 on macOS print (checked 2026-12-16). Any other failure stops the build.
 - **The output folder is left out,** because it defaults to a folder inside the project, and a second build would read the first one's pages.
 - **A symbolic link to a file outside the folder is left out,** since RDoc would follow it and publish that file.
@@ -72,14 +89,13 @@ RDoc builds docs in any folder, so RDoculous does too. Without git, or outside a
 
 Traps:
 
-- RDoc matches `exclude` against full paths, so a pattern that matches a folder above the project leaves out every file.
 - On Windows, a folder can have a short 8.3 name, such as `RUNNER~1`. `File.realpath` keeps it, and `Dir.glob` writes the long name, so comparing the two finds nothing unless both are long.
 
 ## Links
 
-A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps each page in its file's folder, so the same URL works on the site when the image is at the same path. RDoculous therefore copies each file a page shows or links to to that path, instead of gathering them in a separate folder and changing the URLs to match. It copies only what pages use: copying folders by name would publish unused images and drafts, and miss files such as a `LICENSE`. RDoc's `--copy-files` can't do this, because it takes its list before any page renders.
+A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps each page in its file's folder, so the same URL works on the site when the image is at the same path. RDoculous therefore copies each file a page shows or links to to that path, instead of gathering them in a separate folder and changing the URLs to match. It copies only what pages use: copying folders by name would publish unused images and drafts, and miss files in other folders. RDoc's `--copy-files` can't do this, because it takes its list before any page renders.
 
-One rule decides where a link to a file leads, in RDoc's markup and in Markdown alike: to the page that the run writes of the file, or else to a copy of the file. It never leads to the page of a class that the file defines, because on GitHub the same link leads to the file. RDoculous asks the run's store whether a page exists instead of judging by the file's type, since the settings decide which files a run reads. RDoc's own rule would send links to pages that no run writes.
+One rule decides where a link to a file leads, in RDoc's markup and in Markdown alike: to the page that the run writes of the file, or else to a copy of the file. It never leads to the page of a class that the file defines, because on GitHub the same link leads to the file. RDoculous asks the run's store whether a page exists instead of judging by the file's type, since RDoc and the settings decide which files a run reads. RDoc's own rule would send links to pages that no run writes.
 
 A link to a file or folder that the repository has outside the project's root leads to its address on the host, at the version's tag or commit, because nothing outside the root is on the site. `PlacedStore#destination` has the whole rule. RDoc's formatter asks it last, for links in RDoc's markup, and a Markdown page asks it for each link on the nodes of the parsed document, in raw HTML too. A page's Markdown file is made by the same formatter or from the same nodes, so nothing leads a link a second way.
 
@@ -228,7 +244,7 @@ A templated theme's text meets WCAG 2.2 AAA in both color schemes, or AA with a 
 
 The sidebar divides a version's pages among sections, each a folder of pages, and the first section whose pattern covers a file holds it. A run's sidebar is built once, because taking a page's title walks its document.
 
-- **A section without a pattern is another kind of section,** which takes the pages that no other section holds, so no code asks whether a section has a pattern. It must not select every Markdown file it holds, as a section with a pattern does, or a build would publish a version's test fixtures and vendored gems.
+- **A section without a pattern is another kind of section,** which takes the pages that no other section holds, so no code asks whether a section has a pattern. It must not select every Markdown file it holds, as a section with a pattern does, or a build would publish a version's test fixtures.
 - **A group is a section inside a section.** Its pattern and calls are paths from its section's folder, so that a maintainer doesn't write that folder again in each. RDoculous joins the folder on as it reads the settings, so everything after that matches paths from the root.
 - **A section's `Naming` decides what its mode changes,** so another mode is another class, not a branch in `Folder`.
 - **No folder's title is a link.** A group's pages can come from several folders, so a group has no index to link to, and clicking a title would then do two different things. The folders' indexes stay for links from other pages and sites.
@@ -239,7 +255,7 @@ The sidebar divides a version's pages among sections, each a folder of pages, an
 
 A file gets a page of its source when its type is in the `with-files` of the section that holds it. The same `Sections` choose which files a build reads and which get such a page, so the two can't disagree. Examples are files like any others, since projects keep them under many names, and their pages come from the same run as the rest: RDoc builds a page's sidebar, search, and links to classes from the run's store, so a separate run would give them none of the version's.
 
-`Listing` is the parser that makes these pages. RDoc's Ruby parser would add an example's classes to the reference. For a file in `lib/` or `sig/`, which the reference does need, `Listing` runs RDoc's parser too, since RDoc keeps one file for each path and both have to come from it. RDoc's documented way to add a parser doesn't fit, because it matches a file's absolute path and registers the pattern for every run.
+`Listing` is the parser that makes these pages. RDoc makes pages of the classes in a Ruby file, and none of the file. When the reference has the file's code, `Listing` runs RDoc's parser too, since RDoc keeps one file for each path and both have to come from it. RDoc's documented way to add a parser doesn't fit, because it matches a file's absolute path and registers the pattern for every run.
 
 RDoc keeps a comment only with the code below it, so RDoculous finds a Ruby file's leading comment itself. Prism lists the comments, as Ruby reads them, because a scan by patterns would take a line of a heredoc that starts with `#` for one. Only a Ruby file's page shows such a comment, since Prism also reads much JavaScript and shell as Ruby.
 

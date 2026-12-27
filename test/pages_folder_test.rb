@@ -16,7 +16,5 @@ class PagesFolderTest < Minitest::Test
 
   def test_holds_no_file_at_the_root_or_outside_the_project = assert_equal [nil] * 3, [".", "../doc", "/doc"].map { folder(it).short("doc/guide.md") }
 
-  def test_selects_the_markdown_and_rdoc_files_in_it = assert_equal %w[doc/guide.md doc/howto/pay.rdoc], %w[doc/guide.md doc/howto/pay.rdoc doc/logo.png README.md].select { folder.selects?(it) }
-
   private def folder(path = "doc") = RDoculous::PagesFolder.at(path)
 end

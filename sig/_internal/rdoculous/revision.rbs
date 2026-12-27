@@ -7,9 +7,9 @@ module RDoculous
     # The path of each file, from the project's root.
     def listed: () -> Array[String]
 
-    # The paths of the files that the docs are built from unless the settings
-    # say otherwise.
-    def documented: () -> _PathSet
+    # The path of each file that RDoc chooses with +options+ when it isn't given
+    # any. Raises Error when RDoc can't read the options.
+    def documented: (RDocOptions options) -> Array[String]
 
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
@@ -59,8 +59,10 @@ module RDoculous
     # The path of each file.
     def listed: () -> Array[String]
 
-    # Sources::DOCUMENTED.
-    def documented: () -> GlobPattern
+    # The path of each file that RDoc chooses with +options+ in a checkout of the
+    # commit. Writes every file into a temporary folder for it, each time. Raises
+    # Error when RDoc can't read the options.
+    def documented: (RDocOptions options) -> Array[String]
 
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.

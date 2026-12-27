@@ -19,6 +19,10 @@ class FolderPathTest < Minitest::Test
 
   def test_refuses_a_file_outside_it_with_the_message_given = assert_equal "secret.txt is private", assert_raises(RDoculous::Error) { SHOP.confine("/secret.txt") { "secret.txt is private" } }.message
 
+  def test_finds_what_is_at_a_path_from_it = assert_equal File.expand_path("/shop/doc"), SHOP.inside("./lib/../doc/")
+
+  def test_finds_nothing_at_its_own_path_or_outside_it = [".", "..", "../doc", "/doc"].each { assert_nil SHOP.inside(it), it }
+
   def test_gives_the_path_in_it_of_a_file_that_it_holds = assert_equal "doc/usage.txt", SHOP.relative("/shop/lib/../doc/usage.txt")
 
   def test_leaves_the_path_of_a_file_outside_it_full = assert_equal File.expand_path("/secret.txt"), SHOP.relative("/shop/../secret.txt")

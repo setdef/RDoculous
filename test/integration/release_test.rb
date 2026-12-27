@@ -20,7 +20,11 @@ class ReleaseTest < Minitest::Test
     {
       "README.md" => "# Shop\n\nRelease 1.1.0.\n\nRead [the guide](doc/guide.md).\n",
       "doc/guide.md" => "# Guide\n\nBack to [the README](../README.md#shop).\n\n![cart](images/cart.png)\n",
+      "doc/images/cart.png" => "PNG\x00 of the cart.\n",
+      "doc/images/unused.png" => "PNG\x00 that no page shows.\n",
       "doc/old.md" => "# Old\n",
+      "examples/README.md" => "# Examples\n\n[![The cart](../doc/images/cart.png)](cart/app.rb)\n",
+      "examples/cart/app.rb" => "# Prints the cart.\nputs Shop.cart\n",
       "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
       "sig/examples/cart/app.rbs" => "# The cart example.\nclass CartApp\nend\n",
     },
@@ -34,7 +38,7 @@ class ReleaseTest < Minitest::Test
   def test_gives_the_release_the_main_page = assert_equal RDoculous::MainPage.new(names: ["profile/README.md"]), release("v1.1.0", main_page: "profile/README.md").main_page
 
   def test_reads_any_plain_file_the_tag_has_among_the_paths_asked = assert_equal(
-    { "doc/images/cart.png" => "A picture of the cart.\n", "doc/old.md" => "# Old\n" },
+    { "doc/images/cart.png" => "PNG\x00 of the cart.\n", "doc/old.md" => "# Old\n" },
     release("v1.1.0").read(%w[doc/images/cart.png doc/old.md doc/link.md doc/new.md])
   )
 

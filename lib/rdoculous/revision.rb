@@ -16,7 +16,7 @@ module RDoculous
 
     def listed = tree.paths
 
-    def documented = Sources::DOCUMENTED
+    def documented(options) = Worktree.holding(read(listed)) { it.documented(options) }
 
     def read(paths) = tree.where { paths.include?(it) }.read(@git)
 

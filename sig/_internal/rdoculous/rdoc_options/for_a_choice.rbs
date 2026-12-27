@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class RDocOptions
+    # RDoc's options, for its choice of the files under their root.
+    class ForAChoice < SimpleDelegator
+      # The path of the folder that the files are under.
+      def root: () -> Pathname
+
+      # What to leave out, or nil without a pattern. It doesn't match the folders
+      # above the root.
+      def exclude: () -> Exclusion?
+    end
+  end
+end

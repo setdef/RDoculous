@@ -9,7 +9,7 @@ Readers often want to see your library in use before they read about it. If your
 
 ## Give the examples a section
 
-Files outside `lib/`, `sig/`, `doc/`, and `docs/` [don't get pages by themselves](../reference/site.md#files-that-get-pages). In `.config/rdoculous/config.kdl`, write a section that covers them, [with the types of files to show](../reference/settings.md#section):
+By itself, a Ruby file gives your site [the classes in it, and no page with its source](../reference/site.md#files-that-get-pages). In `.config/rdoculous/config.kdl`, write a section that covers your examples, [with the types of files to show](../reference/settings.md#section):
 
 <!--
 SPDX-SnippetBegin
@@ -21,9 +21,23 @@ section "Examples" path="examples/**" with-files="rb,js"
 ```
 <!-- SPDX-SnippetEnd -->
 
-Every `.rb` and `.js` file in `examples/` now has a page with its source. The Markdown files there have pages too, so a `README.md` can introduce an example. The classes in these files stay out of the API reference.
+Every `.rb` and `.js` file in `examples/` now has a page with its source. The Markdown files there have pages too, so a `README.md` can introduce an example.
 
 If your examples are in another folder, such as `demos/`, give that one.
+
+## Keep the examples' classes out of the API reference
+
+The classes in your examples are in the API reference, beside those of your library. If your readers never call them, add `reference=#false` to the section. The pages with the source stay:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+section "Examples" path="examples/**" with-files="rb,js" reference=#false
+```
+<!-- SPDX-SnippetEnd -->
 
 ## Introduce each example
 

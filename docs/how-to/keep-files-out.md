@@ -5,9 +5,44 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to keep files out of your docs
 
-[RDoculous gives a page to every Markdown and RDoc file](../reference/site.md#files-that-get-pages) at [the project's root](../reference/settings.md#the-projects-root) and in `doc/` and `docs/`, and to every class in `lib/` and `sig/`. Some of those aren't for your readers: instructions for AI agents, notes for contributors, drafts, or the insides of your library.
+Your site has docs of [every file that `rdoc` would document](../reference/site.md#files-that-get-pages): the classes in your Ruby and C files, a page for each Markdown file, and a page for each other text file, such as `LICENSE` or `Rakefile`, in every folder but `test` and `spec`. Some of those aren't for your readers: tools, instructions for AI agents, notes for contributors, drafts, or the insides of your library.
 
-Everything here goes in `.config/rdoculous/config.kdl`, except `:nodoc:`, which goes in your code.
+Everything here goes in `.config/rdoculous/config.kdl`, except a `.document` file and `:nodoc:`.
+
+## Choose between a `.document` file and settings
+
+| | [`.document`](../reference/site.md#choose-the-files-yourself) | [`exclude`](../reference/settings.md#exclude) |
+| - | - | - |
+| You list | What has docs | What doesn't |
+| It counts | From the first release that has the file | In every version, old releases too |
+| `rdoc` reads it too | Yes | No |
+
+When most of your repository isn't for readers, save a `.document` at [the project's root](../reference/settings.md#the-projects-root), with the files and folders that are:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+*.md
+docs
+lib
+sig
+```
+<!-- SPDX-SnippetEnd -->
+
+Commit it, and trunk has docs of these alone. Your releases don't have the file, so `exclude` what you don't want in their docs:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+exclude "Gemfile*" "LICENSE" "Rakefile" "bin" "ext" "web"
+```
+<!-- SPDX-SnippetEnd -->
 
 ## Decide between leaving out and hiding
 
@@ -54,7 +89,7 @@ This tidies the sidebar, and keeps nothing secret: anyone with the address can r
 
 ## Leave out internal classes
 
-To leave out all the classes that a folder defines, exclude the folder. If you have signatures, exclude their folder too, or the classes keep pages made from the signatures:
+To leave out all the classes that a folder defines, exclude the folder. RDoc leaves out folders called `test` and `spec` by itself. If you have signatures, exclude their folder too, or the classes keep pages made from the signatures:
 
 <!--
 SPDX-SnippetBegin
@@ -66,7 +101,7 @@ exclude "lib/shop/internal" "sig/shop/internal"
 ```
 <!-- SPDX-SnippetEnd -->
 
-When your project is an app that nobody calls from Ruby, leave out the whole API reference:
+When your project is an app that nobody calls from Ruby, leave out the whole API reference, with every folder that has code:
 
 <!--
 SPDX-SnippetBegin
@@ -74,7 +109,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```kdl
-exclude "lib" "sig"
+exclude "app" "exe" "lib" "sig"
 ```
 <!-- SPDX-SnippetEnd -->
 

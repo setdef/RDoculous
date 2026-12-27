@@ -13,10 +13,10 @@ module RDoculous
 
     def or(*others) = with(names: names + others.compact)
 
-    def arguments(paths) = file(paths)&.then { ["--main", it] }.to_a
+    def arguments(paths) = opener(paths)&.then { ["--main", it] }.to_a
 
-    def selects?(path) = names.include?(path)
+    def opening(paths, from:) = paths | [opener(paths, from:)].compact
 
-    private def file(paths) = [*names, *READMES].find { paths.include?(it) }
+    def opener(paths, from: paths) = [*(names & from), *(READMES & paths), *(READMES & from)].first
   end
 end

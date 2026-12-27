@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class RDocOptions
+    # What RDoc matches with the paths of files and folders to leave them out.
+    class Exclusion < Data
+      # RDoc's pattern.
+      attr_reader pattern: Regexp
+
+      # The full path of the project's folder.
+      attr_reader folder: String
+
+      # The exclusion of what +pattern+ matches in +folder+.
+      def self.new: (pattern: Regexp, folder: String) -> instance
+
+      def initialize: (pattern: Regexp, folder: String) -> void
+
+      # Where the pattern matches the path of +file+, a full path, from the folder,
+      # which starts with a slash, or nil when it doesn't.
+      def =~: (String file) -> Integer?
+    end
+  end
+end

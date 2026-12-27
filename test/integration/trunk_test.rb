@@ -14,7 +14,11 @@ class TrunkTest < Minitest::Test
     {
       "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n",
       "doc/guide.md" => "# Guide\n\nBack to [the README](../README.md#shop).\n\n![cart](images/cart.png)\n",
+      "doc/images/cart.png" => "PNG\x00 of the cart.\n",
+      "doc/images/unused.png" => "PNG\x00 that no page shows.\n",
       "doc/old.md" => "# Old\n",
+      "examples/README.md" => "# Examples\n\n[![The cart](../doc/images/cart.png)](cart/app.rb)\n",
+      "examples/cart/app.rb" => "# Prints the cart.\nputs Shop.cart\n",
       "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
       "sig/examples/cart/app.rbs" => "# The cart example.\nclass CartApp\nend\n",
     },
@@ -32,13 +36,13 @@ class TrunkTest < Minitest::Test
   def test_reads_a_file_the_checkout_lacks_as_the_commit_has_it = assert_equal "# Old\n", trunk.files.fetch("doc/old.md")
 
   def test_reads_any_plain_file_of_the_commit_among_the_paths_asked = assert_equal(
-    { "doc/images/cart.png" => "A picture of the cart.\n", "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n", "doc/old.md" => "# Old\n" },
+    { "doc/images/cart.png" => "PNG\x00 of the cart.\n", "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n", "doc/old.md" => "# Old\n" },
     trunk.read(%w[doc/images/cart.png README.md doc/link.md doc/new.md doc/ignored.md doc/old.md doc/missing.png])
   )
 
   def test_copies_no_file_that_a_pattern_of_the_settings_covers = assert_equal({ "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n" }, trunk(excluded: %w[doc/images]).copies(%w[doc/images/cart.png README.md]))
 
-  def test_builds_no_page_of_a_file_that_a_pattern_of_the_settings_covers = assert_equal %w[README.md doc/old.md lib/shop.rb], trunk(excluded: %w[doc/guide.md examples sig/examples]).files.keys.sort
+  def test_builds_no_page_of_a_file_that_a_pattern_of_the_settings_covers = assert_equal %w[README.md doc/old.md lib/shop.rb], trunk(excluded: %w[doc/guide.md doc/images examples sig/examples]).files.keys.sort
 
   def test_is_in_the_trunk_folder = assert_equal RDoculous::SiteFolder.new(["trunk"]), trunk.folder
 

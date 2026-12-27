@@ -7,9 +7,8 @@ module RDoculous
     # The path of each of the version's files, from the project's root.
     def listed: () -> Array[String]
 
-    # The paths of the files that the docs are built from unless the settings
-    # say otherwise.
-    def documented: () -> _PathSet
+    # The path of each file that RDoc chooses in the version.
+    def documented: () -> Set[String]
 
     # The contents, as bytes, of each of +paths+ that the version has, by its
     # path.

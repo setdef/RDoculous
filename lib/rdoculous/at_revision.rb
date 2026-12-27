@@ -9,7 +9,7 @@ module RDoculous
   module AtRevision
     def listed = revision.listed
 
-    def documented = revision.documented
+    def documented = @documented ||= revision.documented(rdoc_options).to_set
 
     def read(paths) = revision.read(paths)
 

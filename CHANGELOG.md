@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** In a Git repository, each version of your site has docs of [the files that `rdoc` documents](docs/reference/site.md#files-that-get-pages). Before, it had the README, the Markdown and RDoc files at the project's root and in `doc/` and `docs/`, the Ruby files in `lib/`, and the signatures in `sig/`, whatever a `.document` file or the `exclude` in `.rdoc_options` said.
+  - **What joins your site:** the classes in Ruby and C files in any folder, such as `app/`, `ext/`, and `examples/`, and a page for each Markdown file in any folder and for each other text file, such as `LICENSE`, `Rakefile`, or a `.js` file. A link to such a file leads to its page, and before, to a copy of it. To leave files out of every version, add them to `exclude` in the settings, as in `exclude "Gemfile*" "Rakefile" "bin" "ext"`. From your next release on, a `.document` file can list the files that have docs instead. [How to keep files out of your docs](docs/how-to/keep-files-out.md) has both.
+  - **What leaves your site:** files in folders called `test` or `spec`, such as `lib/shop/test/`, files that a `.document` doesn't list, and files that `exclude` in `.rdoc_options` matches. The README stays. To have the page of a Markdown or RDoc file back in every version, add a `section` whose `path` covers it. To have the classes of a file in such a folder back from your next release on, list it in a `.document` at the project's root, as `lib/shop/test/*.rb`, beside everything else that has docs.
+- **Breaking:** The classes in a file that `with-files` gives a page are in the API reference as well, as with `rdoc`, unless the file is one that RDoc leaves out, such as a test. Before, they were there only for files in `lib/` and `sig/`. To keep an example's page and leave out its classes, as before, add `reference=#false` to the section, as in `section "Examples" path="examples/**" with-files="rb" reference=#false`.
+- Outside a Git repository, `exclude` in `.rdoc_options` matches a file's path from the project's root, not its whole path on your computer, so `exclude: [tmp]` doesn't leave out a project that is in `/tmp`. The README has a page also when no `.document` lists it.
+
 ### Fixed
 
 - A build doesn't stop at code in a comment or an `.rdoc` file that RDoc makes a link of, such as `row[i]` or `ENV['PORT']`. It prints the texts that lead nowhere, each once with a page that has it, says how to write them as code, and goes on. `{text}[target]` counts as a link whatever its target is, and `word[target]` only when the target is an address: a URL, a path with a slash, the name of a file, or `#` and an id. A web address without `https://` by itself in the text, such as `www.example.com`, doesn't count either. `check-links #false` turns off these lines too.

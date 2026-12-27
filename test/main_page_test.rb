@@ -18,9 +18,13 @@ class MainPageTest < Minitest::Test
 
   def test_takes_the_named_file_as_the_main_page_without_a_readme = assert_equal %w[--main profile/README.md], page.arguments(%w[lib/shop.rb profile/README.md])
 
-  def test_selects_the_file_it_names_and_no_other = assert_equal [true, false], %w[profile/README.md README.md].map { page.selects?(it) }
+  def test_opens_docs_with_the_named_file_wherever_it_is = assert_equal "profile/README.md", page.opener(%w[README.md], from: %w[README.md profile/README.md])
 
-  def test_selects_no_file_without_a_name = refute RDoculous::MainPage::DEFAULT.selects?("README.md")
+  def test_opens_docs_with_the_readme_that_they_are_built_from_before_another = assert_equal "README.rdoc", RDoculous::MainPage::DEFAULT.opener(%w[README.rdoc], from: %w[README.md README.rdoc])
+
+  def test_opens_docs_that_aren_t_built_from_a_readme_with_the_one_there_is = assert_equal "README.md", RDoculous::MainPage::DEFAULT.opener(%w[lib/shop.rb], from: %w[README.md lib/shop.rb])
+
+  def test_opens_no_docs_without_a_readme = assert_nil page.opener(%w[lib/shop.rb])
 
   def test_takes_another_file_where_the_named_one_is_missing = assert_equal [%w[--main profile/README.md], %w[--main TEA.md]], [%w[profile/README.md TEA.md README.md], %w[TEA.md README.md]].map { page.or("TEA.md").arguments(it) }
 

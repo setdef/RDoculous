@@ -28,17 +28,36 @@ RDoculous adds nothing to a page that loads from another server. A page loads on
 
 ## Files that get pages
 
-In a Git repository, RDoculous reads only committed files in [the project's root](settings.md#the-projects-root), which is the repository's unless a folder has settings, and skips symbolic links and submodules.
+In a Git repository, RDoculous reads only committed files in [the project's root](settings.md#the-projects-root), which is the repository's unless a folder has settings, and skips symbolic links and submodules. Of those, each version has docs of the files that `rdoc` would choose in a checkout of the version, when you run it without arguments:
 
-| Files | In the site |
+| Files, in any folder | In the site |
 | - | - |
-| `.md` and `.rdoc` files at the project's root, and at any depth in `doc/` and `docs/` | A page for each |
-| `.md` and `.rdoc` files in the folder that [`page_dir` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) gives | A page for each |
-| The README at the root, also as `README.markdown`, `README.txt`, or `README` | A page, which is also the version's main page |
-| `.rb` files in `lib/` and `.rbs` files in `sig/` | A page for each class and module |
-| Any other file | Nothing, unless a page links to it or shows it, or a [`section`](settings.md#section) gives it a page |
+| Ruby files (`.rb`, `.rbw`), C files (such as `.c`, `.h`, and `.cpp`), and RBS signatures (`.rbs`) | A page for each class and module |
+| Markdown files (`.md`, `.markdown`) and RDoc files (`.rdoc`) | A page for each |
+| Any other text file, such as `LICENSE`, `Rakefile`, or `web/shop.js` | A page with its text, which RDoc reads as RDoc markup |
+| A script without an extension, such as `bin/shop`, whose first line runs Ruby | A page for each class and module |
+| Images and other files that aren't text, and `.svg`, `.eps`, `.erb`, and `.yml` files | Nothing, unless a page links to the file or shows it |
 
-A file that a page links to or shows, such as an image or a `LICENSE`, is copied to the site. Files that no page uses aren't, unless [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) copies them.
+RDoc leaves out these, whatever they are:
+
+- **Tests:** every folder called `test` or `spec`, at any depth, `lib/shop/test/` included.
+- **Hidden files and folders,** those whose name starts with a dot.
+- **A folder with docs that `rdoc` or RDoculous wrote,** which has the file `created.rid`.
+- **Gemspecs and backups:** files that end with `.gemspec`, `.bak`, `.orig`, `.rej`, or `~`.
+
+### Choose the files yourself
+
+- **A `.document` file in a folder** lists the files and folders in it that have docs, and RDoc leaves out the rest of that folder. It can list hidden files, too. Write a path or a pattern on each line, from the folder that the `.document` is in, and a comment after a `#`.
+- **`exclude` in [RDoc's options](rdoc-options.md#options-that-differ-on-your-site)** leaves out what its patterns match, and `apply_default_exclude: false` brings back the gemspecs and backups.
+- **[The settings](settings.md) add to RDoc's choice, and take from it.** They're for every version, those that you've released too, where the other two are part of each version. [`section`](settings.md#section) gives pages to more files, and [`exclude`](settings.md#exclude) leaves files out.
+
+The README at the project's root has a page also when a `.document` doesn't list it, because it's [the version's first page](settings.md#main-page).
+
+[How to keep files out of your docs](../how-to/keep-files-out.md) helps you choose between them.
+
+### Files without a page
+
+A file that a page links to or shows, such as an image, is copied to the site. Files that no page uses aren't, unless [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) copies them.
 
 An `:include:` in a comment or an `.rdoc` file puts the text of another file into the page, as with `rdoc`. RDoc looks for that file from the folder of the file with the `:include:`, then from each folder that [`rdoc_include`](rdoc-options.md) lists, and then from the project's root. The file can be any that RDoculous reads, with a page or without, and an `:include:` alone doesn't copy it to the site.
 
@@ -56,7 +75,7 @@ rdoculous: v2: leaving out sig/broken.rbs, which RDoc can't parse: 1:6...1:7: Sy
 
 ### Outside a Git repository
 
-When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, [built from the files on disk](../explanation/your-code.md#what-it-could-publish-by-accident). RDoculous reads the files that `rdoc` would: those that each folder's `.document` lists, hidden ones too, or else every file that RDoc can parse, without hidden files, `test/`, `spec/`, and what `exclude` in `.rdoc_options` covers. It says so before it builds.
+When no Git repository holds the folder, or Git isn't on `PATH`, the site has trunk's docs alone, [built from the files on disk](../explanation/your-code.md#what-it-could-publish-by-accident). [The same files get pages](#files-that-get-pages) as in a repository, committed or not. RDoculous says so before it builds.
 
 [The settings file](settings.md) works as in a repository, except that `style-sheet` and `version-index` take a file in the folder, committed or not.
 

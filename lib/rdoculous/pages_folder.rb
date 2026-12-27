@@ -17,8 +17,6 @@ module RDoculous
 
     def whole(name) = "#{prefix}#{name}"
 
-    def selects?(file) = holds?(file) && Sources.page?(file)
-
     NONE = at(".")
   end
 end

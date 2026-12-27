@@ -7,7 +7,6 @@ module RDoculous
     @folder: RealFolder
     @output: String?
     @listed: Array[String]?
-    @documented: Set[String]?
 
     # The files in +root+, but those in +output+, if it exists.
     def initialize: (root: String, output: String?) -> void
@@ -30,13 +29,9 @@ module RDoculous
     # The path of each file, by FolderListing. The list is made once.
     def listed: () -> Array[String]
 
-    # The path of each file that RDoc chooses in the folder. Raises Error when
-    # RDoc can't read the folder's options.
-    def documented: () -> Set[String]
-
-    # The path in the folder of each of +files+, full paths inside the folder,
-    # that #listed has.
-    def among: (Array[String] files) -> Array[String]
+    # The path of each file that RDoc chooses in the folder with +options+, and
+    # that #listed has. Raises Error when RDoc can't read the options.
+    def documented: (RDocOptions options) -> Array[String]
 
     # The contents, as bytes, of each of +paths+ that #listed has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]

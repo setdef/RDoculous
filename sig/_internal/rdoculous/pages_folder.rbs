@@ -30,8 +30,5 @@ module RDoculous
     # The path from the project's root of the file that is at +name+ in the
     # folder.
     def whole: (String name) -> String
-
-    # Whether +file+, a path from the project's root, is a page in the folder.
-    def selects?: (String file) -> bool
   end
 end

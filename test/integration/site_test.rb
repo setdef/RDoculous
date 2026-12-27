@@ -193,7 +193,7 @@ class SiteTest < Minitest::Test
 
   def test_publishes_the_image_a_guide_shows_in_each_version = %w[trunk v1.2 v1.1].each do |folder|
     assert_includes read("#{folder}/doc/guide_md.html"), '<img src="images/cart.png" alt="cart" />'
-    assert_equal "A picture of the cart.\n", read("#{folder}/doc/images/cart.png")
+    assert_equal "PNG\x00 of the cart.\n", read("#{folder}/doc/images/cart.png")
   end
 
   def test_shows_an_example_s_image_linked_to_the_example_s_page = %w[trunk v1.2 v1.1].each do |folder|
@@ -222,6 +222,7 @@ class SiteTest < Minitest::Test
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def documented = files
     def supplies = RDoculous::Supplies::NONE
     def summary = nil
     def released? = true
@@ -260,6 +261,7 @@ class SiteTest < Minitest::Test
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def documented = files
     def supplies = RDoculous::Supplies::NONE
     def summary = nil
     def released? = true
@@ -401,18 +403,19 @@ puts 1
 
     assert_includes File.read(File.join(trunk, "demos/widgets/barchart_rb.html")), "<p>Draws a bar chart.</p>"
     assert_includes File.read(File.join(trunk, "demos/app_todo/app_js.html")), "console.log(1)"
-    assert_equal %w[./demos/app_todo/app_js.html ./demos/widgets/barchart_rb.html], sidebar.scan(/href="([^"]+_(?:rb|js|ts)\.html)"/).flatten
+    assert_equal %w[./demos/app_todo/app_js.html ./demos/app_todo/app_ts.html ./demos/widgets/barchart_rb.html], sidebar.scan(/href="([^"]+_(?:rb|js|ts)\.html)"/).flatten
     assert_includes sidebar, '<a href="./demos/widgets/barchart_rb.html">Barchart</a>'
-    assert_empty Dir.glob("**/{app_ts,cart_test_rb}.html", base: trunk)
+    assert_empty Dir.glob("**/cart_test_rb.html", base: trunk)
   ensure
     repository&.delete
   end
 
-  def test_gives_no_page_to_an_example_without_a_section_that_covers_it = in_folder do |public|
-    repository = Repository.new.write("README.md" => "# Shop\n", "examples/app_all_events/README.md" => "# Every Terminal Event\n").commit
+  def test_documents_an_example_without_a_section_that_covers_it_as_rdoc_does = in_folder do |public|
+    repository = Repository.new.write("README.md" => "# Shop\n", "examples/app_all_events/README.md" => "# Every Terminal Event\n", "examples/app_all_events/app.rb" => "class App\nend\n").commit
     build_into(public, project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)))
 
-    refute_path_exists File.join(public, "trunk/examples/app_all_events/README_md.html")
+    %w[App.html examples/app_all_events/README_md.html].each { assert_path_exists File.join(public, "trunk", it) }
+    refute_path_exists File.join(public, "trunk/examples/app_all_events/app_rb.html")
   ensure
     repository&.delete
   end

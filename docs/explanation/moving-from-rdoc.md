@@ -9,7 +9,7 @@ If you build your docs with `rdoc` today, you can run `rdoculous build` in the s
 
 Some things are different all the same. Each of these has a reason, and you may want to know them before you switch.
 
-Look at [which files get docs](../reference/site.md#files-that-get-pages) too. In a Git repository, RDoculous reads the README, `doc/`, `docs/`, `lib/`, and `sig/`, and not your `.document` files.
+Which files get docs isn't one of them. RDoculous documents [the files that `rdoc` would](../reference/site.md#files-that-get-pages) in a checkout of each version, and your `.document` files and the `exclude` in your `.rdoc_options` apply. If you give `rdoc` the files on its command line, as in `rdoc lib README.md`, [list them in a `.document`](../how-to/keep-files-out.md#choose-between-a-document-file-and-settings) instead.
 
 ## Your docs have versions
 
@@ -21,7 +21,7 @@ Look at [which files get docs](../reference/site.md#files-that-get-pages) too. I
 
 ## The first page is your README
 
-Unless you name a main page, `rdoc` opens your docs with one sentence, such as "This is the API documentation for Shop." That tells someone who has just arrived very little, so RDoculous opens them with your README.
+Unless you name a main page, `rdoc` opens your docs with one sentence, such as "This is the API documentation for Shop." That tells someone who has just arrived very little, so RDoculous opens them with your README, also when your `.document` doesn't list it.
 
 The sidebar has the same reader in mind. RDoc lists a page by its file's name. RDoculous lists it by its first heading, because people look for "How to install Shop" and not for `install`. The README is in the list as well. Folders are inside folders, as in your project, with their names in words. The list stays open on a class's page, where RDoc closes it, so that readers of the reference see that there are guides.
 

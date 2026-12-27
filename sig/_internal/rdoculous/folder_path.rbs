@@ -22,6 +22,10 @@ module RDoculous
     # message that the block gives.
     def confine: (String file) { () -> String } -> String
 
+    # The full path of what is at +name+, a path from the folder, or nil when that
+    # is the folder itself or outside it.
+    def inside: (String name) -> String?
+
     # The path in the folder of +file+, a full path. That of a file outside the
     # folder stays full.
     def relative: (String file) -> String

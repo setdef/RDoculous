@@ -29,6 +29,7 @@ This is the part to think about, because RDoculous can't know which of your file
 
 - **Everything it builds is already in your Git history.** RDoculous leaves out files that you haven't committed. For a public repository, then, the site shows only what people can already see. For a private one, the site may be the first place where any of it is public.
 - **It includes the source of your methods.** A class's page can show the code of each one.
+- **It has more than your docs.** RDoc takes every text file for a page, so the site also has your `Rakefile`, your scripts, and your notes, unless [a `.document` file or the settings](../how-to/keep-files-out.md) leave them out.
 - **Old releases have old files.** Something that you removed last year is still in the release before that. Leaving it out with [`exclude`](../reference/settings.md#exclude) takes it out of every version of the site, though not out of Git. Its text stays in a page or a comment that has an `:include:` of it.
 - **Hiding isn't leaving out.** A page that you [`hide`](../reference/settings.md#hide) is still on the site for anyone who has its address.
 - **Outside a Git repository, everything counts.** There, RDoculous can't tell what's committed, so [it reads the files in the folder as they are](../reference/site.md#outside-a-git-repository).

@@ -158,6 +158,27 @@ module RDocShowcase
     end
   RUBY
 
+  C = <<~C
+    /* Brews. */
+    void Init_kettle(void) {
+      VALUE cKettle = rb_define_class("Kettle", rb_cObject);
+      rb_define_method(cKettle, "boil", boil, 0);
+    }
+  C
+
+  # Files outside lib/ and docs/. RDoc finds the hidden one only because the
+  # .document beside it lists it.
+  ELSEWHERE = {
+    "LICENSE" => "Copy the shop.\n",
+    "Rakefile" => "task(:test) { ENV['CI'] }\n",
+    "app/till.rb" => "# Counts.\nclass Till\nend\n",
+    "examples/order/README.md" => "# Order\n",
+    "ext/kettle.c" => C,
+    "tools/.document" => "press.rb .notes.rdoc\n",
+    "tools/.notes.rdoc" => "= Notes\n",
+    "tools/press.rb" => "# Presses.\nclass Press\nend\n",
+  }.freeze
+
   # HTML that a browser could read in more than one way.
   FRAMES = "<div>\n<frameset><script>1</script>\n</div>\n"
 
@@ -178,6 +199,7 @@ module RDocShowcase
     "lib/class_module.rb" => of_rdoc_s("lib/rdoc/code_object/class_module.rb"),
     "lib/to_test.rb" => of_rdoc_s("lib/rdoc/markup/to_test.rb"),
     "sig/shop.rbs" => SIGNATURES,
+    **ELSEWHERE,
   }.freeze
 
   WITHOUT_CODE = FILES.slice("README.rdoc", "rdoc.rdoc").freeze

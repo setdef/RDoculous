@@ -13,7 +13,7 @@ module RDoc
     prepend ::RDoculous::FlaglessOutput
 
     # Sets the settings that the run follows.
-    def options=: (Options options) -> Options
+    def options=: (Options | ::RDoculous::RDocOptions::ForAChoice options) -> void
 
     # The path of each file that RDoc parses in +files+, files and folders,
     # as the run's settings say: a folder's .document lists its files, or

@@ -27,11 +27,12 @@ module RDoculous
     # empty when none of them can be it.
     def arguments: (Array[String] paths) -> Array[String]
 
-    # Whether +path+ is one of #names. Not true of a README that isn't.
-    def selects?: (String path) -> bool
+    # +paths+, those that docs are built from, with the main page's, by #opener.
+    def opening: (Array[String] paths, from: Array[String]) -> Array[String]
 
-    private
-
-    def file: (Array[String] paths) -> String?
+    # The path of the main page of docs that are built from +paths+: the first of
+    # #names in +from+, or else the README in +paths+, or else the one in +from+.
+    # +from+ has every path that it can be, by default +paths+. Nil when none can.
+    def opener: (Array[String] paths, ?from: Array[String]) -> String?
   end
 end

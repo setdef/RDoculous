@@ -17,6 +17,14 @@ canonical-root "https://rdoculous.setdef.com/docs/"
 // signatures of other projects' gems.
 exclude "AGENTS.md" "CLAUDE.md" "CONTRIBUTING.md" "docs/contributors" "lib" "sig"
 
+// So do the tools that build and check RDoculous. build/ and LICENSE-crates.txt
+// have the notices of the crates in its app.
+exclude "{Gem,Rake,Steep}file" "Gemfile.lock" "LICENSE-crates.txt" "bin" "build" "exe" "tasks"
+exclude "fledge.kdl" "mise*.toml" "rdoculous.{schema,usage}.kdl"
+
+// The README links to these.
+hide "LICENSES" "REUSE.toml"
+
 // Folders sort by name, which would put Explanation before Tutorials.
 call "docs/*/README.md" "Overview"
 section "Where to start" path="docs/README.md"

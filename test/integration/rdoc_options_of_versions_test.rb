@@ -174,7 +174,8 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
   def test_writes_utf_8_whatever_encoding_the_options_give = assert_includes page("encoding: ISO-8859-1\ncharset: ISO-8859-1\n"), '<meta charset="UTF-8">'
 
-  def test_documents_every_file_that_it_documents_without_options_that_choose_files = assert_equal pages(""), pages("exclude: [shop, tmp, var]\npage_dir: lib\n")
+  # A temporary folder has a name such as /tmp or /var.
+  def test_leaves_out_what_the_options_exclude_by_the_path_from_the_project_s_root = assert_equal pages("") - %w[Cart.html Counting.html Shop.html], pages("exclude: [shop, tmp, var]\npage_dir: lib\n")
 
   # RDoc warns that it needs a gem when it finds a file of translations.
   def test_reads_no_file_of_the_current_folder_for_an_option = Dir.mktmpdir do |folder|

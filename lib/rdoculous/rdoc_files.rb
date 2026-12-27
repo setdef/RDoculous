@@ -6,17 +6,13 @@
 #++
 
 module RDoculous
-  class RDocFiles
-    def initialize(folder, options)
-      @folder = folder
-      @options = options
-    end
+  class RDocFiles < Data.define(:folder, :options)
+    def to_a = rdoc.gather_files(starts).map { folder.relative(it) }
 
-    def to_a
-      # Given no files, RDoc gathers those under the root.
-      RDoc::RDoc.new.tap { it.options = rooted }.gather_files([])
-    end
+    # RDoc adds the folder of pages to what its command line gives, so a
+    # .document file above it has no say in it.
+    private def starts = [folder.path, options.pages_in(folder)].compact
 
-    private def rooted = @options.loaded.tap { it.root = Pathname(@folder) }
+    private def rdoc = RDoc::RDoc.new.tap { it.options = options.for_a_choice(folder.path) }
   end
 end

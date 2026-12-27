@@ -13,6 +13,7 @@ class ThemeTest < Minitest::Test
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def documented = files
     def supplies = RDoculous::Supplies::NONE
     def summary = nil
     def released? = true
@@ -145,13 +146,13 @@ class ThemeTest < Minitest::Test
 
   def test_describes_a_markdown_page_by_its_first_paragraph_whole = assert_includes read("doc/guide_md.html"), '<meta property="og:description" content="Read the start first: it has a map.">'
 
-  def test_leaves_the_classes_of_an_example_out_of_the_reference = refute_path_exists File.join(@site, "v1.2", "CartApp.html")
+  def test_documents_the_classes_of_an_example_beside_the_page_of_its_source = assert_path_exists File.join(@site, "v1.2", "CartApp.html")
 
   def test_lists_the_examples_by_folder_in_the_docs_sidebar_marking_the_one_being_read = assert_includes read("examples/cart/app_rb.html").delete("\n"),
     '<li><details open><summary>Cart</summary><ul class="link-list">' \
       '<li><a href="../../examples/cart/README_md.html">The cart</a></li><li><a href="../../examples/cart/app_rb.html" aria-current="page">App</a></li>'
 
-  def test_finds_only_the_reference_in_the_search = assert_equal [%w[Shop module]], search.map { it.values_at("name", "type") }
+  def test_finds_only_the_reference_in_the_search = assert_equal [%w[CartApp class], %w[Shop module], %w[run instance_method]], search.map { it.values_at("name", "type") }
 
   def test_styles_every_page_with_rdoculous_s_stylesheet = PAGES.each { assert_includes read(it), "rdoculous.css", it }
 
@@ -208,6 +209,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
     def rdoc_options = RDoculous::RDocOptions.new("")
+    def documented = files
     def supplies = RDoculous::Supplies::NONE
     def summary = nil
     def released? = true

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # The files of a run that get pages of their own: Markdown and RDoc files,
+  # The files of a run that get pages of their own: those that RDoc reads as text,
   # and those with a page showing their source.
   class TextFiles < Data
     # The files among +files+, a run's, that get such pages. +sidebar+ is the

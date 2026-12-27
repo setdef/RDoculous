@@ -86,15 +86,18 @@ class LlmsTxtSiteTest < Minitest::Test
     pages.each { |page| assert_equal [RDoculous::SiteFolder.new(version(page)).join("llms.txt")], describers(page), "#{settings}: #{page}" }
   end
 
+  # RDoc would otherwise choose the file, and give it a page.
+  WITHOUT_IT = { ".document" => "README.md docs lib\n" }.freeze
+
   def test_leads_to_a_page_whose_markdown_file_gives_way_to_a_file_of_the_project_s
-    build(files: FILES.merge("docs/tour.md" => "# The tour\n\n[It](../Shop/Cart.md)\n", "Shop/Cart.md" => "The project's.\n"))
+    build(files: FILES.merge("docs/tour.md" => "# The tour\n\n[It](../Shop/Cart.md)\n", "Shop/Cart.md" => "The project's.\n", **WITHOUT_IT))
 
     assert_equal "The project's.\n", read("trunk/Shop/Cart.md")
     assert_includes read("trunk/llms.txt"), "- [Shop::Cart](Shop/Cart.html)\n"
   end
 
   def test_keeps_a_file_of_the_project_s_that_a_page_links_to
-    build(files: FILES.merge("docs/tour.md" => "# The tour\n\n[It](../llms.txt)\n", "llms.txt" => "The project's.\n"))
+    build(files: FILES.merge("docs/tour.md" => "# The tour\n\n[It](../llms.txt)\n", "llms.txt" => "The project's.\n", **WITHOUT_IT))
 
     assert_equal ["The project's.\n", "# Shop\n"], [read("trunk/llms.txt"), read("llms.txt").lines.first]
   end

@@ -67,7 +67,7 @@ class MarkdownVersionsTest < Minitest::Test
 
   def test_leads_to_the_page_whose_markdown_file_gave_way_to_a_file_of_the_project_s
     cart = FILES.merge("lib/shop.rb" => "# The shop.\nmodule Shop\n  # A cart.\n  class Cart\n  end\nend\n")
-    taken = cart.merge("README.md" => "# The shop\n\n[It](Shop/Cart.md)\n", "Shop/Cart.md" => "The project's.\n")
+    taken = cart.merge("README.md" => "# The shop\n\n[It](Shop/Cart.md)\n", "Shop/Cart.md" => "The project's.\n", ".document" => "README.md lib\n")
     build(files: taken, releases: { "v1.0.0" => cart, "v1.1.0" => taken })
 
     assert_equal "The project's.\n", read("v1.1/Shop/Cart.md")

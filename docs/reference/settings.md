@@ -48,7 +48,7 @@ RDoculous also reads [the options of RDoc in `.rdoc_options`](rdoc-options.md), 
 In a Git repository, the project's root is the nearest folder with a `.config/rdoculous/config.kdl`, committed or not, from the folder where you run `rdoculous build` up to the repository's root. When no folder has one, it's the repository's root. [Outside a Git repository](site.md#outside-a-git-repository), it's the folder where you run the command.
 
 - **Every path in the settings starts from the project's root,** even when you give the file with [`--config`](command.md#--config-file), which replaces the settings and not the root.
-- **The root is the same folder in every version.** RDoculous never publishes a file from outside it: [the docs come from the folder's README, `docs/`, `lib/`, and `sig/`](site.md#files-that-get-pages).
+- **The root is the same folder in every version.** RDoculous never publishes a file from outside it: [the docs come from the files in the folder](site.md#files-that-get-pages).
 - **A link out of the root leads to the repository's host,** [when that's GitHub, GitLab.com, or Codeberg](markdown.md#links-and-images).
 - **A release whose commit doesn't have the folder isn't on the site.** The build prints which release it leaves out.
 
@@ -122,7 +122,7 @@ main-page "profile/README.md"
 ```
 <!-- SPDX-SnippetEnd -->
 
-Without it, the main page is the `main_page` that [the version's RDoc options](rdoc-options.md#options-that-have-a-setting) have, or else the first of `README.md`, `README.markdown`, `README.rdoc`, `README.txt`, and `README` at [the project's root](#the-projects-root). A version that lacks the file you give opens with that page too.
+The file has a page even when [RDoc doesn't choose it](site.md#files-that-get-pages). Without the setting, the main page is the `main_page` that [the version's RDoc options](rdoc-options.md#options-that-have-a-setting) have, or else the first of `README.md`, `README.markdown`, `README.rdoc`, `README.txt`, and `README` at [the project's root](#the-projects-root). A version that lacks the file you give opens with that page too.
 
 > [!WARNING]
 > RDoculous can't tell a misspelled path from a file that an old version lacks. With a misspelled path, every version opens as if you had given none, and the build says nothing about it.
@@ -185,10 +185,10 @@ section "More"
 | `reference` | `#true`, the default, or `#false` to keep the code in the files that the section covers out of the API reference. Their pages stay. |
 | `mode` | `pages`, the default, lists pages by title. `files` lists files and folders by name, as an editor does, and closes the other sections while a reader is on one of its pages. |
 
-- **A section with a `path` gives every Markdown and RDoc file it covers a page,** wherever the file is. Without such a section, [only the files at the project's root and in `doc/` and `docs/` have pages](site.md#files-that-get-pages).
+- **A section with a `path` gives every `.md` and `.rdoc` file it covers a page,** also one that [RDoc leaves out](site.md#files-that-get-pages), such as `test/README.md`. The pages of other files that the pattern covers are in the section too.
 - **A section without a `path` lists every page that no other section covers.** When you don't write one, those pages are in a section titled Pages, after yours.
 - **A section without pages doesn't show.**
-- **A Ruby file in `lib/` or a signature in `sig/` stays in the API reference** when `with-files` gives it a page. To have the page alone, add `reference=#false`.
+- **`with-files` takes nothing out of the API reference.** A Ruby file that RDoc chooses has its classes there, and a page with its source. To have the page alone, add `reference=#false`. A file that RDoc leaves out, such as one in `test/`, has the page alone.
 - **A section with `reference=#false` and without a `path`** keeps the code in every file that no other section covers out of the API reference.
 
 #### `group`

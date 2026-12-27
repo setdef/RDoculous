@@ -2,6 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
+  # A set of paths from the project's root.
+  interface _PathSet
+    # Whether +path+ is in the set.
+    def include?: (String path) -> bool
+  end
+
   # What the docs have of the files that a section of the sidebar holds, besides
   # the pages of its Markdown and RDoc files.
   class FileRules < Data
