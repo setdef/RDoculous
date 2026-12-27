@@ -6,17 +6,15 @@
 #++
 
 module RDoculous
-  class Tree
-    def self.listed(lines) = new(lines.map { TreeEntry.parse(it) }.select(&:plain?))
+  class Tree < Data.define(:ids)
+    def self.listed(lines) = of(lines.map { TreeEntry.parse(it) }.select(&:plain?))
 
-    def initialize(entries) = @entries = entries
+    def self.of(entries) = new(entries.to_h { [it.path, it.id] })
 
-    def where = Tree.new(@entries.select { yield it.path })
+    def paths = ids.keys
 
-    def read(git) = paths.zip(git.blobs(ids)).to_h
+    def slice(paths) = with(ids: ids.slice(*paths))
 
-    def paths = @entries.map(&:path)
-
-    private def ids = @entries.map(&:id)
+    def read(git) = paths.zip(git.blobs(ids.values)).to_h
   end
 end

@@ -3,26 +3,29 @@
 
 module RDoculous
   # The plain files of a commit.
-  class Tree
-    @entries: Array[TreeEntry]
+  class Tree < Data
+    # The name of each file's blob, by the file's path.
+    attr_reader ids: Hash[String, String]
 
     # The plain files among +lines+, the items of git ls-tree -r -z.
     def self.listed: (Array[String] lines) -> Tree
 
     # The tree of +entries+.
-    def initialize: (Array[TreeEntry] entries) -> void
+    def self.of: (Array[TreeEntry] entries) -> Tree
 
-    # A tree of the files whose paths the block accepts.
-    def where: () { (String path) -> bool } -> Tree
+    # The tree of the files in +ids+.
+    def self.new: (Hash[String, String] ids) -> instance
+                | (ids: Hash[String, String]) -> instance
 
-    # The contents of each file, as bytes, by its path, read with +git+.
-    def read: (Git git) -> Hash[String, String]
+    def initialize: (ids: Hash[String, String]) -> void
 
     # The path of each file.
     def paths: () -> Array[String]
 
-    private
+    # The tree of those of +paths+ that this one has.
+    def slice: (Array[String] paths) -> Tree
 
-    def ids: () -> Array[String]
+    # The contents of each file, as bytes, by its path, read with +git+.
+    def read: (Git git) -> Hash[String, String]
   end
 end
