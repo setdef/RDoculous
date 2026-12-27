@@ -44,7 +44,7 @@ A build stops only at a link that someone meant:
 | In a comment in Markdown, and in `README.markdown` | The same, and `[text](target)` |
 | In any other file of plain text, such as a `Gemfile` or a `LICENSE` | Nothing |
 
-A file is a path or a name with a common extension, such as `docs/guide.md`, `Cart.html#top`, or `logo.png`.
+A file is a path or a name with a common extension, such as `docs/guide.md`, `Cart.html#top`, or `prices.csv`.
 
 With anything else in its brackets, `word[target]` can be code, so it doesn't count: `row[i]`, `list[0]`, `heap[i/2]`, `ENV['PORT']`, `Dir['*.c']`, `param[#write]`, `row[user.id]`. Neither does a web address without `https://`, such as `www.example.com`, by itself in the text. RDoc makes links of all these. [The build prints those that lead nowhere](#when-the-build-works-but-the-site-is-wrong), and goes on.
 
