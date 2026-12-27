@@ -9,8 +9,6 @@ module RDoculous
   class ListingPage < Data.define(:file, :source)
     SOURCE = "Source"
 
-    def self.of(file, text, including) = file.relative_name.then { |path| new(file:, source: FileTypes::RUBY.include?(path) ? RubySource.new(text:, path:, including:) : PlainSource.new(text:, path:)) }
-
     def comment = source.leading_comment.in_file(file).tap { it.document = document(it) }
 
     private def document(comment) = RDoc::Markup::Document.new(title, *comment.parse.parts, *listing)

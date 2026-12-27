@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # What a ListingPage shows of a file.
+  interface _ListedSource
+    # The file's source.
+    def text: () -> String
+
+    # The comment to show before the source. Its text is empty when there is
+    # none.
+    def leading_comment: () -> ReadComment
+
+    # The language of the source, as RDoc's verbatim blocks take it.
+    def format: () -> Symbol
+  end
+
+  # Chooses how to read a file's source for a ListingPage.
+  module ListedSource
+    # The source +text+ of the file at +path+, a path in the version. +including+
+    # gives the text of files that a Ruby file includes.
+    def self.of: (String text, String path, _Including including) -> _ListedSource
+  end
+end

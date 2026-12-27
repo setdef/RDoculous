@@ -12,7 +12,7 @@ module RDoculous
     def initialize(top_level, content, options, stats, reference:)
       super(top_level, content, options, stats)
       @reference = reference
-      @page = ListingPage.of(top_level, content, Inclusion.of(top_level, options, content.encoding))
+      @page = ListingPage.new(file: top_level, source: ListedSource.of(content, top_level.relative_name, Inclusion.of(top_level, options, content.encoding)))
     end
 
     def scan
