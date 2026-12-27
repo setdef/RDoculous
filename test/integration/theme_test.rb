@@ -12,6 +12,7 @@ class ThemeTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
+    def rdoc_options = RDoculous::RDocOptions.new("")
     def summary = nil
     def released? = true
   end
@@ -205,6 +206,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
     def surroundings = RDoculous::Surroundings::NONE
+    def rdoc_options = RDoculous::RDocOptions.new("")
     def summary = nil
     def released? = true
     def label = "trunk"

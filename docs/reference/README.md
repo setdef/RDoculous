@@ -11,6 +11,7 @@ What you give it:
 
 - [The `rdoculous` command](command.md): commands, options, and exit statuses.
 - [The settings file](settings.md): every setting in `.config/rdoculous/config.kdl`, its values, and its default.
+- [RDoc's options](rdoc-options.md): what `.rdoc_options` does on your site.
 - [The front page template](front-page-template.md): the variables that your ERB template can use when it replaces `index.html`.
 
 What you get:

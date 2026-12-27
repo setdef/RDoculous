@@ -14,10 +14,11 @@ module RDoculous
 
       def initialize: (factory: Factory) -> void
 
-      # Runs RDoc on +arguments+, its command line but for the title, the style
-      # sheets, and the generator, and returns the run's store. Raises Error,
-      # with the part's label, for a fault that RDoculous finds in a page, and
-      # RDoc::Error for any other.
+      # Runs RDoc with the options of the part's version and on +arguments+, its
+      # command line but for the title, the style sheets, and the generator, and
+      # returns the run's store. Raises Error for options that RDoc can't read,
+      # and, with the part's label, for a fault that RDoculous finds in a page.
+      # Raises RDoc::Error for any other.
       def run: (Array[String] arguments) -> RDoc::Store
 
       private
@@ -32,11 +33,11 @@ module RDoculous
 
       def options: (Array[String] arguments) -> RDoc::Options
 
-      def render_with_look: (RDoc::Options options) -> void
-
       def parsed: (Array[String] arguments) -> RDoc::Options
 
       def with_look: (Array[String] arguments) -> Array[String]
+
+      def render_with_look: (RDoc::Options options) -> void
     end
   end
 end

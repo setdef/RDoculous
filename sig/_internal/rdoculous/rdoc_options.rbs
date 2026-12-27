@@ -12,12 +12,23 @@ module RDoculous
     # The options in the file of +folder+, as it is on disk.
     def self.in: (String folder) -> RDocOptions
 
+    # What of the project's options is left out and why, a sentence for each.
+    attr_reader left_out: Array[String]
+
     # The options in a file that contains +text+, which is empty without a file.
-    def initialize: (String text) -> void
+    # +left_out+ says what of the project's options isn't there.
+    def initialize: (String text, ?left_out: Array[String]) -> void
 
     # RDoc's defaults with the options in place of them, as a run of rdoc has
     # them before it reads its command line. A run changes its options, so each
     # call reads them again, as Folder#options does.
     def loaded: () -> RDoc::Options
+
+    # #loaded with RDoculous's Overrides, for a run that builds a version's docs.
+    def for_a_run: () -> RDoc::Options
+
+    # These options, or when RDoc can't read them, its defaults, with the reason
+    # in #left_out.
+    def or_defaults: () -> RDocOptions
   end
 end

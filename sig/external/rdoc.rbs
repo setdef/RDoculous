@@ -61,6 +61,13 @@ module RDoc
     # The address of the docs' root that pages give as canonical, or nil.
     attr_accessor canonical_root: String?
 
+    # The name of the markup of a comment that doesn't give its own.
+    def markup: () -> String
+
+    # The encoding that RDoc reads files in when they don't say another, and
+    # writes pages in.
+    def encoding: () -> ::Encoding?
+
     # The folder that the run's files are under.
     attr_accessor root: Pathname
 
@@ -77,6 +84,10 @@ module RDoc
       # The generator of the docs that +store+ holds, as +options+ say.
       def new: (Store store, Options options) -> Generator::Darkfish
     end
+
+    # Puts the values in +map+, by the names that .rdoc_options has for them,
+    # in place of these.
+    def override: (Hash[String, untyped] map) -> void
 
     # Reads RDoc's command line, +argv+, into these settings.
     def parse: (Array[String] argv) -> void
@@ -184,6 +195,9 @@ module RDoc
 
     # The file's path on the computer.
     def absolute_name: () -> String
+
+    # The settings of the run that read the file.
+    def options: () -> Options
 
     # The file's path, relative to the root.
     def full_name: () -> String

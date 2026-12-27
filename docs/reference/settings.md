@@ -23,6 +23,8 @@ section "Examples" path="examples/**" with-files="rb"
 ```
 <!-- SPDX-SnippetEnd -->
 
+RDoculous also reads [the options of RDoc in `.rdoc_options`](rdoc-options.md), as each version has them.
+
 | Setting | What you choose with it | Default |
 | - | - | - |
 | [`name`](#name) | The project's name | The name of the project's folder |

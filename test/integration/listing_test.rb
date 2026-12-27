@@ -89,6 +89,10 @@ class ListingTest < Minitest::Test
     assert_equal "examples/cart/app.rb:2 Multiline directive :call-seq: should end with a blank line.\n", warning.message
   end
 
+  def test_reads_the_leading_comment_in_the_markup_that_the_options_give = assert_includes html_of("# Prints **the cart**.\nputs 1\n", options: { "markup" => "markdown" }), "<p>Prints <strong>the cart</strong>.</p>"
+
+  def test_reads_the_leading_comment_in_the_markup_of_its_directive_whatever_the_options_give = assert_includes html_of("# :markup: rdoc\n# Prints **the cart**.\nputs 1\n", options: { "markup" => "markdown" }), "<p>Prints **the cart**.</p>"
+
   def test_includes_a_file_of_the_version_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: notes.txt\nputs 1\n", files: { "examples/cart/notes.txt" => "Run it with <tt>ruby</tt>.\n" }), "<p>Run it with <code>ruby</code>.</p>"
 
   def test_includes_a_file_from_the_root_of_the_version_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: NOTES.txt\nputs 1\n", files: { "NOTES.txt" => "From the root.\n" }), "<p>From the root.</p>"
@@ -100,14 +104,14 @@ class ListingTest < Minitest::Test
   end
 
   # RDoc::Parser.for reads the file on disk, to tell whether it is binary.
-  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples, files: {}) = Dir.mktmpdir do |parent|
+  private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples, files: {}, options: {}) = Dir.mktmpdir do |parent|
     run = File.join(parent, "version")
     files.merge(name => source).each do |file, text|
       FileUtils.mkdir_p(File.dirname(File.join(run, file)))
       File.write(File.join(run, file), text)
     end
     path = File.join(run, name)
-    options = RDoc::Options.new.tap { it.place(part) }
+    options = RDoc::Options.new(options).tap { it.place(part) }
     options.root = Pathname(run)
     options.rdoc_include = [run]
     top_level = RDoc::Store.new(options).add_file(path, relative_name: name)

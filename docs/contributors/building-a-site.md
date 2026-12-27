@@ -32,6 +32,22 @@ In a git repository, the project's root can be a folder, so that each gem of a r
 
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what `.gitattributes` marks `export-ignore`, as a project may mark `doc/`. Every read of a version's files takes its paths from one listing of the tree, since `HEAD` could move between two.
 
+### A project's RDoc options
+
+A maintainer who moves from `rdoc` keeps what `.rdoc_options` says (#222), so a run starts with the options that `rdoc` would start with in a checkout of the version, and RDoculous's arguments come after them, as on `rdoc`'s command line.
+
+- **RDoc's loader reads the file,** so an option that a later RDoc adds works without a change here. The loader can't take a text. It reads the file in the current folder, so RDoculous writes a version's file into a temporary folder for it.
+- **RDoc runs in the folder that holds the version's files,** because it finds the folders that some options give from the current one. Anywhere else, a release would get files of the checkout that nobody committed.
+- **`RDocOptions::Overrides` has the options that a run has whatever the file says.** Everything else in the file reaches RDoc as it is.
+- **Options that RDoc can't read stop a build only when they're trunk's.** `rdoc` stops there too, and a site without the options could show what they hide. A release can't change, and its file can be one that RDoc once took and no longer does, such as one with a `!ruby/regexp` (RDoc 8.1.0, checked 2026-12-26), so it gets RDoc's defaults and a message.
+
+Traps:
+
+- RDoc matches `exclude` against the whole path of a file that it is given by name, the temporary folder's included, so an `exclude` of `tmp` would leave out every file on Linux.
+- RDoc 8.1.0 finds a theme's folder by `generator_name`, whatever generator the run has. In a file that RDoc's `--write-options` wrote as a Ruby object, the name is missing, and `rdoc` stops (checked 2026-12-26).
+- RDoc 8.1.0 can't write Aliki's pages in ISO-8859-1, since they have characters that it lacks, such as U+1F50D, so `rdoc` stops there as well (checked 2026-12-26).
+- RDoc reads a path in `static_path` from the output folder, not from the project's, unless the path is absolute (checked 2026-12-26 with RDoc 8.1.0).
+
 ### A project that git can't read
 
 RDoc builds docs in any folder, so RDoculous does too. Without git, or outside a repository, the project is the folder, and its one version is trunk. `Checkout.at` makes that choice once, and everything else asks the checkout it gives, so another kind of project is another checkout.

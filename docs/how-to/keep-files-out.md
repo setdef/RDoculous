@@ -125,7 +125,7 @@ end
 
 If a signature declares the method, the site still has it. A class's signature can be in several files, so declare the method in one that you exclude.
 
-RDoc doesn't show methods that are `private` in Ruby, so you don't have to mark those.
+RDoc doesn't show methods that are `private` in Ruby, so you don't have to mark those, unless [your RDoc options](../reference/rdoc-options.md) have `visibility: :private`.
 
 ## Old releases
 

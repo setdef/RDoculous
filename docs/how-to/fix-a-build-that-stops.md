@@ -84,6 +84,10 @@ The page has raw HTML with a tag where a browser doesn't expect one, such as a `
 
 An `:include:` leads out of [the project's root](../reference/settings.md#the-projects-root), and [RDoculous won't publish a file from elsewhere on your computer](../explanation/your-code.md#what-it-could-publish-by-accident). Copy the text into your project, commit it, and include that file.
 
+## "RDoc can't read .rdoc_options"
+
+The rest of the line is RDoc's reason. `rdoc` stops at the same mistake. The file is YAML, with [the options that RDoc has](../reference/rdoc-options.md), and `exclude` takes a list of patterns, not one pattern.
+
 ## "git … failed"
 
 The rest of the line is Git's reason. These two are common:

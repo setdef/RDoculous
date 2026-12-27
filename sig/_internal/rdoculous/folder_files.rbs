@@ -23,6 +23,9 @@ module RDoculous
     # Surroundings::NONE.
     def surroundings: () -> Surroundings
 
+    # The options in the folder's .rdoc_options, which isn't one of the files.
+    def rdoc_options: () -> RDocOptions
+
     # The path of each file, but hidden ones, those in the output folder, and
     # links to files outside the folder. The list is made once.
     def listed: () -> Array[String]

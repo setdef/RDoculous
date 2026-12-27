@@ -22,6 +22,6 @@ module RDoculous
 
     def documented = @documented ||= head.among(chosen).to_set
 
-    private def chosen = RDocFiles.new(root, RDocOptions.in(root)).to_a
+    private def chosen = RDocFiles.new(root, head.rdoc_options).to_a
   end
 end

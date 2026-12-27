@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class RDocOptions
+    # The options that a run has whatever a project's file says, by the names
+    # that the file has for them.
+    module Overrides
+      # Those of every run.
+      OF_EVERY_RUN: Hash[String, untyped]
+
+      # Those of a run whose project gives an encoding other than UTF-8.
+      OF_ANOTHER_ENCODING: Hash[String, untyped]
+
+      # Those of a run that starts with +options+.
+      def self.of: (RDoc::Options options) -> Hash[String, untyped]
+    end
+  end
+end

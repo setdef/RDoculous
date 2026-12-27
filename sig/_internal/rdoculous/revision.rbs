@@ -11,6 +11,9 @@ module RDoculous
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
 
+    # The options in the project's .rdoc_options, as the files have it.
+    def rdoc_options: () -> RDocOptions
+
     # Where the files are, as a phrase for a message.
     def place: () -> String
 
@@ -41,6 +44,7 @@ module RDoculous
     @point: _Point
     @tree: Tree?
     @surroundings: Surroundings?
+    @rdoc_options: RDocOptions?
 
     # The files of the commit that +point+ points to.
     def initialize: (git: Git, point: _Point) -> void
@@ -54,6 +58,9 @@ module RDoculous
     # The contents, as bytes, of each of +paths+ that is one of the files, by
     # its path.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    # The options in the commit's .rdoc_options, in the project's root.
+    def rdoc_options: () -> RDocOptions
 
     # Where the files are on the web, at the host of the repository's remote. The
     # host may not have a commit that nobody pushed.

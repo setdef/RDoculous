@@ -13,7 +13,7 @@ module RDoculous
 
     def title(name) = "#{name} #{label}"
 
-    def place(options) = options.tap { it.place(self) }
+    def options = version.rdoc_options.for_a_run.tap { it.place(self) }
 
     def listing?(path) = sections.lists_file?(path)
 

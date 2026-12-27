@@ -26,6 +26,9 @@ module RDoculous
     # The repository around the project's root.
     def surroundings: () -> Surroundings
 
+    # RDoc's options in the version's .rdoc_options.
+    def rdoc_options: () -> RDocOptions
+
     # The contents of each file the docs are built from, by its path in the
     # version.
     def files: () -> Hash[String, String]

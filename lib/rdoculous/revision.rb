@@ -18,6 +18,8 @@ module RDoculous
 
     def read(paths) = tree.where { paths.include?(it) }.read(@git)
 
+    def rdoc_options = @rdoc_options ||= RDocOptions.new(read([RDocOptions::PATH]).values.join)
+
     def hosting = Remote.of(@git)&.hosting(@point.ref, @git.prefix) || NoHosting::NONE
 
     def surroundings = @surroundings ||= Surroundings.new(root: RootPath.new(@git.prefix), files: HeldFiles.new(git: @git, point: @point, hosting:))

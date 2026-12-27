@@ -8,6 +8,7 @@ module Parts
     def initialize(surroundings: RDoculous::Surroundings::NONE) = super
 
     def label = "v1.0"
+    def rdoc_options = RDoculous::RDocOptions.new("")
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(_paths) = {}
     def summary = nil

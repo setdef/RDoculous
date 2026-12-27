@@ -36,9 +36,9 @@ module RDoculous
     # The choice of a main page.
     def main_page: () -> MainPage
 
-    # Places the run of +options+ at the part (Placement#place), and returns
-    # +options+.
-    def place: (RDoc::Options options) -> RDoc::Options
+    # The version's RDoc options, for one run, which is placed at the part
+    # (Placement#place). Raises Error when RDoc can't read them.
+    def options: () -> RDoc::Options
 
     # The files, to be written into +folder+ for RDoc to read.
     def stage: (String folder) -> Stage
@@ -58,9 +58,9 @@ module RDoculous
     # The project's +name+, then the version's label.
     def title: (String name) -> String
 
-    # Places the run of +options+ at the part (Placement#place), and returns
-    # +options+.
-    def place: (RDoc::Options options) -> RDoc::Options
+    # The version's RDoc options, for one run, which is placed at the part
+    # (Placement#place). Raises Error when RDoc can't read them.
+    def options: () -> RDoc::Options
 
     # Whether the file at +path+, a path in the version, gets a page showing
     # its source.

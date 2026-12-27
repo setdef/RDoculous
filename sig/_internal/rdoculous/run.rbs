@@ -21,6 +21,8 @@ module RDoculous
 
     private
 
+    def render_in: (String folder, _Part part, Pathname root) -> RDoc::Store
+
     def document: (_Part part, Stage stage, Pathname into) -> RDoc::Store
   end
 end

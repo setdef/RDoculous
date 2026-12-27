@@ -25,17 +25,17 @@ module RDoculous
         (cause = error.cause).is_a?(Error) ? Error.new("#{part.label}: #{cause.message}") : error
       end
 
-      private def options(arguments) = part.place(parsed(arguments)).tap { render_with_look(it) }
+      private def options(arguments) = parsed(arguments).tap { render_with_look(it) }
+
+      private def parsed(arguments) = part.options.tap { it.parse(with_look(arguments)) }
+
+      private def with_look(arguments) = [*look.arguments(part), *arguments]
 
       private def render_with_look(options)
         options.generator = factory
         # RDoc has no command-line option for this one.
         options.canonical_root = look.address
       end
-
-      private def parsed(arguments) = RDoc::Options.new.tap { it.parse(with_look(arguments)) }
-
-      private def with_look(arguments) = [*look.arguments(part), *arguments]
     end
   end
 end

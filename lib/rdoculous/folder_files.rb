@@ -20,6 +20,8 @@ module RDoculous
 
     def surroundings = Surroundings::NONE
 
+    def rdoc_options = RDocOptions.in(root)
+
     def listed = @listed ||= Dir.glob("**/*", base: root).select { kept?(File.join(root, it)) }
 
     def among(files) = files.map { @folder.relative(it) } & listed

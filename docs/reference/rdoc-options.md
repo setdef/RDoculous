@@ -1,0 +1,48 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
+# RDoc's options
+
+RDoculous reads the options that `rdoc` reads, from `.rdoc_options` at [the project's root](settings.md#the-projects-root), and gives each to RDoc, which does with it what it does for `rdoc`. The file is optional. It's written in YAML:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```yaml
+markup: markdown
+visibility: :private
+autolink_excluded_words:
+- Shop
+```
+<!-- SPDX-SnippetEnd -->
+
+With these options, RDoc reads comments as Markdown, documents private methods, and doesn't link the word "Shop" to the class. [RDoc's documentation of its options](https://ruby.github.io/rdoc/RDoc/Options.html) says what each does. If you run `rdoc` with options on its command line, `rdoc --write-options` with the same ones writes the file.
+
+- **Each version has its own options,** from the file as the version has it. You can't change the options of a release that you've tagged, unlike [the settings](settings.md#how-rdoculous-reads-the-file), which apply to every version. In a Git repository, commit the file, or trunk doesn't have it.
+- **Options that RDoc can't read stop the build** when they're trunk's. For a release, RDoculous prints the reason, and builds the docs with RDoc's defaults:
+
+  <!--
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT-0
+  SPDX-SnippetCopyrightText: 2026 setdef
+  -->
+  ```text
+  rdoculous: v1.0.0: leaving out RDoc's options, since RDoc can't read .rdoc_options: Tried to load unspecified class: Regexp
+  ```
+  <!-- SPDX-SnippetEnd -->
+
+## Options that differ on your site
+
+| Option | What your site has |
+| - | - |
+| `footer_content` | RDoc's footer with your links, but only in the default theme. `folio` and `kumiko` have footers of their own. |
+| `title`, `main_page`, `canonical_root` | What the settings [`name`](settings.md#name), [`main-page`](settings.md#main-page), and [`canonical-root`](settings.md#canonical-root) say, or their defaults |
+| `generator_name` | One of [RDoculous's themes](settings.md#theme) |
+| `op_dir` | The folder that [`--output`](command.md) gives |
+| `encoding` | Pages in UTF-8. RDoc reads a file as UTF-8 too, unless a comment at its start gives another encoding. When the option isn't UTF-8, `charset` has no effect either. |
+| `exclude`, `apply_default_exclude` | [The files that RDoculous chooses](site.md#files-that-get-pages). Outside a Git repository, both options apply. |
+| `page_dir`, `rdoc_include`, `static_path` | No files from these folders but those that RDoculous chooses |

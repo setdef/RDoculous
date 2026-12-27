@@ -15,6 +15,8 @@ module RDoculous
 
     def surroundings = revision.surroundings
 
+    def rdoc_options = revision.rdoc_options
+
     def files = read(listed.select { sources.include?(it) })
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })

@@ -18,6 +18,9 @@ module RDoculous
       @folder = folder
     end
 
+    # Nobody can change the options in a release.
+    def rdoc_options = @rdoc_options ||= super.or_defaults
+
     def label = @tag.label
 
     def released? = true

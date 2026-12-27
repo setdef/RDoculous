@@ -13,8 +13,22 @@ module RDoculous
 
     def self.in(folder) = new(Folder.new(folder).text)
 
-    def initialize(text) = @text = text
+    attr_reader :left_out
+
+    def initialize(text, left_out: [])
+      @text = text
+      @left_out = left_out
+    end
 
     def loaded = Dir.mktmpdir { Folder.new(it).holding(@text).options }
+
+    def for_a_run = loaded.tap { it.override(Overrides.of(it)) }
+
+    def or_defaults
+      loaded
+      self
+    rescue Error => error
+      RDocOptions.new("", left_out: ["leaving out RDoc's options, since #{error.message}"])
+    end
   end
 end

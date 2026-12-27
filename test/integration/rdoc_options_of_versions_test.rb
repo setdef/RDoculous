@@ -1,0 +1,126 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+require "stringio"
+require_relative "../test_helper"
+require_relative "../support/repository"
+
+class RDocOptionsOfVersionsTest < Minitest::Test
+  FILES = {
+    "README.rdoc" => "= Shop\n\nSee Cart and #open.\n",
+    "lib/shop.rb" => <<~RUBY,
+      # Sells **fine tea**, not a Cart. Call #open, or +open+.
+      #
+      # See rdoc-ref:Nowhere for more.
+      class Shop
+        include Counting
+
+        # Opens the shop.
+        def open
+          1 + 1
+        end
+
+        private
+
+        # Counts the till.
+        def till = 1
+      end
+
+      # Mixed in.
+      module Counting
+        # Counts.
+        def count = 1
+      end
+
+      # A cart.
+      class Cart
+      end
+    RUBY
+  }.freeze
+
+  # What rdoc writes with each option, and not without it, into the page of a
+  # class.
+  WRITTEN = {
+    "markup: markdown" => "<strong>fine tea</strong>",
+    "visibility: :private" => "Counts the till.",
+    "hyperlink_all: true" => ', or <a href="Shop.html#method-i-open">',
+    "show_hash: true" => "<code>#open</code>",
+    "line_numbers: true" => '<span class="line-num">',
+    "embed_mixins: true" => "method-i-count",
+    "autolink_excluded_words: [Cart]" => "<p>Sells **fine tea**, not a Cart.",
+    "charset: ISO-8859-1" => '<meta charset="ISO-8859-1">',
+    "locale_name: fr" => '<html lang="fr">',
+    "footer_content: { Shop: { Tea: tea.html } }" => '<a href="./tea.html">Tea</a>',
+  }.freeze
+
+  def teardown = @folders.to_a.each { FileUtils.rm_rf(it) }
+
+  WRITTEN.each do |option, html|
+    define_method(:"test_writes_what_rdoc_does_with_#{option[/\w+/]}") do
+      assert_includes page(option), html
+      refute_includes page(""), html
+    end
+  end
+
+  def test_warns_of_a_reference_that_leads_nowhere_unless_the_options_say_not_to
+    assert_output("Shop.html: `rdoc-ref:Nowhere` can't be resolved for `Nowhere`\n") { build(trunk: "") }
+    assert_silent { build(trunk: "warn_missing_rdoc_ref: false") }
+  end
+
+  def test_builds_each_version_with_its_own_options
+    public = build(releases: { "v1.0.0" => "show_hash: true\n", "v1.1.0" => "" }, trunk: "line_numbers: true\n")
+    found = %w[v1.0 v1.1 trunk].to_h { |folder| [folder, File.read(File.join(public, folder, "Shop.html")).then { [it.include?("<code>#open</code>"), it.include?('<span class="line-num">')] }] }
+
+    assert_equal({ "v1.0" => [true, false], "v1.1" => [false, false], "trunk" => [false, true] }, found)
+  end
+
+  def test_builds_a_release_whose_options_rdoc_can_t_read_with_rdoc_s_defaults_and_says_so
+    public = build(releases: { "v1.0.0" => "exclude:\n- !ruby/regexp /tea/\nshow_hash: true\n" }, trunk: "")
+
+    assert_includes File.read(File.join(public, "v1.0/Shop.html")), "<code>open</code>"
+    assert_equal ["rdoculous: v1.0.0: leaving out RDoc's options, since RDoc can't read .rdoc_options: Tried to load unspecified class: Regexp\n"], @err.string.lines.grep(/leaving out/)
+  end
+
+  def test_stops_at_options_of_trunk_that_rdoc_can_t_read = assert_equal "RDoc can't read .rdoc_options: Tried to load unspecified class: Regexp", assert_raises(RDoculous::Error) { build(trunk: "exclude:\n- !ruby/regexp /tea/\n") }.message
+
+  def test_writes_utf_8_whatever_encoding_the_options_give = assert_includes page("encoding: ISO-8859-1\ncharset: ISO-8859-1\n"), '<meta charset="UTF-8">'
+
+  def test_documents_every_file_that_it_documents_without_options_that_choose_files = assert_equal pages(""), pages("exclude: [shop, tmp, var]\npage_dir: lib\nstatic_path: [lib]\n")
+
+  # RDoc warns that it needs a gem when it finds a file of translations.
+  def test_reads_no_file_of_the_current_folder_for_an_option = Dir.mktmpdir do |folder|
+    FileUtils.mkdir_p(File.join(folder, "locale"))
+    File.write(File.join(folder, "locale/fr.po"), "")
+
+    Dir.chdir(folder) { assert_silent { build(trunk: "locale_name: fr\nwarn_missing_rdoc_ref: false\n") } }
+  end
+
+  def test_builds_its_theme_whatever_generator_the_options_give = assert_equal pages(""), pages("generator_name: sdoc\n")
+
+  def test_reads_the_options_of_a_folder_that_git_can_t_read = Dir.mktmpdir do |folder|
+    files("show_hash: true\n").each { |path, text| File.join(folder, path).then { FileUtils.mkdir_p(File.dirname(it)) && File.write(it, text) } }
+    checkout = RDoculous::FolderCheckout.new(root: folder, output: nil, reason: "")
+    RDoculous::Site.new(project: RDoculous::Project.of(checkout), output: File.join(folder, "public"), err: StringIO.new).build
+
+    assert_includes File.read(File.join(folder, "public/trunk/Shop.html")), "<code>#open</code>"
+  end
+
+  private def pages(options) = capture_io { @built = build(trunk: options) }.then { Dir.glob("trunk/**/*.html", base: @built).sort }
+
+  private def page(options) = capture_io { @built = build(trunk: options) }.then { File.read(File.join(@built, "trunk/Shop.html")) }
+
+  private def build(releases: {}, settings: "", **versions)
+    repository = Repository.new
+    releases.each { |tag, options| repository.write(files(options)).commit(tag:) }
+    repository.write({ **files(versions.fetch(:trunk)), RDoculous::SettingsFile::PATH => settings }).commit
+    parent = Dir.mktmpdir("rdoculous-options-test-")
+    (@folders ||= []).push(repository.root, parent)
+    File.join(parent, "public").tap { site(repository.root, it).build }
+  end
+
+  private def files(options) = { **FILES, ".rdoc_options" => options }
+
+  private def site(root, output) = RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(root, output: nil)), output:, err: @err = StringIO.new)
+end

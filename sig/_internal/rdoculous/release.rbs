@@ -8,6 +8,7 @@ module RDoculous
     include Documented
 
     @tag: Tag
+    @rdoc_options: RDocOptions?
 
     # The files of the tag.
     attr_reader revision: _Revision
@@ -21,6 +22,10 @@ module RDoculous
     # The release of +tag+, whose files are those of +revision+, with docs in
     # +folder+.
     def initialize: (revision: _Revision, tag: Tag, folder: SiteFolder, ?sources: Sources) -> void
+
+    # RDoc's options in the release's .rdoc_options, or its defaults when it
+    # can't read them.
+    def rdoc_options: () -> RDocOptions
 
     # v and the version of the release's tag.
     def label: () -> String
