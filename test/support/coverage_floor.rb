@@ -6,11 +6,10 @@
 require "simplecov"
 
 # Only a run of every test can reach these minimums, so `rake test` loads this
-# file and a run of some of the tests doesn't.
+# file and a run of some of the tests doesn't. It loads in each process of that
+# run, and SimpleCov has the first wait for the others, and checks the minimums
+# there, over the coverage of all of them.
 SimpleCov.start do
-  # SimpleCov would warn about the age of a result that an earlier run left in
-  # coverage/, and a warning fails the run.
-  merging false
   # Counts a file that no test loads, too.
   cover "lib/**/*.rb"
   coverage :line do

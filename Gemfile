@@ -28,6 +28,7 @@ gem "ferro-kdl", git: "https://github.com/setdef/Ferro", tag: "ferro-kdl/v0.6.0"
 # The gems that only the checks use.
 group :check do
   gem "minitest", "~> 6.0"
+  gem "parallel_tests", "~> 5.10"
   gem "simplecov", "~> 1.3"
 
   gem "rubocop", "~> 1.21"
