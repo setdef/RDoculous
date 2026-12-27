@@ -90,6 +90,15 @@ A wildcard at the start of a name doesn't match a name that starts with a dot.
 
 A pattern that matches a folder covers everything in it, so `docs/drafts` and `docs/drafts/**` mean the same. `call` is the exception: its pattern has to match the page's or the folder's whole path.
 
+Outside a Git repository, a pattern that covers [a hidden file](site.md#hidden-files) isn't enough for `with-files` to give it a page, because the file can be private. The pattern of the `section`, or of a `group` in it, needs every name in the file's path that starts with a dot, written out:
+
+| The file | Patterns that give it a page | Patterns that only cover it |
+| - | - | - |
+| `.config/shop.rb` | `.config`, `.config/**`, `{.config,lib}/**` | `.con*/**`, `.con{fig,tent}/**` |
+| `examples/.setup.rb` | `examples/.setup.rb` | `examples`, `examples/.*` |
+
+When two sections cover the file, the pattern of the first counts.
+
 ## The project
 
 ### `name`
@@ -186,6 +195,7 @@ section "More"
 | `mode` | `pages`, the default, lists pages by title. `files` lists files and folders by name, as an editor does, and closes the other sections while a reader is on one of its pages. |
 
 - **A section with a `path` gives every Markdown and RDoc file it covers a page,** wherever the file is. Without such a section, [only the files at the project's root and in `doc/` and `docs/` have pages](site.md#files-that-get-pages).
+- **A section gives a hidden file a page by `with-files` alone,** and outside a Git repository, only when the pattern [has the file's name written out](#patterns). A section without a `path` doesn't give one to any there, though a `group` in it can.
 - **A section without a `path` lists every page that no other section covers.** When you don't write one, those pages are in a section titled Pages, after yours.
 - **A section without pages doesn't show.**
 - **A Ruby file in `lib/` or a signature in `sig/` stays in the API reference** when `with-files` gives it a page. To have the page alone, add `reference=#false`.

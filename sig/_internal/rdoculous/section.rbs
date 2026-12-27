@@ -23,6 +23,10 @@ module RDoculous
     # version. Ask only the section that holds the file.
     def selects?: (String path) -> bool
 
+    # The patterns of the section, if it has one, and of its groups, in the
+    # settings' order.
+    def patterns: () -> Array[PathPattern]
+
     # Whether the section holds the files that no pattern covers.
     def catch_all?: () -> bool
 
@@ -65,6 +69,9 @@ module RDoculous
     # that the section holds: true for a Markdown or RDoc file, or one that its
     # rules list.
     def selects?: (String path) -> bool
+
+    # The section's pattern, and those of its groups, in the settings' order.
+    def patterns: () -> Array[PathPattern]
 
     # False.
     def catch_all?: () -> bool

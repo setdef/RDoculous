@@ -26,6 +26,11 @@ module RDoculous
     # that it is in.
     def covers?: (String path) -> bool
 
+    # Whether the pattern covers +path+, a path in the version, and has each of
+    # its HiddenNames written out (WrittenNames) where it matches them. A folder
+    # around a hidden name isn't enough.
+    def names?: (String path) -> bool
+
     # The names before the first wildcard, outermost first, the last of which
     # may be only the start of a name. For a pattern that starts with a
     # wildcard, every name in it.
@@ -36,6 +41,8 @@ module RDoculous
     def folders: () -> Array[String]
 
     private
+
+    def written: () -> WrittenNames
 
     def matches?: (Pathname path) -> bool
   end

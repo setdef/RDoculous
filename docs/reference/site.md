@@ -62,15 +62,17 @@ When no Git repository holds the folder, or Git isn't on `PATH`, the site has tr
 
 ### Hidden files
 
-A hidden file has a name that starts with a dot, or is in a folder whose name does. Outside a Git repository, RDoculous doesn't copy one to your site for a link or an image, because such a file can be private, as `.env` often is. [The build stops at the link](../how-to/fix-a-build-that-stops.md#leads-to--a-hidden-file). There, a hidden file is on your site only when:
+A hidden file has a name that starts with a dot, or is in a folder whose name does. Outside a Git repository, such a file can be private, as `.env` often is. There, a hidden file is on your site only when:
 
 - a `.document` file lists it
 - [`main-page`](settings.md#main-page), or [`main_page` in RDoc's options](rdoc-options.md#options-that-have-a-setting), has its path
-- a [`section`](settings.md#section) covers it and has its type in `with-files`, as `section "Examples" path="examples/**" with-files="rb"` does for `examples/cart/.setup.rb`
-- [`static_path` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) has its path, or that of a hidden folder it's in
+- a [`section`](settings.md#section) covers it, has its type in `with-files`, and [has its hidden names written out](settings.md#patterns) in the pattern, as `section "Settings" path=".config/**" with-files="rb"` has for `.config/shop.rb`
+- [`static_path`](rdoc-options.md#options-that-differ-on-your-site) has its path, or that of the hidden folder that it's in
 - [`style-sheet`](settings.md#style-sheet) has its path
 
-An `:include:` of a hidden file puts its text on the page.
+With the path of a folder, RDoc leaves out what is hidden inside it. An `:include:` of a hidden file puts its text on the page.
+
+A link or an image isn't enough: [the build stops at it](../how-to/fix-a-build-that-stops.md#leads-to--a-hidden-file).
 
 In a Git repository, a link copies a hidden file that you've committed, as it does any other.
 

@@ -32,11 +32,17 @@ class ChosenFilesTest < Minitest::Test
 
   def test_builds_from_every_markdown_or_rdoc_file_a_group_covers_in_a_section_without_a_path = assert_equal %w[proofs/README.md proofs/induction/lemma-1.rdoc], chosen(GROUPED).among(%w[proofs/README.md proofs/induction/lemma-1.rdoc proofs/notes.txt test/README.md])
 
+  def test_builds_from_a_file_that_can_be_private_only_when_a_section_s_pattern_names_it = assert_equal %w[.config/shop.rb lib/shop.rb], chosen(NAMING, doubtful: RDoculous::HiddenFiles).among(%w[.config/shop.rb .config/a/.key.rb demos/.key.rb lib/shop.rb])
+
+  def test_builds_from_a_file_that_can_be_private_when_a_document_file_or_the_main_page_s_setting_has_it = assert_equal %w[.github/README.md demos/.key.rb], chosen(NAMING.with(main_page: RDoculous::MainPage.new(names: [".github/README.md"])), documented: %w[demos/.key.rb], doubtful: RDoculous::HiddenFiles).among(%w[.github/README.md .github/NOTES.md demos/.key.rb])
+
+  NAMING = RDoculous::Settings.of(Ferro::Kdl::KdlDocument.parse(%(section path="{.config,demos}/**" with-files="rb"\nsection path="demos" with-files="rb"\n))).sources
+
   GROUPED = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, sections: RDoculous::Settings.of(Ferro::Kdl::KdlDocument.parse(%(section "Learn More" {\n  group "Proofs" path="proofs/**"\n}\n))).sidebar.sections)
 
   COVERING = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, sections: RDoculous::Sections.new(all: %w[proofs/** demos/**].map { RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: it)) }))
 
   LISTING = RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, sections: RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.of("rb,js")))]))
 
-  private def chosen(sources = RDoculous::Sources::DEFAULT, documented: RDoculous::Sources::DOCUMENTED) = RDoculous::ChosenFiles.new(sources:, main_page: sources.main_page, documented:, pages_folder: RDoculous::PagesFolder::NONE)
+  private def chosen(sources = RDoculous::Sources::DEFAULT, documented: RDoculous::Sources::DOCUMENTED, doubtful: RDoculous::NoFile) = RDoculous::ChosenFiles.new(sources:, main_page: sources.main_page, documented:, doubtful:, pages_folder: RDoculous::PagesFolder::NONE)
 end

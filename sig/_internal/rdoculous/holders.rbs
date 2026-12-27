@@ -35,6 +35,9 @@ module RDoculous
     # version, by the rule of the holder that holds it. False when none does.
     def selects?: (String path) -> bool
 
+    # The patterns of each holder and of its groups, in the settings' order.
+    def patterns: () -> Array[PathPattern]
+
     # The holder of the file at +path+, a path in the version, or nil.
     def holder: (String path) -> untyped
   end

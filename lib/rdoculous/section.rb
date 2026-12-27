@@ -13,6 +13,8 @@ module RDoculous
 
     def selects?(path) = Sources.page?(path) || file_rules.lists?(path)
 
+    def patterns = [pattern, *groups.patterns]
+
     def catch_all? = false
 
     def anchor_text = title || naming.calls.folder(pattern.base)

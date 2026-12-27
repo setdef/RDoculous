@@ -6,11 +6,16 @@
 #++
 
 module RDoculous
-  class ChosenFiles < Data.define(:sources, :main_page, :documented, :pages_folder)
+  class ChosenFiles < Data.define(:sources, :main_page, :documented, :doubtful, :pages_folder)
     def among(paths) = paths.select { selected?(it) && !sources.excludes?(it) }
 
-    private def selected?(path) = documented.include?(path) || selectors.any? { it.selects?(path) }
+    private def selected?(path) = documented.include?(path) || selectors(path).any? { it.selects?(path) }
 
-    private def selectors = [main_page, sources.sections, pages_folder]
+    # A section's pattern can cover a private file that nobody knew was there.
+    private def selectors(path) = cleared?(path) ? [main_page, sections, pages_folder] : [main_page, pages_folder]
+
+    private def cleared?(path) = !doubtful.include?(path) || sections.names?(path)
+
+    private def sections = sources.sections
   end
 end

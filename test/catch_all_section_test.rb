@@ -17,6 +17,8 @@ class CatchAllSectionTest < Minitest::Test
 
   def test_selects_a_markdown_or_rdoc_file_that_one_of_its_groups_covers = assert_equal [true, true, false, false], %w[proofs/README.md proofs/induction/lemma.rdoc proofs/notes.txt docs/README.md].map { RDoculous::CatchAllSection.new(title: "Learn More", groups: RDoculous::Holders.new(all: [RDoculous::Section.new(title: "Proofs", pattern: RDoculous::PathPattern.new(text: "proofs/**"))])).selects?(it) }
 
+  def test_has_the_patterns_of_its_groups_alone = assert_equal [[], %w[.github/**]], [LEARN_MORE, LEARN_MORE.with(groups: RDoculous::Holders.new(all: [RDoculous::Section.new(title: "Roles", pattern: RDoculous::PathPattern.new(text: ".github/**"))]))].map { it.patterns.map(&:text) }
+
   def test_lists_no_file_by_default = assert_equal RDoculous::FileTypes::NONE, LEARN_MORE.file_rules.listed
 
   def test_catches_all = assert LEARN_MORE.catch_all?

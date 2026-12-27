@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The names in a path that start with a dot, of its folders and its file.
+  class HiddenNames < Data
+    # Matches a name that starts with a dot.
+    HIDDEN: Regexp
+
+    # Those of +path+, from the project's root.
+    def self.of: (String | Pathname path) -> HiddenNames
+
+    # +path+ and each folder that it is in, but those that lack one of the hidden
+    # names of +path+, innermost first.
+    def self.places: (String path) -> Array[Pathname]
+
+    # The names, outermost first.
+    attr_reader names: Array[String]
+
+    # The hidden names +names+.
+    def self.new: (names: Array[String]) -> instance
+                | (Array[String] names) -> instance
+
+    def initialize: (names: Array[String]) -> void
+                  | (Array[String] names) -> void
+
+    # Whether there is a name.
+    def any?: () -> bool
+  end
+end

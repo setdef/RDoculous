@@ -14,14 +14,18 @@ module RDoculous
     # The files that get docs unless the settings exclude them.
     attr_reader documented: _PathSet
 
+    # The files that can be private.
+    attr_reader doubtful: _PathSet
+
     # The folder whose pages the docs have too.
     attr_reader pages_folder: PagesFolder
 
     # Those that +documented+, +main_page+, the sections of +sources+, and
-    # +pages_folder+ select, and that +sources+ doesn't exclude.
-    def self.new: (sources: Sources, main_page: MainPage, documented: _PathSet, pages_folder: PagesFolder) -> instance
+    # +pages_folder+ select, and that +sources+ doesn't exclude. The sections
+    # select one of +doubtful+ only when a pattern names it (Sections#names?).
+    def self.new: (sources: Sources, main_page: MainPage, documented: _PathSet, doubtful: _PathSet, pages_folder: PagesFolder) -> instance
 
-    def initialize: (sources: Sources, main_page: MainPage, documented: _PathSet, pages_folder: PagesFolder) -> void
+    def initialize: (sources: Sources, main_page: MainPage, documented: _PathSet, doubtful: _PathSet, pages_folder: PagesFolder) -> void
 
     # Each of +paths+, a version's files from the project's root, that the docs
     # are built from. A file that a pattern excludes is left out, whatever
@@ -32,6 +36,10 @@ module RDoculous
 
     def selected?: (String path) -> bool
 
-    def selectors: () -> [MainPage, Sections, PagesFolder]
+    def selectors: (String path) -> Array[MainPage | Sections | PagesFolder]
+
+    def cleared?: (String path) -> bool
+
+    def sections: () -> Sections
   end
 end

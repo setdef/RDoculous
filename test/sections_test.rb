@@ -47,6 +47,10 @@ class SectionsTest < Minitest::Test
 
   def test_selects_a_file_that_a_section_lists_by_its_type = assert_equal [true, false], %w[demos/cart.rb demos/drafts/cart.rb].map { listing.selects?(it) }
 
+  def test_names_a_file_by_a_pattern_of_the_section_that_holds_it = assert_equal [[true, false], [false, false]], [%w[docs/.draft.md docs], %w[docs docs/.draft.md]].map { |patterns| %w[docs/.draft.md .github/a.md].map { |path| sections(patterns).names?(path) } }
+
+  def test_names_a_file_by_the_pattern_of_a_group_in_the_section_that_holds_it = assert_equal [true, false], %w[docs/.drafts/a.md docs/.old/a.md].map { |path| RDoculous::Settings.of(Ferro::Kdl::KdlDocument.parse(%(section "Docs" path="docs" {\n  group "Drafts" path="docs/.drafts/**"\n}\n))).sidebar.sections.names?(path) }
+
   def test_selects_no_markdown_file_without_a_section_with_a_pattern = assert_equal [false, false], [RDoculous::Sections::DEFAULT, RDoculous::Sections.new(all: [catch_all])].map { it.selects?("docs/guide.md") }
 
   def test_selects_a_markdown_file_that_a_group_of_the_section_without_a_pattern_covers = assert_equal [true, false], %w[proofs/README.md test/README.md].map { RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Learn More", groups: RDoculous::Holders.new(all: [RDoculous::Section.new(title: "Proofs", pattern: RDoculous::PathPattern.new(text: "proofs/**"))]))]).selects?(it) }

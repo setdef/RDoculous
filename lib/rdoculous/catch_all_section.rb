@@ -17,6 +17,8 @@ module RDoculous
 
     def selects?(path) = file_rules.lists?(path) || groups.selects?(path)
 
+    def patterns = groups.patterns
+
     def catch_all? = true
 
     def anchor_text = title || PAGES_TITLE
