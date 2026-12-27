@@ -9,7 +9,7 @@ module RDoculous
   module Part
     def label = version.label
 
-    def stage(folder) = Stage.new(folder:, files:, main_page:, static: version.static_files)
+    def stage(folder) = Stage.new(folder:, files:, main_page:, supplies: version.supplies)
 
     def title(name) = "#{name} #{label}"
 

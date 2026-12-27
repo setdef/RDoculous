@@ -28,7 +28,9 @@ RDoculous runs the RDoc it pins, in the same process, on every version. Running 
 
 Each version's selected files are written as plain files into a temporary folder, and RDoc reads only that folder. RDoc would otherwise follow a symbolic link and publish whatever it leads to, and it reads every `.rbs` under its root's `sig/`, whatever files it was given. The folder alone isn't enough, since RDoc follows an `:include:` path such as `../../.ssh/id_ed25519` out of it. So RDoculous stops the build when the file RDoc found is outside the folder. It checks the file, not the directive's path, since RDoc decides which file a path gives.
 
-An `:include:` can give any file of the version, so when RDoc looks for one, RDoculous first writes the version's file at each place where RDoc looks. RDoc alone knows what counts as a directive, so finding the directives before the run would repeat how it reads comments. Writing every file of every version would slow each build for the few files that a page includes, and would give RDoc the signatures that the settings exclude. `exclude` doesn't apply to an included file, as RDoc's `--exclude` doesn't: both say which files get docs.
+An `:include:` can give any file of the version, so when RDoc looks for one, RDoculous first writes the version's file at each place where RDoc looks. RDoc alone knows what counts as a directive, so finding the directives before the run would repeat how it reads comments. Writing every file of every version would slow each build for the few files that a page includes. `exclude` doesn't apply to an included file, as RDoc's `--exclude` doesn't: both say which files get docs.
+
+RDoc takes the types of methods from every signature in `sig/`, whichever files it documents, so `rdoc -x sig` keeps them. RDoculous therefore writes them all into the folder, and gives RDoc by name only those that get docs (`Supplies`).
 
 Trap: RDoc 8.1.0's parser of `.rdoc` files gives its preprocessor the list of include folders, and not the run's options. So the list that RDoculous gives RDoc, an `IncludePath`, is the one way from an `:include:` to the version.
 

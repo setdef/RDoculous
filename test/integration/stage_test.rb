@@ -26,6 +26,13 @@ class StageTest < Minitest::Test
     assert_equal ["--root", folder, File.join(folder, "lib/shop.rb")], RDoculous::Stage.new(folder:, files: { "lib/shop.rb" => "" }).arguments
   end
 
+  def test_writes_the_signatures_without_giving_them_to_rdoc = Dir.mktmpdir do |folder|
+    supplies = RDoculous::Supplies::NONE.with(signatures: { "sig/shop.rbs" => "class Shop\nend\n", "sig/till.rbs" => "class Till\nend\n" })
+
+    assert_equal ["--root", folder, File.join(folder, "sig/shop.rbs")], RDoculous::Stage.new(folder:, files: { "sig/shop.rbs" => "class Shop\nend\n" }, supplies:).arguments
+    assert_equal "class Till\nend\n", File.read(File.join(folder, "sig/till.rbs"))
+  end
+
   def test_writes_each_file_in_its_folder = Dir.mktmpdir do |folder|
     RDoculous::Stage.new(folder:, files: { "doc/guides/start.md" => "# Start\n" }).arguments
 

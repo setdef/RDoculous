@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A method keeps its type when its signature in `sig/` doesn't get docs, as with `rdoc`, such as with `exclude "sig"`. The signature still doesn't add a class, a method, or a comment. Before, the method lost its type.
 - In the default theme, "On This Page" has the text of each heading alone, as with `rdoc`. Since 0.10.4, it had the member's name before a heading from a member's comment, as in "#open: Example". On a page without headings, it is there without entries, as with `rdoc`, where it was missing.
 - Raw HTML in a comment in Markdown is on the page as `rdoc` writes it, also when a browser could read it in more than one way, such as a `<script>` after an open `<frameset>`. The build says that it can't check the links in such HTML. Before, it stopped the build.
 - Outside a Git repository, a hidden file that a `.document` file lists, such as `.github/NOTES.md`, has docs, and an `:include:` puts in the text of a hidden file, as with `rdoc`. The settings `style-sheet` and `version-index` can take a hidden file there too, such as `docs/.front-page.html.erb`. Before, RDoculous didn't find hidden files there.

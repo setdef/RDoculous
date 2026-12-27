@@ -37,8 +37,8 @@ module RDoculous
     # RDoc's options in the version's .rdoc_options.
     def rdoc_options: () -> RDocOptions
 
-    # The files that the version's RDoc options have RDoc copy into the docs.
-    def static_files: () -> StaticFiles
+    # The files that RDoc needs besides those that the docs are built from.
+    def supplies: () -> Supplies
 
     # The project's summary in the version's files, on one line, or nil for
     # none.

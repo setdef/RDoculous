@@ -9,7 +9,7 @@ module Parts
 
     def label = "v1.0"
     def rdoc_options = RDoculous::RDocOptions.new("")
-    def static_files = RDoculous::StaticFiles::NONE
+    def supplies = RDoculous::Supplies::NONE
     def main_page = RDoculous::MainPage::DEFAULT
     def read(paths) = all.slice(*paths)
     def copies(_paths) = {}

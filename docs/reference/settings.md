@@ -131,7 +131,7 @@ Without it, the main page is the `main_page` that [the version's RDoc options](r
 
 ### `exclude`
 
-Patterns of files to leave out of the site. An excluded file doesn't get a page, [isn't copied when a page links to it](site.md#files-that-get-pages), and isn't read for the API reference. As with `rdoc --exclude`, a page or a comment that has an `:include:` of it still shows its text.
+Patterns of files to leave out of the site. An excluded file doesn't get a page, [isn't copied when a page links to it](site.md#files-that-get-pages), and doesn't add a class, a method, or a comment to the API reference. As with `rdoc --exclude`, a page or a comment that has an `:include:` of it still shows its text, and a method still shows its type from an excluded signature in `sig/`.
 
 <!--
 SPDX-SnippetBegin

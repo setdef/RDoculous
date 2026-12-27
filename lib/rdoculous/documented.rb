@@ -11,7 +11,7 @@ module RDoculous
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })
 
-    def static_files = StaticFiles.of(self)
+    def supplies = Supplies.of(self)
 
     def summary = Gemspecs.new(version: self).summary
 
