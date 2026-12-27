@@ -13,6 +13,7 @@ class ReferenceTest < Minitest::Test
     def label = "v1.2.3"
     def copies(paths) = files.merge(others).slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
+    def surroundings = RDoculous::Surroundings::NONE
     def summary = nil
     def released? = true
   end

@@ -10,6 +10,9 @@ module RDoculous
       # The path in the version of the file, or the name of the class or
       # module.
       def full_name: () -> String
+
+      # The run's store.
+      def store: () -> RDoc::Store
     end
 
     # The URL as the file gives it, not escaped for HTML.
@@ -27,8 +30,8 @@ module RDoculous
     def initialize: (text: String, path: String, file: _File) -> void
 
     # The URL from the page, with its query and fragment. A leading slash leads
-    # from the root of the version. On the main page, a relative URL leads from
-    # its file's folder.
+    # from the root of the repository. On the main page, a relative URL leads
+    # from its file's folder.
     def from_page: () -> String
 
     private

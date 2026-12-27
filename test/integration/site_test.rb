@@ -220,6 +220,7 @@ class SiteTest < Minitest::Test
     def gem_version = nil
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
+    def surroundings = RDoculous::Surroundings::NONE
     def summary = nil
     def released? = true
   end
@@ -253,6 +254,7 @@ class SiteTest < Minitest::Test
     def files = {}.tap { seen.concat(Dir.children(parent)) }
     def copies(_paths) = {}
     def hosting = RDoculous::NoHosting::NONE
+    def surroundings = RDoculous::Surroundings::NONE
     def summary = nil
     def released? = true
   end

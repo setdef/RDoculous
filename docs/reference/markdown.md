@@ -29,7 +29,7 @@ RDoculous removes what GitHub removes from raw HTML: `<script>`, `<iframe>`, `st
 
 ## Links and images
 
-- **A relative path starts from the file's folder, and a path that starts with `/` from [the project's root](settings.md#the-projects-root).** On GitHub, the second starts from the repository's root. When the two roots differ, as for a gem in a folder, write a relative path, which works in both places.
+- **A relative path starts from the file's folder, and a path that starts with `/` from the repository's root,** as on GitHub. That is so for a gem in a folder too, where [the paths in the settings start from the project's root](settings.md#the-projects-root).
 - **A link to a file leads to its page,** or to [a copy of the file](site.md#files-that-get-pages) when it doesn't have a page.
 - **Every heading has the id that GitHub gives it:** its text in lowercase, with hyphens for spaces and without other punctuation. `## Some *heading*, twice_here` is `#some-heading-twice_here`, and a second heading with the same text is `#some-heading-twice_here-1`.
 - **An `id` or a `name` in raw HTML** works in a link as you wrote it, such as `#spot` for `<a name="spot"></a>`.

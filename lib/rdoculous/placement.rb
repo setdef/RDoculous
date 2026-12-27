@@ -8,6 +8,8 @@
 module RDoculous
   module Unplaced
     def self.listing?(_path) = false
+
+    def self.surroundings = Surroundings::NONE
   end
 
   module Placement
@@ -17,12 +19,8 @@ module RDoculous
 
     def listing_for?(file) = listing?(file.relative_name)
 
+    def surroundings = part.surroundings
+
     private def part = @part || Unplaced
-  end
-
-  module PlacedStore
-    def linked_page(link) = link.in_version&.then { page_path(it) }&.then { link.with_rest(it) }
-
-    def page_path(file) = FilePage.new(file:, store: self).path
   end
 end

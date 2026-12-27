@@ -21,7 +21,7 @@ module RDoculous
 
       def lead(url) = PageUrl.new(text: url, path:, file:).from_page.tap { note(it) }
 
-      def root(url) = RootUrl.new(text: url, page: path).relative
+      def root(url) = store.from_page(url, path)
 
       def note(url) = store.note_file(FileLink.new(url:, page: path))
 

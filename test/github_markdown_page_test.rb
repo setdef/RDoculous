@@ -128,6 +128,11 @@ class GitHubMarkdownPageTest < Minitest::Test
     assert_includes RDoculous::MainPageCopy.new(page).description, '<img src="../doc/logo.png">'
   end
 
+  def test_leads_each_url_of_a_page_from_the_repository_s_root = assert_equal(
+    ['href="tour_md.html"', 'src="logo.png"', 'src="logo.png"'],
+    file("doc/guide.md", %([the tour](/gems/cart/doc/tour.md) ![](/gems/cart/doc/logo.png) <img src="/gems/cart/doc/logo.png">\n), part: Parts.docs(surroundings: RDoculous::Surroundings.new(prefix: "gems/cart/")), others: TOUR).description.scan(/(?:href|src)="[^"]*"/).map { it.sub('"./', '"') }
+  )
+
   def test_notes_the_file_a_link_leads_to = assert_equal %w[data/prices.csv], noted("[prices](/data/prices.csv)")
 
   def test_notes_the_file_an_image_shows = assert_equal %w[doc/images/chart.png], noted("![A chart](images/chart.png)")

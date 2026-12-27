@@ -10,6 +10,7 @@ class SidebarSectionsTest < Minitest::Test
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
+    def surroundings = RDoculous::Surroundings::NONE
     def summary = nil
     def released? = true
   end

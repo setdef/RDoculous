@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # A URL on a page, where a leading slash means the root of the version.
+  # A URL on a page, where a leading slash means the root of the repository.
   class RootUrl < Data
     # Matches a URL of one slash and a path, and captures the path and the
     # rest.
@@ -14,10 +14,13 @@ module RDoculous
     # The page's path in the version's docs.
     attr_reader page: String
 
-    # The URL +text+ on +page+.
-    def self.new: (text: String, page: String) -> instance
+    # The repository around the project's root.
+    attr_reader surroundings: Surroundings
 
-    def initialize: (text: String, page: String) -> void
+    # The URL +text+ on +page+, of a project with +surroundings+.
+    def self.new: (text: String, page: String, surroundings: Surroundings) -> instance
+
+    def initialize: (text: String, page: String, surroundings: Surroundings) -> void
 
     # The URL from the page, with its query and fragment. Unchanged unless it
     # is one slash and a path.

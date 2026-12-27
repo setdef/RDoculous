@@ -27,6 +27,9 @@ module RDoculous
     # Where the version's files are on the web.
     def hosting: () -> _Hosting
 
+    # The repository around the project's root.
+    def surroundings: () -> Surroundings
+
     # The project's summary in the version's files, on one line, or nil for
     # none.
     def summary: () -> String?

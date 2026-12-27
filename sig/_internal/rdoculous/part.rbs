@@ -65,5 +65,8 @@ module RDoculous
     # Whether the file at +path+, a path in the version, gets a page showing
     # its source.
     def listing?: (String path) -> bool
+
+    # The repository around the project's root.
+    def surroundings: () -> Surroundings
   end
 end

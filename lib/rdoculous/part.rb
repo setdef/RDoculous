@@ -16,5 +16,7 @@ module RDoculous
     def place(options) = options.tap { it.place(self) }
 
     def listing?(path) = sections.lists_file?(path)
+
+    def surroundings = version.surroundings
   end
 end

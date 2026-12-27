@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The repository around a project's root.
+  class Surroundings < Data
+    # Those of a project that is a whole repository, or that git can't read.
+    NONE: Surroundings
+
+    # The path of the project's root in the repository (Git#prefix).
+    attr_reader prefix: String
+
+    # The repository around the root at +prefix+.
+    def self.new: (prefix: String) -> instance
+
+    def initialize: (prefix: String) -> void
+
+    # The path from the project's root of +path+, a path from the repository's
+    # root. It starts with .. for a file or a folder outside the project's root.
+    def from_project: (String path) -> String
+
+    private
+
+    def climb: () -> String
+  end
+end

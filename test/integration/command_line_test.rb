@@ -110,6 +110,7 @@ class CommandLineTest < Minitest::Test
     assert_equal 0, status
     assert_equal %w[Cart.html docs/guide_md.html index.html], %w[Cart.html Shop.html docs/guide_md.html index.html gems/cart/README_md.html].select { File.exist?(File.join(site, "v1.0", it)) }
     assert_match(/The Cart/, File.read(File.join(site, "index.html")))
+    assert_includes File.read(File.join(site, "v1.0/index.html")), 'href="lib/cart.rb"'
     refute_path_exists File.join(repository.root, "tmp")
   ensure
     repository&.delete
@@ -207,7 +208,7 @@ class CommandLineTest < Minitest::Test
     "README.md" => "# Shop\n",
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
     "gems/cart/#{RDoculous::SettingsFile::PATH}" => %(name "The Cart"\n),
-    "gems/cart/README.md" => "# Cart\n\nRead [the guide](docs/guide.md).\n",
+    "gems/cart/README.md" => "# Cart\n\nRead [the guide](docs/guide.md), or [the code](/gems/cart/lib/cart.rb).\n",
     "gems/cart/docs/guide.md" => "# Guide\n",
     "gems/cart/lib/cart.rb" => "# The cart.\nmodule Cart\nend\n"
   ).commit(tag: "v1.0.0")

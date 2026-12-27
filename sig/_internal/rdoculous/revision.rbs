@@ -16,6 +16,9 @@ module RDoculous
 
     # Where the files are on the web.
     def hosting: () -> _Hosting
+
+    # The repository around the project's root.
+    def surroundings: () -> Surroundings
   end
 
   # The plain files of a commit, without symbolic links or submodules. It
@@ -37,6 +40,7 @@ module RDoculous
     @git: Git
     @point: _Point
     @tree: Tree?
+    @surroundings: Surroundings?
 
     # The files of the commit that +point+ points to.
     def initialize: (git: Git, point: _Point) -> void
@@ -54,6 +58,9 @@ module RDoculous
     # Where the files are on the web, at the host of the repository's remote. The
     # host may not have a commit that nobody pushed.
     def hosting: () -> _Hosting
+
+    # The repository around the project's root.
+    def surroundings: () -> Surroundings
 
     private
 

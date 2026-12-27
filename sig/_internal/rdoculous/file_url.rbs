@@ -18,9 +18,8 @@ module RDoculous
     # Matches a URL that doesn't lead to a path in the version.
     NO_PATH: Regexp
 
-    # The URL with a leading slash, led from the root of the version, with any
-    # .. kept. Unchanged when it isn't a relative path, or when the file is at
-    # the root.
+    # The URL as it leads from the root of the version, with any .. kept.
+    # Unchanged when it isn't a relative path, or when the file is at the root.
     def from_root: () -> String
 
     private

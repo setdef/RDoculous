@@ -52,7 +52,7 @@ A Markdown page that shows `../images/chart.png` works on GitHub, and RDoc keeps
 
 One rule decides where a link to a file leads, in RDoc's markup and in Markdown alike: to the page that the run writes of the file, or else to a copy of the file. It never leads to the page of a class that the file defines, because on GitHub the same link leads to the file. RDoculous asks the run's store whether a page exists instead of judging by the file's type, since the settings decide which files a run reads. RDoc's own rule would send links to pages that no run writes.
 
-GitHub leads a URL that starts with `/` from the root of the repository, and a browser from the root of the server, so RDoculous leads such a URL from the page.
+GitHub leads a URL that starts with `/` from the root of the repository, and a browser from the root of the server, so RDoculous leads such a URL from the page. The repository's root can be above the project's, and `Surroundings` has the way from one to the other.
 
 Traps:
 

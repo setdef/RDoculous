@@ -70,7 +70,7 @@ class FolderCheckoutTest < Minitest::Test
 
   def test_is_at_the_real_path_of_its_folder = assert_equal @root, RDoculous::FolderCheckout.new(root: "#{@root}/.", output: nil, reason: "").root
 
-  def test_has_no_releases = checkout.releases(RDoculous::Sources::DEFAULT, RDoculous::LatestFolder::FOLDER, RDoculous::Selection.new(series: RDoculous::Series.new(RDoculous::MinorVersion), tags: RDoculous::ReleaseTags::DEFAULT, oldest: RDoculous::NoOldestVersion::NONE)).then { assert_equal [[], nil], [it.to_a, it.latest] }
+  def test_has_no_releases = checkout.releases(RDoculous::Sources::DEFAULT, RDoculous::LatestFolder::FOLDER, RDoculous::Selection.new(series: RDoculous::Series.new(RDoculous::MinorVersion), tags: RDoculous::ReleaseTags::DEFAULT, oldest: RDoculous::NoOldestVersion::NONE)).then { assert_equal [[], nil, []], [it.to_a, it.latest, it.left_out] }
 
   def test_says_where_it_reads_the_files_and_why
     err = StringIO.new
@@ -78,6 +78,8 @@ class FolderCheckoutTest < Minitest::Test
 
     assert_equal "rdoculous: reading the files in #{@root}, since git isn't on PATH\n", err.string
   end
+
+  def test_has_nothing_around_it = assert_same RDoculous::Surroundings::NONE, checkout.head.surroundings
 
   def test_has_no_address_of_its_files = assert_nil checkout.head.hosting.file("README.md")
 

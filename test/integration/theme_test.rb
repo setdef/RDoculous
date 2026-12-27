@@ -11,6 +11,7 @@ class ThemeTest < Minitest::Test
     def main_page = RDoculous::MainPage::DEFAULT
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
+    def surroundings = RDoculous::Surroundings::NONE
     def summary = nil
     def released? = true
   end
@@ -203,6 +204,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
     def main_page = RDoculous::MainPage.new(named: "profile/README.md")
     def copies(paths) = files.slice(*paths)
     def hosting = RDoculous::NoHosting::NONE
+    def surroundings = RDoculous::Surroundings::NONE
     def summary = nil
     def released? = true
     def label = "trunk"

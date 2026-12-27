@@ -6,11 +6,11 @@
 require_relative "test_helper"
 
 class FileUrlTest < Minitest::Test
-  def test_leads_a_path_from_the_file_s_folder_to_the_root_of_the_version = assert_equal "/profile/images/logo.png", url("images/logo.png").from_root
+  def test_leads_a_path_from_the_file_s_folder_to_the_root_of_the_version = assert_equal "profile/images/logo.png", url("images/logo.png").from_root
 
-  def test_keeps_the_parent_folder_for_the_page_to_lead_from = assert_equal "/profile/../LICENSE.txt", url("../LICENSE.txt").from_root
+  def test_keeps_the_parent_folder_for_the_page_to_lead_from = assert_equal "profile/../LICENSE.txt", url("../LICENSE.txt").from_root
 
-  def test_keeps_the_query_and_the_fragment = assert_equal "/profile/guide.md?a=1#top", url("guide.md?a=1#top").from_root
+  def test_keeps_the_query_and_the_fragment = assert_equal "profile/guide.md?a=1#top", url("guide.md?a=1#top").from_root
 
   def test_leaves_a_path_as_it_is_for_a_file_at_the_root = assert_equal "images/logo.png", url("images/logo.png", folder: ".").from_root
 

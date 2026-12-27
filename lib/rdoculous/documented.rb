@@ -13,6 +13,8 @@ module RDoculous
 
     def hosting = revision.hosting
 
+    def surroundings = revision.surroundings
+
     def files = read(listed.select { sources.include?(it) })
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })

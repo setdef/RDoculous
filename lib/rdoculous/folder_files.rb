@@ -18,6 +18,8 @@ module RDoculous
 
     def hosting = NoHosting::NONE
 
+    def surroundings = Surroundings::NONE
+
     def listed = @listed ||= Dir.glob("**/*", base: root).select { kept?(File.join(root, it)) }
 
     def among(files) = files.map { @folder.relative(it) } & listed
