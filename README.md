@@ -51,7 +51,7 @@ git tag v1.0.0
 ```
 <!-- SPDX-SnippetEnd -->
 
-With RDoculous [installed](#installation), run `rdoculous build` there. It builds the project's site, and prints:
+With RDoculous [installed](#installation), run `rdoculous build` there. It builds the project's site, prints how much of your code has comments, and ends with where the site is:
 
 <!--
 SPDX-SnippetBegin
@@ -59,8 +59,6 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```text
-rdoculous: building v1.0.0
-rdoculous: building trunk
 rdoculous: wrote the site to /home/you/teapot/tmp/site
 ```
 <!-- SPDX-SnippetEnd -->

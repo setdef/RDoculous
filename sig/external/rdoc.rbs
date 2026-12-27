@@ -27,6 +27,9 @@ module RDoc
     # What RDoc knows of the project, once #document has parsed it.
     def store: () -> Store
 
+    # What RDoc counted in the project, once #document has parsed it.
+    def stats: () -> Stats
+
     # The path of created.rid, RDoc's record of when it wrote the folder
     # +op_dir+.
     def output_flag_file: (String op_dir) -> String
@@ -279,6 +282,11 @@ module RDoc
   class Stats
     # The counts for +num_files+ files of +store+, printed as +verbosity+ says.
     def initialize: (Store store, Integer num_files, Integer verbosity) -> void
+
+    # The number of files, and of each kind of code, with how many of each lack a
+    # comment, the share that has one, and the time since the counts were made,
+    # as lines of text.
+    def summary: () -> String
   end
 
   # RDoc's parsers, one for each language and markup.

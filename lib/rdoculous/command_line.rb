@@ -33,7 +33,7 @@ module RDoculous
     end
 
     private def build(request)
-      Build.new(request:, folder: @folder, console: Console.new(err: @err)).run
+      Build.new(request:, folder: @folder, console: Console.new(out: @out, err: @err)).run
       0
     rescue Interrupt
       stopped

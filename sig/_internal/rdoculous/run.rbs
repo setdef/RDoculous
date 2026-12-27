@@ -7,14 +7,16 @@ module RDoculous
     # How the pages look.
     attr_reader look: Theme::Look
 
-    # Runs whose pages have +look+.
-    def self.new: (Theme::Look look) -> instance
-                | (look: Theme::Look) -> instance
+    # The report of the version, for what RDoc counts.
+    attr_reader report: Report
 
-    def initialize: (look: Theme::Look) -> void
+    # Runs whose pages have +look+, with +report+.
+    def self.new: (look: Theme::Look, report: Report) -> instance
+
+    def initialize: (look: Theme::Look, report: Report) -> void
 
     # Writes the pages of +part+ into +root+, the version's folder in the site,
-    # and returns the run's store. Raises Error, with the part's label, for a
+    # reports what RDoc counted, and returns the run's store. Raises Error, with the part's label, for a
     # fault that RDoculous finds in a page, and RDoc::Error for any other. Not
     # for use in threads: RDoc changes the current folder.
     def render: (_Part part, Pathname root) -> RDoc::Store
@@ -23,6 +25,8 @@ module RDoculous
 
     def render_in: (String folder, _Part part, Pathname root) -> RDoc::Store
 
-    def document: (_Part part, Stage stage, Pathname into) -> RDoc::Store
+    def finished: (_Part part, Array[String] arguments) -> RDoc::RDoc
+
+    def invocation: (_Part part) -> Theme::Invocation
   end
 end

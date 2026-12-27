@@ -18,7 +18,7 @@ module RDoculous
 
       private def part = factory.part
 
-      private def written(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }.store
+      private def written(arguments) = RDoc::RDoc.new.tap { it.document(options(arguments)) }
 
       private def stopped_by(error)
         # RDoc wraps every error raised in a page in an RDoc::Error.

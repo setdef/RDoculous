@@ -36,7 +36,7 @@ In a repository that holds several gems, or monorepo, each gem has a folder, and
    ```
    <!-- SPDX-SnippetEnd -->
 
-   The output lists the gem's releases:
+   The lines of the output that start with `rdoculous:` list the gem's releases:
 
    <!--
    SPDX-SnippetBegin

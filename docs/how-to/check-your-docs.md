@@ -105,5 +105,5 @@ exec rdoculous build
 ## What a build doesn't check
 
 - **Links to other sites.** RDoculous never sends a request to check one.
-- **Whether every class has a comment.** `rdoc --coverage-report` lists those without one.
+- **Whether every class has a comment.** A build [prints how many don't](../reference/command.md#output), and passes. `rdoc --coverage-report` lists them.
 - **How the pages look.** [After you update RDoculous](../explanation/which-rdoc.md#what-it-means-for-you), or change the theme or your style sheet, look at a few pages yourself.

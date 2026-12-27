@@ -9,6 +9,8 @@ module RDoculous
   class NoConsole
     def say(_message) = nil
 
+    def show(_text) = nil
+
     NONE = new.freeze
   end
 end

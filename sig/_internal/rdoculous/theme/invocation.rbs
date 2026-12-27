@@ -16,10 +16,10 @@ module RDoculous
 
       # Runs RDoc with the options of the part's version and on +arguments+, its
       # command line but for the title, the style sheets, and the generator, and
-      # returns the run's store. Raises Error for options that RDoc can't read,
-      # and, with the part's label, for a fault that RDoculous finds in a page.
-      # Raises RDoc::Error for any other.
-      def run: (Array[String] arguments) -> RDoc::Store
+      # returns RDoc's runner, which has the run's store and counts. Raises Error
+      # for options that RDoc can't read, and, with the part's label, for a fault
+      # that RDoculous finds in a page. Raises RDoc::Error for any other.
+      def run: (Array[String] arguments) -> RDoc::RDoc
 
       private
 
@@ -27,7 +27,7 @@ module RDoculous
 
       def part: () -> _Part
 
-      def written: (Array[String] arguments) -> RDoc::Store
+      def written: (Array[String] arguments) -> RDoc::RDoc
 
       def stopped_by: (RDoc::Error error) -> (Error | RDoc::Error)
 

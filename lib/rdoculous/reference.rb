@@ -9,9 +9,10 @@ module RDoculous
   class Reference
     def initialize(look:, version:, console: NoConsole::NONE, folder: version.folder)
       @look = look.showing(version, folder)
-      @run = Run.new(look: @look)
+      report = Report.new(version:, console:)
+      @run = Run.new(look: @look, report:)
       @version = version
-      @publication = Publication.new(version:, console:, look: @look)
+      @publication = Publication.new(version:, report:, look: @look)
     end
 
     def folder = @look.folder

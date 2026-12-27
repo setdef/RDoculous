@@ -9,5 +9,8 @@ module RDoculous
 
     # Reports nothing.
     def say: (String _message) -> nil
+
+    # Shows nothing.
+    def show: (String _text) -> nil
   end
 end

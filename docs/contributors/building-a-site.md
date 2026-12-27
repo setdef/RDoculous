@@ -32,6 +32,8 @@ An `:include:` can give any file of the version, so when RDoc looks for one, RDo
 
 Trap: RDoc 8.1.0's parser of `.rdoc` files gives its preprocessor the list of include folders, and not the run's options. So the list that RDoculous gives RDoc, an `IncludePath`, is the one way from an `:include:` to the version.
 
+Every run is quiet, since RDoc would say that the site is in the hidden folder where a build writes it. So RDoculous prints what RDoc prints at the end of a run, its counts, and on standard output, because a script can read the coverage from there. Such a script expects one figure, so RDoculous prints trunk's alone.
+
 In a git repository, the project's root can be a folder, so that each gem of a repository that holds several can have a site. `GitCheckout.at` finds that folder once, and git then runs there: it lists the folder's files alone, by their paths from it, in every version. So nothing else asks whether the root is the repository's.
 
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what `.gitattributes` marks `export-ignore`, as a project may mark `doc/`. Every read of a version's files takes its paths from one listing of the tree, since `HEAD` could move between two.

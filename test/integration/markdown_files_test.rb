@@ -142,7 +142,7 @@ class MarkdownFilesTest < Minitest::Test
     err = StringIO.new
     version = Version.new(files, others, hosting)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, console: RDoculous::Console.new(err:)).write(@site)
+    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, console: RDoculous::Console.new(out: StringIO.new, err:)).write(@site)
     err.string
   end
 

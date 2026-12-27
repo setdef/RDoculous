@@ -74,7 +74,7 @@ class FolderCheckoutTest < Minitest::Test
 
   def test_says_where_it_reads_the_files_and_why
     err = StringIO.new
-    checkout.announce(RDoculous::Console.new(err:))
+    checkout.announce(RDoculous::Console.new(out: StringIO.new, err:))
 
     assert_equal "rdoculous: reading the files in #{@root}, since git isn't on PATH\n", err.string
   end
