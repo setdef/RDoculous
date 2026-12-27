@@ -86,9 +86,9 @@ The output folder has files that neither RDoculous nor `rdoc` put there, or it's
 
 RDoculous couldn't put the file at the start of the message into the output folder. Until a build ends without this message, the folder can have a mix of the old site and the new one. The message ends with the reason:
 
-- **"Permission denied" on Windows:** another program, such as a web server, has the file open. RDoculous waits up to 10 seconds for it, so a virus scanner that reads the file for a moment doesn't stop a build. Close the program, and build again.
+- **"Permission denied" on Windows:** another program has the file open and doesn't let a build write to it. Close the program, and build again. For a style sheet or a script, that can be any program that has it open, since the file can be a hard link to one of another RDoc on your computer, and a build never writes into that one.
 - **"Permission denied" on Linux or macOS:** you can't write to the folder that the file is in. After a build in a container, its owner can be another user. Make it yours, as with `sudo chown -R "$USER" tmp/site`, and build again.
-- **"File exists":** your site has a folder where the output folder has a file or a symbolic link, and [a build never deletes anything](../reference/site.md#the-output-folder). Delete the file or the link, and build again.
+- **"File exists" or "Is a directory":** your site has a folder where the output folder has a file, or a file where it has a folder, and [a build never deletes anything](../reference/site.md#the-output-folder). Delete what is at the path, and build again.
 
 ## A line of `config.kdl`
 

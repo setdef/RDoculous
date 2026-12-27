@@ -9,6 +9,9 @@ require "rdoc/rdoc"
 
 module RDoculous
   class RDocFolder
+    # The rest of RDoc's message is about --op, which RDoculous calls --output.
+    REASON = /\S.*?(?=\.?$)/
+
     def initialize(path)
       @path = path
       @options = RDoc::Options.new
@@ -18,10 +21,8 @@ module RDoculous
     def admit
       @rdoc.setup_output_dir(@path, @options.force_update)
     rescue RDoc::Error => error
-      raise Refusal.new(error.message).error
+      raise Error, "#{error.message[REASON]}. Name another folder with --output."
     end
-
-    def record = @rdoc.output_flag_file(@path)
 
     def mark(time) = @rdoc.update_output_dir(@path, time)
   end

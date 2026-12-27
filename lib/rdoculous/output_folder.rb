@@ -9,29 +9,25 @@ require "tmpdir"
 
 module RDoculous
   class OutputFolder
-    def initialize(path, patience: Patience::HERE)
-      @path = File.expand_path(path)
-      @place = OutputPath.new(path: @path, patience:)
-      @rdoc = RDocFolder.new(@path)
-    end
+    def initialize(path) = @path = File.expand_path(path)
 
     def to_s = @path
 
     def write(&)
       started = Time.now
-      @rdoc.admit
+      RDocFolder.new(@path).admit
       Dir.mktmpdir(".rdoculous-", File.dirname(@path)) { fill(it, started, &) }
     end
 
     private def fill(stage, started)
       yield stage
-      # A signal during the move would leave a mix of the old site and the new.
-      Thread.handle_interrupt(SignalException => :never) { publish(stage, started) }
+      RDocFolder.new(stage).mark(started)
+      publish(stage)
     end
 
-    private def publish(stage, started)
-      Move.new(from: stage, into: @place).run
-      @place.with(path: @rdoc.record).put { @rdoc.mark(started) }
+    private def publish(stage)
+      # A signal during the move would leave a mix of the old site and the new.
+      Thread.handle_interrupt(SignalException => :never) { Move.new(from: stage, into: OutputPath.at(@path)).run }
     end
   end
 end

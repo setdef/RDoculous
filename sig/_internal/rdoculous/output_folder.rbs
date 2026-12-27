@@ -6,12 +6,9 @@ module RDoculous
   # files, replacing those of the same name and leaving the rest.
   class OutputFolder
     @path: String
-    @place: OutputPath
-    @rdoc: RDocFolder
 
-    # The folder at +path+, relative to the current folder. A build waits as long
-    # as +patience+ has for each file that another program has open.
-    def initialize: (String path, ?patience: _Patience) -> void
+    # The folder at +path+, relative to the current folder.
+    def initialize: (String path) -> void
 
     # The folder's full path.
     def to_s: () -> String
@@ -30,6 +27,6 @@ module RDoculous
 
     def fill: (String stage, Time started) { (String folder) -> void } -> void
 
-    def publish: (String stage, Time started) -> void
+    def publish: (String stage) -> void
   end
 end

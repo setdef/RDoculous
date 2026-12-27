@@ -57,17 +57,6 @@ class OutputFolderTest < Minitest::Test
     assert_empty Dir.children(File.join(@path, "docs/images"))
   end
 
-  def test_puts_a_link_in_place_as_a_link
-    RDoculous::OutputFolder.new(@path).write do
-      write_file(it, "docs/guide.html", "New.")
-      File.symlink("guide.html", File.join(it, "docs/start.html"))
-      File.symlink("docs", File.join(it, "guides"))
-    end
-
-    assert_equal %w[guide.html docs], %w[docs/start.html guides].map { File.readlink(File.join(@path, it)) }
-    assert_equal "New.", File.read(File.join(@path, "guides/start.html"))
-  end
-
   def test_makes_folders_with_the_permissions_that_a_folder_has_here
     Dir.mkdir(File.join(@parent, "any"))
     RDoculous::OutputFolder.new(@path).write { write_file(it, "docs/images/cart.svg", "New.") }
@@ -158,14 +147,30 @@ class OutputFolderTest < Minitest::Test
     assert_equal "#{@path}/docs: couldn't put the site in place: File exists", error.message
   end
 
-  def test_writes_into_a_folder_inside_the_output_folder_not_through_a_link_to_another
+  def test_says_which_page_has_a_folder_in_its_place
+    RDoculous::OutputFolder.new(@path).write { FileUtils.mkdir_p(File.join(it, "docs/guide.html")) }
+    error = assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path).write { write_file(it, "docs/guide.html", "New.") } }
+
+    assert_equal "#{@path}/docs/guide.html: couldn't put the site in place: Is a directory", error.message
+    assert_empty Dir.children(File.join(@path, "docs/guide.html"))
+  end
+
+  def test_writes_through_a_link_to_a_folder_as_rdoc_does
     elsewhere = File.join(@parent, "elsewhere")
     Dir.mkdir(elsewhere)
     write("Old.")
     File.symlink(elsewhere, File.join(@path, "trunk"))
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/index.html", "New.") }
 
-    assert_raises(RDoculous::Error) { RDoculous::OutputFolder.new(@path).write { write_file(it, "trunk/index.html", "New.") } }
-    assert_empty Dir.children(elsewhere)
+    assert_equal "New.", File.read(File.join(elsewhere, "index.html"))
+  end
+
+  def test_replaces_a_link_to_a_file_and_leaves_the_file
+    write("Old.")
+    File.symlink(File.join(@path, "index.html"), File.join(@path, "start.html"))
+    RDoculous::OutputFolder.new(@path).write { write_file(it, "start.html", "New.") }
+
+    assert_equal ["Old.", "New."], %w[index.html start.html].map { File.read(File.join(@path, it)) }
   end
 
   # Raises a signal's exception just before the +nth+ call of +method+, so that

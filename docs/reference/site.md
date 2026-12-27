@@ -166,4 +166,4 @@ The name of the hidden folder starts with `.rdoculous-`. On Windows, it can stay
 
 A build never deletes files from the output folder, so a file that you add, such as a `CNAME`, stays. So do the folders of versions that the site no longer has, until you delete them.
 
-A build writes over an old site as `rdoc` does. On a disk that ignores case, a name that changes only in case, as from `docs/Guides/` to `docs/guides/`, can stay the old one in the output folder, and links to it then lead nowhere on a server that tells case apart. A build into a new folder has the right names.
+A build writes over an old site as `rdoc` does. When a folder in the output folder is a symbolic link, the files go into the folder that it leads to. On a disk that ignores case, a name that changes only in case, as from `docs/Guides/` to `docs/guides/`, can stay the old one in the output folder, and links to it then lead nowhere on a server that tells case apart. A build into a new folder has the right names.

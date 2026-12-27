@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A file of an earlier build, at a path where the system doesn't let a build
+  # move another. It can be missing, when only the other is in use.
+  class OldFile < Data
+    # The full path.
+    attr_reader path: Pathname
+
+    # The file at +path+, a full path.
+    def self.new: (path: Pathname) -> instance
+
+    def initialize: (path: Pathname) -> void
+
+    # Gives the file the text of +file+, and leaves +file+. Does nothing when the
+    # two are one file on the disk. Raises Errno::EACCES when the system doesn't
+    # let a build write into the file, or the file has another name on the disk,
+    # which writing would change too.
+    def rewrite: (Pathname file) -> void
+
+    private
+
+    def write: (Pathname file) -> void
+
+    def names: () -> Integer
+  end
+end

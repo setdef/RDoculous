@@ -4,6 +4,9 @@
 module RDoculous
   # A folder as RDoc treats its output folder.
   class RDocFolder
+    # The part of RDoc's message that says why it refuses a folder.
+    REASON: Regexp
+
     @path: String
     @options: RDoc::Options
     @rdoc: RDoc::RDoc
@@ -15,9 +18,6 @@ module RDoculous
     # Error when RDoc would refuse it: when it isn't a folder, or has no
     # created.rid.
     def admit: () -> void
-
-    # The full path of created.rid.
-    def record: () -> String
 
     # Writes created.rid, with +time+ as the time of the run.
     def mark: (Time time) -> void

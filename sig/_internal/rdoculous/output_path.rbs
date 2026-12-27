@@ -6,37 +6,30 @@ module RDoculous
   # site.
   class OutputPath < Data
     # The full path.
-    attr_reader path: String
-
-    # How long a build waits for a file.
-    attr_reader patience: _Patience
+    attr_reader path: Pathname
 
     # The path +path+, a full path.
-    def self.new: (path: String, ?patience: _Patience) -> instance
+    def self.at: (String path) -> OutputPath
 
-    def initialize: (path: String, ?patience: _Patience) -> void
+    # The path +path+, a full path.
+    def self.new: (path: Pathname) -> instance
+
+    def initialize: (path: Pathname) -> void
 
     # The path of +name+ in the folder at this path.
     def beneath: (String name) -> OutputPath
 
-    # Makes a folder at the path, unless one is there. Raises Error at a file or
-    # a link, one to a folder too.
-    def make_folder: () -> void
-
-    # Moves the file at the full path +file+, on the same file system, to this
-    # path, in place of a file that is there. Raises Error as #put does.
-    def receive: (String file) -> void
-
-    # Yields, for the block to put something at the path. While another program
-    # has a file open that the block needs, may wait and yield again. Raises
-    # Error, with the path, when that takes too long, or the block can't do it for
-    # another reason.
-    def put: () { () -> void } -> void
+    # Moves the file at the full path +source+, on the same file system, to this
+    # path, in place of a file that is there. When the system refuses that,
+    # rewrites the OldFile here, and leaves +source+. When +source+ is a folder,
+    # makes one here, unless there is one or a link to one. Raises Error, with
+    # this path, when neither works.
+    def take: (Pathname source) -> void
 
     private
 
-    def wait_out: () { () -> void } -> void
+    def replace_with: (Pathname file) -> void
 
-    def folder?: () -> bool
+    def refuse: (SystemCallError reason) -> bot
   end
 end

@@ -7,19 +7,10 @@
 
 module RDoculous
   class Move < Data.define(:from, :into)
-    def run = Dir.children(from).each { beneath(it).place }
+    def run = names.each { place(it) }
 
-    protected def place = folder? ? merge : into.receive(from)
+    private def names = Dir.glob("**/*", File::FNM_DOTMATCH, base: from)
 
-    private def beneath(name) = with(from: File.join(from, name), into: into.beneath(name))
-
-    private def folder? = File.lstat(from).directory?
-
-    private def merge
-      # Windows doesn't rename a folder while another program has a file in it
-      # open, so each file moves alone.
-      into.make_folder
-      run
-    end
+    private def place(name) = into.beneath(name).take(Pathname(from) + name)
   end
 end

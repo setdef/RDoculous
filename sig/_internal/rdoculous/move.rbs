@@ -5,32 +5,27 @@ module RDoculous
   # A move of what one folder has into another. It replaces the files of the same
   # name there, and leaves the rest.
   class Move < Data
-    # The path that the move is from.
+    # The path of the folder that the move is from.
     attr_reader from: String
 
-    # The path that it leads to.
+    # The path of the folder that it leads to.
     attr_reader into: OutputPath
 
-    # The move of what the folder +from+ has into the folder +into+, which has to
-    # exist, on the same file system.
+    # The move of what the folder +from+ has into the folder +into+, on the same
+    # file system.
     def self.new: (from: String, into: OutputPath) -> instance
 
     def initialize: (from: String, into: OutputPath) -> void
 
-    # Moves each file by itself, and leaves the folders of +from+ empty. Raises
-    # Error at the first file that can't take its place, which leaves the files
-    # before it moved.
+    # Moves each file by itself. Raises Error at the first file that can't take
+    # its place, which leaves the files before it moved. Can leave files in
+    # +from+, and leaves its folders.
     def run: () -> void
-
-    # Moves the file or the folder at +from+ to +into+.
-    def place: () -> void
 
     private
 
-    def beneath: (String name) -> Move
+    def names: () -> Array[String]
 
-    def folder?: () -> bool
-
-    def merge: () -> void
+    def place: (String name) -> void
   end
 end

@@ -7,9 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- When a folder in the output folder is a symbolic link, a build writes into the folder that it leads to, as `rdoc` does. Before, the build stopped with "File exists".
+- On Windows, a build stops at once when another program has a file of the old site open and doesn't let others write to it, even for a moment, as `rdoc` does. Before, it waited up to 10 seconds for the program. [How to fix a build that stops](docs/how-to/fix-a-build-that-stops.md#couldnt-put-the-site-in-place) says what to do, and the message no longer does.
+
 ### Removed
 
 - The list of folders and files whose names differ only in case, which a build printed on a disk that ignores case, as on macOS and Windows. A site that you build there can lose pages on a server that tells case apart, as with `rdoc`, so [build the site that you publish on Linux](docs/reference/site.md#disks-that-ignore-case).
+
+### Fixed
+
+- On Windows, a build finishes when another program has a page of the old site open and lets others write to it, as a program written in Ruby does. The page gets its new text, as with `rdoc`. Before, the build stopped with "couldn't put the site in place: Permission denied".
 
 ## [0.13.0] - 2026-12-27
 
