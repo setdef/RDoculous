@@ -86,11 +86,12 @@
  * desktop and between the hamburger and the search on a narrower screen.
  * Under Aliki's rules it stays on one line, cut short on a narrow screen and
  * running under the search on a desktop, so here it wraps, up to three lines.
+ * A title that fits on one line looks as it does under Aliki's rules. The line
+ * heights are the largest at which three lines of Aliki's sizes fit its header.
  */
 header.top-navbar .navbar-brand {
   display: -webkit-box;
-  font-size: var(--font-size-lg);
-  line-height: 1.15;
+  line-height: 1.05;
   overflow: hidden;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -105,7 +106,7 @@ header.top-navbar .navbar-brand {
   }
 
   header.top-navbar .navbar-brand {
-    font-size: 0.9375rem;
+    line-height: 1.15;
   }
 
   header.top-navbar:has(+ .rdoculous-versions) {

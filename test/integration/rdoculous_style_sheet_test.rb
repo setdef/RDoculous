@@ -38,7 +38,21 @@ class RDoculousStyleSheetTest < Minitest::Test
     assert_match(/line-clamp:\s*3/, brand)
   end
 
+  def test_leaves_the_title_aliki_s_size = refute(rdoculous.scan(/\.navbar-brand\s*\{([^}]*)\}/).flatten.any? { it.include?("font-size") })
+
+  # Aliki's sizes are in rem, of 16 pixels, and its header has a border of one.
+  def test_fits_three_lines_of_the_title_into_aliki_s_header = [/^/, /^  /].each { |start| assert_operator 3 * line(/#{start}header\.top-navbar \.navbar-brand\s*\{[^}]*\}/), :<=, height - 1 }
+
   def test_never_cuts_the_title_on_a_phone = assert_match(/^  \.rdoculous-bar:has\(\.rdoculous-versions\) \.navbar-brand\s*\{[^}]*display:\s*block[^}]*overflow:\s*visible/, rdoculous)
+
+  # The height of a line of the title in pixels, under the rule that +rule+
+  # matches in each style sheet.
+  private def line(rule)
+    size = File.read(ALIKI)[rule][/font-size:\s*var\((--[\w-]+)\)/, 1]
+    File.read(ALIKI)[/#{size}:\s*([\d.]+)rem/, 1].to_f * 16 * rdoculous[rule][/line-height:\s*([\d.]+)/, 1].to_f
+  end
+
+  private def height = File.read(ALIKI)[/--layout-header-height:\s*(\d+)px/, 1].to_i
 
   private def rdoculous = File.read(RDoculous::Theme::STYLESHEET)
 end
