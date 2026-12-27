@@ -97,10 +97,10 @@ task :alibi do
   sh GitLocalVariables.unset, "alibi"
 end
 
-# With a shard and a count of shards, as in `rake "pym[2,4]"`, which CI's jobs
-# run, pym verifies only that shard's files of the scope (tasks/pym/shard.rb),
-# since the whole scope takes too long for one job of CI
-# (docs/contributors/releasing.md).
+# mutation.yml runs it once a week. With a shard and a count of shards, as in
+# `rake "pym[2,4]"`, which its jobs run, pym verifies only that shard's files of
+# the scope (tasks/pym/shard.rb), since the whole scope could take too long for
+# one job (docs/contributors/releasing.md).
 desc "Fail when Poka-Yoke Mutation's miss rate is over andon in .config/pym/config.kdl"
 task :pym, %i[shard shards] do |_, args|
   require_relative "pym/shard"

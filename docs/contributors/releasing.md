@@ -10,12 +10,12 @@ This page is for people who change RDoculous's GitHub Actions workflows or its r
 ## Three workflows
 
 - **Gate** (`gate.yml`) runs the gate on Linux, once for each push to trunk.
-- **CI** (`ci.yml`) runs the gate on Linux and Windows, builds the app for each platform and runs all but the macOS one, and runs Poka-Yoke Mutation. Then it releases, and publishes RDoculous's docs site. Pushes that arrive during a run are tested together in the next one.
+- **CI** (`ci.yml`) runs the gate on Linux and Windows, and builds the app for each platform and runs all but the macOS one. Then it releases, and publishes RDoculous's docs site. Pushes that arrive during a run are tested together in the next one.
 - **Build cop** (`build-cop.yml`) finds and reverts the commit that broke trunk after either of the others fails.
 
 Gate is separate from CI so that each push has a verdict within minutes. GitHub ends a run only when its slowest job ends, and CI's app builds take minutes after the gate. The build cop needs that verdict too, since a red CI run can cover several commits.
 
-Poka-Yoke Mutation takes far longer than the gate, so it runs only in CI, and the release waits for it.
+Poka-Yoke Mutation takes far longer than the gate, so it runs in none of the three, but [once a week](#the-weekly-run-of-poka-yoke-mutation).
 
 ### Tiers of the gate
 
@@ -28,14 +28,6 @@ Nobody can push more often than the commit hook lets them, so the hook runs only
 - **So is the build of RDoculous's site,** `rake site`. A broken link in a doc comment also fails only the Gate run.
 
 To find such a failure before the push, run `rake`.
-
-### Shards of Poka-Yoke Mutation
-
-CI splits Poka-Yoke Mutation's scope into sixteen shards, one job each, because verifying the whole scope with pym 0.2.0 takes about two hours on one runner. More processes in one job wouldn't help, since pym already starts one for each processor.
-
-The longest job should take 30 minutes or less in a usual run, which leaves a slow runner half of the job's 60-minute limit: about one runner in ten takes nearly twice as long as usual for the same shard (checked 2026-12-25 over ten runs). A file's shard comes from its path, so the shards aren't equally long, and one more shard doesn't always shorten the longest.
-
-A later release of pym isn't pinned, since from 0.2.3 on it can count a slow test run as a detected defect ([#218](https://github.com/setdef/RDoculous/issues/218)). Once `mise.toml` has a release that verifies the whole scope on one runner within 30 minutes, go back to one job that runs `rake pym`, and delete this section, `tasks/pym/`, and `test/gate/pym_shard_test.rb`.
 
 ## Releases
 
@@ -54,6 +46,20 @@ A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and 
 CI doesn't run on macOS, since GitHub often has no macOS runner for a job, and a release would wait for one. `macos.yml` runs the gate on macOS, builds the app there, and runs it from its archive, once a week and when a maintainer starts it, so that a change that breaks RDoculous on macOS doesn't go unnoticed. Nothing waits for it: no push, no release, and not the build cop, which reads only the runs of CI and Gate. It also uploads the app's gems, compiled for macOS, which CI [builds the macOS app from](building-the-app.md#the-macos-app-is-built-on-linux). Start it by hand [before you move Fledge or a gem with an extension](building-the-app.md#before-you-move-fledge-or-a-gem-with-an-extension).
 
 A failed run doesn't file an issue. GitHub notifies the account that created the workflow, or that changed its cron line since, and, for a run started by hand, whoever started it. Anyone else finds the failure among the workflow's runs in the repository's Actions tab.
+
+## The weekly run of Poka-Yoke Mutation
+
+Poka-Yoke Mutation runs the tests once for each defect it puts into the code. Over all of `lib/`, that takes between 160 and 210 minutes of a runner's time (checked 2026-12-27 over eight runs), and setdef's repositories share GitHub's runners. So `mutation.yml` runs it once a week, on a schedule and in no other way: a person can't start it, running an ended run's jobs again verifies nothing, and no push or release waits for it.
+
+What it finds goes into one issue, "What the weekly mutation testing found". Each run that finds a defect no test rejects comments there, or opens the issue, and the next run that finds none closes it. A run that couldn't finish comments there too, and GitHub shows it as failed. A run that finished passes whatever it found, because GitHub shows its result on trunk's newest commit, which isn't at fault for the defects.
+
+To answer a defect, add or change a test that rejects it, or change the code so that the defect can't be there. Check the answer without Poka-Yoke Mutation: make the change that the issue shows, run the tests, see one fail, and undo the change.
+
+### Shards
+
+`mutation.yml` splits the scope into four shards, one job each, because GitHub ends a job after six hours. A usual run of the longest shard takes up to 90 minutes, and about one runner in ten takes nearly twice as long as usual for the same shard (checked 2026-12-25 over ten runs), so one job for the whole scope could reach that limit. More processes in one job wouldn't help, since pym already starts one for each processor. The jobs run one after another, so that the run never holds more than one runner. A file's shard comes from its path, so the shards aren't equally long.
+
+A later release of pym isn't pinned, since from 0.2.3 on it can count a slow test run as a detected defect ([#218](https://github.com/setdef/RDoculous/issues/218)). Once `mise.toml` has a release that verifies the whole scope on one runner within two hours, go back to one job that runs `rake pym`, and delete this section, `tasks/pym/`, and `test/gate/pym_shard_test.rb`.
 
 ## The workflow that projects call
 
@@ -80,13 +86,13 @@ To publish the site again, put the cause right, then run only the failed run's D
 
 ## Traps
 
-- **Don't rename a job, add a shard, or change a matrix row's platform while trunk is red.** The build cop judges a red batch by the names of the jobs that failed.
+- **Don't rename a job of CI or Gate, or change a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed.
 - **Moving or renaming `github-pages.yml` breaks every caller,** since GitHub doesn't follow a reusable workflow that moved. So does dropping the `x86_64-linux` row from CI's `app` job, or renaming its archive or the folder inside it, which the workflow installs.
 - **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment's secrets include the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
 - **Never write a higher version into `version.rb` by hand.** Cutter would stop releasing until the changelog calls for a higher one.
-- **Keep the hidden line that starts the Docs site issue's body** when you edit the issue. CI finds the issue by that line, and opens another at the next failure without it.
-- **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml`, `ci.yml`, and `macos.yml`, and in `ci.yml`'s `app` job, the URL that the "Start manylinux" step downloads mise from and each Linux row's `mise` archive and its `mise-sha256`. Move them together.
+- **Keep the hidden line that starts the body of the Docs site issue, and of the mutation testing one,** when you edit the issue. The workflow finds its issue by that line, and opens another without it.
+- **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml`, `ci.yml`, `macos.yml`, and `mutation.yml`, and in `ci.yml`'s `app` job, the URL that the "Start manylinux" step downloads mise from and each Linux row's `mise` archive and its `mise-sha256`. Move them together.
 - **`Gemfile.lock` lists every platform that CI and `macos.yml` build on,** since both install with `BUNDLE_FROZEN`.
 - **`macos.yml` repeats steps of CI's `app` job.** Make a change to one of those steps in both.
-- **`pym` by name runs the newest release its Ruby has,** and the Ruby that `mise.toml` pins also has the releases that other projects with the same pin install. So `rake pym` asks RubyGems for the release `mise.toml` pins. To verify by hand, do the same: `pym "_${RDOCULOUS_PYM_VERSION}_" verify`, under mise.
-- **When you move Poka-Yoke Mutation to a later release,** read its changelog for options that `.config/pym/config.kdl` uses.
+- **`pym` by name runs the newest release its Ruby has,** and the Ruby that `mise.toml` pins also has the releases that other projects with the same pin install. So `rake pym` asks RubyGems for the release `mise.toml` pins.
+- **When you move Poka-Yoke Mutation to a later release,** read its changelog for options that `.config/pym/config.kdl` uses, and for changes to its clear-text log, which `mutation.yml` reads.

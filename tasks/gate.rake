@@ -8,7 +8,7 @@ require "open3"
 # Each check of the gate reads the tree and writes only what no other check
 # reads, so they can run in any order, and at once. Poka-Yoke Mutation runs the
 # whole suite once for each mutant, which takes far longer, so `rake pym` runs
-# apart from the gate, after the work it checks.
+# apart from the gate, once a week (mutation.yml).
 
 # The checks that run before every commit, so they have to take under a minute.
 # docs/contributors/releasing.md says what goes in which tier.

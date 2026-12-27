@@ -3,9 +3,8 @@
 
 # The full build, for pushes to trunk in batches, for each pushed version
 # tag, and for runs that Cutter's workflows start: the gate on Linux and
-# Windows, and the app built on each and run from its archive; the macOS app,
-# built on Linux; and the verification of the tests by Poka-Yoke Mutation. Its
-# last job calls Cutter's release workflow, which
+# Windows, and the app built on each and run from its archive; and the macOS
+# app, built on Linux. Its last job calls Cutter's release workflow, which
 # releases the run's commit when every other job passed and CHANGELOG.md
 # lists something new. docs/contributors/releasing.md says how it fits
 # with the Gate workflow (gate.yml) and the build cop (build-cop.yml).
@@ -308,55 +307,6 @@ jobs:
           overwrite: true
           compression-level: 0
 
-  # Poka-Yoke Mutation runs the tests once for each defect it puts into the
-  # code, far longer than the gate takes, so it runs apart from the gate, on
-  # Linux alone. `rake pym` fails when the miss rate is over andon in
-  # .config/pym/config.kdl, and the release waits for it. pym already runs
-  # as many processes as a runner has processors, so each job verifies one
-  # shard of the scope (tasks/pym/shard.rb), and the jobs run at once. To
-  # split the scope further, add a shard to the list.
-  # docs/contributors/releasing.md says why there are shards, and how many.
-  pym:
-    name: Poka-Yoke Mutation (shard ${{ matrix.shard }})
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      # As in gate.yml.
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
-        env:
-          LOCKS: ${{ hashFiles('Gemfile.lock') }}
-        with:
-          version: 2026.12.7
-          install: false
-          cache_save_post: true
-          cache_key: "{{default}}-{{env.LOCKS}}"
-
-      - name: Set up
-        run: bin/setup
-
-      - name: Verify the tests
-        env:
-          SHARD: ${{ matrix.shard }}
-          SHARDS: ${{ strategy.job-total }}
-        run: mise x -- bundle exec rake "pym[${SHARD},${SHARDS}]"
-
-      # The log lists each defect that no test rejected, for whoever
-      # answers a failed run.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ always() }}
-        with:
-          name: poka-yoke-mutation-log-${{ matrix.shard }}
-          path: reports/mutation/
-          if-no-files-found: ignore
-
   # Every platform's archive in the one artifact that the release job
   # publishes. Its pattern leaves out Cutter's cutter-version artifact.
   collect:
@@ -383,7 +333,7 @@ jobs:
   # nothing, passes no environment.
   release:
     name: Release
-    needs: [version, zero, app, mac-app, collect, pym]
+    needs: [version, zero, app, mac-app, collect]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
     permissions:

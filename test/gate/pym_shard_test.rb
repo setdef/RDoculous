@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require "ferro/kdl"
-require "yaml"
 require_relative "../test_helper"
 require_relative "../../tasks/pym/shard"
 
@@ -36,15 +35,5 @@ class PymShardTest < Minitest::Test
     scope = document.nodes.find { it.name.value == "scope" }
 
     assert_equal [PymShard::SCOPE], scope.entries.map { it.value.as_string.to_s }
-  end
-
-  def test_ci_runs_every_shard_once
-    job = YAML.safe_load_file(File.join(ROOT, ".github/workflows/ci.yml")).dig("jobs", "pym")
-    shards = job.dig("strategy", "matrix", "shard")
-    step = job["steps"].find { it["run"]&.include?("rake") }
-
-    assert_equal (1..(shards.size)).to_a, shards
-    assert_equal({ "SHARD" => "${{ matrix.shard }}", "SHARDS" => "${{ strategy.job-total }}" }, step["env"])
-    assert_includes step["run"], %(rake "pym[${SHARD},${SHARDS}]")
   end
 end
