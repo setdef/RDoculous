@@ -22,8 +22,6 @@ module RDoculous
 
       def address(page = "") = location.address(page)
 
-      def addressed? = location.addressed?
-
       def beside_versions = style.theme.beside_versions
 
       def showing(version, folder = version.folder) = with(switcher: switcher.showing(version), location: location.at(folder))

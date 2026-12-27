@@ -9,8 +9,5 @@ module RDoculous
 
     # Nil.
     def address: (SiteFolder _folder, String _page) -> nil
-
-    # False.
-    def addressed?: () -> false
   end
 end

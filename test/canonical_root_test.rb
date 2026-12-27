@@ -24,7 +24,5 @@ class CanonicalRootTest < Minitest::Test
 
   def test_gives_no_address_without_the_setting = assert_nil RDoculous::NoCanonicalRoot::NONE.address(TRUNK, "index.html")
 
-  def test_addresses_the_pages_of_each_folder_only_with_the_setting = assert_equal [true, false], [root("https://example.com"), RDoculous::NoCanonicalRoot::NONE].map(&:addressed?)
-
   private def root(url) = RDoculous::CanonicalRoot.new(url)
 end

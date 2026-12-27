@@ -33,7 +33,7 @@ module RDoculous
     private def copyable?
       # A page leads to the site's other folders by its own folder's depth, and
       # gives that folder's address.
-      !(@look.addressed? || at_root?)
+      !(@look.address || at_root?)
     end
 
     private def at_root? = [folder, @version.folder].any?(&:root?)

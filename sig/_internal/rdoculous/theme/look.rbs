@@ -51,9 +51,6 @@ module RDoculous
       # itself. Nil when pages don't give one.
       def address: (?String page) -> String?
 
-      # Whether the pages give canonical addresses.
-      def addressed?: () -> bool
-
       # What the site holds for the theme besides its versions' docs.
       def beside_versions: () -> Array[_SitePart]
 
