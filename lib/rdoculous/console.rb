@@ -6,14 +6,17 @@
 #++
 
 module RDoculous
-  class Console < Data.define(:out, :err)
-    def say(message) = err.puts("rdoculous: #{message}")
-
-    def show(text)
-      out.puts(text)
-      # Into a pipe or a file, Ruby would write this after everything that a
-      # build says.
-      out.flush
+  class Console
+    def initialize(out:, err:)
+      @out = out
+      @err = err
+      @endings = []
     end
+
+    def say(message) = @err.puts("rdoculous: #{message}")
+
+    def end_with(text) = @endings << text
+
+    def finish = @endings.each { @out.puts(it) }
   end
 end

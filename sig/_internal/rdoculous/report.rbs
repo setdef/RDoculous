@@ -18,8 +18,8 @@ module RDoculous
     # Says each thing that the docs with +added+ leave out, and why.
     def left_out: (Additions added) -> void
 
-    # Shows what +rdoc+, a finished run, counted, as RDoc prints it. Shows nothing
-    # for a release.
+    # Has the build end with what +rdoc+, a finished run, counted, as RDoc prints
+    # it, unless the version is a release.
     def counts: (RDoc::RDoc rdoc) -> void
   end
 end

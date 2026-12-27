@@ -11,6 +11,7 @@ module RDoculous
       checkout = Checkout.at(folder, output:)
       checkout.announce(console)
       site(checkout).build
+      console.finish
     end
 
     private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output:, console:)

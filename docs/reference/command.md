@@ -96,7 +96,7 @@ Print the version of RDoculous.
 ## Output
 
 - **On standard error,** a build prints its progress, and the reason when it fails.
-- **On standard output,** it prints what RDoc counts in trunk, as `rdoc` does: the files, the classes, the methods, and how much of the code has comments. A site without trunk's docs has no counts, since nobody can add a comment to a release. Some of RDoc's warnings are on standard output too, and so is what `--help` and `--version` print.
+- **On standard output,** it ends with what RDoc counts in trunk, as `rdoc` does: the files, the classes, the methods, and how much of the code has comments. A build that fails doesn't print them, and neither does one of a site without trunk's docs, since nobody can add a comment to a release. Some of RDoc's warnings are on standard output too, and so is what `--help` and `--version` print.
 
 ## Exit statuses
 

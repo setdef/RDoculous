@@ -10,7 +10,10 @@ module RDoculous
     # Reports nothing.
     def say: (String _message) -> nil
 
-    # Shows nothing.
-    def show: (String _text) -> nil
+    # Keeps nothing.
+    def end_with: (String _text) -> nil
+
+    # Writes nothing.
+    def finish: () -> nil
   end
 end

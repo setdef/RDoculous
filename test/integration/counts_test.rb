@@ -30,21 +30,17 @@ class CountsTest < Minitest::Test
     assert_empty build
   end
 
-  def test_prints_them_as_soon_as_trunk_is_built
-    log = Log.new
+  def test_ends_a_build_with_them
+    log = StringIO.new
     run_build(out: log, err: log)
 
-    assert_match(/building trunk\n\nFiles: .*rdoculous: wrote the site/m, log.string)
+    assert_match(/^rdoculous: building trunk\n.*^rdoculous: wrote the site to .*\n\nFiles: .*\nElapsed: .*\n\z/m, log.string)
   end
 
-  # Gets what a program writes only once the program flushes it, as a pipe does.
-  class Log < StringIO
-    def puts(text) = text.start_with?("rdoculous: ") ? super : @held = text
+  def test_prints_none_when_the_build_fails
+    @repository.write("README.rdoc" => "= Shop\n\n{Gone}[gone.html]\n").commit
 
-    def flush
-      write(@held)
-      super
-    end
+    assert_empty(StringIO.new.tap { |out| assert_equal 1, RDoculous::CommandLine.new(out:, err: StringIO.new, folder: @repository.root).run(["build"]) }.string)
   end
 
   private def settings(text) = @repository.write(RDoculous::SettingsFile::PATH => text)

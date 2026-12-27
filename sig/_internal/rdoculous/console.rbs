@@ -7,27 +7,30 @@ module RDoculous
     # Reports +message+, a line of what the build does or leaves out.
     def say: (String message) -> void
 
-    # Shows +text+, what a build finds out.
-    def show: (String text) -> void
+    # Keeps +text+ for the end of the build. A build that fails doesn't write
+    # it.
+    def end_with: (String text) -> void
+
+    # Writes what the build ends with. Call it once, when the build is done.
+    def finish: () -> void
   end
 
   # The console that started a build. It satisfies _Console.
-  class Console < Data
-    # Standard output.
-    attr_reader out: IO | StringIO
-
-    # Standard error.
-    attr_reader err: IO | StringIO
+  class Console
+    @out: IO | StringIO
+    @err: IO | StringIO
+    @endings: Array[String]
 
     # The console with the standard output +out+ and the standard error +err+.
-    def self.new: (out: IO | StringIO, err: IO | StringIO) -> instance
-
     def initialize: (out: IO | StringIO, err: IO | StringIO) -> void
 
     # Writes +message+ on standard error, after the name of the command.
     def say: (String message) -> void
 
-    # Writes +text+ on standard output at once.
-    def show: (String text) -> void
+    # Keeps +text+ for #finish.
+    def end_with: (String text) -> void
+
+    # Writes each text of #end_with on standard output, as it is.
+    def finish: () -> void
   end
 end

@@ -94,7 +94,7 @@ rdoculous build
 ```
 <!-- SPDX-SnippetEnd -->
 
-After a few seconds, the output ends with where the site is:
+After a few seconds, we see where the site is:
 
 <!--
 SPDX-SnippetBegin
@@ -103,6 +103,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```text
 rdoculous: building trunk
+rdoculous: wrote the site to /home/you/teapot/tmp/site
 
 Files:      2
 
@@ -116,11 +117,10 @@ Total:      2 (0 undocumented)
 100.00% documented
 
 Elapsed: 0.2s
-rdoculous: wrote the site to /home/you/teapot/tmp/site
 ```
 <!-- SPDX-SnippetEnd -->
 
-In the middle, RDoc counts our code. Our class and its method both have a comment, so all of it is documented.
+The rest is RDoc, counting our code. Our class and its method both have a comment, so all of it is documented.
 
 Open `tmp/site/index.html` in your browser. The page is titled "teapot documentation", and it lists one version, **trunk (latest)**. [Trunk is what RDoculous calls your latest commit](../explanation/versions.md#trunk-and-latest).
 
@@ -229,7 +229,7 @@ rdoculous build
 ```
 <!-- SPDX-SnippetEnd -->
 
-This time the build fails. After the counts, it prints:
+This time the build fails:
 
 <!--
 SPDX-SnippetBegin
@@ -237,6 +237,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```text
+rdoculous: building trunk
 rdoculous: trunk/README_md.html links to docs/brewin.md, which leads nowhere
 rdoculous: trunk/index.html links to docs/brewin.md, which leads nowhere
 ```

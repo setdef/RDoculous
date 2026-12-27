@@ -10,6 +10,6 @@ module RDoculous
     def left_out(added) = added.left_out.each { console.say "#{version.label}: #{it}" }
 
     # Nobody can document what a release left without a comment.
-    def counts(rdoc) = (console.show("\n#{rdoc.stats.summary}") unless version.released?)
+    def counts(rdoc) = (console.end_with("\n#{rdoc.stats.summary}") unless version.released?)
   end
 end

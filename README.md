@@ -51,7 +51,7 @@ git tag v1.0.0
 ```
 <!-- SPDX-SnippetEnd -->
 
-With RDoculous [installed](#installation), run `rdoculous build` there. It builds the project's site, prints how much of your code has comments, and ends with where the site is:
+With RDoculous [installed](#installation), run `rdoculous build` there. It builds the project's site, and prints:
 
 <!--
 SPDX-SnippetBegin
@@ -59,9 +59,13 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```text
+rdoculous: building v1.0.0
+rdoculous: building trunk
 rdoculous: wrote the site to /home/you/teapot/tmp/site
 ```
 <!-- SPDX-SnippetEnd -->
+
+After that, it counts your classes and methods as `rdoc` does, and says that they're `100.00% documented`.
 
 Open `tmp/site/index.html` in a browser. The page lists v1.0.0 and trunk, which is RDoculous's word for your latest commit. Each leads to the README, and to a page for the class `Teapot` with your comments on it. If you give `Teapot` another method, commit, and build again, trunk's docs have the method and those of v1.0.0 don't.
 
