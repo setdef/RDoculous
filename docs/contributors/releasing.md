@@ -31,7 +31,7 @@ To find such a failure before the push, run `rake`.
 
 ## Releases
 
-Nobody tags or publishes by hand. Cutter releases a passing CI run on trunk when `CHANGELOG.md` lists something under `## [Unreleased]`, so an entry there is a request to release. Cutter tags the commit in that run, so CI doesn't run for the tag, and a tag that a person pushes releases nothing. To land a change that shouldn't release yet, land it without its entry, or behind a flag.
+Nobody tags or publishes by hand. Cutter releases a passing CI run on trunk, or on [a `release/` branch](#a-patch-of-an-older-version), when `CHANGELOG.md` lists something under `## [Unreleased]`, so an entry there is a request to release. Cutter tags the commit in that run, so CI doesn't run for the tag, and a tag that a person pushes releases nothing. To land a change that shouldn't release yet, land it without its entry, or behind a flag.
 
 Before a release, Cutter writes its version into `version.rb`, `Gemfile.lock`, and the lines of the how-to guides that give it, all in one commit before the tag. So the docs built from a release's tag give that release. If Cutter wrote the guides after the release, the tag's docs would give the version before. From the version's commit until its release, trunk's guides give a version that nobody can install yet.
 
@@ -67,14 +67,24 @@ So a run that Cutter starts is in the concurrency group of the pushes, where it 
 
 GitHub sometimes starts the run that Cutter asked for at the commit before Cutter's. Once that run passes, Cutter finds that the version commit on trunk's tip has no run, and starts CI there.
 
-When GitHub fails a request, the release job passes with a warning, and the next run for trunk releases what it left. To release before the next push, start CI: `gh workflow run ci.yml --ref trunk`. When a later run can't put it right, Cutter files an issue that says what to do.
+When GitHub fails a request, the release job passes with a warning, and the next run for the branch releases what it left. To release before the next push, start CI: `gh workflow run ci.yml --ref trunk`. When a later run can't put it right, Cutter files an issue that says what to do.
+
+### A patch of an older version
+
+To fix a version that trunk has moved past, such as 0.11 once trunk has released 0.12.0, fix the bug on trunk first. Then cherry-pick the fix with `git cherry-pick -x` onto a branch named `release/0.11`, cut from 0.11's newest tag. Below 1.0.0, a person does both, since Cutter carries fixes to release branches only from 1.0.0 on. From a passing run of CI on the branch, Cutter releases the next patch, such as `v0.11.2`, in [the runs of a release](#the-runs-of-a-release), and dates it in the changelogs of the branch and of trunk.
+
+- **Cut the branch only once trunk has released a later minor version.** Before that, an addition or a fix on trunk calls for the same patch as one on the branch. Once the branch releases that patch, trunk can't release until its changelog calls for the next minor version.
+- **A release branch releases patches alone.** It releases nothing while its changelog has a new entry that calls for the next minor version, one marked `**Breaking:**` or listed under `### Removed`.
+- **A branch runs the workflows and the `.config/cutter.yml` that it has,** and Cutter releases from a `release/0.Y` branch only from 2.9.0 on. When the tag's pins are older, the first push brings them up to trunk's, with the settings that go with them.
+- **After a yank, put the fix in the first push.** When the newest tag has no release on GitHub, Cutter counts its entries as unreleased, so a push of the pins alone would release the next patch without the fix.
+- **The docs site and GitHub's latest release don't move.** Only a release from trunk publishes the site, so the patch's docs reach it with trunk's next release. The latest release stays the highest version.
 
 ### Stopping a release
 
-Until Cutter tags a commit, a push to trunk can stop the commit's release, even while its run of CI goes on. Cutter looks at trunk's tip right before it makes the tag.
+Until Cutter tags a commit, a push to the commit's branch, trunk or a `release/` one, can stop its release, even while its run of CI goes on. Cutter looks at the branch's tip right before it makes the tag.
 
 - **To take one change out, revert its whole commit with `git revert`.** Cutter then doesn't release any commit that contains the change, and the next run that passes releases the others. You may reword the message, as to `revert: <description>`, but keep git's line `This reverts commit <SHA>.`, since Cutter tells a revert by it. A fix on top of the commit doesn't stop its release.
-- **To hold every release, add `release-without-tag: false` to `.config/cutter.yml`.** Do that when you don't know which commit is at fault, or when git stops the revert at a conflict, since Cutter may not take a revert that you finished by hand for one. Take the line out to release again.
+- **To hold every release from the branch, add `release-without-tag: false` to `.config/cutter.yml`.** Do that when you don't know which commit is at fault, or when git stops the revert at a conflict, since Cutter may not take a revert that you finished by hand for one. Take the line out to release again.
 
 If Cutter has written the version into the files by then, they may give a higher version than the changes that are left call for, as when you revert the only breaking one. Cutter never lowers a version, so it releases nothing until you also revert its commit `chore: write vX.Y.Z into the version files`.
 
