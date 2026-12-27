@@ -46,7 +46,7 @@ section "Examples" path="examples/**" with-files="rb"
 In a Git repository, the project's root is the nearest folder with a `.config/rdoculous/config.kdl`, committed or not, from the folder where you run `rdoculous build` up to the repository's root. When no folder has one, it's the repository's root. [Outside a Git repository](site.md#outside-a-git-repository), it's the folder where you run the command.
 
 - **Every path in the settings starts from the project's root,** even when you give the file with [`--config`](command.md#--config-file), which replaces the settings and not the root.
-- **The root is the same folder in every version.** RDoculous reads no file outside it, so [the docs come from the folder's README, `docs/`, `lib/`, and `sig/`](site.md#files-that-get-pages).
+- **The root is the same folder in every version.** RDoculous never publishes a file from outside it: [the docs come from the folder's README, `docs/`, `lib/`, and `sig/`](site.md#files-that-get-pages).
 
 So a repository that holds several gems can have a site for each. Put a settings file in each gem's folder, with [`tags`](#tags) for that gem's releases, and build from the folder:
 
