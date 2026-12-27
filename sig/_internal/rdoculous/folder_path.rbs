@@ -18,6 +18,10 @@ module RDoculous
     # Whether +file+, a full path, is inside the folder, at any depth.
     def holds?: (String file) -> bool
 
+    # +file+, a full path inside the folder. For any other, raises Error with the
+    # message that the block gives.
+    def confine: (String file) { () -> String } -> String
+
     # The path in the folder of +file+, a full path. That of a file outside the
     # folder stays full.
     def relative: (String file) -> String

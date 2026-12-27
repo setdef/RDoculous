@@ -22,6 +22,6 @@ module RDoculous
       file
     end
 
-    private def inside(path) = File.expand_path(path, @folder.path).tap { raise Error, "#{path} names a file outside the version's folder" unless @folder.holds?(it) }
+    private def inside(path) = @folder.confine(File.expand_path(path, @folder.path)) { "#{path} names a file outside the version's folder" }
   end
 end

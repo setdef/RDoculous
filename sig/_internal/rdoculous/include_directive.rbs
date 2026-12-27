@@ -24,8 +24,10 @@ module RDoculous
 
     private
 
+    def confined: (String? file) -> String?
+
     def root: () -> FolderPath
 
-    def outside: () -> Error
+    def outside: () -> String
   end
 end

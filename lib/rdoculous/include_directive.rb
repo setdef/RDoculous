@@ -7,10 +7,12 @@
 
 module RDoculous
   class IncludeDirective < Data.define(:name, :page, :path)
-    def found = yield&.tap { raise outside unless root.holds?(it) }
+    def found = confined(yield)
+
+    private def confined(file) = (root.confine(file) { outside } if file)
 
     private def root = path.root
 
-    private def outside = Error.new("#{root.relative(page)} includes #{name}, which is outside the version's files")
+    private def outside = "#{root.relative(page)} includes #{name}, which is outside the version's files"
   end
 end

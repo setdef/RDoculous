@@ -9,6 +9,8 @@ module RDoculous
   class FolderPath < Data.define(:path)
     def holds?(file) = File.expand_path(file).start_with?(prefix)
 
+    def confine(file) = holds?(file) ? file : raise(Error, yield)
+
     def relative(file) = File.expand_path(file).delete_prefix(prefix)
 
     private def prefix = File.join(path, "")
