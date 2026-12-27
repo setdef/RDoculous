@@ -5,12 +5,6 @@ module RDoculous
   # A path pattern in a project's settings, from the project's root, with
   # Glob's wildcards.
   class PathPattern < Data
-    # Matches the text before a pattern's first wildcard.
-    FIXED: Regexp
-
-    # Matches the text before a pattern's first wildcard, up to its last slash.
-    FOLDERS: Regexp
-
     # The patterns that the arguments of +settings+ give, in order.
     def self.all: (Array[Setting] settings) -> Array[PathPattern]
 
@@ -26,14 +20,8 @@ module RDoculous
     # that it is in.
     def covers?: (String path) -> bool
 
-    # The names before the first wildcard, outermost first, the last of which
-    # may be only the start of a name. For a pattern that starts with a
-    # wildcard, every name in it.
-    def base: () -> Array[String]
-
-    # The names of the folders that hold every file the pattern covers,
-    # outermost first: the whole names before the first wildcard.
-    def folders: () -> Array[String]
+    # The part before the first wildcard.
+    def stem: () -> Stem
 
     private
 

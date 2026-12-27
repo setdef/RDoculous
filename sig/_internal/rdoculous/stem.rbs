@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The part of a path pattern before its first wildcard.
+  class Stem < Data
+    # Matches the text before a pattern's first wildcard.
+    FIXED: Regexp
+
+    # Matches the text before a pattern's first wildcard, up to its last slash.
+    FOLDERS: Regexp
+
+    # The pattern's whole text.
+    attr_reader pattern: String
+
+    # The stem of +pattern+.
+    def self.new: (pattern: String) -> instance
+
+    def initialize: (pattern: String) -> void
+
+    # The names before the first wildcard, outermost first, the last of which
+    # may be only the start of a name. For a pattern that starts with a
+    # wildcard, every name in it.
+    def names: () -> Array[String]
+
+    # The names of the folders that hold every file the pattern covers,
+    # outermost first: the whole names before the first wildcard.
+    def folders: () -> Array[String]
+  end
+end

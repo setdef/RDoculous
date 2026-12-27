@@ -70,11 +70,15 @@ module RDoculous
     def catch_all?: () -> bool
 
     # The title, or else the text that the naming's calls give the folder at
-    # PathPattern#base.
+    # Stem#names.
     def anchor_text: () -> String
 
-    # The folder at PathPattern#folders, which holds +pages+, with a folder of
-    # each group that holds any.
+    # The folder at Stem#folders, which holds +pages+, with a folder of each
+    # group that holds any.
     def folder: (Array[Page] pages) -> Folder
+
+    private
+
+    def stem: () -> Stem
   end
 end

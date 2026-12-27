@@ -15,8 +15,10 @@ module RDoculous
 
     def catch_all? = false
 
-    def anchor_text = title || naming.calls.folder(pattern.base)
+    def anchor_text = title || naming.calls.folder(stem.names)
 
-    def folder(pages) = Folder.of(self, pattern.folders, pages)
+    def folder(pages) = Folder.of(self, stem.folders, pages)
+
+    private def stem = pattern.stem
   end
 end

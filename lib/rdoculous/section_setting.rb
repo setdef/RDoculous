@@ -31,7 +31,7 @@ module RDoculous
 
     private def referenced = @setting.off?("reference") ? FileTypes::NONE : EveryFile
 
-    private def folders = pattern&.folders || []
+    private def folders = pattern&.stem&.folders || []
 
     private def groups = Holders.new(all: Group.sections(@setting.children.fetch("group", []), @calls, around_groups))
 
