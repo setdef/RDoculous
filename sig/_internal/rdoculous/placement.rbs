@@ -21,8 +21,18 @@ module RDoculous
     def self.surroundings: () -> Surroundings
   end
 
+  # What Placement needs of the options of a run.
+  interface _RunOptions
+    # The folder that the run's files are under.
+    def root: () -> Pathname
+
+    # The folders that RDoc looks in for the file given in an :include:
+    # directive, after the folder of the file that holds the directive.
+    def rdoc_include: () -> Array[String]
+  end
+
   # Keeps, in a run's options, the part of a version that the run renders.
-  module Placement
+  module Placement : _RunOptions
     @part: _Placing?
 
     # Sets the part that the run renders.
@@ -36,6 +46,10 @@ module RDoculous
 
     # The repository around the project's root.
     def surroundings: () -> Surroundings
+
+    # The folders that RDoc looks in for an included file, which know the run's
+    # root.
+    def rdoc_include: () -> IncludePath
 
     private
 

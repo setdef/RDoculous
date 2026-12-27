@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The folders that RDoc looks in for the file given in an :include:
+  # directive, after the folder of the file that holds the directive.
+  #
+  # RDoc hands its preprocessor nothing else of a run but this list, so the list
+  # knows the run's root.
+  class IncludePath < SimpleDelegator
+    @root: String
+
+    # The path of +folders+, in a run whose files are under +root+.
+    def initialize: (Array[String] folders, root: String) -> void
+
+    # Whether +file+ is under the root, at any depth, as its path says: links
+    # aren't followed.
+    def holds?: (String file) -> bool
+
+    # The path of +file+ from the root. It starts with .. for a file outside
+    # the root.
+    def relative: (String file) -> String
+  end
+end

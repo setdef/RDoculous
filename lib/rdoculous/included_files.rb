@@ -7,14 +7,10 @@
 
 module RDoculous
   module IncludedFiles
-    def find_include_file(name) = super&.tap { raise Error, "#{page} includes #{name}, which is outside the version's files" unless inside?(it) }
+    def find_include_file(name) = super&.tap { raise Error, "#{page} includes #{name}, which is outside the version's files" unless @include_path.holds?(it) }
 
-    private def inside?(file) = File.expand_path(file).start_with?(File.join(File.expand_path(root), ""))
-
-    private def page = Pathname(@input_file_name).relative_path_from(root).to_s
+    private def page = @include_path.relative(@input_file_name)
 
     private def warn(message) = super(message.gsub(@input_file_name, page))
-
-    private def root = @include_path.last
   end
 end

@@ -108,6 +108,7 @@ class ListingTest < Minitest::Test
     end
     path = File.join(run, name)
     options = RDoc::Options.new.tap { it.place(part) }
+    options.root = Pathname(run)
     options.rdoc_include = [run]
     top_level = RDoc::Store.new(options).add_file(path, relative_name: name)
     made = RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))

@@ -21,6 +21,8 @@ module RDoculous
 
     def surroundings = part.surroundings
 
+    def rdoc_include = IncludePath.new(super, root: root.to_s)
+
     private def part = @part || Unplaced
   end
 end

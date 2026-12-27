@@ -61,6 +61,9 @@ module RDoc
     # The address of the docs' root that pages give as canonical, or nil.
     attr_accessor canonical_root: String?
 
+    # The folder that the run's files are under.
+    def root: () -> Pathname
+
     # The folders that RDoc looks in for the file given in an :include:
     # directive, after the folder of the file that holds the directive.
     def rdoc_include: () -> Array[String]
@@ -612,7 +615,7 @@ module RDoc
       # The reader of the directives in the file +input_file_name+, which looks
       # for an included file beside that file and then in each of
       # +include_path+.
-      def initialize: (String input_file_name, Array[String] include_path) -> void
+      def initialize: (String input_file_name, ::RDoculous::IncludePath include_path) -> void
 
       # The text of the file given as +name+ in an :include: directive, with
       # +indent+ before each line, read as +encoding+, or an empty string,

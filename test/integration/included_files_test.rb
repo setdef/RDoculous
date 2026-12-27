@@ -49,7 +49,7 @@ class IncludedFilesTest < Minitest::Test
     assert_equal "Couldn't find file to include 'doc/guide.rdoc.missing' from doc/guide.rdoc\n", warning.message
   end
 
-  private def included(name, include_path = [@root]) = RDoc::Markup::PreProcess.new(page, include_path).include_file(name, "", Encoding::UTF_8)
+  private def included(name, folders = [@root]) = RDoc::Markup::PreProcess.new(page, RDoculous::IncludePath.new(folders, root: @root)).include_file(name, "", Encoding::UTF_8)
 
   private def page = File.join(@root, "doc", "guide.rdoc")
 
