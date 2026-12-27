@@ -7,30 +7,17 @@ module RDoculous
     # The file's path from the project's root.
     PATH: String
 
-    # The options of a project without the file.
-    NONE: RDocOptions
-
     @text: String
 
-    # The options in the file of +folder+, as it is on disk, or NONE.
+    # The options in the file of +folder+, as it is on disk.
     def self.in: (String folder) -> RDocOptions
 
-    # RDoc's defaults with the options in the file of +folder+ in place of them.
-    # Raises Error when RDoc can't read the file.
-    #
-    # Not for use in threads: it changes the current folder while RDoc reads.
-    def self.load_from: (String folder) -> RDoc::Options
-
-    # The options in a file that contains +text+.
+    # The options in a file that contains +text+, which is empty without a file.
     def initialize: (String text) -> void
 
     # RDoc's defaults with the options in place of them, as a run of rdoc has
     # them before it reads its command line. A run changes its options, so each
-    # call reads them again, as .load_from does.
+    # call reads them again, as Folder#options does.
     def loaded: () -> RDoc::Options
-
-    private
-
-    def written: (String folder) -> String
   end
 end

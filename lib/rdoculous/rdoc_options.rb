@@ -11,20 +11,10 @@ module RDoculous
   class RDocOptions
     PATH = ".rdoc_options"
 
-    def self.in(folder) = File.join(folder, PATH).then { File.file?(it) ? new(File.binread(it)) : NONE }
-
-    def self.load_from(folder)
-      # RDoc reads the file in the current folder, and no other, and finds a
-      # fault in exclude only once it needs the patterns.
-      Dir.chdir(folder) { Refusal.guard { RDoc::Options.load_options.tap(&:exclude) } }
-    end
+    def self.in(folder) = new(Folder.new(folder).text)
 
     def initialize(text) = @text = text
 
-    def loaded = Dir.mktmpdir { RDocOptions.load_from(written(it)) }
-
-    private def written(folder) = folder.tap { File.binwrite(File.join(it, PATH), @text) }
-
-    NONE = new("")
+    def loaded = Dir.mktmpdir { Folder.new(it).holding(@text).options }
   end
 end

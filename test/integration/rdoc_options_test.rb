@@ -6,7 +6,7 @@
 require_relative "../test_helper"
 
 class RDocOptionsTest < Minitest::Test
-  def test_has_rdoc_s_defaults_without_the_file = assert_equal "rdoc", RDoculous::RDocOptions::NONE.loaded.markup
+  def test_has_rdoc_s_defaults_without_the_file = assert_equal "rdoc", loaded("").markup
 
   def test_has_the_options_of_the_file_in_place_of_rdoc_s_defaults = assert_equal ["markdown", :private, false], loaded("markup: markdown\nvisibility: :private\n").then { [it.markup, it.visibility, it.show_hash] }
 
@@ -18,7 +18,7 @@ class RDocOptionsTest < Minitest::Test
     assert_equal "Tea", RDoculous::RDocOptions.in(folder).loaded.title
   end
 
-  def test_has_no_options_in_a_folder_without_the_file = Dir.mktmpdir { assert_same RDoculous::RDocOptions::NONE, RDoculous::RDocOptions.in(it) }
+  def test_has_rdoc_s_defaults_in_a_folder_without_the_file = Dir.mktmpdir { assert_nil RDoculous::RDocOptions.in(it).loaded.title }
 
   def test_gives_each_run_options_of_its_own
     options = RDoculous::RDocOptions.new("autolink_excluded_words:\n- Tea\n")

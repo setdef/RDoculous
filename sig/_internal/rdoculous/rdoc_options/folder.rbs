@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class RDocOptions
+    # A folder that can have a file of RDoc's options.
+    class Folder < Data
+      # The folder's path.
+      attr_reader path: String
+
+      # The folder at +path+.
+      def self.new: (String path) -> instance
+                  | (path: String) -> instance
+
+      def initialize: (path: String) -> void
+
+      # The file's text, as it is on disk, or an empty string without the file.
+      def text: () -> String
+
+      # Writes +text+ into the file, and returns the folder.
+      def holding: (String text) -> Folder
+
+      # RDoc's defaults with the file's options in place of them. Raises Error
+      # when RDoc can't read the file.
+      #
+      # Not for use in threads: it changes the current folder while RDoc reads.
+      def options: () -> RDoc::Options
+
+      private
+
+      def file: () -> Pathname
+    end
+  end
+end
