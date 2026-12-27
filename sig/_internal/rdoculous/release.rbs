@@ -52,7 +52,5 @@ module RDoculous
     private
 
     def pages_first: () -> Array[String]
-
-    def chosen_paths: () -> Array[String]
   end
 end

@@ -32,8 +32,6 @@ module RDoculous
 
     private def pages_first = chosen_paths.partition { Sources.page?(it) }.flatten
 
-    private def chosen_paths = chosen.among(listed)
-
     def semver = @tag.semver
 
     def gem_version = @tag.gem_version

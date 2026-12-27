@@ -7,7 +7,7 @@
 
 module RDoculous
   module Documented
-    def files = read(chosen.among(listed))
+    def files = read(chosen_paths)
 
     def copies(paths) = read(publishable.among(paths))
 
@@ -21,6 +21,8 @@ module RDoculous
 
     def main_page = sources.main_page.or(*rdoc_options.main_pages)
 
-    private def chosen = ChosenFiles.new(sources:, main_page:, documented:, doubtful:)
+    # A choice goes through the settings' patterns for every file of a version,
+    # and more than one question rests on it, so a version keeps its choice.
+    private def chosen_paths = @chosen_paths ||= ChosenFiles.new(sources:, main_page:, documented:, doubtful:).among(listed)
   end
 end

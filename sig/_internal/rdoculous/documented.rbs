@@ -26,6 +26,8 @@ module RDoculous
 
   # Which of a version's files its docs are built from and hold.
   module Documented : _Versioned
+    @chosen_paths: Array[String]?
+
     # The contents of each file the docs are built from, by its path in the
     # version.
     def files: () -> Hash[String, String]
@@ -53,6 +55,7 @@ module RDoculous
 
     private
 
-    def chosen: () -> ChosenFiles
+    # The path of each file the docs are built from, chosen once.
+    def chosen_paths: () -> Array[String]
   end
 end

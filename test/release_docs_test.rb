@@ -24,5 +24,27 @@ class ReleaseDocsTest < Minitest::Test
 
   def test_has_none_without_a_file_to_build_them_from = refute_predicate release(%w[logo.png], chosen: []), :any_docs?
 
-  private def release(listed, chosen:) = RDoculous::Release.new(revision: Named.new(listed, chosen), tag: RDoculous::Release::Tag.new("v1.0.0", "1.0.0"), folder: RDoculous::SiteFolder.new(["v1.0"]))
+  # A tag's files that can be read, each as an empty file.
+  class Readable < Named
+    def read(paths) = paths.to_h { [it, ""] }
+  end
+
+  # A setting that excludes nothing, and records what it was asked about.
+  Recording = Data.define(:asked) do
+    def covers?(path)
+      asked << path
+      false
+    end
+  end
+
+  def test_chooses_its_files_once_whoever_asks_first
+    asked = []
+    release = release(%w[README.md lib/shop.rb], chosen: %w[README.md lib/shop.rb], revision: Readable, excluded: [Recording.new(asked)])
+
+    assert_predicate release, :any_docs?
+    2.times { assert_equal %w[README.md lib/shop.rb], release.files.keys }
+    assert_equal %w[README.md lib/shop.rb], asked
+  end
+
+  private def release(listed, chosen:, revision: Named, excluded: []) = RDoculous::Release.new(revision: revision.new(listed, chosen), tag: RDoculous::Release::Tag.new("v1.0.0", "1.0.0"), folder: RDoculous::SiteFolder.new(["v1.0"]), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage::DEFAULT, excluded:))
 end
