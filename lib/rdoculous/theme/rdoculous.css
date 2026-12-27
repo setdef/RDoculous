@@ -85,19 +85,22 @@
  * The header's title is the project's name, in the sidebar's column on a
  * desktop and between the hamburger and the search on a narrower screen.
  * Under Aliki's rules it stays on one line, cut short on a narrow screen and
- * running under the search on a desktop, so here it wraps, up to three lines.
- * A title that fits on one line looks as it does under Aliki's rules. The line
- * heights are the largest at which three lines of Aliki's sizes fit its header.
+ * running under the search on a desktop, so here it wraps, onto as many lines
+ * of Aliki's size as fit its header. A title that fits on one line looks as it
+ * does under Aliki's rules: a line lower by an even number of pixels leaves the
+ * letters where they are, and the box that hides a further line has room around
+ * it, or it would cut the edge of a letter such as "j".
  */
 header.top-navbar .navbar-brand {
   display: -webkit-box;
-  line-height: 1.05;
-  overflow: hidden;
+  line-height: calc(var(--line-height-relaxed) * 1em - 4px);
+  overflow: clip;
+  overflow-clip-margin: 2px;
   overflow-wrap: anywhere;
   white-space: normal;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 @media (width <= 1023px) {
@@ -107,6 +110,9 @@ header.top-navbar .navbar-brand {
 
   header.top-navbar .navbar-brand {
     line-height: 1.15;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
 
   header.top-navbar:has(+ .rdoculous-versions) {
