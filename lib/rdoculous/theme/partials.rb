@@ -8,17 +8,15 @@
 module RDoculous
   class Theme
     class Partials < Data.define(:changed)
-      ALL = {
+      ALIKI = new(changed: {
         "_header.rhtml" => ["#{FOLDER}/_bar.rhtml", "#{FOLDER}/_user_content.rhtml", "#{FOLDER}/_untitled_index.rhtml"],
         "_sidebar_toggle.rhtml" => Array.new,
         "_aside_toc.rhtml" => ["#{FOLDER}/_aside.rhtml"],
         "_sidebar_pages.rhtml" => ["#{FOLDER}/_sidebar_pages.rhtml"],
         "_sidebar_classes.rhtml" => ["#{FOLDER}/_sidebar_classes.rhtml"],
-      }.freeze
+      }.freeze)
 
-      CLASSLESS = ALL.merge("_sidebar_classes.rhtml" => Array.new).freeze
-
-      def self.of(store) = new(changed: store.all_classes_and_modules.empty? ? CLASSLESS : ALL)
+      NONE = new(changed: Hash.new.freeze)
 
       def rendering(file_name) = changed.fetch(file_name, [file_name])
     end

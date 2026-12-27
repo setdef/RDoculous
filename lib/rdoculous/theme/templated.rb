@@ -32,7 +32,7 @@ module RDoculous
         [Shared.new([*shared_style_sheets, Notices::RDOCULOUS, CodeColors::NOTICE, *scripts, "#{folder}/fonts"])]
       end
 
-      def self.partials(_store) = Partials.new(changed: Hash.new)
+      def self.partials = Partials::NONE
 
       def initialize(store, options, look, part)
         super

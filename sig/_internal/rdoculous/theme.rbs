@@ -65,9 +65,8 @@ module RDoculous
     # What a site of the theme holds besides its versions' docs.
     def self.beside_versions: () -> Array[_SitePart]
 
-    # The partials that the theme renders in place of Aliki's, in the run of
-    # +store+.
-    def self.partials: (RDoc::Store store) -> Partials
+    # The partials that the theme renders in place of Aliki's.
+    def self.partials: () -> Partials
 
     @partials: Partials
     @branding: Branding

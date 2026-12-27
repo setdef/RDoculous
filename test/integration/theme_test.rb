@@ -227,6 +227,8 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
 
   def test_opens_the_folders_that_hold_the_main_page_s_file_on_the_main_page = assert_includes read("index.html").delete("\n"), "<details open><summary>Profile</summary>"
 
+  def test_has_the_list_of_classes_of_docs_without_any_as_aliki_does = assert_match %r{<div id="classindex-section" class="nav-section">.*?<span class="nav-section-title">Classes and Modules</span>}m, read("doc/guide_md.html")
+
   private def read(path) = File.read(File.join(@site, "trunk", path))
 end
 

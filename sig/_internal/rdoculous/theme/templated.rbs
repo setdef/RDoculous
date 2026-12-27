@@ -56,7 +56,7 @@ module RDoculous
 
       # Partials that replace none. The theme's folder has each of its partials
       # by name.
-      def self.partials: (RDoc::Store _store) -> Partials
+      def self.partials: () -> Partials
 
       # The theme for the run of +store+ and +options+, which renders +part+
       # with +look+. RDoc makes it through a Factory.

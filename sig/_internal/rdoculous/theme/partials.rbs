@@ -5,19 +5,15 @@ module RDoculous
   class Theme
     # Which partials a theme renders in place of Aliki's.
     class Partials < Data
-      # The partials for a run with classes or modules.
-      ALL: Hash[String, Array[String]]
+      # The partials that the default theme renders in place of Aliki's.
+      ALIKI: Partials
 
-      # The partials for a run without any, which leave out Aliki's list of
-      # them.
-      CLASSLESS: Hash[String, Array[String]]
+      # Partials that replace none.
+      NONE: Partials
 
       # The names of the partials to render for each of Aliki's that is
       # replaced, by its name. RDoculous' partials are full paths.
       attr_reader changed: Hash[String, Array[String]]
-
-      # The partials for the run of +store+.
-      def self.of: (RDoc::Store store) -> instance
 
       # The partials in +changed+.
       def self.new: (changed: Hash[String, Array[String]]) -> instance

@@ -25,13 +25,13 @@ module RDoculous
 
     def self.linked_style_sheets(docs) = [ALIKI_STYLE_SHEET, File.basename(STYLESHEET)].map { docs.join(it) }
 
-    def self.partials(store) = Partials.of(store)
+    def self.partials = Partials::ALIKI
 
     def self.beside_versions = []
 
     def initialize(store, options, look, part)
       super(store, options)
-      @partials = self.class.partials(store)
+      @partials = self.class.partials
       @branding = Branding.new(options:, look:)
       @navigation = Navigation.new(look.pages(store), part.version)
     end
