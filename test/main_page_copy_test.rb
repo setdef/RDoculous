@@ -29,11 +29,20 @@ class MainPageCopyTest < Minitest::Test
     assert_equal "\n<p>Read this.</p>\n", file.description
   end
 
-  private def main_page_in_a_folder(text)
-    options = RDoc::Options.new
+  def test_writes_the_text_with_the_run_s_options
+    copy = RDoculous::MainPageCopy.new(main_page_in_a_folder("See Tea and Cup.", autolink_excluded_words: %w[Tea]))
+
+    assert_equal %(\n<p>See Tea and <a href="../Cup.html"><code>Cup</code></a>.</p>\n), copy.description
+  end
+
+  def test_says_nothing_of_a_reference_that_leads_nowhere = assert_silent { RDoculous::MainPageCopy.new(main_page_in_a_folder("See rdoc-ref:Gone.")).description }
+
+  private def main_page_in_a_folder(text, **choices)
+    options = RDoc::Options.new(choices.transform_keys(&:to_s))
     options.main_page = "profile/README.md"
     store = RDoc::Store.new(options)
     store.add_file("profile/guide.md", parser: RDoc::Parser::Simple)
+    %w[Tea Cup].each { store.add_file("lib/tea.rb").add_class(RDoc::NormalClass, it) }
     file = store.add_file("profile/README.md")
     file.comment = RDoc::Comment.new(text).tap { it.format = "markdown" }
     file

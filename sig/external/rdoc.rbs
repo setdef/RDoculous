@@ -652,15 +652,13 @@ module RDoc
       # link of RDoc's markup.
       def parse_url: (String url) -> [String, String, String?]
 
-      # The formatter of a page at +from_path+, whose links lead from there,
-      # for the text of +context+. It warns on standard output of each
-      # rdoc-ref: link that leads nowhere, unless +warn_missing_rdoc_ref+ is
-      # false.
-      def initialize: (String from_path, TopLevel | ClassModule context, ?warn_missing_rdoc_ref: bool) -> void
-
       # What the page is rendered for: the file of a page, or the class or
       # module of a comment.
       def context: () -> (TopLevel | ClassModule)
+
+      # A formatter of the same text for a page at +path+, without warnings, as
+      # RDoculous's AnotherPage makes it.
+      def on_another_page: (String path) -> ToHtmlCrossref
 
       # Notes the links and anchors in +html+, a page's HTML, as RDoculous's
       # LinkNotes does. Returns +html+.

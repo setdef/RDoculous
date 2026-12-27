@@ -8,11 +8,7 @@
 module RDoculous
   module MarkdownFiles
     class Prose < Data.define(:formatter, :counterpart)
-      def self.of(context, counterpart)
-        # RDoc has warned of each reference that leads nowhere, when it wrote
-        # the page.
-        new(formatter: RDoc::Markup::ToHtmlCrossref.new(counterpart.page, context, warn_missing_rdoc_ref: false), counterpart:)
-      end
+      def self.of(context, counterpart) = new(formatter: context.formatter.on_another_page(counterpart.page), counterpart:)
 
       def blocks(parts) = parts.flat_map { Block.of(it).nodes(self) }
 

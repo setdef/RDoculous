@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # Has RDoc's HTML formatter of a text write the text again for another page,
+  # with the same options.
+  module AnotherPage
+    @from_path: String
+    @warn_missing_rdoc_ref: bool
+
+    # A formatter of the same text for a page at +path+, a path in the docs. Its
+    # links lead from there, and it doesn't warn of a reference that leads
+    # nowhere.
+    def on_another_page: (String path) -> AnotherPage
+
+    # Leads the links of the next text from +path+, without warnings.
+    def move_to: (String path) -> void
+  end
+end

@@ -19,6 +19,6 @@ module RDoculous
 
     def description = formatter.convert(file.parse(comment))
 
-    def formatter = @formatter ||= RDoc::Markup::ToHtmlCrossref.new(path, file)
+    def formatter = @formatter ||= file.formatter.on_another_page(path)
   end
 end

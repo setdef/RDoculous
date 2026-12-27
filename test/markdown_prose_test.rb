@@ -19,6 +19,8 @@ class MarkdownProseTest < Minitest::Test
 
   def test_links_a_name_to_the_markdown_file_of_its_page = assert_equal "Pour a [`Cup`](Teapot/Cup.md) by [`brew`](Teapot.md#method-i-brew).\n", markdown("Pour a Cup by #brew.")
 
+  def test_links_the_words_that_the_run_s_options_link = assert_equal "Pour a Cup by [`#brew`](Teapot.md#method-i-brew).\n", markdown("Pour a Cup by #brew.", options: { "autolink_excluded_words" => %w[Cup], "show_hash" => true })
+
   def test_links_a_label_to_the_markdown_file_of_the_page_it_names = assert_equal "See [the *cup*](Teapot/Cup.md).\n", markdown("See {the _cup_}[rdoc-ref:Teapot::Cup].")
 
   def test_links_a_file_to_the_markdown_file_of_its_page = assert_equal "See [the guide](doc/guide_md.md#start).\n", markdown("See {the guide}[doc/guide.md#start].")
