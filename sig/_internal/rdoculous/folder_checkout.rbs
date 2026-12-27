@@ -12,7 +12,7 @@ module RDoculous
 
     # The project in +root+, without the files in +output+. +reason+ says why
     # git can't read it, as a clause.
-    def initialize: (root: String, output: String?, reason: String) -> void
+    def initialize: (root: String, output: String, reason: String) -> void
 
     # The folder's real path.
     def root: () -> String

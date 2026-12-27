@@ -100,7 +100,7 @@ A hidden file has a name that starts with a dot, or is in a folder whose name do
 - [`static_path`](rdoc-options.md#options-that-differ-on-your-site) has its path, or that of the hidden folder that it's in
 - [`style-sheet`](settings.md#style-sheet) has its path
 
-With the path of a folder, RDoc leaves out what is hidden inside it. An `:include:` of a hidden file puts its text on the page.
+With the path of a folder, RDoc leaves out what is hidden inside it. An `:include:` of a hidden file puts its text on the page. RDoculous reads a symbolic link only when its path has the same hidden names as the path of the file that it leads to, so it leaves out a `settings.txt` that leads to `.env`.
 
 A link or an image isn't enough: [the build stops at it](../how-to/fix-a-build-that-stops.md#leads-to--a-hidden-file).
 

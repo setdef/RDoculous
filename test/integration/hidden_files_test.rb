@@ -48,6 +48,19 @@ class HiddenFilesTest < Minitest::Test
     assert_equal [0, %w[.github/logo.png]], [status, secrets.uniq { File.basename(it) }.map { it.partition("/").last }]
   end
 
+  # The hidden files, by the symbolic links that lead to them: for a page, one
+  # in a folder that a .document lists, an image, and a file to copy.
+  LINKS = { "settings.txt" => ".env", ".github/key.md" => ".keys/key.md", "logo.png" => ".logo.png", "static/leak.bin" => ".static" }.freeze
+
+  def test_puts_no_hidden_file_on_the_site_for_a_symbolic_link_that_leads_to_it
+    link(LINKS)
+    build({ **LINKS.values.to_h { [it, SECRET] }, "README.md" => "# Shop\n\n![logo](logo.png)\n", "static/fine.txt" => "Fine.\n", ".document" => "*.md *.txt .github\n", ".rdoc_options" => "static_path: [static]\n" }, UNCHECKED)
+
+    assert_path_exists File.join(@folder, "tmp/site/trunk/fine.txt")
+    assert_empty secrets
+    assert_empty Dir.glob("tmp/site/trunk/**/{settings,key,leak}*", base: @folder)
+  end
+
   def test_puts_the_text_of_a_hidden_file_where_a_page_includes_it_and_not_the_file
     build({ "README.rdoc" => "= Shop\n\n:include: .notice.txt\n", ".notice.txt" => "A notice.\n" })
 
@@ -118,6 +131,13 @@ class HiddenFilesTest < Minitest::Test
       File.binwrite(file, text)
     end
     run_in(@folder)
+  end
+
+  private def link(links)
+    links.each do |name, hidden|
+      FileUtils.mkdir_p(File.dirname(File.join(@folder, name)))
+      File.symlink(File.join(@folder, hidden), File.join(@folder, name))
+    end
   end
 
   private def run_in(folder)

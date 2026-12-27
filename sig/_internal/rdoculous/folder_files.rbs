@@ -5,11 +5,11 @@ module RDoculous
   # The files in a project's folder, as a _Revision.
   class FolderFiles
     @folder: RealFolder
-    @output: String?
+    @output: String
     @listed: Array[String]?
 
     # The files in +root+, but those in +output+, if it exists.
-    def initialize: (root: String, output: String?) -> void
+    def initialize: (root: String, output: String) -> void
 
     # The folder's real path.
     def root: () -> String

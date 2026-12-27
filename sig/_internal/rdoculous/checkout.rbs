@@ -8,6 +8,6 @@ module RDoculous
     # +folder+ itself when git isn't on PATH or no repository holds it. The files of a folder leave out those
     # in +output+, the folder the site is written into. Raises Error when git
     # fails otherwise, or when RDoc can't read the folder's options.
-    def self.at: (String folder, output: String?) -> _Checkout
+    def self.at: (String folder, output: String) -> _Checkout
   end
 end

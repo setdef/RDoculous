@@ -4,7 +4,8 @@
 module RDoculous
   # The files in a project's folder that count as the project's: all of them,
   # hidden or not, but what Git keeps of a repository in .git, those in the output
-  # folder, and links to files outside the project's folder.
+  # folder, links to files outside the project's folder, and links that aren't
+  # hidden in the same way as the files that they lead to.
   class FolderListing
     REPOSITORY: Regexp
 
@@ -12,7 +13,7 @@ module RDoculous
     @outputs: Array[RealFolder]
 
     # The files in +folder+, but those in +output+, if it exists.
-    def initialize: (RealFolder folder, output: String?) -> void
+    def initialize: (RealFolder folder, output: String) -> void
 
     # The path of each file from the folder.
     def to_a: () -> Array[String]
@@ -22,6 +23,10 @@ module RDoculous
     def paths: () -> Array[String]
 
     def kept?: (String file) -> bool
+
+    # Whether +real+, the file that +file+ is or leads to, is the project's, and
+    # hidden in the same way as +file+.
+    def shown?: (String file, String real) -> bool
 
     def inside?: (String file) -> bool
   end
