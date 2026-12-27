@@ -16,9 +16,12 @@ module RDoculous
     end
 
     def build
+      report_left_out
       Dir.mktmpdir { |sheets| @output.write { write(it, sheets) } }
       @err.puts "rdoculous: wrote the site to #{@output}"
     end
+
+    private def report_left_out = @project.left_out.each { @err.puts "rdoculous: leaving out #{it}, whose commit doesn't have the project's folder" }
 
     private def write(folder, sheets)
       look = Theme::Look.of(@project, sheets)

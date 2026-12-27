@@ -115,6 +115,18 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
+  def test_leaves_out_a_release_whose_commit_has_no_folder_of_the_project
+    repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v0.9.0")
+    repository.write("gems/cart/#{RDoculous::SettingsFile::PATH}" => "", "gems/cart/README.md" => "# Cart\n").commit(tag: "v1.0.0")
+    status, _, err = run_with("build", folder: File.join(repository.root, "gems/cart"))
+
+    assert_equal 0, status
+    assert_equal ["leaving out v0.9.0, whose commit doesn't have the project's folder", "building v1.0.0", "building trunk"], err.lines(chomp: true).first(3).map { it.delete_prefix("rdoculous: ") }
+    assert_equal %w[latest trunk v1.0], Dir.children(File.join(repository.root, "gems/cart/tmp/site")).grep(/\A(?:v\d|latest|trunk)/).sort
+  ensure
+    repository&.delete
+  end
+
   def test_builds_the_same_project_with_the_settings_file_that_config_gives
     repository = shop_and_cart
     File.write(File.join(@folder, "site.kdl"), %(name "Given Cart"\nmain-page "docs/guide.md"\n))

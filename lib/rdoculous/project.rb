@@ -34,12 +34,12 @@ module RDoculous
 
     def latest = all_versions.latest
 
+    def left_out = all_versions.left_out
+
     def latest_folder = all_versions.latest_folder
 
     private def committed(*paths) = paths.compact.then { it.empty? ? {} : all_versions.trunk.read(it) }
 
-    private def sources = Sources.new(main_page: @settings.main_page, excluded: @settings.excluded, sections: sidebar.sections, documented: @checkout.documented)
-
-    private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources:, settings: @settings)
+    private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources: @settings.sources(@checkout.documented), settings: @settings)
   end
 end

@@ -11,6 +11,8 @@ module RDoculous
 
     def latest = nil
 
+    def left_out = []
+
     NONE = new.freeze
   end
 end

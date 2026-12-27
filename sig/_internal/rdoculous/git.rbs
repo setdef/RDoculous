@@ -17,13 +17,13 @@ module RDoculous
     # its output, as bytes. Raises as Program#run does.
     def run: (*String arguments, ?input: String) -> String
 
+    # The output of git with +arguments+ and +input+, as UTF-8 text. Raises as
+    # #run does.
+    def text: (Array[String] arguments, ?input: String) -> String
+
     # Runs git with +arguments+, which must make it separate items with NUL
     # bytes, and returns the items. Raises as #run does.
     def list: (Array[String] arguments) -> Array[String]
-
-    # The name of each tag of the repository, as UTF-8 text. Raises as #run
-    # does.
-    def tags: () -> Array[String]
 
     # The top folder of the repository that holds the folder, as a full path.
     # Raises as #run does.
@@ -38,8 +38,6 @@ module RDoculous
     def blobs: (Array[String] ids) -> Array[String]
 
     private
-
-    def text: (Array[String] arguments) -> String
 
     def lines: (Array[String] ids) -> String
   end

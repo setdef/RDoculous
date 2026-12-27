@@ -18,5 +18,7 @@ module RDoculous
     def to_a = [trunk, *releases.to_a]
 
     def latest = releases.latest || trunk
+
+    def left_out = releases.left_out
   end
 end

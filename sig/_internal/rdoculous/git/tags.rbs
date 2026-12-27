@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The tags that a project's releases are chosen from.
+  interface _Tags
+    # The name of each tag.
+    def names: () -> Array[String]
+
+    # The name of each tag whose commit has the project's folder.
+    def holding_folder: () -> Array[String]
+  end
+
+  class Git
+    # The tags of a repository. It satisfies _Tags for the folder that git runs
+    # in.
+    class Tags < Data
+      # Matches git's answer for a tag that has the folder, and captures the
+      # tag's name.
+      FOLDER: Regexp
+
+      # git, run in the folder.
+      attr_reader git: Git
+
+      # The tags of the repository that +git+ reads.
+      def self.new: (Git git) -> instance
+                  | (git: Git) -> instance
+
+      def initialize: (git: Git) -> void
+
+      # The name of each tag, as UTF-8 text. Raises as Git#run does.
+      def names: () -> Array[String]
+
+      # The name of each tag whose commit has the folder, read by one more run
+      # of git. Raises as Git#run does.
+      def holding_folder: () -> Array[String]
+
+      private
+
+      def questions: () -> String
+    end
+  end
+end

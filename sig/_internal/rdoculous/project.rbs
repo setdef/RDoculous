@@ -84,14 +84,16 @@ module RDoculous
     # The latest of #versions.
     def latest: () -> (Release | Trunk)
 
+    # The label of each release that the settings choose, but whose commit
+    # doesn't have the project's folder.
+    def left_out: () -> Array[String]
+
     # The site's folder for a second copy of the latest version's docs.
     def latest_folder: () -> SiteFolder
 
     private
 
     def committed: (*String? paths) -> Hash[String, String]
-
-    def sources: () -> Sources
 
     def all_versions: () -> Versions
   end

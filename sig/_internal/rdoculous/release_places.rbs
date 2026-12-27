@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Chooses the releases that a site has docs for, and a folder for each.
+  class ReleasePlaces < Data
+    # Which releases have docs.
+    attr_reader selection: _Selection
+
+    # The site's folder for a latest release whose series has none for it.
+    attr_reader latest_folder: SiteFolder
+
+    # The places of the releases that +selection+ chooses.
+    def self.new: (selection: _Selection, latest_folder: SiteFolder) -> instance
+
+    def initialize: (selection: _Selection, latest_folder: SiteFolder) -> void
+
+    # The folder of each release chosen among the tags named +names+, given in
+    # any order, by its tag, highest first. Besides the highest release of each
+    # series, which may be a prerelease, it has the latest release.
+    def of: (Array[String] names) -> Hash[Release::Tag, SiteFolder]
+
+    private
+
+    def highest_first: (Array[String] names) -> Array[Release::Tag]
+
+    def placed: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+
+    def latest: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+  end
+end

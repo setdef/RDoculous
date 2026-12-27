@@ -36,5 +36,9 @@ module RDoculous
     # The latest version: the highest release that isn't a prerelease, or trunk
     # when there is none.
     def latest: () -> (Release | Trunk)
+
+    # The label of each release that isn't among the versions because its commit
+    # doesn't have the project's folder.
+    def left_out: () -> Array[String]
   end
 end

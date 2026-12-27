@@ -13,6 +13,8 @@ module RDoculous
 
     def check_links? = check_links
 
+    def sources(documented) = Sources.new(main_page:, excluded:, sections: sidebar.sections, documented:)
+
     def selection = lineup.selection(tags, oldest_version)
   end
 end

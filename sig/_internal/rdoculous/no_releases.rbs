@@ -12,5 +12,8 @@ module RDoculous
 
     # Nil.
     def latest: () -> nil
+
+    # An empty array.
+    def left_out: () -> Array[String]
   end
 end

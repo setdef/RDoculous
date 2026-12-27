@@ -13,19 +13,17 @@ module RDoculous
 
     def run(*arguments, input: "") = @program.run(arguments, input)
 
-    def list(arguments) = run(*arguments).split("\0")
+    # Names of tags and folders meet the text of the settings file and the paths
+    # of RDoc's pages, which are UTF-8.
+    def text(arguments, input: "") = run(*arguments, input:).force_encoding(Encoding::UTF_8)
 
-    def tags = text(%w[tag --list]).scrub.split("\n")
+    def list(arguments) = run(*arguments).split("\0")
 
     def top = text(%w[rev-parse --show-toplevel]).chomp
 
     def prefix = text(%w[rev-parse --show-prefix]).chomp
 
     def blobs(ids) = Blobs.new(run("cat-file", "--batch", input: lines(ids))).to_a
-
-    # Names of tags and folders meet the text of the settings file and the paths
-    # of RDoc's pages, which are UTF-8.
-    private def text(arguments) = run(*arguments).force_encoding(Encoding::UTF_8)
 
     private def lines(ids) = ids.map { "#{it}\n" }.join
   end

@@ -15,39 +15,33 @@ module RDoculous
 
     # The latest release, one of #to_a, or nil when none of them is one.
     def latest: () -> R?
+
+    # The label of each release that the site would have docs for if its commit
+    # had the project's folder, highest first.
+    def left_out: () -> Array[String]
   end
 
-  # The releases that a selection chooses from a project's tags, each placed in
-  # a folder of the site.
+  # The releases among a project's tags, each placed in a folder of the site.
   class Releases[R < _Prerelease]
-    @tags: Array[Release::Tag]
-    @latest_folder: SiteFolder
-    @selection: _Selection
+    @places: Hash[Release::Tag, SiteFolder]
+    @chosen: Array[Release::Tag]
     @release: ^(Release::Tag, SiteFolder) -> R
     @to_a: Array[R]?
 
-    # The releases that +selection+ chooses among the
-    # tags named +names+, given in any order.
-    # The block makes a release of its tag and the folder of its docs.
-    # +latest_folder+ is that of a latest release whose series has none for it.
-    def initialize: (Array[String] names, latest_folder: SiteFolder, selection: _Selection) { (Release::Tag tag, SiteFolder folder) -> R } -> void
+    # The releases that +places+ chooses among those of +tags+ whose commit has
+    # the project's folder. The block makes a release of its tag and the folder
+    # of its docs.
+    def initialize: (_Tags tags, places: ReleasePlaces) { (Release::Tag tag, SiteFolder folder) -> R } -> void
 
-    # Each release, highest first, made once. Besides the highest of each
-    # series, which may be a prerelease, it has the latest release.
+    # Each release, highest first, made once.
     def to_a: () -> Array[R]
 
     # The highest release that isn't a prerelease, one of #to_a, or nil when
     # every one is.
     def latest: () -> R?
 
-    private
-
-    def placed: () -> Hash[Release::Tag, SiteFolder]
-
-    def folder: (Release::Tag tag) -> SiteFolder?
-
-    def series_folders: () -> Hash[Release::Tag, SiteFolder]
-
-    def latest_of: [T < _Prerelease] (Array[T] versions) -> T?
+    # The label of each release that +places+ chooses among every tag, but whose
+    # commit doesn't have the project's folder.
+    def left_out: () -> Array[String]
   end
 end

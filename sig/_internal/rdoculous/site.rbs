@@ -31,6 +31,8 @@ module RDoculous
 
     private
 
+    def report_left_out: () -> Array[String]
+
     def assembly: (String folder, Theme::Look look) -> Assembly
 
     def write: (String folder, String sheets) -> void

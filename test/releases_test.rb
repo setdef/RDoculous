@@ -61,11 +61,19 @@ class ReleasesTest < Minitest::Test
 
   def test_has_no_release_without_series_or_a_release_that_isn_t_a_prerelease = assert_empty folders(%w[v1.0.0.rc1], series: RDoculous::NoSeries::NONE)
 
+  def test_leaves_out_the_releases_that_don_t_hold_the_project = assert_equal [%w[v1.1.0 v1.0.1], %w[v1.2.0 v1.0.2 v0.9.1]], releases(%w[v0.9.0 v0.9.1 v1.0.0 v1.0.1 v1.0.2 v1.1.0 v1.2.0], held: %w[v1.0.0 v1.0.1 v1.1.0]).then { [it.to_a.map(&:name), it.left_out] }
+
+  def test_s_latest_is_the_highest_that_holds_the_project = assert_equal Placed.new("v1.1.0", "latest"), releases(%w[v1.1.0 v1.1.1.rc1 v1.2.0], held: %w[v1.1.0 v1.1.1.rc1]).latest
+
+  def test_leaves_nothing_out_when_each_release_holds_the_project = assert_empty releases(%w[v1.0.0 v1.0.1]).left_out
+
   def test_makes_each_release_once
     releases = releases(%w[v1.0.0])
 
     assert_same releases.to_a.first, releases.latest
   end
+
+  Tags = Data.define(:names, :holding_folder)
 
   Placed = Data.define(:name, :folder) do
     def prerelease? = RDoculous::ReleaseTags::DEFAULT.among([name]).fetch(0).prerelease?
@@ -77,5 +85,5 @@ class ReleasesTest < Minitest::Test
 
   private def oldest(text) = RDoculous::OldestVersion.of(text)
 
-  private def releases(tags, oldest: RDoculous::NoOldestVersion::NONE, series: RDoculous::Series.new(RDoculous::MinorVersion), release_tags: RDoculous::ReleaseTags::DEFAULT) = RDoculous::Releases.new(tags, latest_folder: RDoculous::LatestFolder::FOLDER, selection: RDoculous::Selection.new(series:, tags: release_tags, oldest:)) { |tag, folder| Placed.new(tag.name, folder.path) }
+  private def releases(tags, held: tags, oldest: RDoculous::NoOldestVersion::NONE, series: RDoculous::Series.new(RDoculous::MinorVersion), release_tags: RDoculous::ReleaseTags::DEFAULT) = RDoculous::Releases.new(Tags.new(tags, held), places: RDoculous::ReleasePlaces.new(latest_folder: RDoculous::LatestFolder::FOLDER, selection: RDoculous::Selection.new(series:, tags: release_tags, oldest:))) { |tag, folder| Placed.new(tag.name, folder.path) }
 end

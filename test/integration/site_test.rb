@@ -14,6 +14,7 @@ class SiteTest < Minitest::Test
     def name = "Broken"
     def versions = raise(RDoculous::Error, "git ls-tree failed")
     def latest = nil
+    def left_out = []
     def style(_folder) = RDoculous::Theme::Style::DEFAULT
   end
 
@@ -226,6 +227,7 @@ class SiteTest < Minitest::Test
   Project = Data.define(:name, :versions) do
     def latest = versions.first
     def latest_folder = RDoculous::LatestFolder::FOLDER
+    def left_out = []
     def check_links? = false
     def style(_folder) = RDoculous::Theme::Style::DEFAULT
     def sidebar = RDoculous::Sidebar::DEFAULT
