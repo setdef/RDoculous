@@ -2,16 +2,6 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The comment that a ListingPage shows before a file's source.
-  interface _LeadingComment
-    # The comment's text, or an empty string.
-    def text: () -> String
-
-    # The name of the text's markup, in lowercase, as the :markup: directive
-    # takes it.
-    def markup: () -> String
-  end
-
   # What a ListingPage shows of a file.
   interface _ListedSource
     # The file's source.
@@ -19,7 +9,7 @@ module RDoculous
 
     # The comment to show before the source. Its text is empty when there is
     # none.
-    def leading_comment: () -> _LeadingComment
+    def leading_comment: () -> ReadComment
 
     # The language of the source, as RDoc's verbatim blocks take it.
     def format: () -> Symbol
@@ -51,8 +41,6 @@ module RDoculous
     def comment: () -> RDoc::Comment
 
     private
-
-    def description: (_LeadingComment leading) -> RDoc::Comment
 
     def document: (RDoc::Comment comment) -> RDoc::Markup::Document
 

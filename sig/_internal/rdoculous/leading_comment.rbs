@@ -5,12 +5,6 @@ module RDoculous
   # The comment of a Ruby file that its page shows before the source: the first
   # that may lead the file (CommentBlock#leads?) and has text.
   class LeadingComment
-    # The markup of a comment without a :markup: directive.
-    RDOC: String
-
-    # A comment without text.
-    NONE: ReadComment[String]
-
     @comments: RubyComments
     @path: String
     @including: _Including
@@ -22,13 +16,9 @@ module RDoculous
     # in the version. +including+ gives the text of the files it includes.
     def initialize: (String source, String path, _Including including) -> void
 
-    # The comment's text, or an empty string when the file has no leading
-    # comment.
-    def text: () -> String
-
-    # The name of the comment's markup, in lowercase, from its directive, or
-    # else from that of the file's first comment, or else RDOC.
-    def markup: () -> String
+    # The comment, with the markup of its directive, or else of that of the
+    # file's first comment. Without text when the file has no leading comment.
+    def comment: () -> ReadComment
 
     private
 

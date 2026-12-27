@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The text of a comment and the markup it's in. +Markup+ is String when the
-  # markup is sure to be known.
-  class ReadComment[out Markup < String? = String?] < Data
+  # The text of a comment and the markup it's in.
+  class ReadComment < Data
+    # The markup of a comment that doesn't give one.
+    RDOC: String
+
     # A comment without text or markup.
     NONE: ReadComment
 
@@ -13,15 +15,18 @@ module RDoculous
 
     # The markup that the comment's :markup: directive gives, in lowercase, or
     # nil without one.
-    attr_reader markup: Markup
+    attr_reader markup: String?
 
     # A comment that says +text+, in +markup+.
-    def self.new: [M < String?] (text: String, markup: M) -> ReadComment[M]
+    def self.new: (text: String, markup: String?) -> instance
 
     def initialize: (text: String, markup: String?) -> void
 
     # A comment from what RDoc::Comment.parse returns: +text+ and +directives+.
     def self.of: (String text, Hash[String, [String?, Integer]] directives) -> ReadComment
+
+    # The comment as RDoc has a comment of +file+.
+    def in_file: (RDoc::TopLevel file) -> RDoc::Comment
 
     # Whether the text has anything but whitespace.
     def text?: () -> bool

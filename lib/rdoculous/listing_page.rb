@@ -11,9 +11,7 @@ module RDoculous
 
     def self.of(file, text, including) = file.relative_name.then { |path| new(file:, source: FileTypes::RUBY.include?(path) ? RubySource.new(text:, path:, including:) : PlainSource.new(text:, path:)) }
 
-    def comment = description(source.leading_comment).tap { it.document = document(it) }
-
-    private def description(leading) = RDoc::Comment.new(leading.text, file).tap { it.format = leading.markup }
+    def comment = source.leading_comment.in_file(file).tap { it.document = document(it) }
 
     private def document(comment) = RDoc::Markup::Document.new(title, *comment.parse.parts, *listing)
 

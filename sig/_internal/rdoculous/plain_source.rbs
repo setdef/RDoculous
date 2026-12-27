@@ -16,7 +16,7 @@ module RDoculous
     def initialize: (text: String, path: String) -> void
 
     # A comment without text, whatever the file holds.
-    def leading_comment: () -> ReadComment[String]
+    def leading_comment: () -> ReadComment
 
     # The file's extension, without the dot.
     def format: () -> Symbol

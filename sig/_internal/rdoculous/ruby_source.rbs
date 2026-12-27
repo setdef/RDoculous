@@ -19,7 +19,7 @@ module RDoculous
     def initialize: (text: String, path: String, including: _Including) -> void
 
     # The file's leading comment, whose text is empty when it has none.
-    def leading_comment: () -> LeadingComment
+    def leading_comment: () -> ReadComment
 
     # :ruby.
     def format: () -> Symbol

@@ -80,9 +80,9 @@ class LeadingCommentTest < Minitest::Test
 
   def test_includes_the_text_that_its_caller_gives_for_the_file = assert_equal "The cart.\n  Ships free.", text("# The cart.\n#   :include: notes.txt\nputs 1\n", -> (file, indent) { "#{indent}Ships free." if file == "notes.txt" })
 
-  def test_is_in_rdoc_markup_without_a_directive = assert_equal "rdoc", markup("# Prints the cart.\nputs 1\n")
+  def test_gives_no_markup_without_a_directive = assert_nil markup("# Prints the cart.\nputs 1\n")
 
-  def test_is_in_rdoc_markup_without_a_comment = assert_equal "rdoc", markup("puts 1\n")
+  def test_gives_no_markup_without_a_comment = assert_nil markup("puts 1\n")
 
   def test_is_in_the_markup_its_directive_gives = assert_equal "markdown", markup("# :markup: Markdown\n# Prints the cart.\nputs 1\n")
 
@@ -92,7 +92,7 @@ class LeadingCommentTest < Minitest::Test
 
   def test_is_in_the_markup_of_its_own_directive_before_the_first_comment_s = assert_equal "tomdoc", markup("# :markup: markdown\n\nrequire \"shop\"\n# :markup: tomdoc\n# A cart.\nclass Cart\nend\n")
 
-  def test_is_in_rdoc_markup_when_code_comes_before_the_first_comment = assert_equal "rdoc", markup("require \"shop\"\n# :markup: markdown\n\n# A cart.\nclass Cart\nend\n")
+  def test_gives_no_markup_when_code_comes_before_the_first_comment = assert_nil markup("require \"shop\"\n# :markup: markdown\n\n# A cart.\nclass Cart\nend\n")
 
   def test_gives_rdoc_the_example_and_the_line_it_warns_about
     warning = assert_raises(Minitest::UnexpectedWarning) { text("#{HEADER}# The cart.\n# :call-seq:\n#   cart.total\n# Totals it.\nputs 1\n") }
@@ -100,7 +100,7 @@ class LeadingCommentTest < Minitest::Test
     assert_equal "examples/cart.rb:9 Multiline directive :call-seq: should end with a blank line.\n", warning.message
   end
 
-  private def markup(source, including = -> (_file, _indent) { flunk "Included a file" }) = RDoculous::LeadingComment.new(source, "examples/cart.rb", including).markup
+  private def markup(source, including = -> (_file, _indent) { flunk "Included a file" }) = RDoculous::LeadingComment.new(source, "examples/cart.rb", including).comment.markup
 
-  private def text(source, including = -> (_file, _indent) { flunk "Included a file" }) = RDoculous::LeadingComment.new(source, "examples/cart.rb", including).text
+  private def text(source, including = -> (_file, _indent) { flunk "Included a file" }) = RDoculous::LeadingComment.new(source, "examples/cart.rb", including).comment.text
 end
