@@ -51,6 +51,8 @@ module RDoculous
 
     def contents(prefix, current) = @navigation.contents(prefix, current)
 
+    def excerpt(comment) = GitHubMarkdown::Comment.description(comment) { super }
+
     def generate_file_files
       super
       added_pages.each { generate_page(it) }

@@ -37,6 +37,9 @@ module RDoculous
       # is none.
       def title: () -> String?
 
+      # The page's Introduction, as text.
+      def introduction: () -> String
+
       # The page's cleaned HTML, for the page at +page+, a path in the
       # version's docs. Links and images lead from where #lead_from last led
       # them. Raises as that does.

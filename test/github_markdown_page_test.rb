@@ -13,9 +13,21 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_makes_a_page = assert_predicate file("doc/guide.md", "# Guide\n"), :text?
 
-  def test_keeps_the_file_s_text_for_aliki_s_description = assert_equal "# Guide\n\nRead this.", file("doc/guide.md", "# Guide\n\nRead this.\n").comment.text
+  def test_describes_the_page_by_the_words_of_its_first_paragraph = assert_equal "mise installs it: see mise.toml, or docs/v1.2.", described("# Guide\n\n[mise](https://mise.jdx.dev/) *installs* it: see `mise.toml`,\nor docs/v1.2.\n\nThen build.\n")
 
-  def test_leaves_html_comments_out_of_the_text_for_aliki_s_description = assert_equal "# Guide\n\nRead  this.", file("doc/guide.md", "<!--\nVersion 4.0 of the guide.\n-->\n\n# Guide\n\nRead <!-- TODO --> this.\n").comment.text
+  def test_describes_the_page_by_what_a_reader_sees = assert_equal "Read this.", described("---\nstatus: draft\n---\n\n<!-- Version 4.0. -->\n\n<p>Raw.</p>\n\n# Guide\n\nRead <!-- soon -->this.\n")
+
+  def test_leaves_images_out_of_the_page_s_description = assert_equal "It brews tea.", described("# Shop\n\n[![Release](a.svg)](b) ![Tests](c.svg)\n\nIt brews ![](cup.png) tea.\n")
+
+  def test_cuts_a_long_description_after_a_whole_word = assert_equal "#{(['steep'] * 25).join(' ')}…", described("#{(['steep'] * 40).join(' ')}\n")
+
+  def test_keeps_a_description_of_150_characters_whole = assert_equal "a" * 150, described("#{'a' * 150}\n")
+
+  def test_cuts_a_long_description_without_spaces_at_150_characters = assert_equal "#{'茶' * 150}…", described("#{'茶' * 151}\n")
+
+  def test_describes_a_page_without_a_paragraph_by_its_first_heading = assert_equal "Guide", described("# Guide\n\n```ruby\nputs 1\n```\n")
+
+  def test_has_no_description_for_a_page_without_words = assert_equal "", described("![](a.png)\n")
 
   def test_renders_the_page_as_github_does = assert_includes html("> [!NOTE]\n> Read this.\n"), %(<div class="markdown-alert markdown-alert-note">)
 
@@ -147,6 +159,8 @@ class GitHubMarkdownPageTest < Minitest::Test
   def test_titles_the_page_with_its_first_heading = assert_equal "The guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n\n## The `guide`\n")).title
 
   def test_titles_a_page_without_a_heading_with_its_name = assert_equal "guide", RDoculous::Page.of(file("doc/guide.md", "Intro.\n")).title
+
+  private def described(text) = file("doc/guide.md", text).comment.text
 
   private def file(name, text, main_page: "README.md", part: nil, others: {})
     options = RDoc::Options.new

@@ -207,7 +207,7 @@ Traps:
 
 - RDoc writes a dot in a folder's name as an underscore in its pages' paths, so take a page's path from RDoc and never build it from the file's.
 - RDoc gives the main page's file the path `index.html`. The sidebar lists the file at its own page, so compare `http_url`, not `path`, to find the page being read.
-- Aliki takes a page's description from its first run of words that ends with a period and has neither a slash nor a colon, so an index's text is a sentence without a path.
+- RDoc takes the description of any page but a Markdown file's from its first run of words that ends with a period and has neither a slash nor a colon, so an index's text is a sentence without a path.
 
 ## Markdown files of pages
 

@@ -19,12 +19,14 @@ class Commonmarker
 
   # A node of a parsed document.
   class Node
+    include Enumerable[Node]
+
     # A new node of +type+, such as :html_block, with the attributes that the
     # type takes, such as a link's url.
     def self.new: (Symbol type, **untyped) -> Node
 
-    # The nodes directly in this node, in order.
-    def to_a: () -> Array[Node]
+    # Yields each node directly in this node, in order.
+    def each: () { (Node node) -> void } -> void
 
     # Adds +child+ as the last node directly in this node, and takes it out of
     # where it was.

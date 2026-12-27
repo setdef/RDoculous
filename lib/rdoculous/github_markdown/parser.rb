@@ -10,8 +10,6 @@ module RDoculous
     class Parser < RDoc::Parser
       include RDoc::Parser::Text
 
-      HIDDEN = /<!--.*?-->/m
-
       def initialize(top_level, content, options, stats, markdown)
         super(top_level, content, options, stats)
         @file = top_level
@@ -21,9 +19,7 @@ module RDoculous
 
       def scan = @file.tap { it.comment = comment }
 
-      private def comment = RDoc::Comment.new(@text.gsub(HIDDEN, ""), @file).tap { it.document = document }
-
-      private def document = @markdown.document(@text, file: @file.relative_name)
+      private def comment = Comment.of(@markdown.document(@text, file: @file.relative_name), @file)
     end
   end
 end

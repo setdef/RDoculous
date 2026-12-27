@@ -17,7 +17,7 @@ class ThemeTest < Minitest::Test
 
   FILES = {
     "README.md" => "# Shop\n\nThe shop's README.\n",
-    "doc/guide.md" => "Read this first.\n\n## The `guide`\n\n### Details\n",
+    "doc/guide.md" => "Read [the start](tour/start.md) first: it has a map.\n\n## The `guide`\n\n### Details\n",
     "doc/tour/start.md" => "# Start here\n",
     "doc/tour/plain.md" => "No heading.\n",
     "doc/tour/rdoc.md" => "# Using [*RDoc*](https://ruby.github.io/rdoc/)\n",
@@ -139,6 +139,8 @@ class ThemeTest < Minitest::Test
   def test_shows_a_ruby_example_s_leading_comment_then_its_source = assert_match %r{<p>Prints the cart.</p>.*<h2 id="source">.*<pre class="ruby"><span class="ruby-identifier">require</span>}m, read("examples/cart/app_rb.html")
 
   def test_describes_a_ruby_example_by_its_leading_comment = assert_includes read("examples/cart/app_rb.html"), '<meta property="og:description" content="Prints the cart.">'
+
+  def test_describes_a_markdown_page_by_its_first_paragraph_whole = assert_includes read("doc/guide_md.html"), '<meta property="og:description" content="Read the start first: it has a map.">'
 
   def test_leaves_the_classes_of_an_example_out_of_the_reference = refute_path_exists File.join(@site, "v1.2", "CartApp.html")
 

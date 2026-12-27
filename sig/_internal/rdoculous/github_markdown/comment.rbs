@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # The comment of a Markdown file, whose text is the page's Introduction. The
+    # page comes from the document.
+    class Comment < RDoc::Comment
+      # The comment of +file+, whose page is +document+.
+      def self.of: (Document document, RDoc::TopLevel file) -> Comment
+
+      # The description that +comment+ gives its page: the text of a Markdown
+      # file's, and what the block returns for any other.
+      def self.description: (RDoc::Comment | String comment) { () -> String } -> String
+    end
+  end
+end

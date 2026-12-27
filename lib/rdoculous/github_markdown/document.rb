@@ -25,6 +25,8 @@ module RDoculous
 
       def title = headings.first&.html
 
+      def introduction = Introduction.new(root: @shown.root).to_s
+
       def html(page:) = origin.html(@shown.root, page:)
 
       def anchor(fragment) = page_ids.anchor(fragment)

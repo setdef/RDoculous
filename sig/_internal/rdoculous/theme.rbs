@@ -99,6 +99,11 @@ module RDoculous
     # Navigation#contents of the run's sidebar.
     def contents: (Pathname prefix, _Linked? current) -> Contents
 
+    # The description of a page that has +comment+. A Markdown page has its
+    # introduction whole, where RDoc leaves out the words around a slash, a
+    # colon, or a period, as in a link.
+    def excerpt: (RDoc::Comment | String comment) -> String
+
     # Writes the page of each file, and those in RunPages#added.
     def generate_file_files: () -> void
 

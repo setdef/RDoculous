@@ -11,6 +11,9 @@ module RDoculous
       # The text of +node+ and all inside it, with a space for each line break.
       def self.of: (Commonmarker::Node node) -> String
 
+      # The text of +node+ and all inside it but images.
+      def self.without_images: (Commonmarker::Node node) -> String
+
       # The text of +node+ alone.
       def self.piece: (Commonmarker::Node node) -> String
 

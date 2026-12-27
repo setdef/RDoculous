@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # What a page says first, for the description that search engines and link
+    # previews show.
+    class Introduction < Data
+      # The most characters that a description has, before the ellipsis of one
+      # that is cut.
+      LIMIT: Integer
+
+      # Matches as many whole words as fit in LIMIT.
+      WHOLE_WORDS: Regexp
+
+      # +words+, cut to LIMIT.
+      def self.cut: (String words) -> String
+
+      # The words of +node+, without images, on one line.
+      def self.words: (Commonmarker::Node node) -> String
+
+      # The parsed document.
+      attr_reader root: Commonmarker::Node
+
+      # The introduction of the page that +root+ is.
+      def self.new: (root: Commonmarker::Node) -> instance
+
+      def initialize: (root: Commonmarker::Node) -> void
+
+      # The words of the first paragraph that has any, or else of the first
+      # heading, on one line. Empty for a page without words.
+      def to_s: () -> String
+
+      private
+
+      def texts: () -> Enumerator::Lazy[String, void]
+
+      def blocks: () -> Array[Commonmarker::Node]
+
+      def nodes: (Symbol type) -> Array[Commonmarker::Node]
+    end
+  end
+end
