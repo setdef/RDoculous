@@ -35,14 +35,7 @@ class MiseTest < Minitest::Test
     assert_equal build, MISE[/^platforms\.#{platform} = #{OUTFIT_RUBY}/, 2]
   end
 
-  # Outfit's releases before 0.5.0 have Windows Rubies with 32-bit lengths,
-  # which commonmarker and selma need.
-  def test_only_windows_has_a_ruby_of_another_release_of_outfit
-    releases = MISE.scan(/^platforms\.(\w+)-\S+ = #{OUTFIT_RUBY}/).to_h { |system, release| [system, release] }
-
-    assert_equal releases["linux"], releases["macos"]
-    assert_operator Gem::Version.new(releases["windows"].delete("v")), :<, Gem::Version.new("0.5.0")
-  end
+  def test_every_platform_has_the_ruby_of_one_release_of_outfit = assert_equal 1, MISE.scan(/^platforms\.\S+ = #{OUTFIT_RUBY}/).map(&:first).uniq.size
 
   ALIBI = MISE[%r{^\[tools\."github:setdef/Alibi"\]\n.*?(?=\n\n)}m].to_s
 
@@ -56,14 +49,14 @@ class MiseTest < Minitest::Test
 
   def test_arm64_windows_runs_alibi_s_x64_build = assert_match(/^platforms\.windows-arm64 = \{ asset_pattern = "alibi-x64-mingw-ucrt\.zip", #{SHA256} \}$/, ALIBI)
 
-  FLEDGE = MISE.scan(%r{^\[\[tools\."github:setdef/Fledge"\]\]\n.*?(?=\n\n|\n\[\[)}m)
+  FLEDGE = MISE[%r{^\[tools\."github:setdef/Fledge"\]\n.*?(?=\n\n)}m].to_s
 
-  def test_each_system_installs_one_exact_version_of_fledge = assert_equal [["linux", "macos/arm64"], ["windows"]], FLEDGE.map { |pin| pin[/^version = "\d+\.\d+\.\d+"\nos = \[(.*)\]$/, 1].scan(/[^", ]+/) }
+  def test_every_system_installs_one_exact_version_of_fledge = assert_match(%r{^version = "\d+\.\d+\.\d+"\nos = \["linux", "macos/arm64", "windows"\]$}, FLEDGE)
 
-  def test_mise_puts_fledge_on_path_without_the_ruby_inside_it = FLEDGE.each { assert_includes it, %(strip_components = 1\nbin_path = ".") }
+  def test_mise_puts_fledge_on_path_without_the_ruby_inside_it = assert_includes FLEDGE, %(strip_components = 1\nbin_path = ".")
 
   def test_each_platform_of_fledge_has_a_checked_archive = { "macos-arm64" => "arm64-darwin.tar.gz", "linux-x64" => "x86_64-linux.tar.gz", "linux-arm64" => "aarch64-linux.tar.gz", "windows-x64" => "x64-mingw-ucrt.zip", "windows-arm64" => "aarch64-mingw-ucrt.zip" }.each do |platform, archive|
-    assert_match(/^platforms\.#{platform} = \{ asset_pattern = "fledge-#{Regexp.escape(archive)}", #{SHA256} \}$/, FLEDGE.join("\n"))
+    assert_match(/^platforms\.#{platform} = \{ asset_pattern = "fledge-#{Regexp.escape(archive)}", #{SHA256} \}$/, FLEDGE)
   end
 
   def test_mise_tells_rake_the_release_of_poka_yoke_mutation_it_installs = assert_includes MISE, %(RDOCULOUS_PYM_VERSION = { value = '{% if tools["http:pym"] is defined %}{{ tools["http:pym"].version }}{% endif %}', tools = true })

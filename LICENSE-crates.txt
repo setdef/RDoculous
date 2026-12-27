@@ -20,7 +20,7 @@ below in the app's app/ folder. Each file has the SHA-256 beside it.
   build/sources/dtoa-short-0.3.5.crate, from https://static.crates.io/crates/dtoa-short/dtoa-short-0.3.5.crate, SHA-256 cd1511a7b6a56299bd043a9c167a6d2bfb37bf84a6dfceaba651168adfb43c87
   build/sources/selectors-0.37.0.crate, from https://static.crates.io/crates/selectors/selectors-0.37.0.crate, SHA-256 2cfaaa6035167f0e604e42723c7650d59ee269ef220d7bbe0565602c8a0173b9
 
-commonmarker 3.0.1, whose Cargo.lock has the SHA-256 3f99cc351142dddf2c9d8bc8ae9d28efa4befada0c0ee94ba4149e85e33f2b48
+commonmarker 3.0.1.1, whose Cargo.lock has the SHA-256 868bf6637e3253697006a72410c6438dddb70196cc176ee81a20ba61257390dc
   adler2 2.0.1 (0BSD OR MIT OR Apache-2.0): https://static.crates.io/crates/adler2/adler2-2.0.1.crate
   aho-corasick 1.1.4 (Unlicense OR MIT): https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.4.crate
   base64 0.22.1 (MIT OR Apache-2.0): https://static.crates.io/crates/base64/base64-0.22.1.crate
@@ -46,7 +46,6 @@ commonmarker 3.0.1, whose Cargo.lock has the SHA-256 3f99cc351142dddf2c9d8bc8ae9
   itoa 1.0.18 (MIT OR Apache-2.0): https://static.crates.io/crates/itoa/itoa-1.0.18.crate
   libc 0.2.186 (MIT OR Apache-2.0): https://static.crates.io/crates/libc/libc-0.2.186.crate
   linked-hash-map 0.5.6 (MIT/Apache-2.0): https://static.crates.io/crates/linked-hash-map/linked-hash-map-0.5.6.crate
-  magnus 0.9.4 (MIT): https://static.crates.io/crates/magnus/magnus-0.9.4.crate
   magnus-macros 0.9.1 (MIT): https://static.crates.io/crates/magnus-macros/magnus-macros-0.9.1.crate
   memchr 2.8.3 (Unlicense OR MIT): https://static.crates.io/crates/memchr/memchr-2.8.3.crate
   memchr-n 0.1.9 (MIT OR Apache-2.0): https://static.crates.io/crates/memchr-n/memchr-n-0.1.9.crate
@@ -157,7 +156,7 @@ ferro-usage_lib 0.12.0, whose Cargo.lock has the SHA-256 fac274181f1fd7381c4d5a7
   usage-lib 7.6.0 (MIT): https://static.crates.io/crates/usage-lib/usage-lib-7.6.0.crate
   winnow 1.0.5 (MIT): https://static.crates.io/crates/winnow/winnow-1.0.5.crate
 
-selma 0.5.4, whose Cargo.lock has the SHA-256 58488e44bc30e1a32f87623ae487356202d3d032887f641ca072be274ddbf0a1
+selma 0.5.4.1, whose Cargo.lock has the SHA-256 4a777cb7d61a26cf8b4ecf870def752ee70fddb52eb92a5df05632639c9811c3
   allocator-api2 0.2.21 (MIT OR Apache-2.0): https://static.crates.io/crates/allocator-api2/allocator-api2-0.2.21.crate
   bitflags 2.11.1 (MIT OR Apache-2.0): https://static.crates.io/crates/bitflags/bitflags-2.11.1.crate
   cfg-if 1.0.4 (MIT OR Apache-2.0): https://static.crates.io/crates/cfg-if/cfg-if-1.0.4.crate
@@ -179,7 +178,6 @@ selma 0.5.4, whose Cargo.lock has the SHA-256 58488e44bc30e1a32f87623ae487356202
   itoa 1.0.18 (MIT OR Apache-2.0): https://static.crates.io/crates/itoa/itoa-1.0.18.crate
   log 0.4.29 (MIT OR Apache-2.0): https://static.crates.io/crates/log/log-0.4.29.crate
   lol_html 3.0.1 (BSD-3-Clause): https://static.crates.io/crates/lol_html/lol_html-3.0.1.crate
-  magnus 0.9.0 (MIT): https://static.crates.io/crates/magnus/magnus-0.9.0.crate
   magnus-macros 0.9.1 (MIT): https://static.crates.io/crates/magnus-macros/magnus-macros-0.9.1.crate
   memchr 2.8.3 (Unlicense OR MIT): https://static.crates.io/crates/memchr/memchr-2.8.3.crate
   mime 0.3.17 (MIT OR Apache-2.0): https://static.crates.io/crates/mime/mime-0.3.17.crate
@@ -2823,9 +2821,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
----- magnus 0.9.4: LICENSE
 ---- magnus-macros 0.9.1: LICENSE
----- magnus 0.9.0: LICENSE
 
 MIT License
 

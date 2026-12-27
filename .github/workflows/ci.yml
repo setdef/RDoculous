@@ -247,6 +247,10 @@ jobs:
       # the folder of Git Bash's git, /ucrt64/bin or /mingw64/bin by Git's
       # version, holds no Ruby; and the app keeps SYSTEMROOT, the Windows
       # folder, which every Windows process has.
+      #
+      # The step then has the app's Ruby pass a String of 2 GiB to each of the
+      # app's Rust gems, which Fledge compiled. The gate did so with the ones
+      # that Bundler compiled.
       - name: Run the app from its archive
         env:
           PLATFORM: ${{ matrix.platform }}
@@ -259,12 +263,15 @@ jobs:
             "${SYSTEMROOT}/System32/tar.exe" -xf "build/dist/${ARCHIVE}" -C "${RUNNER_TEMP}/app"
             system=(SYSTEMROOT="${SYSTEMROOT}")
             path="$(dirname "$(command -v git)"):/usr/bin:/bin"
+            ruby=ruby/bin/ruby
           else
             tar -xzf "build/dist/${ARCHIVE}" -C "${RUNNER_TEMP}/app"
             system=()
             path=/usr/local/bin:/usr/bin:/bin
+            ruby=bin/ruby
           fi
-          app="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}/rdoculous"
+          folder="${RUNNER_TEMP}/app/rdoculous-${PLATFORM}"
+          app="${folder}/rdoculous"
           expected="rdoculous ${VERSION:-$(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)}"
           read -r -a in_image <<<"${IN_IMAGE}"
           home=${IN_IMAGE:+/home/ci}
@@ -275,6 +282,7 @@ jobs:
             exit 1
           fi
           "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" "${app}" build --output "${RUNNER_TEMP}/site"
+          "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" BUNDLE_GEMFILE="${folder}/app/Gemfile" "${folder}/${ruby}" -rbundler/setup "${folder}/app/test/support/long_strings.rb"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

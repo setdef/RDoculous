@@ -1,0 +1,35 @@
+SPDX-FileCopyrightText: 2022 Garen J. Torikian
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: MIT
+
+For selma 0.5.4: has Cargo compile the magnus in vendor/magnus, which
+tasks/patched_gems/patched_gems.rb puts there with magnus-0.9.4.patch, since
+selma doesn't compile on the Windows Ruby with the magnus that it locks.
+git apply skips these lines.
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -5,4 +5,10 @@
+ [workspace]
+ members = ["ext/selma"]
+ resolver = "2"
++exclude = ["vendor"]
+ 
++# magnus 0.9.4 with one change, which passes the lengths of Strings and Arrays at
++# the width that Ruby 4.1 gives them.
++[patch.crates-io]
++magnus = { path = "vendor/magnus" }
++
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -275,9 +275,7 @@
+ 
+ [[package]]
+ name = "magnus"
+-version = "0.9.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "379d50b6eea4ca84074ccd3e551eb9b07f7865194d5b3198325317e9ef78e5e9"
++version = "0.9.4"
+ dependencies = [
+  "magnus-macros",
+  "rb-sys",

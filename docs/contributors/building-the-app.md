@@ -13,19 +13,89 @@ The app contains the whole tracked checkout, tests and documents included. Those
 
 ## The gate runs on the Ruby that ships
 
-`mise.toml` installs the build of Ruby that Fledge's runtime contains: Outfit's `default` ruby, from the release that the `outfit` pin lists in `runtime/sources.yml` of setdef/Fledge, at the tag of the Fledge that `mise.toml` installs. Linux and macOS have one Fledge and Ruby, and [Windows older ones](#windows-stays-on-an-older-ruby). A change that breaks RDoculous on that Ruby then fails the gate before the push, instead of CI's run of the built app after it. mise's `ruby` tool can't stand in for it: it installs another build, and on Windows only RubyInstaller's.
+`mise.toml` installs the build of Ruby that Fledge's runtime contains: Outfit's `default` ruby, from the release that the `outfit` pin lists in `runtime/sources.yml` of setdef/Fledge, at the tag of the Fledge that `mise.toml` installs. Every system has one Fledge and one Ruby. A change that breaks RDoculous on that Ruby then fails the gate before the push, instead of CI's run of the built app after it. mise's `ruby` tool can't stand in for it: it installs another build, and on Windows only RubyInstaller's.
 
 The gate doesn't cover the way an app starts that Ruby. Fledge replaces `bin/ruby`, RubyGems looks for gems only in the runtime's gem folder, and the app's launcher sets aside the person's `RUBY*`, `GEM_*`, and `BUNDLE_*` variables. Only the "Run the app from its archive" step, in CI and in `macos.yml`, runs an app that way.
 
 ## Notices of the crates in the app's gems
 
-Fledge writes the notices of Ruby and of what it compiles into the runtime, and leaves the app's gems out of them (Fledge's licensing reference, "Your app's own gems"). Most gems ship their licenses in their folders. commonmarker, selma, ferro-kdl, and ferro-usage_lib also compile Rust crates into their extensions, and ship none of those crates' licenses, so RDoculous ships them in `LICENSE-crates.txt`.
+Fledge writes the notices of Ruby and of what it compiles into the runtime, and leaves the app's gems out of them (Fledge's licensing reference, "Your app's own gems"). Most gems ship their licenses in their folders. commonmarker, selma, ferro-kdl, and ferro-usage_lib also compile Rust crates from crates.io into their extensions, and ship none of those crates' licenses, so RDoculous ships them in `LICENSE-crates.txt`.
 
 - **A person runs `rake notices`, and a test of the gate says when.** Writing the file needs cargo and every crate's source, which a runner whose gems came from a cache doesn't have. So `LICENSE-crates.txt` gives the SHA-256 of each gem's `Cargo.lock`, and the gate compares only those with the installed gems'.
 - **The task reads the dependencies of every platform a release ships,** since a crate can be a dependency on one platform alone. commonmarker compiles windows-sys, for one, only on Windows.
 - **A proc-macro crate counts, with the crates it depends on.** It runs in the compiler and isn't linked, but the Rust Reference says its output replaces the macro's invocation, so code it writes ends up in the extension. An unneeded notice costs a few lines; a missing one could leave a license's condition unmet.
 - **`build/notices/` has what a crate leaves out:** the license of a crate that ships none, and the licenses of work that a crate compiles in without its notice, such as Unicode's data files or syntect's syntaxes. Nothing in a crate's metadata shows the second kind, so a folder there is for one version of a crate, and the task stops once a gem compiles in another version, until someone reads what that version compiles in.
 - **The app contains the source of the crates under MPL-2.0.** Section 3.2(a) of that license requires that the source of what is distributed compiled "must also be made available in Source Code Form". A URL alone would leave that to crates.io, so `rake sources` downloads the crates into `build/sources/` before a build of the app. Git ignores that folder, since `CONTRIBUTING.md` bars copying a copyleft file into the repository without the maintainer's permission, and `fledge.kdl` lists it so that Fledge ships it anyway.
+
+## RDoculous's changes to commonmarker and selma
+
+The Windows Ruby's Strings and Arrays have lengths of 64 bits (`rb_len_t`), and magnus, the crate through which commonmarker and selma reach Ruby, passes 32 bits, through 0.9.4. Neither gem compiles there as released. RDoculous compiles both with a magnus 0.9.4 that passes 64, and does so on every system, so that each system has the same gems.
+
+`bin/setup` makes commonmarker 3.0.1.1 and selma 0.5.4.1 in `vendor/cache/`, which Git ignores, where Bundler and Fledge look for the gems that `Gemfile.lock` lists. Each is its release, with magnus in `vendor/magnus/` and the patches of `build/patches/` applied:
+
+- `magnus-0.9.4.patch` is setdef/Ferro's change to magnus, with which ferro-kdl and ferro-usage_lib are compiled.
+- A gem's patch, such as `selma-0.5.4.1.patch`, has Cargo compile that magnus. Its name gives the gem's version: the release's, and a number that counts RDoculous's changes to it.
+
+mise downloads the two releases and magnus as `mise.toml` pins them, each with its SHA-256. Nobody publishes or hosts a changed gem. To make the gems without the rest of `bin/setup`, such as in a new worktree where Bundler can't find them, run:
+
+```sh
+mise x -- ruby tasks/patched_gems/patched_gems.rb
+```
+
+It leaves alone a gem that is there already with the SHA-256 that `Gemfile.lock` has.
+
+A gem file comes out with the same bytes on every system, so that `Gemfile.lock` can have one SHA-256 for it. The script gives its files the release's date and one mode, and writes "unknown" as the system in each gzip header.
+
+Other ways to get the change into the two gems lost (setdef/RDoculous#233):
+
+- **Cargo's settings.** `[patch.crates-io]` there leaves selma as it is, since selma locks an older magnus. `paths` reaches it with a warning that this will become an error, and would go on replacing a later magnus that has the fix.
+- **Forks in Git repositories.** Fledge ships the whole checkout of a gem that comes from Git, and the tests of both gems have other projects' work in them, some of it under CC BY-SA 4.0.
+- **Folders in this project.** Bundler doesn't compile the extension of such a gem, so each clone would have to compile both before `bundle exec` finds them.
+- **Git repositories that each computer makes.** Fledge keeps a mirror of the first clone's, so the build of a second clone on one computer fails once a patch has changed.
+
+### Lengths on Windows
+
+A gem whose magnus reads 32 bits of a length can still compile and load, on a Ruby that has the width of `rb_len_t` in `CPPFLAGS` alone, and then reads every String of less than 2 GiB right. So `test/support/long_strings.rb` passes a String of 2 GiB to each gem of the app that is written in Rust. The gate runs it on the gems that Bundler compiled, and CI's `app` job runs it in each app, on the gems that Fledge compiled.
+
+The gate also fails when a gem written in Rust takes magnus from crates.io, so that a later release of commonmarker or selma can't come in without the change unnoticed.
+
+### Change a patch
+
+A patch is in the format of `git apply`, which applies it to the folder of the release, magnus's to `vendor/magnus/` in it. The gem gets the release's files and those of `vendor/`, so a file that a patch adds anywhere else is left out.
+
+1. Change the patch.
+2. Give it the next number, as in `git mv build/patches/selma-0.5.4.1.patch build/patches/selma-0.5.4.2.patch`. After a change to magnus's patch, give both gems' patches their next numbers.
+3. Set the same version in `Gemfile`.
+4. Run `mise x -- ruby tasks/patched_gems/patched_gems.rb`, then `mise x -- bundle install --no-cache`, which writes the version and its SHA-256 into `Gemfile.lock`.
+5. Run `mise x -- bundle exec rake notices`, then the gate, on Windows too.
+
+Without a new number, the script stops, since `Gemfile.lock` has the SHA-256 of the gem from before.
+
+### Move a gem to a later release
+
+1. In `mise.toml`, set the version, the URL, and the SHA-256 that RubyGems.org gives for the release.
+2. Rename the gem's patch for the release, such as `selma-0.5.5.1.patch`, and set that version in `Gemfile`.
+3. Make the patch apply to the release's `Cargo.toml` and `Cargo.lock`. If the release locks a magnus later than 0.9.4 that still passes 32 bits, move magnus's pin and patch too.
+4. Follow steps 4 and 5 of [Change a patch](#change-a-patch).
+5. Run `macos.yml` [before you push](#before-you-move-fledge-or-a-gem-with-an-extension).
+
+### Go back to a gem's release
+
+Once a later release of the gem locks a magnus that passes 64 bits:
+
+1. Delete the gem's patch, its pin and its `RDOCULOUS_` variable in `mise.toml`, and its name in `PatchedGems.make` and in `test/gate/patched_gems_test.rb`.
+2. In `Gemfile`, replace the gem's version with `force_ruby_platform: true`. Leave out `force_ruby_platform` if the release has precompiled gems that allow the Ruby that `mise.toml` pins.
+3. In `test/gate/patched_gems_test.rb`, let the gem take the magnus release that has the fix from crates.io.
+4. Run `mise x -- bundle update selma`, with the gem's name, since `bundle install` would keep the version in `Gemfile.lock`. Then run `mise x -- bundle exec rake notices` and the gate, on Windows too, and run `macos.yml` [before you push](#before-you-move-fledge-or-a-gem-with-an-extension).
+
+When neither gem needs the change, delete `tasks/patched_gems/`, `build/patches/`, the magnus pin, the test, and the step and `--no-cache` in `bin/setup`.
+
+### Follow a move of Ruby that changes the bytes
+
+A later Ruby can write other bytes into the same gem, through its RubyGems or its zlib. The script then stops, though no patch changed.
+
+1. In `Gemfile.lock`, under `CHECKSUMS`, delete `sha256=...` from the lines of commonmarker and selma.
+2. Run `mise x -- ruby tasks/patched_gems/patched_gems.rb`, then `mise x -- bundle lock --add-checksums`, which writes the SHA-256s of the new files into `Gemfile.lock`.
 
 ## The Linux apps are built on their runtime's glibc
 
@@ -60,10 +130,6 @@ When a commit moves one of these, and `macos.yml` hasn't compiled the gems for i
 The Windows Ruby is a MinGW build, and a stock Windows computer has neither the compiler it was built with nor the `make` and shell that a gem's Makefile runs under. mise installs an archive of MSYS2 that has all three. Rust targets MinGW too, since its default MSVC toolchain links with Visual Studio's linker.
 
 The build uses that one MSYS2 throughout, because a program of one MSYS2 can crash when a program of another starts it. Fledge takes the first MSYS2 it finds, and GitHub's runners have one with no compiler in `C:\msys64`, so mise sets `MSYS2_PATH`, where Fledge looks first, to the one it installed.
-
-### Windows stays on an older Ruby
-
-On Windows, `mise.toml` installs Fledge 0.31.0, whose Ruby is 4.1.0-preview2. From Fledge 0.32.0 on, the Windows Ruby has 64-bit lengths for strings and arrays (`rb_len_t`), and commonmarker and selma don't compile on it, since the magnus they are written with, through its 0.9.4, passes 32-bit ones (checked 2026-12-26 with Fledge 0.34.0 on x64). The Ferro gems have a magnus of their own that does. Once commonmarker and selma have releases on a magnus that passes 64-bit lengths, move them, and give Windows the Fledge and Ruby that the other systems have.
 
 ### The libclang
 

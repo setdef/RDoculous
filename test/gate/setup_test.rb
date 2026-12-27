@@ -28,6 +28,15 @@ class SetupTest < Minitest::Test
     assert_includes mise_calls, "install"
   end
 
+  # Bundler finds the changed gems only once they are in vendor/cache/, and
+  # without --no-cache it would copy every other gem there too.
+  def test_makes_the_changed_gems_then_installs_the_bundle_without_copying_it
+    setup_with
+
+    calls = mise_calls
+    assert_operator calls.index("x -- ruby tasks/patched_gems/patched_gems.rb"), :<, calls.index("x -- bundle install --no-cache")
+  end
+
   def test_installs_pre_commit_with_pip
     setup_with
 

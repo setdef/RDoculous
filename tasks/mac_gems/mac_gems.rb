@@ -11,8 +11,8 @@ require "digest"
 # says what they were compiled from, so that a commit which moves one of them
 # never gets another commit's. docs/contributors/building-the-app.md says why.
 module MacGems
-  # The version in mise.toml of the Fledge that builds the macOS app.
-  FLEDGE = %r{^\[\[tools\."github:setdef/Fledge"\]\]\nversion = "([^"]+)"\nos = \[[^\]]*"macos/arm64"}
+  # The version in mise.toml of the Fledge that builds the app.
+  FLEDGE = %r{^\[tools\."github:setdef/Fledge"\]\nversion = "([^"]+)"}
 
   def self.of_app = artifact(Bundler.definition.specs_for([:default]), File.read("mise.toml"))
 
@@ -20,7 +20,7 @@ module MacGems
   # version or commit of a gem with an extension, those of the gems it depends
   # on, and Fledge's Ruby.
   def self.artifact(specs, mise)
-    fledge = mise[FLEDGE, 1] || raise(KeyError, "mise.toml has no Fledge for macOS")
+    fledge = mise[FLEDGE, 1] || raise(KeyError, "mise.toml has no Fledge")
     "mac-gems-#{Digest::SHA256.hexdigest([fledge, *compiled(specs)].join("\n"))[0, 16]}"
   end
 

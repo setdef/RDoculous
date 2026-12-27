@@ -48,43 +48,31 @@ platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum
 # each pinned by the SHA-256 that the release's SHA256SUMS lists. It is an app
 # with a Ruby inside, which strip_components and bin_path keep off PATH. The
 # release decides which runtime an app gets.
-#
-# Windows stays on 0.31.0, the last release whose Windows Ruby has 32-bit
-# lengths (rb_len_t). commonmarker and selma don't compile with 64-bit ones,
-# since magnus through 0.9.4 passes 32-bit ones (docs/contributors/building-the-app.md).
-[[tools."github:setdef/Fledge"]]
+[tools."github:setdef/Fledge"]
 version = "0.34.0"
-os = ["linux", "macos/arm64"]
+os = ["linux", "macos/arm64", "windows"]
 strip_components = 1
 bin_path = "."
 platforms.macos-arm64 = { asset_pattern = "fledge-arm64-darwin.tar.gz", checksum = "sha256:ed1c7b4d51c90329ce6d53c7c22b9cc20b5862bc924b6a649a499e730ec62115" }
 platforms.linux-x64 = { asset_pattern = "fledge-x86_64-linux.tar.gz", checksum = "sha256:4800157b89025bbf350d2dbb3a0b05a44309eb2ec38abea4f1a755f478d854e0" }
 platforms.linux-arm64 = { asset_pattern = "fledge-aarch64-linux.tar.gz", checksum = "sha256:14ddffd305ded5d92c875e2bd1f9d8d37ae9c1ba2acc19941985a243baed6496" }
-[[tools."github:setdef/Fledge"]]
-version = "0.31.0"
-os = ["windows"]
-strip_components = 1
-bin_path = "."
-platforms.windows-x64 = { asset_pattern = "fledge-x64-mingw-ucrt.zip", checksum = "sha256:c7feb2a9a1ab7e39028ee330959f60614d8879a997bf3d01810ff6404b7b82d1" }
-platforms.windows-arm64 = { asset_pattern = "fledge-aarch64-mingw-ucrt.zip", checksum = "sha256:b2830cde17466edb5162fbb71120ed00abab3cb2affdf0b05fef767e4f13ba1e" }
+platforms.windows-x64 = { asset_pattern = "fledge-x64-mingw-ucrt.zip", checksum = "sha256:3d0f860449486d451dd756d7b5826141092e95a6c88d9637a3a1145428c300dc" }
+platforms.windows-arm64 = { asset_pattern = "fledge-aarch64-mingw-ucrt.zip", checksum = "sha256:223c9521dc71f191da8c4b2293568df667d4f2f4cb721e52227e1b28db42b3db" }
 
 # Ruby, Outfit's build of it, from the release of outfit-rb/builds that the
-# `outfit` pin of Fledge's runtime/sources.yml names at the tag of each Fledge
+# `outfit` pin of Fledge's runtime/sources.yml names at the tag of the Fledge
 # above (setdef/Fledge), by the URL and SHA-256 that the release's SHA256SUMS
 # lists. Fledge's runtimes contain this build, so the gate runs on the Ruby
 # that every app ships (docs/contributors/building-the-app.md). mise's own
 # ruby installs another build. mise puts the archive's bin folder on PATH.
-[[tools."http:ruby"]]
+[tools."http:ruby"]
 version = "4.1.0"
-os = ["linux", "macos/arm64"]
+os = ["linux", "macos/arm64", "windows"]
 platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.macos.tar.gz", checksum = "sha256:901c57efb9f77be11b730c9b06dde7788a02f85ea43446bf03fd17ec8620fd81" }
 platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.x86_64_linux.tar.gz", checksum = "sha256:791ac8cdc6e718b732f9283848073f130d3779186bdca497262c438f8192a325" }
 platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.arm64_linux.tar.gz", checksum = "sha256:1b332d1bf9947d9c14b152ad0a942cd88f6841e2faae15b4cfe72d5a888d7b47" }
-[[tools."http:ruby"]]
-version = "4.1.0-preview2"
-os = ["windows"]
-platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.2/ruby-4.1.0-preview2.x86_64_windows.tar.gz", checksum = "sha256:0ba006055554b24a22bdee157f5c28776136cedf024dfbaaee4f39684efb7112" }
-platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.2/ruby-4.1.0-preview2.arm64_windows.tar.gz", checksum = "sha256:6a66156257a6ee8ee8fab07f21395249d01b639d44efb31793814d8b00a66ad4" }
+platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.x86_64_windows.tar.gz", checksum = "sha256:7c91cb76420976e031467608aae2cb1a9e64015a5fe3e409978d42a4304d0dd9" }
+platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.arm64_windows.tar.gz", checksum = "sha256:dbe34cba862302ad2da5019914820363683b47d11080315c757d60aacf2713ba" }
 
 # On Linux and x64 Windows, libclang, which bindgen loads to read Ruby's headers
 # when rb-sys compiles the gems written in Rust. Xcode's command line tools have
@@ -145,7 +133,30 @@ platforms.macos-arm64 = { url = "https://github.com/setdef/PokaYokeMutation/rele
 platforms.windows-x64 = { url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.0/pym-0.2.0-x64-mingw-ucrt.gem", checksum = "sha256:c0f2fcc6d18d5c5754bff38c59ef66e6f9c3f89c0bcd50ea959ca2d9ad1b2469" }
 platforms.windows-arm64 = { url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.0/pym-0.2.0-aarch64-mingw-ucrt.gem", checksum = "sha256:bdfbb5ca9aab455137ff643b0de33c5210bde8fd6f9fdba6fbbe3b3b657ff5ee" }
 
+# The releases that bin/setup makes RDoculous's patched gems from
+# (tasks/patched_gems/patched_gems.rb): commonmarker's and selma's from
+# RubyGems.org, and magnus's from crates.io, by the SHA-256s that each records.
+[tools."http:commonmarker"]
+version = "3.0.1"
+url = "https://rubygems.org/downloads/commonmarker-3.0.1.gem"
+checksum = "sha256:43136d4f655f4d9cb8b6b46cb9aabd307881d16e7bf77d364f0b2e88b169e431"
+[tools."http:selma"]
+version = "0.5.4"
+url = "https://rubygems.org/downloads/selma-0.5.4.gem"
+checksum = "sha256:6ebb74cff752d332bff469ab5ae1de70a7ab2bb06d7c46255814ab50b15a58c2"
+[tools."http:magnus"]
+version = "0.9.4"
+url = "https://static.crates.io/crates/magnus/magnus-0.9.4.crate"
+checksum = "sha256:3c5f2dd2017d172e2fde9969a35f10f1374a4dd79b37a17f1847f83201883de7"
+format = "tar.gz"
+strip_components = 1
+
 [env]
+# The folder of each of those releases, for bin/setup. mise's version decides
+# what it names a file that it downloads and doesn't unpack.
+RDOCULOUS_COMMONMARKER = { value = '{% if tools["http:commonmarker"] is defined %}{{ tools["http:commonmarker"].path }}{% endif %}', tools = true }
+RDOCULOUS_SELMA = { value = '{% if tools["http:selma"] is defined %}{{ tools["http:selma"].path }}{% endif %}', tools = true }
+RDOCULOUS_MAGNUS = { value = '{% if tools["http:magnus"] is defined %}{{ tools["http:magnus"].path }}{% endif %}', tools = true }
 # The folder of the libclang for .config/mise/libclang.env: the wheel's, or, on
 # ARM64 Windows, CLANGARM64's. There the C compiler on PATH is CLANGARM64's
 # clang, whose include folders bindgen adds to its parse, so the libclang of

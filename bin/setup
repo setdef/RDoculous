@@ -75,7 +75,11 @@ install_pym() {
 if command -v mise >/dev/null 2>&1; then
   mise install
   mise x -- pip install 'reuse[charset-normalizer]==6.3.0' 'pre-commit==4.7.0'
-  mise x -- bundle install
+  # The gems that RDoculous changes, for Bundler to find in vendor/cache/. Where
+  # that folder is, bundle install copies the whole bundle into it as well,
+  # unless --no-cache says not to.
+  mise x -- ruby tasks/patched_gems/patched_gems.rb
+  mise x -- bundle install --no-cache
   mise x -- reuse download --all
   # mise starts each command through the system, and Windows doesn't run a
   # script by its shebang.

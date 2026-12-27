@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 .bundle/
-# Bundler's install path, and the gems it copies into vendor/cache.
+# Bundler's install path, and vendor/cache, where bin/setup puts the gems that
+# RDoculous changes and Bundler copies gems.
 /vendor/
 tmp/
 coverage/

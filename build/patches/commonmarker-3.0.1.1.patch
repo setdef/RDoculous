@@ -1,0 +1,36 @@
+SPDX-FileCopyrightText: 2015 Garen J. Torikian
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: MIT
+
+For commonmarker 3.0.1: has Cargo compile the magnus in vendor/magnus, which
+tasks/patched_gems/patched_gems.rb puts there with magnus-0.9.4.patch, since
+commonmarker doesn't compile on the Windows Ruby with the magnus that it locks.
+git apply skips these lines.
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -5,7 +5,13 @@
+ [workspace]
+ members = ["ext/commonmarker"]
+ resolver = "2"
++exclude = ["vendor"]
+ 
++# magnus 0.9.4 with one change, which passes the lengths of Strings and Arrays at
++# the width that Ruby 4.1 gives them.
++[patch.crates-io]
++magnus = { path = "vendor/magnus" }
++
+ [profile.release]
+ codegen-units = 1
+ lto = true
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -319,8 +319,6 @@
+ [[package]]
+ name = "magnus"
+ version = "0.9.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3c5f2dd2017d172e2fde9969a35f10f1374a4dd79b37a17f1847f83201883de7"
+ dependencies = [
+  "magnus-macros",
+  "rb-sys",

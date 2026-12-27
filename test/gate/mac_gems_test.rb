@@ -24,16 +24,14 @@ class MacGemsTest < Minitest::Test
 
   def test_the_name_changes_with_each_thing_that_fledge_compiles_a_gem_again_for
     moves = [{ "selma" => { version: "0.5.5" } }, { "ferro-kdl" => { revision: "b" * 40 } }, { "rb_sys" => { version: "0.9.131" } }, { "rake-compiler-dock" => { version: "1.12.1" } }]
-    names = moves.map { artifact(app(it)) } << artifact(app, MISE.sub(/(?<=^version = ")[\d.]+(?="\nos = \["linux", "macos)/, "9.9.9"))
+    names = moves.map { artifact(app(it)) } << artifact(app, MISE.sub(%r{(?<=^\[tools\."github:setdef/Fledge"\]\nversion = ")[\d.]+}, "9.9.9"))
 
     assert_equal 5, (names - [artifact(app)]).uniq.size
   end
 
   def test_the_name_doesn_t_depend_on_the_order_of_the_gems = assert_equal artifact(app), artifact(app.reverse)
 
-  def test_the_name_doesn_t_depend_on_the_fledge_of_windows = assert_equal artifact(app), artifact(app, MISE.sub(/(?<=^version = ")[\d.]+(?="\nos = \["windows"\]\nstrip)/, "9.9.9"))
-
-  def test_stops_when_mise_toml_has_no_fledge_for_macos = assert_raises(KeyError) { artifact(app, "[tools]\n") }
+  def test_stops_when_mise_toml_has_no_fledge = assert_raises(KeyError) { artifact(app, "[tools]\n") }
 
   def test_the_app_s_gems_have_a_name = assert_match(/\Amac-gems-\h{16}\z/, MacGems.of_app)
 

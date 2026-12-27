@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** A build stops at a reference to a heading that its page doesn't have, such as `README@no-such-heading` in a comment. What follows the `@` has to read as a heading, with a capital or with words joined by `+` or `-`. The build prints the others that lead nowhere, such as `Shop@v7`, and any that is written as code, and goes on. To keep RDoc from linking such a text, put a backslash before it, as in `<tt>\Shop@v7</tt>`. When the reference is in an old release, [choose what to give up](docs/how-to/fix-a-build-that-stops.md#when-the-link-is-in-an-old-release).
+- The Windows app runs on Ruby 4.1.0, as the Linux and macOS apps do. Before, it ran on a preview of Ruby 4.1.0.
 
 ### Fixed
 
