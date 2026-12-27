@@ -12,5 +12,5 @@ class SeriesTest < Minitest::Test
 
   def test_gives_no_folder_without_tags = assert_empty folders([])
 
-  private def folders(names) = RDoculous::Series.new(RDoculous::MinorVersion).folders(names.map { RDoculous::Release::Tag.new(it) }).to_h { |tag, folder| [tag.name, folder.path] }
+  private def folders(names) = RDoculous::Series.new(RDoculous::MinorVersion).folders(names.map { RDoculous::Release::Tag.new(it, it.delete_prefix("v")) }).to_h { |tag, folder| [tag.name, folder.path] }
 end

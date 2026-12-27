@@ -27,6 +27,10 @@ module RDoculous
     # bytes, and returns the items. Raises as #run does.
     def list: (Array[String] arguments) -> Array[String]
 
+    # The name of each tag of the repository, as UTF-8 text. Raises as #run
+    # does.
+    def tags: () -> Array[String]
+
     # The contents, as bytes, of the blobs named +ids+, in that order, read by
     # one run of git. Each must exist.
     def blobs: (Array[String] ids) -> Array[String]

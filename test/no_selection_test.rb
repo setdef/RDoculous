@@ -10,5 +10,5 @@ class NoSelectionTest < Minitest::Test
 
   def test_gives_no_tag_a_folder = assert_equal({}, RDoculous::NoSelection::NONE.folders(tags))
 
-  private def tags = %w[v1.0.0 v1.1.0].map { RDoculous::Release::Tag.new(it) }
+  private def tags = %w[1.0.0 1.1.0].map { RDoculous::Release::Tag.new("v#{it}", it) }
 end

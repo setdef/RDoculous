@@ -30,5 +30,5 @@ class OldestVersionTest < Minitest::Test
 
   private def oldest(text) = RDoculous::OldestVersion.of(text)
 
-  private def tag(name) = RDoculous::Release::Tag.new(name)
+  private def tag(name) = RDoculous::Release::Tag.new(name, name.delete_prefix("v"))
 end

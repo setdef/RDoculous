@@ -29,6 +29,9 @@ module RDoculous
 
     def list(arguments) = run(*arguments).split("\0")
 
+    # A tag's name is compared with text of the settings file, which is UTF-8.
+    def tags = run("tag", "--list").force_encoding(Encoding::UTF_8).scrub.split("\n")
+
     def blobs(ids) = Blobs.new(run("cat-file", "--batch", input: lines(ids))).to_a
 
     private def capture(arguments, input)

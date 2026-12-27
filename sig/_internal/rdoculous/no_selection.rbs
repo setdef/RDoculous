@@ -8,7 +8,7 @@ module RDoculous
     NONE: NoSelection
 
     # An empty array.
-    def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
+    def admitted: (Array[String] names) -> Array[Release::Tag]
 
     # An empty hash.
     def folders: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]

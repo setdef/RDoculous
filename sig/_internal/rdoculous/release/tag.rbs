@@ -3,8 +3,8 @@
 
 module RDoculous
   class Release
-    # The tag of a release: v and a version that RubyGems reads. It satisfies
-    # Revision::_Point.
+    # The tag of a release, whose name has a version that RubyGems reads. It
+    # satisfies Revision::_Point.
     class Tag < Data
       # Matches a number in a SemVer version.
       NUMBER: Regexp
@@ -18,27 +18,26 @@ module RDoculous
       # Matches a whole SemVer 2.0.0 version, without a v.
       SEMVER: Regexp
 
-      # The tag of each release in the repository that +git+ reads, prereleases
-      # included.
-      def self.all: (Git git) -> Array[Tag]
-
-      # The name of each such tag.
-      def self.names: (Git git) -> Array[String]
-
       # The tag's name.
       attr_reader name: String
 
-      # The tag +name+, which must be v and a version that RubyGems reads.
-      def self.new: (name: String) -> instance
-                  | (String name) -> instance
+      # The version, as the name has it.
+      attr_reader number: String
 
-      def initialize: (name: String) -> void
-                    | (String name) -> void
+      # The tag +name+, whose version is +number+, which RubyGems must read.
+      def self.new: (name: String, number: String) -> instance
+                  | (String name, String number) -> instance
+
+      def initialize: (name: String, number: String) -> void
+                    | (String name, String number) -> void
 
       # What git reads as the tag, even beside a branch of the same name.
       def id: () -> String
 
       alias ref name
+
+      # What people read as the release: v and the version.
+      def label: () -> String
 
       # The version.
       def version: () -> Gem::Version
@@ -51,15 +50,11 @@ module RDoculous
       def ordering: () -> [Gem::Version, String]
 
       # The version in SemVer's form, as the tag has it, or nil when the tag
-      # isn't in it.
+      # doesn't have it in that form.
       def semver: () -> String?
 
       # The version in RubyGems' form: 1.0.0.pre.beta.1 for v1.0.0-beta.1.
       def gem_version: () -> String
-
-      private
-
-      def number: () -> String
     end
   end
 end

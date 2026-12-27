@@ -33,6 +33,16 @@ class HostingOfVersionsTest < Minitest::Test
 
   def test_leads_no_file_anywhere_without_a_remote = assert_equal [nil, nil], readmes
 
+  def test_leads_a_release_s_files_to_its_whole_tag
+    add("origin", "setdef")
+    @repository.git("tag", "url/v0.17.1")
+    release = project(tags: RDoculous::ReleaseTags.of(%w[url/v*])).versions.last
+
+    assert_equal ["v0.17.1", "https://codeberg.org/setdef/shop/src/url/v0.17.1/README.md"], [release.label, release.hosting.file("README.md")]
+  end
+
+  private def project(**settings) = RDoculous::Project.new(RDoculous::GitCheckout.at(@repository.root), settings: RDoculous::Settings::DEFAULT.with(**settings))
+
   private def add(remote, owner) = @repository.git("remote", "add", remote, "https://codeberg.org/#{owner}/shop.git")
 
   private def readmes = RDoculous::Project.of(RDoculous::GitCheckout.at(@repository.root)).versions.map { it.hosting.file("README.md") }

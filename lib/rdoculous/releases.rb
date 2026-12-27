@@ -7,9 +7,9 @@
 
 module RDoculous
   class Releases
-    def initialize(tags, latest_folder:, selection:, &release)
+    def initialize(names, latest_folder:, selection:, &release)
       @selection = selection
-      @tags = selection.admitted(tags).sort_by(&:ordering).reverse
+      @tags = selection.admitted(names).sort_by(&:ordering).reverse
       @latest_folder = latest_folder
       @release = release
     end

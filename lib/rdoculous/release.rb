@@ -18,7 +18,7 @@ module RDoculous
       @folder = folder
     end
 
-    def label = @tag.name
+    def label = @tag.label
 
     def released? = true
 

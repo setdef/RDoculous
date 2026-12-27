@@ -5,7 +5,7 @@ module RDoculous
   # Which versions a site has docs for.
   interface _Lineup
     # Which releases the site has docs for, of those that +oldest+ admits.
-    def selection: (_Oldest oldest) -> _Selection
+    def selection: (ReleaseTags tags, _Oldest oldest) -> _Selection
 
     # The class of Versions that lists the site's versions.
     def listing: () -> singleton(Versions)

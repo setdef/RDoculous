@@ -7,7 +7,7 @@
 
 module RDoculous
   class NoSelection
-    def admitted(_tags) = []
+    def admitted(_names) = []
 
     def folders(_tags) = {}
 

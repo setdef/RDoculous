@@ -8,7 +8,7 @@ require_relative "../support/counting_git"
 require_relative "../support/shop"
 
 class ReleaseTest < Minitest::Test
-  def test_sits_in_the_folder_it_s_given = assert_equal RDoculous::SiteFolder.new(["latest"]), release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new("v1.1.0"), folder: RDoculous::SiteFolder.new(["latest"])).folder
+  def test_sits_in_the_folder_it_s_given = assert_equal RDoculous::SiteFolder.new(["latest"]), release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new("v1.1.0", "1.1.0"), folder: RDoculous::SiteFolder.new(["latest"])).folder
 
   def test_is_labeled_with_its_tag = assert_equal "v1.10.3", release("v1.10.3").label
 
@@ -40,14 +40,14 @@ class ReleaseTest < Minitest::Test
 
   def test_lists_the_tag_once_for_the_files_and_the_copies_of_a_build
     git = CountingGit.new(Shop.repository.root)
-    release = release_at(git, RDoculous::Release::Tag.new("v1.1.0"))
+    release = release_at(git, RDoculous::Release::Tag.new("v1.1.0", "1.1.0"))
     release.files
     release.copies(%w[doc/images/cart.png])
 
     assert_equal 1, git.tree_listings
   end
 
-  private def release(tag, main_page: nil) = release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new(tag), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
+  private def release(tag, main_page: nil) = release_at(RDoculous::Git.new(Shop.repository.root), RDoculous::Release::Tag.new(tag, tag.delete_prefix("v")), sources: RDoculous::Sources.new(main_page: RDoculous::MainPage.new(named: main_page)))
 
   private def release_at(git, tag, folder: RDoculous::SiteFolder.new(["v1.1"]), **) = RDoculous::Release.new(revision: RDoculous::GitCheckout.new(root: Shop.repository.root, git:).tagged(tag), tag:, folder:, **)
 end

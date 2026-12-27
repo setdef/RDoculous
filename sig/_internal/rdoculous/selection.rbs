@@ -4,8 +4,9 @@
 module RDoculous
   # Which releases a site has docs for.
   interface _Selection
-    # The tags among +tags+ whose releases may have docs, in their order.
-    def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
+    # The tags of the releases that may have docs, among the tags named
+    # +names+, in their order.
+    def admitted: (Array[String] names) -> Array[Release::Tag]
 
     # The folder of the site for each series of +tags+, by the first tag of the
     # series. Give the tags highest first.
@@ -18,19 +19,24 @@ module RDoculous
     # How releases share folders.
     attr_reader series: _Series
 
+    # Which tags are releases.
+    attr_reader tags: ReleaseTags
+
     # The limit on releases.
     attr_reader oldest: _Oldest
 
     # The selection of one release of each of +series+, among those that
-    # +oldest+ admits.
-    def self.new: (series: _Series, oldest: _Oldest) -> instance
-                | (_Series series, _Oldest oldest) -> instance
+    # +oldest+ admits
+    # of the releases that +tags+ finds.
+    def self.new: (series: _Series, tags: ReleaseTags, oldest: _Oldest) -> instance
+                | (_Series series, ReleaseTags tags, _Oldest oldest) -> instance
 
-    def initialize: (series: _Series, oldest: _Oldest) -> void
-                  | (_Series series, _Oldest oldest) -> void
+    def initialize: (series: _Series, tags: ReleaseTags, oldest: _Oldest) -> void
+                  | (_Series series, ReleaseTags tags, _Oldest oldest) -> void
 
-    # The tags among +tags+ that the oldest version admits, in their order.
-    def admitted: (Array[Release::Tag] tags) -> Array[Release::Tag]
+    # The tags of releases among the tags named +names+ that the oldest version
+    # admits, in their order.
+    def admitted: (Array[String] names) -> Array[Release::Tag]
 
     # The folder of the site for each series of +tags+, by the first tag of the
     # series.

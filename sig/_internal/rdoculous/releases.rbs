@@ -26,10 +26,11 @@ module RDoculous
     @release: ^(Release::Tag, SiteFolder) -> R
     @to_a: Array[R]?
 
-    # The releases that +selection+ chooses among +tags+, given in any order.
+    # The releases that +selection+ chooses among the
+    # tags named +names+, given in any order.
     # The block makes a release of its tag and the folder of its docs.
     # +latest_folder+ is that of a latest release whose series has none for it.
-    def initialize: (Array[Release::Tag] tags, latest_folder: SiteFolder, selection: _Selection) { (Release::Tag tag, SiteFolder folder) -> R } -> void
+    def initialize: (Array[String] names, latest_folder: SiteFolder, selection: _Selection) { (Release::Tag tag, SiteFolder folder) -> R } -> void
 
     # Each release, highest first, made once. Besides the highest of each
     # series, which may be a prerelease, it has the latest release.

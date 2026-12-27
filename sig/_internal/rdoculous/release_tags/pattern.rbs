@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class ReleaseTags
+    # A form of a release's tag: a text, then the version.
+    class Pattern < Data
+      # Where the version goes in the form.
+      PLACE: String
+
+      # The text before the version.
+      attr_reader prefix: String
+
+      # The form that +text+ writes, with PLACE at its end.
+      def self.of: (String text) -> Pattern
+
+      # The form of +prefix+ and a version.
+      def self.new: (prefix: String) -> instance
+                  | (String prefix) -> instance
+
+      def initialize: (prefix: String) -> void
+                    | (String prefix) -> void
+
+      # The version's text in the tag +name+, or nil when the tag isn't in this
+      # form with a version that RubyGems reads.
+      def number: (String name) -> String?
+    end
+  end
+end

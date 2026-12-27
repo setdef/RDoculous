@@ -8,7 +8,7 @@
 module RDoculous
   module Lineup
     class TrunkAndReleases < Data.define(:series)
-      def selection(oldest) = Selection.new(series:, oldest:)
+      def selection(tags, oldest) = Selection.new(series:, tags:, oldest:)
 
       def listing = Versions
     end

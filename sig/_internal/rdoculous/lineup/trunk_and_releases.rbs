@@ -17,7 +17,7 @@ module RDoculous
                     | (_Series series) -> void
 
       # The releases to have docs for, among those that +oldest+ admits.
-      def selection: (_Oldest oldest) -> Selection
+      def selection: (ReleaseTags tags, _Oldest oldest) -> Selection
 
       # Versions.
       def listing: () -> singleton(Versions)

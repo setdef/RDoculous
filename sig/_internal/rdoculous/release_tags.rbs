@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Which of a repository's tags are releases, and the version of each.
+  class ReleaseTags < Data
+    # The tags of v and a version.
+    DEFAULT: ReleaseTags
+
+    # The forms of a release's tag.
+    attr_reader patterns: Array[Pattern]
+
+    # The releases of tags in any of the forms +texts+.
+    def self.of: (Array[String] texts) -> ReleaseTags
+
+    # The releases of tags in the forms of +patterns+.
+    def self.new: (patterns: Array[Pattern]) -> instance
+                | (Array[Pattern] patterns) -> instance
+
+    def initialize: (patterns: Array[Pattern]) -> void
+                  | (Array[Pattern] patterns) -> void
+
+    # The tag of each release among the tags named +names+, in their order. A
+    # tag in several forms has the version that the first of them gives.
+    def among: (Array[String] names) -> Array[Release::Tag]
+
+    private
+
+    def tag: (String name) -> Release::Tag?
+
+    def number: (String name) -> String?
+  end
+end

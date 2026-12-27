@@ -6,7 +6,7 @@ module RDoculous
     # Docs for trunk alone.
     class TrunkAlone
       # No releases, whatever +oldest+ is.
-      def selection: (_Oldest oldest) -> NoSelection
+      def selection: (ReleaseTags tags, _Oldest oldest) -> NoSelection
 
       # Versions.
       def listing: () -> singleton(Versions)

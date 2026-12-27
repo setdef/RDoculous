@@ -35,6 +35,9 @@ module RDoculous
     # Which versions the site has docs for.
     attr_reader lineup: _Lineup
 
+    # Which of the repository's tags are releases.
+    attr_reader tags: ReleaseTags
+
     # The limit on the releases that the site has docs for.
     attr_reader oldest_version: _Oldest
 
@@ -46,15 +49,15 @@ module RDoculous
     def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
 
     # Settings with these values.
-    def self.new: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
+    def self.new: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
 
-    def initialize: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, oldest_version: _Oldest, canonical_root: _Canonical) -> void
+    def initialize: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> void
 
     # Whether a broken link stops a build.
     def check_links?: () -> bool
 
-    # Which releases the site has docs for, by the lineup and the oldest
-    # version.
+    # Which releases the site has docs for, by the lineup, the tags, and the
+    # oldest version.
     def selection: () -> _Selection
   end
 end

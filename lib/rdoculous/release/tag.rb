@@ -7,19 +7,11 @@
 
 module RDoculous
   class Release
-    class Tag < Data.define(:name)
+    class Tag < Data.define(:name, :number)
       NUMBER = /0|[1-9]\d*/
       PRERELEASE = /#{NUMBER}|\d*[a-zA-Z-][\da-zA-Z-]*/
       BUILD = /[\da-zA-Z-]+/
       SEMVER = /\A#{NUMBER}\.#{NUMBER}\.#{NUMBER}(?:-#{PRERELEASE}(?:\.#{PRERELEASE})*)?(?:\+#{BUILD}(?:\.#{BUILD})*)?\z/
-
-      def self.all(git) = names(git).map { new(it) }
-
-      def self.names(git)
-        # The ? keeps out a tag named v, since RubyGems reads an empty string as
-        # the version 0.
-        git.run("tag", "--list", "v?*").split("\n").select { Gem::Version.correct?(it.delete_prefix("v")) }
-      end
 
       def id
         # A branch can have the name of a tag.
@@ -27,6 +19,8 @@ module RDoculous
       end
 
       alias ref name
+
+      def label = "v#{number}"
 
       def version = Gem::Version.new(number)
 
@@ -37,8 +31,6 @@ module RDoculous
       def semver = number[SEMVER]
 
       def gem_version = version.to_s
-
-      private def number = name.delete_prefix("v")
     end
   end
 end

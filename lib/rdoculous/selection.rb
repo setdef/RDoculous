@@ -6,8 +6,8 @@
 #++
 
 module RDoculous
-  class Selection < Data.define(:series, :oldest)
-    def admitted(tags) = tags.select { oldest.admits?(it) }
+  class Selection < Data.define(:series, :tags, :oldest)
+    def admitted(names) = tags.among(names).select { oldest.admits?(it) }
 
     def folders(tags) = series.folders(tags)
   end

@@ -22,7 +22,7 @@ module RDoculous
     # +folder+.
     def initialize: (revision: _Revision, tag: Tag, folder: SiteFolder, ?sources: Sources) -> void
 
-    # The tag's name.
+    # v and the version of the release's tag.
     def label: () -> String
 
     # True.

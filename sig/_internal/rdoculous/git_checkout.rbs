@@ -50,7 +50,7 @@ module RDoculous
     # Says nothing.
     def announce: (IO | StringIO err) -> nil
 
-    # The releases among the repository's tags that +selection+ chooses.
+    # The releases that +selection+ chooses among the repository's tags.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> Releases[Release]
 
     # Sources::DOCUMENTED.
