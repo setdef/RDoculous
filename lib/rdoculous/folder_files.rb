@@ -7,6 +7,10 @@
 
 module RDoculous
   class FolderFiles
+    # Matches what Git keeps of a repository, which it lists among no project's
+    # files. A remote's address there can hold a password.
+    REPOSITORY = %r{(?:\A|/)\.git(?:/|\z)}
+
     def initialize(root:, output:)
       @folder = RealFolder.of(root)
       @outputs = [output].compact.select { File.exist?(it) }.map { RealFolder.of(it) }
@@ -22,11 +26,13 @@ module RDoculous
 
     def rdoc_options = RDocOptions.in(root)
 
-    def listed = @listed ||= Dir.glob("**/*", base: root).select { kept?(File.join(root, it)) }
+    def listed = @listed ||= paths.select { kept?(File.join(root, it)) }
 
     def among(files) = files.map { @folder.relative(it) } & listed
 
     def read(paths) = (listed & paths).to_h { [it, File.binread(File.join(root, it))] }
+
+    private def paths = Dir.glob("**/*", File::FNM_DOTMATCH, base: root).grep_v(REPOSITORY)
 
     private def kept?(file) = File.file?(file) && inside?(File.realpath(file))
 

@@ -64,6 +64,7 @@ RDoc builds docs in any folder, so RDoculous does too. Without git, or outside a
 - **A repository that git refuses is never read as a folder.** git exits with 128 both outside every repository and in one it refuses, such as one that another user owns, so only its message tells the two apart. RDoculous runs git with `LC_ALL=C` and matches `not a git repository (or any`, which git 2.53 on Linux and Windows and git 2.54 on macOS print (checked 2026-12-16). Any other failure stops the build.
 - **The output folder is left out,** because it defaults to a folder inside the project, and a second build would read the first one's pages.
 - **A symbolic link to a file outside the folder is left out,** since RDoc would follow it and publish that file.
+- **What Git keeps in `.git` is left out.** It's there when only the `git` command is missing, and a remote's address in it can hold a password.
 
 Traps:
 

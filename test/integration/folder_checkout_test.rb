@@ -25,6 +25,8 @@ class FolderCheckoutTest < Minitest::Test
 
   def test_documents_what_a_document_file_lists = assert_equal(%w[lib/shop.rb], documented({ **FILES, ".document" => "lib\n" }))
 
+  def test_documents_a_hidden_file_that_a_document_file_lists = assert_equal(%w[.github/notes.md .hidden.md], documented({ **FILES, ".github/notes.md" => "# Notes\n", ".document" => ".hidden.md .github\n" }))
+
   def test_leaves_out_what_the_rdoc_options_exclude = assert_equal(%w[README.md lib/shop.rb], documented({ **FILES, ".rdoc_options" => "exclude:\n- Gemfile\n" }))
 
   def test_documents_what_the_default_exclude_covers_when_the_rdoc_options_turn_it_off = assert_includes documented({ **FILES, ".rdoc_options" => "apply_default_exclude: false\n" }), "shop.gemspec"
@@ -35,10 +37,17 @@ class FolderCheckoutTest < Minitest::Test
     assert_equal "RDoc can't read .rdoc_options: Tried to load unspecified class: Object", assert_raises(RDoculous::Error) { checkout.documented }.message
   end
 
-  def test_lists_every_file_but_the_hidden_ones
-    write(FILES)
+  def test_lists_every_file_hidden_or_not
+    write(FILES.merge(".github/notes.md" => "# Notes\n", "lib/.keep" => "", "lib/.gitignore" => "tmp\n"))
 
-    assert_equal %w[Gemfile README.md lib/shop.rb notes.yml shop.gemspec test/shop_test.rb], checkout.head.listed.sort
+    assert_equal %w[.github/notes.md .hidden.md Gemfile README.md lib/.gitignore lib/.keep lib/shop.rb notes.yml shop.gemspec test/shop_test.rb], checkout.head.listed.sort
+  end
+
+  # Git lists neither, and a remote's address in .git/config can hold a password.
+  def test_lists_nothing_that_git_keeps_of_a_repository
+    write(FILES.slice("README.md").merge(".git/config" => "", "vendor/cup/.git" => "gitdir: ../cup\n", "vendor/tea/.git/notes.md" => "# Notes\n"))
+
+    assert_equal %w[README.md], checkout.head.listed
   end
 
   def test_lists_and_documents_nothing_in_the_output_folder
@@ -65,7 +74,7 @@ class FolderCheckoutTest < Minitest::Test
   def test_reads_only_the_files_it_lists
     write(FILES)
 
-    assert_equal({ "notes.yml" => "a: 1\n" }, checkout.head.read(%w[notes.yml .hidden.md missing.md ../secret.md]))
+    assert_equal({ ".hidden.md" => "# Hidden\n", "notes.yml" => "a: 1\n" }, checkout.head.read(%w[notes.yml .hidden.md missing.md ../secret.md]))
   end
 
   def test_is_at_the_real_path_of_its_folder = assert_equal @root, RDoculous::FolderCheckout.new(root: "#{@root}/.", output: nil, reason: "").root

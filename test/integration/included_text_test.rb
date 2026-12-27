@@ -31,22 +31,29 @@ class IncludedTextTest < Minitest::Test
   def test_puts_the_text_of_a_file_in_a_folder_that_rdoc_s_options_give_where_a_page_includes_it
     files = { ".rdoc_options" => "rdoc_include:\n- examples\n", "README.rdoc" => "= Shop\n\n:include: order.txt\n", "examples/order.txt" => "Order a tea.\n" }
 
-    assert_includes File.read(File.join(built(files), "README_rdoc.html")), "<p>Order a tea.</p>"
+    assert_includes readme(built(files)), "<p>Order a tea.</p>"
   end
 
   # As with rdoc's --exclude, which keeps a file from having a page and leaves
   # its text where a page includes it.
   def test_puts_the_text_of_an_excluded_file_where_a_page_includes_it = assert_equal TEXTS, texts(built(FILES.merge(RDoculous::SettingsFile::PATH => %(exclude "examples" "lib/hours.txt" "MIT-LICENSE"\n))))
 
-  def test_puts_the_text_of_a_file_that_rdoc_isn_t_to_read_where_a_page_includes_it_outside_a_repository
-    FileUtils.rm_rf(File.join(@repository.root, ".git"))
-    @repository.write(FILES.merge(".document" => "README.rdoc\ndoc/guide.rdoc\nlib/shop.rb\n"))
+  def test_puts_the_text_of_a_file_that_rdoc_isn_t_to_read_where_a_page_includes_it_outside_a_repository = assert_equal TEXTS, texts(built_outside_a_repository(FILES.merge(".document" => "README.rdoc\ndoc/guide.rdoc\nlib/shop.rb\n")))
 
-    assert_equal TEXTS, texts(site)
-  end
+  HIDDEN = { "README.rdoc" => "= Shop\n\n:include: .github/order.txt\n", ".github/order.txt" => "Order a tea.\n" }.freeze
+
+  def test_puts_the_text_of_a_hidden_file_where_a_page_includes_it = assert_includes readme(built(HIDDEN)), "<p>Order a tea.</p>"
+
+  def test_puts_the_text_of_a_hidden_file_where_a_page_includes_it_outside_a_repository = assert_includes readme(built_outside_a_repository(HIDDEN)), "<p>Order a tea.</p>"
 
   private def built(files)
     @repository.write(files).commit
+    site
+  end
+
+  private def built_outside_a_repository(files)
+    FileUtils.rm_rf(File.join(@repository.root, ".git"))
+    @repository.write(files)
     site
   end
 
@@ -54,6 +61,8 @@ class IncludedTextTest < Minitest::Test
     assert_equal 0, RDoculous::CommandLine.new(out: StringIO.new, err: StringIO.new, folder: @repository.root).run(%w[build])
     File.join(@repository.root, "tmp/site/trunk")
   end
+
+  private def readme(site) = File.read(File.join(site, "README_rdoc.html"))
 
   private def texts(site) = TEXTS.to_h { |page, text| [page, File.read(File.join(site, page)).scan(%r{(?<=<p>)(?:#{text})(?=</p>)}).join("|")] }
 end
