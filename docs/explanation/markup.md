@@ -21,7 +21,7 @@ It follows that some things you might like are missing. The clearest is the one 
 
 GitHub never renders the comments in your code. It shows them as code. The place where they turn into a page has always been RDoc, for as long as Ruby has had docs. So for comments, RDoc is the authority, and it would be odd to overrule it.
 
-There's a lot to keep. RDoc's markup has directives such as `:call-seq:` and [`:nodoc:`](../how-to/keep-files-out.md#leave-out-internal-classes), links to methods, and lists of labels, and comments all over the Ruby world are written with them. The same comments are read by `ri` in a terminal, and by an editor that shows a method's docs. If RDoculous read them in its own way, they'd be right on your site and wrong everywhere else.
+There's a lot to keep. RDoc's markup has directives such as `:call-seq:` and [`:nodoc:`](../how-to/keep-files-out.md#leave-out-one-class), links to methods, and lists of labels, and comments all over the Ruby world are written with them. The same comments are read by `ri` in a terminal, and by an editor that shows a method's docs. If RDoculous read them in its own way, they'd be right on your site and wrong everywhere else.
 
 `.rdoc` files go with the comments. GitHub renders those too, but it uses RDoc to do it, so here the two authorities agree.
 
