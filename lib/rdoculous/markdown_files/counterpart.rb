@@ -5,14 +5,12 @@
 # SPDX-License-Identifier: MIT-0
 #++
 
-require "erb"
-
 module RDoculous
   module MarkdownFiles
     class Counterpart < Data.define(:page, :destinations)
       def self.path(page) = page.sub(".html", ".md")
 
-      def self.beside(page) = ERB::Util.url_encode(File.basename(path(page)))
+      def self.beside(page) = RelativeUrl.to_file(page, path(page))
 
       def sources = destinations.sources
 

@@ -10,7 +10,7 @@ module RDoculous
     class Destinations < Data.define(:pages, :sources)
       def self.of(version, pages) = new(pages:, sources: SourceLinks.new(hosting: version.hosting))
 
-      def to(page) = from(LlmsTxt::PATH).of(PercentEscapes.write(page))
+      def to(page) = from(LlmsTxt::PATH).of(RelativeUrl.to_file(LlmsTxt::PATH, page))
 
       def urls(paths) = paths.to_h { [it, to(it)] }
 
