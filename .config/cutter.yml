@@ -8,11 +8,6 @@
 
 title: RDoculous
 
-# Holds every release until this line goes: a tag that Cutter makes on a commit
-# from its cut workflow can end up on a commit that trunk doesn't have, and
-# nobody can move it afterwards.
-release-without-tag: false
-
 # Cutter writes each version into these in a commit before it releases it,
 # so that `rdoculous --version`, in the apps and on the branch it releases
 # from, says the version of the release it is in. Gemfile.lock states the
