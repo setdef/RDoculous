@@ -230,9 +230,9 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style(@root).sheets }
 
-  def test_s_project_takes_its_name_from_the_settings_file = in_repository(%(name "The Shop"\n)) { assert_equal "The Shop", it.name }
+  def test_s_project_takes_its_name_from_the_settings_file = in_repository(%(name "The Shop"\n)) { assert_equal "The Shop", it.name.to_s }
 
-  def test_s_project_is_named_for_its_folder_without_a_name_setting = in_repository("check-links #true\n") { assert_equal File.basename(it.root), it.name }
+  def test_s_project_is_named_for_its_folder_without_a_name_setting = in_repository("check-links #true\n") { assert_equal File.basename(it.root), it.name.to_s }
 
   def test_s_project_checks_links_when_its_settings_turn_the_check_on = in_repository("check-links #true\n") { assert_predicate it, :check_links? }
 
@@ -255,7 +255,7 @@ class SettingsFileTest < Minitest::Test
     repository&.delete
   end
 
-  private def look(project) = RDoculous::Theme::Look.new(name: project.name, switcher: RDoculous::Switcher.of(project))
+  private def look(project) = RDoculous::Theme::Look.new(project: project.name, switcher: RDoculous::Switcher.of(project))
 
   private def settings(text = nil)
     write(@root, text) if text
