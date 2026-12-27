@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Releases[R < _Release]
+    # The releases that a site leaves out, and why.
+    class Omissions
+      # Why the site leaves out a release of a commit without the folder.
+      WITHOUT_FOLDER: String
+
+      # Why the site leaves out a release with nothing to document.
+      WITHOUT_DOCS: String
+
+      # Each release left out, as its label and why, in the order left out.
+      attr_reader to_a: Array[String]
+
+      # Leaves out the releases of +without_folder+, whose commits don't have
+      # the project's folder.
+      def initialize: (Array[Release::Tag] without_folder) -> void
+
+      # Leaves out the release of +tag+, which has nothing to document.
+      def without_docs: (Release::Tag tag) -> void
+    end
+  end
+end

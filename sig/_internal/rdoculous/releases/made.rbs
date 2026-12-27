@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Releases[R < _Release]
+    # The releases of a project, each made once for its tag and folder, so that
+    # what it has read stays read.
+    class Made[R < _Release]
+      @release: ^(Release::Tag, SiteFolder) -> R
+      @releases: Hash[[Release::Tag, SiteFolder], R]
+
+      # The block makes a release of its tag and the folder of its docs.
+      def initialize: () { (Release::Tag tag, SiteFolder folder) -> R } -> void
+
+      # The release of +tag+ with docs in +folder+.
+      def of: (Release::Tag tag, SiteFolder folder) -> R
+    end
+  end
+end

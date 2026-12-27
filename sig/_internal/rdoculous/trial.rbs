@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # RDoc's parse of a part, which writes no docs and prints nothing.
+  class Trial < Data
+    # What the trial parses.
+    attr_reader part: _Part
+
+    # A trial of +part+.
+    def self.new: (_Part part) -> instance
+                | (part: _Part) -> instance
+
+    def initialize: (part: _Part) -> void
+
+    # A trial of the docs of +version+, built from the file at +path+ alone, a
+    # path in the version.
+    def self.of: (Release version, String path) -> Trial
+
+    # Whether RDoc parses any of the part's files. Raises Error when a file
+    # includes one from outside the version, or when RDoc can't read the
+    # version's options.
+    def documents?: () -> bool
+
+    private
+
+    def parsed_in?: (String folder) -> bool
+
+    def arguments: (String folder) -> Array[String]
+  end
+end

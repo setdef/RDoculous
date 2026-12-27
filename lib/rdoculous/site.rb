@@ -21,7 +21,7 @@ module RDoculous
       @console.say "wrote the site to #{@output}"
     end
 
-    private def report_left_out = @project.left_out.each { @console.say "leaving out #{it}, whose commit doesn't have the project's folder" }
+    private def report_left_out = @project.left_out.each { @console.say "leaving out #{it}" }
 
     private def write(folder, sheets)
       look = Theme::Look.of(@project, sheets)

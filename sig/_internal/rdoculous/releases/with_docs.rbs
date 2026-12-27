@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Releases[R < _Release]
+    # The releases that have places when those with nothing to document have
+    # none.
+    class WithDocs[R < _Release] < Data
+      # Which releases have places.
+      attr_reader places: ReleasePlaces
+
+      # The releases.
+      attr_reader made: Made[R]
+
+      # What takes note of each release left out.
+      attr_reader omissions: Omissions
+
+      # The releases that +places+ chooses, made by +made+, with +omissions+ for
+      # those it leaves out.
+      def self.new: [R < _Release] (places: ReleasePlaces, made: Made[R], omissions: Omissions) -> WithDocs[R]
+
+      def initialize: (places: ReleasePlaces, made: Made[R], omissions: Omissions) -> void
+
+      # The releases that have places among the tags named +names+, as though no
+      # release with nothing to document had a tag there, highest first.
+      def among: (Array[String] names) -> Array[R]
+
+      private
+
+      def placed: (Array[String] names) -> Hash[Release::Tag, R]
+
+      def without: (Release::Tag bare, Array[String] names) -> Array[R]
+    end
+  end
+end

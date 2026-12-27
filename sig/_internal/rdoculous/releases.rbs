@@ -16,32 +16,41 @@ module RDoculous
     # The latest release, one of #to_a, or nil when none of them is one.
     def latest: () -> R?
 
-    # The label of each release that the site would have docs for if its commit
-    # had the project's folder, highest first.
+    # Each release that the site leaves out, as its label and why.
     def left_out: () -> Array[String]
   end
 
+  # A release that the site can have docs for.
+  interface _Release
+    include _Prerelease
+
+    # Documented#any_docs? of the release.
+    def any_docs?: () -> bool
+  end
+
   # The releases among a project's tags, each placed in a folder of the site.
-  class Releases[R < _Prerelease]
-    @places: Hash[Release::Tag, SiteFolder]
-    @chosen: Array[Release::Tag]
-    @release: ^(Release::Tag, SiteFolder) -> R
+  class Releases[R < _Release]
+    @holding: Array[String]
+    @omissions: Omissions
+    @with_docs: WithDocs[R]
     @to_a: Array[R]?
 
     # The releases that +places+ chooses among those of +tags+ whose commit has
-    # the project's folder. The block makes a release of its tag and the folder
-    # of its docs.
+    # the project's folder, and whose docs have something in them. The block
+    # makes a release of its tag and the folder of its docs.
     def initialize: (_Tags tags, places: ReleasePlaces) { (Release::Tag tag, SiteFolder folder) -> R } -> void
 
-    # Each release, highest first, made once.
+    # Each release, highest first.
     def to_a: () -> Array[R]
 
     # The highest release that isn't a prerelease, one of #to_a, or nil when
     # every one is.
     def latest: () -> R?
 
-    # The label of each release that +places+ chooses among every tag, but whose
-    # commit doesn't have the project's folder.
+    # Each release that the site leaves out, as its label and why: those that
+    # +places+ chooses among every tag, but whose commit doesn't have the
+    # project's folder, and then those with nothing to document whose places
+    # other releases would else have, each highest first.
     def left_out: () -> Array[String]
   end
 end

@@ -12,6 +12,7 @@ module RDoc
   class RDoc
     prepend ::RDoculous::FlaglessOutput
     prepend ::RDoculous::Listing::Gathering
+    include ::RDoculous::Trial::Parsing
 
     # Sets the settings that the run follows.
     def options=: (Options | ::RDoculous::RDocOptions::ForAChoice options) -> void
@@ -38,6 +39,14 @@ module RDoc
 
     # What RDoc knows of the project, once #document has parsed it.
     def store: () -> Store
+
+    # Sets the store that #parse_files fills.
+    def store=: (Store store) -> void
+
+    # Parses each of +files+, as the run's settings and store say, and returns
+    # what it parsed, a file that RDoculous's UnparseableFiles has taken out of
+    # the store included.
+    def parse_files: (Array[String] files) -> Array[TopLevel]
 
     # What RDoc counted in the project, once #document has parsed it.
     def stats: () -> Stats
@@ -118,6 +127,12 @@ module RDoc
 
     # Reads RDoc's command line, +argv+, into these settings.
     def parse: (Array[String] argv) -> void
+
+    # Makes the settings ready for a run, once #parse has read its arguments.
+    def finish: () -> void
+
+    # The files and folders that the run's arguments give.
+    def files: () -> Array[String]
 
     # The file of the main page, relative to the root.
     def main_page: () -> String?
@@ -360,6 +375,9 @@ module RDoc
     prepend ::RDoculous::NamedPages
     prepend ::RDoculous::LeftOut
     prepend ::RDoculous::PlacedStore
+
+    # An empty store, for a run with +options+.
+    def initialize: (Options options) -> void
 
     # The settings of the run that made the store.
     def options: () -> Options

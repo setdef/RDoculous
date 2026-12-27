@@ -231,6 +231,18 @@ Without a `call`, a page goes by its first heading, a source file by its name wi
 
 ## Which versions have docs
 
+A release with nothing to document isn't on the site, such as the tag of a commit from before your project had a README or any code. Where [`versions`](#versions) would have chosen it, the next highest release with docs takes its place, and the build prints which one it leaves out:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+rdoculous: leaving out v0.1.0, whose commit has nothing to document
+```
+<!-- SPDX-SnippetEnd -->
+
 ### `tags`
 
 Which Git tags are releases. Give the name of a release's tag with `*` where the version goes. The default is `"v*"`, so `v1.2.0` and `v2.0.0.rc1` are releases.

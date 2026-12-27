@@ -8,15 +8,16 @@
 module RDoculous
   class Releases
     def initialize(tags, places:, &release)
-      @places = places.of(tags.holding_folder)
-      @chosen = places.of(tags.names).keys
-      @release = release
+      @holding = tags.holding_folder
+      @omissions = Omissions.new(places.lost(tags.names, @holding))
+      @with_docs = WithDocs.new(places:, made: Made.new(&release), omissions: @omissions)
     end
 
-    def to_a = @to_a ||= @places.map { |tag, folder| @release.call(tag, folder) }
+    def to_a = @to_a ||= @with_docs.among(@holding)
 
     def latest = to_a.find { !it.prerelease? }
 
-    def left_out = (@chosen - @places.keys).map(&:label)
+    # Which releases have nothing to document is known once each has its place.
+    def left_out = to_a.then { @omissions.to_a }
   end
 end

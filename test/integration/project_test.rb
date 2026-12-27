@@ -7,6 +7,9 @@ require_relative "../test_helper"
 require_relative "../support/shop"
 
 class ProjectTest < Minitest::Test
+  # A release is on a site only when it has docs.
+  README = { "README.md" => "# Shop\n" }.freeze
+
   def test_is_the_repository_that_holds_a_folder = assert_equal Shop.repository.root, project.root
 
   def test_is_named_for_the_repository_s_folder = assert_equal File.basename(Shop.repository.root), project.name.to_s
@@ -16,7 +19,7 @@ class ProjectTest < Minitest::Test
   def test_s_latest_release_is_its_highest_that_isn_t_a_prerelease = assert_equal "v1.2.1", project.latest.label
 
   def test_puts_its_latest_release_in_the_latest_folder_when_a_prerelease_has_its_minor_version_s
-    repository = Repository.new.commit(tag: "v1.5.0").commit(tag: "v1.5.1.rc1")
+    repository = Repository.new.write(README).commit(tag: "v1.5.0").commit(tag: "v1.5.1.rc1")
     project = RDoculous::Project.new(RDoculous::GitCheckout.new(root: repository.root))
 
     assert_equal [%w[trunk trunk], %w[v1.5.1.rc1 v1.5], %w[v1.5.0 latest]], project.versions.map { [it.label, it.folder.path] }
@@ -26,7 +29,7 @@ class ProjectTest < Minitest::Test
   end
 
   def test_has_a_folder_for_each_release_with_versions_patch
-    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions patch\n").commit(tag: "v1.0.0").commit(tag: "v1.0.1.rc1").commit(tag: "v1.0.1")
+    repository = Repository.new.write(README.merge(RDoculous::SettingsFile::PATH => "versions patch\n")).commit(tag: "v1.0.0").commit(tag: "v1.0.1.rc1").commit(tag: "v1.0.1")
     project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
 
     assert_equal [%w[trunk trunk], %w[v1.0.1 v1.0.1], %w[v1.0.0 v1.0.0]], project.versions.map { [it.label, it.folder.path] }
@@ -45,7 +48,7 @@ class ProjectTest < Minitest::Test
   end
 
   def test_has_only_its_latest_release_in_latest_with_versions_latest
-    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\n").commit(tag: "v1.0.0").commit(tag: "v1.1.0").commit(tag: "v1.2.0.rc1")
+    repository = Repository.new.write(README.merge(RDoculous::SettingsFile::PATH => "versions latest\n")).commit(tag: "v1.0.0").commit(tag: "v1.1.0").commit(tag: "v1.2.0.rc1")
     project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil))
 
     assert_equal [%w[v1.1.0 latest]], project.versions.map { [it.label, it.folder.path] }

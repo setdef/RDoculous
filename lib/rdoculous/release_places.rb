@@ -9,6 +9,8 @@ module RDoculous
   class ReleasePlaces < Data.define(:selection, :latest_folder)
     def of(names) = placed(highest_first(names))
 
+    def lost(names, kept) = of(names).keys - of(kept).keys
+
     private def highest_first(names) = selection.admitted(names).sort_by(&:ordering).reverse
 
     # A higher prerelease can have the folder of the latest release's series.

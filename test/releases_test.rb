@@ -61,11 +61,19 @@ class ReleasesTest < Minitest::Test
 
   def test_has_no_release_without_series_or_a_release_that_isn_t_a_prerelease = assert_empty folders(%w[v1.0.0.rc1], series: RDoculous::NoSeries::NONE)
 
-  def test_leaves_out_the_releases_that_don_t_hold_the_project = assert_equal [%w[v1.1.0 v1.0.1], %w[v1.2.0 v1.0.2 v0.9.1]], releases(%w[v0.9.0 v0.9.1 v1.0.0 v1.0.1 v1.0.2 v1.1.0 v1.2.0], held: %w[v1.0.0 v1.0.1 v1.1.0]).then { [it.to_a.map(&:name), it.left_out] }
+  def test_leaves_out_the_releases_that_don_t_hold_the_project = assert_equal [%w[v1.1.0 v1.0.1], %w[v1.2.0 v1.0.2 v0.9.1].map { "#{it}, whose commit doesn't have the project's folder" }], releases(%w[v0.9.0 v0.9.1 v1.0.0 v1.0.1 v1.0.2 v1.1.0 v1.2.0], held: %w[v1.0.0 v1.0.1 v1.1.0]).then { [it.to_a.map(&:name), it.left_out] }
 
   def test_s_latest_is_the_highest_that_holds_the_project = assert_equal Placed.new("v1.1.0", "latest"), releases(%w[v1.1.0 v1.1.1.rc1 v1.2.0], held: %w[v1.1.0 v1.1.1.rc1]).latest
 
   def test_leaves_nothing_out_when_each_release_holds_the_project = assert_empty releases(%w[v1.0.0 v1.0.1]).left_out
+
+  def test_leaves_out_the_releases_without_docs = assert_equal [%w[v1.1.0], ["v1.2.0, whose commit has nothing to document"]], releases(%w[v1.1.0 v1.2.0], documented: %w[v1.1.0]).then { [it.to_a.map(&:name), it.left_out] }
+
+  def test_puts_the_next_release_of_a_series_with_docs_in_the_folder_of_one_without = assert_equal({ "v1.1.0" => "v1.1", "v1.0.0" => "v1.0" }, releases(%w[v1.0.0 v1.0.1 v1.0.2 v1.1.0], documented: %w[v1.0.0 v1.1.0]).to_a.to_h { [it.name, it.folder] })
+
+  def test_s_latest_is_the_highest_release_with_docs = assert_equal Placed.new("v1.0.0", "v1.0"), releases(%w[v1.0.0 v1.0.1 v1.1.0 v1.2.0.rc1], documented: %w[v1.0.0 v1.2.0.rc1]).latest
+
+  def test_says_each_release_it_leaves_out_and_why = assert_equal ["v1.2.0, whose commit doesn't have the project's folder", "v1.1.0, whose commit has nothing to document", "v1.0.0, whose commit has nothing to document"], releases(%w[v1.0.0 v1.1.0 v1.2.0], held: %w[v1.0.0 v1.1.0], documented: []).left_out
 
   def test_makes_each_release_once
     releases = releases(%w[v1.0.0])
@@ -75,7 +83,11 @@ class ReleasesTest < Minitest::Test
 
   Tags = Data.define(:names, :holding_folder)
 
-  Placed = Data.define(:name, :folder) do
+  Placed = Data.define(:name, :folder, :documented) do
+    def initialize(name:, folder:, documented: true) = super
+
+    def any_docs? = documented
+
     def prerelease? = RDoculous::ReleaseTags::DEFAULT.among([name]).fetch(0).prerelease?
   end
 
@@ -85,5 +97,5 @@ class ReleasesTest < Minitest::Test
 
   private def oldest(text) = RDoculous::OldestVersion.of(text)
 
-  private def releases(tags, held: tags, oldest: RDoculous::NoOldestVersion::NONE, series: RDoculous::Series.new(RDoculous::MinorVersion), release_tags: RDoculous::ReleaseTags::DEFAULT) = RDoculous::Releases.new(Tags.new(tags, held), places: RDoculous::ReleasePlaces.new(latest_folder: RDoculous::LatestFolder::FOLDER, selection: RDoculous::Selection.new(series:, tags: release_tags, oldest:))) { |tag, folder| Placed.new(tag.name, folder.path) }
+  private def releases(tags, held: tags, documented: tags, oldest: RDoculous::NoOldestVersion::NONE, series: RDoculous::Series.new(RDoculous::MinorVersion), release_tags: RDoculous::ReleaseTags::DEFAULT) = RDoculous::Releases.new(Tags.new(tags, held), places: RDoculous::ReleasePlaces.new(latest_folder: RDoculous::LatestFolder::FOLDER, selection: RDoculous::Selection.new(series:, tags: release_tags, oldest:))) { |tag, folder| Placed.new(tag.name, folder.path, documented.include?(tag.name)) }
 end

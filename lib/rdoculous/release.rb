@@ -26,6 +26,14 @@ module RDoculous
 
     def released? = true
 
+    # Parsing is much of a build, and RDoc parses every page, so only a release
+    # whose files have none is parsed ahead.
+    def any_docs? = @any_docs ||= pages_first.any? { Sources.page?(it) || Trial.of(self, it).documents? }
+
+    private def pages_first = chosen_paths.partition { Sources.page?(it) }.flatten
+
+    private def chosen_paths = chosen.among(listed)
+
     def semver = @tag.semver
 
     def gem_version = @tag.gem_version

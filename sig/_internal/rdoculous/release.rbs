@@ -3,13 +3,14 @@
 
 module RDoculous
   # A released version of a project, with the files of its tag. It satisfies
-  # _Version.
+  # _Version and _Release.
   class Release
     include AtRevision
     include Documented
 
     @tag: Tag
     @rdoc_options: RDocOptions?
+    @any_docs: bool?
 
     # The files of the tag.
     attr_reader revision: _Revision
@@ -34,6 +35,11 @@ module RDoculous
     # True.
     def released?: () -> true
 
+    # Whether RDoc parses any of #files, without which it writes no index for
+    # the release. A page among them answers by its name, and only without one
+    # does this parse. Raises Error as Trial#documents? does.
+    def any_docs?: () -> bool
+
     # The version in SemVer's form, or nil when the tag isn't in it.
     def semver: () -> String?
 
@@ -42,5 +48,11 @@ module RDoculous
 
     # Whether RubyGems takes the version for a prerelease.
     def prerelease?: () -> bool
+
+    private
+
+    def pages_first: () -> Array[String]
+
+    def chosen_paths: () -> Array[String]
   end
 end

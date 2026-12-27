@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Trial
+    # The methods of RDoc::RDoc that Parsing calls.
+    interface _Parser
+      # Sets the settings that the run follows.
+      def options=: (RDoc::Options options) -> void
+
+      # Sets the store that #parse_files fills.
+      def store=: (RDoc::Store store) -> void
+
+      # What RDoc knows of the files it has parsed.
+      def store: () -> RDoc::Store
+
+      # Parses each of +files+ into the store.
+      def parse_files: (Array[String] files) -> Array[RDoc::TopLevel]
+    end
+
+    # What RDoculous adds to RDoc to parse files without writing docs.
+    module Parsing : _Parser
+      # Reads +arguments+ into +options+, parses the files that they give, and
+      # returns whether the run's store has any of them.
+      def parses_any?: (RDoc::Options options, Array[String] arguments) -> bool
+
+      private
+
+      def take: (RDoc::Options options, Array[String] arguments) -> void
+    end
+  end
+end

@@ -20,6 +20,9 @@ module RDoculous
     # series, which may be a prerelease, it has the latest release.
     def of: (Array[String] names) -> Hash[Release::Tag, SiteFolder]
 
+    # The tags that have a place among +names+ and none among +kept+.
+    def lost: (Array[String] names, Array[String] kept) -> Array[Release::Tag]
+
     private
 
     def highest_first: (Array[String] names) -> Array[Release::Tag]
