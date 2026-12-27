@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # A link in RDoc's markup, for RDoc's HTML formatter to write.
+  class RDocLink < Data
+    # Matches the path of a file that RDoc links to by a page's name.
+    PAGE: Regexp
+
+    # The link.
+    attr_reader link: FileLink
+
+    # The run's store.
+    attr_reader store: PlacedStore
+
+    # The link +link+, on a page of the run of +store+.
+    def self.new: (link: FileLink, store: PlacedStore) -> instance
+
+    def initialize: (link: FileLink, store: PlacedStore) -> void
+
+    # The URL to give RDoc, not escaped for HTML: that of the page that the run
+    # writes of the file (PlacedStore#linked_page). For a file without a page
+    # that RDoc would link to by a page's name, one in RDoc's link: scheme,
+    # which leads to the file itself. For any other, the link's.
+    def url: () -> String
+
+    private
+
+    def unpaged: () -> String?
+  end
+end

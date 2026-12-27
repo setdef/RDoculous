@@ -45,9 +45,11 @@ module RDoculous
 
     def path: () -> String
 
-    def written: () -> String
+    def written: () -> UrlPath
 
     def resolved: () -> String
+
+    def from_folder: (String path) -> String
 
     def folder: () -> Pathname
   end

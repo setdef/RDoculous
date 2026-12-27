@@ -7,20 +7,11 @@
 
 module RDoculous
   class FileLink < Data.define(:url, :page)
-    # RDoc::Markup::ToHtml#gen_url sends a link to one of these to a page named
-    # after the file.
-    PAGE = /\.(?:rb|rdoc|md)\z/i
-
-    REST = /[?#].*/m
-
     def in_version = (target unless elsewhere? || Url::OUTSIDE.match?(target))
 
-    def with_rest(path) = "#{from_page(path)}#{url[REST]}"
+    def from_root = address.from_root
 
-    def unpaged
-      # RDoc leaves the path of a link: URL as it is.
-      ("link:#{address.from_root}" if in_version && PAGE.match?(target))
-    end
+    def with_rest(path) = UrlPath.new(url).replaced(from_page(path))
 
     private def from_page(path) = RelativeUrl.between(page, path)
 

@@ -4,12 +4,6 @@
 module RDoculous
   # A link or an image on a page of a version's docs, and the file it leads to.
   class FileLink < Data
-    # Matches the path of a file that RDoc links to by a page's name.
-    PAGE: Regexp
-
-    # Matches the query and fragment of a URL.
-    REST: Regexp
-
     # The URL as written, not escaped for HTML.
     attr_reader url: String
 
@@ -26,14 +20,12 @@ module RDoculous
     # fragment. The version may lack the file.
     def in_version: () -> String?
 
+    # The URL as it leads from the root of the version (Url#from_root).
+    def from_root: () -> String
+
     # The URL from the page of +path+, a path in the version's docs, with the
     # link's query and fragment.
     def with_rest: (String path) -> String
-
-    # The link in RDoc's link: scheme, which leads to the file itself, when
-    # RDoc would otherwise link to a page. Nil for a link off the version, and
-    # for one to a type of file that RDoc leaves alone.
-    def unpaged: () -> String?
 
     private
 

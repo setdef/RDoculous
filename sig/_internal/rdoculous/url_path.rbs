@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # The path of a URL that has neither a scheme nor a host.
+  class UrlPath < Data
+    # The URL as written.
+    attr_reader url: String
+
+    # The path of +url+.
+    def self.new: (String url) -> instance
+                | (url: String) -> instance
+
+    def initialize: (url: String) -> void
+                  | (String url) -> void
+
+    # The path as written, without the query and fragment.
+    def to_s: () -> String
+
+    # The URL with +path+ in place of its path.
+    def replaced: (String path) -> String
+  end
+end

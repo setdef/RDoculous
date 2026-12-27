@@ -19,13 +19,15 @@ module RDoculous
 
     def leads_to?(paths) = !elsewhere? && paths.include?(resolved)
 
-    def from_root = "#{folder.join(written).cleanpath}#{text.delete_prefix(written)}"
+    def from_root = written.replaced(from_folder(written.to_s))
 
-    private def path = PercentEscapes.read(written)
+    private def path = PercentEscapes.read(written.to_s)
 
-    private def written = text.partition(/[?#]/).first
+    private def written = UrlPath.new(text)
 
-    private def resolved = folder.join(path).cleanpath.to_s
+    private def resolved = from_folder(path)
+
+    private def from_folder(path) = folder.join(path).cleanpath.to_s
 
     private def folder = Pathname(File.dirname(page))
   end

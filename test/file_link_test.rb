@@ -18,11 +18,5 @@ class FileLinkTest < Minitest::Test
 
   def test_leads_to_a_path_from_a_page_in_another_folder = assert_equal "../../demos/app_js.html", link("../../demos/app.js", page: "doc/guides/start_md.html").with_rest("demos/app_js.html")
 
-  def test_leads_unpaged_to_a_ruby_rdoc_or_markdown_file_from_the_root_as_written = assert_equal ["link:test/cart%20test.rb?plain=1#L3", "link:doc/faq.rdoc", "link:tour.MD"], %w[../test/cart%20test.rb?plain=1#L3 faq.rdoc ../tour.MD].map { link(it).unpaged }
-
-  def test_leads_unpaged_nowhere_for_a_file_of_another_type = %w[../demos/app.js ../sig/shop/cart.rbs notes.md.txt].each { assert_nil link(it).unpaged, it }
-
-  def test_leads_unpaged_nowhere_off_the_version = %w[https://example.com/a.rb /lib/shop.rb ../../shop.rb #top link:doc/a.rb].each { assert_nil link(it).unpaged, it }
-
   private def link(url, page: "doc/guide_md.html") = RDoculous::FileLink.new(url:, page:)
 end

@@ -15,12 +15,11 @@ module RDoculous
     @from_path: String
     @context: RDoc::CodeObject
 
-    # RDoc's link, led so. +url+ is escaped for HTML. A link off the version
-    # doesn't change.
+    # RDoc's link, led so (RDocLink#url). +url+ is escaped for HTML.
     def gen_url: (String url, String text) -> String
 
     private
 
-    def led: (FileLink link) -> String?
+    def led: (String url) -> String
   end
 end
