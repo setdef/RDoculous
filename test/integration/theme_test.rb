@@ -5,41 +5,12 @@
 
 require "json"
 require_relative "../test_helper"
+require_relative "../support/themed_docs"
 
 class ThemeTest < Minitest::Test
-  Version = Data.define(:label, :folder, :files) do
-    def main_page = RDoculous::MainPage::DEFAULT
-    def copies(paths) = files.slice(*paths)
-    def hosting = RDoculous::NoHosting::NONE
-    def surroundings = RDoculous::Surroundings::NONE
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def documented = files
-    def publishable = RDoculous::PublishableFiles.new(listed: files.keys, sources: RDoculous::Sources::DEFAULT)
-    def supplies = RDoculous::Supplies::NONE
-    def summary = nil
-    def released? = true
-  end
-
-  FILES = {
-    "README.md" => "# Shop\n\nThe shop's README.\n",
-    "doc/guide.md" => "Read [the start](tour/start.md) first: it has a map.\n\n## The `guide`\n\n### Details\n",
-    "doc/tour/start.md" => "# Start here\n",
-    "doc/tour/plain.md" => "No heading.\n",
-    "doc/tour/rdoc.md" => "# Using [*RDoc*](https://ruby.github.io/rdoc/)\n",
-    "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
-    "examples/cart/README.md" => "# The cart\n\nRun app.rb.\n",
-    "examples/cart/app.rb" => "require \"shop\"\n\n# Prints the cart.\nclass CartApp\n  def run = puts(Shop.cart)\nend\n",
-  }.freeze
-
-  TRUNK = Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES)
-  NEWEST = Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES)
-  OLDER = Version.new("v1.1.0", RDoculous::SiteFolder.new(["v1.1"]), FILES)
+  include ThemedDocs
 
   MIT = File.expand_path("../../LICENSES/MIT.txt", __dir__)
-
-  SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))]))
-
-  PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html doc/index.html doc/tour/index.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
 
   # Each test builds its own docs. With a shared build, Poka-Yoke Mutation would
   # check the code that renders them with the first test alone.
@@ -224,7 +195,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: ThemedDocs::SIDEBAR), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
@@ -239,21 +210,21 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
 end
 
 class ThemeOfOneVersionTest < Minitest::Test
-  VERSION = ThemeTest::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemeTest::FILES)
+  VERSION = ThemedDocs::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES)
 
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
     switcher = RDoculous::Switcher.new(versions: [VERSION], latest: VERSION, current: VERSION)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: ThemeTest::SIDEBAR), version: VERSION).write(@site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: ThemedDocs::SIDEBAR), version: VERSION).write(@site)
   end
 
   def teardown = FileUtils.rm_rf(@site)
 
-  def test_offers_no_switcher_when_there_is_no_other_version = ThemeTest::PAGES.each { refute_includes read(it), "rdoculous-versions", it }
+  def test_offers_no_switcher_when_there_is_no_other_version = ThemedDocs::PAGES.each { refute_includes read(it), "rdoculous-versions", it }
 
-  def test_measures_no_bar_when_aliki_s_header_keeps_its_height = ThemeTest::PAGES.each { refute_includes read(it), "--rdoculous-bar-height", it }
+  def test_measures_no_bar_when_aliki_s_header_keeps_its_height = ThemedDocs::PAGES.each { refute_includes read(it), "--rdoculous-bar-height", it }
 
-  def test_keeps_the_sidebar_s_button = ThemeTest::PAGES.each { assert_includes read(it), 'id="sidebar-navigation-toggle"', it }
+  def test_keeps_the_sidebar_s_button = ThemedDocs::PAGES.each { assert_includes read(it), 'id="sidebar-navigation-toggle"', it }
 
   private def read(path) = File.read(File.join(@site, "trunk", path))
 end

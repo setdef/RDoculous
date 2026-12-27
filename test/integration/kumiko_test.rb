@@ -2,24 +2,24 @@
 
 require_relative "../test_helper"
 require_relative "../support/cart_source"
-require_relative "theme_test"
+require_relative "../support/themed_docs"
 
 class KumikoTest < Minitest::Test
-  FILES = ThemeTest::FILES.merge(
+  FILES = ThemedDocs::FILES.merge(
     "lib/shop/cart.rb" => CartSource::RUBY,
     "lib/shop/kettle.rb" => "module Shop\n  # = Shop::Kettle\n  #\n  # Boils water.\n  #\n  # == Kettle\n  class Kettle\n  end\nend\n"
   ).freeze
 
-  NEWEST = ThemeTest::Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES)
+  NEWEST = ThemedDocs::Version.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES)
 
-  PAGES = [*ThemeTest::PAGES, "Shop/Cart.html"].freeze
+  PAGES = [*ThemedDocs::PAGES, "Shop/Cart.html"].freeze
 
   TEMPLATE_IDS = %w[content search-field search-results index kumiko-contents-heading kumiko-ancestors kumiko-constants kumiko-attributes kumiko-class-methods kumiko-instance-methods].freeze
 
   def setup
     @site = Dir.mktmpdir("rdoculous-kumiko-test-")
-    switcher = RDoculous::Switcher.new(versions: [ThemeTest::TRUNK, NEWEST, ThemeTest::OLDER], latest: NEWEST, current: NEWEST)
-    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, style:, sidebar: ThemeTest::SIDEBAR), version: NEWEST).write(@site)
+    switcher = RDoculous::Switcher.new(versions: [ThemedDocs::TRUNK, NEWEST, ThemedDocs::OLDER], latest: NEWEST, current: NEWEST)
+    @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, style:, sidebar: ThemedDocs::SIDEBAR), version: NEWEST).write(@site)
     RDoculous::Theme::Kumiko.beside_versions.each { it.write(@site) }
   end
 
@@ -118,7 +118,7 @@ class KumikoFilesTest < Minitest::Test
 end
 
 class KumikoOfOneVersionTest < Minitest::Test
-  VERSION = ThemeTest::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemeTest::FILES.reject { |path, _| path.end_with?(".rb") })
+  VERSION = ThemedDocs::Version.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES.reject { |path, _| path.end_with?(".rb") })
 
   def setup
     @site = Dir.mktmpdir("rdoculous-kumiko-test-")
