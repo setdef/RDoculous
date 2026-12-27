@@ -13,7 +13,11 @@ module RDoculous
 
     def target = url.target
 
-    def leads_within?(pages) = elsewhere? || lands?(pages.anchors_at(target), pages)
+    def in(folder) = with(page: folder.join(page))
+
+    def leads_within?(pages) = elsewhere? || found_in?(pages)
+
+    def found_in?(pages) = lands?(pages.anchors_at(target), pages)
 
     def reaches?(anchors) = Fragment.of(href).reaches?(anchors)
 

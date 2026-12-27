@@ -31,8 +31,10 @@ module RDoculous
 
     def note: (HtmlPage::Tag tag) -> void
 
-    def link: (String? href) -> Set[Link]?
+    def links_of: (HtmlPage::Tag tag) -> Array[Link]
 
-    def images: (Array[String] urls) -> Array[String]
+    def link: (String? href) -> Array[Link]
+
+    def images: (Array[String] urls) -> Array[Link]
   end
 end

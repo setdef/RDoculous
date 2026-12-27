@@ -29,9 +29,5 @@ module RDoculous
 
     # The anchors noted for each page, by the page's path in the site.
     def anchors: () -> Hash[String, Set[String]]
-
-    private
-
-    def led: (String page) -> String
   end
 end

@@ -24,12 +24,13 @@ module RDoculous
 
     private def note(tag)
       anchor(*tag.anchors)
-      link(tag.href)
-      images(tag.shown)
+      @links.merge(links_of(tag))
     end
 
-    private def link(href) = (@links << Link.new(page: @path, href:) if href)
+    private def links_of(tag) = link(tag.href) + images(tag.shown)
 
-    private def images(urls) = urls.select { @surroundings.around?(FileLink.new(url: it, page: @path)) }.each { @links << OutsideImage.new(page: @path, href: it) }
+    private def link(href) = href ? [Link.new(page: @path, href:)] : []
+
+    private def images(urls) = urls.select { @surroundings.around?(FileLink.new(url: it, page: @path)) }.map { OutsideImage.new(page: @path, href: it) }
   end
 end

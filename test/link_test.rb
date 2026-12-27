@@ -16,6 +16,8 @@ class LinkTest < Minitest::Test
 
   def test_targets_a_file_whose_name_it_escapes = assert_equal "doc/a b.png", link("a%20b.png?size=2").target
 
+  def test_keeps_its_href_in_the_folder_of_its_page = assert_equal RDoculous::Link.new(page: "v1.2/doc/tour.html", href: "guide.html"), link("guide.html").in(RDoculous::SiteFolder.new(["v1.2"]))
+
   def test_says_where_it_leads_nowhere_from = assert_equal "doc/tour.html links to gide.html, which leads nowhere", link("gide.html").to_s
 
   def test_targets_a_path_outside_the_site = assert_equal "../outside.html", link("../../outside.html").target

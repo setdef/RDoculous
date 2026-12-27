@@ -27,9 +27,17 @@ module RDoculous
     # with .. for a link out of the site's folder.
     def target: () -> String
 
+    # The link of the same page when +folder+ holds the page: the page's path
+    # starts at the folder before, and at the site's root after.
+    def in: (SiteFolder folder) -> Link
+
     # Whether the link leads somewhere, as far as +pages+, the site's, can
     # tell: true for a link off the site.
     def leads_within?: (Pages pages) -> bool
+
+    # Whether +pages+, the site's, have what the link leads to. Has no meaning
+    # when #elsewhere? is true.
+    def found_in?: (Pages pages) -> bool
 
     # Whether the link's fragment leads to a place on a page with +anchors+
     # (Fragment#reaches?).
