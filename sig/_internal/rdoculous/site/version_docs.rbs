@@ -10,12 +10,12 @@ module RDoculous
       attr_reader look: Theme::Look
 
       # Where to report.
-      attr_reader err: IO
+      attr_reader console: _Console
 
-      # The docs of each version that +look+ offers, reported on +err+.
-      def self.new: (look: Theme::Look, err: IO) -> instance
+      # The docs of each version that +look+ offers, reported on +console+.
+      def self.new: (look: Theme::Look, console: _Console) -> instance
 
-      def initialize: (look: Theme::Look, err: IO) -> void
+      def initialize: (look: Theme::Look, console: _Console) -> void
 
       # Writes the latest version's docs into the empty folder +aside+, and
       # returns the docs of each version, in order. +aside+ must stay until those

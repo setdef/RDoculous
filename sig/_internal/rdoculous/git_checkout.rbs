@@ -7,8 +7,8 @@ module RDoculous
     # The project's folder, as a full path.
     def root: () -> String
 
-    # Says on +err+ where the files are read from, unless that is git.
-    def announce: (IO | StringIO err) -> void
+    # Says on +console+ where the files are read from, unless that is git.
+    def announce: (_Console console) -> void
 
     # Trunk's files.
     def head: () -> _Revision
@@ -48,7 +48,7 @@ module RDoculous
     def head: () -> Revision
 
     # Says nothing.
-    def announce: (IO | StringIO err) -> nil
+    def announce: (_Console _console) -> nil
 
     # The releases that +selection+ chooses among the repository's tags.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> Releases[Release]

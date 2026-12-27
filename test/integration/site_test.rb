@@ -645,7 +645,7 @@ puts 1
 
   private def build_into(output, project: RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: nil)))
     err = StringIO.new
-    RDoculous::Site.new(project:, output:, err:).build
+    RDoculous::Site.new(project:, output:, console: RDoculous::Console.new(err:)).build
     [output, err.string]
   end
 

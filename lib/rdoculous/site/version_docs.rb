@@ -7,7 +7,7 @@
 
 module RDoculous
   class Site
-    class VersionDocs < Data.define(:look, :err)
+    class VersionDocs < Data.define(:look, :console)
       def parts(aside) = after(SetAside.of(of(look.switcher.latest), aside))
 
       protected def beside(latest) = by_folder.merge(latest.folder => latest).values
@@ -16,7 +16,7 @@ module RDoculous
 
       private def by_folder = look.versions.to_h { [it.folder, of(it)] }
 
-      private def of(version) = Announced.new(reference: Reference.new(look:, version:, err:), label: version.label, err:)
+      private def of(version) = Announced.new(reference: Reference.new(look:, version:, console:), label: version.label, console:)
     end
   end
 end

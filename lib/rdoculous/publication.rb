@@ -6,7 +6,7 @@
 #++
 
 module RDoculous
-  class Publication < Data.define(:version, :err, :look)
+  class Publication < Data.define(:version, :console, :look)
     def publish(store, folder)
       added = additions(store)
       report(added)
@@ -18,6 +18,6 @@ module RDoculous
 
     private def notes(store, added) = LedNotes.of(store, version.folder, added.page_files)
 
-    private def report(added) = added.left_out.each { err.puts "rdoculous: #{version.label}: #{it}" }
+    private def report(added) = added.left_out.each { console.say "#{version.label}: #{it}" }
   end
 end

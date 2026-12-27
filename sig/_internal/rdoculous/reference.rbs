@@ -10,8 +10,9 @@ module RDoculous
     @publication: Publication
 
     # The docs of +version+, with +look+, in +folder+ of the site, by default
-    # the version's. Files that RDoc can't parse are reported on +err+.
-    def initialize: (look: Theme::Look, version: _Version, ?err: IO | StringIO, ?folder: SiteFolder) -> void
+    # the version's. What the docs leave out is reported on +console+, by default
+    # nowhere.
+    def initialize: (look: Theme::Look, version: _Version, ?console: _Console, ?folder: SiteFolder) -> void
 
     # The folder of the site that holds the docs.
     def folder: () -> SiteFolder

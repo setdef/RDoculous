@@ -8,16 +8,16 @@ module RDoculous
     attr_reader version: _Version
 
     # Where to report files left out.
-    attr_reader err: IO | StringIO
+    attr_reader console: _Console
 
     # How the version's pages look.
     attr_reader look: Theme::Look
 
     # The publication of +version+, whose pages have +look+, which reports on
-    # +err+.
-    def self.new: (version: _Version, err: IO | StringIO, look: Theme::Look) -> instance
+    # +console+.
+    def self.new: (version: _Version, console: _Console, look: Theme::Look) -> instance
 
-    def initialize: (version: _Version, err: IO | StringIO, look: Theme::Look) -> void
+    def initialize: (version: _Version, console: _Console, look: Theme::Look) -> void
 
     # Copies the files that the pages of +store+, a run's, show or link to into
     # +folder+, the folder of the docs, except where a file is already there,

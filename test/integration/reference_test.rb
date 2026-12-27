@@ -238,7 +238,7 @@ class ReferenceTest < Minitest::Test
     err = StringIO.new
     version = Version.new({ "sig/shop.rbs" => "class Shop\n  def a: (\nend\n", "examples/cart/README.md" => "# Cart\n" }, {}, RDoculous::MainPage::DEFAULT)
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
-    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:), version:, err:).write(site)
+    RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:), version:, console: RDoculous::Console.new(err:)).write(site)
 
     assert_match(%r{\Ardoculous: v1\.2\.3: leaving out sig/shop\.rbs}, err.string)
   end

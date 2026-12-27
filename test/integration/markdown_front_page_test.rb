@@ -49,7 +49,7 @@ class MarkdownFrontPageTest < Minitest::Test
   private def in_site(settings)
     repository = Repository.new.write("README.md" => "# Shop\n\nThe README.\n", "front.erb" => "Mine", RDoculous::SettingsFile::PATH => %(name "Shop"\n#{settings})).commit(tag: "v1.0.0")
     public = File.join(@site, "public")
-    RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)), output: public, err: StringIO.new).build
+    RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: nil)), output: public, console: RDoculous::NoConsole::NONE).build
     yield public
   ensure
     repository&.delete

@@ -10,14 +10,14 @@ module RDoculous
     # The folder that the command runs in.
     attr_reader folder: String
 
-    # The stream for progress.
-    attr_reader err: IO
+    # Where to report progress.
+    attr_reader console: _Console
 
     # The build that +request+ asks for, in +folder+, with progress reported on
-    # +err+.
-    def self.new: (request: Request, folder: String, err: IO) -> instance
+    # +console+.
+    def self.new: (request: Request, folder: String, console: _Console) -> instance
 
-    def initialize: (request: Request, folder: String, err: IO) -> void
+    def initialize: (request: Request, folder: String, console: _Console) -> void
 
     # Builds the site of the project that holds #folder. Raises Error when it
     # can't.

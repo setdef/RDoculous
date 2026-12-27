@@ -6,14 +6,14 @@
 #++
 
 module RDoculous
-  class Build < Data.define(:request, :folder, :err)
+  class Build < Data.define(:request, :folder, :console)
     def run
       checkout = Checkout.at(folder, output:)
-      checkout.announce(err)
+      checkout.announce(console)
       site(checkout).build
     end
 
-    private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output:, err:)
+    private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output:, console:)
 
     private def output = File.expand_path(request.output, folder)
 

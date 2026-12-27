@@ -3,7 +3,7 @@
 
 module RDoculous
   class Site
-    # A version's docs, reported on +err+ when they start to build. It
+    # A version's docs, reported on +console+ when they start to build. It
     # satisfies _SitePart.
     class Announced < Data
       # The docs.
@@ -13,12 +13,12 @@ module RDoculous
       attr_reader label: String
 
       # Where to report.
-      attr_reader err: IO
+      attr_reader console: _Console
 
-      # The docs +reference+ of the version +label+, reported on +err+.
-      def self.new: (reference: Reference, label: String, err: IO) -> instance
+      # The docs +reference+ of the version +label+, reported on +console+.
+      def self.new: (reference: Reference, label: String, console: _Console) -> instance
 
-      def initialize: (reference: Reference, label: String, err: IO) -> void
+      def initialize: (reference: Reference, label: String, console: _Console) -> void
 
       # The site's folder for the docs.
       def folder: () -> SiteFolder

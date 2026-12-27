@@ -53,5 +53,5 @@ class CheckoutTest < Minitest::Test
   # Each root by the folder that it's found from, both from the repository's root.
   private def roots(repository, *folders) = folders.to_h { [it, RDoculous::Checkout.at(File.join(repository.root, it), output: nil).root.delete_prefix(repository.root).delete_prefix("/")] }
 
-  private def announced(checkout) = StringIO.new.tap { checkout.announce(it) }.string
+  private def announced(checkout) = StringIO.new.tap { checkout.announce(RDoculous::Console.new(err: it)) }.string
 end

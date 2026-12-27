@@ -6,7 +6,6 @@
 #++
 
 require "fileutils"
-require "stringio"
 
 module RDoculous
   class LatestFolder
@@ -43,7 +42,7 @@ module RDoculous
     private def rewrite(site)
       # The run that wrote the version's own folder has reported what it left
       # out.
-      Reference.new(look: @look, version: @version, err: StringIO.new, folder:).write(site)
+      Reference.new(look: @look, version: @version, folder:).write(site)
     end
   end
 end

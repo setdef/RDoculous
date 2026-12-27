@@ -7,11 +7,11 @@
 
 module RDoculous
   class Site
-    class Announced < Data.define(:reference, :label, :err)
+    class Announced < Data.define(:reference, :label, :console)
       def folder = reference.folder
 
       def write(site)
-        err.puts "rdoculous: building #{label}"
+        console.say "building #{label}"
         reference.write(site)
       end
     end

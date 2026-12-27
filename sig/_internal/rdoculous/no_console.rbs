@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A _Console that reports nothing.
+  class NoConsole
+    # The instance to use.
+    NONE: NoConsole
+
+    # Reports nothing.
+    def say: (String _message) -> nil
+  end
+end

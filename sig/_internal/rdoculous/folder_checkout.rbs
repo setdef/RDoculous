@@ -18,8 +18,8 @@ module RDoculous
     # The folder's real path.
     def root: () -> String
 
-    # Says on +err+ which folder the files are read from, and why.
-    def announce: (IO | StringIO err) -> void
+    # Says on +console+ which folder the files are read from, and why.
+    def announce: (_Console console) -> void
 
     # No releases, whatever the arguments are.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> NoReleases

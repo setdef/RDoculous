@@ -9,26 +9,26 @@ require "tmpdir"
 
 module RDoculous
   class Site
-    def initialize(project:, output:, err:)
+    def initialize(project:, output:, console:)
       @project = project
       @output = OutputFolder.new(output)
-      @err = err
+      @console = console
     end
 
     def build
       report_left_out
       Dir.mktmpdir { |sheets| @output.write { write(it, sheets) } }
-      @err.puts "rdoculous: wrote the site to #{@output}"
+      @console.say "wrote the site to #{@output}"
     end
 
-    private def report_left_out = @project.left_out.each { @err.puts "rdoculous: leaving out #{it}, whose commit doesn't have the project's folder" }
+    private def report_left_out = @project.left_out.each { @console.say "leaving out #{it}, whose commit doesn't have the project's folder" }
 
     private def write(folder, sheets)
       look = Theme::Look.of(@project, sheets)
       check(folder, assembly(folder, look).write)
     end
 
-    private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, err: @err), others: BesideVersions.new(project: @project, look:).to_a)
+    private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, console: @console), others: BesideVersions.new(project: @project, look:).to_a)
 
     private def check(folder, notes) = (Pages.new(folder, notes).check_links if @project.check_links?)
   end

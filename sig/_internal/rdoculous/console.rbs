@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Where a build reports.
+  interface _Console
+    # Reports +message+, a line of what the build does or leaves out.
+    def say: (String message) -> void
+  end
+
+  # The console that started a build. It satisfies _Console.
+  class Console < Data
+    # Standard error.
+    attr_reader err: IO | StringIO
+
+    # The console with the standard error +err+.
+    def self.new: (err: IO | StringIO) -> instance
+
+    def initialize: (err: IO | StringIO) -> void
+
+    # Writes +message+ on standard error, after the name of the command.
+    def say: (String message) -> void
+  end
+end
