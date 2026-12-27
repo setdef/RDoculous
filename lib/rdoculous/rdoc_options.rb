@@ -13,12 +13,9 @@ module RDoculous
 
     def self.in(folder) = new(Folder.new(folder).text)
 
-    attr_reader :left_out
+    def initialize(text) = @text = text
 
-    def initialize(text, left_out: [])
-      @text = text
-      @left_out = left_out
-    end
+    def left_out = []
 
     def loaded = Dir.mktmpdir { Folder.new(it).holding(@text).options }
 
@@ -30,7 +27,7 @@ module RDoculous
       loaded
       self
     rescue Error => error
-      RDocOptions.new("", left_out: ["leaving out RDoc's options, since #{error.message}"])
+      Unreadable.new(error)
     end
   end
 end

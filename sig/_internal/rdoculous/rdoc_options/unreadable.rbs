@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class RDocOptions
+    # RDoc's defaults, in place of options that it can't read.
+    class Unreadable < RDocOptions
+      @error: Error
+
+      # The defaults in place of options at which RDoc stopped with +error+.
+      def initialize: (Error error) -> void
+
+      # That the options are left out, with the reason.
+      def left_out: () -> Array[String]
+    end
+  end
+end
