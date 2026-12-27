@@ -31,7 +31,7 @@ permissions: {}
 jobs:
   build-cop:
     name: Build cop
-    uses: setdef/Cutter/.github/workflows/build-cop.yml@1bd69000c44e35b12019b5b9b43ea2109a3d738e # v2.9.0
+    uses: setdef/Cutter/.github/workflows/build-cop.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
     # contents: write, to push a revert and bisect/ branches. actions: write,
     # to run failed jobs again and start CI, Gate, and, for the watch, this
     # workflow. issues: write, to file the issues that say what it left for
