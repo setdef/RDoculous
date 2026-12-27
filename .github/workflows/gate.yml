@@ -52,7 +52,7 @@ jobs:
       # saved once the job ends, after bin/setup has installed them.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
-          LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
+          LOCKS: ${{ hashFiles('Gemfile.lock') }}
         with:
           version: 2026.12.7
           install: false

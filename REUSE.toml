@@ -18,11 +18,11 @@ path = ["AGENTS.md", "CHANGELOG.md", "CLAUDE.md", "CONTRIBUTING.md", "SECURITY.m
 SPDX-FileCopyrightText = "2026 setdef"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
-# Bundler writes each Gemfile.lock, in a format that has no comments. Alibi
+# Bundler writes Gemfile.lock, in a format that has no comments. Alibi
 # writes each file of .config/alibi/ and seals it, so a header added by hand
 # would break the seal.
 [[annotations]]
-path = ["Gemfile.lock", "build/Gemfile.lock", ".config/alibi/*.kdl", ".rubycritic.yml"]
+path = ["Gemfile.lock", ".config/alibi/*.kdl", ".rubycritic.yml"]
 SPDX-FileCopyrightText = "2026 setdef"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 

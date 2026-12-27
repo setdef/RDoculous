@@ -40,7 +40,7 @@ defaults:
     shell: bash
 
 env:
-  # Install exactly what Gemfile.lock and build/Gemfile.lock lock, or fail.
+  # Install exactly what Gemfile.lock locks, or fail.
   BUNDLE_FROZEN: "true"
 
 jobs:
@@ -70,9 +70,9 @@ jobs:
             exit 1
           fi
 
-  # Fledge builds an app only for the computer it runs on, so each platform
-  # a release ships has a separate runner, which runs the gate before it
-  # builds. The app states the version lib/rdoculous/version.rb gives, which
+  # Each platform has a runner, which runs the gate before it builds the app,
+  # so that every app passed its tests on the system it ships for. The app
+  # states the version lib/rdoculous/version.rb gives, which
   # Cutter writes before it releases (.config/cutter.yml).
   #
   # On Linux the gate runs on the runner, and the app is built and run in
@@ -92,12 +92,12 @@ jobs:
         include:
           - platform: x86_64-linux
             runner: ubuntu-24.04
-            image: quay.io/pypa/manylinux_2_28_x86_64:2026.12.11-1@sha256:a68affc83eb85ea2d53c3ae9a72166148da53633b0a0e78b09b4ada08d958f5e
+            image: quay.io/pypa/manylinux_2_28_x86_64:2026.12.26-1@sha256:277f0f39fe27975b3e40beaab66f459089f574bd0429b84baa319052a9fada8a
             mise: mise-v2026.12.7-linux-x64-musl.tar.xz
             mise-sha256: 7b09e2e1ab3aaf5d402117b7d1f4a405bf1e1d4513bda07786cf48e544ac712a
           - platform: aarch64-linux
             runner: ubuntu-24.04-arm
-            image: quay.io/pypa/manylinux_2_39_aarch64:2026.12.11-1@sha256:a044c3fbe4afb255448ff176a8769765e80a53339a44a76426ceb7ba55d7b446
+            image: quay.io/pypa/manylinux_2_39_aarch64:2026.12.26-1@sha256:fd8da03f50cdf650b86c735afe39667a7a0ab6a5c5070bedad2f00b66da7e3b0
             mise: mise-v2026.12.7-linux-arm64-musl.tar.xz
             mise-sha256: 55498775a343d15e567c445acb14f252dad3abfb49f7ee05eebddff6e1b27e2a
           - platform: x64-mingw-ucrt
@@ -116,7 +116,7 @@ jobs:
       # it exports nothing there.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
-          LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
+          LOCKS: ${{ hashFiles('Gemfile.lock') }}
         with:
           version: 2026.12.7
           install: false
@@ -157,19 +157,15 @@ jobs:
         if: ${{ !matrix.image }}
         env:
           TMPDIR: ${{ runner.temp }}
-        run: |
-          cd build
-          mise x -- bundle install
-          BUNDLE_WITHOUT=check mise x -- bundle exec fledge build ..
+        run: BUNDLE_WITHOUT=check mise x -- fledge build --out build/dist
 
-      # The container's home holds what mise installs there and the gems of
-      # Fledge's bundle, apart from the runner's, which were compiled
-      # against the runner's newer glibc.
+      # The container's home holds what mise installs there and what Fledge
+      # downloads.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: ${{ matrix.image }}
         with:
           path: ${{ runner.temp }}/home
-          key: manylinux-${{ matrix.platform }}-${{ hashFiles('mise.toml', 'Gemfile.lock', 'build/Gemfile.lock') }}
+          key: manylinux-${{ matrix.platform }}-${{ hashFiles('mise.toml', 'Gemfile.lock') }}
 
       # The container runs as the runner's user, so that what it writes into
       # the checkout and the cached home stays the runner's, and git finds
@@ -197,9 +193,8 @@ jobs:
       - name: Build the app in the image
         if: ${{ matrix.image }}
         run: |
-          docker exec manylinux mise install http:ruby rust http:libclang
-          docker exec --workdir "${GITHUB_WORKSPACE}/build" manylinux mise x -- bundle install
-          docker exec --workdir "${GITHUB_WORKSPACE}/build" --env BUNDLE_WITHOUT=check manylinux mise x -- bundle exec fledge build ..
+          docker exec manylinux mise install github:setdef/Fledge rust http:libclang
+          docker exec --env BUNDLE_WITHOUT=check manylinux mise x -- fledge build --out build/dist
 
       # From the archive a release publishes, with no Ruby on PATH but the
       # system's, so that an app that reaches for a Ruby outside itself
@@ -273,7 +268,7 @@ jobs:
       # As in gate.yml.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
-          LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
+          LOCKS: ${{ hashFiles('Gemfile.lock') }}
         with:
           version: 2026.12.7
           install: false

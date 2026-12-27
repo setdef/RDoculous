@@ -9,13 +9,11 @@ This page is for people who change how RDoculous becomes a [Fledge](https://gith
 
 ## What goes into the app
 
-`build/Gemfile` lists Fledge apart from the project's `Gemfile`, so that Fledge and its gems stay out of the app and don't hold back the app's gems.
-
 The app contains the whole tracked checkout, tests and documents included. Those files are public already, so shipping them costs only their size: in v0.4.0's `x86_64-linux` archive of 65.6 MB, `test/`, `tasks/`, and `docs/` take about 83 KB compressed (checked 2026-12-12).
 
 ## The gate runs on the Ruby that ships
 
-`mise.toml` installs the build of Ruby that Fledge's runtime contains: Outfit's `default` ruby, from the release that the `outfit` pin lists in `runtime/sources.yml` of setdef/Fledge, at the commit in `build/Gemfile`. A change that breaks RDoculous on that Ruby then fails the gate before the push, instead of CI's run of the built app after it. mise's `ruby` tool can't stand in for it: it installs another build, and on Windows only RubyInstaller's, which has no preview.
+`mise.toml` installs the build of Ruby that Fledge's runtime contains: Outfit's `default` ruby, from the release that the `outfit` pin lists in `runtime/sources.yml` of setdef/Fledge, at the tag of the Fledge that `mise.toml` installs. Linux and macOS have one Fledge and Ruby, and [Windows older ones](#windows-stays-on-an-older-ruby). A change that breaks RDoculous on that Ruby then fails the gate before the push, instead of CI's run of the built app after it. mise's `ruby` tool can't stand in for it: it installs another build, and on Windows only RubyInstaller's.
 
 The gate doesn't cover the way an app starts that Ruby. Fledge replaces `bin/ruby`, RubyGems looks for gems only in the runtime's gem folder, and the app's launcher sets aside the person's `RUBY*`, `GEM_*`, and `BUNDLE_*` variables. Only the "Run the app from its archive" step, in CI and in `macos.yml`, runs an app that way.
 
@@ -45,6 +43,12 @@ The `aarch64-linux` app needs glibc 2.39, as Fledge's default runtime for that p
 The Windows Ruby is a MinGW build, and a stock Windows computer has neither the compiler it was built with nor the `make` and shell that a gem's Makefile runs under. mise installs an archive of MSYS2 that has all three. Rust targets MinGW too, since its default MSVC toolchain links with Visual Studio's linker.
 
 The build uses that one MSYS2 throughout, because a program of one MSYS2 can crash when a program of another starts it. Fledge takes the first MSYS2 it finds, and GitHub's runners have one with no compiler in `C:\msys64`, so mise sets `MSYS2_PATH`, where Fledge looks first, to the one it installed.
+
+### Windows stays on an older Ruby
+
+On Windows, `mise.toml` installs Fledge 0.31.0, whose Ruby is 4.1.0-preview2. From Fledge 0.32.0 on, the Windows Ruby has 64-bit lengths for strings and arrays (`rb_len_t`), and commonmarker and selma don't compile on it, since the magnus they are written with, through its 0.9.4, passes 32-bit ones (checked 2026-12-26 with Fledge 0.34.0 on x64). The Ferro gems have a magnus of their own that does. Once commonmarker and selma have releases on a magnus that passes 64-bit lengths, move them, and give Windows the Fledge and Ruby that the other systems have.
+
+### The libclang
 
 bindgen, which the Rust gems build with, adds the include folders of the first `clang` it finds to its parse of Ruby's headers, and a libclang of another version fails on them. x64 compiles with GCC, so nothing there needs a `clang`, and the libclang is PyPI's, as on Linux. ARM64's compiler is a clang on `PATH`, so there the libclang has to be MSYS2's, and PyPI's Zig, whose clang headers the x64 libclang uses, has no ARM64 wheel anyway. That is why `mise.toml` picks the libclang by platform.
 

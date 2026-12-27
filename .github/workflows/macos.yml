@@ -23,7 +23,7 @@ defaults:
     shell: bash
 
 env:
-  # Install exactly what Gemfile.lock and build/Gemfile.lock lock, or fail.
+  # Install exactly what Gemfile.lock locks, or fail.
   BUNDLE_FROZEN: "true"
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
       # As in gate.yml.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
-          LOCKS: ${{ hashFiles('Gemfile.lock', 'build/Gemfile.lock') }}
+          LOCKS: ${{ hashFiles('Gemfile.lock') }}
         with:
           version: 2026.12.7
           install: false
@@ -56,10 +56,7 @@ jobs:
         run: mise x -- bundle exec rake sources
 
       - name: Build the app
-        run: |
-          cd build
-          mise x -- bundle install
-          BUNDLE_WITHOUT=check mise x -- bundle exec fledge build ..
+        run: BUNDLE_WITHOUT=check mise x -- fledge build --out build/dist
 
       # With no Ruby on PATH but the system's, so that an app that reaches
       # for a Ruby outside itself fails here.

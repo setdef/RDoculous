@@ -44,20 +44,47 @@ platforms.linux-arm64 = { asset_pattern = "alibi-aarch64-linux.tar.gz", checksum
 platforms.windows-x64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
 platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
 
+# Fledge, which builds the app (`fledge build`), from its release's archives,
+# each pinned by the SHA-256 that the release's SHA256SUMS lists. It is an app
+# with a Ruby inside, which strip_components and bin_path keep off PATH. The
+# release decides which runtime an app gets.
+#
+# Windows stays on 0.31.0, the last release whose Windows Ruby has 32-bit
+# lengths (rb_len_t). commonmarker and selma don't compile with 64-bit ones,
+# since magnus through 0.9.4 passes 32-bit ones (docs/contributors/building-the-app.md).
+[[tools."github:setdef/Fledge"]]
+version = "0.34.0"
+os = ["linux", "macos/arm64"]
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64 = { asset_pattern = "fledge-arm64-darwin.tar.gz", checksum = "sha256:ed1c7b4d51c90329ce6d53c7c22b9cc20b5862bc924b6a649a499e730ec62115" }
+platforms.linux-x64 = { asset_pattern = "fledge-x86_64-linux.tar.gz", checksum = "sha256:4800157b89025bbf350d2dbb3a0b05a44309eb2ec38abea4f1a755f478d854e0" }
+platforms.linux-arm64 = { asset_pattern = "fledge-aarch64-linux.tar.gz", checksum = "sha256:14ddffd305ded5d92c875e2bd1f9d8d37ae9c1ba2acc19941985a243baed6496" }
+[[tools."github:setdef/Fledge"]]
+version = "0.31.0"
+os = ["windows"]
+strip_components = 1
+bin_path = "."
+platforms.windows-x64 = { asset_pattern = "fledge-x64-mingw-ucrt.zip", checksum = "sha256:c7feb2a9a1ab7e39028ee330959f60614d8879a997bf3d01810ff6404b7b82d1" }
+platforms.windows-arm64 = { asset_pattern = "fledge-aarch64-mingw-ucrt.zip", checksum = "sha256:b2830cde17466edb5162fbb71120ed00abab3cb2affdf0b05fef767e4f13ba1e" }
+
 # Ruby, Outfit's build of it, from the release of outfit-rb/builds that the
-# `outfit` pin of Fledge's runtime/sources.yml names at the commit in
-# build/Gemfile (setdef/Fledge), by the URL and SHA-256 that the release's
-# SHA256SUMS lists. Fledge's runtimes contain this build, so the gate runs on
-# the Ruby that every app ships (docs/contributors/building-the-app.md). mise's
-# own ruby installs another build, and on Windows only RubyInstaller's, which
-# has no preview. mise puts the archive's bin folder on PATH.
-[tools."http:ruby"]
+# `outfit` pin of Fledge's runtime/sources.yml names at the tag of each Fledge
+# above (setdef/Fledge), by the URL and SHA-256 that the release's SHA256SUMS
+# lists. Fledge's runtimes contain this build, so the gate runs on the Ruby
+# that every app ships (docs/contributors/building-the-app.md). mise's own
+# ruby installs another build. mise puts the archive's bin folder on PATH.
+[[tools."http:ruby"]]
+version = "4.1.0"
+os = ["linux", "macos/arm64"]
+platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.macos.tar.gz", checksum = "sha256:901c57efb9f77be11b730c9b06dde7788a02f85ea43446bf03fd17ec8620fd81" }
+platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.x86_64_linux.tar.gz", checksum = "sha256:791ac8cdc6e718b732f9283848073f130d3779186bdca497262c438f8192a325" }
+platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.arm64_linux.tar.gz", checksum = "sha256:1b332d1bf9947d9c14b152ad0a942cd88f6841e2faae15b4cfe72d5a888d7b47" }
+[[tools."http:ruby"]]
 version = "4.1.0-preview2"
-platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.macos.tar.gz", checksum = "sha256:2cf354541bf02550131384553e09c13d1bea50d387d2a40dc14431e3d22cfb8d" }
-platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.x86_64_linux.tar.gz", checksum = "sha256:0689701bdb185e675a5d009af2988865f5b74ffa63bbdd3f816c88be04218884" }
-platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.arm64_linux.tar.gz", checksum = "sha256:64398e60ae02daedee595d5e073941df333fe1cea12ce7726e3c83cbc8a5f380" }
-platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.x86_64_windows.tar.gz", checksum = "sha256:647f1df2fcf294706e555fb0195b425f910920d3a8b8a335fa48498cb6222698" }
-platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.1/ruby-4.1.0-preview2.arm64_windows.tar.gz", checksum = "sha256:df0c664890317a97eba41983300bd305dc13425c121801b6d2b414045863397f" }
+os = ["windows"]
+platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.2/ruby-4.1.0-preview2.x86_64_windows.tar.gz", checksum = "sha256:0ba006055554b24a22bdee157f5c28776136cedf024dfbaaee4f39684efb7112" }
+platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.2/ruby-4.1.0-preview2.arm64_windows.tar.gz", checksum = "sha256:6a66156257a6ee8ee8fab07f21395249d01b639d44efb31793814d8b00a66ad4" }
 
 # On Linux and x64 Windows, libclang, which bindgen loads to read Ruby's headers
 # when rb-sys compiles the gems written in Rust. Xcode's command line tools have
@@ -92,7 +119,7 @@ platforms.windows-x64 = { url = "https://files.pythonhosted.org/packages/e0/0c/6
 # puts the bin folder of each top folder on PATH; on x64, ucrt64/bin comes ahead
 # of usr/bin, and the others are empty. These are the archives of MSYS2 that
 # ruby/setup-msys2-gcc built on 2026-11-12, by the URLs and SHA-256s that GitHub
-# records, the ones that Fledge's mise.toml pins at the commit in build/Gemfile;
+# records, the ones that Fledge's mise.toml pins at the tag of the Fledge above;
 # the release's msys2-ucrt64.packages.txt and msys2-clangarm64.packages.txt list
 # what they hold.
 [tools."http:msys2"]

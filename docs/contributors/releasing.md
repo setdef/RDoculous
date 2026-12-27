@@ -47,7 +47,7 @@ Before a release, Cutter writes its version into `version.rb`, `Gemfile.lock`, a
 
 RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0, but it would release a `v1.0.0` tag that a person pushed, so a job of CI fails that tag's run.
 
-A release ships an app for Linux and for Windows, each on x86_64 and ARM64. It ships an app only for a platform on which CI runs the gate, so every app passed its tests on the system it ships for. Fledge builds an app only for the computer it runs on, so each platform is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row.
+A release ships an app for Linux and for Windows, each on x86_64 and ARM64. It ships an app only for a platform on which CI runs the gate, so every app passed its tests on the system it ships for. Each platform is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row.
 
 ## The weekly run on macOS
 
@@ -86,7 +86,7 @@ To publish the site again, put the cause right, then run only the failed run's D
 - **Never write a higher version into `version.rb` by hand.** Cutter would stop releasing until the changelog calls for a higher one.
 - **Keep the hidden line that starts the Docs site issue's body** when you edit the issue. CI finds the issue by that line, and opens another at the next failure without it.
 - **mise's version is in several places:** the `version` of each mise-action step, in `gate.yml`, `ci.yml`, and `macos.yml`, and in `ci.yml`'s `app` job, the URL that the "Start manylinux" step downloads mise from and each Linux row's `mise` archive and its `mise-sha256`. Move them together.
-- **Each lockfile, `build/Gemfile.lock` included, lists every platform that CI and `macos.yml` build on,** since both install with `BUNDLE_FROZEN`.
+- **`Gemfile.lock` lists every platform that CI and `macos.yml` build on,** since both install with `BUNDLE_FROZEN`.
 - **`macos.yml` repeats steps of CI's `app` job.** Make a change to one of those steps in both.
 - **`pym` by name runs the newest release its Ruby has,** and the Ruby that `mise.toml` pins also has the releases that other projects with the same pin install. So `rake pym` asks RubyGems for the release `mise.toml` pins. To verify by hand, do the same: `pym "_${RDOCULOUS_PYM_VERSION}_" verify`, under mise.
 - **When you move Poka-Yoke Mutation to a later release,** read its changelog for options that `.config/pym/config.kdl` uses.
