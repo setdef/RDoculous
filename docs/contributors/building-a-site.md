@@ -22,6 +22,8 @@ Two rules hold everywhere RDoculous changes RDoc:
 
 Code that RDoculous would delete if RDoc did the same is under MIT-0, so that RDoc can take it, and most of the rest is under the AGPL. Each file's header says which, because whoever copies a file has to see what they owe. When you add a file, ask which it is.
 
+**What RDoc does stays.** Someone who moves from `rdoc` keeps all that it gave them, and RDoculous adds to it (#246). `DriftTest` builds a project with both, and fails when the site lacks a file that `rdoc` writes or a part of a page, or has them in another order. It lets any addition pass. The project uses what RDoc offers, so when you find something of RDoc's that it doesn't use, add that. A difference that has to stay goes to the page for people who switch, with its reason, before the test allows it.
+
 ## Running RDoc
 
 RDoculous runs the RDoc it pins, in the same process, on every version. Running the RDoc that a version's bundle locks would break on any version whose bundle no longer installs, and would render each version with different fixes. RDoc changes the current folder while it writes, so versions build one after another, never in threads.

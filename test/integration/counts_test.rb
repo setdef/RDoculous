@@ -5,6 +5,7 @@
 
 require "stringio"
 require_relative "../test_helper"
+require_relative "../support/plain_rdoc"
 require_relative "../support/repository"
 
 class CountsTest < Minitest::Test
@@ -49,10 +50,7 @@ class CountsTest < Minitest::Test
 
   private def run_build(out:, err:) = assert_equal(0, RDoculous::CommandLine.new(out:, err:, folder: @repository.root).run(["build"]))
 
-  private def rdoc_s_counts
-    printed, = capture_io { RDoc::RDoc.new.document(["--root", @repository.root, "--output", File.join(@repository.root, "tmp/rdoc"), *[*RELEASED, *TRUNK].map { |path, _| File.join(@repository.root, path) }]) }
-    printed[/^\nFiles:.*/m]
-  end
+  private def rdoc_s_counts = PlainRDoc.write(@repository.root, File.join(@repository.root, "tmp/rdoc"))[/^\nFiles:.*/m]
 
   private def timeless(counts) = counts.sub(/^Elapsed: .*/, "")
 end
