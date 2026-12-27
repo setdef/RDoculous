@@ -9,6 +9,8 @@ module RDoculous
   module RelativeUrl
     def self.between(page, path) = RDoc::Markup::ToHtml.gen_relative_url(page, path)
 
-    def self.folder(page, file) = Pathname(file).dirname.relative_path_from(Pathname(page).dirname).to_s
+    def self.below(folder, path) = "#{folder}/#{path}"
+
+    def self.folder(page, file) = File.dirname(between(page, file))
   end
 end

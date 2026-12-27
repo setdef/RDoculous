@@ -58,7 +58,7 @@ module RDoculous
     # The index of each folder right in the folder.
     def folders: () -> Array[FolderIndex]
 
-    # The URL from the page of +target+, a path in the version's docs.
-    def href: (String target) -> String
+    # The URL of +entry+ from the page, not escaped for HTML.
+    def href: (Page | FolderIndex entry) -> String
   end
 end

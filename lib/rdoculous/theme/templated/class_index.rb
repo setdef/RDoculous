@@ -19,7 +19,7 @@ module RDoculous
 
         def open?(klass) = solo? || current.start_with?("#{klass.full_name}::")
 
-        def href(klass) = "#{prefix}/#{klass.path}"
+        def href(klass) = RelativeUrl.below(prefix, klass.path)
 
         def current?(klass) = klass.full_name == current
 

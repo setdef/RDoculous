@@ -2,11 +2,14 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The URL from one file of the docs to another, as RDoc writes it.
+  # The URL from one file of the docs to another.
   module RelativeUrl
     # The URL from the page at +page+ of the file at +path+, both paths from the
     # same folder.
     def self.between: (String page, String path) -> String
+
+    # The URL of the file at +path+ in the folder whose URL is +folder+.
+    def self.below: (Pathname | String folder, String path) -> String
 
     # The URL of the folder of +file+, a path in the docs, from the page at
     # +page+, without a slash at its end. It is . when they share a folder.

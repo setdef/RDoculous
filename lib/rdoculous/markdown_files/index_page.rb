@@ -14,7 +14,7 @@ module RDoculous
 
       private def links = index.entries.to_h { [url(it), it.plain_title] }
 
-      private def url(entry) = counterpart.of(index.href(entry.path))
+      private def url(entry) = counterpart.of(index.href(entry))
     end
   end
 end

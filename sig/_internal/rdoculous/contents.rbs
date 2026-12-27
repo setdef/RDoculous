@@ -41,9 +41,5 @@ module RDoculous
     # Whether only the section that holds the page being read is open. A list
     # of classes is then closed too.
     def closes_other_sections?: () -> bool
-
-    private
-
-    def link: (String path) -> String
   end
 end

@@ -11,7 +11,7 @@ module RDoculous
 
     def list(folder, kind) = LIST.result_with_hash(contents: self, folder:, kind:)
 
-    def href(page) = link(page.path)
+    def href(page) = RelativeUrl.below(prefix, page.path)
 
     def current?(page) = page.path == current
 
@@ -20,7 +20,5 @@ module RDoculous
     def open_section?(root) = open?(root) || !closes_other_sections?
 
     def closes_other_sections? = roots.any? { it.naming.closes_other_sections? && open?(it) }
-
-    private def link(path) = "#{prefix}/#{path}"
   end
 end

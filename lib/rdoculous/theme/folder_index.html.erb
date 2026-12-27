@@ -2,6 +2,6 @@
 <%= index.under_title -%>
 <ul>
 <%- index.entries.each do |entry| -%>
-<li><a href="<%= ERB::Util.h(index.href(entry.path)) %>"><%= entry.title %></a></li>
+<li><a href="<%= ERB::Util.h(index.href(entry)) %>"><%= entry.title %></a></li>
 <%- end -%>
 </ul>
