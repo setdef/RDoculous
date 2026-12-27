@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # A URL in one of RDoc's schemes, which is an image's when the scheme is
+  # rdoc-image: and has the image's source, then perhaps its alt text.
+  class RDocImage < Data
+    # Matches the source in the URL of an image.
+    SOURCE: Regexp
+
+    # The URL as written, not escaped for HTML.
+    attr_reader text: String
+
+    # The URL +text+.
+    def self.new: (text: String) -> instance
+
+    def initialize: (text: String) -> void
+
+    # The image's source, or nil when the URL isn't an image's.
+    def source: () -> String?
+
+    # The URL with the source that the block gives for its source. Unchanged when
+    # it isn't an image's.
+    def map: () { (String source) -> String } -> String
+  end
+end

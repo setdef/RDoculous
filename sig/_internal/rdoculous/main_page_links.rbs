@@ -18,10 +18,6 @@ module RDoculous
 
     private
 
-    def image_from_folder: (String url) -> String?
-
-    def with_source: (String url, String source) -> String
-
     def from_folder: (String url) -> String
 
     def main?: () -> bool

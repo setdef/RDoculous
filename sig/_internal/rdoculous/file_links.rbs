@@ -16,9 +16,6 @@ module RDoculous
   # leads to (LinkedFiles), and the images for the link check (NotedPages).
   # RDoc's HTML doesn't change.
   module FileLinks : _LinkingAndShowing
-    # Captures the source in an rdoc-image: URL.
-    IMAGE: Regexp
-
     @from_path: String
     @context: RDoc::CodeObject
 

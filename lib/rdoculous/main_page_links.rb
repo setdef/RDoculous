@@ -9,11 +9,7 @@ module RDoculous
   module MainPageLinks
     def gen_url(url, text) = super(from_folder(url), text)
 
-    def handle_RDOCLINK(url) = super(image_from_folder(url) || url)
-
-    private def image_from_folder(url) = url[FileLinks::IMAGE, 1]&.then { with_source(url, it) }
-
-    private def with_source(url, source) = "rdoc-image:#{from_folder(source)}#{url.delete_prefix("rdoc-image:#{source}")}"
+    def handle_RDOCLINK(url) = super(RDocImage.new(text: url).map { from_folder(it) })
 
     private def from_folder(url) = main? ? PageUrl.new(text: url, path: @from_path, file: @context).from_folder : url
 
