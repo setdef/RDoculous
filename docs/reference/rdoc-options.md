@@ -56,4 +56,4 @@ A setting of RDoculous counts over the option for the same thing, in every versi
 | `encoding` | Pages in UTF-8. RDoc reads a file as UTF-8 too, unless a comment at its start gives another encoding. When the option isn't UTF-8, `charset` has no effect either. |
 | `exclude`, `apply_default_exclude` | [The files that RDoculous chooses](site.md#files-that-get-pages). Outside a Git repository, both options apply. |
 | `static_path` | Copies of the files at these paths and in the folders at them, as `rdoc --copy-files` makes them: with `static`, the file `static/img/logo.png` is at `img/logo.png` in the version's folder. RDoc itself takes only whole paths in `.rdoc_options`, such as `/home/you/shop/static`. |
-| `page_dir` | No files from this folder but those that RDoculous chooses |
+| `page_dir` | A page for each Markdown and RDoc file in the folder. Its address leaves the folder out, as with `rdoc`, so with `page_dir: guides`, `guides/start.md` is at `start_md.html`. When a file at the project's root has the same name, the page keeps its folder. In a comment or an `.rdoc` file, a link can leave the folder out or have it. Patterns in the settings always have it. |

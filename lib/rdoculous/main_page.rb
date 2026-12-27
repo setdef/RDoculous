@@ -11,7 +11,7 @@ module RDoculous
 
     DEFAULT = new(names: [])
 
-    def or(name) = with(names: [*names, *name])
+    def or(*others) = with(names: names + others.compact)
 
     def arguments(paths) = file(paths)&.then { ["--main", it] }.to_a
 

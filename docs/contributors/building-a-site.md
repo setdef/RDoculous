@@ -44,6 +44,7 @@ A maintainer who moves from `rdoc` keeps what `.rdoc_options` says (#222), so a 
 - **RDoc runs in the folder that holds the version's files,** because it finds the folders that some options give from the current one. Anywhere else, a release would get files of the checkout that nobody committed.
 - **`RDocOptions::Overrides` has the options that a run has whatever the file says.** Everything else in the file reaches RDoc as it is.
 - **A setting counts over the option for the same thing,** because the settings are for every version, and nobody can change the options in a release. Without the setting, the option counts over RDoculous's default, such as the README for the main page.
+- **RDoc doesn't get `page_dir`.** With it, RDoc takes the folder off a file's name, and then both the page's address and the name that a text links it by come from the short name. In RDoculous a file's name is its path from the project's root, on which the settings' patterns, the links, and the links to source rest. So `ShortAddress` takes the folder off the address alone, and `NamedPages` finds a page by either name.
 - **Options that RDoc can't read stop a build only when they're trunk's.** `rdoc` stops there too, and a site without the options could show what they hide. A release can't change, and its file can be one that RDoc once took and no longer does, such as one with a `!ruby/regexp` (RDoc 8.1.0, checked 2026-12-26), so it gets RDoc's defaults and a message.
 
 Traps:

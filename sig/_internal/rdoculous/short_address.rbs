@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What ShortAddress needs of RDoc's file.
+  interface _Addressed
+    # The file's path from the project's root.
+    def relative_name: () -> String
+
+    # The path of the file's page in the docs.
+    def http_url: () -> String
+
+    # The run's store, or nil for a file outside a run.
+    def store: () -> RDoc::Store?
+  end
+
+  # Leaves the PagesFolder out of the address of a page in it, as RDoc does. RDoc
+  # also leaves it out of the file's name, which in RDoculous is the file's path
+  # from the project's root.
+  module ShortAddress : _Addressed
+    # The path of the file's page in the docs, were the file not the main page.
+    def http_url: () -> String
+
+    private
+
+    def short_name: () -> String?
+  end
+end

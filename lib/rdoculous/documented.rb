@@ -7,7 +7,7 @@
 
 module RDoculous
   module Documented
-    def files = read(sources.with(main_page:).among(listed))
+    def files = read(chosen.among(listed))
 
     def copies(paths) = read(paths.reject { sources.excludes?(it) })
 
@@ -15,6 +15,8 @@ module RDoculous
 
     def summary = Gemspecs.new(version: self).summary
 
-    def main_page = sources.main_page.or(rdoc_options.main_page)
+    def main_page = sources.main_page.or(*rdoc_options.main_pages)
+
+    private def chosen = sources.with(main_page:, pages_folder: rdoc_options.pages_folder)
   end
 end

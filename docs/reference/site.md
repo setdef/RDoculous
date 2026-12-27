@@ -33,6 +33,7 @@ In a Git repository, RDoculous reads only committed files in [the project's root
 | Files | In the site |
 | - | - |
 | `.md` and `.rdoc` files at the project's root, and at any depth in `doc/` and `docs/` | A page for each |
+| `.md` and `.rdoc` files in the folder that [`page_dir` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) gives | A page for each |
 | The README at the root, also as `README.markdown`, `README.txt`, or `README` | A page, which is also the version's main page |
 | `.rb` files in `lib/` and `.rbs` files in `sig/` | A page for each class and module |
 | Any other file | Nothing, unless a page links to it or shows it, or a [`section`](settings.md#section) gives it a page |
@@ -68,6 +69,7 @@ A page keeps its file's folders, and the dots in their names and the file's beco
 | The main page, such as `README.md` | `index.html`, and also `README_md.html` |
 | `docs/guide.md` | `docs/guide_md.html` |
 | `docs/v1.x/old.md` | `docs/v1_x/old_md.html` |
+| `guides/start.md`, with [`page_dir: guides` in RDoc's options](rdoc-options.md#options-that-differ-on-your-site) | `start_md.html` |
 | The heading `## Set up` in `docs/guide.md` | `docs/guide_md.html#set-up`, and also `docs/guide_md.html#label-Set+up` |
 | `examples/app.rb`, when a `section` gives it a page | `examples/app_rb.html` |
 | The class `Shop::Cart` | `Shop/Cart.html` |

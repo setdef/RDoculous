@@ -37,5 +37,9 @@ module RDoculous
     # The version's choice of a main page: the settings', then its RDoc
     # options'.
     def main_page: () -> MainPage
+
+    private
+
+    def chosen: () -> Sources
   end
 end

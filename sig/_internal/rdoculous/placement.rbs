@@ -14,6 +14,9 @@ module RDoculous
     # The contents, as bytes, of each of +paths+ that the version has, by its
     # path, whether or not the settings exclude it.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    # The folder that the version's RDoc options give for its pages.
+    def pages_folder: () -> PagesFolder
   end
 
   # A run that wasn't given a part, where no file gets a listing.
@@ -26,6 +29,9 @@ module RDoculous
 
     # An empty hash.
     def self.read: (Array[String] _paths) -> Hash[String, String]
+
+    # PagesFolder::NONE.
+    def self.pages_folder: () -> PagesFolder
   end
 
   # What Placement needs of the options of a run.
@@ -41,6 +47,7 @@ module RDoculous
   # Keeps, in a run's options, the part of a version that the run renders.
   module Placement : _RunOptions
     @part: _Placing?
+    @pages_folder: PagesFolder?
 
     # Sets the part that the run renders.
     def place: (_Placing part) -> _Placing
@@ -53,6 +60,9 @@ module RDoculous
 
     # The repository around the project's root.
     def surroundings: () -> Surroundings
+
+    # The folder that the version's RDoc options give for its pages.
+    def pages_folder: () -> PagesFolder
 
     # The folders that RDoc looks in for an included file, with the run's root.
     def rdoc_include: () -> IncludePath

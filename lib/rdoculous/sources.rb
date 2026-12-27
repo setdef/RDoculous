@@ -6,7 +6,7 @@
 #++
 
 module RDoculous
-  class Sources < Data.define(:main_page, :excluded, :sections, :documented)
+  class Sources < Data.define(:main_page, :excluded, :sections, :documented, :pages_folder)
     GUIDES = "{doc,docs}/**/*.{md,rdoc}"
 
     REFERENCE = "{lib/**/*.rb,sig/**/*.rbs}"
@@ -15,7 +15,7 @@ module RDoculous
 
     DOCUMENTED = GlobPattern.new(text: "{README,README.*,*.{md,rdoc},#{GUIDES},#{REFERENCE}}")
 
-    def initialize(main_page:, excluded: [], sections: Sections::DEFAULT, documented: DOCUMENTED) = super
+    def initialize(main_page:, excluded: [], sections: Sections::DEFAULT, documented: DOCUMENTED, pages_folder: PagesFolder::NONE) = super
 
     DEFAULT = new(main_page: MainPage::DEFAULT)
 
@@ -29,6 +29,8 @@ module RDoculous
 
     def excludes?(path) = excluded.any? { it.covers?(path) }
 
-    private def selected?(path) = documented.include?(path) || main_page.selects?(path) || sections.selects?(path)
+    private def selected?(path) = documented.include?(path) || selectors.any? { it.selects?(path) }
+
+    private def selectors = [main_page, sections, pages_folder]
   end
 end

@@ -17,11 +17,13 @@ module RDoculous
 
     def left_out = []
 
-    def loaded = Dir.mktmpdir { Folder.new(it).holding(@text).options }
+    def loaded = @text.empty? ? RDoc::Options.new : Dir.mktmpdir { Folder.new(it).holding(@text).options }
 
     def title = loaded.title
 
-    def main_page = loaded.main_page
+    def main_pages = [loaded.main_page].compact.flat_map { [it, pages_folder.whole(it)] }
+
+    def pages_folder = PagesFolder.at(loaded.page_dir || ".")
 
     def canonical_root = loaded.canonical_root
 

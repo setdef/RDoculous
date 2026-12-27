@@ -26,9 +26,13 @@ module RDoculous
     # The title of the docs, or nil without one.
     def title: () -> String?
 
-    # The path of the file that opens the docs, from the project's root, or the
-    # name of anything else, or nil without one.
-    def main_page: () -> String?
+    # Each path from the project's root that can be the file that opens the docs:
+    # as the option gives it, and in the #pages_folder. Without the option, an
+    # empty array.
+    def main_pages: () -> Array[String]
+
+    # The folder of the pages.
+    def pages_folder: () -> PagesFolder
 
     # The address of the docs' root that the pages give as canonical, or nil
     # without one.

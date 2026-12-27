@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The folder that RDoc's page_dir option gives. The address of a page in it
+  # leaves the folder out, and so can a name that a text has for the page.
+  class PagesFolder < Data
+    # The folder of a project whose options don't give one.
+    NONE: PagesFolder
+
+    # What the path of each file in the folder starts with.
+    attr_reader prefix: String
+
+    # The folder at +path+, from the project's root. It doesn't have any files
+    # when +path+ is the root itself, or outside it.
+    def self.at: (String path) -> PagesFolder
+
+    # The folder whose files have paths that start with +prefix+.
+    def self.new: (prefix: String) -> instance
+
+    def initialize: (prefix: String) -> void
+
+    # Whether +file+, a path from the project's root, is in the folder.
+    def holds?: (String file) -> bool
+
+    # The path of +file+, from the project's root, in the folder. Nil for a file
+    # outside it.
+    def short: (String file) -> String?
+
+    # The path from the project's root of the file that is at +name+ in the
+    # folder.
+    def whole: (String name) -> String
+
+    # Whether +file+, a path from the project's root, is a page in the folder.
+    def selects?: (String file) -> bool
+  end
+end

@@ -20,5 +20,7 @@ module RDoculous
     def surroundings = version.surroundings
 
     def read(paths) = version.read(paths)
+
+    def pages_folder = version.rdoc_options.pages_folder
   end
 end

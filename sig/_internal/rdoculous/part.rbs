@@ -72,5 +72,8 @@ module RDoculous
     # The contents, as bytes, of each of +paths+ that the version has, by its
     # path, whether or not the settings exclude it.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    # The folder that the version's RDoc options give for its pages.
+    def pages_folder: () -> PagesFolder
   end
 end

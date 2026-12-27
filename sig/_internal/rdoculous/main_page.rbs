@@ -19,9 +19,9 @@ module RDoculous
 
     def initialize: (names: Array[String]) -> void
 
-    # The choice that takes the file at +name+, if not nil, where a version has
-    # none of #names.
-    def or: (String? name) -> MainPage
+    # The choice that takes the first file of +others+, but nil, where a version
+    # has none of #names.
+    def or: (*String? others) -> MainPage
 
     # RDoc's arguments for the main page among +paths+, a version's files;
     # empty when none of them can be it.

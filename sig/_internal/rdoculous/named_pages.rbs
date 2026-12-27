@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A file with a name in RDoc's store.
+  interface _NamedFile
+    # The file's path from the project's root.
+    def relative_name: () -> String
+  end
+
+  # What NamedPages needs of RDoc's store.
+  interface _FindingFiles
+    # The options of the run that made the store.
+    def options: () -> RDoc::Options
+
+    # The file whose path from the root is +name+, or nil.
+    def find_file_named: (String name) -> RDoc::TopLevel?
+
+    # The page whose path from the root is +name+, or nil.
+    def find_text_page: (String name) -> RDoc::TopLevel?
+  end
+
+  # Has RDoc's store find a page by its path in the PagesFolder too, as RDoc
+  # names such a page.
+  module NamedPages : _FindingFiles
+    # The file whose path from the project's root, or else in the folder, is
+    # +name+, or nil.
+    def find_file_named: (String name) -> RDoc::TopLevel?
+
+    # The page whose path from the project's root, or else in the folder, is
+    # +name+, or nil.
+    def find_text_page: (String name) -> RDoc::TopLevel?
+
+    # The path of +file+ in the folder. Nil for a file outside it, and for one
+    # that the path doesn't lead to, since a file at the root has it.
+    def short_name: (_NamedFile file) -> String?
+
+    private
+
+    def pages_folder: () -> PagesFolder
+  end
+end
