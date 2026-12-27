@@ -7,6 +7,7 @@ require "open3"
 require "rubygems/package"
 require "tmpdir"
 require_relative "../test_helper"
+require_relative "../support/repository"
 
 class SetupTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
@@ -74,6 +75,48 @@ class SetupTest < Minitest::Test
     assert_equal stamp, File.mtime(installed)
   end
 
+  def test_installs_pre_commit_s_hook_and_installs_it_again = in_repository do |repository, hook|
+    2.times do
+      output, status = setup_with(folder: repository.root)
+
+      assert_predicate status, :success?, output
+      assert_includes output, "pre-commit installed at"
+    end
+
+    assert_path_exists hook
+    refute_path_exists "#{hook}.legacy"
+  end
+
+  def test_leaves_a_hook_that_pre_commit_didn_t_write_as_it_is_and_says_so = in_repository do |repository, hook|
+    File.write(hook, "#!/bin/sh\n")
+    output, status = setup_with(folder: repository.root)
+
+    assert_predicate status, :success?, output
+    assert_includes output, "hooks/pre-commit isn't pre-commit's, so it stays, and pre-commit's is not installed."
+    assert_equal "#!/bin/sh\n", File.read(hook)
+    refute_path_exists "#{hook}.legacy"
+  end
+
+  def test_installs_no_hook_where_git_reads_hooks_from_another_folder = in_repository do |repository, hook|
+    repository.git("config", "core.hooksPath", "hooks")
+    output, status = setup_with(folder: repository.root)
+
+    assert_predicate status, :success?, output
+    assert_includes output, "core.hooksPath is hooks, so pre-commit's hook is not installed."
+    refute_path_exists hook
+  end
+
+  # Yields a repository for bin/setup to run in, with a mise that runs only
+  # pre-commit, and the path of the repository's commit hook.
+  private def in_repository
+    stub("mise", %([ "$3" != pre-commit ] || { shift 2; "$@"; }\n))
+    repository = Repository.new
+    FileUtils.mkdir_p(File.join(repository.root, ".git/hooks"))
+    yield repository, File.join(repository.root, ".git/hooks/pre-commit")
+  ensure
+    repository&.delete
+  end
+
   private def mise_calls = File.readlines(File.join(@bin, "mise.log"), chomp: true)
 
   private def stub(name, script)
@@ -104,9 +147,9 @@ class SetupTest < Minitest::Test
     gem_file
   end
 
-  private def setup_with(extra = {})
+  private def setup_with(extra = {}, folder: ROOT)
     # mise sets RDOCULOUS_PYM_GEM in the environment of the test run.
-    environment = { "PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}", "RDOCULOUS_PYM_GEM" => nil }.merge(extra)
-    Open3.capture2e(environment, "bash", File.join(ROOT, "bin/setup"), chdir: ROOT)
+    environment = { "PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}", "RDOCULOUS_PYM_GEM" => nil, "PRE_COMMIT_HOME" => @bin }.merge(Repository::ENV_FOR_GIT, extra)
+    Open3.capture2e(environment, "bash", File.join(ROOT, "bin/setup"), chdir: folder)
   end
 end
