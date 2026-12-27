@@ -419,7 +419,7 @@ The front page has the color scheme that the reader chose with the theme's butto
 
 Trap: Aliki's script stores the scheme that a version's page first shows (RDoc 8.1.0, checked 2026-12-27), so after that the default theme's front page can't tell it from a choice, and keeps it when the system's scheme changes.
 
-A project can replace it with an ERB template, because a style sheet can't add markup such as a website's navigation. It is the one file of a project whose Ruby RDoculous runs, in the same process. RDoculous reads it from the commit that `HEAD` points to, never from a release, and loads nothing else of the project. RDoculous's template has the same locals, so it is an example.
+A project can replace the front page with an ERB template, because a style sheet can't add markup such as a website's navigation. The template is the one file of a project whose Ruby RDoculous runs, in the same process. RDoculous reads it from the commit that `HEAD` points to, never from a release, and loads nothing else of the project. RDoculous's template has the same locals, so it is an example.
 
 ## The output folder
 
