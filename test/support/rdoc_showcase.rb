@@ -62,7 +62,7 @@ module RDocShowcase
         #   add(item) -> cart
         #   add { |cart| ... } -> cart
         #
-        # Adds +item+. See #remove and Shop::LIMIT.
+        # Adds +item+. See #remove and Shop::LIMIT. To keep the cart, call `save`.
         #
         # == Example
         #
@@ -182,7 +182,8 @@ module RDocShowcase
 
   WITHOUT_CODE = FILES.slice("README.rdoc", "rdoc.rdoc").freeze
 
-  # An option of each kind that says what the pages show.
+  # Each option changes at least one page of the project. In RDoc 8.1.0,
+  # hyperlink_all links only a method's name in code.
   OPTIONS = <<~YAML
     markup: markdown
     visibility: :private
