@@ -25,6 +25,8 @@ module RDoculous
 
       def urls = [href, *attributes.values_at(*URL_ATTRIBUTES), *srcset].compact
 
+      def shown = [attributes["src"], *srcset].compact
+
       def anchors = [attributes["id"], (attributes["name"] if link?)].compact
 
       private def srcset = Srcset.new(text: attributes.fetch("srcset", "")).urls

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # An image on a page that the repository has outside the project's root, where
+  # RDoculous publishes nothing from.
+  class OutsideImage < Link
+    # False.
+    def leads_within?: (Pages _pages) -> bool
+
+    # The page and the image, as a report of a fault.
+    def to_s: () -> String
+  end
+end

@@ -11,8 +11,10 @@ module RDoculous
 
     def from_project(path) = root.to(path)
 
-    def destination(link) = link.out_of_root&.then { address(it) }&.then { link.at(it) }
+    def around?(link) = link.out_of_root&.then { root.in_repository?(it) }
 
-    private def address(path) = (files.file(path) if root.in_repository?(path))
+    def destination(link) = address(link)&.then { link.at(it) }
+
+    private def address(link) = (files.file(link.out_of_root.to_s) if around?(link))
   end
 end

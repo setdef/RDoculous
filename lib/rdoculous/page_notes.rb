@@ -9,7 +9,8 @@ module RDoculous
   class PageNotes
     attr_reader :anchors
 
-    def initialize
+    def initialize(surroundings = Surroundings::NONE)
+      @surroundings = surroundings
       @links = Set.new
       @anchors = Hash.new { |all, page| all[page] = Set.new }
     end
@@ -22,8 +23,14 @@ module RDoculous
 
     def anchor_all(pages) = tap { pages.each { |page, names| anchor(page, *names) } }
 
-    private def note(page, tag) = anchor(page, *tag.anchors).tap { link(page, tag.href) }
+    private def note(page, tag)
+      anchor(page, *tag.anchors)
+      link(page, tag.href)
+      images(page, tag.shown)
+    end
 
     private def link(page, href) = (@links << Link.new(page:, href:) if href)
+
+    private def images(page, urls) = urls.select { @surroundings.around?(FileLink.new(url: it, page:)) }.each { @links << OutsideImage.new(page:, href: it) }
   end
 end

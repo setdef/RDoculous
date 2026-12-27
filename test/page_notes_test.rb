@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT-0
 
 require_relative "test_helper"
+require_relative "support/parts"
 
 class PageNotesTest < Minitest::Test
   def test_notes_the_href_of_each_link_with_its_page
@@ -19,6 +20,14 @@ class PageNotesTest < Minitest::Test
   end
 
   def test_notes_no_link_for_a_tag_without_an_href = assert_empty RDoculous::PageNotes.new.tap { it.html("a.html", %(<a id="x">X</a><img src="x.png"><link href="style.css">)) }.links
+
+  def test_notes_each_image_that_the_repository_has_outside_the_project
+    notes = RDoculous::PageNotes.new(Parts.gem.surroundings).tap { it.html("doc/guide.html", %(<img src="../../../a.png"><source srcset="../../../b.png 2x, c.png"><img src="../logo.png"><img src="../../../../x.png">)) }
+
+    assert_equal ["doc/guide.html shows ../../../a.png, which is outside the project's root", "doc/guide.html shows ../../../b.png, which is outside the project's root"], notes.links.map(&:to_s)
+  end
+
+  def test_notes_no_image_of_a_project_that_is_a_whole_repository = assert_empty RDoculous::PageNotes.new.tap { it.html("index.html", %(<img src="../a.png">)) }.links
 
   def test_notes_the_id_of_each_tag_and_the_name_of_each_link_as_anchors_of_the_page
     notes = RDoculous::PageNotes.new.tap { it.html("doc/guide.html", %(<h2 id="install">I</h2><a name="old"></a><input name="query">)) }

@@ -13,7 +13,8 @@ module RDoculous
   end
 
   # Notes in the run's store each file that a link or an image in RDoc's markup
-  # leads to (LinkedFiles). RDoc's HTML doesn't change.
+  # leads to (LinkedFiles), and the images for the link check (NotedPages).
+  # RDoc's HTML doesn't change.
   module FileLinks : _LinkingAndShowing
     # Captures the source in an rdoc-image: URL.
     IMAGE: Regexp
@@ -28,6 +29,8 @@ module RDoculous
     def handle_RDOCLINK: (String url) -> String?
 
     private
+
+    def note_image: (String url, String html) -> String
 
     def note: (String url) -> Set[String]?
   end

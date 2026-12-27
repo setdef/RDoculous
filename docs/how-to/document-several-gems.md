@@ -58,7 +58,7 @@ In a repository that holds several gems, or monorepo, each gem has a folder, and
 
 If the output has trunk alone, compare `tags` in your settings with what `git tag` prints.
 
-A link out of the gem's folder, such as `../../LICENSE`, [leads to the file on GitHub, GitLab.com, or Codeberg](../reference/markdown.md#links-and-images). If your repository is on another host, the build stops at such a link: write its whole address.
+A link out of the gem's folder, such as `../../LICENSE`, [leads to the file on GitHub, GitLab.com, or Codeberg](../reference/markdown.md#links-and-images). If your repository is on another host, the build stops at such a link: write its whole address. The build also stops at an image from outside the gem's folder. Copy the image into the folder.
 
 ## Choose the other settings
 

@@ -43,6 +43,10 @@ A line that starts with a release, such as `v1.0/`, is about a file in that rele
 
 The first costs readers least. With the last, you won't hear about broken links that you could fix.
 
+## "shows …, which is outside the project's root"
+
+The page has an image from another folder of your repository, such as `![Logo](../../logo.png)` in a gem's README, and a site never has files from outside [the project's root](../reference/settings.md#the-projects-root). Copy the image into the project's root and show the copy. When the image is on the web, you can give its whole address instead. If the line starts with a release, [choose what to give up](#when-the-link-is-in-an-old-release).
+
 ## "already exists, but it looks like it isn't an RDoc directory"
 
 The output folder has files that neither RDoculous nor `rdoc` put there, or it's empty. [RDoculous won't write into a folder that might be something else of yours](../reference/site.md#the-output-folder). Delete the folder if you don't need it, or choose another with [`--output`](../reference/command.md#-o---output-dir).

@@ -41,6 +41,13 @@ class FileLinksTest < Minitest::Test
     assert_empty store.linked_files
   end
 
+  def test_notes_an_image_from_outside_the_project_for_the_link_check
+    _, store = convert("rdoc-image:../../../logo.png:Logo and {a chart}[../../../chart.png]", markup: :rdoc, part: Parts.gem)
+
+    assert_equal %w[../../../logo.png ../../../chart.png].map { RDoculous::OutsideImage.new(page: "doc/guide_md.html", href: it) }, store.page_notes.links
+    assert_empty store.linked_files
+  end
+
   def test_leaves_rdoc_s_html_as_it_was = assert_equal(
     %(\n<p><a href="data.csv">the prices</a> <img src="images/chart.png" alt="chart"></p>\n),
     render("[the prices](data.csv) ![chart](images/chart.png)\n").first
@@ -48,12 +55,14 @@ class FileLinksTest < Minitest::Test
 
   private def linked(text, markup: :markdown, **) = render(text, markup:, **).last.to_a
 
-  private def render(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", part: nil, pages: PAGES.to_h { [it, RDoc::Parser::Simple] })
+  private def render(text, **) = convert(text, **).then { |html, store| [html, store.linked_files] }
+
+  private def convert(text, markup: :markdown, page: "doc/guide.md", from: "doc/guide_md.html", part: nil, pages: PAGES.to_h { [it, RDoc::Parser::Simple] })
     store = RDoc::Store.new(RDoc::Options.new)
     store.options.main_page = "README.md"
     store.options.place(part) if part
     pages.each { |path, parser| store.add_file(path, parser:) }
     document = (markup == :markdown) ? RDoc::Markdown.parse(text) : RDoc::Markup.parse(text)
-    [RDoc::Markup::ToHtmlCrossref.new(from, store.add_file(page)).convert(document), store.linked_files]
+    [RDoc::Markup::ToHtmlCrossref.new(from, store.add_file(page)).convert(document), store]
   end
 end

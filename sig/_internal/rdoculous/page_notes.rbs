@@ -5,6 +5,7 @@ module RDoculous
   # The links on a run's pages and the anchors that a link can lead to, for the
   # link check. Paths of pages are in the version's docs.
   class PageNotes
+    @surroundings: Surroundings
     @links: Set[Link]
     @anchors: Hash[String, Set[String]]
 
@@ -12,13 +13,15 @@ module RDoculous
     # any adds it, with an empty set.
     attr_reader anchors: Hash[String, Set[String]]
 
-    # Notes without any page.
-    def initialize: () -> void
+    # Notes without any page, of a project with +surroundings+.
+    def initialize: (?Surroundings surroundings) -> void
 
-    # Each link noted, in order, once for each page that has it.
+    # Each link and OutsideImage noted, in order, once for each page that has
+    # it.
     def links: () -> Array[Link]
 
-    # Notes each link and anchor in +text+, HTML of +page+, and returns +text+.
+    # Notes each link, anchor, and image from outside the project's root in
+    # +text+, HTML of +page+, and returns +text+.
     # Raises RuntimeError for HTML that a browser could read in more than one
     # way (HtmlPage::Ambiguity.guard).
     def html: (String page, String text) -> String
@@ -31,8 +34,10 @@ module RDoculous
 
     private
 
-    def note: (String page, HtmlPage::Tag tag) -> Set[String]
+    def note: (String page, HtmlPage::Tag tag) -> void
 
     def link: (String page, String? href) -> Set[Link]?
+
+    def images: (String page, Array[String] urls) -> Array[String]
   end
 end

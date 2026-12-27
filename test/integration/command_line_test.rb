@@ -154,6 +154,18 @@ class CommandLineTest < Minitest::Test
     repository&.delete
   end
 
+  def test_stops_at_an_image_from_outside_the_project
+    repository = linking_out("https://github.com/setdef/shop.git")
+    folder = File.join(repository.root, "gems/cart")
+    repository.write("logo.png" => "A logo.\n", "gems/cart/README.md" => "# Cart\n\n![Logo](../../logo.png)\n", "gems/cart/lib/cart.rb" => "# The cart: rdoc-image:../../logo.png\nmodule Cart\nend\n").commit
+    status, _, err = run_with("build", folder:)
+
+    assert_equal 1, status
+    assert_equal %w[Cart README_md index].map { "rdoculous: trunk/#{it}.html shows ../../logo.png, which is outside the project's root" }, err.lines(chomp: true).grep_v(/building/)
+  ensure
+    repository&.delete
+  end
+
   def test_leaves_out_a_release_whose_commit_has_no_folder_of_the_project
     repository = Repository.new.write("README.md" => "# Shop\n").commit(tag: "v0.9.0")
     repository.write("gems/cart/#{RDoculous::SettingsFile::PATH}" => "", "gems/cart/README.md" => "# Cart\n").commit(tag: "v1.0.0")

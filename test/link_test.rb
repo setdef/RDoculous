@@ -32,5 +32,11 @@ class LinkTest < Minitest::Test
 
   def test_doesn_t_reach_an_anchor_the_page_lacks = refute link("a.html#instal").reaches?(Set["install"])
 
+  def test_reports_an_image_from_outside_the_project_wherever_it_leads
+    image = RDoculous::OutsideImage.new(page: "trunk/index.html", href: "../logo.png")
+
+    assert_equal [false, "trunk/index.html shows ../logo.png, which is outside the project's root"], [image.leads_within?(nil), image.to_s]
+  end
+
   private def link(href) = RDoculous::Link.new(page: "doc/tour.html", href:)
 end

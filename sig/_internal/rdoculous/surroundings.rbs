@@ -29,6 +29,10 @@ module RDoculous
     # root. It starts with .. for a file or a folder outside the project's root.
     def from_project: (String path) -> String
 
+    # Whether +link+ leads to a place in the repository outside the project's
+    # root, which the commit can have nothing at.
+    def around?: (FileLink link) -> bool?
+
     # The address on the repository's host of the file or folder that +link+
     # leads to outside the project's root, with the link's query and fragment.
     # Nil when the link doesn't leave that root, when it leaves the repository
@@ -38,6 +42,6 @@ module RDoculous
 
     private
 
-    def address: (String path) -> String?
+    def address: (FileLink link) -> String?
   end
 end

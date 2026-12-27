@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # Keeps, in a run's store, the links and anchors of its pages.
-  module NotedPages
+  # Keeps, in a run's store, what the link check needs of its pages.
+  module NotedPages : FilePage::_TextPages
     @page_notes: PageNotes?
 
     # The run's notes, which the pages' formatters add to.

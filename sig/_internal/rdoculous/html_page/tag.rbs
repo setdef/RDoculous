@@ -41,6 +41,9 @@ module RDoculous
       # The URLs that the tag shows or links to. Only a link's href counts.
       def urls: () -> Array[String]
 
+      # The URLs that a browser loads for the tag, such as an image's.
+      def shown: () -> Array[String]
+
       # What a fragment can lead to at the tag: its id, and the name of a link.
       def anchors: () -> Array[String]
 
