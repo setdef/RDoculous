@@ -451,12 +451,7 @@ Traps:
 
 ### Names that a disk takes for one
 
-A disk that ignores case can't have both `Docs/`, the folder of a module's classes, and `docs/`, a folder of pages. RDoc writes one folder, and a server that tells case apart then finds nothing at the other name. The build says so, and finishes, because the site works where it was built and nobody can rename what is in a release.
-
-- **RDoculous asks the disk** whether each path of a run is in its folder under that name, and doesn't compare letters itself. Disks differ in which names they take for one, and a disk that keeps every name has each path as it is, so there the build says nothing.
-- **The paths come from the run,** because a folder has lost the second name once both are written.
-- **The check reads the hidden folder,** which has only what this build writes. A file or folder that an earlier build left in the output folder can keep its name there, whatever this build calls it. RDoculous leaves such a name, as `rdoc` does, because the case is rare and a build into a new folder has the right names (#286).
-- **Only the versions' folders are checked.** The latest folder, and a root that has the latest docs, repeat a version.
+A disk that ignores case can't have both `Docs/`, the folder of a module's classes, and `docs/`, a folder of pages. RDoc writes one folder, and a server that tells case apart then finds nothing at the other name. In the output folder, a file or folder of an earlier build can also keep its name after the project changed the name's case (#286). In both cases, RDoculous does what `rdoc` does, and says nothing. The cases are rare, and a build on Linux into a new folder, as in CI, has the right names.
 
 ## Settings
 

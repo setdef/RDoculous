@@ -3,31 +3,26 @@
 
 module RDoculous
   # What a version's docs have for the rest of the site: PageNotes with each
-  # page's path in the site, not in the version, the pages' Markdown files, and
-  # the paths of the version's files.
+  # page's path in the site, not in the version, and the pages' Markdown files.
   class LedNotes < Data
     # The notes, by paths in the version's docs.
     attr_reader notes: PageNotes
 
+    # The folder of the site that holds the pages.
+    attr_reader folder: SiteFolder
+
     # The pages' Markdown files, from the folder.
     attr_reader files: MarkdownFiles::PageFiles
 
-    # The paths of the version's files in the site.
-    attr_reader version_paths: VersionPaths
-
     # The notes of the run that made +store+, with the ids of its class pages,
-    # for pages with the Markdown files +files+, in the folder of
-    # +version_paths+. Adds those ids to the store's notes.
-    def self.of: (RDoc::Store store, MarkdownFiles::PageFiles files, VersionPaths version_paths) -> LedNotes
+    # for pages in +folder+ with the Markdown files +files+. Adds those ids to
+    # the store's notes.
+    def self.of: (RDoc::Store store, SiteFolder folder, MarkdownFiles::PageFiles files) -> LedNotes
 
-    # The +notes+ of pages with the Markdown files +files+, in the folder of
-    # +version_paths+.
-    def self.new: (notes: PageNotes, files: MarkdownFiles::PageFiles, version_paths: VersionPaths) -> instance
+    # The +notes+ of pages in +folder+ with the Markdown files +files+.
+    def self.new: (notes: PageNotes, folder: SiteFolder, files: MarkdownFiles::PageFiles) -> instance
 
-    def initialize: (notes: PageNotes, files: MarkdownFiles::PageFiles, version_paths: VersionPaths) -> void
-
-    # The folder of the site that holds the pages.
-    def folder: () -> SiteFolder
+    def initialize: (notes: PageNotes, folder: SiteFolder, files: MarkdownFiles::PageFiles) -> void
 
     # Each link noted, in order, with its page's path in the site.
     def links: () -> Array[Link]

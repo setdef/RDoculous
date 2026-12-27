@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- The list of folders and files whose names differ only in case, which a build printed on a disk that ignores case, as on macOS and Windows. A site that you build there can lose pages on a server that tells case apart, as with `rdoc`, so [build the site that you publish on Linux](docs/reference/site.md#disks-that-ignore-case).
+
 ## [0.13.0] - 2026-12-27
 
 ### Added

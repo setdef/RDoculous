@@ -10,11 +10,12 @@ module RDoculous
     def publish(store, folder)
       added = additions(store)
       report.left_out(added)
-      files = added.files
-      Copy.new(folder.to_s).write(files)
-      added.notes(store, files)
+      Copy.new(folder.to_s).write(added.files)
+      notes(store, added)
     end
 
     private def additions(store) = Additions.new(run: look.pages(store), version:, look:)
+
+    private def notes(store, added) = LedNotes.of(store, version.folder, added.page_files)
   end
 end

@@ -29,13 +29,10 @@ module RDoculous
     # a Markdown file.
     def left_out: () -> Array[String]
 
-    # The notes of the run that made +store+, once +files+, this object's
-    # #files, are beside its pages.
-    def notes: (RDoc::Store store, Hash[String, String] files) -> LedNotes
+    # MarkdownFiles::Delivery#page_files.
+    def page_files: () -> MarkdownFiles::PageFiles
 
     private
-
-    def version_paths: (Hash[String, String] files) -> VersionPaths
 
     def linked: () -> Hash[String, String]
 

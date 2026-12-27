@@ -6,11 +6,9 @@
 require_relative "test_helper"
 
 class LedNotesTest < Minitest::Test
-  PATHS = RDoculous::VersionPaths.new(label: "v1.2.0", folder: RDoculous::SiteFolder.new(["v1.2"]), paths: [])
-
   def test_leads_each_link_lookalike_and_anchor_from_the_folder
     notes = RDoculous::PageNotes.new.tap { it.of("doc/guide.html").tap { |page| page.html(%(<h2 id="install">I</h2><a href="a.html">A</a>)) }.lookalike(%(<a href="i">row</a>), "row[i]") }
-    led = RDoculous::LedNotes.new(notes:, files: RDoculous::MarkdownFiles::PageFiles::NONE, version_paths: PATHS)
+    led = RDoculous::LedNotes.new(notes:, folder: RDoculous::SiteFolder.new(["v1.2"]), files: RDoculous::MarkdownFiles::PageFiles::NONE)
 
     assert_equal [["v1.2/doc/guide.html", "a.html"]], led.links.map { [it.page, it.href] }
     assert_equal ["v1.2/doc/guide.html: row[i]"], led.lookalikes.map(&:to_s)
@@ -22,6 +20,6 @@ class LedNotesTest < Minitest::Test
     shop = store.add_file("lib/shop.rb").add_module(RDoc::NormalModule, "Shop")
     store.page_notes.of("Shop.html").anchor("prices")
 
-    assert_equal Set["prices", *RDoculous::ClassAnchors.new(shop).to_a], RDoculous::LedNotes.of(store, RDoculous::MarkdownFiles::PageFiles::NONE, PATHS).anchors.fetch("v1.2/Shop.html")
+    assert_equal Set["prices", *RDoculous::ClassAnchors.new(shop).to_a], RDoculous::LedNotes.of(store, RDoculous::SiteFolder.new(["v1.2"]), RDoculous::MarkdownFiles::PageFiles::NONE).anchors.fetch("v1.2/Shop.html")
   end
 end
