@@ -21,8 +21,6 @@ module RDoculous
 
     private
 
-    def page: () -> String
-
     def warn: (String message) -> void
   end
 end

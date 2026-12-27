@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # An :include: directive, which puts a file's text into a page or a comment.
+  class IncludeDirective < Data
+    # The path of the file, as the directive gives it.
+    attr_reader name: String
+
+    # The full path of the file that has the directive.
+    attr_reader page: String
+
+    # The folders that RDoc looks in for the file, after the page's.
+    attr_reader path: IncludePath
+
+    # The directive that gives +name+ in +page+, in a run with +path+.
+    def self.new: (name: String, page: String, path: IncludePath) -> instance
+
+    def initialize: (name: String, page: String, path: IncludePath) -> void
+
+    # The file that the block finds, by its path, or nil when it finds none.
+    # Raises Error when the file is outside the run's root.
+    def found: () { () -> String? } -> String?
+
+    private
+
+    def root: () -> FolderPath
+
+    def outside: () -> Error
+  end
+end

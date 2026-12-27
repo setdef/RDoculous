@@ -7,10 +7,8 @@
 
 module RDoculous
   module IncludedFiles
-    def find_include_file(name) = super&.tap { raise Error, "#{page} includes #{name}, which is outside the version's files" unless @include_path.root.holds?(it) }
+    def find_include_file(name) = IncludeDirective.new(name:, page: @input_file_name, path: @include_path).found { super }
 
-    private def page = @include_path.root.relative(@input_file_name)
-
-    private def warn(message) = super(message.gsub(@input_file_name, page))
+    private def warn(message) = super(message.gsub(@input_file_name, @include_path.root.relative(@input_file_name)))
   end
 end
