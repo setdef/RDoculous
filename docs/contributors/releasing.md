@@ -41,6 +41,14 @@ RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0. `v1.0.0` is 
 
 A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
 
+### Runs that Cutter starts
+
+Cutter puts each of its commits on top of trunk's newest push. GitHub doesn't start a workflow for a push made with a run's token, so Cutter starts CI there itself. The run of the push under its commit is often still waiting then.
+
+So a run that Cutter starts is in the concurrency group of the pushes, where it replaces the waiting run, and tests both commits at once. In a separate group, which Cutter's reference asks for so that no push replaces the run, the two would test the same code beside each other. Here a push may replace Cutter's run, because the push's run tests Cutter's commit too, and releases the version that the commit wrote.
+
+When trunk's newest commit is Cutter's and no run of CI has tested it, the release waits for the next push. To release sooner, start CI: `gh workflow run ci.yml --ref trunk`.
+
 ## The weekly run on macOS
 
 CI doesn't run on macOS, since GitHub often has no macOS runner for a job, and a release would wait for one. `macos.yml` runs the gate on macOS, builds the app there, and runs it from its archive, once a week and when a maintainer starts it, so that a change that breaks RDoculous on macOS doesn't go unnoticed. Nothing waits for it: no push, no release, and not the build cop, which reads only the runs of CI and Gate. It also uploads the app's gems, compiled for macOS, which CI [builds the macOS app from](building-the-app.md#the-macos-app-is-built-on-linux). Start it by hand [before you move Fledge or a gem with an extension](building-the-app.md#before-you-move-fledge-or-a-gem-with-an-extension).

@@ -31,11 +31,16 @@ permissions:
 # A push waits behind the run in progress for its branch or tag, and a newer
 # push may replace a push that is still waiting, so one run tests every
 # commit pushed meanwhile. A run is never canceled while it runs, which
-# Cutter needs. A rerun of a run's failed jobs and a run started by
-# workflow_dispatch each get a separate group, so that no push replaces
-# them while they wait.
+# Cutter needs. A rerun of a run's failed jobs and a run that a person starts
+# each get a separate group, so that no push replaces them while they wait.
+#
+# A run that Cutter starts, whose actor is github-actions[bot], is in the
+# pushes' group. Cutter starts it for a commit it put on top of the newest
+# push, so it replaces that push's waiting run, and one run tests both.
+# Cutter's reference gives such a run a separate group, where the two would
+# test the same code at once (docs/contributors/releasing.md).
 concurrency:
-  group: ci-${{ github.ref }}${{ (github.event_name == 'workflow_dispatch' || github.run_attempt != '1') && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
+  group: ci-${{ github.ref }}${{ (github.run_attempt != '1' || (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]')) && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
   cancel-in-progress: false
 
 defaults:
