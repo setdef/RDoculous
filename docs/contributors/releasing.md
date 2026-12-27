@@ -55,6 +55,8 @@ Otherwise a run does everything, as when someone pushed while the run before wen
 
 CI's `proven` job, which is Cutter's proven-commit workflow, tells these apart. It compares each file of the commit with its parent's, so a commit that only has the message of one of Cutter's gets a whole run.
 
+On a `bisect/` branch, a run does everything, whatever `proven` says. The build cop looks there for the commit that broke trunk, by the jobs that failed on trunk, and a job or step that GitHub skipped doesn't show whether the commit fails it. The commit before the first push after a release is Cutter's record commit, so without a whole run of it, the build cop couldn't tell which of the two broke trunk.
+
 ### Runs that Cutter starts
 
 Cutter puts each of its commits on top of trunk's newest push. GitHub doesn't start a workflow for a push made with a run's token, so Cutter starts CI there itself. The run of the push under its commit is often still waiting then.

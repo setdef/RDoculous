@@ -17,18 +17,23 @@ class CIWorkflowTest < Minitest::Test
   # What Cutter's proven-commit workflow outputs for a commit that someone
   # wrote, and for each kind of commit that Cutter writes, once its parent's
   # run has passed.
-  ANY = { "github.ref_type" => "branch", "needs.proven.outputs.proven" => "false", "needs.proven.outputs.kind" => "" }.freeze
+  ANY = { "github.ref_type" => "branch", "github.ref_name" => "trunk", "needs.proven.outputs.proven" => "false", "needs.proven.outputs.kind" => "" }.freeze
   VERSION = ANY.merge("needs.proven.outputs.proven" => "true", "needs.proven.outputs.kind" => "version").freeze
   RECORD = ANY.merge("needs.proven.outputs.proven" => "true", "needs.proven.outputs.kind" => "record").freeze
+
+  # The branch on which the build cop tries a commit.
+  BISECT = { "github.ref_name" => "bisect/#{'a' * 40}" }.freeze
 
   # A GitHub Actions expression, whose operators work as Ruby's do on the values
   # that these expressions compare.
   class Expression
-    def initialize(text, context) = @ruby = text.gsub(/\b(?:github|needs)\.[\w.]+/) { context.fetch(it).inspect }
+    def initialize(text, context) = @ruby = text.gsub("startsWith", "starts_with").gsub(/\b(?:github|needs)\.[\w.]+/) { context.fetch(it).inspect }
 
     def value = instance_eval(@ruby, __FILE__, __LINE__)
 
     private def format(text, *values) = text.gsub(/\{(\d)\}/) { values.fetch(Integer(it[1])) }
+
+    private def starts_with(text, prefix) = text.start_with?(prefix)
   end
 
   # YAML 1.1 reads the key `on` as true.
@@ -46,6 +51,8 @@ class CIWorkflowTest < Minitest::Test
   def test_a_version_that_cutter_writes_builds_the_apps_which_state_it = assert_equal [false, true, true], work(VERSION)
 
   def test_a_release_that_cutter_records_does_nothing_again = assert_equal [false, false, false], work(RECORD)
+
+  def test_a_commit_that_the_build_cop_tries_leaves_nothing_out_whoever_wrote_it = assert_equal [[true, true, true]], [ANY, VERSION, RECORD].map { work(it.merge(BISECT)) }.uniq
 
   def test_the_tag_that_ci_refuses_does_nothing_again = assert_equal [false, false, false], work(ANY.merge("github.ref_type" => "tag"))
 
