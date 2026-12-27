@@ -11,10 +11,10 @@ require "net/http"
 require "open3"
 
 # The notices of what the app's gems compile into their extensions: crates
-# from crates.io, whose licenses the gems' folders don't hold. `rake notices`
-# writes them into LICENSE-crates.txt, and `rake sources` downloads the
-# source that the file says the app holds. docs/contributors/building-the-app.md
-# says why the file has this shape.
+# from crates.io or a git repository, whose licenses the gems' folders don't
+# hold. `rake notices` writes them into LICENSE-crates.txt, and `rake sources`
+# downloads the source that the file says the app holds.
+# docs/contributors/building-the-app.md says why the file has this shape.
 module Notices
   # `rake notices` can't write the notices: a crate has no license text, or a
   # folder of build/notices/ is for a crate that no gem compiles. Or `rake
@@ -71,13 +71,22 @@ module Notices
   # to it.
   LICENSE_TEXT = /\A(licen[cs]e|copying|unlicense)/i
 
-  # A crate at one version, in the folder where cargo unpacked it.
-  Crate = Data.define(:name, :version, :license, :folder) do
-    def self.from(package) = new(name: package["name"], version: package["version"], license: package["license"], folder: File.dirname(package["manifest_path"]))
+  # The source that cargo gives a crate from a git repository: the
+  # repository's URL, what the gem asked for there, and the commit.
+  GIT_SOURCE = /\Agit\+([^?#]+)[^#]*#(\h{40})\z/
+
+  # A crate at one version, in the folder where cargo unpacked it, with the
+  # source that cargo got it from.
+  Crate = Data.define(:name, :version, :license, :folder, :source) do
+    def self.from(package) = new(name: package["name"], version: package["version"], license: package["license"], folder: File.dirname(package["manifest_path"]), source: package["source"])
 
     def to_s = "#{name} #{version}"
 
-    def url = "https://static.crates.io/crates/#{name}/#{name}-#{version}.crate"
+    # The file that crates.io serves, or the commit of the git repository.
+    def url
+      repository, commit = GIT_SOURCE.match(source)&.captures
+      repository ? "#{repository}/tree/#{commit}" : "https://static.crates.io/crates/#{name}/#{name}-#{version}.crate"
+    end
 
     # A file in a folder of the crate's is a notice of what the crate holds
     # there, such as the Unicode data that regex-syntax builds its tables from.
@@ -129,8 +138,8 @@ module Notices
   # except through build and dev dependencies, which only build or test them.
   # A proc-macro crate counts, since the code it writes is compiled into the
   # members. A crate of a path, such as the extension's crate or a copy the gem
-  # vendors, ships in the gem's folder with its license, so only crates.io's
-  # are listed.
+  # vendors, ships in the gem's folder with its license, so only those that
+  # cargo downloads are listed.
   class Dependencies
     def initialize(metadata) = @metadata = metadata
 
@@ -200,12 +209,12 @@ module Notices
       for each platform with each release. The app's notices/ folder holds the
       notices of Ruby and of what Fledge, which builds the app, compiles into
       it, and each gem holds its own license files in its folder under
-      lib/ruby/gems/. The gems that this file lists compile crates from
-      crates.io into their extensions when the app is built, and this file
-      holds those crates' license texts and notices.
+      lib/ruby/gems/. The gems that this file lists compile crates into their
+      extensions when the app is built, and this file holds those crates'
+      license texts and notices.
 
-      Each crate is compiled unchanged from the source that crates.io serves
-      at the URL beside it.
+      Each crate is compiled unchanged from the source at the URL beside it:
+      the file that crates.io serves, or a commit of a git repository.
     TEXT
 
     SOURCES_INTRODUCTION = <<~TEXT

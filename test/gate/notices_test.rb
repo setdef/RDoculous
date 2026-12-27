@@ -11,6 +11,7 @@ require_relative "../../tasks/notices/notices"
 
 class NoticesTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
+  REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
 
   def setup = @folder = Dir.mktmpdir("rdoculous-notices-test-")
 
@@ -54,6 +55,14 @@ class NoticesTest < Minitest::Test
     )
 
     assert_equal %w[magnus-macros serde serde_core], Notices::Dependencies.new(metadata).crates.map(&:name).sort
+  end
+
+  def test_a_crate_s_url_is_where_cargo_got_its_source
+    registry = Notices::Crate.from(package("serde", REGISTRY))
+    git = Notices::Crate.from(package("magnus", "git+https://github.com/setdef/Ferro?rev=#{'a' * 40}##{'a' * 40}"))
+
+    assert_equal "https://static.crates.io/crates/serde/serde-1.0.0.crate", registry.url
+    assert_equal "https://github.com/setdef/Ferro/tree/#{'a' * 40}", git.url
   end
 
   def test_a_crate_s_license_files_are_those_named_for_a_license_or_a_notice
@@ -139,7 +148,7 @@ class NoticesTest < Minitest::Test
   def test_a_crate_under_mpl_2_0_ships_its_source_and_one_with_another_choice_doesn_t
     licenses = ["MPL-2.0", "(MIT OR Apache-2.0) AND MPL-2.0", "MIT OR MPL-2.0", "(MIT OR MPL-2.0) AND Unicode-3.0", "MIT"]
 
-    assert_equal [true, true, false, false, false], licenses.map { Notices::Crate.new(name: "c", version: "1.0.0", license: it, folder: @folder).source? }
+    assert_equal [true, true, false, false, false], licenses.map { Notices::Crate.new(name: "c", version: "1.0.0", license: it, folder: @folder, source: REGISTRY).source? }
   end
 
   def test_a_gem_s_cargo_lock_gives_each_crate_s_sha_256
@@ -195,8 +204,10 @@ class NoticesTest < Minitest::Test
     folder = File.join(@folder, "registry", "#{name}-1.0.0")
     FileUtils.mkdir_p(folder)
     files.each { |path, text| write(File.join(folder, path), text) }
-    Notices::Crate.new(name:, version: "1.0.0", license: "MIT", folder:)
+    Notices::Crate.new(name:, version: "1.0.0", license: "MIT", folder:, source: REGISTRY)
   end
+
+  private def package(name, source) = { "name" => name, "version" => "1.0.0", "license" => "MIT", "manifest_path" => File.join(@folder, name, "Cargo.toml"), "source" => source }
 
   private def write(path, text)
     FileUtils.mkdir_p(File.dirname(path))
@@ -210,10 +221,9 @@ class NoticesTest < Minitest::Test
   private def development(name) = { "pkg" => name.to_s, "dep_kinds" => [{ "kind" => "dev" }] }
 
   private def metadata_of(**crates)
-    registry = "registry+https://github.com/rust-lang/crates.io-index"
     packages = crates.map do |name, crate|
-      source = crate.fetch(:source, (registry unless name == :root))
-      { "id" => name.to_s, "name" => name.to_s, "version" => "1.0.0", "license" => "MIT", "manifest_path" => File.join(@folder, name.to_s, "Cargo.toml"), "source" => source }
+      source = crate.fetch(:source, (REGISTRY unless name == :root))
+      { "id" => name.to_s, **package(name.to_s, source) }
     end
     nodes = crates.map { |name, crate| { "id" => name.to_s, "deps" => crate.fetch(:deps, []) } }
     { "packages" => packages, "workspace_members" => ["root"], "resolve" => { "nodes" => nodes } }

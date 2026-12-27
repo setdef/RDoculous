@@ -4,12 +4,12 @@ This file is for RDoculous's app, the archive that RDoculous publishes
 for each platform with each release. The app's notices/ folder holds the
 notices of Ruby and of what Fledge, which builds the app, compiles into
 it, and each gem holds its own license files in its folder under
-lib/ruby/gems/. The gems that this file lists compile crates from
-crates.io into their extensions when the app is built, and this file
-holds those crates' license texts and notices.
+lib/ruby/gems/. The gems that this file lists compile crates into their
+extensions when the app is built, and this file holds those crates'
+license texts and notices.
 
-Each crate is compiled unchanged from the source that crates.io serves
-at the URL beside it.
+Each crate is compiled unchanged from the source at the URL beside it:
+the file that crates.io serves, or a commit of a git repository.
 
 The app contains the source of each crate under the Mozilla Public
 License 2.0 (MPL-2.0), the file that crates.io serves, at the path
