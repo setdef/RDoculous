@@ -70,6 +70,9 @@ module RDoc
     # The path of each file or folder that RDoc copies into the docs.
     def static_path: () -> Array[String]
 
+    # The name of the generator that writes the docs, such as aliki, or nil.
+    def generator_name: () -> String?
+
     # The folder of the pages, as the options give it, or nil without one.
     def page_dir: () -> String?
 

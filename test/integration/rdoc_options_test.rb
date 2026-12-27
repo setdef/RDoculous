@@ -33,9 +33,21 @@ class RDocOptionsTest < Minitest::Test
 
   def test_stops_at_a_pattern_that_ruby_can_t_read = assert_match(/\ARDoc can't read \.rdoc_options: end pattern with unmatched parenthesis: /, refusal("exclude:\n- (\n"))
 
+  def test_leaves_out_the_theme_and_the_encoding_that_a_site_can_t_have = assert_equal(
+    [
+      "leaving out generator_name: darkfish in .rdoc_options, since RDoculous has themes of its own",
+      "leaving out encoding: ISO-8859-1 in .rdoc_options, since a site's pages are in UTF-8",
+    ],
+    left_out("generator_name: darkfish\nencoding: ISO-8859-1\n")
+  )
+
+  def test_leaves_nothing_out_of_the_options_that_a_site_has = ["", "generator_name: aliki\nencoding: utf-8\n", "encoding:\n", "--- !ruby/object:RDoc::Options\nstatic_path: []\nrdoc_include: []\n"].each { assert_empty left_out(it), it }
+
   def test_stays_in_the_current_folder = assert_equal(Dir.pwd, loaded("title: Tea\n").then { Dir.pwd })
 
   private def loaded(text) = RDoculous::RDocOptions.new(text).loaded
+
+  private def left_out(text) = RDoculous::RDocOptions.new(text).left_out
 
   private def refusal(text) = assert_raises(RDoculous::Error) { loaded(text) }.message
 end

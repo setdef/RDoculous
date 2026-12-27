@@ -15,7 +15,7 @@ module RDoculous
 
     def initialize(text) = @text = text
 
-    def left_out = []
+    def left_out = SetAside.notes(loaded)
 
     def loaded = @text.empty? ? RDoc::Options.new : Dir.mktmpdir { Folder.new(it).holding(@text).options }
 

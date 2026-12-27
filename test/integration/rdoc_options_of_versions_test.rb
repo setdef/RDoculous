@@ -184,7 +184,10 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     Dir.chdir(folder) { assert_silent { build(trunk: "locale_name: fr\nwarn_missing_rdoc_ref: false\n") } }
   end
 
-  def test_builds_its_theme_whatever_generator_the_options_give = assert_equal pages(""), pages("generator_name: sdoc\n")
+  def test_builds_its_theme_whatever_generator_the_options_give_and_says_so
+    assert_equal pages(""), pages("generator_name: sdoc\n")
+    assert_equal ["rdoculous: trunk: leaving out generator_name: sdoc in .rdoc_options, since RDoculous has themes of its own\n"], @err.string.lines.grep(/leaving out/)
+  end
 
   def test_reads_the_options_of_a_folder_that_git_can_t_read = Dir.mktmpdir do |folder|
     with_options("show_hash: true\n").each { |path, text| File.join(folder, path).then { FileUtils.mkdir_p(File.dirname(it)) && File.write(it, text) } }
