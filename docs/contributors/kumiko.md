@@ -12,6 +12,8 @@ A guide, a source page, or a folder's index is one calm module at a reading meas
 
 ## Why it has this shape
 
+**A guide's module has its reading measure as its width,** and is narrower only where the window has less room. The column around the module is as wide as what is in it, so that the frame can center the column with its neighbors. Without a width, the module would be as narrow as the longest line of a short guide.
+
 **"On this page" folds under the title on a narrow window.** A class page's markup can put the list there, and the grid moves it into the column beside the page when there is room. A guide's title is the first heading of the guide's text, which kumiko's templates can't put markup into, so a script moves the list under it, after the actions on the page's Markdown file. Without scripts, a class page's list stays where its markup puts it, and a guide's stays hidden, since only a script can fill it.
 
 **A caution redefines the palette for its content.** It is a module of solid red, so inside it every ink is white and every fill is the red. A list's markers, a table's header, and a quotation then stay legible without a rule for each, and so does whatever content a later rule styles, as long as that rule reads the palette's colors.

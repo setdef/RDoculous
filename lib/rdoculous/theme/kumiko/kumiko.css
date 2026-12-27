@@ -1314,11 +1314,12 @@ body.rdoculous-front-page li:first-child { border-top: 0; }
   .kumiko-frame,
   .kumiko-reference .kumiko-frame { display: block; }
 
-  .kumiko-main { display: grid; }
+  /* The frame is a block here, so the page's column centers itself. */
+  .kumiko-main { justify-content: center; }
 
   .kumiko-index { position: static; max-height: none; margin-top: 24px; }
 
-  .kumiko-reading { width: auto; padding: 20px 16px 24px; }
+  .kumiko-reading { padding: 20px 16px 24px; }
 
   .kumiko-description { padding: 16px; }
 }

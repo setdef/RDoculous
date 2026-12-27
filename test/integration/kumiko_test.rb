@@ -118,6 +118,13 @@ class KumikoFilesTest < Minitest::Test
 
   def test_lets_code_tables_and_diagrams_in_a_list_reach_past_its_measure = assert_includes File.read(File.join(@site, "theme", "kumiko.css")), ".kumiko-text :is(li, dd) > :is(pre, .rdoculous-table, .rdoculous-diagram) { margin-right: calc(-1 * var(--kumiko-spare)); }"
 
+  # The column fits what is in it, so with a width of auto on a narrow window, a
+  # guide's module would be as narrow as its longest line.
+  def test_gives_a_guide_s_module_one_width_on_every_window = assert_equal(
+    ["width: calc(68ch + 80px);"],
+    File.read(File.join(@site, "theme", "kumiko.css")).scan(/^ *\.kumiko-reading \{([^}]*)\}/).flatten.flat_map { it.scan(/(?<!-)width:[^;]*;/) }
+  )
+
   # The box, its margin, and the space after it have to be as wide as the indent,
   # or the lines of a task start apart.
   def test_hangs_the_box_of_a_task_in_the_indent_of_its_list

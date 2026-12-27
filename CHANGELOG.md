@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On Windows, a build doesn't stop because another program, such as a virus scanner, has a file of the site open for a moment. It waits up to 10 seconds for the file. Before, a build could end with "couldn't put the site in place: Improper link" after all its work.
 - When a build [couldn't put the site in place](docs/how-to/fix-a-build-that-stops.md#couldnt-put-the-site-in-place), the message starts with the path of the file that was in the way. On Windows, it also says what to do when another program keeps the file open.
 - In folio and kumiko, a task inside another item of a list is indented under that item's text, as a bullet is. Each further line and paragraph of a task starts where the text of its first line does. Before, the boxes of a task and its subtasks were below each other, and the second line of a long task started under its box. In folio, a checked box was also lower than an open one.
+- In kumiko, the box of a guide, a README, or a folder's index is as wide as fits the window, up to its width on a large one, even when all its lines are short. Before, on a window up to 760 pixels wide, it was only as wide as its longest line, and with long lines, it could be wider than on a large one.
 
 ## [0.12.4] - 2026-12-27
 
