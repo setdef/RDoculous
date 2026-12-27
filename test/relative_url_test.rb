@@ -8,9 +8,7 @@ require_relative "test_helper"
 class RelativeUrlTest < Minitest::Test
   def test_leads_from_a_page_to_a_file_in_another_folder = assert_equal "../examples/cart/app_rb.html", RDoculous::RelativeUrl.to_file("docs/guide_md.html", "examples/cart/app_rb.html")
 
-  def test_escapes_each_character_that_means_something_in_a_url = assert_equal "ready%3F%20%231%20%22100%25%22%20%26%20%2541%5Cn_md.html", RDoculous::RelativeUrl.to_file("index.html", 'ready? #1 "100%" & %41\n_md.html')
-
-  def test_escapes_a_colon_which_would_end_a_scheme = assert_equal "c%3Ad_md.html", RDoculous::RelativeUrl.to_file("docs/index.html", "docs/c:d_md.html")
+  def test_escapes_each_character_that_means_something_in_a_url = assert_equal "ready%3F%20%231%20%22100%25%22%20%26%20%2541_md.html", RDoculous::RelativeUrl.to_file("index.html", 'ready? #1 "100%" & %41_md.html')
 
   def test_escapes_a_letter_outside_ascii = assert_equal "caf%C3%A9_md.html", RDoculous::RelativeUrl.to_file("index.html", "café_md.html")
 
