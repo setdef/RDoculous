@@ -51,7 +51,7 @@ A release ships an app for Linux and for Windows, each on x86_64 and ARM64. It s
 
 ## The weekly run on macOS
 
-A release has no macOS app, and CI doesn't run on macOS, since GitHub often has no macOS runner for a job, and a release would wait for one. `macos.yml` runs the gate on macOS, builds the app there, and runs it from its archive, once a week and when a maintainer starts it, so that a change that breaks RDoculous on macOS doesn't go unnoticed. Nothing waits for it: no push, no release, and not the build cop, which reads only the runs of CI and Gate. It publishes nothing.
+A release has no macOS app, and CI doesn't run on macOS, since GitHub often has no macOS runner for a job, and a release would wait for one. `macos.yml` runs the gate on macOS, builds the app there, and runs it from its archive, once a week and when a maintainer starts it, so that a change that breaks RDoculous on macOS doesn't go unnoticed. Nothing waits for it: no push, no release, and not the build cop, which reads only the runs of CI and Gate. It also uploads the app's gems, compiled for macOS, as a workflow artifact, since only a Mac can compile them.
 
 A failed run doesn't file an issue. GitHub notifies the account that created the workflow, or that changed its cron line since, and, for a run started by hand, whoever started it. Anyone else finds the failure among the workflow's runs in the repository's Actions tab.
 

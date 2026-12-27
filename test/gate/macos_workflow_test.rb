@@ -28,6 +28,14 @@ class MacosWorkflowTest < Minitest::Test
     assert_empty runners.grep(/macos/i)
   end
 
+  def test_uploads_the_gems_it_compiled_once_the_app_has_run_with_them
+    steps = self.class.load("macos.yml").dig("jobs", "app", "steps")
+    order = ["fledge vendor", "fledge build", '"${app}" build', "rake mac_gems"].map { |command| steps.index { it["run"]&.include?(command) } }
+
+    assert_equal order.compact.sort, order
+    assert_equal({ "name" => "${{ steps.gems.outputs.name }}", "path" => "vendor/fledge" }, steps.last["with"].slice("name", "path"))
+  end
+
   def test_the_build_cop_doesn_t_follow_it
     followed = self.class.load("build-cop.yml").fetch(true).dig("workflow_run", "workflows")
     settings = YAML.safe_load_file(File.join(ROOT, ".config/cutter.yml"))

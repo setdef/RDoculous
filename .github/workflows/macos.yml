@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # The gate on macOS, and the app built there and run from its archive, once a
-# week and when a maintainer starts it. A release has no macOS app, and GitHub
-# often has no macOS runner free, so no push, release, or other workflow waits
-# for this one. docs/contributors/releasing.md says who learns that it failed.
+# week and when a maintainer starts it. It uploads the app's gems, compiled for
+# macOS, which only a Mac can do. GitHub often has no macOS runner free, so no
+# push, release, or other workflow waits for this one.
+# docs/contributors/releasing.md says when to start it, and who learns that it
+# failed.
 
 name: macOS
 
@@ -55,6 +57,11 @@ jobs:
       - name: Download the source of the crates under MPL-2.0
         run: mise x -- bundle exec rake sources
 
+      - name: Compile the app's gems
+        run: BUNDLE_WITHOUT=check mise x -- fledge vendor
+
+      # From the gems compiled above, as on Linux, so that the next step tries
+      # them.
       - name: Build the app
         run: BUNDLE_WITHOUT=check mise x -- fledge build --out build/dist
 
@@ -72,3 +79,22 @@ jobs:
             exit 1
           fi
           env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" build --output "${RUNNER_TEMP}/site"
+
+      - name: Name the gems by what they were compiled from
+        id: gems
+        run: |
+          name=$(mise x -- bundle exec rake mac_gems)
+          echo "name=${name}" >> "${GITHUB_OUTPUT}"
+
+      # For 90 days, the longest that GitHub keeps an artifact of a public
+      # repository.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.gems.outputs.name }}
+          path: vendor/fledge
+          if-no-files-found: error
+          retention-days: 90
+          # A rerun of the job replaces the gems of an earlier attempt.
+          overwrite: true
+          # The files are compressed already.
+          compression-level: 0
