@@ -10,13 +10,12 @@ module RDoculous
     # # or a : is a part of a method's name, as in #-@.
     LABEL: Regexp
 
-    # Matches a label that reads as a version or a commit id, with or without a
-    # suffix after a hyphen.
-    VERSION_OR_COMMIT: Regexp
-
-    # Matches a label that reads as a heading: one with a capital, or words joined
-    # with + or -.
+    # Matches a label that reads as a heading: one with a capital or a +.
     HEADING: Regexp
+
+    # Matches a label that names a point in a project's history: HEAD, a date,
+    # a version, or a commit id.
+    REVISION: Regexp
 
     # The whole text, as its author wrote it.
     attr_reader text: String
@@ -29,9 +28,10 @@ module RDoculous
     # Whether the text has a label.
     def labeled?: () -> bool
 
-    # The text, when its author needn't have meant a link: its label is a
-    # lowercase word, a version, or a commit id, or it has no label. Nil when the
-    # label reads as a heading, whether or not the page has it.
+    # The text, when its author needn't have meant a link: its label has
+    # neither a capital nor a +, or is HEAD, a date, a version, or a commit id, or
+    # it has no label. Nil when the label reads as a heading, whether or not the
+    # page has it.
     def lookalike: () -> String?
 
     private

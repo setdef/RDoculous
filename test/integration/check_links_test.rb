@@ -151,17 +151,17 @@ class CheckLinksTest < Minitest::Test
   end
 
   def test_stops_a_build_at_a_name_with_a_heading_that_its_page_doesn_t_have
-    @repository.write(HEADED.merge("lib/shop.rb" => "#{HEADED['lib/shop.rb']}\n# See README@no-such-heading.\nmodule Stall\nend\n")).commit
+    @repository.write(HEADED.merge("lib/shop.rb" => "#{HEADED['lib/shop.rb']}\n# See README@No+such+heading.\nmodule Stall\nend\n")).commit
 
     assert_equal ["rdoculous: trunk/Stall.html links to index.html#no-such-heading, which leads nowhere"], broken_links
   end
 
   def test_prints_a_name_that_only_looks_like_a_link_with_a_heading
-    @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads Shop@v7 and <tt>Shop@Nowhere</tt>.\nmodule Shop\nend\n").commit
+    @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads Shop@v7, Shop@my-branch, and <tt>Shop@Nowhere</tt>.\nmodule Shop\nend\n").commit
     status, err = build
 
     assert_equal 0, status
-    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: Shop@v7", "  trunk/Shop.html: Shop@Nowhere", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(4)
+    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: Shop@v7", "  trunk/Shop.html: Shop@my-branch", "  trunk/Shop.html: Shop@Nowhere", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(5)
   end
 
   def test_leads_each_form_of_rdoc_s_links_in_a_comment_to_a_heading_of_a_markdown_file

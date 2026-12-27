@@ -48,10 +48,10 @@ A file is a path or a name with a common extension, such as `docs/guide.md`, `Ca
 
 With anything else in its brackets, `word[target]` can be code, so it doesn't count: `row[i]`, `list[0]`, `heap[i/2]`, `ENV['PORT']`, `Dir['*.c']`, `param[#write]`, `row[user.id]`. Neither does a web address without `https://`, such as `www.example.com`, by itself in the text. RDoc makes links of all these. [The build prints those that lead nowhere](#when-the-build-works-but-the-site-is-wrong), and goes on.
 
-RDoc links `Name@Heading` to a heading on the page of a class, a method, or a page of your project. What follows the `@` reads as a heading when it has a capital, or words joined with `+` or `-`, as in `Cart@Set+up`, `README@Usage`, and `README@no-such-heading`. None of these counts:
+RDoc links `Name@Heading` to a heading on the page of a class, a method, or a page of your project. What follows the `@` reads as a heading when it has a capital or a `+`, as in `Cart@Set+up` and `README@Usage`. None of these counts:
 
-- A lowercase word, which can be a branch: `Shop@main`, `README@usage`.
-- A version or a commit: `Shop@v7`, `Shop@7-beta`, `Shop@708656c7`.
+- A lowercase label, with hyphens or without, which can be a branch: `Shop@main`, `Shop@my-branch`, `README@usage`.
+- `HEAD`, a version, a commit, or a date: `Shop@HEAD`, `Shop@v7`, `Shop@2.0.0.RC1`, `Shop@708656c7`, `Shop@2026-12-27`.
 - A name in code, in `<tt>`, `<code>`, or backticks: `<tt>Cart@Set+up</tt>`.
 
 The build prints those of them that lead nowhere, and goes on. RDoc doesn't link an e-mail address with a dot after its `@`, or a name that your project doesn't have, such as `actions/checkout@v7`, so the build says nothing of those.

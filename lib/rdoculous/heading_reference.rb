@@ -10,17 +10,25 @@ module RDoculous
     # An @ after a # or a : is a part of a method's name, as in #-@.
     LABEL = /[^#:]@(?<label>[^@]+)/
 
-    # A release can't change, so a build stops only at what hardly reads as
-    # anything but a heading: a lowercase word can be a branch, and a gem's name
-    # or an action's has a version or a commit after it.
-    VERSION_OR_COMMIT = /\A(?:v?\d+|(?=\h*\d)\h{7,})(?:-[\w.%-]*)?\z/i
-    HEADING = /[[:upper:]]|[\w%.][+-]+[\w%]/
+    # A release can't change, so a build stops only at what the person who typed
+    # it meant as a link: a heading with a capital or a +. A lowercase word, with
+    # hyphens or without, can be a branch.
+    HEADING = /[[:upper:]]|\+/
+
+    # A name for a point in a project's history can have a capital or a + too.
+    REVISION = /\A(?:
+      HEAD(?:[~^]\d*)*
+      | \d{4}-\d\d-\d\d(?:T[\d:.]+(?:Z|[+-][\d:]+)?)?          # a date
+      | (?i:v?\d+(?:\.\w+)*(?:-[\w.%-]*)?)                      # a version
+      | (?i:v?\d+\.\d+\.\d+(?:-[\w.-]*)?)\+[[:lower:]\d.-]+      # with build metadata
+      | (?i:(?=\h*\d)\h{7,}(?:-[\w.%-]*)?)                       # a commit
+    )\z/x
 
     def labeled? = LABEL.match?(text)
 
     def lookalike = (text unless heading?)
 
-    private def heading? = HEADING.match?(label) && !VERSION_OR_COMMIT.match?(label)
+    private def heading? = HEADING.match?(label) && !REVISION.match?(label)
 
     private def label = text[LABEL, :label].to_s
   end
