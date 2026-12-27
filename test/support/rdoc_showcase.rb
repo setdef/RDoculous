@@ -13,7 +13,7 @@ module RDocShowcase
   README = <<~RDOC
     = Shop
 
-    Sells tea. See Shop::Cart, Shop::Cart#add, and rdoc-ref:docs/usage.rdoc.
+    Sells tea. See Shop::Cart, Shop::Cart#add, and {how to use it}[rdoc-ref:docs/usage.rdoc].
 
     == Install
 

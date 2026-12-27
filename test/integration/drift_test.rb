@@ -8,6 +8,7 @@ require_relative "../test_helper"
 require_relative "../support/plain_rdoc"
 require_relative "../support/rdoc_showcase"
 require_relative "../support/repository"
+require_relative "../support/text_colors"
 
 # Someone who moves from rdoc keeps all that it gave them, and RDoculous adds to
 # it. When this fails, RDoculous has changed or lost something of RDoc's. A
@@ -73,7 +74,11 @@ class DriftTest < Minitest::Test
     @repository.write(project).commit
     PlainRDoc.write(@repository.root, @rdoc, "--force-output", *ARGUMENTS)
 
-    assert_equal 0, RDoculous::CommandLine.new(out: StringIO.new, err: StringIO.new, folder: @repository.root).run(["build"])
+    status = nil
+    # RDoc warns of the examples in its references that lead nowhere.
+    capture_io { status = RDoculous::CommandLine.new(out: StringIO.new, err: StringIO.new, folder: @repository.root).run(["build"]) }
+
+    assert_equal 0, status
   end
 
   private def site = File.join(@repository.root, "tmp/site")
@@ -85,4 +90,28 @@ class DriftTest < Minitest::Test
   private def links(html) = html.to_s.scan(/<a href="([^"]*)"/).flatten
 
   private def tokens(html) = html.gsub(/\s+/, " ").scan(/<[^>]+>|[^<]+/).map(&:strip).reject(&:empty?)
+end
+
+# DriftTest compares pages, and can't see what a style sheet or a script does to
+# them. The default theme's touch only what RDoculous adds, but for its repairs.
+class DriftOfTheDefaultThemeTest < Minitest::Test
+  # In a selector, what only RDoculous's pages have, or a Markdown file's.
+  ADDED = /rdoculous|\.markdown-alert|\.footnote|\.hl-|\.anchor\b|aria-current|type="checkbox"/
+
+  # A reader couldn't read a long name under the search box, an image or a video
+  # wider than the page, or code under its copy button.
+  REPAIRED = ["header.top-navbar .navbar-brand", "main img", "main video", ".code-block-wrapper", "main .code-block-wrapper > pre"].freeze
+
+  # The math and diagrams of a Markdown file, with the box that RDoc's script puts
+  # around each block, then what is looked up inside a diagram and the actions.
+  LOOKED_UP = ["[data-math-style]", 'pre[lang="mermaid" i]', ".code-block-wrapper", "svg", "a[type]", '[role="status"]', "span", "path"].freeze
+
+  def test_its_style_sheet_styles_rdoc_s_part_only_to_repair_it = assert_equal REPAIRED, styles.flat_map(&:selectors).grep_v(ADDED).uniq
+
+  def test_its_script_looks_up_nothing_of_rdoc_s = assert_empty script.scan(/(?:querySelector(?:All)?|closest)\('([^']+)'\)/).flatten.grep_v(ADDED) - LOOKED_UP
+
+  # A color of an alert's that only gets a name doesn't show.
+  private def styles = TextColors::StyleSheet.read(RDoculous::Theme::STYLESHEET).rules.reject { |rule| rule.declarations.keys.all? { it.start_with?("--rdoculous") } }
+
+  private def script = File.read(RDoculous::Theme::SCRIPT)
 end
