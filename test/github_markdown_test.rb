@@ -7,7 +7,7 @@ require_relative "test_helper"
 
 class GitHubMarkdownTest < Minitest::Test
   class Marking
-    def clean(html, page:) = "<!-- cleaned -->#{html}"
+    def clean(html) = "<!-- cleaned -->#{html}"
   end
 
   class Counting
@@ -15,7 +15,7 @@ class GitHubMarkdownTest < Minitest::Test
 
     def initialize = @cleaned = 0
 
-    def clean(html, page:) = html.tap { @cleaned += 1 }
+    def clean(html) = html.tap { @cleaned += 1 }
   end
 
   def test_renders_raw_html_as_written = assert_includes html("<details open>\n<summary>More</summary>\n\nText.\n\n</details>\n"), "<details open>\n<summary>More</summary>\n<p>Text.</p>\n</details>"
@@ -220,5 +220,5 @@ class GitHubMarkdownTest < Minitest::Test
 
   private def document(text) = markdown.document(text, file: "README.md")
 
-  private def html(text) = document(text).html(page: "index.html")
+  private def html(text) = document(text).html
 end

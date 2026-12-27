@@ -6,9 +6,8 @@ module RDoculous
   class GitHubMarkdown < Data
     # Removes the HTML that a page may not have.
     interface _Sanitizer
-      # +html+ without what the sanitizer doesn't allow. +page+ is the path in
-      # the version's docs of the page that holds it.
-      def clean: (String html, page: String) -> String
+      # +html+ without what the sanitizer doesn't allow.
+      def clean: (String html) -> String
     end
 
     # The prefix of each id that a page's text gives.
@@ -36,10 +35,9 @@ module RDoculous
     # isn't.
     def self.unicode: (String text) -> String
 
-    # The cleaned HTML of +root+, a parsed document, for the page at +page+, a
-    # path in the version's docs, which ends no element around it and leaves none
-    # open. Raises RuntimeError for HTML that a browser
-    # could read in more than one way, unlike Origin#html.
-    def html: (Commonmarker::Node root, page: String) -> String
+    # The cleaned HTML of +root+, a parsed document, which ends no element
+    # around it and leaves none open. Raises RuntimeError for HTML that a
+    # browser could read in more than one way, unlike Origin#html.
+    def html: (Commonmarker::Node root) -> String
   end
 end

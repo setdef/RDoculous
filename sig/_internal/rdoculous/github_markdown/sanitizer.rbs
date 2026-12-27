@@ -9,16 +9,15 @@ module RDoculous
       @relative: HTMLPipeline
       @pipeline: HTMLPipeline
 
-      # The filters of a page that +allowlist+ has cleaned, in order.
-      def self.filters: (Hash[Symbol, untyped] allowlist) -> Array[HTMLPipeline::NodeFilter]
+      # The filters of a page, in order.
+      FILTERS: Array[HTMLPipeline::NodeFilter]
 
       # The sanitizer that keeps what +allowlist+ has, and then runs +filters+,
       # by default those of a page.
       def initialize: (?Hash[Symbol, untyped] allowlist, ?filters: Array[HTMLPipeline::NodeFilter]) -> void
 
       # +html+ without what the allowlist and the filters remove. The filters
-      # take +context+, where those of a page need :page, the page's path in
-      # the version's docs.
+      # take +context+, which those of a page don't need.
       def clean: (String html, **untyped context) -> String
     end
   end

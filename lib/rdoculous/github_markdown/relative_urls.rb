@@ -19,11 +19,9 @@ module RDoculous
 
       def selector = Selma::Selector.new(match_element: @attributes.flat_map { |element, names| names.map { "#{element}[#{it}]" } }.join(", "))
 
-      def handle_element(element) = @attributes.fetch(element.tag_name).each { RelativeUrls.lead(element, it) }
+      def handle_element(element) = HtmlPage::UrlAttribute.of(element, @attributes.fetch(element.tag_name)).each { |attribute| attribute.map_urls { RelativeUrls.led(it) } }
 
-      def self.lead(element, name) = (element[name] = led(name, element[name].to_s) if element.has_attribute?(name))
-
-      private_class_method def self.led(name, value) = UrlAttributes.value(name, value).map_urls { BARE.match?(it) ? "./#{it}" : it }
+      def self.led(url) = BARE.match?(url) ? "./#{url}" : url
     end
   end
 end

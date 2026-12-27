@@ -12,7 +12,7 @@ module RDoculous
 
       def html
         document.lead_from(self)
-        document.html(page: path)
+        document.html
       end
 
       def href(url) = led(url).to_s

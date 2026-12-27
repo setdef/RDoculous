@@ -5,22 +5,28 @@ module RDoculous
   class GitHubMarkdown
     # A piece of raw HTML of a parsed document.
     class RawHtml < Data
-      # The HTML as written.
+      # The node, whose HTML each rendering changes.
+      attr_reader node: Commonmarker::Node
+
+      # The HTML as the file gives it, whatever the node's is.
       attr_reader html: String
 
-      # The raw HTML of +node+.
+      # The raw HTML of +node+, which no rendering has changed yet.
       def self.of: (Commonmarker::Node node) -> instance
 
-      # The raw HTML +html+.
-      def self.new: (html: String) -> instance
+      # The raw HTML of +node+, which is +html+ in the file.
+      def self.new: (node: Commonmarker::Node, html: String) -> instance
 
-      def initialize: (html: String) -> void
+      def initialize: (node: Commonmarker::Node, html: String) -> void
 
-      # Has +rendering+ note the files that the HTML's tags lead to, and
-      # returns the tags' URLs. The HTML doesn't change. Raises RuntimeError
-      # for HTML that a browser could read in more than one way, unlike
-      # Document#lead_from.
-      def lead_from: (_Leading rendering) -> Array[String]
+      # Changes the URLs of the HTML's tags to those that +rendering+ gives, and
+      # has it note the files they lead to. Raises RuntimeError for HTML that a
+      # browser could read in more than one way, unlike Document#lead_from.
+      def lead_from: (_Leading rendering) -> String
+
+      private
+
+      def note_files: (_Leading rendering) -> Array[String]
     end
   end
 end

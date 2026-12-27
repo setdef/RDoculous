@@ -19,7 +19,7 @@ module RDoculous
       # The text parsed anew, as its author wrote it.
       def written: () -> Tree
 
-      # Changes the URLs of the page's links and images to those that
+      # Changes the URLs of the page's links, images, and raw HTML to those that
       # +rendering+ gives, and notes the files they lead to. Raises
       # HtmlPage::Ambiguity, with the file's path, for HTML that a browser
       # could read in more than one way.
@@ -40,10 +40,9 @@ module RDoculous
       # The page's Introduction, as text.
       def introduction: () -> String
 
-      # The page's cleaned HTML, for the page at +page+, a path in the
-      # version's docs. Links and images lead from where #lead_from last led
-      # them. Raises as that does.
-      def html: (page: String) -> String
+      # The page's cleaned HTML. Each URL leads from where #lead_from last led
+      # it. Raises as that does.
+      def html: () -> String
 
       # The id that +fragment+, the text after a link's #, leads to: a
       # heading's, or that of an element in raw HTML, or +fragment+ itself when

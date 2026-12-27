@@ -27,7 +27,7 @@ module RDoculous
 
       def introduction = Introduction.new(root: @shown.root).to_s
 
-      def html(page:) = origin.html(@shown.root, page:)
+      def html = origin.html(@shown.root)
 
       def anchor(fragment) = page_ids.anchor(fragment)
 
@@ -35,7 +35,7 @@ module RDoculous
 
       def written = Tree.new(CONVERTER.parse(@text))
 
-      private def page_ids = @page_ids ||= PageIds.of(html(page: Page::MAIN))
+      private def page_ids = @page_ids ||= PageIds.of(html)
     end
   end
 end

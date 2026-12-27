@@ -8,7 +8,7 @@
 module RDoculous
   class GitHubMarkdown
     class Origin < Data.define(:markdown, :file)
-      def html(root, page:) = reading { markdown.html(root, page:) }
+      def html(root) = reading { markdown.html(root) }
 
       def reading(&) = HtmlPage::Ambiguity.guard(file, &)
     end

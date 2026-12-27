@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module HtmlPage
+    # An attribute that holds a URL, or more than one, of an element that selma
+    # hands to a handler.
+    class UrlAttribute < Data
+      # The element.
+      attr_reader element: Selma::HTML::Element
+
+      # The attribute's name.
+      attr_reader name: String
+
+      # Each attribute of +element+ whose name is one of +names+.
+      def self.of: (Selma::HTML::Element element, Array[String] names) -> Array[instance]
+
+      # The attribute +name+ of +element+, which has it.
+      def self.new: (element: Selma::HTML::Element, name: String) -> instance
+
+      def initialize: (element: Selma::HTML::Element, name: String) -> void
+
+      # Puts what the block returns for each URL in its place. The block gets a
+      # URL with its character references unread, and returns one that is
+      # escaped the same way.
+      def map_urls: () { (String url) -> String } -> String
+
+      private
+
+      def value: () -> GitHubMarkdown::UrlAttributes::_Value
+
+      def text: () -> String
+    end
+  end
+end

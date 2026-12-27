@@ -144,52 +144,26 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_link_to_javascript = assert_equal "<a>Click</a>", clean(%(<a href="javascript:steal()">Click</a>))
 
-  def test_leads_a_link_that_starts_with_a_slash_from_the_root = assert_equal %(<a href="../LICENSE">License</a>), clean(%(<a href="/LICENSE">License</a>), page: "doc/guide_md.html")
-
-  def test_leads_an_image_that_starts_with_a_slash_from_the_root = assert_equal %(<img src="../docs/logo.png">), clean(%(<img src="/docs/logo.png">), page: "doc/guide_md.html")
-
-  def test_leads_the_long_description_of_an_image_from_the_root = assert_equal %(<img src="../a.png" longdesc="../a.txt">), clean(%(<img src="/a.png" longdesc="/a.txt">), page: "doc/guide_md.html")
-
-  def test_leads_the_source_of_a_quote_from_the_root = assert_equal %(<q cite="../source.html">Quote</q>), clean(%(<q cite="/source.html">Quote</q>), page: "doc/guide_md.html")
-
-  def test_leads_a_url_from_the_root_in_every_attribute_the_allowlist_keeps_one_in = RDoculous::GitHubMarkdown::Allowlist::DEFAULT[:protocols].each do |element, attributes|
-    attributes.each_key { |attribute| assert_equal %(<#{element} #{attribute}="../x.html">), clean(%(<#{element} #{attribute}="/x.html">), page: "doc/guide_md.html").delete_suffix("</#{element}>"), "#{element} #{attribute}" }
+  def test_keeps_a_url_in_every_attribute_the_allowlist_keeps_one_in = RDoculous::GitHubMarkdown::Allowlist::DEFAULT[:protocols].each do |element, attributes|
+    attributes.each_key { |attribute| assert_equal %(<#{element} #{attribute}="../x.html">), clean(%(<#{element} #{attribute}="../x.html">)).delete_suffix("</#{element}>"), "#{element} #{attribute}" }
   end
 
-  def test_leads_a_url_from_the_root_in_an_attribute_that_only_the_given_allowlist_keeps_one_in = assert_equal %(<a data-url="../x.html">x</a>), clean(%(<a data-url="/x.html">x</a>), page: "doc/guide_md.html", allowlist: with_data_url)
-
   def test_keeps_a_bare_url_in_an_attribute_that_only_the_given_allowlist_keeps_one_in = assert_equal %(<a data-url="./x.png">x</a>), clean(%(<a data-url="x.png">x</a>), allowlist: with_data_url)
+
+  def test_keeps_each_bare_url_of_a_srcset = assert_equal %(<source srcset="../a.png 1x, ./b.png 2x">), clean(%(<source srcset="../a.png 1x, b.png 2x">))
 
   def test_leaves_the_urls_of_a_srcset_as_written_when_the_given_allowlist_has_no_srcset
     allowlist = RDoculous::GitHubMarkdown::Allowlist::CONFIG.merge(attributes: { "source" => %w[media] }, protocols: { "a" => { "href" => [:relative] } })
 
-    assert_equal %(<source media="/a.png">), clean(%(<source media="/a.png" srcset="/a.png">), page: "doc/guide_md.html", allowlist:)
+    assert_equal %(<source media="a.png">), clean(%(<source media="a.png" srcset="a.png">), allowlist:)
   end
 
-  def test_leads_each_url_of_a_srcset_from_the_root = assert_equal %(<source srcset="../a.png 1x, ../b.png 2x, ./c.png 3x">), clean(%(<source srcset="/a.png 1x, /b.png 2x, c.png 3x">), page: "doc/guide_md.html")
-
-  def test_leads_a_srcset_of_one_image_without_a_descriptor_from_the_root = assert_equal %(<source srcset="../a.png">), clean(%(<source srcset="/a.png">), page: "doc/guide_md.html")
-
-  def test_leads_each_url_of_a_srcset_that_has_no_descriptors_from_the_root = assert_equal %(<source srcset="../a.png, ../b.png">), clean(%(<source srcset="/a.png, /b.png">), page: "doc/guide_md.html")
-
-  def test_keeps_the_query_and_the_fragment_of_a_url_led_from_the_root = assert_equal %(<a href="../x.html?plain=1#top">x</a>), clean(%(<a href="/x.html?plain=1#top">x</a>), page: "doc/guide_md.html")
-
-  def test_leads_a_url_from_the_root_to_a_file_beside_the_main_page = assert_equal %(<img src="logo.png">), clean(%(<img src="/logo.png">), page: "index.html")
-
-  def test_writes_the_escapes_of_a_url_led_from_the_root_once = assert_equal %(<a href="../x?a=1&amp;b=2">x</a>), clean(%(<a href="/x?a=1&amp;b=2">x</a>), page: "doc/guide_md.html")
-
-  def test_leaves_a_url_that_starts_with_two_slashes_as_it_is = assert_equal %(<a href="//example.com/a">a</a>), clean(%(<a href="//example.com/a">a</a>), page: "doc/guide_md.html")
-
-  def test_leaves_a_url_that_is_only_a_slash_as_it_is = assert_equal %(<a href="/">Home</a>), clean(%(<a href="/">Home</a>), page: "doc/guide_md.html")
-
-  def test_leaves_a_url_with_a_scheme_as_it_is = assert_equal %(<a href="https://example.com/a">a</a>), clean(%(<a href="https://example.com/a">a</a>), page: "doc/guide_md.html")
-
-  def test_leaves_an_element_with_no_url_as_it_is = assert_equal %(<p>Text.</p>), clean(%(<p>Text.</p>), page: "doc/guide_md.html")
+  def test_leaves_an_element_with_no_url_as_it_is = assert_equal %(<p>Text.</p>), clean(%(<p>Text.</p>))
 
   private def with_data_url
     allowlist = RDoculous::GitHubMarkdown::Allowlist::CONFIG.merge(protocols: { "a" => { "data-url" => ["http", "https", :relative] } })
     allowlist.merge(attributes: allowlist[:attributes].merge("a" => [*allowlist[:attributes]["a"], "data-url"]))
   end
 
-  private def clean(html, page: "index.html", allowlist: RDoculous::GitHubMarkdown::Allowlist::CONFIG) = RDoculous::GitHubMarkdown::Sanitizer.new(allowlist).clean(html, page:)
+  private def clean(html, allowlist: RDoculous::GitHubMarkdown::Allowlist::CONFIG) = RDoculous::GitHubMarkdown::Sanitizer.new(allowlist).clean(html)
 end

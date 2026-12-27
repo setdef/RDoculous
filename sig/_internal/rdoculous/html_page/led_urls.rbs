@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module HtmlPage
+    # Rewrites the URLs of the tags in some HTML, which can be part of a page,
+    # and leaves the rest as written. It satisfies selma's interface of a
+    # handler.
+    class LedUrls
+      # The attributes that hold a URL.
+      ATTRIBUTES: Array[String]
+
+      # Matches the elements that have such an attribute.
+      SELECTOR: Selma::Selector
+
+      @lead: ^(String url) -> String
+
+      # +html+ with what the block returns for each URL in its place. The block
+      # gets each URL with its character references unread, and returns one that
+      # is escaped the same way. Raises RuntimeError for HTML that a browser
+      # could read in more than one way (Ambiguity.guard).
+      def self.in: (String html) { (String url) -> String } -> String
+
+      # The handler that has the block give each URL.
+      def initialize: () { (String url) -> String } -> void
+
+      # The elements to handle.
+      def selector: () -> Selma::Selector
+
+      # Rewrites each URL of +element+.
+      def handle_element: (Selma::HTML::Element element) -> void
+    end
+  end
+end

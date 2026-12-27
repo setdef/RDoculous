@@ -8,9 +8,9 @@
 module RDoculous
   class GitHubMarkdown
     class Sanitizer
-      def self.filters(allowlist) = [*RootedUrls.all(allowlist), Classes.new, *Screen.all, Clobbering.new]
+      FILTERS = [Classes.new, *Screen.all, Clobbering.new].freeze
 
-      def initialize(allowlist = Allowlist::CONFIG, filters: Sanitizer.filters(allowlist))
+      def initialize(allowlist = Allowlist::CONFIG, filters: FILTERS)
         @relative = HTMLPipeline.new(sanitization_config: nil, node_filters: [RelativeUrls.new(allowlist)])
         @pipeline = HTMLPipeline.new(sanitization_config: allowlist, node_filters: filters)
       end
