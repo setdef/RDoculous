@@ -15,7 +15,7 @@ class WrittenFolder
 
   def names(path) = at(path)&.keys.to_a
 
-  def one?(path, other) = !at(path).nil? && at(path).equal?(at(other))
+  def entry(path) = at(path)&.object_id
 
   def folder?(path) = !at(path).to_h.empty?
 

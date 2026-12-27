@@ -16,7 +16,12 @@ module RDoculous
       folder.directory? ? Dir.children(folder, encoding: Encoding::UTF_8) : []
     end
 
-    def one?(path, other) = File.identical?(@path.join(path), @path.join(other))
+    def entry(path)
+      # Of a link itself, since it's an entry beside the file that it leads to.
+      @path.join(path).lstat.then { [it.dev, it.ino] }
+    rescue SystemCallError
+      nil
+    end
 
     def folder?(path) = @path.join(path).directory?
   end
