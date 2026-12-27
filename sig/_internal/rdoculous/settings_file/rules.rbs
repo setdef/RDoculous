@@ -3,8 +3,18 @@
 
 module RDoculous
   class SettingsFile
+    # A check of a setting's values, beyond the file's shape.
+    interface _ValueCheck
+      # Each fault that it finds in +document+, which must match
+      # Schema::SETTINGS.
+      def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+    end
+
     # What a settings file has to keep to.
     class Rules < Data
+      # The checks of values that need only the file.
+      VALUE_CHECKS: Array[_ValueCheck]
+
       # The shape of the file.
       attr_reader schema: Schema
 
