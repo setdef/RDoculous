@@ -85,6 +85,28 @@ class GitHubMarkdownPageTest < Minitest::Test
 
   def test_leads_a_link_to_the_name_of_a_tag_to_its_prefixed_name = assert_includes html(%([below](#old)\n\n<a name="old"></a>\n)), 'href="#user-content-old"'
 
+  # Each has an id that starts as a footnote's does.
+  LIKE_FOOTNOTES = "## Fn issue\n\n<p id=\"fn-a-b\">Raw.</p>\n\n[heading](#fn-issue) [raw](#fn-a-b)\n\n"
+
+  FOOTNOTES = "One[^issue], two[^a-b], three[^é], four[^issue], and five[^1].\n\n[^issue]: Issue.\n[^a-b]: Hyphen.\n[^é]: Accent.\n[^1]: Number.\n"
+
+  def test_leads_each_mark_to_its_note_and_each_arrow_to_its_mark
+    page = html(LIKE_FOOTNOTES + FOOTNOTES)
+    marks = page.scan(/<a href="#([^"]*)" id="([^"]*)" data-footnote-ref/)
+    notes = page.scan(%r{<li id="([^"]*)">\s*<p>(\w+)\.(.*?)</p>}m).to_h { |id, text, arrows| [text, [id, arrows.scan(/href="#([^"]*)"/).flatten]] }
+
+    assert_equal %w[Issue Hyphen Accent Issue Number], marks.map { |note, _| notes.find { |_, (id, _)| id == note }&.first }
+    assert_equal marks.group_by(&:first).transform_values { |found| found.map(&:last) }, notes.values.to_h
+  end
+
+  def test_leads_each_link_to_its_own_when_a_heading_or_raw_html_has_an_id_like_a_footnote_s
+    page = html(LIKE_FOOTNOTES + FOOTNOTES)
+    ids = page.scan(/\s(id)="([^"]*)"/).map(&:last)
+
+    assert_empty ids.tally.select { |_, count| count > 1 }
+    assert_equal %w[h2 p], %w[heading raw].map { |text| page[/href="#([^"]*)">#{text}</, 1].then { page[/<(\w+)[^>]* id="#{it}"/, 1] } }
+  end
+
   def test_leaves_a_link_to_a_footnote_as_written = assert_includes html("A claim.[^1]\n\n[^1]: The source.\n"), 'href="#fn-1"'
 
   def test_leads_a_link_to_a_heading_of_another_page_to_its_id = assert_includes file("doc/guide.md", "[the tour](tour.md#start)", others: { "doc/tour.md" => "# Tour\n\n## Start\n" }).description, 'href="tour_md.html#user-content-start"'

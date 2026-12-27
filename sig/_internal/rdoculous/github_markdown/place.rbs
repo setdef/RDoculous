@@ -19,9 +19,12 @@ module RDoculous
 
       def initialize: (element: Selma::HTML::Element, attribute: String) -> void
 
-      # Puts GitHub's prefix before the value. A value that has it, a
-      # footnote's id, and a missing attribute don't change.
+      # Puts GitHub's prefix before the value. A value that has it and a missing
+      # attribute don't change.
       def prefix: () -> String?
+
+      # Takes GitHub's prefix off the value.
+      def unprefix: () -> String
 
       private
 

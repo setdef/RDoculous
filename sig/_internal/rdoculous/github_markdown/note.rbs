@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # The note of a footnote. A Screen handles it after Clobbering, which gives
+    # GitHub's prefix to every id, because a selector can't leave an element out by
+    # what is around it.
+    class Note < Data
+      # The selector of the notes.
+      SELECTOR: String
+
+      # The element of the note.
+      attr_reader element: Selma::HTML::Element
+
+      # The note in +element+.
+      def self.new: (element: Selma::HTML::Element) -> instance
+
+      def initialize: (element: Selma::HTML::Element) -> void
+
+      # Takes the prefix off the note's id, since commonmarker's links to it lack
+      # one.
+      def screen: () -> String
+    end
+  end
+end

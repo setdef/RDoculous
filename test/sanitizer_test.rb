@@ -142,7 +142,11 @@ class SanitizerTest < Minitest::Test
 
   def test_leaves_an_id_that_has_the_prefix_as_it_is = assert_equal %(<h2 id="user-content-install">Install</h2>), clean(%(<h2 id="user-content-install">Install</h2>))
 
-  def test_leaves_the_ids_of_a_footnote_as_they_are = %w[1 issue before_fork].each { |name| assert_equal %(<li id="fn-#{name}"></li><a href="#fn-#{name}" id="fnref-#{name}"></a>), clean(%(<li id="fn-#{name}"></li><a href="#fn-#{name}" id="fnref-#{name}"></a>)) }
+  FOOTNOTE = %(<a href="#fn-1" id="fnref-1" data-footnote-ref=""></a><section class="footnotes" data-footnotes=""><ol><li id="fn-1"></li></ol></section>)
+
+  def test_leaves_the_ids_of_a_footnote_as_they_are = assert_equal FOOTNOTE, clean(FOOTNOTE)
+
+  def test_prefixes_an_id_that_only_looks_like_a_footnote_s = assert_equal %(<li id="user-content-fn-1"></li><a id="user-content-fnref-1"></a>), clean(%(<li id="fn-1"></li><a id="fnref-1"></a>))
 
   def test_removes_a_link_to_javascript = assert_equal "<a>Click</a>", clean(%(<a href="javascript:steal()">Click</a>))
 

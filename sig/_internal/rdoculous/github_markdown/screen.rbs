@@ -3,8 +3,8 @@
 
 module RDoculous
   class GitHubMarkdown
-    # A filter of the elements of one name, for a rule that an allowlist can't
-    # give.
+    # A filter of the elements that a selector matches, for a rule that an
+    # allowlist can't give.
     class Screen < HTMLPipeline::NodeFilter
       # An element to screen.
       interface _Screened
@@ -21,14 +21,14 @@ module RDoculous
       @selector: Selma::Selector
       @kind: _Kind
 
-      # What screens each element, by the element's name.
+      # What screens each element whose name is enough to tell it, by that name.
       KINDS: Hash[String, _Kind]
 
       # A filter for each of KINDS.
       def self.all: () -> Array[instance]
 
-      # The filter that gives each element named +element+ to +kind+.
-      def initialize: (String element, _Kind kind) -> void
+      # The filter that gives each element that +selector+ matches to +kind+.
+      def initialize: (String selector, _Kind kind) -> void
 
       # The elements to filter.
       attr_reader selector: Selma::Selector

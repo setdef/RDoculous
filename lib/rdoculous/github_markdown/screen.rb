@@ -12,9 +12,9 @@ module RDoculous
 
       def self.all = KINDS.map { |element, kind| new(element, kind) }
 
-      def initialize(element, kind)
+      def initialize(selector, kind)
         super()
-        @selector = Selma::Selector.new(match_element: element)
+        @selector = Selma::Selector.new(match_element: selector)
         @kind = kind
       end
 

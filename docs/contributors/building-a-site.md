@@ -121,6 +121,8 @@ RDoculous reads a Markdown file's bytes itself, with replacement characters wher
 
 Headings keep GitHub's ids, with GitHub's `user-content-` prefix, so no heading can take an id that a theme uses. commonmarker's nodes don't expose ids, so RDoculous takes them from a rendering of the page.
 
+A footnote's ids, such as `fn-issue` for `[^issue]`, lack the prefix, since commonmarker's links to them do. RDoculous knows such an id by the element that has it, not by its look, so one in raw HTML or of a heading gets the prefix and stays apart (#265).
+
 Before each heading is an empty `<a>` with the two ids that RDoc gives the heading, such as `set-up` and `label-Set+up`. So the links that RDoc makes in comments lead to the heading, and so do links on other sites to docs that `rdoc` built (#248).
 
 - **The page has RDoc's ids, and RDoc's links stay as they are.** Changing the links would do nothing for other sites, and a module could change the link of `docs/guide.md@Set+up` only by editing the HTML that RDoc's formatter returns.
@@ -151,7 +153,7 @@ Traps:
 
 - No browser is part of the gate. After a change to how RDoculous pairs tags, parse random raw HTML in a browser, and look for text that ends an element around it or leaves one open.
 - A browser gives up on an end tag such as `</b>` with eight blocks open inside its element, so an unclosed `<b>` around that many can still reach the rest of the page.
-- An id in raw HTML that starts with `user-content-`, or looks like a footnote's (`fn-1`, or `fn-issue` for `[^issue]`), stays as written, since RDoculous can't tell it from one commonmarker wrote. So does each id and name of an `<a class="legacy-anchor">`, which is the class of the `<a>` with RDoc's ids.
+- An id in raw HTML that starts with `user-content-` stays as written, since RDoculous can't tell it from one commonmarker wrote. So does each id and name of an `<a class="legacy-anchor">`, which is the class of the `<a>` with RDoc's ids.
 - A browser ends an `<a>` where another starts, so raw HTML that puts a link around a Markdown heading doesn't make the heading a link.
 - html-pipeline caps the sanitizer's memory at 5 MB for a page (#62).
 - selma 0.5.4 removes a relative URL without a slash, such as `chart.png` (#56), so RDoculous writes `./` before it. A URL that is only a query, such as `?plain=1`, is still lost.

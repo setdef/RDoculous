@@ -8,11 +8,12 @@
 module RDoculous
   class GitHubMarkdown
     class Place < Data.define(:element, :attribute)
-      # commonmarker has prefixed a heading's id already, and its links to a
-      # footnote's id lack the prefix.
-      TAKES_PREFIX = /\A(?!#{ID_PREFIX}|fn(?:ref)?-)./m
+      # commonmarker has prefixed a heading's id already.
+      TAKES_PREFIX = /\A(?!#{ID_PREFIX})./m
 
       def prefix = (element[attribute] = "#{ID_PREFIX}#{name}" if prefixable?)
+
+      def unprefix = element[attribute] = name.to_s.delete_prefix(ID_PREFIX)
 
       private def prefixable? = TAKES_PREFIX.match?(name.to_s)
 
