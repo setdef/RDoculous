@@ -23,8 +23,6 @@ module RDoculous
 
     private
 
-    def render_in: (String folder, _Part part, Pathname root) -> RDoc::Store
-
     def finished: (_Part part, Array[String] arguments) -> RDoc::RDoc
 
     def invocation: (_Part part) -> Theme::Invocation
