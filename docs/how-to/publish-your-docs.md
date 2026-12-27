@@ -41,7 +41,7 @@ Build the site [on your computer](check-your-docs.md) first, so that you publish
    ```
    <!-- SPDX-SnippetEnd -->
 
-   Change `main` if your default branch has another name, and `v0.10.4` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest).
+   Change `main` if your default branch has another name, and `v0.10.4` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest). If your settings give [other `tags`](../reference/settings.md#tags), write them in place of `"v*"`.
 
 3. Commit the file and push it. When the run ends, its page has the address of your site.
 
@@ -53,7 +53,7 @@ The workflow builds every version each time, from your default branch and your r
 - **Only on a release:** delete the `branches` line. A fix to your docs then waits for the next release.
 - **After your release job:** when a workflow makes your releases, put the `docs` job in it, with `needs:` and the name of the release job. GitHub doesn't start a workflow for a tag that another workflow pushed with its `GITHUB_TOKEN`.
 
-If GitHub refuses to deploy a tag, the `github-pages` environment allows only your default branch. Open **Settings**, then **Environments**, then **github-pages**, and add a rule for tags that match `v*`.
+If GitHub refuses to deploy a tag, the `github-pages` environment allows only your default branch. Open **Settings**, then **Environments**, then **github-pages**, and add a rule for tags that match `v*`, or the form of your release tags.
 
 ### Choose the version of RDoculous
 

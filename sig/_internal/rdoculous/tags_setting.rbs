@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A tags setting of a settings file.
+  class TagsSetting < Data
+    # The setting's name.
+    NAME: String
+
+    # The setting as the file has it.
+    attr_reader setting: Setting
+
+    # Each tags setting in +document+, which must match Schema::SETTINGS.
+    def self.in: (Ferro::Kdl::KdlDocument document) -> Array[TagsSetting]
+
+    # The releases of the first tags setting in +document+, or else
+    # ReleaseTags::DEFAULT. +document+ must have no fault of one.
+    def self.release_tags: (Ferro::Kdl::KdlDocument document) -> ReleaseTags
+
+    # The faults of each tags setting in +document+, which must match
+    # Schema::SETTINGS.
+    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+
+    # The tags setting that +setting+ writes.
+    def self.new: (setting: Setting) -> instance
+                | (Setting setting) -> instance
+
+    def initialize: (setting: Setting) -> void
+                  | (Setting setting) -> void
+
+    # The releases of tags in the forms of its values. Check that it has no
+    # #faults first.
+    def release_tags: () -> ReleaseTags
+
+    # The fault of each value that isn't the form of a tag.
+    def faults: () -> Array[Fault]
+
+    private
+
+    def fault: (String text) -> Fault
+  end
+end

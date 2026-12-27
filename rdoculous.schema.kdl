@@ -118,6 +118,13 @@ document {
             enum index trunk latest
         }
     }
+    node tags {
+        max 1
+        value {
+            min 1
+            type string
+        }
+    }
     node oldest-version {
         max 1
         value {

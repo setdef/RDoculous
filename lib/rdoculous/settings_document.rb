@@ -9,7 +9,7 @@ module RDoculous
   class SettingsDocument
     def initialize(document) = @document = document
 
-    def settings = Settings.new(name:, check_links:, style:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, tags: ReleaseTags::DEFAULT, oldest_version:, canonical_root: CanonicalRoot.of(string(CanonicalRoot::NAME)))
+    def settings = Settings.new(name:, check_links:, style:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, tags: TagsSetting.release_tags(@document), oldest_version:, canonical_root: CanonicalRoot.of(string(CanonicalRoot::NAME)))
 
     def name = string("name")
 

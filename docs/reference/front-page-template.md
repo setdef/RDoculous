@@ -64,7 +64,7 @@ Each of `versions` has:
 | `href` | `"v1.2/index.html"` | `"trunk/index.html"` |
 | `folder` | `"v1.2"` | `"trunk"` |
 | `latest` | `true` for the latest version, or `false` | The same |
-| `semver` | `"1.2.3"`, or `nil` when the tag isn't in SemVer's form, such as `v2` | `nil` |
+| `semver` | `"1.2.3"`, or `nil` when the version isn't in SemVer's form, such as `2` | `nil` |
 | `gem_version` | `"1.2.3"`, as RubyGems writes it | `nil` |
 
 ## Rules

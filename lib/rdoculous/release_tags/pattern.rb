@@ -10,6 +10,8 @@ module RDoculous
     class Pattern < Data.define(:prefix)
       PLACE = "*"
 
+      def self.readable?(text) = text.end_with?(PLACE) && text.count(PLACE) == 1
+
       def self.of(text) = new(prefix: text.delete_suffix(PLACE))
 
       def number(name)

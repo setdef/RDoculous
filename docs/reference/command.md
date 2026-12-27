@@ -23,7 +23,7 @@ Without a command, `rdoculous` prints its short help on standard error.
 
 Build the docs site of the project that the current folder is in.
 
-In a git repository, RDoculous builds the docs of the commit that HEAD points to, which it calls trunk, and of releases, from tags such as v1.2.0. It leaves out changes you haven't committed. Without a settings file, the site has trunk and the highest release of each minor version. Outside a git repository, RDoculous builds the folder's files as they are.
+In a git repository, RDoculous builds the docs of the commit that HEAD points to, which it calls trunk, and of releases, from tags such as v1.2.0, or those that the tags setting names. It leaves out changes you haven't committed. Without a settings file, the site has trunk and the highest release of each minor version. Outside a git repository, RDoculous builds the folder's files as they are.
 
 RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. Unless you turn the link check off there, the build fails when a link leads nowhere.
 

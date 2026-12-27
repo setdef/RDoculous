@@ -8,7 +8,7 @@
 module RDoculous
   class SettingsFile
     class Rules < Data.define(:schema, :head)
-      VALUE_CHECKS = [Call, OldestVersion, CanonicalRoot, RootClash].freeze
+      VALUE_CHECKS = [Call, TagsSetting, OldestVersion, CanonicalRoot, RootClash].freeze
 
       def faults(document)
         # The checks beyond the schema read values that a file of the wrong shape

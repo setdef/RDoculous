@@ -31,6 +31,7 @@ section "Examples" path="examples/**" with-files="rb"
 | [`hide`](#hide) | Pages that the sidebar leaves out | None |
 | [`section`](#section) | How the sidebar groups pages, and which more files get pages | One section, Pages |
 | [`call`](#call) | What the sidebar calls a page or folder | Titles and folder names |
+| [`tags`](#tags) | Which tags are releases | `"v*"` |
 | [`versions`](#versions) | Which releases have docs | `minor` |
 | [`oldest-version`](#oldest-version) | The lowest version that has docs | No limit |
 | [`root`](#root) | What is at the site's root | `index` |
@@ -203,9 +204,44 @@ Without a `call`, a page goes by its first heading, a source file by its name wi
 
 ## Which versions have docs
 
+### `tags`
+
+Which Git tags are releases. Give the name of a release's tag with `*` where the version goes. The default is `"v*"`, so `v1.2.0` and `v2.0.0.rc1` are releases.
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+tags "shop-cart/v*"
+```
+<!-- SPDX-SnippetEnd -->
+
+With this setting, the tag `shop-cart/v1.2.0` is a release, and `v1.2.0` and `shop-api/v1.2.0` aren't.
+
+If your tags changed form, give every form:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+tags "shop-cart/v*" "shop_cart/v*"
+```
+<!-- SPDX-SnippetEnd -->
+
+- **The `*` comes last, and there is one.** A value without it, such as `"shop-cart/v"`, stops the build.
+- **The text before the `*` is plain text.** Characters such as `{` and `]` stand for themselves, unlike in a [pattern](#patterns) of paths.
+- **A version is what RubyGems reads as one.** A tag such as `shop-cart/vnext` isn't a release.
+- **The site calls a release `v` and its version,** whatever its tag. The release of `shop-cart/v1.2.0` is `v1.2.0` in the version switcher and in page titles. Links to its files on the repository's host use the whole tag.
+- **Two tags of one version make one release,** of the tag whose whole name sorts last, byte by byte. Of `shop-cart/v1.0.0` and `shop_cart/v1.0.0`, that is `shop_cart/v1.0.0`.
+- **A tag in two forms has the version that the first of them gives.**
+
 ### `versions`
 
-Which releases have docs. A release is a Git tag of `v` and a version as RubyGems reads it, such as `v1.2.0` or `v2.0.0.rc1`.
+Which releases have docs. [`tags`](#tags) says which tags are releases.
 
 | Value | The site has |
 | - | - |

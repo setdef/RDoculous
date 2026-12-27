@@ -102,7 +102,7 @@ ln -sf ~/.local/opt/rdoculous-x86_64-linux/rdoculous ~/.local/bin/rdoculous
 
 ## Usage
 
-In your project's folder, run `rdoculous build`. You don't have to change your project first. RDoculous finds your releases by their [Git](https://git-scm.com/) tags, such as `v1.2.0`, and builds the docs of the highest one in each minor version. It builds what you've committed, so commit a change before you look for it on the site.
+In your project's folder, run `rdoculous build`. You don't have to change your project first. RDoculous finds your releases by their [Git](https://git-scm.com/) tags, such as `v1.2.0` or [another form that you give](docs/reference/settings.md#tags), and builds the docs of the highest one in each minor version. It builds what you've committed, so commit a change before you look for it on the site.
 
 The first build may stop at a link that leads nowhere, perhaps in a release from years ago. The message has the page and the link, and [How to fix a build that stops](docs/how-to/fix-a-build-that-stops.md) says how to fix each cause, and what to do when the link is in a release that you can't change.
 

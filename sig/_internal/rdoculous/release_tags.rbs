@@ -4,13 +4,14 @@
 module RDoculous
   # Which of a repository's tags are releases, and the version of each.
   class ReleaseTags < Data
-    # The tags of v and a version.
+    # Those of a project that doesn't give the tags setting: v*.
     DEFAULT: ReleaseTags
 
     # The forms of a release's tag.
     attr_reader patterns: Array[Pattern]
 
-    # The releases of tags in any of the forms +texts+.
+    # The releases of tags in any of the forms +texts+. Check each with
+    # Pattern.readable? first.
     def self.of: (Array[String] texts) -> ReleaseTags
 
     # The releases of tags in the forms of +patterns+.

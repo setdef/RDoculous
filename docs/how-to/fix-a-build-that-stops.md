@@ -97,7 +97,7 @@ That's a bug in RDoculous. Post the whole output on [the RDoculous forum](https:
 ## When the build works but the site is wrong
 
 - **A change isn't there.** Commit it, and build again.
-- **Releases are missing.** `git tag` has to list them, with a `v` and a version, such as `v1.2.0`. [A shallow clone, which many CI services make](check-your-docs.md#check-every-pull-request), has no tags. Then check [`versions`](../reference/settings.md#versions) and [`oldest-version`](../reference/settings.md#oldest-version) in your settings.
+- **Releases are missing.** `git tag` has to list them, with a `v` and a version, such as `v1.2.0`, or in a form that [the `tags` setting](../reference/settings.md#tags) gives. [A shallow clone, which many CI services make](check-your-docs.md#check-every-pull-request), has no tags. Then check [`versions`](../reference/settings.md#versions) and [`oldest-version`](../reference/settings.md#oldest-version) in your settings.
 - **A class or page is missing.** Look for a line in the output that starts with "leaving out". RDoc couldn't parse that file, and the line says where.
 - **Old folders are still there.** [A build never deletes anything](../reference/site.md#the-output-folder). Delete the output folder, and build again.
 - **Diagrams show as text.** [Open the site through a web server](check-your-docs.md#look-at-the-site-on-your-computer), not from files on disk.

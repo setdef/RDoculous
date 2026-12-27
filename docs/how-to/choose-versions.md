@@ -29,7 +29,7 @@ versions "major"
 ```
 <!-- SPDX-SnippetEnd -->
 
-RDoculous finds your releases by their Git tags: `v`, then a version, such as `v1.2.0`. It doesn't see a tag such as `1.2.0` or `release-1.2.0`.
+RDoculous finds your releases by their Git tags: `v`, then a version, such as `v1.2.0`. If your tags have another form, such as `release-1.2.0` or `shop-cart/v1.2.0`, give it in [the `tags` setting](../reference/settings.md#tags).
 
 ## Drop old releases
 

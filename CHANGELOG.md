@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The `tags` setting says which Git tags are your releases, with `*` where the version goes, as in `tags "shop-cart/v*"`, so a repository can tag releases by another form than `v1.2.0`. A project whose tags changed form can give several. The site calls each release `v` and its version, whatever its tag, and links on the repository's host use the whole tag. Without the setting, releases are the tags of `v` and a version.
 - A release has an app for macOS 26 and later on Apple silicon, `rdoculous-arm64-darwin.tar.gz`, as releases up to 0.9.2 had. [How to install RDoculous](docs/how-to/install-rdoculous.md) has the commands. If your project installs RDoculous with mise and gives each platform's archive, add `macos-arm64 = { asset_pattern = "rdoculous-arm64-darwin.tar.gz" }`.
 
 ## [0.10.4] - 2026-12-27

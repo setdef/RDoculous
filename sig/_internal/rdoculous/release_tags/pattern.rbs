@@ -5,13 +5,16 @@ module RDoculous
   class ReleaseTags
     # A form of a release's tag: a text, then the version.
     class Pattern < Data
-      # Where the version goes in the form.
+      # Where the version goes in the form, as a setting writes it.
       PLACE: String
 
       # The text before the version.
       attr_reader prefix: String
 
-      # The form that +text+ writes, with PLACE at its end.
+      # Whether +text+ has one PLACE, at its end.
+      def self.readable?: (String text) -> bool
+
+      # The form that +text+ writes. Check it with .readable? first.
       def self.of: (String text) -> Pattern
 
       # The form of +prefix+ and a version.
