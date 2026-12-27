@@ -5,8 +5,8 @@ module RDoculous
   # A word with text in brackets after it, word[target], in RDoc's markup. RDoc
   # makes a link to the target of each, and code looks the same, as in row[i].
   class BracketedWord < Data
-    # Matches a target that is an address: a URL, or one that starts with www., a
-    # # and an id, a path with a slash, or the name of a file.
+    # Matches a target that is an address: a URL, or one that starts with www., or
+    # a file's path or name with its extension.
     ADDRESS: Regexp
 
     # The word.
@@ -24,8 +24,9 @@ module RDoculous
     def initialize: (word: String, target: String) -> void
 
     # The whole text, as in row[i], when it only looks like a link: when the
-    # target isn't an address, such as a name, a number, a string in quotes, or a
-    # glob. Nil when it is one, whether or not it leads anywhere.
+    # target isn't an address, such as a name, a number, a string in quotes, a
+    # glob, a division, or a # and an id. Nil when it is one, whether or not it
+    # leads anywhere.
     def lookalike: () -> String?
 
     private

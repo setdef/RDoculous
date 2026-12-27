@@ -29,7 +29,7 @@ Look for the cause in this order:
 4. **The link leads to a folder without pages,** such as `lib/`. GitHub shows any folder, but [the site has an index only for folders that have pages](../reference/site.md#addresses-in-a-version). Link to a file in it, or to the folder on GitHub by its whole address.
 5. **The link leads out of the repository,** such as `../../issues`. Write the whole address.
 6. **The link leads out of [the project's root](../reference/settings.md#the-projects-root), and RDoculous doesn't know the address.** [It leads such a link to the repository's host](../reference/markdown.md#links-and-images) when `git remote -v` shows an address at GitHub, GitLab.com, or Codeberg. With another host, write the whole address.
-7. **It isn't meant as a link.** In a comment, RDoc reads `param[#write]` as the text "param" with a link to `#write`. A build passes over most code that looks like a link, but not over this, since [`#write` looks like an address](#what-counts-as-a-link). Write it as code: `<tt>param[#write]</tt>`.
+7. **It isn't meant as a link.** A build passes over most code that RDoc makes a link of, such as `row[i]`, but [braces count as a link](#what-counts-as-a-link): in a comment, RDoc reads `{ |cup| cup }[0]` as the text "|cup| cup" with a link to `0`. Write it as code: `<tt>{ |cup| cup }[0]</tt>`.
 
 ### What counts as a link
 
@@ -39,13 +39,13 @@ A build stops only at a link that someone meant:
 | - | - |
 | In a `.md` file | Every link |
 | In raw HTML | Every `href` of an `<a>` |
-| In a comment, in an `.rdoc` or `.txt` file, and in a README without an extension | `{text}[target]`, `link:target`, and `word[target]` when the target is an address |
+| In a comment, in an `.rdoc` or `.txt` file, and in a README without an extension | `{text}[target]`, `link:target`, and `word[target]` when the target is a URL or a file |
 | In a comment in Markdown, and in `README.markdown` | The same, and `[text](target)` |
 | In any other file of plain text, such as a `Gemfile` or a `LICENSE` | Nothing |
 
-An address is a URL, a path with a slash, the name of a file, or `#` and an id. RDoculous takes a name for a file's by its extension, such as `.md`, `.html`, `.rb`, `.json`, or `.png`.
+A file is a path or a name with a common extension, such as `docs/guide.md`, `Cart.html#top`, or `logo.png`.
 
-With anything else in its brackets, `word[target]` is code: `row[i]`, `list[0]`, `ENV['PORT']`, `Dir['*.c']`, `row[user.id]`. A web address without `https://`, such as `www.example.com`, doesn't count either when it's by itself in the text. RDoc makes links of all these. [The build prints those that lead nowhere](#when-the-build-works-but-the-site-is-wrong), and goes on.
+With anything else in its brackets, `word[target]` can be code, so it doesn't count: `row[i]`, `list[0]`, `heap[i/2]`, `ENV['PORT']`, `Dir['*.c']`, `param[#write]`, `row[user.id]`. Neither does a web address without `https://`, such as `www.example.com`, by itself in the text. RDoc makes links of all these. [The build prints those that lead nowhere](#when-the-build-works-but-the-site-is-wrong), and goes on.
 
 An image counts when it's [outside the project's root](#shows--which-is-outside-the-projects-root).
 
@@ -129,7 +129,7 @@ That's a bug in RDoculous. Post the whole output on [the RDoculous forum](https:
 - **A class or page is there that you don't want.** [Keep the file out of your docs](keep-files-out.md), or only [an example's classes](show-your-examples.md#keep-the-examples-classes-out-of-the-api-reference).
 - **The text of an `:include:` is missing.** RDoc prints "Couldn't find file to include" when the file isn't [where it looks](../reference/site.md#files-that-get-pages). Correct the path, or commit the file. An `:include:` of a symbolic link finds nothing in a Git repository, so give the path that the link leads to.
 - **The build prints "leaving the raw HTML on … out of the link check".** A comment in Markdown has raw HTML with a tag where a browser doesn't expect one. The page has the HTML as `rdoc` writes it, but RDoculous can't read its links, so check them yourself, or take out the element that comes after `on_tag_name`.
-- **The build prints "RDoc made links of these, and they lead nowhere".** Each line has a page and a text on it, such as `row[i]`, that [looks like a link to RDoc](#what-counts-as-a-link). The page has it as `rdoc` writes it: the word "row", with a link that leads nowhere. Write it as code, `<tt>row[i]</tt>`, which works in RDoc's markup and in a comment in Markdown. If you did mean a link, put the text in braces, as in `{the row}[rows.html]`, and the next build checks it. For `www.example.com`, write `https://www.example.com`. A line has trunk's page when trunk has the text. Any other is about a release, which you can't change.
+- **The build prints "RDoc made links of these, and they lead nowhere".** Each line has a page and a text on it, such as `row[i]`, that [looks like a link to RDoc](#what-counts-as-a-link). The page has it as `rdoc` writes it: the word "row", with a link that leads nowhere. Write it as code, `<tt>row[i]</tt>`, which works in RDoc's markup and in a comment in Markdown. If you did mean a link, put the text in braces, as in `{row}[#rows]`, and the next build checks it. For `www.example.com`, write `https://www.example.com`. A line has trunk's page when trunk has the text. Any other is about a release, which you can't change.
 - **An image in a comment is missing.** When its address starts with `/`, as in `rdoc-image:/docs/chart.png`, and [the project's root](../reference/settings.md#the-projects-root) has no such file, a browser looks for the image [at the root of your website](../reference/site.md#addresses-in-a-version). Correct the path, or commit the file.
 - **Old folders are still there.** [A build never deletes anything](../reference/site.md#the-output-folder). Delete the output folder, and build again.
 - **Diagrams show as text.** [Open the site through a web server](check-your-docs.md#look-at-the-site-on-your-computer), not from files on disk.

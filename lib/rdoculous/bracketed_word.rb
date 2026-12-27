@@ -7,17 +7,13 @@
 
 module RDoculous
   class BracketedWord < Data.define(:word, :target)
-    # In code, a dot can come before a method's name, as in row[user.id], and two
-    # colons are in the name of a class. So a file's name counts only with an
-    # extension that files have, and a scheme only with one colon.
+    # Code has slashes and # too, as in heap[i/2] and param[#write], and a dot can
+    # come before a method's name, as in row[user.id]. So a path counts only with
+    # an extension that files have. Two colons are in the name of a class.
     ADDRESS = %r{
-      (?<name>[[:word:].~%+@-]){0}
-      (?<rest>(?:[?\#][[:word:].~%+@:=&-]*)*){0}
       \A(?:
-        (?:[a-z][a-z\d+.-]+:(?!:)|www\.).*
-        |\#[[:word:].~%+@:-]+
-        |\g<name>*/(?:\g<name>|/)*\g<rest>
-        |\g<name>+\.(?:html?|md|markdown|rdoc|txt|pdf|rbs?|erb|gemspec|css|js|json|ya?ml|toml|xml|csv|png|jpe?g|gif|svg|webp)\g<rest>
+        (?:[a-z][a-z\d+.-]+:(?!:)|//|www\.).*
+        |[[:word:]./~%+@-]+\.(?:html?|md|markdown|rdoc|txt|pdf|rbs?|erb|gemspec|css|js|json|ya?ml|toml|xml|csv|png|jpe?g|gif|svg|webp)(?:[?\#@][[:word:].~%+@:=&-]*)*
       )\z
     }xi
 

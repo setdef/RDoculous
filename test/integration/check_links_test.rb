@@ -53,15 +53,15 @@ class CheckLinksTest < Minitest::Test
     assert_equal 0, build.first
   end
 
-  LOOKALIKE = { "README.md" => "# Shop\n", "lib/shop.rb" => "# Reads row[i].\nmodule Shop\nend\n" }.freeze
+  LOOKALIKE = { "README.md" => "# Shop\n", "lib/shop.rb" => "# Reads row[i] and heap[i/2].\nmodule Shop\nend\n" }.freeze
 
   def test_builds_a_site_with_text_that_only_looks_like_a_link_and_prints_it_once_for_every_version
     @repository.write(LOOKALIKE).commit(tag: "v1.0.0")
     status, err = build
 
     assert_equal 0, status
-    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: row[i]", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(3)
-    assert_includes File.read(File.join(output, "trunk", "Shop.html")), %(<p>Reads <a href="i">row</a>.</p>)
+    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: row[i]", "  trunk/Shop.html: heap[i/2]", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(4)
+    assert_includes File.read(File.join(output, "trunk", "Shop.html")), %(<p>Reads <a href="i">row</a> and <a href="i/2">heap</a>.</p>)
   end
 
   def test_doesn_t_print_such_text_when_the_settings_turn_the_check_off
