@@ -85,6 +85,7 @@
   --folio-unit: 8px;
   --folio-measure: 68ch;
   --folio-gutter: 8.5rem;
+  --folio-intro-inset: calc(var(--folio-gutter) + 16px);
   --folio-margin: 288px;
   --folio-aside: 304px;
   --folio-edge: calc(var(--folio-unit) * 5);
@@ -704,6 +705,36 @@ body.folio {
 
 .folio-column :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, details, .markdown-alert) { max-width: var(--folio-measure); }
 
+/*
+ * A list keeps the measure too, and the code, tables, and diagrams in its items
+ * reach past it to the column's edge, by the room that the list leaves. Only a
+ * list that nothing else holds has that room: a quotation, an alert, a
+ * <details>, or a table cell keeps what is in it.
+ */
+
+@property --folio-spare {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Each of these has padding, or is a grid item, so a container changes nothing else about it. */
+.folio-page .folio-column,
+.folio-description,
+.folio-members,
+.folio-body { container-type: inline-size; }
+
+:is(.folio-page .folio-column, .folio-description, .folio-text, .folio-column .footnotes) > :is(ul, ol, dl) { --folio-spare: max(0px, 100cqi - var(--folio-measure)); }
+
+.folio-intro > :is(ul, ol, dl) { --folio-spare: max(0px, 100cqi - var(--folio-intro-inset) - var(--folio-measure)); }
+
+.folio-column :is(blockquote, details, .markdown-alert, th, td) { --folio-spare: 0px; }
+
+.folio-column :is(li, dd) > :is(pre, .rdoculous-table, .rdoculous-diagram) { margin-right: calc(-1 * var(--folio-spare)); }
+
+/* Without scripts, a table has no box around it to widen. */
+.folio-column :is(li, dd) > table { width: calc(100% + var(--folio-spare)); }
+
 .folio-column :is(h1, h2, h3, h4, h5, h6) {
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -803,7 +834,6 @@ body.folio {
 .folio-column details[open] > summary { margin-bottom: var(--folio-unit); }
 
 .rdoculous-table {
-  max-width: 100%;
   margin: 24px 0;
   overflow-x: auto;
 }
@@ -999,7 +1029,7 @@ body.folio {
   text-transform: uppercase;
 }
 
-.folio-intro { margin: 16px 0 0 calc(var(--folio-gutter) + 16px); }
+.folio-intro { margin: 16px 0 0 var(--folio-intro-inset); }
 
 .folio-chapter-title ~ .folio-group .folio-group-title { padding-top: 8px; border-top-width: 1px; font-size: 19px !important; }
 
@@ -1219,6 +1249,11 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
 
   .folio-reference .folio-column { display: block; }
 
+  /* Without the grid, a container would keep the description's last margin inside it, and part it further from Ancestors. */
+  .folio-description { container-type: normal; }
+
+  .folio-reference .folio-column { container-type: inline-size; }
+
   .folio-reference .folio-side {
     max-width: var(--folio-measure);
     margin: 48px 0 0;
@@ -1230,7 +1265,7 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
 /* A phone: one column in reading order, with the index at the foot, one tap away. */
 
 @media (width <= 760px) {
-  :root { --folio-edge: 20px; --folio-gutter: 0px; }
+  :root { --folio-edge: 20px; --folio-gutter: 0px; --folio-intro-inset: 0px; }
 
   .folio-head {
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -1306,8 +1341,6 @@ body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thicknes
 
   .folio-group-title .folio-sigil,
   .folio-chapter-title .folio-sigil { display: none; }
-
-  .folio-intro { margin-left: 0; }
 
   .folio-entry { display: block; }
 

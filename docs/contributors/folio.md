@@ -15,6 +15,7 @@ The actions on a page's Markdown file and "On this page" stay in view as the rea
 
 ## Traps
 
+- **A list keeps the measure, and the code, tables, and diagrams in its items reach past it** by the room that it leaves, with a negative margin. Text directly in an item has no element of its own to limit, so the limit stays on the list. The room is a length registered with `@property`, so that the browser computes it in the list's font: a plain custom property would measure its `ch` again in the monospace face of the code. The room is measured from a query container, which keeps its children's margins inside it, so only a grid item or an element with padding can be one without moving anything.
 - **What stays in view hides what a keyboard reaches behind it,** so `theme.js` scrolls a focused link out. A `scroll-margin-top` alone doesn't do that in Firefox, which leaves a covered link where it is (checked 2026-12-24 with Firefox 162).
 - **The end of a class page pushes "On this page" up,** behind the actions if it is as tall as the window. So a long one ends above the bottom of the window by the height of the colophon, which `--folio-foot` repeats.
 - **A caution takes the opposite color scheme.** `light-dark()` resolves where a color is computed, so the caution's rule sets its color and ground again from the palette. Without that, it keeps the colors its parent computed.

@@ -118,6 +118,8 @@ class FolioFilesTest < Minitest::Test
   def test_flows_a_page_s_images_in_a_line = refute_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column img\s*\{[^}]*\}/], "display"
 
   def test_fits_a_video_to_the_width_of_the_column = assert_includes File.read(File.join(@site, "theme", "folio.css"))[/^\.folio-column video\s*\{[^}]*\}/], "max-width: min(100%, var(--folio-measure)); height: auto;"
+
+  def test_lets_code_tables_and_diagrams_in_a_list_reach_past_its_measure = assert_includes File.read(File.join(@site, "theme", "folio.css")), ".folio-column :is(li, dd) > :is(pre, .rdoculous-table, .rdoculous-diagram) { margin-right: calc(-1 * var(--folio-spare)); }"
 end
 
 class FolioOfOneVersionTest < Minitest::Test

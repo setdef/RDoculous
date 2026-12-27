@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- In folio, and on a class's page in kumiko, code, a table, or a diagram in a list is as wide as it can be outside the list, less the list's indent. Before, it was no wider than the list's text, so a long command in a numbered step scrolled sideways beside empty space.
+
 ## [0.12.1] - 2026-12-27
 
 ### Fixed

@@ -783,7 +783,7 @@ ul.kumiko-tree ul { padding-left: 12px; }
 }
 
 /* A table wider than its module scrolls inside it. */
-.rdoculous-table { max-width: 100%; margin: 1.2em 0; overflow-x: auto; }
+.rdoculous-table { margin: 1.2em 0; overflow-x: auto; }
 
 .rdoculous-table > table { margin: 0; }
 
@@ -1085,6 +1085,40 @@ ul.kumiko-tree ul { padding-left: 12px; }
 }
 
 .kumiko-text > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6) { max-width: 72ch; }
+
+/*
+ * The code, tables, and diagrams in a list's items reach past the list to the
+ * cell's edge, by the room that the list leaves. A quotation, an alert, a
+ * <details>, or a table cell keeps what is in it.
+ */
+@property --kumiko-spare {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.kumiko-text { container-type: inline-size; }
+
+.kumiko-text > :is(ul, ol, dl) { --kumiko-spare: max(0px, 100cqi - 72ch); }
+
+.kumiko-text :is(blockquote, details, .markdown-alert, th, td) { --kumiko-spare: 0px; }
+
+.kumiko-text :is(li, dd) > :is(pre, .rdoculous-table, .rdoculous-diagram) { margin-right: calc(-1 * var(--kumiko-spare)); }
+
+/* Without scripts, a table has no box around it to widen. */
+.kumiko-text :is(li, dd) > table { width: calc(100% + var(--kumiko-spare)); }
+
+/*
+ * A label list is ruled as a table, so code would cross its rules. With such a
+ * block, the whole list takes the cell, and its text keeps the measure.
+ */
+.kumiko-text > :is(.label-list, .note-list):has(dd :is(pre, table, .rdoculous-diagram)) {
+  max-width: none;
+
+  & > dd > * { margin-right: var(--kumiko-spare); }
+
+  & > dd > :is(pre, table, .rdoculous-table, .rdoculous-diagram) { margin-right: 0; }
+}
 
 .kumiko-meta,
 .kumiko-missing { margin: 6px 0 0 !important; color: var(--kumiko-ink-2); font-size: 13.5px; }

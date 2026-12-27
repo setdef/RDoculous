@@ -16,6 +16,8 @@ A guide, a source page, or a folder's index is one calm module at a reading meas
 
 **A caution redefines the palette for its content.** It is a module of solid red, so inside it every ink is white and every fill is the red. A list's markers, a table's header, and a quotation then stay legible without a rule for each, and so does whatever content a later rule styles, as long as that rule reads the palette's colors.
 
+**On a class page, a member's text has a measure, and its code takes the row's cell,** lists included, as in [folio](folio.md#traps). A label list is ruled as a table, so code that reached past it would cross its rules. With code, a table, or a diagram in it, the whole list takes the cell, and its text keeps the measure.
+
 ## What it doesn't do
 
 - It has Latin fonts only. The reader's system fonts draw Japanese, Chinese, and other scripts.
