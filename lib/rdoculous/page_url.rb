@@ -7,7 +7,9 @@
 
 module RDoculous
   class PageUrl < Data.define(:text, :path, :file)
-    def from_page = file.store.from_page(FileUrl.new(text:, folder:).from_root, path)
+    def from_page = file.store.from_page(from_folder, path)
+
+    def from_folder = FileUrl.new(text:, folder:).from_root
 
     private def folder = (path == Page::MAIN) ? File.dirname(file.full_name) : "."
   end

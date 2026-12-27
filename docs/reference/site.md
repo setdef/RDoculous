@@ -77,6 +77,8 @@ A page keeps its file's folders, and the dots in their names and the file's beco
 
 In your Markdown, link to the files, not to these addresses: [a link to `docs/guide.md` leads to its page](markdown.md#links-and-images). To link to a class, use its address, relative to the page: a link to `lib/shop/cart.rb` leads to a copy of the file, not to `Shop::Cart`.
 
+In a comment or an `.rdoc` file, an address leads where it does with `rdoc`: from the comment's page, or from the root of your website when it starts with `/`. So `{About us}[/about.html]` leads to a page outside your docs, and RDoculous doesn't check that the page is there.
+
 ## Files for AI agents
 
 - **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.

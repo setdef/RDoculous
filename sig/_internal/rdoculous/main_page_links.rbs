@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # On the main page, which is at the root of the docs whatever folder its file
+  # is in, leads each relative link and image in RDoc's markup from that folder.
+  # Leaves every other link and image as RDoc writes it.
+  module MainPageLinks : _LinkingAndShowing
+    @from_path: String
+
+    @context: PageUrl::_File
+
+    # RDoc's link to +url+, led so.
+    def gen_url: (String url, String text) -> String
+
+    # RDoc's HTML for +url+, with the source of an image led so.
+    def handle_RDOCLINK: (String url) -> String?
+
+    private
+
+    def image_from_folder: (String url) -> String?
+
+    def with_source: (String url, String source) -> String
+
+    def from_folder: (String url) -> String
+  end
+end

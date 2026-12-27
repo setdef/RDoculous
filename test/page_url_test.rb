@@ -21,6 +21,10 @@ class PageUrlTest < Minitest::Test
 
   def test_leads_a_relative_path_on_the_main_page_from_its_file_s_folder_in_the_project = assert_equal "profile/images/logo.png", url("images/logo.png", "index.html", "profile/README.md", part: CART).from_page
 
+  def test_leads_a_relative_path_from_the_folder_of_the_main_page_s_file = assert_equal "profile/images/logo.png", url("images/logo.png", "index.html", "profile/README.md").from_folder
+
+  def test_leaves_a_path_from_the_root_to_the_server = assert_equal %w[/about.html /about.html], %w[index.html doc/guide_md.html].map { |page| url("/about.html", page, "doc/guide.md").from_folder }
+
   CART = Parts.docs(surroundings: RDoculous::Surroundings::NONE.with(root: RDoculous::RootPath.new("gems/cart/")))
 
   private def url(text, path, file = "doc/guide.md", part: Parts.docs)

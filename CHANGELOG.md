@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** In a Git repository, `rdoculous build` builds the project of the nearest folder with a `.config/rdoculous/config.kdl`, from the current folder up to the repository's root, so a repository that holds several gems can have a docs site for each. That folder is the project's root in every version: each path in the settings starts there, also with `--config`, and RDoculous never publishes a file from outside it. A release whose commit doesn't have the folder isn't on the site, and the build prints which one it leaves out. When no folder has the file, the project is the whole repository. Before, it always was, and the build ignored a settings file in a folder without saying so.
+- **Breaking:** In a comment or an `.rdoc` file, a link or an image whose address starts with `/` is as `rdoc` writes it, so `{About us}[/about.html]` leads to that page of your website. Before, it led to a file of your project, and stopped the build when there was none. If a comment shows an image of your project by such an address, as in `rdoc-image:/docs/chart.png`, give the path from the comment's page instead: for `Shop::Cart`, `rdoc-image:../docs/chart.png`.
 
 ### Fixed
 

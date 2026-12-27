@@ -19,14 +19,14 @@ end
 # build.
 loader.eager_load
 
-# The order matters, and the last module prepended runs first: RootLinks leads a
-# URL from the page, FileLinks notes the file it leads to, and only then does
-# PageLinks send it to that file's page.
+# The order matters, and the last module prepended runs first: MainPageLinks
+# leads a URL from the page, FileLinks notes the file it leads to, and only then
+# does PageLinks send it to that file's page.
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::PageLinks)
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::FileLinks)
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RawLinks)
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::LinkNotes)
-RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::RootLinks)
+RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::MainPageLinks)
 RDoc::Markup::ToHtmlCrossref.prepend(RDoculous::UnderTitle)
 RDoc::Markup::ToHtmlCrossref.include(RDoculous::AnotherPage)
 RDoc::TopLevel.include(RDoculous::Titled)

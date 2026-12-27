@@ -15,12 +15,12 @@ detectors:
   # handle_RDOCLINK, which every path to an image calls (rdoc 8.1.0,
   # RDoc::Markup::ToHtml), so RDoculous::FileLinks, prepended to it, sees
   # each image only by defining a method of that name, as does
-  # RDoculous::RootLinks, which must lead an image's source before RDoc
+  # RDoculous::MainPageLinks, which must lead an image's source before RDoc
   # writes it. Reek rejects the uppercase letters in these names.
   UncommunicativeMethodName:
     exclude:
       - RDoculous::FileLinks#handle_RDOCLINK
-      - RDoculous::RootLinks#handle_RDOCLINK
+      - RDoculous::MainPageLinks#handle_RDOCLINK
 
   # RDoc chooses the parser of each file with Parser.for(top_level, content,
   # options, stats), and RDoculous::Listing::Choice and

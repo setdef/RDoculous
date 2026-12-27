@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # A URL as GitHub reads it in a page's file, and the URL that leads there
-  # from the page.
+  # A URL in a page's file, and the URLs that lead there from the page, as GitHub
+  # and as RDoc read it.
   class PageUrl < Data
     # What a page is rendered for: a file, or a class or module.
     interface _File
@@ -29,10 +29,14 @@ module RDoculous
 
     def initialize: (text: String, path: String, file: _File) -> void
 
-    # The URL from the page, with its query and fragment. A leading slash leads
-    # from the root of the repository. On the main page, a relative URL leads
-    # from its file's folder.
+    # The URL from the page, as GitHub reads it: as #from_folder, but a leading
+    # slash leads from the root of the repository.
     def from_page: () -> String
+
+    # The URL from the page, with its query and fragment. On the main page, a
+    # relative URL leads from its file's folder. A URL with a leading slash
+    # doesn't change, so a browser leads it from the root of the server.
+    def from_folder: () -> String
 
     private
 

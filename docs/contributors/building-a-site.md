@@ -79,14 +79,14 @@ A link to a file or folder that the repository has outside the project's root le
 - **A folder's address has the form of a file's.** GitHub, GitLab.com, and Codeberg redirect it to the page of the folder (checked 2026-12-26). GitHub answers 404 for a submodule's, so a link to one isn't led.
 - **An image isn't led,** because the address of an image on a host is a page about it. The run's notes have each image that leads out of the project's root to another place in the repository, and the link check stops the build at it. It checks no other image (#153). In a project that is a whole repository, no path leads to such a place.
 
-GitHub leads a URL that starts with `/` from the root of the repository, and a browser from the root of the server, so RDoculous leads such a URL from the page. The repository's root can be above the project's, and `Surroundings` has the way from one to the other.
+GitHub leads a URL that starts with `/` from the root of the repository, and a browser from the root of the server, so on a Markdown page RDoculous leads such a URL from the page. The repository's root can be above the project's, and `Surroundings` has the way from one to the other. In RDoc's markup, such a URL stays as RDoc writes it, because a project's docs can be a part of its website, and a comment can then link to the rest.
 
 Traps:
 
-- **The order of the prepends to RDoc's link formatter.** A URL has to be led from the root before anything else reads it, and the file it leads to noted before it is sent to a page, or the page would be copied as a file.
+- **The order of the prepends to RDoc's link formatter.** On the main page, a URL has to be led from the folder of the page's file before anything else reads it, and the file it leads to noted before it is sent to a page, or the page would be copied as a file.
 - **RDoc writes an image for a link whose URL ends with `.png` and the like,** so in RDoc's markup such a link isn't led to the host.
 - **RDoc gives `gen_url` a URL escaped for HTML,** and writes what its `gen_url` gets unchanged. A module that sends a link elsewhere has to escape the URL, or a quote in a path ends the `href`.
-- In a comment, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the site. In a Markdown file, such a URL follows the rules for the rest of the file: RDoculous leads the URLs of links, images, and raw HTML alike on the nodes of the parsed document, before the sanitizer.
+- In a comment, a URL in a tag of raw HTML stays as written, on a main page in a folder too. In a Markdown file, such a URL follows the rules for the rest of the file: RDoculous leads the URLs of links, images, and raw HTML alike on the nodes of the parsed document, before the sanitizer.
 
 ## Markdown
 

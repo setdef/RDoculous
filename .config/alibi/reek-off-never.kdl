@@ -46,16 +46,16 @@ alibi ".reek.yml" {
               - RDoculous::FileLinks#handle_RDOCLINK
         """#
     tried #"""
-        Renamed both methods to `handle_rdoclink` and took them out of the exclude list. Reek passed, and 10 tests failed in test/file_links_test.rb, test/root_links_test.rb, and test/reference_test.rb, such as FileLinksTest#test_notes_an_image_a_page_shows, since RDoc no longer called either method. No image was noted or led from the root.
+        Renamed both methods to `handle_rdoclink` and took them out of the exclude list. Reek passed, and 8 tests failed in test/file_links_test.rb, test/main_page_links_test.rb, and test/integration/reference_test.rb, such as FileLinksTest#test_notes_an_image_a_page_shows, since RDoc no longer called either method. No image was noted, or led from the main page's folder.
         """#
     evidence #"""
-        RDoc 8.1.0's lib/rdoc/markup/to_html.rb calls `handle_RDOCLINK` by that name at lines 287, 296, and 385, on the paths that render an `rdoc-image:` link. lib/rdoculous.rb prepends FileLinks and RootLinks to RDoc::Markup::ToHtmlCrossref. To reproduce: `sed -i 's/def handle_RDOCLINK/def handle_rdoclink/' lib/rdoculous/file_links.rb lib/rdoculous/root_links.rb`, then run those three test files: 10 tests fail.
+        RDoc 8.1.0's lib/rdoc/markup/to_html.rb calls `handle_RDOCLINK` by that name at lines 287, 296, and 385, on the paths that render an `rdoc-image:` link. lib/rdoculous.rb prepends FileLinks and MainPageLinks to RDoc::Markup::ToHtmlCrossref. To reproduce: `sed -i 's/def handle_RDOCLINK/def handle_rdoclink/' lib/rdoculous/file_links.rb lib/rdoculous/main_page_links.rb`, then run those three test files: 8 tests fail.
         """#
     unfixable #"""
-        FileLinks and RootLinks see each image only by overriding the method RDoc calls, and RDoc chose its name. Overriding the methods that call it at those three lines, under names Reek accepts, would copy three of RDoc's methods into RDoculous. That would tie RDoculous to more of RDoc's internals, only to change a name.
+        FileLinks and MainPageLinks see each image only by overriding the method RDoc calls, and RDoc chose its name. Overriding the methods that call it at those three lines, under names Reek accepts, would copy three of RDoc's methods into RDoculous. That would tie RDoculous to more of RDoc's internals, only to change a name.
         """#
     reason #"""
-        RDoc renders every `rdoc-image:` link through `handle_RDOCLINK`, a name RDoc chose. FileLinks and RootLinks override that method to note and lead each image, so Reek's rule on method names can't hold for those two methods.
+        RDoc renders every `rdoc-image:` link through `handle_RDOCLINK`, a name RDoc chose. FileLinks and MainPageLinks override that method to note and lead each image, so Reek's rule on method names can't hold for those two methods.
         """#
 }
 
@@ -79,4 +79,4 @@ alibi ".reek.yml" {
         """#
 }
 
-seal "sha256:2e923ad476c7ddf2a7ae55466dbf5246aa72f9dc504009fbf32d98de3f7c23b5"
+seal "sha256:4f19b82f6b5ce0abeada05c6365b43248630b18506136e2dbf6af9220c4f71af"
