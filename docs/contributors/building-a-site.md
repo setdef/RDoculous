@@ -42,6 +42,8 @@ In a git repository, the project's root can be a folder, so that each gem of a r
 
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what `.gitattributes` marks `export-ignore`, as a project may mark `doc/`. Every read of a version's files takes its paths from one listing of the tree, since `HEAD` could move between two.
 
+The tags come from `git for-each-ref`, not `git tag`. What `git tag` prints follows the user's configuration: with `column.ui` or `column.tag` set to `always`, it puts several tags on a line, also in a pipe (checked 2026-12-27 with git 2.54 on macOS), and a site lacked releases without a word.
+
 ### Which files get docs
 
 A maintainer who moves from `rdoc` keeps docs of the same files (#173), so RDoc chooses them, through its `gather_files`. Its rules for `.document` files, skipped folders, and types of files then apply today and after a move of the pin.

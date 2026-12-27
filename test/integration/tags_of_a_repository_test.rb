@@ -11,6 +11,10 @@ class TagsOfARepositoryTest < Minitest::Test
 
   def test_lists_a_tag_whose_name_isn_t_ascii = assert_equal ["caf\u00e9/v1.0.0"], RDoculous::ReleaseTags.of(["caf\u00e9/v*"]).among(tags(["caf\u00e9/v1.0.0"])).map(&:name)
 
+  def test_lists_each_tag_whatever_git_s_column_settings_are = %w[column.tag column.ui].each do |setting|
+    assert_equal %w[v1.0.0 v1.1.0], tags(%w[v1.0.0 v1.1.0], setting => "always").sort, setting
+  end
+
   def test_tells_which_tags_hold_the_folder
     repository = Repository.new.write("README.md" => "# Shop\n", "gems/tea" => "A file.\n").commit(tag: "v0.1.0")
     FileUtils.rm(File.join(repository.root, "gems/tea"))
@@ -31,8 +35,9 @@ class TagsOfARepositoryTest < Minitest::Test
 
   private def holding(folder) = RDoculous::Git::Tags.new(RDoculous::Git.new(folder)).holding_folder
 
-  private def tags(names)
+  private def tags(names, settings = {})
     repository = Repository.new.commit
+    settings.each { |name, value| repository.git("config", name, value) }
     names.each { repository.git("tag", it) }
     RDoculous::Git::Tags.new(RDoculous::Git.new(repository.root)).names
   ensure
