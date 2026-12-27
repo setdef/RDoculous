@@ -11,7 +11,7 @@ module RDoculous
   class CanonicalRoot < Data.define(:url)
     NAME = "canonical-root"
 
-    def self.of(url) = url ? new(url) : NoCanonicalRoot::NONE
+    def self.of(url) = NoCanonicalRoot::NONE.or(url)
 
     def self.faults(document) = settings(document).reject { address?(it.string) }.map { fault(it) }
 
@@ -32,6 +32,8 @@ module RDoculous
     end
 
     def self.web?(uri) = uri.is_a?(URI::HTTP) && !uri.host.to_s.empty?
+
+    def or(_url) = self
 
     def address(folder, page) = File.join(url, folder.join(page))
   end

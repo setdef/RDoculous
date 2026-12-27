@@ -26,7 +26,7 @@ module RDoculous
 
       def beside_versions = style.theme.beside_versions
 
-      def showing(version, folder = version.folder) = in_version(version).with(location: location.at(folder))
+      def showing(version, folder = version.folder) = in_version(version).with(location: location.of_version(version, folder))
 
       def knowing(latest) = with(switcher: switcher.knowing(latest.files))
 

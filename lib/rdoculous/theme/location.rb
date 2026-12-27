@@ -12,7 +12,7 @@ module RDoculous
 
       def initialize(folder: SiteFolder::ROOT, canonical_root: NoCanonicalRoot::NONE) = super
 
-      def at(folder) = with(folder:)
+      def of_version(version, folder) = with(folder:, canonical_root: canonical_root.or(version.rdoc_options.canonical_root))
 
       def address(page) = canonical_root.address(folder, page)
     end

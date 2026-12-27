@@ -23,6 +23,8 @@ module RDoculous
 
     def main_page = loaded.main_page
 
+    def canonical_root = loaded.canonical_root
+
     def for_a_run = loaded.tap { it.override(Overrides.of(it)) }
 
     def or_defaults

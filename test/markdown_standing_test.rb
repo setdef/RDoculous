@@ -6,8 +6,11 @@
 require_relative "test_helper"
 
 class MarkdownStandingTest < Minitest::Test
-  Untitled = Data.define { def title = nil }
-  Version = Data.define(:label, :folder, :released?) { def rdoc_options = Untitled.new }
+  NoOptions = Data.define do
+    def title = nil
+    def canonical_root = nil
+  end
+  Version = Data.define(:label, :folder, :released?) { def rdoc_options = NoOptions.new }
   Notes = Data.define(:files)
 
   def self.folder(*names) = RDoculous::SiteFolder.new(names)

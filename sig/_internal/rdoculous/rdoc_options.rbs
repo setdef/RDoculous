@@ -30,6 +30,10 @@ module RDoculous
     # name of anything else, or nil without one.
     def main_page: () -> String?
 
+    # The address of the docs' root that the pages give as canonical, or nil
+    # without one.
+    def canonical_root: () -> String?
+
     # #loaded with RDoculous's Overrides, for a run that builds a version's docs.
     def for_a_run: () -> RDoc::Options
 

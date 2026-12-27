@@ -43,13 +43,13 @@ A setting of RDoculous counts over the option for the same thing, in every versi
 | - | - | - |
 | `title` | [`name`](settings.md#name) | The title of each page of the version, before the version, as in "class Cart - Shop v1.2.0". The title that trunk has is also the project's name, which is on the front page and on the pages of a release without a title. |
 | `main_page` | [`main-page`](settings.md#main-page) | The first page of the version's docs, `index.html`. The file has a page even when it's in a folder whose files don't get pages. When the version doesn't have the file, or the option gives a class, the docs open with the README. |
+| `canonical_root` | [`canonical-root`](settings.md#canonical-root) | The root of [the address that search engines should show](settings.md#canonical-root) for each page of the version. The version's folder comes after the root, as in `https://example.com/docs/v1.2/Cart.html`, since the page is in that folder. The front page has an address only with the setting. |
 
 ## Options that differ on your site
 
 | Option | What your site has |
 | - | - |
 | `footer_content` | RDoc's footer with your links, but only in the default theme. `folio` and `kumiko` have footers of their own. |
-| `canonical_root` | What the setting [`canonical-root`](settings.md#canonical-root) says, or no canonical address |
 | `generator_name` | One of [RDoculous's themes](settings.md#theme) |
 | `op_dir` | The folder that [`--output`](command.md) gives |
 | `encoding` | Pages in UTF-8. RDoc reads a file as UTF-8 too, unless a comment at its start gives another encoding. When the option isn't UTF-8, `charset` has no effect either. |

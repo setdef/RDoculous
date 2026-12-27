@@ -7,6 +7,9 @@ module RDoculous
     # The instance to use.
     NONE: NoCanonicalRoot
 
+    # The site at +url+, or this when +url+ is nil.
+    def or: (String? url) -> _Canonical
+
     # Nil.
     def address: (SiteFolder _folder, String _page) -> nil
   end

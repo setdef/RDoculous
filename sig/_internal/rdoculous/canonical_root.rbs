@@ -4,12 +4,17 @@
 module RDoculous
   # Which site the pages give as canonical.
   interface _Canonical
+    # The site of docs whose RDoc options give +url+ as the root, or nil. A site
+    # in the settings counts over it.
+    def or: (String? url) -> _Canonical
+
     # The canonical address of +page+, a path in +folder+ of the site, or of
     # the folder itself for an empty +page+. Nil when pages don't give one.
     def address: (SiteFolder folder, String page) -> String?
   end
 
-  # The site that the canonical-root setting gives. It satisfies _Canonical.
+  # The site that the canonical-root setting or a version's RDoc options give. It
+  # satisfies _Canonical.
   class CanonicalRoot < Data
     # The setting's name.
     NAME: String
@@ -40,12 +45,15 @@ module RDoculous
     # Whether +uri+ is an http or https address with a host.
     def self.web?: (URI::Generic uri) -> bool
 
-    # The site at +url+, which must be an address (.address?).
+    # The site at +url+. One in the settings is an address (.address?).
     def self.new: (url: String) -> instance
                 | (String url) -> instance
 
     def initialize: (url: String) -> void
                   | (String url) -> void
+
+    # The site itself, whatever +_url+ is.
+    def or: (String? _url) -> CanonicalRoot
 
     # The canonical address of +page+, a path in +folder+ of the site, or of
     # the folder itself, with a slash at its end, for an empty +page+.

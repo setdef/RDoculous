@@ -104,6 +104,20 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     assert_equal "Start", first_heading(quietly(settings: "main-page \"doc/gone.rdoc\"\n", trunk: options), "trunk/index.html")
   end
 
+  # A site has each version in a folder, where rdoc has one version at the root.
+  def test_gives_the_pages_of_each_version_their_addresses_under_the_root_in_its_options
+    public = quietly(releases: { "v1.0.0" => "canonical_root: https://example.com/old\n", "v1.1.0" => "" }, trunk: "canonical_root: https://example.com/docs/\n")
+
+    assert_equal ["https://example.com/old/v1.0/Shop.html", nil, "https://example.com/docs/trunk/Shop.html"], %w[v1.0 v1.1 trunk].map { canonical(public, "#{it}/Shop.html") }
+    assert_equal "https://example.com/docs/trunk/index.html", canonical(public, "trunk/index.html")
+  end
+
+  def test_gives_the_pages_of_the_latest_folder_their_addresses_there = assert_equal "https://example.com/latest/Shop.html", canonical(quietly(releases: { "v1.0.0" => "canonical_root: https://example.com\n" }, trunk: ""), "latest/Shop.html")
+
+  def test_gives_trunk_at_the_root_the_addresses_that_rdoc_does = assert_equal "https://example.com/Shop.html", canonical(quietly(settings: "root \"trunk\"\n", trunk: "canonical_root: https://example.com\n"), "Shop.html")
+
+  def test_gives_every_page_its_address_under_the_root_in_the_settings_whatever_the_options_give = assert_equal "https://example.org/trunk/Shop.html", canonical(quietly(settings: "canonical-root \"https://example.org\"\n", trunk: "canonical_root: https://example.com\n"), "trunk/Shop.html")
+
   def test_builds_a_release_whose_options_rdoc_can_t_read_with_rdoc_s_defaults_and_says_so
     public = build(releases: { "v1.0.0" => "exclude:\n- !ruby/regexp /tea/\nshow_hash: true\n" }, trunk: "")
 
@@ -136,6 +150,8 @@ class RDocOptionsOfVersionsTest < Minitest::Test
   end
 
   private def title(public, page) = File.read(File.join(public, page))[%r{<title>(.*)</title>}, 1]
+
+  private def canonical(public, page) = File.read(File.join(public, page))[/<link rel="canonical" href="([^"]*)">/, 1]
 
   private def first_heading(public, page) = File.read(File.join(public, page))[%r{<main.*?<h1[^>]*>(.*?)</h1>}m, 1].gsub(/<[^>]*>/, "")
 

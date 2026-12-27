@@ -7,6 +7,8 @@
 
 module RDoculous
   class NoCanonicalRoot
+    def or(url) = url ? CanonicalRoot.new(url) : self
+
     def address(_folder, _page) = nil
 
     NONE = new.freeze

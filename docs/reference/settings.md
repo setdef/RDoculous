@@ -41,7 +41,7 @@ RDoculous also reads [the options of RDoc in `.rdoc_options`](rdoc-options.md), 
 | [`style-sheet`](#style-sheet) | A CSS file of yours for every page | None |
 | [`version-index`](#version-index) | A template of yours for the front page | A plain list of versions |
 | [`check-links`](#check-links) | Whether a broken link fails the build | `#true` |
-| [`canonical-root`](#canonical-root) | The address that search engines should show | None |
+| [`canonical-root`](#canonical-root) | The address that search engines should show | The `canonical_root` in [RDoc's options](rdoc-options.md#options-that-have-a-setting), or else none |
 
 ## The project's root
 
