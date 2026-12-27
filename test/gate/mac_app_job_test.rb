@@ -45,6 +45,13 @@ class MacAppJobTest < Minitest::Test
     assert_equal ["run download 42 --name mac-gems-0123456789abcdef --dir vendor/fledge"], calls.drop(1)
   end
 
+  # A pull request from a fork can upload an artifact of any name.
+  def test_takes_no_gems_from_a_run_for_a_fork_s_commit
+    download("42")
+
+    assert_includes calls.first, ".workflow_run.head_repository_id == .workflow_run.repository_id"
+  end
+
   def test_stops_when_no_run_of_macos_yml_compiled_the_gems_of_this_commit
     output, status = download("")
 
