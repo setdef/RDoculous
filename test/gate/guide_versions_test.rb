@@ -6,8 +6,8 @@
 require "yaml"
 require_relative "../test_helper"
 
-# Cutter writes each version into the guides, in the commit that it releases, on
-# the lines that .config/cutter.yml describes (docs/contributors/releasing.md).
+# Cutter writes each version into the guides before it releases it, on the
+# lines that .config/cutter.yml describes (docs/contributors/releasing.md).
 # It releases nothing while it can't find one of them, and it leaves a line
 # that isn't described at the version before.
 class GuideVersionsTest < Minitest::Test

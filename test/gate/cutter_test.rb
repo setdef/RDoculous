@@ -16,8 +16,8 @@ class CutterTest < Minitest::Test
   CALLS = JOBS.select { it["uses"]&.start_with?("setdef/Cutter/") }
   BUILD_COP = CALLS.find { it["uses"].include?("/build-cop.yml@") }
 
-  # In a run whose cut and release jobs pin two commits of Cutter, Cutter only
-  # warns, and releases nothing.
+  # In a run whose version and release jobs pin two commits of Cutter, Cutter
+  # only warns, and releases nothing.
   def test_every_call_pins_one_commit_of_cutter = assert_equal 1, CALLS.map { it["uses"].split("@").last }.uniq.size
 
   # A job that runs RDoculous's code, or a gem's, could push what it likes.
