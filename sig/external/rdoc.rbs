@@ -62,7 +62,10 @@ module RDoc
     attr_accessor canonical_root: String?
 
     # The folder that the run's files are under.
-    def root: () -> Pathname
+    attr_accessor root: Pathname
+
+    # A pattern of the files to leave out, or nil to leave out none.
+    def exclude: () -> Regexp?
 
     # The folders that RDoc looks in for the file given in an :include:
     # directive, after the folder of the file that holds the directive.

@@ -6,15 +6,13 @@ module RDoculous
   # its only version. It satisfies _Checkout.
   class FolderCheckout
     @reason: String
-    @chosen: RDocFiles
     @documented: Set[String]?
 
     # The folder's files, as trunk's.
     attr_reader head: FolderFiles
 
     # The project in +root+, without the files in +output+. +reason+ says why
-    # git can't read it, as a clause. Raises Error when RDoc can't read the
-    # folder's options.
+    # git can't read it, as a clause.
     def initialize: (root: String, output: String?, reason: String) -> void
 
     # The folder's real path.
@@ -26,7 +24,12 @@ module RDoculous
     # No releases, whatever the arguments are.
     def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> NoReleases
 
-    # The path of each file that RDoc chooses in the folder.
+    # The path of each file that RDoc chooses in the folder. Raises Error when
+    # RDoc can't read the folder's options.
     def documented: () -> Set[String]
+
+    private
+
+    def chosen: () -> Array[String]
   end
 end

@@ -12,7 +12,6 @@ module RDoculous
     def initialize(root:, output:, reason:)
       @head = FolderFiles.new(root:, output:)
       @reason = reason
-      @chosen = RDocFiles.new(head.root)
     end
 
     def root = head.root
@@ -21,6 +20,8 @@ module RDoculous
 
     def releases(_sources, _latest_folder, _selection) = NoReleases::NONE
 
-    def documented = @documented ||= head.among(@chosen.to_a).to_set
+    def documented = @documented ||= head.among(chosen).to_set
+
+    private def chosen = RDocFiles.new(root, RDocOptions.in(root)).to_a
   end
 end

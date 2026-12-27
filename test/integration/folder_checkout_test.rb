@@ -32,7 +32,7 @@ class FolderCheckoutTest < Minitest::Test
   def test_stops_on_rdoc_options_that_rdoc_can_t_read
     write(".rdoc_options" => "--- !ruby/object:Object {}\n")
 
-    assert_match(/\A\.rdoc_options isn't RDoc's options: /, assert_raises(RDoculous::Error) { checkout }.message)
+    assert_equal "RDoc can't read .rdoc_options: Tried to load unspecified class: Object", assert_raises(RDoculous::Error) { checkout.documented }.message
   end
 
   def test_lists_every_file_but_the_hidden_ones

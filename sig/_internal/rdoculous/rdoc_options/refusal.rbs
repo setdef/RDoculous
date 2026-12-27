@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class RDocOptions
+    # RDoc's refusal to read a project's options.
+    class Refusal < Data
+      # What RDoc says of the file, after its folder.
+      OF_THE_FILE: Regexp
+
+      # What the block returns. Raises Error for any fault that the block, which
+      # has RDoc read the options, raises.
+      def self.guard: [T] () { () -> T } -> T
+
+      # What RDoc, or the parser of YAML that it uses, says of the fault.
+      attr_reader said: String
+
+      # The refusal in which RDoc says +said+.
+      def self.new: (said: String) -> instance
+
+      def initialize: (said: String) -> void
+
+      # The error to stop a build with.
+      def error: () -> Error
+
+      private
+
+      def reason: () -> String
+    end
+  end
+end

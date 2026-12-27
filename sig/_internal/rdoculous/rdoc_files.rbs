@@ -5,20 +5,16 @@ module RDoculous
   # The files that RDoc chooses in a folder when it isn't given any.
   class RDocFiles
     @folder: String
-    @options: RDoc::Options
+    @options: RDocOptions
 
-    # The name of RDoc's options file.
-    OPTIONS: String
+    # The files that RDoc chooses in +folder+, a full path, with +options+.
+    def initialize: (String folder, RDocOptions options) -> void
 
-    # The files that RDoc chooses in +folder+, a full path. Raises Error when
-    # RDoc can't read the folder's options.
-    def initialize: (String folder) -> void
-
-    # The full path of each file.
+    # The full path of each file. Raises Error when RDoc can't read the options.
     def to_a: () -> Array[String]
 
     private
 
-    def options: () -> RDoc::Options
+    def rooted: () -> RDoc::Options
   end
 end

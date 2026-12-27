@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # RDoc's options that a project keeps in its .rdoc_options file.
+  class RDocOptions
+    # The file's path from the project's root.
+    PATH: String
+
+    # The options of a project without the file.
+    NONE: RDocOptions
+
+    @text: String
+
+    # The options in the file of +folder+, as it is on disk, or NONE.
+    def self.in: (String folder) -> RDocOptions
+
+    # RDoc's defaults with the options in the file of +folder+ in place of them.
+    # Raises Error when RDoc can't read the file.
+    #
+    # Not for use in threads: it changes the current folder while RDoc reads.
+    def self.load_from: (String folder) -> RDoc::Options
+
+    # The options in a file that contains +text+.
+    def initialize: (String text) -> void
+
+    # RDoc's defaults with the options in place of them, as a run of rdoc has
+    # them before it reads its command line. A run changes its options, so each
+    # call reads them again, as .load_from does.
+    def loaded: () -> RDoc::Options
+
+    private
+
+    def written: (String folder) -> String
+  end
+end
