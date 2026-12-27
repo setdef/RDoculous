@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Where the index of each folder of pages goes, so that it never takes the
+  # place of a page that RDoc writes. Folders are paths in the version, and
+  # pages are paths in its docs.
+  class IndexPaths
+    # What IndexPaths needs of a run's store.
+    interface _Parsed
+      # Every class and module that RDoc found.
+      def all_classes_and_modules: () -> Array[RDoc::ClassModule]
+
+      # Every file that RDoc read.
+      def all_files: () -> Array[RDoc::TopLevel]
+    end
+
+    @taken: Set[String]
+
+    # The paths beside the pages of the classes and files of +store+.
+    def self.of: (_Parsed store) -> IndexPaths
+
+    # Where a server looks for the page of +folder+ itself, such as
+    # docs/index.html.
+    def self.plain: (String folder) -> String
+
+    # The paths beside the pages at +taken+, whose case is folded.
+    def initialize: (Set[String] taken) -> void
+
+    # The path of the index of +folder+: #moved, or else .plain.
+    def of: (String folder) -> String
+
+    # The path of the index of +folder+, such as docs/index.folder.html, when a
+    # page of RDoc's, such as Docs/Index.html, has .plain on a disk that ignores
+    # case. Nil otherwise.
+    def moved: (String folder) -> String?
+  end
+end

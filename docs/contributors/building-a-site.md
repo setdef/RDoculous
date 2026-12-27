@@ -245,6 +245,8 @@ RDoc keeps a comment only with the code below it, so RDoculous finds a Ruby file
 
 Sites published before RDoculous have pages at two paths that RDoc doesn't write, and other sites link to them: the main page at its file's path, such as `README_md.html`, and an `index.html` in each folder of pages. The theme renders both as it renders every page.
 
+RDoc writes the page of a class `Docs::Index` at `Docs/Index.html`, and on a disk that ignores case, the index of `docs/` would replace it. So that index is at `docs/index.folder.html`, a name that RDoc can't give a page, and a link to the folder leads there. That's so on every disk, because a site has to have the same addresses wherever it's built, and can move to another disk.
+
 A main page in a folder, such as `profile/README.md`, therefore renders at two paths, from which one relative URL can't lead to the same file. So RDoculous parses a Markdown file once, and leads its links again for each page it renders, from that page's path. A `<base href>` would break the theme's links.
 
 Traps:

@@ -8,16 +8,14 @@
 require "erb"
 
 module RDoculous
-  class FolderIndex < Data.define(:folder, :under_title)
+  class FolderIndex < Data.define(:folder, :paths, :under_title)
     TEMPLATE = Template.read("theme/folder_index.html.erb")
 
-    def initialize(folder:, under_title: "") = super
+    def initialize(folder:, paths:, under_title: "") = super
 
-    def self.of(root) = root.folders.flat_map(&:with_folders_below).map { new(folder: it) }
+    def self.of(root, paths) = root.folders.flat_map(&:with_folders_below).map { new(folder: it, paths:) }
 
-    def self.path(folder) = RDoc::TopLevel.new([*folder.path, "index"].join("/")).http_url
-
-    def path = FolderIndex.path(folder)
+    def path = paths.of(full_name)
 
     def full_name = folder.path.join("/")
 
@@ -35,7 +33,7 @@ module RDoculous
 
     def entries = [*folder.own_pages, *folders]
 
-    def folders = folder.folders.map { FolderIndex.new(folder: it) }
+    def folders = folder.folders.map { FolderIndex.new(folder: it, paths:) }
 
     def href(target) = RelativeUrl.between(path, target)
   end

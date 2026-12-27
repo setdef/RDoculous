@@ -75,7 +75,7 @@ A page keeps its file's folders, and the dots in their names and the file's beco
 | The class `Shop::Cart` | `Shop/Cart.html` |
 | The method `Shop::Cart#add` | `Shop/Cart.html#method-i-add` |
 | The class method `Shop::Cart.open` | `Shop/Cart.html#method-c-open` |
-| A folder that has pages, such as `docs/` | `docs/index.html`, a list of its pages |
+| A folder that has pages, such as `docs/` | `docs/index.html`, a list of its pages, or `docs/index.folder.html` when there is a class `Docs::Index` |
 | A copied file, such as `docs/v1.x/logo.svg` | `docs/v1.x/logo.svg`, unchanged |
 
 In your Markdown, link to the files, not to these addresses: [a link to `docs/guide.md` leads to its page](markdown.md#links-and-images). To link to a class, use its address, relative to the page: a link to `lib/shop/cart.rb` leads to a copy of the file, not to `Shop::Cart`.

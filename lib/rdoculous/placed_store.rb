@@ -13,7 +13,9 @@ module RDoculous
 
     def hosted(link) = surroundings.destination(link)
 
-    def page_path(file) = FilePage.new(file:, store: self).path
+    def page_path(file) = FilePage.new(file:, store: self).path || index_paths.moved(file)
+
+    def index_paths = @index_paths ||= IndexPaths.of(self)
 
     def from_page(url, page) = RootUrl.new(text: url, page:, root: surroundings).relative
 

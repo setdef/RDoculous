@@ -8,22 +8,24 @@ module RDoculous
     # The template of the page's text.
     TEMPLATE: ERB
 
-    # The index of each folder below +root+, at any depth, but not of +root+.
-    def self.of: (Folder root) -> Array[FolderIndex]
-
-    # The path in the version's docs of the index of +folder+.
-    def self.path: (Folder folder) -> String
+    # The index of each folder below +root+, at any depth, but not of +root+, at
+    # +paths+.
+    def self.of: (Folder root, IndexPaths paths) -> Array[FolderIndex]
 
     # The folder.
     attr_reader folder: Folder
 
+    # Where the indexes of the run's folders go.
+    attr_reader paths: IndexPaths
+
     # The HTML right under the title, or an empty string.
     attr_reader under_title: String
 
-    # The index of +folder+, with +under_title+ right under its title.
-    def self.new: (folder: Folder, ?under_title: String) -> instance
+    # The index of +folder+, at one of +paths+, with +under_title+ right under its
+    # title.
+    def self.new: (folder: Folder, paths: IndexPaths, ?under_title: String) -> instance
 
-    def initialize: (folder: Folder, ?under_title: String) -> void
+    def initialize: (folder: Folder, paths: IndexPaths, ?under_title: String) -> void
 
     # The index with +html+ right under its title.
     def with_under_title: (String html) -> FolderIndex

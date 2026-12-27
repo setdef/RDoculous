@@ -3,8 +3,9 @@
 
 module RDoculous
   # Finds, for a run's store, where a URL on a page leads.
-  module PlacedStore : FilePage::_TextPages
+  module PlacedStore : FilePage::_TextPages, IndexPaths::_Parsed
     @publishable: PublishableFiles?
+    @index_paths: IndexPaths?
 
     # The URL that +link+ has on its page when it leads to another place than the
     # file itself: #linked_page, or else #hosted. Nil for any other.
@@ -20,8 +21,13 @@ module RDoculous
     def hosted: (FileLink link) -> String?
 
     # The path in the version's docs of the page that the run writes of +file+,
-    # a path in the version, or nil.
+    # a path in the version, or of a folder whose index a server doesn't find
+    # (IndexPaths#moved). Nil for any other.
     def page_path: (String file) -> String?
+
+    # Where the indexes of the run's folders go. Call it once RDoc has parsed the
+    # files.
+    def index_paths: () -> IndexPaths
 
     # +url+ as it leads from the page at +page+, a path in the version's docs,
     # where GitHub leads one that starts with a slash from the root of the

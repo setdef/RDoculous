@@ -15,7 +15,7 @@ module RDoculous
 
     def copies = MainPageCopy.of(files)
 
-    def indexes = FolderIndex.of(text.pages)
+    def indexes = FolderIndex.of(text.pages, store.index_paths)
 
     def added = copies + indexes
 
