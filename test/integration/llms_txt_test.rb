@@ -59,7 +59,7 @@ class LlmsTxtSiteTest < Minitest::Test
     sidebar = read("v1.1/docs/tour_md.html")[%r{<nav[^>]*(?:sidebar-navigation|index).*?</nav>}m].to_s.scan(/href="([^"#]+\.html)"/).flatten.uniq
 
     refute_empty sidebar
-    assert_equal sidebar.map { Pathname("docs").join(it).to_s.sub(/html\z/, "md") }, links("v1.1/llms.txt").map { RDoculous::PercentEscapes.read(it) }, theme
+    assert_equal sidebar.map { Pathname("docs").join(it).to_s.sub(/html\z/, "md") }, links("v1.1/llms.txt"), theme
   end
 
   def test_covers_each_version_in_its_folder = build.then { assert_equal ["# Shop trunk", "# Shop v1.1.0", "# Shop v1.0.0", "# Shop v1.1.0"], %w[trunk v1.1 v1.0 latest].map { read("#{it}/llms.txt").lines(chomp: true).first } }

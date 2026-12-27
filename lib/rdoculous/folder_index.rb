@@ -35,6 +35,6 @@ module RDoculous
 
     def folders = folder.folders.map { FolderIndex.new(folder: it, paths:) }
 
-    def href(entry) = RelativeUrl.between(path, entry.path)
+    def href(entry) = RelativeUrl.to_file(path, entry.path)
   end
 end

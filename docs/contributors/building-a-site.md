@@ -112,6 +112,7 @@ GitHub leads a URL that starts with `/` from the root of the repository, and a b
 Traps:
 
 - **The order of the prepends to RDoc's link formatter.** A URL has to be led from the root before anything else reads it, and the file it leads to noted before it is sent to a page, or the page would be copied as a file.
+- **RDoc writes a page's path as its URL,** so a browser takes a `?` or a `#` in a file's name for the end of the path (RDoc 8.1.0, checked 2026-12-27). A path needs the escapes of a URL in a link, and only there, since a page's file is at the path as it is, and code that looks for a page compares paths.
 - **RDoc writes an image for a link whose URL ends with `.png` and the like,** so in RDoc's markup such a link isn't led to the host.
 - **RDoc gives `gen_url` a URL escaped for HTML,** and writes what its `gen_url` gets unchanged. A module that sends a link elsewhere has to escape the URL, or a quote in a path ends the `href`.
 - In a comment, a URL in a tag of raw HTML stays as written, so one that starts with `/` leads to the root of the server, also when the version has the file. In a Markdown file, such a URL follows the rules for the rest of the file: RDoculous leads the URLs of links, images, and raw HTML alike on the nodes of the parsed document, before the sanitizer.

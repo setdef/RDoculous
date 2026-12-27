@@ -4,11 +4,17 @@
 module RDoculous
   # The URL from one file of the docs to another.
   module RelativeUrl
-    # The URL from the page at +page+ of the file at +path+, both paths from the
-    # same folder.
-    def self.between: (String page, String path) -> String
+    # The URL from the page at +page+ of what +url+ leads to from the folder that
+    # +page+ is a path from.
+    def self.between: (String page, String url) -> String
 
-    # The URL of the file at +path+ in the folder whose URL is +folder+.
+    # The URL from the page at +page+ of the file at +path+, both paths from the
+    # same folder, with the escapes of a URL. A path can have characters that mean
+    # something else in a URL, such as ? and #.
+    def self.to_file: (String page, String path) -> String
+
+    # The URL of the file at +path+ in the folder whose URL is +folder+, with the
+    # same escapes.
     def self.below: (Pathname | String folder, String path) -> String
 
     # The URL of the folder of +file+, a path in the docs, from the page at

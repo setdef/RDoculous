@@ -42,7 +42,7 @@ class ContentsTest < Minitest::Test
 
   def test_escapes_a_folder_s_name = assert_includes html([RDoculous::Page.new(path: "a_b/x_md.html", title: "X", file: "a&b/x.md")]), "<summary>A&amp;b</summary>"
 
-  def test_escapes_a_page_s_path = assert_includes html([RDoculous::Page.new(path: "a&b_md.html", title: "X", file: "a&b.md")]), %(href="./a&amp;b_md.html")
+  def test_leads_to_a_page_whatever_its_file_is_called = assert_includes html([RDoculous::Page.new(path: "why? #1/a&b 100%_md.html", title: "X", file: "why? #1/a&b 100%.md")], prefix: Pathname("../..")), %(href="../../why%3F%20%231/a%26b%20100%25_md.html")
 
   def test_has_the_root_of_each_section = assert_equal [%w[doc], []], RDoculous::Contents.new(roots: [RDoculous::Folder.new(path: %w[doc], pages: [GUIDE]), RDoculous::Folder.root([NOTES])], prefix: Pathname("."), current: nil).roots.map(&:path)
 

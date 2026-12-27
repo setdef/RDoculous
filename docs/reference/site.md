@@ -130,6 +130,8 @@ A page keeps its file's folders, and the dots in their names and the file's beco
 | A folder that has pages, such as `docs/` | `docs/index.html`, a list of its pages, or `docs/index.folder.html` when there is a class `Docs::Index` |
 | A copied file, such as `docs/v1.x/logo.svg` | `docs/v1.x/logo.svg`, unchanged |
 
+In a link, write an escape for each character of a name that means something else in a URL, such as `%3F` for `?`: the page of `docs/ready?.md` is at `docs/ready%3F_md.html`.
+
 In your Markdown, link to the files, not to these addresses: [a link to `docs/guide.md` leads to its page](markdown.md#links-and-images). To link to a class, use its address, relative to the page: a link to `lib/shop/cart.rb` leads to a copy of the file, not to `Shop::Cart`.
 
 In a comment or an `.rdoc` file, an address leads from the comment's page, as with `rdoc`. One that starts with `/` leads from [the project's root](settings.md#the-projects-root) when a file is there, so `rdoc-image:/docs/chart.png` shows that image from a comment on any class. When there is no such file, or you [exclude](settings.md#exclude) it, the address leads from the root of your website, as with `rdoc`. So `{About us}[/about.html]` can lead to a page outside your docs, and RDoculous doesn't check that the page is there. To link to a heading of a Markdown file from any class, write `docs/guide.md@Set+up`, or `{setting up}[rdoc-ref:docs/guide.md@Set+up]` to choose the words.

@@ -38,5 +38,11 @@ class FolderIndexTest < Minitest::Test
 
   def test_puts_html_between_the_title_and_the_list = assert_match %r{\A<h1>examples/v1\.0</h1>\n<hr>\n<ul>}, index.with_under_title("<hr>\n").description
 
+  def test_leads_to_each_page_and_folder_whatever_they_are_called
+    pages = ["why? #1/100%", "why? #1/a&b/c"].map { RDoculous::Page.new(path: "#{it}_md.html", title: "X", file: "#{it}.md") }
+
+    assert_equal %w[100%25_md.html a%26b/index.html], RDoculous::FolderIndex.of(RDoculous::Folder.root(pages), PATHS).first.description.scan(/<a href="([^"]*)">/).flatten
+  end
+
   private def index = RDoculous::FolderIndex.of(ROOT, PATHS)[2]
 end

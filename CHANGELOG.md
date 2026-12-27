@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A link in the sidebar or in a folder's index leads to its page whatever the file is called. Before, it led nowhere when the file's path had a `?` or `#`, as in `docs/ready?.md`, and could lead nowhere with a `%`. So could the link in the index's Markdown copy.
 - A site has the same releases whatever your Git configuration is. Before, with `column.ui` or `column.tag` set to `always`, a build left out some or all of your releases without saying so.
 - In folio, and on a class's page in kumiko, code, a table, or a diagram in a list is as wide as it can be outside the list, less the list's indent. Before, it was no wider than the list's text, so a long command in a numbered step scrolled sideways beside empty space.
 
