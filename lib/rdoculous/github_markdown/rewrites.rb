@@ -8,7 +8,7 @@
 module RDoculous
   class GitHubMarkdown
     module Rewrites
-      KINDS = [FrontMatter, CodeBlock, VideoParagraph].freeze
+      KINDS = [FrontMatter, CodeBlock, VideoParagraph, CheckboxParagraph].freeze
 
       def self.rewrite(root) = root.tap { KINDS.each { |kind| kind.rewrite(root) } }
     end

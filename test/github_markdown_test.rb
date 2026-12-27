@@ -28,6 +28,23 @@ class GitHubMarkdownTest < Minitest::Test
 
   def test_renders_a_task_list = assert_includes html("- [x] Done\n"), %(<li><input type="checkbox" checked="" disabled="" /> Done</li>)
 
+  def test_puts_the_checkbox_of_a_task_between_blank_lines_in_its_paragraph
+    shown = html("- [ ] Brew\n\n- [x] Warm\n")
+
+    assert_includes shown, %(<li>\n<p><input type="checkbox" disabled="" /> Brew</p>\n</li>)
+    assert_includes shown, %(<li>\n<p><input type="checkbox" checked="" disabled="" /> Warm</p>\n</li>)
+  end
+
+  def test_puts_the_checkbox_of_a_task_in_the_first_of_its_paragraphs = assert_includes html("- [ ] Brew\n\n  Steep.\n"), %(<li>\n<p><input type="checkbox" disabled="" /> Brew</p>\n<p>Steep.</p>\n</li>)
+
+  def test_puts_the_checkbox_of_each_task_within_a_task_in_its_paragraph
+    shown = html("- [ ] Brew\n\n  - [x] Boil\n\n  - [ ] Pour\n\n- [ ] Drink\n")
+
+    assert_equal 4, shown.scan("<p><input").size
+  end
+
+  def test_leaves_the_checkbox_of_a_task_before_a_block_that_is_no_paragraph = assert_includes html("- [ ]\n\n      code\n\n- [ ] Brew\n"), %(<li><input type="checkbox" disabled="" /> \n<pre>)
+
   def test_renders_a_table = assert_includes html("| a |\n| - |\n| 1 |\n"), "<td>1</td>"
 
   def test_renders_a_strikethrough = assert_includes html("~~gone~~\n"), "<del>gone</del>"

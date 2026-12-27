@@ -853,7 +853,7 @@ body.folio {
 
 .folio-column :is(th, td):not([align], [style]) { text-align: left; }
 
-.folio-column li:has(> input[type="checkbox"]:first-child) { margin-left: -1.5em; list-style: none; }
+.folio-column li:has(> input[type="checkbox"]:first-child, > p:first-child > input[type="checkbox"]:first-child) { margin-left: -1.5em; list-style: none; }
 
 .folio-column input[type="checkbox"] {
   display: inline-grid;

@@ -36,6 +36,10 @@ class Commonmarker
     # where it was.
     def append_child: (Node child) -> void
 
+    # Adds +child+ as the first node directly in this node, and takes it out of
+    # where it was.
+    def prepend_child: (Node child) -> void
+
     # Yields this node, then each node inside it, in document order; without
     # a block, an enumerator of them.
     def walk: () -> Enumerator[Node, void]

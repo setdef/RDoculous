@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # A task of a list of a parsed document.
+    class TaskItem < Data
+      # The task's node.
+      attr_reader node: Commonmarker::Node
+
+      # The task of +node+.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Turns the node into a plain item of its list, and returns its checkbox,
+      # a node of HTML that the caller has to put in the item.
+      def give_up_checkbox: () -> Commonmarker::Node
+
+      private
+
+      def plain: () -> Commonmarker::Node
+
+      def adopt: (Commonmarker::Node item) -> void
+
+      def rendered: () -> Commonmarker::Node
+
+      def html: () -> String
+    end
+  end
+end

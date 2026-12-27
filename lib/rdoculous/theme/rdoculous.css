@@ -532,13 +532,14 @@ main .footnote-backref {
 
 /*
  * A task list, as GitHub draws it: each item's checkbox where its bullet
- * would be.
+ * would be. Between blank lines, the checkbox is in the item's first paragraph.
  */
-main li:has(> input[type="checkbox"]:first-child) {
+main li:has(> input[type="checkbox"]:first-child, > p:first-child > input[type="checkbox"]:first-child) {
   list-style: none;
 }
 
-main li > input[type="checkbox"]:first-child {
+main li > input[type="checkbox"]:first-child,
+main li > p:first-child > input[type="checkbox"]:first-child {
   margin: 0 0.2em 0.25em -1.4em;
   vertical-align: middle;
 }

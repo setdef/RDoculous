@@ -12,6 +12,8 @@ module RDoculous
 
       def bare? = !(tight_item? || checkbox? || backref?)
 
+      def beside_checkbox? = checkbox? && !tight_item?
+
       private def tight_item? = ITEMS.include?(parent.type) && parent.parent.list_tight
 
       private def checkbox? = parent.type == :taskitem && !node.previous_sibling

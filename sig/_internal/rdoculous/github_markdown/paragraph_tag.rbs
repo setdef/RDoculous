@@ -21,6 +21,10 @@ module RDoculous
       # checkbox or a footnote's way back.
       def bare?: () -> bool
 
+      # Whether the element exists and a task's checkbox belongs in it: whether
+      # the paragraph starts a task of a list that isn't tight.
+      def beside_checkbox?: () -> bool
+
       private
 
       def tight_item?: () -> bool

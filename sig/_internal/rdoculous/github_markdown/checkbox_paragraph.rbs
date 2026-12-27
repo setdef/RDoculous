@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # A paragraph of a parsed document that GitHub shows with a task's checkbox
+    # in it: the first of a task in a list with blank lines between its items.
+    class CheckboxParagraph < Data
+      # The paragraph's node.
+      attr_reader node: Commonmarker::Node
+
+      # Puts the checkbox of each such paragraph in the document of +root+
+      # inside it.
+      def self.rewrite: (Commonmarker::Node root) -> void
+
+      # The paragraphs in the document of +root+ that take a checkbox.
+      def self.all: (Commonmarker::Node root) -> Array[instance]
+
+      # The paragraph of +node+.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Whether a task's checkbox belongs in the paragraph.
+      def checkbox?: () -> bool
+
+      # Starts the paragraph with its task's checkbox. Call it only on a
+      # paragraph that takes one.
+      def show: () -> void
+    end
+  end
+end

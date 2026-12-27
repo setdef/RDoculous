@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- In a task list with blank lines between its items, each checkbox is on the line where its text starts, as on GitHub. Before, it was on a line of its own, above the text. There, the checkbox is now inside the item's first `<p>`, so a style sheet of yours that selects it as a child of its `<li>` has to select it in the `<p>` too.
 - In folio and kumiko, a window 320 pixels wide shows all of the front page's text. Before, folio cut off the word "documentation" in the heading, and both cut off a long name of a project or a version. A template of yours gets this too, when it links `style_sheets` and keeps the `rdoculous-front-page` class on its `<body>`.
 - A release with nothing to document, such as the tag of a commit from before your project had a README or any code, isn't on your site, and the build prints that it leaves it out. Before, the release had a folder without an `index.html`, and the front page and the version switcher led to it.
 

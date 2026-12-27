@@ -141,6 +141,10 @@ GitHub's file view shows YAML front matter as a table (checked 2026-12-17 on a f
 - **Anything but one mapping shows as its text,** so that none of it is lost. How GitHub shows such front matter hasn't been checked.
 - **comrak takes any block between two lines of `---` that opens a file for front matter,** a heading between two thematic breaks included (checked 2026-12-17 with commonmarker 3.0.1). How GitHub shows such a page hasn't been checked.
 
+### Task lists
+
+GitHub puts the checkbox of a task in a list with blank lines between its items inside the item's first paragraph (its Markdown API, checked 2026-12-27), so the box is on the text's line. commonmarker 3.0.1 writes it before the paragraph, where it takes a line of its own, and has no option to do otherwise. So RDoculous replaces such an item with a plain one and writes the checkbox into the paragraph. A style sheet could instead pull the paragraph up beside the box, but each theme and each project's style sheet would have to.
+
 ### Colors of code
 
 Blocks of Ruby go through RDoc's colorizer, which reads Prism's tokens. It follows the Ruby that RDoculous runs, where a grammar written for a text editor misreads syntax such as an endless `def`. Every other language goes through commonmarker's highlighter, which can write a grammar's scopes as classes; its inline styles would not pass the sanitizer. Each class gets the prefix `hl-`, because scope names such as `source` and `meta` are ordinary words that a theme's rules could match.
