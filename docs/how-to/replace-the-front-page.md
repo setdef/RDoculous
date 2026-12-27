@@ -28,6 +28,9 @@ You may not need one:
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
    <title><%= ERB::Util.h(name) %> documentation</title>
+   <%- scheme_scripts.each do |script| -%>
+   <script src="<%= ERB::Util.h(script) %>"></script>
+   <%- end -%>
    <%- style_sheets.each do |style_sheet| -%>
    <link rel="stylesheet" href="<%= ERB::Util.h(style_sheet) %>">
    <%- end -%>
@@ -83,7 +86,7 @@ Everything outside `<%` and `%>` is HTML, so put your website's header and foote
 
 - **[Paths start from the root of the docs site](../reference/front-page-template.md#variables).** To link to your website, write the whole address.
 - **Images** need a whole address too. RDoculous doesn't copy a file that only the template shows.
-- **To drop the theme's look,** take out the loop over `style_sheets`, and link your website's style sheet.
+- **To drop the theme's look,** take out the loops over `scheme_scripts` and `style_sheets`, and link your website's style sheet.
 - **[Escape what you write from a variable](../reference/front-page-template.md#rules),** with `ERB::Util.h`, as here. ERB doesn't do it for you.
 
 [The front page template](../reference/front-page-template.md) has every variable, what each version can tell you, and how to add the "Copy as Markdown" action.

@@ -9,7 +9,7 @@ require_relative "support/parts"
 class LookTest < Minitest::Test
   Restyled = Class.new(RDoculous::Theme) do
     def self.style_sheets = %w[/themes/restyled.css]
-    def self.head_links(docs) = RDoculous::Theme::HeadLinks.new(style_sheets: [docs.join("restyled.css")])
+    def self.head_links(docs) = RDoculous::Theme::HeadLinks.new(scheme_scripts: [], style_sheets: [docs.join("restyled.css")])
   end
 
   def test_renders_with_rdoculous_s_theme_and_no_other_style_sheet_by_default = assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: []), look.style
@@ -31,6 +31,13 @@ class LookTest < Minitest::Test
   def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css v1.2/custom.css], style(RDoculous::Theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).style_sheets
 
   def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).head_links(RDoculous::SiteFolder::ROOT).style_sheets
+
+  # Aliki's dark colors are under an attribute that only a script can set.
+  def test_links_aliki_s_color_scheme_script_from_the_folder_of_the_docs = assert_equal %w[v1.2/js/theme-toggle.js], style(RDoculous::Theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).scheme_scripts
+
+  def test_links_no_color_scheme_script_for_a_theme_whose_style_sheets_follow_the_system = [RDoculous::Theme::Folio, RDoculous::Theme::Kumiko].each do |theme|
+    assert_empty style(theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).scheme_scripts, theme.basename
+  end
 
   def test_copies_the_project_s_style_sheets_where_the_block_says = assert_equal %w[/site/custom.css], style(RDoculous::Theme).copied { |sheets| sheets.map { it.sub("/sheets", "/site") } }.sheets
 

@@ -21,6 +21,9 @@ SPDX-SnippetCopyrightText: 2026 setdef
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= ERB::Util.h(name) %></title>
+<%- scheme_scripts.each do |script| -%>
+<script src="<%= ERB::Util.h(script) %>"></script>
+<%- end -%>
 <%- style_sheets.each do |style_sheet| -%>
 <link rel="stylesheet" href="<%= ERB::Util.h(style_sheet) %>">
 <%- end -%>
@@ -50,9 +53,10 @@ SPDX-SnippetCopyrightText: 2026 setdef
 | - | - |
 | `name` | The project's name |
 | `versions` | Every version of the site: trunk, then the releases, highest first |
+| `scheme_scripts` | The paths of the scripts that give the page the color scheme of the latest version's pages. The default theme has one. `folio` and `kumiko` have none, since their style sheets follow the reader's system |
 | `style_sheets` | The paths of the style sheets that the latest version's pages link, yours last |
 | `canonical_url` | The page's address under [`canonical-root`](settings.md#canonical-root), or `nil` without that setting |
-| `markdown_actions` | The HTML of the "Copy as Markdown" and "View as Markdown" actions; copying needs the script in the example |
+| `markdown_actions` | The HTML of the "Copy as Markdown" and "View as Markdown" actions; copying needs `rdoculous.js`, as in the example |
 
 Paths start from the site's root.
 

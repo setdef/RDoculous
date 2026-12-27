@@ -47,6 +47,8 @@ class SiteTest < Minitest::Test
     stylesheets(read("index.html")).each { assert_path_exists File.join(output, it) }
   end
 
+  def test_has_the_script_that_its_index_sets_the_color_scheme_with = assert_path_exists(File.join(output, read("index.html")[/<script src="([^"]*theme-toggle[^"]*)"/, 1]))
+
   def test_leads_latest_to_the_docs_of_the_newest_release = %w[index.html doc/guide_md.html examples/cart/app_rb.html].each do |page|
     assert_equal read("v1.2/#{page}").sub(%r{<nav class="rdoculous-versions".*?</nav>}m, ""), read("latest/#{page}").sub(%r{<nav class="rdoculous-versions".*?</nav>}m, ""), page
     assert_includes read("latest/#{page}"), "Release 1.2.1." if page == "index.html"

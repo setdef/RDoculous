@@ -3,8 +3,8 @@
 
 module RDoculous
   # An ERB template of the site's front page. Its locals are name, the
-  # project's; versions, each an Index::Entry; style_sheets, paths from the
-  # root; and canonical_url, or nil.
+  # project's; versions, each an Index::Entry; scheme_scripts and style_sheets,
+  # paths from the root; canonical_url, or nil; and markdown_actions, as HTML.
   class IndexTemplate < Data
     # RDoculous' template, for a project that doesn't give one.
     DEFAULT: IndexTemplate

@@ -22,6 +22,10 @@ class IndexTest < Minitest::Test
 
   def test_loads_the_script_of_a_version_s_docs = assert_includes front_page, %(<script src="trunk/rdoculous.js?v=#{RDoculous::VERSION}" data-libraries="libraries" defer></script>)
 
+  # Before the style sheets, as on the pages, so that nothing paints in the
+  # other color scheme first.
+  def test_sets_the_color_scheme_with_the_script_of_the_latest_version_s_pages = assert_match %r{<script src="v1\.2/js/theme-toggle\.js"></script>\n<link href=}, front_page
+
   def test_leads_to_the_llms_txt_that_covers_it = assert_includes front_page, '<link rel="describedby" href="llms.txt">'
 
   private def front_page = Dir.mktmpdir do |site|

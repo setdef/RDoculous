@@ -6,6 +6,9 @@
 <title><%= ERB::Util.h(name) %> documentation</title>
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="describedby" href="llms.txt">
+<%- scheme_scripts.each do |script| -%>
+<script src="<%= ERB::Util.h(script) %>"></script>
+<%- end -%>
 <%- style_sheets.each do |style_sheet| -%>
 <link href="<%= ERB::Util.h(style_sheet) %>" rel="stylesheet">
 <%- end -%>

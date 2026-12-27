@@ -412,6 +412,8 @@ Traps:
 
 The front page is HTML that RDoculous writes outside RDoc's templates, since Aliki's layout assumes a header and a sidebar. A test keeps its style sheets the same as those of the latest version's pages.
 
+The front page takes its color scheme as those pages do, so that a reader doesn't pass from a light page to a dark one. Folio's and kumiko's style sheets follow the reader's system by themselves. Aliki's have the dark colors under `data-theme="dark"`, where a project's style sheet [puts its own](../how-to/match-your-website.md#use-your-color), so the front page loads Aliki's script, which sets that attribute. A media query that repeated Aliki's colors would leave out the project's.
+
 A project can replace it with an ERB template, because a style sheet can't add markup such as a website's navigation. It is the one file of a project whose Ruby RDoculous runs, in the same process. RDoculous reads it from the commit that `HEAD` points to, never from a release, and loads nothing else of the project. RDoculous's template has the same locals, so it is an example.
 
 ## The output folder
