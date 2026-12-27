@@ -89,10 +89,8 @@ jobs:
   # release in the changelog. The jobs below do again only what such a commit
   # changes. Otherwise kind is empty, and they do everything
   # (docs/contributors/releasing.md).
-  #
-  # On a bisect/ branch, they do everything for these commits too. There the
-  # build cop looks for the commit that broke trunk, and a job or step that
-  # GitHub skipped doesn't show whether the commit fails it.
+  # In a run for a bisect/ branch, where the build cop tries a commit, proven
+  # is false and kind is empty for every commit.
   proven:
     name: Proven already
     uses: setdef/Cutter/.github/workflows/proven.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
@@ -117,7 +115,7 @@ jobs:
   app:
     name: Gate and app (${{ matrix.platform }})
     needs: proven
-    if: ${{ github.ref_type != 'tag' && (needs.proven.outputs.kind != 'record' || startsWith(github.ref_name, 'bisect/')) }}
+    if: ${{ github.ref_type != 'tag' && needs.proven.outputs.kind != 'record' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -176,7 +174,7 @@ jobs:
         run: bin/setup
 
       - name: Run the gate
-        if: ${{ needs.proven.outputs.proven != 'true' || startsWith(github.ref_name, 'bisect/') }}
+        if: ${{ needs.proven.outputs.proven != 'true' }}
         run: mise x -- bundle exec rake
 
       # On the runner for every row, since the container mounts the checkout.
@@ -290,7 +288,7 @@ jobs:
     name: App (arm64-darwin)
     needs: proven
     # As in the app job.
-    if: ${{ github.ref_type != 'tag' && (needs.proven.outputs.kind != 'record' || startsWith(github.ref_name, 'bisect/')) }}
+    if: ${{ github.ref_type != 'tag' && needs.proven.outputs.kind != 'record' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

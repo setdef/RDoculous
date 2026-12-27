@@ -57,7 +57,7 @@ Otherwise a run does everything, as when someone pushed while the run before wen
 
 CI's `proven` job, which is Cutter's proven-commit workflow, tells these apart. It compares each file of the commit with its parent's, so a commit that only has the message of one of Cutter's gets a whole run.
 
-On a `bisect/` branch, a run does everything, whatever `proven` says. The build cop looks there for the commit that broke trunk, and checks that the failed jobs pass on the commit before it, which a job or step that GitHub skipped can't show. The commit before the first push after a release is Cutter's record commit, so if CI skipped the apps there, the build cop would revert nothing, and trunk would stay red.
+On a `bisect/` branch, `proven` is always `false`, so a run there does everything. The build cop pushes such a branch to see a commit's jobs do their work while it looks for the commit that broke trunk, and a job that skipped its work would pass there without a test.
 
 Gate doesn't run for Cutter's version and record commits, since each run would test the release's code again. Cutter would start it there if `.config/cutter.yml` had its name as the per-push workflow, so the build cop gets the name from `build-cop.yml` instead. When the first push after a release breaks trunk, the commit before it then has no Gate run to compare with, and the build cop waits for CI's run of the push.
 
