@@ -6,8 +6,8 @@ module RDoculous
     # Cleans a rendered page's HTML of what GitHub would remove. It satisfies
     # GitHubMarkdown::_Sanitizer.
     class Sanitizer
-      @relative: HTMLPipeline
-      @pipeline: HTMLPipeline
+      # What each cleaning does, in order.
+      @steps: Array[HTMLPipeline]
 
       # The filters of a page, in order.
       FILTERS: Array[HTMLPipeline::NodeFilter]
@@ -16,8 +16,9 @@ module RDoculous
       # by default those of a page.
       def initialize: (?Hash[Symbol, untyped] allowlist, ?filters: Array[HTMLPipeline::NodeFilter]) -> void
 
-      # +html+ without what the allowlist and the filters remove. The filters
-      # take +context+, which those of a page don't need.
+      # +html+ without what the allowlist and the filters remove, so that
+      # cleaning it again changes nothing. The filters take +context+, which
+      # those of a page don't need.
       def clean: (String html, **untyped context) -> String
     end
   end

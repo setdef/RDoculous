@@ -10,12 +10,19 @@ module RDoculous
     class Sanitizer
       FILTERS = [Classes.new, *Screen.all, Clobbering.new, Screen.new(Note::SELECTOR, Note)].freeze
 
-      def initialize(allowlist = Allowlist::CONFIG, filters: FILTERS)
-        @relative = HTMLPipeline.new(sanitization_config: nil, node_filters: [RelativeUrls.new(allowlist)])
-        @pipeline = HTMLPipeline.new(sanitization_config: allowlist, node_filters: filters)
-      end
+      def initialize(allowlist = Allowlist::CONFIG, filters: FILTERS) = @steps = [
+        HTMLPipeline.new(sanitization_config: nil, node_filters: [RelativeUrls.new(allowlist)]),
+        HTMLPipeline.new(sanitization_config: allowlist, node_filters: filters),
+        ]
 
-      def clean(html, **context) = @pipeline.call(@relative.call(html).fetch(:output), context:).fetch(:output)
+      def clean(html, **context)
+        cleaned = @steps.reduce(html) { |text, step| step.to_html(text, context:) }
+
+        # selma reads what follows an <svg> or a <math> as text where a browser
+        # reads tags, once selma has removed the <svg>. When a cleaning removes
+        # nothing, the two read the same HTML.
+        (cleaned == html) ? html : clean(cleaned, **context)
+      end
     end
   end
 end

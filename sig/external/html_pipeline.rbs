@@ -9,8 +9,8 @@ class HTMLPipeline
   # +node_filters+ on each element they select, in one pass.
   def initialize: (sanitization_config: Hash[Symbol, untyped]?, ?node_filters: Array[NodeFilter]) -> void
 
-  # The result of the pipeline on +text+; its :output is the HTML.
-  def call: (String text, ?context: Hash[Symbol, untyped]) -> Hash[Symbol, untyped]
+  # The HTML that the pipeline makes of +text+.
+  def to_html: (String text, ?context: Hash[Symbol, untyped]) -> String
 
   # The filter that sanitizes HTML.
   class SanitizationFilter

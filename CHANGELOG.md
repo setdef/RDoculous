@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **RDoculous 0.2.0 to 0.14.0 could keep a script that is hidden in the raw HTML of a `.md` file, and it ran for everyone who opened the page.** They removed scripts and handlers such as `onclick`, but missed those that come after `<![CDATA[` in or after an `<svg>` or a `<math>`.
+  - **Who is affected:** you, if someone you don't trust could change a `.md` file on your site, as with a pull request that you merged without reading its raw HTML. An old release on your site counts too.
+  - **What to look for:** `<![CDATA[` in your `.md` files, outside code. `git grep -nF '<![CDATA[' HEAD $(git tag) -- '*.md'` lists each place, with its release.
+  - **What to do:** build again with this version, which cleans the pages of old releases too, and replace the whole site on your web server. If you found a script, it could read and change whatever a reader's browser keeps for your site's address, such as a sign-in.
+
 ## [0.14.0] - 2026-12-27
 
 ### Changed

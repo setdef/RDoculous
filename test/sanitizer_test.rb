@@ -88,6 +88,8 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_script_with_its_text = assert_equal "<p>Text.</p>", clean("<script>steal()</script><p>Text.</p>")
 
+  def test_cleans_html_so_that_cleaning_it_again_changes_nothing = "<svg/>\n<![CDATA[><b onclick='steal()'>Text.</b>".then { assert_equal clean(it), clean(clean(it)) }
+
   def test_removes_a_frame = assert_equal "", clean(%(<iframe src="https://example.com"></iframe>))
 
   VIDEO = "https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef"
