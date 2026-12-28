@@ -18,11 +18,13 @@ module ThemedDocs
     "examples/cart/app.rb" => "require \"shop\"\n\n# Prints the cart.\nclass CartApp\n  def run = puts(Shop.cart)\nend\n",
   }.freeze
 
-  TRUNK = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES)
-  NEWEST = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES)
-  OLDER = VersionInMemory.new("v1.1.0", RDoculous::SiteFolder.new(["v1.1"]), FILES)
-
   SIDEBAR = RDoculous::Sidebar.new(hidden: [], sections: RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))]))
+
+  SOURCES = RDoculous::Sources::DEFAULT.with(sections: SIDEBAR.sections)
+
+  TRUNK = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), FILES, sources: SOURCES)
+  NEWEST = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES, sources: SOURCES)
+  OLDER = VersionInMemory.new("v1.1.0", RDoculous::SiteFolder.new(["v1.1"]), FILES, sources: SOURCES)
 
   PAGES = %w[index.html README_md.html Shop.html doc/guide_md.html doc/tour/start_md.html doc/tour/plain_md.html doc/index.html doc/tour/index.html examples/index.html examples/cart/index.html examples/cart/README_md.html examples/cart/app_rb.html].freeze
 end

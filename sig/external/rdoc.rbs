@@ -11,20 +11,21 @@ module RDoc
   # Runs RDoc: parses a project's files and writes its docs.
   class RDoc
     prepend ::RDoculous::FlaglessOutput
-    prepend ::RDoculous::Listing::Gathering
-    include ::RDoculous::Trial::Parsing
+    prepend ::RDoculous::VersionRun
+
+    @options: Options
+    @store: Store
+
+    # A runner without settings or a store.
+    def initialize: () -> void
 
     # Sets the settings that the run follows.
-    def options=: (Options | ::RDoculous::RDocOptions::ForAChoice options) -> void
+    def options=: (Options options) -> void
 
     # The path of each file that RDoc parses in +files+, files and folders,
     # as the run's settings say: a folder's .document lists its files, or
     # else RDoc takes every file in it that it can parse.
     def gather_files: (Array[String] files) -> Array[String]
-
-    # +files+, each a path with when it was last written, without those of the
-    # types that RDoc drops, such as .erb and .yml.
-    def remove_unparseable: (Hash[String, Time?] files) -> Hash[String, Time?]
 
     # Reads the file at +filename+ into the store, and returns it, or nil for a
     # file that RDoc passes over, such as one that isn't text.
@@ -32,6 +33,9 @@ module RDoc
 
     # The path of +filename+ from the root of the run's files.
     def relative_path_for: (String filename) -> String
+
+    # Writes the pages of the files that RDoc has parsed.
+    def generate: () -> void
 
     # Parses the files that +options+ name, and writes their docs as +options+
     # say.
@@ -72,6 +76,8 @@ module RDoc
   # The settings of one run of RDoc.
   class Options
     prepend ::RDoculous::Placement
+    prepend ::RDoculous::RootedOptions
+    prepend ::RDoculous::FolderOfPages
 
     # The settings in .rdoc_options in the current folder, or RDoc's
     # defaults without the file. Raises Error when the file isn't RDoc's
@@ -125,17 +131,21 @@ module RDoc
     # in place of these.
     def override: (Hash[String, untyped] map) -> void
 
-    # Reads RDoc's command line, +argv+, into these settings.
-    def parse: (Array[String] argv) -> void
+    # Reads RDoc's command line, +argv+, into these settings, and returns them.
+    def parse: (Array[String] argv) -> self
 
-    # Makes the settings ready for a run, once #parse has read its arguments.
-    def finish: () -> void
+    # Makes the settings ready for a run, once #parse has read its arguments, and
+    # returns them.
+    def finish: () -> self
+
+    # Whether RDoc leaves out its progress and its counts.
+    def quiet: () -> bool
 
     # The files and folders that the run's arguments give.
     def files: () -> Array[String]
 
-    # The file of the main page, relative to the root.
-    def main_page: () -> String?
+    # The file of the main page, relative to the root, or nil without one.
+    attr_accessor main_page: String?
 
     # The folder RDoc writes the docs into.
     def op_dir: () -> String
@@ -709,7 +719,7 @@ module RDoc
       # The reader of the directives in the file +input_file_name+, which looks
       # for an included file beside that file and then in each of
       # +include_path+.
-      def initialize: (String input_file_name, ::RDoculous::IncludePath include_path) -> void
+      def initialize: (String input_file_name, Array[String] include_path) -> void
 
       # The text of the file given as +name+ in an :include: directive, with
       # +indent+ before each line, read as +encoding+, or an empty string,

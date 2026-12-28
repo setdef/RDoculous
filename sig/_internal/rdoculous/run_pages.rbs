@@ -42,6 +42,10 @@ module RDoculous
     # to and that has no page.
     def linked_files: () -> Array[String]
 
+    # Those of +paths+, from the project's root, that a link or an image puts on
+    # the site (PublishableFiles#among).
+    def published: (Array[String] paths) -> Array[String]
+
     # What the run leaves out and why, a sentence for each (LeftOut).
     def left_out: () -> Array[String]
   end

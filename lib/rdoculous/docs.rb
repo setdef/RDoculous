@@ -6,11 +6,9 @@
 #++
 
 module RDoculous
-  class Docs < Data.define(:version, :files, :sections)
+  class Docs < Data.define(:version, :documented)
     include Part
 
-    def self.of(version, files, look) = new(version:, files:, sections: look.sidebar.sections)
-
-    def main_page = version.main_page
+    def initialize(version:, documented: NoFile) = super
   end
 end

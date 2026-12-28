@@ -105,8 +105,6 @@ class ListingTest < Minitest::Test
 
   def test_includes_a_file_from_the_root_of_the_version_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: NOTES.txt\nputs 1\n", files: { "NOTES.txt" => "From the root.\n" }), "<p>From the root.</p>"
 
-  def test_includes_a_file_without_a_page_in_the_leading_comment = assert_includes html_of("# Prints the cart.\n#\n# :include: notes.txt\nputs 1\n", part: Parts.examples(all: { "examples/cart/notes.txt" => "Run it with <tt>ruby</tt>.\n" })), "<p>Run it with <code>ruby</code>.</p>"
-
   def test_stops_at_a_file_the_leading_comment_includes_from_outside_the_version
     error = assert_raises(RDoculous::Error) { html_of("# Prints the cart.\n#\n# :include: ../../../secret.txt\nputs 1\n", files: { "../secret.txt" => "A secret.\n" }) }
 
@@ -142,21 +140,14 @@ class ListingTest < Minitest::Test
   def test_says_nothing_of_a_binary_file_without_its_type_in_with_files = assert_empty parsed({ "examples/logo.png" => "\x89PNG\x00".b }, listed: %w[.rb]).last.left_out
 
   # The pages that a run of +files+ writes, and its store.
-  private def parsed(files, listed:) = Dir.mktmpdir do |parent|
-    root = File.realpath(parent)
-    paths = files.map do |file, bytes|
-      File.join(root, file).tap do
-        FileUtils.mkdir_p(File.dirname(it))
-        File.binwrite(it, bytes)
-      end
-    end
+  private def parsed(files, listed:)
     section = RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "examples/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.new(extensions: listed)))
-    rdoc = RDoc::RDoc.new
-    rdoc.options = RDoc::Options.new.tap { it.place(Parts.docs(documented: Set[], sections: RDoculous::Sections.new(all: [section]))) }
-    rdoc.options.root = Pathname(root)
-    rdoc.options.verbosity = 0
-    rdoc.store = RDoc::Store.new(rdoc.options)
-    [rdoc.parse_files(paths).map(&:relative_name).sort, rdoc.store]
+    part = Parts.docs(all: files, sections: RDoculous::Sections.new(all: [section]))
+    RDoculous::Worktree.of(part.version) do |folder|
+      rdoc = RDoc::RDoc.new.tap { it.options = part.options.parse(["--quiet", "--root", folder, folder]) }
+      rdoc.store = RDoc::Store.new(rdoc.options)
+      [rdoc.parse_files(rdoc.options.files).map(&:relative_name).sort, rdoc.store]
+    end
   end
 
   # RDoc::Parser.for reads the file on disk, to tell whether it is binary.
@@ -166,13 +157,13 @@ class ListingTest < Minitest::Test
       FileUtils.mkdir_p(File.dirname(File.join(run, file)))
       File.write(File.join(run, file), text)
     end
-    path = File.join(run, name)
-    options = RDoc::Options.new(options).tap { it.place(part) }
-    options.root = Pathname(run)
-    options.rdoc_include = [run]
-    top_level = RDoc::Store.new(options).add_file(path, relative_name: name)
-    made = RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))
-    block_given? ? yield(made) : made
+    Dir.chdir(run) do
+      options = RDoc::Options.new(options).tap { it.place(part) }
+      options.rdoc_include = [run]
+      top_level = RDoc::Store.new(options).add_file(name)
+      made = RDoc::Parser.for(top_level, source, options, RDoc::Stats.new(top_level.store, 1, 0))
+      block_given? ? yield(made) : made
+    end
   end
 
   # The scan reads included files, so it comes before the folder is deleted.

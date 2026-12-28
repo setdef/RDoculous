@@ -5,6 +5,7 @@
 
 require_relative "../test_helper"
 require_relative "../support/counting_git"
+require_relative "../support/rdoc_choice"
 require_relative "../support/shop"
 
 class ReleaseTest < Minitest::Test
@@ -28,12 +29,12 @@ class ReleaseTest < Minitest::Test
       "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
       "sig/examples/cart/app.rbs" => "# The cart example.\nclass CartApp\nend\n",
     },
-    release("v1.1.0").files
+    RDocChoice.files(release("v1.1.0"))
   )
 
-  def test_reads_the_file_the_main_page_names_with_the_files_the_docs_are_built_from = assert_equal "# A test.\n", release("v1.1.0", main_page: "test/shop_test.rb").files.fetch("test/shop_test.rb")
+  def test_reads_the_file_the_main_page_names_with_the_files_the_docs_are_built_from = assert_equal "# A test.\n", RDocChoice.files(release("v1.1.0", main_page: "test/shop_test.rb")).fetch("test/shop_test.rb")
 
-  def test_reads_no_file_the_docs_aren_t_built_from_without_a_main_page = refute_includes release("v1.1.0").files, "test/shop_test.rb"
+  def test_reads_no_file_the_docs_aren_t_built_from_without_a_main_page = refute_includes RDocChoice.files(release("v1.1.0")), "test/shop_test.rb"
 
   def test_gives_the_release_the_main_page = assert_equal RDoculous::MainPage.new(names: ["profile/README.md"]), release("v1.1.0", main_page: "profile/README.md").main_page
 
@@ -45,8 +46,8 @@ class ReleaseTest < Minitest::Test
   def test_lists_the_tag_once_for_the_files_and_the_copies_of_a_build
     git = CountingGit.new(Shop.repository.root)
     release = release_at(git, RDoculous::Release::Tag.new("v1.1.0", "1.1.0"))
-    release.files
-    release.copies(%w[doc/images/cart.png])
+    RDocChoice.files(release)
+    release.given(%w[doc/images/cart.png])
 
     assert_equal 1, git.tree_listings
   end

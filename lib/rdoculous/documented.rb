@@ -7,22 +7,16 @@
 
 module RDoculous
   module Documented
-    def files = read(chosen_paths)
-
-    def copies(paths) = read(publishable.among(paths))
-
     def given(paths) = read(publishable.given(paths))
 
-    def publishable = PublishableFiles.new(listed:, sources:, withheld: WithheldFiles.new(doubtful:, documented:))
+    def publishable(documented = NoFile) = PublishableFiles.new(listed:, sources:, withheld: WithheldFiles.new(doubtful:, documented:))
 
-    def supplies = Supplies.of(self)
+    def chosen(documented, main_page) = ChosenFiles.new(sources:, main_page:, documented:, doubtful:).among(listed).sort
+
+    def excluded = listed.select { sources.excludes?(it) }
 
     def summary = Gemspecs.new(version: self).summary
 
-    def main_page = sources.main_page.or(*rdoc_options.main_pages)
-
-    # A choice goes through the settings' patterns for every file of a version,
-    # and more than one question rests on it, so a version keeps its choice.
-    private def chosen_paths = @chosen_paths ||= ChosenFiles.new(sources:, main_page:, documented:, doubtful:).among(listed)
+    def main_page = sources.main_page
   end
 end

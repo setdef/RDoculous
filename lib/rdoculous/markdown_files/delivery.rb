@@ -20,7 +20,7 @@ module RDoculous
 
       private def destinations = Destinations.of(version, run.paths - clashes)
 
-      private def clashes = Clashes.new(run:, version:).pages
+      private def clashes = Clashes.new(run:).pages
     end
   end
 end

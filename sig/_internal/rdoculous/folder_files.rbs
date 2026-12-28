@@ -29,10 +29,6 @@ module RDoculous
     # The path of each file, by FolderListing. The list is made once.
     def listed: () -> Array[String]
 
-    # The path of each file that RDoc chooses in the folder with +options+, and
-    # that #listed has. Raises Error when RDoc can't read the options.
-    def documented: (RDocOptions options) -> Array[String]
-
     # HiddenFiles, since nothing tells which of them are for others to see.
     def doubtful: () -> singleton(HiddenFiles)
 

@@ -175,22 +175,7 @@ class ThemeTest < Minitest::Test
 end
 
 class ThemeOfAMainPageInAFolderTest < Minitest::Test
-  MAIN = Struct.new(:files) do
-    def main_page = RDoculous::MainPage.new(names: ["profile/README.md"])
-    def copies(paths) = files.slice(*paths)
-    def hosting = RDoculous::NoHosting::NONE
-    def surroundings = RDoculous::Surroundings::NONE
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def documented = files
-    def publishable = RDoculous::PublishableFiles.new(listed: files.keys, sources: RDoculous::Sources::DEFAULT)
-    def supplies = RDoculous::Supplies::NONE
-    def summary = nil
-    def released? = true
-    def label = "trunk"
-    def folder = RDoculous::SiteFolder.new(["trunk"])
-  end
-
-  VERSION = MAIN.new({ "profile/README.md" => "# Profile\n\nAbout me.\n", "doc/guide.md" => "# Guide\n" })
+  VERSION = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "profile/README.md" => "# Profile\n\nAbout me.\n", "doc/guide.md" => "# Guide\n" }, sources: ThemedDocs::SOURCES.with(main_page: RDoculous::MainPage.new(names: ["profile/README.md"])))
 
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")
@@ -210,7 +195,7 @@ class ThemeOfAMainPageInAFolderTest < Minitest::Test
 end
 
 class ThemeOfOneVersionTest < Minitest::Test
-  VERSION = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES)
+  VERSION = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES, sources: ThemedDocs::SOURCES)
 
   def setup
     @site = Dir.mktmpdir("rdoculous-theme-test-")

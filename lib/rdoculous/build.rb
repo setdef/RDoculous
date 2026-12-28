@@ -10,8 +10,13 @@ module RDoculous
     def run
       checkout = Checkout.at(folder, output:)
       checkout.announce(console)
+      build(checkout)
+    end
+
+    private def build(checkout)
+      quiet = RDocOpt.quiet?(checkout.root)
       site(checkout).build
-      console.finish
+      console.finish unless quiet
     end
 
     private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output:, console:)

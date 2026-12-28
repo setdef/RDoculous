@@ -7,10 +7,10 @@
 
 module RDoculous
   module MarkdownFiles
-    class Clashes < Data.define(:run, :version)
+    class Clashes < Data.define(:run)
       def pages = by_file.slice(*copied).values.to_set
 
-      private def copied = version.copies(linked).keys
+      private def copied = run.published(linked)
 
       private def linked
         # The run notes these as it writes its pages, so the list is complete

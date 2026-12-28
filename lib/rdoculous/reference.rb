@@ -24,6 +24,6 @@ module RDoculous
       @publication.publish(@run.render(docs, into), into)
     end
 
-    private def docs = Docs.of(@version, @version.files, @look)
+    private def docs = Docs.new(version: @version)
   end
 end

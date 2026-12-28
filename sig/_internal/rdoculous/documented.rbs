@@ -7,9 +7,6 @@ module RDoculous
     # The path of each of the version's files, from the project's root.
     def listed: () -> Array[String]
 
-    # The path of each file that RDoc chooses in the version.
-    def documented: () -> Set[String]
-
     # The version's files that can be private.
     def doubtful: () -> _PathSet
 
@@ -26,36 +23,26 @@ module RDoculous
 
   # Which of a version's files its docs are built from and hold.
   module Documented : _Versioned
-    @chosen_paths: Array[String]?
-
-    # The contents of each file the docs are built from, by its path in the
-    # version.
-    def files: () -> Hash[String, String]
-
-    # The contents of each of +paths+ that a link or an image puts on the site,
-    # by its path (PublishableFiles#among).
-    def copies: (Array[String] paths) -> Hash[String, String]
-
     # The contents of each of +paths+ that an option or a setting puts on the
     # site, by its path (PublishableFiles#given).
     def given: (Array[String] paths) -> Hash[String, String]
 
-    # The version's files that the settings don't exclude.
-    def publishable: () -> PublishableFiles
+    # The version's files that the settings don't exclude. A link alone doesn't put
+    # one that can be private on the site, unless it is among +documented+, the
+    # files that RDoc chooses, by default none.
+    def publishable: (?_PathSet documented) -> PublishableFiles
 
-    # The files that RDoc needs besides those that the docs are built from.
-    def supplies: () -> Supplies
+    # The path of each file that the docs are built from, in order, when RDoc
+    # chooses +documented+ (ChosenFiles).
+    def chosen: (_PathSet documented, MainPage main_page) -> Array[String]
+
+    # The path of each file that the settings exclude.
+    def excluded: () -> Array[String]
 
     # Gemspecs#summary of the version.
     def summary: () -> String?
 
-    # The version's choice of a main page: the settings', then its RDoc
-    # options'.
+    # The choice of a main page in the settings.
     def main_page: () -> MainPage
-
-    private
-
-    # The path of each file the docs are built from, chosen once.
-    def chosen_paths: () -> Array[String]
   end
 end

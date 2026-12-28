@@ -27,9 +27,7 @@ module RDoculous
 
       private def options(arguments) = parsed(arguments).tap { render_with_look(it) }
 
-      private def parsed(arguments) = part.options.tap { it.parse(with_look(arguments)) }
-
-      private def with_look(arguments) = [*look.arguments(part), *arguments]
+      private def parsed(arguments) = part.options.parse([*look.arguments(part), *arguments])
 
       private def render_with_look(options)
         options.generator = factory

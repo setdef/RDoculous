@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What FolderOfPages needs of the options of a run.
+  interface _WithPageDir
+    # The files and folders for RDoc to read.
+    def files: () -> Array[String]
+
+    # The file of the main page, or nil without one.
+    def main_page: () -> String?
+
+    # The folder of the pages, as RDoc's option gives it, or nil without one.
+    def page_dir: () -> String?
+
+    # The folder that the run's files are under.
+    def root: () -> Pathname
+  end
+
+  # Has RDoc read the folder that its page_dir option gives as it does otherwise,
+  # but for the names of the files in it. RDoc takes the folder off them, and
+  # RDoculous leaves each the file's path from the project's root.
+  module FolderOfPages : _WithPageDir
+    @page_dir: String?
+    @pages_folder: PagesFolder?
+
+    # The folder, once #finish has run. It doesn't have any files without the
+    # option, or when the option gives the root itself or a folder outside it.
+    def pages_folder: () -> PagesFolder
+
+    # The paths from the root that the main page in the options can mean, the
+    # preferred one first: its path, and its name in the folder.
+    def main_pages: () -> Array[String]
+
+    private
+
+    def finish_page_dir: () -> void
+
+    def add_pages: (String folder) -> void
+
+    def project: () -> FolderPath
+  end
+end

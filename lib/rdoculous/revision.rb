@@ -19,8 +19,6 @@ module RDoculous
     # Whoever committed a file chose who can see it.
     def doubtful = NoFile
 
-    def documented(options) = Worktree.holding(read(listed)) { it.documented(options) }
-
     def read(paths) = tree.slice(paths).read(@git)
 
     def rdoc_options = @rdoc_options ||= RDocOptions.new(read([RDocOptions::PATH]).values.join)

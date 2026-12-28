@@ -13,7 +13,7 @@ module RDoculous
 
     def page_files = markdown.page_files
 
-    private def linked = version.copies(run.linked_files)
+    private def linked = version.read(run.published(run.linked_files))
 
     private def markdown = MarkdownFiles::Delivery.new(run:, version:, look:)
   end

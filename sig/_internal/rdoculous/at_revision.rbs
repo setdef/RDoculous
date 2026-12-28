@@ -13,14 +13,8 @@ module RDoculous
 
   # What a version has as its revision has it.
   module AtRevision : _Revised
-    @documented: Set[String]?
-
     # The path of each of the version's files, from the project's root.
     def listed: () -> Array[String]
-
-    # The path of each file that RDoc chooses in the version. RDoc chooses once.
-    # Raises Error when RDoc can't read the version's options.
-    def documented: () -> Set[String]
 
     # The contents, as bytes, of each of +paths+ that the version has, by its
     # path.

@@ -35,8 +35,6 @@ module RDoculous
 
       def parsed: (Array[String] arguments) -> RDoc::Options
 
-      def with_look: (Array[String] arguments) -> Array[String]
-
       def render_with_look: (RDoc::Options options) -> void
     end
   end

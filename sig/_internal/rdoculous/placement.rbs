@@ -15,15 +15,15 @@ module RDoculous
     # The repository around the project's root.
     def surroundings: () -> Surroundings
 
-    # The contents, as bytes, of each of +paths+ that the version has, by its
-    # path, whether or not the settings exclude it.
-    def read: (Array[String] paths) -> Hash[String, String]
-
-    # The folder that the version's RDoc options give for its pages.
-    def pages_folder: () -> PagesFolder
-
     # The version's files that the settings don't exclude.
     def publishable: () -> PublishableFiles
+
+    # The path of each of the version's files that the settings exclude.
+    def excluded: () -> Array[String]
+
+    # The path of each file for the run with +options+ to read, when RDoc chooses
+    # +files+, by their paths.
+    def choose: (Array[String] files, RDoc::Options options) -> Array[String]
   end
 
   # A run that wasn't given a part, where no file gets a listing.
@@ -37,28 +37,18 @@ module RDoculous
     # Surroundings::NONE.
     def self.surroundings: () -> Surroundings
 
-    # An empty hash.
-    def self.read: (Array[String] _paths) -> Hash[String, String]
-
-    # PagesFolder::NONE.
-    def self.pages_folder: () -> PagesFolder
-
     # PublishableFiles::NONE.
     def self.publishable: () -> PublishableFiles
-  end
 
-  # What Placement needs of the options of a run.
-  interface _RunOptions
-    # The folder that the run's files are under.
-    def root: () -> Pathname
+    # An empty list.
+    def self.excluded: () -> Array[String]
 
-    # The folders that RDoc looks in for the file given in an :include:
-    # directive, after the folder of the file that holds the directive.
-    def rdoc_include: () -> Array[String]
+    # +files+.
+    def self.choose: (Array[String] files, RDoc::Options _options) -> Array[String]
   end
 
   # Keeps, in a run's options, the part of a version that the run renders.
-  module Placement : _RunOptions
+  module Placement
     @part: _Placing?
 
     # Sets the part that the run renders.
@@ -72,8 +62,5 @@ module RDoculous
 
     # Whether the code in +file+, a file of the run, is in the reference.
     def reference_from?: (RDoc::TopLevel file) -> bool
-
-    # The folders that RDoc looks in for an included file, with the run's root.
-    def rdoc_include: () -> IncludePath
   end
 end

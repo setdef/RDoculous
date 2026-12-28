@@ -3,7 +3,9 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require "stringio"
 require_relative "../test_helper"
+require_relative "../support/rdoc_choice"
 require_relative "../support/repository"
 
 class FilesThatRDocChoosesTest < Minitest::Test
@@ -99,20 +101,25 @@ class FilesThatRDocChoosesTest < Minitest::Test
   # RDoc has the names in the encoding of the computer's locale.
   def test_chooses_a_file_whose_name_isn_t_ascii_in_any_locale
     write({})
-    script = "require 'rdoculous'; puts RDoculous::Trunk.new(revision: RDoculous::GitCheckout.at(ARGV[0]).head).documented.include?(%Q(doc/caf\\u00e9.md))"
+    script = "require 'rdoculous'; exit RDoculous::CommandLine.new(out: $stdout, err: $stderr, folder: ARGV[0]).run(%w[build])"
     output, status = Open3.capture2e({ "LC_ALL" => "C", "LANG" => "C" }, Gem.ruby, "-I", File.expand_path("../../lib", __dir__), "-e", script, @repository.root)
 
-    assert_equal ["true\n", true], [output, status.success?]
+    assert status.success?, output
+    assert_path_exists File.join(@repository.root, "tmp/site/trunk/doc/caf\u00e9_md.html")
   end
 
   # No file system has a name of 300 characters, and git has.
   def test_chooses_among_the_other_files_when_a_disk_can_t_have_one_s_name
-    write({})
-    blob = @repository.git("hash-object", "-w", "--stdin", input: "# Long\n").chomp
-    @repository.git("update-index", "--add", "--cacheinfo", "100644,#{blob},test/#{'a' * 300}.md")
-    @repository.git("commit", "--quiet", "--message", "Add a long name")
+    commit_a_long_name
 
     assert_equal CHOSEN, documented
+  end
+
+  def test_builds_the_other_files_when_a_section_covers_one_whose_name_a_disk_can_t_have
+    write(RDoculous::SettingsFile::PATH => "section \"Docs\" path=\"doc/**\"\n")
+    commit_a_long_name
+
+    assert_equal 0, RDoculous::CommandLine.new(out: StringIO.new, err: StringIO.new, folder: @repository.root).run(%w[build])
   end
 
   def test_raises_for_options_that_rdoc_can_t_read
@@ -121,14 +128,24 @@ class FilesThatRDocChoosesTest < Minitest::Test
     assert_equal "RDoc can't read .rdoc_options: .rdoc_options is not a valid rdoc options file", assert_raises(RDoculous::Error) { documented }.message
   end
 
+  private def commit_a_long_name
+    write({})
+    blob = @repository.git("hash-object", "-w", "--stdin", input: "# Long\n").chomp
+    @repository.git("update-index", "--add", "--cacheinfo", "100644,#{blob},doc/#{'a' * 300}.md")
+    @repository.git("commit", "--quiet", "--message", "Add a long name")
+  end
+
   private def write(files) = (@repository ||= Repository.new.write(FILES)).write(files).commit
 
-  private def documented(ref = "HEAD") = RDoculous::Trunk.new(revision: RDoculous::Revision.new(git: RDoculous::Git.new(@repository.root), point: Point.new(ref))).documented.sort
+  private def documented(ref = "HEAD") = RDocChoice.in(RDoculous::Trunk.new(revision: RDoculous::Revision.new(git: RDoculous::Git.new(@repository.root), point: Point.new(ref))))
 
-  # As rdoc does without arguments.
-  private def chosen_by_rdoc = Dir.chdir(@repository.root) do
-    rdoc = RDoc::RDoc.new.tap { it.options = RDoc::Options.load_options }
-    rdoc.gather_files([]).map { File.expand_path(it).delete_prefix("#{@repository.root}/") }.sort
+  # As rdoc does without arguments, in a process that RDoculous isn't in.
+  private def chosen_by_rdoc
+    script = "rdoc = RDoc::RDoc.new.tap { it.options = RDoc::Options.load_options }; puts rdoc.gather_files([]).map { File.expand_path(it).delete_prefix(Dir.pwd + '/') }"
+    output, status = Open3.capture2({ "RUBYOPT" => nil }, Gem.ruby, "-Eutf-8:utf-8", "-rrdoc/rdoc", "-e", script, chdir: @repository.root)
+    raise "rdoc failed" unless status.success?
+
+    output.force_encoding(Encoding::UTF_8).lines(chomp: true).sort
   end
 
   Point = Data.define(:id)

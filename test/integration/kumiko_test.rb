@@ -10,7 +10,7 @@ class KumikoTest < Minitest::Test
     "lib/shop/kettle.rb" => "module Shop\n  # = Shop::Kettle\n  #\n  # Boils water.\n  #\n  # == Kettle\n  class Kettle\n  end\nend\n"
   ).freeze
 
-  NEWEST = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES)
+  NEWEST = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES, sources: ThemedDocs::SOURCES)
 
   PAGES = [*ThemedDocs::PAGES, "Shop/Cart.html"].freeze
 
@@ -137,7 +137,7 @@ class KumikoFilesTest < Minitest::Test
 end
 
 class KumikoOfOneVersionTest < Minitest::Test
-  VERSION = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES.reject { |path, _| path.end_with?(".rb") })
+  VERSION = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), ThemedDocs::FILES.reject { |path, _| path.end_with?(".rb") }, sources: ThemedDocs::SOURCES)
 
   def setup
     @site = Dir.mktmpdir("rdoculous-kumiko-test-")

@@ -3,22 +3,13 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require_relative "version_in_memory"
+
 module Parts
-  Version = Data.define(:all, :surroundings, :documented) do
-    def initialize(all: {}, surroundings: RDoculous::Surroundings::NONE, documented: RDoculous::EveryFile) = super
+  def self.version(files = {}, **) = VersionInMemory.new("v1.0", RDoculous::SiteFolder.new(["v1.0"]), files, **)
 
-    def label = "v1.0"
-    def rdoc_options = RDoculous::RDocOptions.new("")
-    def supplies = RDoculous::Supplies::NONE
-    def main_page = RDoculous::MainPage::DEFAULT
-    def read(paths) = all.slice(*paths)
-    def copies(_paths) = {}
-    def publishable = RDoculous::PublishableFiles.new(listed: all.keys, sources: RDoculous::Sources::DEFAULT)
-    def summary = nil
-    def released? = true
-  end
-
-  def self.docs(sections: RDoculous::Sections::DEFAULT, **) = RDoculous::Docs.new(version: Version.new(**), files: {}, sections:)
+  # Its version has the files +all+, and RDoc has chosen +documented+.
+  def self.docs(all: {}, documented: RDoculous::EveryFile, sections: RDoculous::Sections::DEFAULT, **) = RDoculous::Docs.new(version: version(all, sources: RDoculous::Sources::DEFAULT.with(sections:), **), documented:)
 
   # The host's addresses of the paths that the repository around gems/cart has.
   Around = Data.define(:paths) do

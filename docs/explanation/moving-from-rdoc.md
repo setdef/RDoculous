@@ -49,7 +49,7 @@ In Aliki, RDoculous repairs three places where a reader can't read something. A 
 
 ## Options are in files
 
-`rdoculous build` has two options, one for where the site goes and one for [the settings](../reference/settings.md). It has none of `rdoc`'s, because each version of your docs has its own: RDoculous takes them from the `.rdoc_options` of that version. If you give `rdoc` options in a Rake task or a script, `rdoc --write-options` with the same ones writes the file.
+`rdoculous build` has two options, one for where the site goes and one for [the settings](../reference/settings.md). It has none of `rdoc`'s, because each version of your docs has its own: RDoculous takes them from the `.rdoc_options` of that version, and [from the environment variable `RDOCOPT`](../reference/rdoc-options.md#options-in-rdocopt) for all versions. If you give `rdoc` options in a Rake task or a script, `rdoc --write-options` with the same ones writes the file.
 
 ## A folder in a repository isn't a project by itself
 

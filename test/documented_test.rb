@@ -11,7 +11,6 @@ class DocumentedTest < Minitest::Test
 
     def listed = all.keys
     def read(paths) = all.slice(*paths)
-    def documented = all
     def doubtful = Set[]
   end
 
@@ -25,7 +24,7 @@ class DocumentedTest < Minitest::Test
 
   def test_has_no_summary_from_a_gemspec_that_the_settings_exclude = assert_nil summary({ "shop.gemspec" => TEA }, excluded: [RDoculous::PathPattern.new(text: "*.gemspec")])
 
-  def test_copies_the_files_that_it_has_and_the_settings_don_t_exclude = assert_equal({ "chart.png" => "PNG" }, version({ "chart.png" => "PNG", "old.html" => "" }, excluded: [RDoculous::PathPattern.new(text: "old.html")]).copies(%w[chart.png old.html about.html]))
+  def test_gives_the_files_that_it_has_and_the_settings_don_t_exclude = assert_equal({ "chart.png" => "PNG" }, version({ "chart.png" => "PNG", "old.html" => "" }, excluded: [RDoculous::PathPattern.new(text: "old.html")]).given(%w[chart.png old.html about.html]))
 
   private def summary(files, **) = version(files, **).summary
 

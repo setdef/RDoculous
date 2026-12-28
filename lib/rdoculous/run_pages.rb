@@ -21,6 +21,8 @@ module RDoculous
 
     def linked_files = store.linked_files.to_a
 
+    def published(paths) = store.publishable.among(paths)
+
     def left_out = store.left_out.to_a
 
     def paths

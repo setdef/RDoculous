@@ -21,21 +21,9 @@ module RDoculous
 
     def title = for_a_site.title
 
-    def main_pages = for_a_site.main_pages
-
-    def pages_folder = for_a_site.pages_folder
-
-    def pages_in(folder) = folder.inside(pages_folder.prefix)
-
     def canonical_root = for_a_site.canonical_root
 
-    def static_path = for_a_site.static_path
-
-    def for_a_site = @for_a_site ||= ForASite.new(options: loaded)
-
     def for_a_run = loaded.tap { it.override(Overrides.of(it)) }
-
-    def for_a_choice(folder) = ForAChoice.new(loaded.tap { it.root = Pathname(folder) })
 
     def or_defaults
       loaded
@@ -43,5 +31,8 @@ module RDoculous
     rescue Error => error
       Unreadable.new(error)
     end
+
+    # With the options in RDOCOPT, as in a run.
+    private def for_a_site = @for_a_site ||= for_a_run.parse(["--quiet"])
   end
 end

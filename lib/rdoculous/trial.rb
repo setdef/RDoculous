@@ -8,14 +8,17 @@
 require "rdoc/rdoc"
 
 module RDoculous
-  class Trial < Data.define(:part)
-    def self.of(version, path) = new(Docs.new(version:, files: version.read([path]), sections: version.sources.sections))
-
+  class Trial < RDoc::RDoc
     # The build of the version prints RDoc's warnings.
-    def documents? = Silence.during { RunFolder.open { parsed_in?(it) } }
+    def self.documents?(version) = Silence.during { Worktree.of(version) { new(Docs.new(version:).options, it).documents? } }
 
-    private def parsed_in?(folder) = RDoc::RDoc.new.parses_any?(part.options, arguments(folder))
+    def initialize(options, folder)
+      super()
+      @options = options.parse(["--quiet", "--root", folder, folder]).finish
+      @store = RDoc::Store.new(options)
+    end
 
-    private def arguments(folder) = part.stage(folder).arguments
+    # A file that RDoc can't parse is in what it returns, but not in its store.
+    def documents? = parse_files(options.files).intersect?(store.all_files)
   end
 end

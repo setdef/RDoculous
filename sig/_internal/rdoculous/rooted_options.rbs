@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # What RootedOptions needs of the options of a run.
+  interface _WithRoot
+    # The files and folders that RDoc copies into the docs.
+    def static_path: () -> Array[String]
+
+    # Makes the options ready for a run.
+    def finish: () -> RDoc::Options
+
+    # The folder that the run's files are under.
+    def root: () -> Pathname
+  end
+
+  # Has RDoc take the paths in its exclude and static_path options from the
+  # project's root.
+  module RootedOptions : _WithRoot
+    @exclude: Regexp?
+
+    # The full path of each file and folder that RDoc copies into the docs, but
+    # one that isn't there.
+    def static_path: () -> Array[String]
+
+    # Makes the options ready for a run, whose patterns to exclude match a file's
+    # path from the root, with a slash before it.
+    def finish: () -> RDoc::Options
+
+    private
+
+    def from_root: (Regexp pattern) -> Regexp
+  end
+end

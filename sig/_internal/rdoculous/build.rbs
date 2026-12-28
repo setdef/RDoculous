@@ -19,11 +19,13 @@ module RDoculous
 
     def initialize: (request: Request, folder: String, console: _Console) -> void
 
-    # Builds the site of the project that holds #folder. Raises Error when it
-    # can't.
+    # Builds the site of the project that holds #folder, and ends the console's
+    # report, unless RDOCOPT has RDoc be quiet. Raises Error when it can't build.
     def run: () -> void
 
     private
+
+    def build: (_Checkout checkout) -> void
 
     def site: (_Checkout checkout) -> Site
 

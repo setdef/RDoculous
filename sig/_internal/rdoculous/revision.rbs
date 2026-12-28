@@ -7,10 +7,6 @@ module RDoculous
     # The path of each file, from the project's root.
     def listed: () -> Array[String]
 
-    # The path of each file that RDoc chooses with +options+ when it isn't given
-    # any. Raises Error when RDoc can't read the options.
-    def documented: (RDocOptions options) -> Array[String]
-
     # The files that can be private, which a link alone doesn't put on a site.
     def doubtful: () -> _PathSet
 
@@ -61,11 +57,6 @@ module RDoculous
 
     # The path of each file.
     def listed: () -> Array[String]
-
-    # The path of each file that RDoc chooses with +options+ in a checkout of the
-    # commit. Writes every file into a temporary folder for it, each time. Raises
-    # Error when RDoc can't read the options.
-    def documented: (RDocOptions options) -> Array[String]
 
     # None, since whoever committed a file chose who can see it.
     def doubtful: () -> singleton(NoFile)

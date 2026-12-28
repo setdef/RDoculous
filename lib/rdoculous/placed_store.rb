@@ -21,8 +21,8 @@ module RDoculous
 
     def to_file(url, page) = RootUrl.new(text: url, page:, root: publishable).relative
 
-    private def surroundings = options.part.surroundings
+    def publishable = @publishable ||= options.part.publishable
 
-    private def publishable = @publishable ||= options.part.publishable
+    private def surroundings = options.part.surroundings
   end
 end

@@ -13,11 +13,11 @@ module RDoculous
 
     def self.surroundings = Surroundings::NONE
 
-    def self.read(_paths) = {}
-
-    def self.pages_folder = PagesFolder::NONE
-
     def self.publishable = PublishableFiles::NONE
+
+    def self.excluded = []
+
+    def self.choose(files, _options) = files
   end
 
   module Placement
@@ -28,7 +28,5 @@ module RDoculous
     def listing_for?(file) = part.listing?(file.relative_name)
 
     def reference_from?(file) = part.reference?(file.relative_name)
-
-    def rdoc_include = IncludePath.new(super, root: StageFolder.new(root.to_s, part))
   end
 end

@@ -18,7 +18,7 @@ module RDoculous
         projects.include?(File.binread(File.join(site, path)))
       end
 
-      private def projects = version.copies([FILE]).values.map(&:b)
+      private def projects = version.given([FILE]).values.map(&:b)
     end
   end
 end

@@ -1,0 +1,91 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+require "stringio"
+require_relative "../test_helper"
+require_relative "../support/repository"
+
+# RDoc takes options from the environment too, before those of its command line.
+class RDocOptTest < Minitest::Test
+  FILES = {
+    "README.md" => "# Shop\n",
+    "guides/start.rdoc" => "= Start\n",
+    "guides/end.rdoc" => "= End\n",
+    "lib/shop.rb" => "# The shop.\nclass Shop\nend\n",
+    "lib/shop.rb.orig" => "The old shop.\n",
+    "test/shop_test.rb" => "# The test.\nclass ShopTest\nend\n",
+    "vendor/cup.rb" => "# A cup.\nclass Cup\nend\n",
+  }.freeze
+
+  def setup
+    @before = ENV["RDOCOPT"]
+    @repository = Repository.new.write(FILES).commit(tag: "v1.0.0")
+  end
+
+  def teardown
+    ENV["RDOCOPT"] = @before
+    @repository.delete
+  end
+
+  # The folder above has the name of each repository of the tests.
+  def test_leaves_out_what_exclude_matches_from_the_project_s_root_in_every_version
+    build("--exclude vendor -x rdoculous-test")
+
+    assert_equal [%w[Shop.html], %w[Shop.html]], [classes("trunk"), classes("v1.0")]
+  end
+
+  def test_documents_the_tests_and_the_backups_when_the_options_say_so
+    build("--no-skipping-tests --no-apply-default-exclude")
+
+    assert_equal %w[Cup.html Shop.html ShopTest.html], classes("trunk")
+    assert_path_exists path("trunk/lib/shop_rb_orig.html")
+  end
+
+  def test_opens_the_docs_with_the_main_page_in_the_options = build("--main guides/start.rdoc").then { assert_equal "Start", heading }
+
+  def test_opens_the_docs_with_the_main_page_in_the_settings_whatever_the_options_give
+    build("--main guides/start.rdoc", "main-page \"guides/end.rdoc\"\n")
+
+    assert_equal "End", heading
+  end
+
+  def test_puts_the_pages_of_the_folder_in_the_options_at_the_root_of_the_docs = build("--page-dir guides").then { assert_path_exists path("trunk/start_rdoc.html") }
+
+  # The counts are all that a build prints on standard output.
+  def test_prints_no_counts_when_the_options_ask_for_quiet
+    build("--quiet")
+
+    assert_empty @out.string
+    assert_match(/^rdoculous: building trunk\n.*^rdoculous: wrote the site to /m, @err.string)
+  end
+
+  def test_prints_the_counts_without_quiet = build("--show-hash").then { assert_match(/^Classes: +2 /, @out.string) }
+
+  def test_prints_what_rdoc_says_of_an_option_that_it_doesn_t_know_once_for_all_versions
+    assert_output(nil, "invalid options: --tea\n(invalid options are ignored)\n") { build("--tea") }
+    assert_silent { build("--tea --quiet") }
+  end
+
+  def test_titles_the_pages_with_the_title_in_the_options = build("--title Tea").then { assert_equal "class Shop - Tea trunk", title }
+
+  def test_titles_the_pages_with_the_name_in_the_settings_whatever_the_options_give = build("--title Tea", "name \"Cups\"\n").then { assert_equal "class Shop - Cups trunk", title }
+
+  private def build(options, settings = "")
+    ENV["RDOCOPT"] = options
+    @repository.write(RDoculous::SettingsFile::PATH => settings)
+    @out = StringIO.new
+    @err = StringIO.new
+
+    assert_equal 0, RDoculous::CommandLine.new(out: @out, err: @err, folder: @repository.root).run(%w[build]), @err.string
+  end
+
+  private def path(file) = File.join(@repository.root, "tmp/site", file)
+
+  private def classes(folder) = %w[Cup.html Shop.html ShopTest.html].select { File.exist?(path("#{folder}/#{it}")) }
+
+  private def title = File.read(path("trunk/Shop.html"))[%r{<title>(.*)</title>}, 1]
+
+  private def heading = File.read(path("trunk/index.html"))[%r{<main.*?<h1[^>]*>(.*?)</h1>}m, 1].gsub(/<[^>]*>/, "")
+end

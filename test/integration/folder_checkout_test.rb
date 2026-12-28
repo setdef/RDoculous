@@ -5,6 +5,7 @@
 
 require "stringio"
 require_relative "../test_helper"
+require_relative "../support/rdoc_choice"
 
 class FolderCheckoutTest < Minitest::Test
   FILES = {
@@ -34,7 +35,7 @@ class FolderCheckoutTest < Minitest::Test
   def test_stops_on_rdoc_options_that_rdoc_can_t_read
     write(".rdoc_options" => "--- !ruby/object:Object {}\n")
 
-    assert_equal "RDoc can't read .rdoc_options: Tried to load unspecified class: Object", assert_raises(RDoculous::Error) { checkout.head.documented(checkout.head.rdoc_options) }.message
+    assert_equal "RDoc can't read .rdoc_options: Tried to load unspecified class: Object", assert_raises(RDoculous::Error) { chosen(checkout) }.message
   end
 
   def test_lists_every_file_hidden_or_not
@@ -54,7 +55,7 @@ class FolderCheckoutTest < Minitest::Test
     write(FILES.slice("README.md").merge("tmp/site/index.html" => "<p>Site</p>\n", "tmp/site/notes.md" => "# Notes\n"))
     checkout = checkout(output: File.join(@root, "tmp/site"))
 
-    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, checkout.head.documented(checkout.head.rdoc_options)]
+    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, chosen(checkout)]
   end
 
   def test_lists_a_symbolic_link_to_a_file_inside_the_folder
@@ -75,7 +76,7 @@ class FolderCheckoutTest < Minitest::Test
     write(FILES.slice("README.md"))
     File.symlink(__FILE__, File.join(@root, "secret.rb"))
 
-    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, checkout.head.documented(checkout.head.rdoc_options)]
+    assert_equal [%w[README.md], %w[README.md]], [checkout.head.listed, chosen(checkout)]
   end
 
   def test_reads_only_the_files_it_lists
@@ -84,7 +85,7 @@ class FolderCheckoutTest < Minitest::Test
     assert_equal({ ".hidden.md" => "# Hidden\n", "notes.yml" => "a: 1\n" }, checkout.head.read(%w[notes.yml .hidden.md missing.md ../secret.md]))
   end
 
-  def test_is_at_the_real_path_of_its_folder = assert_equal @root, RDoculous::FolderCheckout.new(root: "#{@root}/.", output: nil, reason: "").root
+  def test_is_at_the_real_path_of_its_folder = assert_equal @root, RDoculous::FolderCheckout.new(root: "#{@root}/.", output: "doc", reason: "").root
 
   def test_has_no_releases = checkout.releases(RDoculous::Sources::DEFAULT, RDoculous::LatestFolder::FOLDER, RDoculous::Selection.new(series: RDoculous::Series.new(RDoculous::MinorVersion), tags: RDoculous::ReleaseTags::DEFAULT, oldest: RDoculous::NoOldestVersion::NONE)).then { assert_equal [[], nil, []], [it.to_a, it.latest, it.left_out] }
 
@@ -103,9 +104,11 @@ class FolderCheckoutTest < Minitest::Test
 
   private def checkout(output: File.join(@root, "tmp/site")) = RDoculous::FolderCheckout.new(root: @root, output:, reason: "git isn't on PATH")
 
+  private def chosen(checkout) = RDocChoice.in(RDoculous::Trunk.new(revision: checkout.head))
+
   private def documented(files)
     write(files)
-    checkout.head.documented(checkout.head.rdoc_options).sort
+    chosen(checkout)
   end
 
   private def write(files)

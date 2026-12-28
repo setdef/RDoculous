@@ -131,7 +131,7 @@ class RDocOptionsOfVersionsTest < Minitest::Test
     assert_equal "A logo.\n", File.read(File.join(public, "v1.0/img/logo.png"))
   end
 
-  def test_copies_no_file_that_the_settings_exclude = assert_equal %w[CNAME], copied(quietly(settings: "exclude \"static/img\"\n", trunk: "static_path: [static]\n"), "trunk")
+  def test_copies_no_file_that_the_settings_exclude = assert_equal %w[CNAME], copied(quietly(settings: "exclude \"static/img\"\n", trunk: "static_path: [static, static/img/logo.png]\n"), "trunk")
 
   def test_builds_a_version_without_the_files_that_its_options_copy = assert_empty copied(quietly(trunk: "static_path: [stat, gone.png, ../static]\n"), "trunk")
 

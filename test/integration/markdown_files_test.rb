@@ -129,7 +129,7 @@ class MarkdownFilesTest < Minitest::Test
   private def build(files = FILES, others: {}, theme: RDoculous::Theme, hosting: RDoculous::NoHosting::NONE)
     FileUtils.rm_rf(path("."))
     err = StringIO.new
-    version = VersionInMemory.new("v1.2.3", RDoculous::SiteFolder.new(["v1.2"]), files, others:, hosting:)
+    version = VersionInMemory.new("v1.2.3", RDoculous::SiteFolder.new(["v1.2"]), files, others:, hosting:, sources: RDoculous::Sources::DEFAULT.with(sections: SIDEBAR.sections))
     switcher = RDoculous::Switcher.new(versions: [version], latest: version, current: version)
     @notes = RDoculous::Reference.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, sidebar: SIDEBAR, style: RDoculous::Theme::Style.new(theme:, sheets: [])), version:, console: RDoculous::Console.new(out: StringIO.new, err:)).write(@site)
     err.string

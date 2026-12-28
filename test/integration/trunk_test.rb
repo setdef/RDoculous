@@ -5,6 +5,7 @@
 
 require_relative "../test_helper"
 require_relative "../support/counting_git"
+require_relative "../support/rdoc_choice"
 require_relative "../support/shop"
 
 class TrunkTest < Minitest::Test
@@ -22,27 +23,27 @@ class TrunkTest < Minitest::Test
       "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
       "sig/examples/cart/app.rbs" => "# The cart example.\nclass CartApp\nend\n",
     },
-    trunk.files
+    RDocChoice.files(trunk)
   )
 
-  def test_reads_the_file_the_main_page_names_with_the_files_the_docs_are_built_from = assert_equal "# A test.\n", trunk(main_page: "test/shop_test.rb").files.fetch("test/shop_test.rb")
+  def test_reads_the_file_the_main_page_names_with_the_files_the_docs_are_built_from = assert_equal "# A test.\n", RDocChoice.files(trunk(main_page: "test/shop_test.rb")).fetch("test/shop_test.rb")
 
-  def test_reads_no_file_the_docs_aren_t_built_from_without_a_main_page = refute_includes trunk.files, "test/shop_test.rb"
+  def test_reads_no_file_the_docs_aren_t_built_from_without_a_main_page = refute_includes RDocChoice.files(trunk), "test/shop_test.rb"
 
-  def test_reads_no_file_git_doesn_t_track = assert_empty trunk.files.keys & %w[doc/new.md doc/ignored.md]
+  def test_reads_no_file_git_doesn_t_track = assert_empty RDocChoice.files(trunk).keys & %w[doc/new.md doc/ignored.md]
 
-  def test_reads_no_change_the_checkout_holds_uncommitted = refute_includes trunk.files.fetch("README.md"), "uncommitted"
+  def test_reads_no_change_the_checkout_holds_uncommitted = refute_includes RDocChoice.files(trunk).fetch("README.md"), "uncommitted"
 
-  def test_reads_a_file_the_checkout_lacks_as_the_commit_has_it = assert_equal "# Old\n", trunk.files.fetch("doc/old.md")
+  def test_reads_a_file_the_checkout_lacks_as_the_commit_has_it = assert_equal "# Old\n", RDocChoice.files(trunk).fetch("doc/old.md")
 
   def test_reads_any_plain_file_of_the_commit_among_the_paths_asked = assert_equal(
     { "doc/images/cart.png" => "PNG\x00 of the cart.\n", "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n", "doc/old.md" => "# Old\n" },
     trunk.read(%w[doc/images/cart.png README.md doc/link.md doc/new.md doc/ignored.md doc/old.md doc/missing.png])
   )
 
-  def test_copies_no_file_that_a_pattern_of_the_settings_covers = assert_equal({ "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n" }, trunk(excluded: %w[doc/images]).copies(%w[doc/images/cart.png README.md]))
+  def test_gives_no_file_that_a_pattern_of_the_settings_covers = assert_equal({ "README.md" => "# Shop\n\nRelease 1.3.0, a preview.\n" }, trunk(excluded: %w[doc/images]).given(%w[doc/images/cart.png README.md]))
 
-  def test_builds_no_page_of_a_file_that_a_pattern_of_the_settings_covers = assert_equal %w[README.md doc/old.md lib/shop.rb], trunk(excluded: %w[doc/guide.md doc/images examples sig/examples]).files.keys.sort
+  def test_builds_no_page_of_a_file_that_a_pattern_of_the_settings_covers = assert_equal %w[README.md doc/old.md lib/shop.rb], RDocChoice.files(trunk(excluded: %w[doc/guide.md doc/images examples sig/examples])).keys.sort
 
   def test_is_in_the_trunk_folder = assert_equal RDoculous::SiteFolder.new(["trunk"]), trunk.folder
 
@@ -53,8 +54,8 @@ class TrunkTest < Minitest::Test
   def test_lists_the_commit_once_for_the_files_and_the_copies_of_a_build
     git = CountingGit.new(Shop.repository.root)
     trunk = RDoculous::Trunk.new(revision: RDoculous::GitCheckout.new(root: Shop.repository.root, git:).head)
-    trunk.files
-    trunk.copies(%w[doc/images/cart.png])
+    RDocChoice.files(trunk)
+    trunk.given(%w[doc/images/cart.png])
 
     assert_equal 1, git.tree_listings
   end

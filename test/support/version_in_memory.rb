@@ -4,19 +4,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # A version of a project without a repository or a folder, for the tests that
-# render one. RDoc chooses each of +files+, and none of +others+.
+# render one. With +others+, RDoc chooses the +files+ alone.
 class VersionInMemory
   include RDoculous::Documented
 
-  attr_reader :label, :folder, :sources, :hosting, :documented
+  attr_reader :label, :folder, :sources, :hosting, :surroundings
 
-  def initialize(label, folder, files, others: {}, sources: RDoculous::Sources::DEFAULT, hosting: RDoculous::NoHosting::NONE)
+  def initialize(label, folder, files, others: {}, sources: RDoculous::Sources::DEFAULT, hosting: RDoculous::NoHosting::NONE, surroundings: RDoculous::Surroundings::NONE)
     @label = label
     @folder = folder
-    @documented = files
-    @contents = files.merge(others)
+    @contents = others.empty? ? files : { ".document" => files.keys.join("\n"), **files, **others }
     @sources = sources
     @hosting = hosting
+    @surroundings = surroundings
   end
 
   def listed = @contents.keys
@@ -24,8 +24,6 @@ class VersionInMemory
   def read(paths) = @contents.slice(*paths)
 
   def doubtful = RDoculous::NoFile
-
-  def surroundings = RDoculous::Surroundings::NONE
 
   def rdoc_options = RDoculous::RDocOptions.new("")
 

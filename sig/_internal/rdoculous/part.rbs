@@ -9,18 +9,17 @@ module RDoculous
     # The version the part is of.
     def version: () -> _Version
 
-    # The contents of each file the run reads, by its path in the version.
-    def files: () -> Hash[String, String]
+    # The files that RDoc chooses in the version, or none before it does.
+    def documented: () -> _PathSet
 
-    # The choice of a main page.
-    def main_page: () -> MainPage
-
-    # The sections that the sidebar lists the run's pages in.
-    def sections: () -> Sections
+    # The part, in whose version RDoc chooses +documented+.
+    def with: (documented: _PathSet) -> _Part
   end
 
   # What one run of RDoc renders of a version.
   interface _Part
+    include _Placing
+
     # The version the part is of.
     def version: () -> _Version
 
@@ -30,21 +29,12 @@ module RDoculous
     # The title of the pages, for the project +name+.
     def title: (String name) -> String
 
-    # The contents of each file the run reads, by its path in the version.
-    def files: () -> Hash[String, String]
-
-    # The choice of a main page.
-    def main_page: () -> MainPage
+    # The files that RDoc chooses in the version, or none before it does.
+    def documented: () -> _PathSet
 
     # The version's RDoc options, for one run, which is placed at the part
     # (Placement#place). Raises Error when RDoc can't read them.
     def options: () -> RDoc::Options
-
-    # The files, to be written into +folder+ for RDoc to read.
-    def stage: (String folder) -> Stage
-
-    # The sections that the sidebar lists the run's pages in.
-    def sections: () -> Sections
   end
 
   # What a _Part does the same way for every version.
@@ -52,15 +42,16 @@ module RDoculous
     # The version's label.
     def label: () -> String
 
-    # The files, to be written into +folder+ for RDoc to read.
-    def stage: (String folder) -> Stage
-
     # The project's +name+, then the version's label.
     def title: (String name) -> String
 
     # The version's RDoc options, for one run, which is placed at the part
     # (Placement#place). Raises Error when RDoc can't read them.
     def options: () -> RDoc::Options
+
+    # The path of each file for the run with +options+ to read, when RDoc chooses
+    # +files+, by their paths (Choice#make).
+    def choose: (Array[String] files, RDoc::Options options) -> Array[String]
 
     # Whether the file at +path+, a path in the version, gets a page showing
     # its source.
@@ -73,14 +64,16 @@ module RDoculous
     # The repository around the project's root.
     def surroundings: () -> Surroundings
 
-    # The contents, as bytes, of each of +paths+ that the version has, by its
-    # path, whether or not the settings exclude it.
-    def read: (Array[String] paths) -> Hash[String, String]
-
-    # The folder that the version's RDoc options give for its pages.
-    def pages_folder: () -> PagesFolder
-
     # The version's files that the settings don't exclude.
     def publishable: () -> PublishableFiles
+
+    # The path of each of the version's files that the settings exclude.
+    def excluded: () -> Array[String]
+
+    private
+
+    def known: (Array[String] files) -> Set[String]
+
+    def sections: () -> Sections
   end
 end

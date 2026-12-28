@@ -23,10 +23,6 @@ module RDoculous
     # has none of #names.
     def or: (*String? others) -> MainPage
 
-    # RDoc's arguments for the main page among +paths+, a version's files;
-    # empty when none of them can be it.
-    def arguments: (Array[String] paths) -> Array[String]
-
     # +paths+, those that docs are built from, with the main page's, by #opener.
     def opening: (Array[String] paths, from: Array[String]) -> Array[String]
 

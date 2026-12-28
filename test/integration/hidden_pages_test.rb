@@ -7,7 +7,7 @@ require_relative "../test_helper"
 require_relative "../support/version_in_memory"
 
 class HiddenPagesTest < Minitest::Test
-  VERSION = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), {
+  FILES = {
     "README.md" => "# Shop\n\nSee [the archived notes](docs/archived/notes.md).\n",
     "AGENTS.md" => "# Agents\n",
     "docs/guide.md" => "# Guide\n",
@@ -15,11 +15,13 @@ class HiddenPagesTest < Minitest::Test
     "examples/cart/README.md" => "# The cart\n",
     "examples/cart/app.rb" => "# Prints the cart.\nputs 1\n",
     "examples/verify_cart/README.md" => "# Verify the cart\n",
-  })
+  }.freeze
 
   HIDDEN = %w[AGENTS.md docs/archived examples/verify_*].map { RDoculous::PathPattern.new(text: it) }
 
   EXAMPLES = RDoculous::Sections.new(all: [RDoculous::CatchAllSection.new(title: "Pages", file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes::RUBY))])
+
+  VERSION = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES, sources: RDoculous::Sources::DEFAULT.with(sections: EXAMPLES))
 
   # Each test builds its own docs. With a shared build, Poka-Yoke Mutation would
   # check the code that renders them with the first test alone.

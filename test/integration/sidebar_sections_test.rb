@@ -7,7 +7,7 @@ require_relative "../test_helper"
 require_relative "../support/version_in_memory"
 
 class SidebarSectionsTest < Minitest::Test
-  VERSION = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), {
+  FILES = {
     "README.md" => "# Shop\n",
     "CONTRIBUTING.md" => "# Contributing\n",
     "docs/contributors/roles.md" => "# Roles\n",
@@ -23,7 +23,7 @@ class SidebarSectionsTest < Minitest::Test
     "apps/all_events/README.md" => "# Every terminal event\n",
     "apps/all_events/app.rb" => "puts :event\n",
     "apps/all_events/model/msg.rb" => "Msg = Data.define(:event)\n",
-  })
+  }.freeze
 
   SECTIONS = RDoculous::Sections.new(all: [
     RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "docs/contributors/**")),
@@ -32,6 +32,8 @@ class SidebarSectionsTest < Minitest::Test
     RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section "Samples" path="samples/**" mode="files" {\n  group "Apps" path="app_*"\n  call "app_chat" "Chat App"\n}\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
     RDoculous::SectionSetting.new(RDoculous::Setting.new(Ferro::Kdl::KdlDocument.parse(%(section "Apps" path="apps/**" mode="files" with-files="rb"\n)).nodes.fetch(0)), RDoculous::Calls::NONE).section,
   ])
+
+  VERSION = VersionInMemory.new("v1.2.1", RDoculous::SiteFolder.new(["v1.2"]), FILES, sources: RDoculous::Sources::DEFAULT.with(sections: SECTIONS))
 
   # Each test builds its own docs. With a shared build, Poka-Yoke Mutation would
   # check the code that renders them with the first test alone.

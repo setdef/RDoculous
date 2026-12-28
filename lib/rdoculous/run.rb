@@ -7,7 +7,7 @@
 
 module RDoculous
   class Run < Data.define(:look, :report)
-    def render(part, root) = RunFolder.open { finished(part, part.stage(it).command(root)).store }
+    def render(part, root) = Worktree.of(part.version) { |folder| finished(part, ["--output", root.to_s, "--force-output", "--quiet", "--root", folder, folder]).store }
 
     private def finished(part, arguments) = invocation(part).run(arguments).tap { report.counts(it) }
 

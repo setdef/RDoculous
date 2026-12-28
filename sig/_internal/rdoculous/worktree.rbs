@@ -4,29 +4,39 @@
 module RDoculous
   # The files of a version in a folder, as a checkout has them.
   class Worktree < Data
-    # The folder.
-    attr_reader folder: FolderPath
+    # What a worktree needs of a version.
+    interface _Files
+      # The path of each file, from the project's root.
+      def listed: () -> Array[String]
 
-    # The contents of each file, as bytes, by its path from the folder.
-    attr_reader contents: Hash[String, String]
+      # The contents, as bytes, of each of +paths+ that the version has, by its
+      # path.
+      def read: (Array[String] paths) -> Hash[String, String]
+    end
 
-    # Gives the block a worktree of +contents+ in a temporary folder, and returns
-    # what the block does. The folder is gone afterward.
-    def self.holding: [T] (Hash[String, String] contents) { (Worktree worktree) -> T } -> T
+    # The folder's full path.
+    attr_reader folder: String
 
-    # The worktree of +contents+ in +folder+, before #write.
-    def self.new: (folder: FolderPath, contents: Hash[String, String]) -> instance
+    # Gives the block the real path of a temporary folder with the files of
+    # +version+, as the current folder, and returns what the block does. The folder
+    # is gone afterward. Lacks a file whose name the disk can't have, and raises Error for
+    # one whose path leads out of the folder. Not for use in threads.
+    def self.of: [T] (_Files version) { (String folder) -> T } -> T
 
-    def initialize: (folder: FolderPath, contents: Hash[String, String]) -> void
+    # The worktree in +folder+, without files before #holding.
+    def self.new: (folder: String) -> instance
 
-    # Writes the files into the folder, but one whose name the disk can't have.
-    def write: () -> self
+    def initialize: (folder: String) -> void
 
-    # The path of each file that RDoc chooses with +options+. Raises Error when
-    # RDoc can't read the options.
-    def documented: (RDocOptions options) -> Array[String]
+    # Writes the files of +version+ into the folder, runs the block with it as the
+    # current folder, and returns what the block does.
+    def holding: [T] (_Files version) { (String folder) -> T } -> T
 
     private
+
+    def write: (_Files version) -> void
+
+    def add: (Hash[String, String] files) -> void
 
     def put: (String path, String bytes) -> Array[String]?
   end

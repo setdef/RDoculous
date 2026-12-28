@@ -39,10 +39,12 @@ module RDoculous
     # doesn't change when the docs can't hold such a file (PublishableFiles).
     def to_file: (String url, String page) -> String
 
+    # The version's files that the settings don't exclude. Call it once RDoc has
+    # chosen the files.
+    def publishable: () -> PublishableFiles
+
     private
 
     def surroundings: () -> Surroundings
-
-    def publishable: () -> PublishableFiles
   end
 end

@@ -49,13 +49,12 @@ class RunTest < Minitest::Test
   private def failing(fault) = look.with(sidebar: RDoculous::Sidebar.new(hidden: [], sections: Failing.new(fault)))
 
   private def render(look)
-    version = Parts::Version.new
-    report = RDoculous::Report.new(version:, console: RDoculous::NoConsole::NONE)
-    RDoculous::Run.new(look:, report:).render(RDoculous::Docs.new(version:, files: { "README.md" => "# Shop\n" }, sections: RDoculous::Sections::DEFAULT), Pathname(@root))
+    version = Parts.version({ "README.md" => "# Shop\n" })
+    RDoculous::Run.new(look:, report: RDoculous::Report.new(version:, console: RDoculous::NoConsole::NONE)).render(RDoculous::Docs.new(version:), Pathname(@root))
   end
 
   private def look
-    version = Parts::Version.new
+    version = Parts.version
     RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher: RDoculous::Switcher.new(versions: [version], latest: version, current: version))
   end
 end

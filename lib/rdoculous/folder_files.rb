@@ -26,8 +26,6 @@ module RDoculous
 
     def doubtful = HiddenFiles
 
-    def documented(options) = RDocFiles.new(folder: @folder, options:).to_a & listed
-
     def read(paths) = (listed & paths).to_h { [it, File.binread(File.join(root, it))] }
   end
 end

@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The methods of RDoc's runner that VersionRun changes.
+  interface _Running
+    # The path of each file that RDoc reads in +files+, files and folders.
+    def gather_files: (Array[String] files) -> Array[String]
+
+    # Reads the file at +filename+, or returns nil for one it passes over.
+    def parse_file: (String filename) -> RDoc::TopLevel?
+
+    # Writes the pages of the files that RDoc has read.
+    def generate: () -> void
+
+    # The path of +filename+ from the root of the run's files.
+    def relative_path_for: (String filename) -> String
+  end
+
+  # Has RDoc's runner read the files of a version as a project's settings say.
+  module VersionRun : _Running
+    @options: RDoc::Options
+    @store: RDoc::Store
+
+    # The path from the root of each file for the run to read: those that RDoc
+    # chooses in +files+, with what the settings add and leave out
+    # (Choice).
+    def gather_files: (Array[String] files) -> Array[String]
+
+    # Reads the file as RDoc does, and leaves out, saying so (LeftOut), the page
+    # of a file that gets a listing and whose bytes aren't text.
+    def parse_file: (String filename) -> RDoc::TopLevel?
+
+    # Writes the pages, and copies the files that RDoc's options have it copy, but
+    # those that the settings exclude. Deletes these from the current folder, which
+    # has to be a copy of the version (Worktree).
+    def generate: () -> void
+  end
+end

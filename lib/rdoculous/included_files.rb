@@ -7,8 +7,7 @@
 
 module RDoculous
   module IncludedFiles
-    def find_include_file(name) = IncludeDirective.new(name:, page: @input_file_name, path: @include_path).found { super }
-
-    private def warn(message) = super(message.gsub(@input_file_name, @include_path.root.relative(@input_file_name)))
+    # RDoc parses in the folder that has the version's files.
+    def find_include_file(name) = super&.then { |file| FolderPath.new(File.realpath(".")).confine(file) { "#{@input_file_name} includes #{name}, which is outside the version's files" } }
   end
 end

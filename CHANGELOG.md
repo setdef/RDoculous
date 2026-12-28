@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Outside a Git repository, a build copies your whole folder into a temporary one, and RDoc reads it there. So it needs as much free disk as the folder takes up, and takes some seconds longer when the folder has tens of thousands of files, such as in a `node_modules`.
+
+### Fixed
+
+- RDoc's options in the `RDOCOPT` environment variable [choose the files and the main page](docs/reference/rdoc-options.md#options-in-rdocopt) as they do with `rdoc`. Before, a build with `RDOCOPT="--exclude vendor"` ended with a Ruby backtrace, and `--main`, `--no-skipping-tests`, and `--no-apply-default-exclude` had no effect.
+- With `--quiet` in `RDOCOPT`, a build doesn't print RDoc's counts, as `rdoc` doesn't. It still prints its progress and its errors.
+- With `--title` in `RDOCOPT`, the pages have that title, as with `rdoc`, unless your settings have a [`name`](docs/reference/settings.md#name). Before, it had no effect.
+- When RDoc doesn't know an option in `RDOCOPT`, a build prints "invalid options:" with the option, as `rdoc` does. Before, it ignored the option without a word.
+- A build leaves out a file whose name the disk can't have, such as `docs/ready?.md` on Windows, also when a `section` of the settings covers it. Before, the build ended with a Ruby backtrace.
+
 ### Security
 
 - **RDoculous 0.2.0 to 0.14.0 could keep a script that is hidden in the raw HTML of a `.md` file, and it ran for everyone who opened the page.** They removed scripts and handlers such as `onclick`, but missed those that come after `<![CDATA[` in or after an `<svg>` or a `<math>`.

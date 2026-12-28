@@ -12,7 +12,7 @@ class MarkdownFrontPageTest < Minitest::Test
   # +file+ there, or no such file for nil.
   Version = Data.define(:label, :minor, :written, :file) do
     def folder = RDoculous::SiteFolder.new([minor])
-    def copies(paths) = file ? paths.to_h { [it, file] } : {}
+    def given(paths) = file ? paths.to_h { [it, file] } : {}
     def summary = nil
   end
 

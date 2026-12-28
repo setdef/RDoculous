@@ -8,7 +8,7 @@ module RDoculous
     PATH: String
 
     @text: String
-    @for_a_site: ForASite?
+    @for_a_site: RDoc::Options?
 
     # The options in the file of +folder+, as it is on disk.
     def self.in: (String folder) -> RDocOptions
@@ -24,35 +24,20 @@ module RDoculous
     # call reads them again, as Folder#options does.
     def loaded: () -> RDoc::Options
 
-    # What a site takes from the options. Reads them once.
-    def for_a_site: () -> ForASite
-
-    # ForASite#title.
+    # The title that RDOCOPT gives, or else the options, or nil.
     def title: () -> String?
 
-    # ForASite#main_pages.
-    def main_pages: () -> Array[String]
-
-    # ForASite#pages_folder.
-    def pages_folder: () -> PagesFolder
-
-    # The full path of #pages_folder in +folder+, the project's root, or nil when
-    # it is the root itself or outside it.
-    def pages_in: (FolderPath folder) -> String?
-
-    # ForASite#canonical_root.
+    # The address that the options give for the root of the docs, or nil.
     def canonical_root: () -> String?
-
-    # ForASite#static_path.
-    def static_path: () -> OptionPaths
 
     # #loaded with RDoculous's Overrides, for a run that builds a version's docs.
     def for_a_run: () -> RDoc::Options
 
-    # #loaded, for RDoc's choice of the files in +folder+, a full path.
-    def for_a_choice: (String folder) -> ForAChoice
-
     # These options, or Unreadable when RDoc can't read them.
     def or_defaults: () -> RDocOptions
+
+    private
+
+    def for_a_site: () -> RDoc::Options
   end
 end

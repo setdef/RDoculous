@@ -8,13 +8,10 @@
 module RDoculous
   class RDocOptions
     module Overrides
-      # RDoculous chooses the files and the theme of every run. RDoc finds a
-      # theme's templates by the generator's name.
+      # RDoculous chooses the theme of every run. RDoc finds a theme's templates by
+      # the generator's name.
       OF_EVERY_RUN = {
-        "exclude" => nil,
         "generator_name" => "aliki",
-        "page_dir" => nil,
-        "static_path" => [], #: Array[String]
       }.freeze
 
       # Aliki's templates have characters that few other encodings have.

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The choice of the files that a run reads: those that RDoc chooses, with what
+  # the settings add and leave out.
+  class Choice < Data
+    # What the run renders, with the files that RDoc chooses.
+    attr_reader part: _Part
+
+    # The options of the run.
+    attr_reader options: RDoc::Options
+
+    # The choice for the run of +part+ with +options+.
+    def self.new: (part: _Part, options: RDoc::Options) -> instance
+
+    def initialize: (part: _Part, options: RDoc::Options) -> void
+
+    # Gives the options the part and the main page, and returns the path of each
+    # file for the run to read, from the project's root and in order.
+    def make: () -> Array[String]
+
+    private
+
+    def files: () -> Array[String]
+
+    def open_with: (Array[String] files) -> String?
+
+    def main_page: () -> MainPage
+
+    def version: () -> _Version
+  end
+end

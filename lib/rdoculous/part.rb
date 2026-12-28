@@ -9,22 +9,25 @@ module RDoculous
   module Part
     def label = version.label
 
-    def stage(folder) = Stage.new(folder:, files:, main_page:, supplies: version.supplies)
-
     def title(name) = "#{name} #{label}"
 
     def options = version.rdoc_options.for_a_run.tap { it.place(self) }
 
+    def choose(files, options) = Choice.new(part: with(documented: known(files)), options:).make
+
     def listing?(path) = sections.lists_file?(path)
 
-    def reference?(path) = sections.reference?(path) && version.documented.include?(path)
+    def reference?(path) = sections.reference?(path) && documented.include?(path)
 
     def surroundings = version.surroundings
 
-    def read(paths) = version.read(paths)
+    def publishable = version.publishable(documented)
 
-    def pages_folder = version.rdoc_options.pages_folder
+    def excluded = version.excluded
 
-    def publishable = version.publishable
+    # A .document can list a file outside the version.
+    private def known(files) = (files & version.listed).to_set
+
+    private def sections = version.sources.sections
   end
 end

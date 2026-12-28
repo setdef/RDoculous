@@ -9,7 +9,7 @@ require "rdoc"
 require "zeitwerk"
 
 loader = Zeitwerk::Loader.for_gem
-loader.inflector.inflect("rdoculous" => "RDoculous", "github_markdown" => "GitHubMarkdown", "rdoc_files" => "RDocFiles", "rdoc_folder" => "RDocFolder", "rdoc_options" => "RDocOptions", "rdoc_link" => "RDocLink", "rdoc_image" => "RDocImage", "rdoc_anchor" => "RDocAnchor", "rdoc_anchors" => "RDocAnchors", "rdoc_headings" => "RDocHeadings")
+loader.inflector.inflect("rdoculous" => "RDoculous", "github_markdown" => "GitHubMarkdown", "rdoc_folder" => "RDocFolder", "rdoc_options" => "RDocOptions", "rdoc_opt" => "RDocOpt", "rdoc_link" => "RDocLink", "rdoc_image" => "RDocImage", "rdoc_anchor" => "RDocAnchor", "rdoc_anchors" => "RDocAnchors", "rdoc_headings" => "RDocHeadings")
 loader.setup
 
 module RDoculous
@@ -39,9 +39,10 @@ RDoc::Markup::InlineParser.prepend(RDoculous::BracketedWords)
 RDoc::Markup::PreProcess.prepend(RDoculous::IncludedFiles)
 RDoc::Markup::Heading.singleton_class.prepend(RDoculous::LinklessHtml::Heading)
 RDoc::Options.prepend(RDoculous::Placement)
+RDoc::Options.prepend(RDoculous::RootedOptions)
+RDoc::Options.prepend(RDoculous::FolderOfPages)
 RDoc::RDoc.prepend(RDoculous::FlaglessOutput)
-RDoc::RDoc.prepend(RDoculous::Listing::Gathering)
-RDoc::RDoc.include(RDoculous::Trial::Parsing)
+RDoc::RDoc.prepend(RDoculous::VersionRun)
 RDoc::Store.prepend(RDoculous::PlacedStore)
 RDoc::Store.prepend(RDoculous::NotedPages)
 RDoc::Store.prepend(RDoculous::NamedPages)

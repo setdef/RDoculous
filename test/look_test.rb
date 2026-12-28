@@ -47,7 +47,7 @@ class LookTest < Minitest::Test
   private def style(theme, sheets = ["/sheets/custom.css"]) = RDoculous::Theme::Style.new(theme:, sheets:)
 
   private def look(versions: 1, **style)
-    version = Parts::Version.new
+    version = Parts.version
     switcher = RDoculous::Switcher.new(versions: Array.new(versions, version), latest: version, current: version)
     style.empty? ? RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:) : RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:, style: style(style.fetch(:theme), style.fetch(:sheets, [])))
   end

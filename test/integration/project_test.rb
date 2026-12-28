@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "../test_helper"
+require_relative "../support/rdoc_choice"
 require_relative "../support/shop"
 
 class ProjectTest < Minitest::Test
@@ -86,13 +87,13 @@ class ProjectTest < Minitest::Test
     File.binwrite(File.join(folder, "Gemfile"), "source \"https://rubygems.org\"\n")
     project = RDoculous::Project.of(RDoculous::Checkout.at(folder, output: File.join(folder, "tmp/site")))
 
-    assert_equal [RDoculous::RealFolder.of(folder).path, %w[trunk], { "Gemfile" => "source \"https://rubygems.org\"\n" }], [project.root, project.versions.map(&:label), project.versions.first.files]
+    assert_equal [RDoculous::RealFolder.of(folder).path, %w[trunk], { "Gemfile" => "source \"https://rubygems.org\"\n" }], [project.root, project.versions.map(&:label), RDocChoice.files(project.versions.first)]
   end
 
   def test_stops_at_a_repository_that_git_can_t_read
     repository = Repository.new
 
-    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")).versions.first.files }
+    assert_raises(RDoculous::Error) { RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")).versions.first.listed }
   ensure
     repository&.delete
   end

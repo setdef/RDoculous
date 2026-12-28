@@ -6,27 +6,18 @@ module RDoculous
   class Docs < Data
     include Part
 
-    # The docs of +version+, built from +files+, in the sections of +look+'s
-    # sidebar.
-    def self.of: (_Version version, Hash[String, String] files, Theme::Look look) -> Docs
-
     # The version.
     attr_reader version: _Version
 
-    # The contents of each file the docs are built from, by its path in the
-    # version.
-    attr_reader files: Hash[String, String]
+    # The files that RDoc chooses in the version, or none before it does.
+    attr_reader documented: _PathSet
 
-    # The sections that the docs' sidebar lists the pages in.
-    attr_reader sections: Sections
+    # The docs of +version+, in which RDoc chooses +documented+.
+    def self.new: (version: _Version, ?documented: _PathSet) -> instance
 
-    # The docs of +version+, built from +files+, with their pages in
-    # +sections+.
-    def self.new: (version: _Version, files: Hash[String, String], sections: Sections) -> instance
+    def initialize: (version: _Version, ?documented: _PathSet) -> void
 
-    def initialize: (version: _Version, files: Hash[String, String], sections: Sections) -> void
-
-    # The version's choice of a main page.
-    def main_page: () -> MainPage
+    # The docs with +documented+ in place of these.
+    def with: (documented: _PathSet) -> Docs
   end
 end
