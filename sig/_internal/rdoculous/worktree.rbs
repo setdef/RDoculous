@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # The files of a version in a folder, as a checkout has them.
+  # The files of a version, or some of them, in a folder, as a checkout has them.
   class Worktree < Data
     # What a worktree needs of a version.
     interface _Files

@@ -12,14 +12,6 @@ class RDocOptionsTest < Minitest::Test
 
   def test_reads_the_file_that_rdoc_wrote_before_its_sixth_version = assert_equal ["Tea", "tomdoc"], loaded("--- !ruby/object:RDoc::Options\nencoding: UTF-8\nstatic_path: []\nrdoc_include: []\nmarkup: tomdoc\ntitle: Tea\n").then { [it.title, it.markup] }
 
-  def test_reads_the_file_of_a_folder = Dir.mktmpdir do |folder|
-    File.write(File.join(folder, ".rdoc_options"), "title: Tea\n")
-
-    assert_equal "Tea", RDoculous::RDocOptions.in(folder).loaded.title
-  end
-
-  def test_has_rdoc_s_defaults_in_a_folder_without_the_file = Dir.mktmpdir { assert_nil RDoculous::RDocOptions.in(it).loaded.title }
-
   def test_gives_each_run_options_of_its_own
     options = RDoculous::RDocOptions.new("autolink_excluded_words:\n- Tea\n")
     options.loaded.autolink_excluded_words << "Cup"

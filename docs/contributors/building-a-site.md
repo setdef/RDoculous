@@ -67,7 +67,7 @@ Traps:
 
 A maintainer who moves from `rdoc` keeps what `.rdoc_options` says (#222), so a run starts with the options that `rdoc` would start with in a checkout of the version, and RDoculous's arguments come after them, as on `rdoc`'s command line.
 
-- **RDoc's loader reads the file,** so an option that a later RDoc adds works without a change here. The loader can't take a text. It reads the file in the current folder, so RDoculous writes a version's file into a temporary folder for it.
+- **RDoc's loader reads the file,** so an option that a later RDoc adds works without a change here. The loader can't take a text. It reads the file in the current folder, so RDoculous gives it a `Worktree` with that file alone.
 - **RDoc runs in the folder that holds the version's files,** because it finds the folders that some options give from the current one. Anywhere else, a release would get files of the checkout that nobody committed.
 - **`RDocOptions::Overrides` has the options that a run has whatever the file says.** Everything else in the file reaches RDoc as it is.
 - **A setting counts over the option for the same thing,** because the settings are for every version, and nobody can change the options in a release. Without the setting, the option counts over RDoculous's default, such as the README for the main page.

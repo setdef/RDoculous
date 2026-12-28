@@ -34,5 +34,9 @@ module RDoculous
 
     # The contents, as bytes, of each of +paths+ that #listed has, by its path.
     def read: (Array[String] paths) -> Hash[String, String]
+
+    private
+
+    def options_file: () -> String
   end
 end

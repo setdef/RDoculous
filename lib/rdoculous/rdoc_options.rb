@@ -5,19 +5,21 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #++
 
-require "tmpdir"
-
 module RDoculous
   class RDocOptions
     PATH = ".rdoc_options"
 
-    def self.in(folder) = new(Folder.new(folder).text)
-
     def initialize(text) = @text = text
+
+    def listed = [PATH]
+
+    def read(paths) = paths.to_h { [it, @text] }
 
     def left_out = SetAside.notes(loaded)
 
-    def loaded = @text.empty? ? RDoc::Options.new : Dir.mktmpdir { Folder.new(it).holding(@text).options }
+    # RDoc reads the file in the current folder, and no other, and finds a fault
+    # in exclude only once it needs the patterns.
+    def loaded = Worktree.of(self) { Refusal.guard { RDoc::Options.load_options.tap(&:exclude) } }
 
     def title = for_a_site.title
 

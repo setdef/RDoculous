@@ -10,18 +10,22 @@ module RDoculous
     @text: String
     @for_a_site: RDoc::Options?
 
-    # The options in the file of +folder+, as it is on disk.
-    def self.in: (String folder) -> RDocOptions
-
     # What of the project's options is left out and why, a sentence for each.
     def left_out: () -> Array[String]
 
     # The options in a file that contains +text+, which is empty without a file.
     def initialize: (String text) -> void
 
+    # PATH, the one file of a worktree for RDoc to read the options in.
+    def listed: () -> Array[String]
+
+    # The text of the file, for each of +paths+.
+    def read: (Array[String] paths) -> Hash[String, String]
+
     # RDoc's defaults with the options in place of them, as a run of rdoc has
     # them before it reads its command line. A run changes its options, so each
-    # call reads them again, as Folder#options does.
+    # call reads them again. Raises Error when RDoc can't read them. Not for use
+    # in threads.
     def loaded: () -> RDoc::Options
 
     # The title that RDOCOPT gives, or else the options, or nil.

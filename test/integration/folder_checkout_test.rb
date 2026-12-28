@@ -32,6 +32,13 @@ class FolderCheckoutTest < Minitest::Test
 
   def test_documents_what_the_default_exclude_covers_when_the_rdoc_options_turn_it_off = assert_includes documented({ **FILES, ".rdoc_options" => "apply_default_exclude: false\n" }), "shop.gemspec"
 
+  def test_has_the_options_of_the_file_in_the_folder_or_none
+    before = checkout.head.rdoc_options.title
+    write(".rdoc_options" => "title: Tea\n")
+
+    assert_equal [nil, "Tea"], [before, checkout.head.rdoc_options.title]
+  end
+
   def test_stops_on_rdoc_options_that_rdoc_can_t_read
     write(".rdoc_options" => "--- !ruby/object:Object {}\n")
 

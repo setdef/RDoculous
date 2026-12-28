@@ -10,9 +10,7 @@ module RDoculous
     module Overrides
       # RDoculous chooses the theme of every run. RDoc finds a theme's templates by
       # the generator's name.
-      OF_EVERY_RUN = {
-        "generator_name" => "aliki",
-      }.freeze
+      OF_EVERY_RUN = { "generator_name" => "aliki" }.freeze
 
       # Aliki's templates have characters that few other encodings have.
       OF_ANOTHER_ENCODING = { **OF_EVERY_RUN, "encoding" => "UTF-8", "charset" => "UTF-8" }.freeze
