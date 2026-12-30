@@ -13,7 +13,7 @@ module RDoculous
 
     def checked = tap { Complaints.new(set: self, members:).stop }
 
-    def complaints = file.judgment.complaints
+    def complaints = file.mistakes
 
     def members = Members.new(all: folders.gems.map { member(it) })
 

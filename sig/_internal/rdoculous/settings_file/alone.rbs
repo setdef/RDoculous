@@ -17,11 +17,15 @@ module RDoculous
       # one.
       def settings: () -> Settings
 
+      # The line of each mistake. The values are looked at once the file has the
+      # shape of a settings file.
+      def mistakes: () -> Array[String]
+
       private
 
-      def judgment: () -> Judgment
+      def mistakes_in_values: () -> Array[String]
 
-      def mistakes: () -> Array[String]
+      def judgment: () -> Judgment
 
       def layers: () -> SettingsLayers
     end

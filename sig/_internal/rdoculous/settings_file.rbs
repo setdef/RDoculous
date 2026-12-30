@@ -29,6 +29,10 @@ module RDoculous
     # setting is wrong.
     def settings: () -> Settings
 
+    # The line of each mistake that keeps #settings from giving them. The values
+    # are looked at once the file has the shape of a settings file.
+    def mistakes: () -> Array[String]
+
     # What is wrong with the file by itself. Nothing is when there is no file.
     def judgment: () -> Judgment
 
@@ -40,6 +44,8 @@ module RDoculous
     def lines: (Array[Fault] faults) -> Array[String]
 
     private
+
+    def alone: () -> Alone
 
     def text: () -> Text
   end

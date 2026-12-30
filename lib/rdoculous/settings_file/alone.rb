@@ -9,14 +9,15 @@ module RDoculous
   class SettingsFile
     class Alone < Data.define(:file)
       def settings
-        Error.stop(judgment.misshapen)
         Error.stop(mistakes)
         Settings.of(layers)
       end
 
-      private def judgment = file.judgment
+      def mistakes = judgment.readable? ? mistakes_in_values : judgment.misshapen
 
-      private def mistakes = SumOfLayers.new(layers:).mistakes(judgment.wrong_values)
+      private def mistakes_in_values = SumOfLayers.new(layers:).mistakes(judgment.wrong_values)
+
+      private def judgment = file.judgment
 
       private def layers = SettingsLayers.new(all: [file.layer])
     end

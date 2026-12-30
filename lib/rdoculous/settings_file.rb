@@ -20,13 +20,17 @@ module RDoculous
       @places = places
     end
 
-    def settings = Alone.new(file: self).settings
+    def settings = alone.settings
+
+    def mistakes = alone.mistakes
 
     def judgment = Judgment.new(text:, places: @places)
 
     def layer = SettingsLayer.new(nodes: text.document.nodes, head: @head, file: self)
 
     def lines(faults) = text.lines(faults)
+
+    private def alone = Alone.new(file: self)
 
     private def text = Text.new(string: @file.file? ? @file.read : "", name: @name)
   end

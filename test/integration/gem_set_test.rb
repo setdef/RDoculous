@@ -87,11 +87,11 @@ class GemSetTest < Minitest::Test
   end
 
   def test_finds_what_two_files_have_together_beside_what_each_has_alone
-    write(%(canonical-root "docs/"\ngems "gems/*" {\n  style-sheet "nope.css"\n  root "trunk"\n}\n), %(oldest-version "abc"\nversions "latest"\n))
+    write(%(canonical-root "docs/"\ngems "gems/*" {\n  style-sheet "nope.css"\n  root "trunk"\n}\nversion-index "nope.erb"\n), %(oldest-version "abc"\nversions "latest"\n))
     @repository.gem("gems/api", "nope 1\nversions \"latest\"\n").commit
 
     assert_equal(
-      [".:1: canonical-root", "gems/api:1: RDoculous", "gems/cart:1: oldest-version", ".:3: style-sheet", ".:4: root"],
+      [".:6: version-index", ".:1: canonical-root", "gems/api:1: RDoculous", "gems/cart:1: oldest-version", ".:3: style-sheet", ".:4: root"],
       complaints.map { it.sub("/.config/rdoculous/config.kdl", "").sub(".config/rdoculous/config.kdl", ".")[/\A\S+ \S+/] }
     )
   end
