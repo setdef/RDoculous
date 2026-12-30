@@ -15,17 +15,10 @@ class CIWorkflowTest < Minitest::Test
   PUSH = { "github.ref" => "refs/heads/trunk", "github.event_name" => "push", "github.actor" => "someone", "github.run_id" => "42", "github.run_attempt" => "1" }.freeze
   STARTED = PUSH.merge("github.event_name" => "workflow_dispatch").freeze
 
-  # What Cutter's proven-commit workflow outputs for a commit that someone
-  # wrote, and for each kind of commit that Cutter writes, once its parent's
-  # run has passed.
-  ANY = { "github.ref_type" => "branch", "needs.proven.outputs.proven" => "false", "needs.proven.outputs.kind" => "" }.freeze
-  VERSION = ANY.merge("needs.proven.outputs.proven" => "true", "needs.proven.outputs.kind" => "version").freeze
-  RECORD = ANY.merge("needs.proven.outputs.proven" => "true", "needs.proven.outputs.kind" => "record").freeze
-
   # A GitHub Actions expression, whose operators work as Ruby's do on the values
   # that these expressions compare.
   class Expression
-    def initialize(text, context) = @ruby = text.gsub(/\b(?:github|needs)\.[\w.]+/) { context.fetch(it).inspect }
+    def initialize(text, context) = @ruby = text.gsub(/\bgithub\.[\w.]+/) { context.fetch(it).inspect }
 
     def value = instance_eval(@ruby, __FILE__, __LINE__)
 
@@ -42,38 +35,35 @@ class CIWorkflowTest < Minitest::Test
     assert_equal "ci-refs/heads/trunk-42-2", group(PUSH.merge("github.run_attempt" => "2"))
   end
 
-  def test_a_commit_that_someone_wrote_passes_the_gate_and_builds_the_apps = assert_equal [true, true, true], work(ANY)
+  # Each app is built from the commit that Cutter tags, and in every run, so that
+  # a commit that breaks one turns trunk red without asking for a release.
+  def test_every_run_for_a_branch_passes_the_gate_and_builds_the_apps
+    app, mac_app = JOBS.values_at("app", "mac-app")
 
-  def test_a_version_that_cutter_writes_builds_the_apps_which_state_it = assert_equal [false, true, true], work(VERSION)
-
-  def test_a_release_that_cutter_records_does_nothing_again = assert_equal [false, false, false], work(RECORD)
-
-  def test_the_tag_that_ci_refuses_does_nothing_again = assert_equal [false, false, false], work(ANY.merge("github.ref_type" => "tag"))
-
-  # Cutter names 1.0.0 in a branch's run too, for a commit that the tag is on,
-  # and leaves the release to the tag's run.
-  def test_a_1_0_0_tag_fails_its_run_and_not_the_run_of_the_branch
-    checks = [%w[tag 1.0.0], %w[branch 1.0.0], %w[branch 1.0.1], ["branch", ""]].map do |type, version|
-      value(JOBS.dig("zero", "steps", 0, "if"), "github.ref_type" => type, "needs.version.outputs.version" => version)
-    end
-
-    assert_equal [true, false, true, true], checks
+    assert_equal [true, true], [app, mac_app].map { value(it["if"], "github.ref_type" => "branch") }
+    refute_includes app["steps"].find { it["name"] == "Run the gate" }, "if"
   end
+
+  def test_the_tag_that_ci_refuses_starts_no_other_work = assert_equal [false, false], JOBS.values_at("app", "mac-app").map { value(it["if"], "github.ref_type" => "tag") }
+
+  # Without the ref, a job tests or builds the commit before Cutter's, whose
+  # files state the version before, and nothing fails.
+  def test_each_job_before_the_release_checks_out_the_commit_that_cutter_tags
+    checkouts = JOBS.slice(*JOBS.dig("release", "needs")).transform_values { |job| job.fetch("steps", []).select { it["uses"]&.start_with?("actions/checkout@") } }
+    working = checkouts.reject { |_, steps| steps.empty? }
+
+    assert_equal %w[app mac-app], working.keys
+    assert_equal ["${{ needs.prepare.outputs.commit }}"], working.values.flatten.map { it.dig("with", "ref") }.uniq
+    working.each_key { assert_includes Array(JOBS.dig(it, "needs")), "prepare" }
+  end
+
+  def test_the_version_check_reads_what_the_run_would_release = assert_equal "${{ needs.prepare.outputs.version }}", JOBS.dig("zero", "steps", 0, "env", "VERSION")
 
   def test_the_version_check_refuses_1_0_0_and_later = assert_equal [true, true, false, false], ["", "0.13.0", "1.0.0", "1.0.1"].map { check_version(it) }
 
   # Cutter releases nothing when one failed, but only a job in the needs has
   # surely ended by then.
-  def test_the_release_waits_for_every_job_before_it = assert_equal (JOBS.keys - %w[release docs docs-issue]).sort, JOBS.dig("release", "needs").sort
-
-  # Whether a run does the gate, the apps, and the macOS app.
-  private def work(context)
-    app, mac_app = JOBS.values_at("app", "mac-app").each { assert_includes Array(it["needs"]), "proven" }
-    gate = app["steps"].find { it["name"] == "Run the gate" }
-
-    builds = value(app["if"], context)
-    [builds && value(gate["if"], context), builds, value(mac_app["if"], context)]
-  end
+  def test_the_release_waits_for_every_job_before_it = assert_equal (JOBS.keys - %w[release docs]).sort, JOBS.dig("release", "needs").sort
 
   # GitHub Actions runs bash with these flags.
   private def check_version(version) = Open3.capture2e({ "VERSION" => version }, "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", JOBS.dig("zero", "steps", 0, "run")).last.success?

@@ -2,15 +2,23 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # The settings of setdef/Cutter's workflows, which .github/workflows/ci.yml
-# and build-cop.yml call. The build cop's settings are in build-cop.yml, with
-# the reason, and it ignores them once this file has a build-cop key.
-# docs/contributors/releasing.md says how RDoculous releases.
+# and build-cop.yml call. docs/contributors/releasing.md says how RDoculous
+# releases.
 
-title: RDoculous
+# A red run of Gate shows the commit that broke trunk, where a red run of CI
+# can cover several.
+per-push-workflow: gate.yml
 
-# Cutter writes each version into these in a commit before it releases it,
-# so that `rdoculous --version`, in the apps and on the branch it releases
-# from, says the version of the release it is in. Gemfile.lock states the
+# Below 1.0.0, Cutter brings fixes to an older version only with before-1.0.
+# Security fixes then go to the newest minor version below trunk's, by Cutter's
+# default. With no rule for the others, a person brings those over.
+backports:
+  before-1.0: true
+  fixed: []
+
+# Cutter writes each version into these in the commit that it releases, so
+# that `rdoculous --version`, in the apps and on the branch it releases from,
+# says the version of the release it is in. Gemfile.lock states the
 # gemspec's version too, and Bundler refuses a frozen install when the two
 # differ. The guides give the version in what a reader copies, so that the
 # docs built from a release's tag give that release. Cutter takes the first

@@ -10,8 +10,8 @@ require "yaml"
 require_relative "../test_helper"
 
 class DocsSiteIssueTest < Minitest::Test
-  CI = YAML.safe_load_file(File.expand_path("../../.github/workflows/ci.yml", __dir__))
-  JOB = CI.dig("jobs", "docs-issue")
+  WORKFLOW = YAML.safe_load_file(File.expand_path("../../.github/workflows/docs-site.yml", __dir__))
+  JOB = WORKFLOW.dig("jobs", "docs-issue")
   RUN_URL = "https://github.com/setdef/RDoculous/actions/runs/42/attempts/2"
 
   # OPEN_ISSUE stands in for what gh api prints after its --jq filter.
@@ -79,7 +79,7 @@ class DocsSiteIssueTest < Minitest::Test
   end
 
   def test_runs_after_the_docs_site_job_only_when_that_job_failed_or_succeeded
-    assert_equal %w[release docs], JOB["needs"]
+    assert_equal "docs", JOB["needs"]
     assert_equal "${{ !cancelled() && (needs.docs.result == 'failure' || needs.docs.result == 'success') }}", JOB["if"]
     assert_equal({ "issues" => "write" }, JOB["permissions"])
   end

@@ -6,6 +6,8 @@
 # jobs again, and when they fail again, it looks for the commit that broke
 # trunk, by trying commits on bisect/ branches. Once the failed jobs have passed
 # on the commit before, it pushes a revert, and starts both workflows on trunk.
+# When the run was to make a release, it reverts Cutter's commit for that first.
+# It guards each release/ branch in the same way.
 # docs/contributors/releasing.md says how the three fit.
 
 name: Build cop
@@ -31,7 +33,7 @@ permissions: {}
 jobs:
   build-cop:
     name: Build cop
-    uses: setdef/Cutter/.github/workflows/build-cop.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
+    uses: setdef/Cutter/.github/workflows/build-cop.yml@d5b7f890245c1b165b79b84a6d6204e9e3f0dd74 # v3.2.0
     # contents: write, to push a revert and bisect/ branches. actions: write,
     # to run failed jobs again and start CI, Gate, and, for the watch, this
     # workflow. issues: write, to file the issues that say what it left for
@@ -41,13 +43,8 @@ jobs:
       actions: write
       issues: write
     with:
-      revert: true
-      watch: true
-      # A red run of Gate shows the commit that broke trunk. The name is here
-      # and not in .config/cutter.yml, where Cutter's release workflow would
-      # read it too and start Gate on each commit it writes, which would test
-      # the code of a release again.
-      per-push-workflow: gate.yml
+      # The workflow with Cutter's jobs. Gate's name is in .config/cutter.yml.
+      workflow: ci.yml
       # The App's token lets it revert a commit that changes a workflow
       # file, and try the commit before one, where GitHub refuses the run's
       # token. Its key is a secret of the release environment, which runs for
