@@ -11,6 +11,7 @@ class GitHubMarkdownSiteTest < Minitest::Test
     "README.md" => "# Shop\n\nSee [the guide](doc/guide.md).\n",
     "doc/guide.md" => "# The `guide`\n\nRead this first.\n\n> [!TIP]\n> Start with [the tour](tour.md#start).\n\n![A chart](images/chart.png)\n\n```ruby\ndef shop = 1\n```\n",
     "doc/tour.md" => "<div id=\"search-field\"></div>\n\n# Tour\n\n## Start\n\n## Table of contents\n\n[up](#table-of-contents)\n",
+    "doc/drinks.markdown" => "# Drinks\n\n## Set up\n\n> [!NOTE]\n> Warm the cup.\n",
     "doc/menu.md" => "# Menu\n\nCaf\xE9 au lait.\n".b,
     "doc/prices.md" => "# Prices\n\n#{'A price. ' * 120}\n\nCaf\xE9 au lait.\n".b,
     "lib/shop.rb" => "# The shop.\nmodule Shop\nend\n",
@@ -29,6 +30,10 @@ class GitHubMarkdownSiteTest < Minitest::Test
   def teardown = FileUtils.rm_rf(@site)
 
   def test_renders_a_guide_as_github_does = assert_includes read("doc/guide_md.html"), %(<div class="markdown-alert markdown-alert-tip">)
+
+  def test_renders_a_guide_that_ends_in_markdown_as_github_does = assert_includes read("doc/drinks_markdown.html"), %(<div class="markdown-alert markdown-alert-note">)
+
+  def test_keeps_rdoc_s_ids_on_the_headings_of_a_guide_that_ends_in_markdown = assert_includes read("doc/drinks_markdown.html"), %(<a id="label-Set+up" name="set-up" class="legacy-anchor">)
 
   def test_colors_a_ruby_block_of_a_guide = assert_includes read("doc/guide_md.html"), %(<pre lang="ruby"><code><span class="ruby-keyword">def</span> <span class="ruby-identifier">shop</span>)
 

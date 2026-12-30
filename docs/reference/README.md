@@ -17,4 +17,4 @@ What you give it:
 What you get:
 
 - [The site](site.md): which files get pages, the address of each page, and the files beside them, such as the Markdown copies and `llms.txt` for AI agents.
-- [Markdown](markdown.md): the features that work in a `.md` file, and where a page differs from GitHub's.
+- [Markdown](markdown.md): the features that work in a Markdown file, and where a page differs from GitHub's.

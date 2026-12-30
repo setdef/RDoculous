@@ -5,9 +5,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Markdown
 
-RDoculous renders `.md` files as GitHub renders the files of a repository, so a page reads the same in both places. This page lists what works, and where the site differs.
+RDoculous renders Markdown files, those whose names end in `.md` or `.markdown`, as GitHub renders the files of a repository, so a page reads the same in both places. The capitals of the ending don't matter. This page lists what works, and where the site differs.
 
-It's about `.md` files alone. [RDoc renders the comments in your Ruby and RBS files](../explanation/markup.md#a-comment-doesnt), `.rdoc` files, and a README named `README.markdown`, each in [RDoc's markup](https://ruby.github.io/rdoc/doc/markup_reference/rdoc_rdoc.html) or in RDoc's version of Markdown.
+It's about those files alone. [RDoc renders the comments in your Ruby and RBS files](../explanation/markup.md#a-comment-doesnt) and your `.rdoc` files, in [RDoc's markup](https://ruby.github.io/rdoc/doc/markup_reference/rdoc_rdoc.html) or in RDoc's version of Markdown.
 
 ## What works
 
@@ -47,8 +47,9 @@ A page goes by the text of its first heading, of any level, [in the sidebar](set
 
 ## Where a page differs from GitHub
 
-- **The name of a class or method is plain text.** [RDoc turns such names into links in comments](../explanation/markup.md#a-guide-has-another-reader), and not in `.md` files.
+- **The name of a class or method is plain text.** [RDoc turns such names into links in comments](../explanation/markup.md#a-guide-has-another-reader), and not in Markdown files.
 - **A link with an id that only `rdoc` gives a heading,** such as `guide.md#label-Set+up`, works on the site. On GitHub it opens the page at its top.
+- **A file with another of GitHub's endings for Markdown, such as `.mkd` or `.mdx`, isn't a Markdown file here,** and neither is a translation such as `README.md.ja`. RDoc renders it, as `rdoc` does.
 - **Raw HTML can look like an alert.** `<div class="markdown-alert markdown-alert-warning">` keeps its classes, which GitHub removes.
 - **Math and diagrams need JavaScript,** and [diagrams need a web server too](../how-to/check-your-docs.md#look-at-the-site-on-your-computer). Without them, a reader sees the source.
 - **A diagram that asks for Mermaid's ELK layout** stays as its source.

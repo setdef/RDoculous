@@ -38,10 +38,10 @@ A build stops only at a link that someone meant:
 
 | Where | What counts |
 | - | - |
-| In a `.md` file | Every link |
+| In a `.md` or `.markdown` file | Every link |
 | In raw HTML | Every `href` of an `<a>` |
 | In a comment, in an `.rdoc` or `.txt` file, and in a README without an extension | `{text}[target]`, `link:target`, `rdoc-ref:Name`, `word[target]` when the target is a URL or a file, and `Name@Heading` when what follows the `@` reads as a heading |
-| In a comment in Markdown, and in `README.markdown` | The same, and `[text](target)` |
+| In a comment in Markdown | The same, and `[text](target)` |
 | In any other file of plain text, such as a `Gemfile` or a `LICENSE` | Nothing |
 
 A file is a path or a name with a common extension, such as `docs/guide.md`, `Cart.html#top`, or `prices.csv`.

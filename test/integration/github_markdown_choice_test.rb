@@ -18,6 +18,14 @@ class GitHubMarkdownChoiceTest < Minitest::Test
 
   def test_parses_a_markdown_file_whose_extension_is_in_capitals_too = assert_instance_of RDoculous::GitHubMarkdown::Parser, parser("GUIDE.MD")
 
+  def test_parses_a_file_that_ends_in_markdown_with_github_s_markdown_too = assert_equal [RDoculous::GitHubMarkdown::Parser] * 2, %w[guide.markdown GUIDE.MARKDOWN].map { parser(it).class }
+
+  def test_takes_a_file_that_ends_in_markdown_for_text_whatever_its_bytes = refute RDoc::Parser.binary?(write("menu.markdown", "# Caf\xE9\0\n".b))
+
+  def test_leaves_a_translation_of_a_markdown_file_to_rdoc = assert_equal [RDoc::Parser::Markdown] * 2, %w[guide.md.ja guide.markdown.ja].map { parser(it).class }
+
+  def test_leaves_a_file_with_another_ending_of_github_s_to_rdoc = assert_instance_of RDoc::Parser::Simple, parser("notes.mkd")
+
   def test_leaves_another_file_to_rdoc = assert_instance_of RDoc::Parser::Simple, parser("guide.rdoc")
 
   def test_leaves_a_file_whose_name_only_holds_md_to_rdoc = refute_instance_of RDoculous::GitHubMarkdown::Parser, parser("guide.md.rdoc")

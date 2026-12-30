@@ -8,7 +8,7 @@
 module RDoculous
   class GitHubMarkdown
     module Choice
-      FILE = /\.md\z/i
+      FILE = /\.(?:md|markdown)\z/i
 
       MARKDOWN = GitHubMarkdown.new(sanitizer: Sanitizer.new)
 

@@ -9,7 +9,7 @@ On an RDoculous site, two kinds of text live side by side. Your guides look as t
 
 ## A guide has another reader
 
-People read your README on GitHub before they ever see your docs site. You read it there too, to check how it looks. So GitHub has already settled what a `.md` file in your repository means: what a table looks like, which HTML is allowed, what `> [!NOTE]` does, [which address a heading has](../reference/markdown.md#links-and-images).
+People read your README on GitHub before they ever see your docs site. You read it there too, to check how it looks. So GitHub has already settled what a `.md` or `.markdown` file in your repository means: what a table looks like, which HTML is allowed, what `> [!NOTE]` does, [which address a heading has](../reference/markdown.md#links-and-images).
 
 RDoc has a Markdown of its own, and it's older than much of this. It's a different dialect. Given a README that uses GitHub's features, it shows some of them as text, and gives headings other addresses, so links that work on GitHub break. You'd have to write for both, and look at both each time.
 

@@ -27,7 +27,7 @@ The sidebar has the same reader in mind. RDoc lists a page by its file's name. R
 
 ## Your guides look as they do on GitHub
 
-RDoc has a Markdown of its own, and shows your `.md` files in it. RDoculous shows them as GitHub does, because that's where you and your readers see them first. [Markdown and RDoc markup](markup.md) has the whole story. In short, a guide gains alerts, footnotes, math, and diagrams, and loses what only RDoc's Markdown has, such as a link on the name of a class. Your comments and your `.rdoc` files stay RDoc's.
+RDoc has a Markdown of its own, and shows your `.md` and `.markdown` files in it. RDoculous shows them as GitHub does, because that's where you and your readers see them first. [Markdown and RDoc markup](markup.md) has the whole story. In short, a guide gains alerts, footnotes, math, and diagrams, and loses what only RDoc's Markdown has, such as a link on the name of a class. Your comments and your `.rdoc` files stay RDoc's.
 
 ## A broken link stops the build
 

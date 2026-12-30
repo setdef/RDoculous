@@ -196,7 +196,7 @@ section "More"
 | `reference` | `#true`, the default, or `#false` to keep the code in the files that the section covers out of the API reference. Their pages stay. |
 | `mode` | `pages`, the default, lists pages by title. `files` lists files and folders by name, as an editor does, and closes the other sections while a reader is on one of its pages. |
 
-- **A section with a `path` gives every `.md` and `.rdoc` file it covers a page,** also one that [RDoc leaves out](site.md#files-that-get-pages), such as `test/README.md`. The capitals of `.md` don't matter, and `with-files` doesn't change these pages. The pages of other files that the pattern covers are in the section too.
+- **A section with a `path` gives every `.md`, `.markdown`, and `.rdoc` file it covers a page,** also one that [RDoc leaves out](site.md#files-that-get-pages), such as `test/README.md`. The capitals of `.md` and `.markdown` don't matter, and `with-files` doesn't change these pages. The pages of other files that the pattern covers are in the section too.
 - **Outside a Git repository, a hidden file gets a page only when the pattern [has its name written out](#patterns),** with `with-files` too. A section without a `path` doesn't give one to any, though a `group` in it can.
 - **A section without a `path` lists every page that no other section covers.** When you don't write one, those pages are in a section titled Pages, after yours.
 - **A section without pages doesn't show.**

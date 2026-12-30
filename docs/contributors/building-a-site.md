@@ -120,7 +120,7 @@ Traps:
 
 ## Markdown
 
-A reader who knows a project from GitHub expects its Markdown files to read the same on the site, and RDoc's Markdown is another dialect. commonmarker 3, which wraps comrak, renders each `.md` file, since it has the extensions GitHub documents beyond the GFM spec, such as alerts and math. Of those, the wrappers of cmark-gfm, commonmarker 0.23.12 and markly 0.19.0, have footnotes alone (#51, checked 2026-12-12). Comments and `.rdoc` files stay RDoc's: GitHub doesn't render the first, and renders the second with RDoc (github/markup's README, checked 2026-12-12).
+A reader who knows a project from GitHub expects its Markdown files to read the same on the site, and RDoc's Markdown is another dialect. commonmarker 3, which wraps comrak, renders each `.md` and `.markdown` file, since it has the extensions GitHub documents beyond the GFM spec, such as alerts and math. Of those, the wrappers of cmark-gfm, commonmarker 0.23.12 and markly 0.19.0, have footnotes alone (#51, checked 2026-12-12). Comments and `.rdoc` files stay RDoc's: GitHub doesn't render the first, and renders the second with RDoc (github/markup's README, checked 2026-12-12). GitHub takes more endings for Markdown, such as `.mkd` and `.mdx` (github/markup's `markdown.rb`, checked 2026-12-30). RDoculous takes only the two that RDoc does, so that no other file changes from what `rdoc` shows.
 
 RDoculous reads a Markdown file's bytes itself, with replacement characters where they aren't UTF-8. RDoc would leave the file out, and stopping the build would leave a release that has such a file without a site, since a release can't change.
 

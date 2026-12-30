@@ -15,7 +15,8 @@ module RDoculous
 
     # Makes RDoc parse each Markdown file as GitHub's Markdown.
     module Choice : _ChoosingParsers
-      # Matches the name of a Markdown file.
+      # Matches the name of a file that RDoculous takes for Markdown, whatever
+      # the case of its ending.
       FILE: Regexp
 
       # The renderer of every Markdown page.

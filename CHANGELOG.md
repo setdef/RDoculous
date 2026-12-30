@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A file whose name ends in `.markdown`, such as `README.markdown`, renders as GitHub renders it, as a `.md` file does, in every version of your site. Before, RDoc's Markdown rendered it. Its page keeps its address, and links to its headings still work. Alerts, task lists, emoji, math, diagrams, and the rest of [what works in a Markdown file](docs/reference/markdown.md#what-works) now work in it. What only RDoc's Markdown has no longer does:
+  - The name of a class or method is plain text.
+  - An `rdoc-ref:` or `link:` link leads nowhere and an `rdoc-image:` image doesn't show, and the build doesn't stop at them. Write the path of the file instead.
+  - A definition list, an inline footnote such as `^[A note.]`, and a `word[address]` or `{text}[address]` link show as their text.
+  - Raw HTML loses what GitHub removes, such as `<script>`, `<iframe>`, `style`, handlers, and classes.
+  - A link to a footnote by RDoc's id, such as `#foottext-1`, stops the build. Link to the text that has the footnote's mark instead.
+- A sidebar `section` with a `path` gives a page to every `.markdown` file that it covers, and `with-files="markdown"` no longer shows such a file's source.
 ### Fixed
 
 - A sidebar `section` with a `path` gives a page to a file whose name ends in `.md` with capitals, such as `test/README.MD`, as it does to one that ends in `.md`. Before, such a file had a page only when RDoc or another setting chose it. With `with-files="MD"`, the page is now rendered as Markdown, and before, it showed the file's source.
