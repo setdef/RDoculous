@@ -6,11 +6,27 @@ name "rdoculous"
 ship-ignored "build/sources"
 
 // For the page of the gem on RubyGems.org, which has no other place that says
-// what the gem has inside. The rest of the page comes from rdoculous.gemspec.
+// what the gem has inside or where it works, and nobody can change it for a
+// version that's there. The links and the license come from rdoculous.gemspec
+// and the license node. RubyGems.org puts plain text in one paragraph, and
+// reads it as RDoc markup once a line starts with "== ".
 long-description """
     RDoculous builds a documentation site for a Ruby project, with the docs of its releases side by side. It reads the README, the guides, and the comments of each release from Git, and a reader can switch versions on every page.
 
-    RDoculous is an app, and the gem for your system has all of it inside, with a Ruby and RDoc. That is why the gem takes up about 50 MB. It adds nothing else to your bundle, compiles nothing, and works whatever Ruby your project uses.
+    Read {the documentation}[https://rdoculous.setdef.com/docs/], and ask questions on {the RDoculous forum}[https://forum.setdef.com/c/rdoculous].
+
+    == What's in the gem
+
+    RDoculous is an app, and the gem for your system has all of it inside, with a Ruby and RDoc. So the gem is about 50 MB to download, and takes 130 to 180 MB on disk. RDoculous runs on the Ruby inside, never on your project's, and reads your project's code without running it. It doesn't add any other gem to your project's bundle, and nothing compiles when you install it.
+
+    == Where it works
+
+    * Linux on x86_64, with glibc 2.28 or later
+    * Linux on ARM64, with glibc 2.39 or later
+    * macOS 26 or later, on Apple silicon
+    * Windows on x64 or ARM64, with Ruby 3.1 or later
+
+    It needs Git on your PATH. It has no build for Alpine and other systems with musl, or for a Mac with an Intel processor, and there bundle install fails for a project that has RDoculous in its Gemfile. On Linux, every computer that runs Bundler in such a project needs RubyGems 3.3.21 or later.
     """
 // Fledge reads the gemspec's list as a choice of one license. RDoculous has
 // files under each of them.
