@@ -42,6 +42,10 @@ class FrontSchemeScriptsTest < Minitest::Test
   # system's scheme.
   def test_stores_nothing = [default_script, templated_script].each { refute_includes it, "setItem" }
 
+  # A choice counts until a button is pressed again, also when it's the scheme
+  # that the reader's system has, which the system can leave.
+  def test_keeps_the_scheme_that_a_button_s_press_shows = [RDoculous::Theme::SCRIPT, "#{THEME}/theme.js"].each { refute_includes File.read(it), "removeItem" }
+
   # Without scripts nothing sets data-theme, under which Aliki has these.
   def test_gives_the_default_theme_aliki_s_dark_colors_without_scripts
     ours = dark_colors(RDoculous::Theme::STYLESHEET, ":root:not([data-theme]):has(> body.rdoculous-front-page)")
