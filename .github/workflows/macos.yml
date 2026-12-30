@@ -83,6 +83,20 @@ jobs:
           env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" build --output "${RUNNER_TEMP}/site"
           env -i HOME="${HOME}" PATH=/usr/bin:/bin "${folder}/bin/ruby" "${folder}/app/test/support/several_gems.rb" "${app}"
 
+      # As in CI's app job.
+      - name: Run the app from its gem
+        env:
+          GEM_HOME: ${{ runner.temp }}/gems
+        run: |
+          mise x -- ruby -r rubygems/gem_runner -e 'Gem::GemRunner.new.run(ARGV)' -- install --local --no-document build/dist/rdoculous-*-arm64-darwin.gem
+          expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
+          actual=$(mise x -- "${GEM_HOME}/bin/rdoculous" --version)
+          if [[ ${actual} != "${expected}" ]]; then
+            echo "::error title=Wrong version::The gem's command says '${actual}', not '${expected}'."
+            exit 1
+          fi
+          mise x -- "${GEM_HOME}/bin/rdoculous" build --output "${RUNNER_TEMP}/gem-site"
+
       - name: Name the gems by what they were compiled from
         id: gems
         run: |

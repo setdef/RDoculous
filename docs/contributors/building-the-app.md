@@ -127,6 +127,14 @@ When a commit moves one of these, and `macos.yml` hasn't compiled the gems for i
 2. Push your commit to a throwaway branch, and start `macos.yml` on it: `gh workflow run macos.yml --ref BRANCH`.
 3. When the run has passed, push the commit to trunk, and delete the branch. When GitHub can't find a macOS runner for a run, it ends the run as failed, which took it 33 minutes on 2026-12-27, and the run's page says that the job "was not acquired by Runner". Run it again until a runner takes it.
 
+## The gems
+
+With `packages` in `fledge.kdl`, Fledge writes each app as a gem too, so that people can install RDoculous with `gem install` and from a `Gemfile`. The Ruby that they have runs only RubyGems and the gem's command, which starts the app. A release has one gem for each system, and one that has no app in it, which stops the installation on any other system and says why.
+
+- **An ordinary gem would undo what the app is for.** RDoculous would run on the project's Ruby, and RDoc, at the one version that RDoculous takes, would be in the project's bundle. The ordinary gem, which `gem build rdoculous.gemspec` writes, has the same file name as the gem that has no app in it. So CI's **Collect the apps** job tells the two apart by what they depend on, and refuses a gem that depends on anything.
+- **CI installs each gem but the macOS one, and builds a site with it,** on the system that it's for, before a release has it. `macos.yml` does so on a Mac, with a gem that Fledge built from the same files. The Ruby in both is the one that `mise.toml` pins, and not the runner's, since not every runner has one.
+- **`fledge.kdl` has the license again,** as one expression with `AND`. Fledge reads the gemspec's list as a choice, and the gem's page would then offer all of RDoculous under MIT-0.
+
 ## The Windows app is built with mise's MSYS2
 
 The Windows Ruby is a MinGW build, and a stock Windows computer has neither the compiler it was built with nor the `make` and shell that a gem's Makefile runs under. mise installs an archive of MSYS2 that has all three. Rust targets MinGW too, since its default MSVC toolchain links with Visual Studio's linker.

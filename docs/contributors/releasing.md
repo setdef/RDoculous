@@ -41,7 +41,7 @@ Cutter releases nothing while it can't find one of those lines. When you reword 
 
 RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0, and releases it when someone pushes the tag `v1.0.0`. So that is the one tag that CI runs for, and CI's **Version is 0.X.Y** job fails the run. Cutter doesn't file an issue for it. It releases nothing else from trunk until someone deletes the tag, and reverts the tag's commit if that dates 1.0.0 in the changelog.
 
-A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so the code of each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row, and its archive to the list in CI's **Collect the apps** job. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
+A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64, and [each app as a gem too](building-the-app.md#the-gems). CI runs the gate on Linux and Windows before it builds their apps, so the code of each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row, and its archive and its gem to the list in CI's **Collect the apps** job. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
 
 ### The run of a release
 
@@ -53,7 +53,7 @@ The run of CI for the push that asks for a release makes it:
 
 A release thus ships what its run tested, and takes one run of CI. In a run with nothing to release, Prepare gives the other jobs the run's commit, and they do the same work, so that a commit that breaks an app turns trunk red before anyone asks for a release.
 
-A release has every app that CI builds, or it doesn't come out. Cutter publishes the files that the run gives it, and can't know which apps a release should have, so **Collect the apps** fails when one is missing, and says which. Each app's artifact stays in the run after that job has read it. So when you run one app job again, or the run's failed jobs, the other apps come from the attempt before, and the release is whole. When the job reports a missing app, run the job that builds it again. The build cop can't do that for a job that passed, so it may take Cutter's commit back first, and then your next push releases the changes.
+A release has the archive and the gem of every app that CI builds, or it doesn't come out. Cutter publishes the files that the run gives it, and can't know which a release should have, so **Collect the apps** fails when one is missing, and says which. Each app's artifact stays in the run after that job has read it. So when you run one app job again, or the run's failed jobs, the other apps come from the attempt before, and the release is whole. When the job reports a missing file, run the job that builds it again. The build cop can't do that for a job that passed, so it may take Cutter's commit back first, and then your next push releases the changes.
 
 When the run fails, the build cop runs the failed jobs again. If they fail again, it reverts Cutter's commit, which puts the entries back under `## [Unreleased]`, and then looks for the commit that broke trunk.
 
@@ -63,6 +63,16 @@ Two things make a release wait for another run:
 - **A red branch.** Cutter doesn't make a version while the branch's newest finished run of CI failed. The next run that passes releases nothing, and Cutter then starts the one that does.
 
 Gate doesn't run for Cutter's commit, whose code CI is testing. When the first push after a release breaks trunk, Gate has no run of the commit before it, and the build cop waits for CI's run of the push.
+
+### The gems on RubyGems.org
+
+Once a release is on GitHub, CI's **RubyGems.org** job has Cutter push its gems, but only while the repository's variable `RUBYGEMS` is `true`. Until RubyGems.org trusts the job, Cutter would file an issue for each release. When it can't push a gem, it files an issue too, and the release stays on GitHub.
+
+Nobody can replace a version on RubyGems.org, so install the gems of a release from its page on GitHub, each on its system, before the first version goes there. Then the maintainer:
+
+1. runs `cutter connect rubygems --dry-run`, which shows what the next command would push: the gems of the newest release;
+2. runs `cutter connect rubygems`, which pushes them, and has RubyGems.org trust the job;
+3. runs `gh variable set RUBYGEMS --body true`.
 
 ### Runs that Cutter starts
 
@@ -103,12 +113,14 @@ A yank is for a release that nobody should install anymore, such as one that can
 
 1. Release the version that replaces it, with a `CHANGELOG.md` entry that says what is wrong with the old one. Trunk's how-to guides give the newest release's version, so if you delete the newest release first, they give a version that nobody can install.
 2. Delete the release on GitHub and keep its tag, as `gh release delete vX.Y.Z` does without `--cleanup-tag`. Cutter counts the tag when it picks the next version. Without the tag of the newest release, it could pick that version again, and [GitHub never lets the name of an immutable release's tag be used again](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases).
-3. Add ` [YANKED]` to the end of the release's heading in `CHANGELOG.md`, as [Keep a Changelog](https://keepachangelog.com/en/1.1.0/#yanked) has it, and change nothing else in the section, since [CONTRIBUTING.md](../../CONTRIBUTING.md#writing-things-down) keeps dated sections as they are. Keep the heading's link, since the tag's page stays.
+3. If RubyGems.org has the version, yank its gems there, as an owner of the gem: `gem yank rdoculous --version X.Y.Z --platform PLATFORM`, once for each platform that `gem list --remote --exact --all rdoculous` lists for it. Start with the platform `ruby`. As long as that gem is there, someone whose system's gem is gone gets it instead, and reads that RDoculous has no build for their system.
+4. Add ` [YANKED]` to the end of the release's heading in `CHANGELOG.md`, as [Keep a Changelog](https://keepachangelog.com/en/1.1.0/#yanked) has it, and change nothing else in the section, since [CONTRIBUTING.md](../../CONTRIBUTING.md#writing-things-down) keeps dated sections as they are. Keep the heading's link, since the tag's page stays.
 
 People who have pinned the version find out when something next downloads it:
 
 - A workflow that calls `github-pages.yml` at the release's tag or commit fails where it installs RDoculous. Nothing is deployed, so the project's site stays as it was.
 - mise, `curl`, and anything else that downloads an archive of the release gets a 404.
+- `gem install` of the version fails, and so does `bundle install` in a project whose `Gemfile.lock` has it, on a computer that doesn't have the gem yet.
 - Copies that are already installed keep running, and nothing warns their users.
 
 RDoculous's [docs site](#rdoculouss-docs-site) still builds docs from the tag. While the yanked release is the highest of its minor version, the how-to guides in that version's docs tell readers to install it.

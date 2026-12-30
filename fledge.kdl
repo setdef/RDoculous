@@ -4,3 +4,17 @@
 name "rdoculous"
 // The source of the crates under MPL-2.0, which `rake sources` downloads.
 ship-ignored "build/sources"
+
+// For the page of the gem on RubyGems.org, which has no other place that says
+// what the gem has inside. The rest of the page comes from rdoculous.gemspec.
+long-description """
+    RDoculous builds a documentation site for a Ruby project, with the docs of its releases side by side. It reads the README, the guides, and the comments of each release from Git, and a reader can switch versions on every page.
+
+    RDoculous is an app, and the gem for your system has all of it inside, with a Ruby and RDoc. That is why the gem takes up about 50 MB. It adds nothing else to your bundle, compiles nothing, and works whatever Ruby your project uses.
+    """
+// Fledge reads the gemspec's list as a choice of one license. RDoculous has
+// files under each of them.
+license "AGPL-3.0-or-later AND MIT AND MIT-0"
+packages {
+    rubygems "rdoculous"
+}

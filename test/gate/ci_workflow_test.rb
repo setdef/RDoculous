@@ -63,7 +63,17 @@ class CIWorkflowTest < Minitest::Test
 
   # Cutter releases nothing when one failed, but only a job in the needs has
   # surely ended by then.
-  def test_the_release_waits_for_every_job_before_it = assert_equal (JOBS.keys - %w[release docs]).sort, JOBS.dig("release", "needs").sort
+  def test_the_release_waits_for_every_job_before_it = assert_equal (JOBS.keys - %w[release docs rubygems]).sort, JOBS.dig("release", "needs").sort
+
+  # Until RubyGems.org trusts the job, Cutter would file an issue for each
+  # release. GitHub gives an empty text for a variable that nobody has set.
+  def test_no_gem_goes_to_rubygems_org_before_the_maintainer_turns_it_on
+    pushes = [%w[true true], ["true", ""], %w[false true]].map do |published, variable|
+      Expression.new(JOBS.dig("rubygems", "if")[/\A\$\{\{(.+)\}\}\z/, 1].gsub("needs.release.outputs.published", published.inspect).gsub("vars.RUBYGEMS", variable.inspect), {}).value
+    end
+
+    assert_equal [true, false, false], pushes
+  end
 
   # GitHub Actions runs bash with these flags.
   private def check_version(version) = Open3.capture2e({ "VERSION" => version }, "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", JOBS.dig("zero", "steps", 0, "run")).last.success?

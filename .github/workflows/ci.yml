@@ -266,10 +266,29 @@ jobs:
           "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" "${folder}/${ruby}" "${folder}/app/test/support/several_gems.rb" "${app}"
           "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" BUNDLE_GEMFILE="${folder}/app/Gemfile" "${folder}/${ruby}" -rbundler/setup "${folder}/app/test/support/long_strings.rb"
 
+      # As a person installs it, with a Ruby that isn't the app's. RubyGems runs
+      # by its library, since bash can't run the Windows Ruby's gem.cmd.
+      - name: Run the app from its gem
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          GEM_HOME: ${{ runner.temp }}/gems
+          COMMAND: rdoculous${{ runner.os == 'Windows' && '.bat' || '' }}
+        run: |
+          mise x -- ruby -r rubygems/gem_runner -e 'Gem::GemRunner.new.run(ARGV)' -- install --local --no-document build/dist/rdoculous-*-"${PLATFORM}"*.gem
+          expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
+          actual=$(mise x -- "${GEM_HOME}/bin/${COMMAND}" --version)
+          if [[ ${actual} != "${expected}" ]]; then
+            echo "::error title=Wrong version::The gem's command says '${actual}', not '${expected}'."
+            exit 1
+          fi
+          mise x -- "${GEM_HOME}/bin/${COMMAND}" build --output "${RUNNER_TEMP}/gem-site"
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-${{ matrix.platform }}
-          path: build/dist/rdoculous-${{ matrix.platform }}.${{ runner.os == 'Windows' && 'zip' || 'tar.gz' }}
+          path: |
+            build/dist/rdoculous-${{ matrix.platform }}.${{ runner.os == 'Windows' && 'zip' || 'tar.gz' }}
+            build/dist/rdoculous-*-${{ matrix.platform }}*.gem
           if-no-files-found: error
           # A rerun of the job replaces the archive of an earlier attempt.
           overwrite: true
@@ -340,20 +359,26 @@ jobs:
       - name: Build the app
         run: BUNDLE_WITHOUT=check mise x -- fledge build --target arm64-darwin --out build/dist
 
+      # Every build of the app writes the same gem for the systems that have no
+      # app. This job alone uploads it, so that the collect job doesn't write
+      # one file from several artifacts at once.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-arm64-darwin
-          path: build/dist/rdoculous-arm64-darwin.tar.gz
+          path: |
+            build/dist/rdoculous-arm64-darwin.tar.gz
+            build/dist/rdoculous-*.gem
           if-no-files-found: error
           # As in the app job.
           overwrite: true
           retention-days: 30
           compression-level: 0
 
-  # Every platform's archive in the one artifact that the release job
-  # publishes. Cutter can't know which apps a release should have, and nobody
-  # can add one to a release afterwards, so this job fails when one is missing.
-  # The apps' artifacts stay, since a later attempt of the run can build one
+  # Every platform's archive and gem in the one artifact that the release job
+  # publishes. Cutter can't know which a release should have, and nobody can add
+  # one to a release afterwards, so this job fails when one is missing. A person
+  # on a system whose gem is missing would read that RDoculous has no build for
+  # it. The apps' artifacts stay, since a later attempt of the run can build one
   # app alone, and takes the others from them. The pattern leaves out Cutter's
   # cutter-prepared artifact.
   collect:
@@ -368,21 +393,30 @@ jobs:
           merge-multiple: true
           path: apps
 
-      - name: Check that no app is missing
+      # VERSION stands for whatever version the gems have. Cutter compares it with
+      # the release's. A version of RDoculous begins and ends with a digit, so the
+      # pattern of the last gem, for the systems that have no app, fits no other.
+      - name: Check that no app or gem is missing
         env:
-          ARCHIVES: >-
+          FILES: >-
             rdoculous-x86_64-linux.tar.gz
             rdoculous-aarch64-linux.tar.gz
             rdoculous-x64-mingw-ucrt.zip
             rdoculous-aarch64-mingw-ucrt.zip
             rdoculous-arm64-darwin.tar.gz
+            rdoculous-VERSION-x86_64-linux-gnu.gem
+            rdoculous-VERSION-aarch64-linux-gnu.gem
+            rdoculous-VERSION-x64-mingw-ucrt.gem
+            rdoculous-VERSION-aarch64-mingw-ucrt.gem
+            rdoculous-VERSION-arm64-darwin.gem
+            rdoculous-VERSION.gem
         run: |
           missing=()
-          for archive in ${ARCHIVES}; do
-            [[ -f apps/${archive} ]] || missing+=("${archive}")
+          for file in ${FILES}; do
+            compgen -G "apps/${file/VERSION/[0-9]*[0-9]}" >/dev/null || missing+=("${file}")
           done
           if (( ${#missing[@]} )); then
-            echo "::error title=Apps missing from the release::This run has no ${missing[*]}, so it releases nothing. Run the job that builds each one again, and the jobs after it follow."
+            echo "::error title=Files missing from the release::This run has no ${missing[*]}, so it releases nothing. Run the job that builds each one again, and the jobs after it follow."
             exit 1
           fi
 
@@ -430,6 +464,25 @@ jobs:
       app-environment: ${{ (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) && 'release' || '' }}
     secrets:
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+  # Cutter's job that pushes the release's gems to RubyGems.org, the one for
+  # systems that have no app last (setdef/Cutter, docs/reference/rubygems.md at
+  # the tag pinned here). When it can't, it files an issue, and passes. It
+  # waits for the repository's variable RUBYGEMS, which the maintainer sets once
+  # RubyGems.org trusts the job (docs/contributors/releasing.md).
+  rubygems:
+    name: RubyGems.org
+    needs: release
+    if: ${{ needs.release.outputs.published == 'true' && vars.RUBYGEMS == 'true' }}
+    uses: setdef/Cutter/.github/workflows/rubygems.yml@d5b7f890245c1b165b79b84a6d6204e9e3f0dd74 # v3.2.0
+    permissions:
+      contents: read
+      id-token: write
+      issues: write
+    with:
+      releases: ${{ needs.release.outputs.releases }}
+      artifact: release
+      environment: rubygems
 
   # Starts docs-site.yml at the tag of the release that this run published.
   # Cutter tags and publishes with the run's token, and GitHub starts no

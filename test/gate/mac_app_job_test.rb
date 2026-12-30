@@ -69,7 +69,7 @@ class MacAppJobTest < Minitest::Test
   def test_a_release_waits_for_the_app_and_publishes_it
     upload = JOB["steps"].last["with"]
 
-    assert_equal %w[app-arm64-darwin build/dist/rdoculous-arm64-darwin.tar.gz], upload.values_at("name", "path")
+    assert_equal ["app-arm64-darwin", %w[build/dist/rdoculous-arm64-darwin.tar.gz build/dist/rdoculous-*.gem]], [upload["name"], upload["path"].split]
     %w[collect release].each { assert_includes JOBS.dig(it, "needs"), "mac-app" }
   end
 

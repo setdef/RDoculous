@@ -16,46 +16,51 @@ class CollectJobTest < Minitest::Test
   JOBS = YAML.safe_load_file(File.expand_path("../../.github/workflows/ci.yml", __dir__)).fetch("jobs")
   DOWNLOAD, CHECK, REFUSE, UPLOAD = JOBS.fetch("collect").fetch("steps")
 
-  # The archive of each row of the app job, and of the mac-app job.
-  APPS = JOBS.dig("app", "strategy", "matrix", "include").map do
-    "rdoculous-#{it['platform']}.#{it['runner'].start_with?('windows') ? 'zip' : 'tar.gz'}"
+  # What a build of the app for each row of the app job, and in the mac-app job,
+  # writes: an archive and a gem.
+  APPS = JOBS.dig("app", "strategy", "matrix", "include").flat_map do
+    platform = it["platform"]
+    ["rdoculous-#{platform}.#{it['runner'].start_with?('windows') ? 'zip' : 'tar.gz'}", "rdoculous-0.1.0-#{platform}#{'-gnu' if platform.end_with?('linux')}.gem"]
   end
-  APPS << File.basename(JOBS.dig("mac-app", "steps").last.dig("with", "path"))
+  APPS.push("rdoculous-arm64-darwin.tar.gz", "rdoculous-0.1.0-arm64-darwin.gem")
+
+  # And the gem for the systems that have no app, which each build writes.
+  FILES = [*APPS, "rdoculous-0.1.0.gem"].freeze
 
   def setup = @folder = Dir.mktmpdir("rdoculous-collect-test-")
 
   def teardown = FileUtils.rm_rf(@folder)
 
-  def test_passes_when_the_run_has_the_app_of_every_system_that_ci_builds_one_for
-    output, status = check(APPS)
+  def test_passes_when_the_run_has_the_app_and_the_gem_of_every_system_that_ci_builds_one_for
+    output, status = check(FILES)
 
     assert_predicate status, :success?, output
   end
 
-  def test_stops_and_says_which_apps_are_missing_and_what_to_do
-    present = APPS.first
+  def test_stops_and_says_which_files_are_missing_and_what_to_do
+    present = FILES.first
     output, status = check([present])
 
     refute_predicate status, :success?
-    assert_includes output, "::error title=Apps missing from the release::"
-    APPS.drop(1).each { assert_includes output, it }
+    assert_includes output, "::error title=Files missing from the release::"
+    FILES.drop(1).each { assert_includes output, named(it) }
     refute_includes output, present
     assert_includes output, "Run the job that builds each one again"
   end
 
-  def test_names_every_app_when_the_run_has_none
+  def test_names_every_file_when_the_run_has_none
     output, status = check([])
 
     refute_predicate status, :success?
-    APPS.each { assert_includes output, it }
+    FILES.each { assert_includes output, named(it) }
   end
 
-  APPS.each do |missing|
+  FILES.each do |missing|
     define_method(:"test_stops_when_#{missing.tr('.-', '__')}_is_missing") do
-      output, status = check(APPS - [missing])
+      output, status = check(FILES - [missing])
 
       refute_predicate status, :success?, output
-      assert_includes output, missing
+      assert_includes output, "has no #{named(missing)},"
     end
   end
 
@@ -102,11 +107,14 @@ class CollectJobTest < Minitest::Test
     assert_equal [[true, 30], [true, 30]], %w[app mac-app].map { JOBS.dig(it, "steps").last["with"].values_at("overwrite", "retention-days") }
   end
 
-  private def check(archives)
+  # The message doesn't give the version of a gem that it doesn't have.
+  private def named(file) = file.sub("0.1.0", "VERSION")
+
+  private def check(files)
     apps = File.join(@folder, "apps")
     FileUtils.rm_rf(apps)
     # When the run has no app at all, download-artifact doesn't make the folder.
-    archives.each { FileUtils.touch(File.join(FileUtils.mkdir_p(apps).first, it)) }
+    files.each { FileUtils.touch(File.join(FileUtils.mkdir_p(apps).first, it)) }
     bash(CHECK)
   end
 
