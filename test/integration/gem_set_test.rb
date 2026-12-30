@@ -127,6 +127,12 @@ class GemSetTest < Minitest::Test
     assert_equal([@repository.root, nil, nil], %w[gems/cart tool .].map { around(it)&.set&.root })
   end
 
+  def test_isn_t_around_a_folder_below_a_file_without_gems
+    write(%(name "Shop"\n))
+
+    assert_nil around("gems/cart")
+  end
+
   def test_stops_at_a_settings_file_that_isn_t_kdl_above_the_set_too
     write("{{\n")
     @repository.gem("shop", %(gems "gems/*"\n)).gem("shop/gems/api", "").commit
