@@ -18,11 +18,7 @@ repos:
           entry: bundle exec rake gate:fast
           language: system
           pass_filenames: false
-      -   id: gate
-          name: Run the gate
-          entry: bundle exec rake
-          language: system
-          pass_filenames: false
-          stages: [pre-push]
-          # Without it, pre-commit skips a push that only deletes files.
+          stages: [pre-commit, pre-push]
+          # Without it, pre-commit skips a commit or a push that only deletes
+          # files.
           always_run: true

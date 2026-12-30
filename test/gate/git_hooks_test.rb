@@ -39,16 +39,25 @@ class GitHooksTest < Minitest::Test
     assert_equal ["exec rake gate:fast"], bundled
   end
 
-  def test_a_push_runs_the_whole_gate
+  # pre-commit has no file to give a hook then.
+  def test_a_commit_that_only_deletes_a_file_runs_the_fast_tier
+    @repository.git("rm", "--quiet", "shop.rb")
+    output, status = git("commit", "--message", "Delete")
+
+    assert_predicate status, :success?, output
+    assert_equal ["exec rake gate:fast"], bundled
+  end
+
+  def test_a_push_runs_the_fast_tier
     @repository.write("shop.rb" => "1\n").commit
     output, status = git("push", "origin", "HEAD:trunk")
 
     assert_predicate status, :success?, output
-    assert_equal ["exec rake"], bundled
+    assert_equal ["exec rake gate:fast"], bundled
     assert_equal @repository.git("rev-parse", "HEAD"), @origin.git("rev-parse", "trunk")
   end
 
-  def test_a_push_that_fails_the_gate_after_a_rebase_never_reaches_the_remote
+  def test_a_push_that_fails_the_fast_tier_after_a_rebase_never_reaches_the_remote
     theirs = commit_theirs
     @repository.write("shop.rb" => "1\n").commit
     output, status = git("pull", "--rebase", "origin", "trunk")
@@ -58,18 +67,17 @@ class GitHooksTest < Minitest::Test
     output, status = git("push", "origin", "HEAD:trunk")
 
     refute_predicate status, :success?, output
-    assert_equal ["exec rake"], bundled
+    assert_equal ["exec rake gate:fast"], bundled
     assert_equal theirs, @origin.git("rev-parse", "trunk")
   end
 
-  # pre-commit has no file to give a hook then.
-  def test_a_push_that_only_deletes_a_file_runs_the_whole_gate
+  def test_a_push_that_only_deletes_a_file_runs_the_fast_tier
     @repository.git("rm", "--quiet", "shop.rb")
     @repository.commit
     output, status = git("push", "origin", "HEAD:trunk")
 
     assert_predicate status, :success?, output
-    assert_equal ["exec rake"], bundled
+    assert_equal ["exec rake gate:fast"], bundled
   end
 
   # The commit that someone else put on the remote's trunk.

@@ -11,12 +11,13 @@ require "open3"
 # whole suite once for each mutant, which takes far longer, so `rake pym` runs
 # apart from the gate, once a week (mutation.yml).
 
-# The checks that run before every commit, so they have to take under a minute.
+# The checks that run before every commit and every push, so they have to take
+# under a minute.
 # docs/contributors/releasing.md says what goes in which tier.
 FAST_TIER = %w[test:unit rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint reuse:lint alibi].freeze
 
-# The checks that run before every push, and again on GitHub after it. test:ruby
-# runs the unit tests again, because the coverage floor is over every test.
+# The checks that GitHub runs after every push. test:ruby runs the unit tests
+# again, because the coverage floor is over every test.
 GATE = [*FAST_TIER, "test:ruby", "site"].freeze
 
 # Each check runs in a rake of its own, and the output of that rake is printed
@@ -36,6 +37,6 @@ desc "Run every check of the gate at once, and fail when any fails"
 task(:gate) { run_at_once(GATE) }
 
 namespace :gate do
-  desc "Run the fast tier of the gate, the static checks and the unit tests, before each commit"
+  desc "Run the fast tier of the gate, the static checks and the unit tests, before each commit and each push"
   task(:fast) { run_at_once(FAST_TIER) }
 end
