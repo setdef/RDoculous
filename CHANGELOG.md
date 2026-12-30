@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-30
+
 ### Added
 
 - One build makes a site for each gem of a repository that holds several, and a list that leads to them. Write the [`gems`](docs/reference/settings.md#gems) setting in the settings file at the root, with patterns such as `gems/*`, and run `rdoculous build` there. Each folder that they cover and that has a settings file gets a site with that gem's docs, for trunk and for its releases. What the gems share, such as a theme and a style sheet, you write once. [RDoculous's workflow for GitHub Pages](docs/how-to/document-several-gems.md#to-github-pages) publishes the list and every site, and `rdoculous build` in a gem's folder builds that gem alone, with the shared settings. [How to document a repository that holds several gems](docs/how-to/document-several-gems.md) has the steps, also for moving from a script that builds them one at a time.
@@ -655,7 +657,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.15.2...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/setdef/RDoculous/releases/tag/v0.16.0
 [0.15.2]: https://github.com/setdef/RDoculous/releases/tag/v0.15.2
 [0.15.1]: https://github.com/setdef/RDoculous/releases/tag/v0.15.1
 [0.15.0]: https://github.com/setdef/RDoculous/releases/tag/v0.15.0
