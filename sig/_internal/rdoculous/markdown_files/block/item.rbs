@@ -41,7 +41,7 @@ module RDoculous
 
         def term: (Prose prose) -> (Term | NoTerm)
 
-        def letter: (String first) -> Term
+        def letter: (Range[String] letters) -> Term
       end
     end
   end

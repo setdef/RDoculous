@@ -14,15 +14,15 @@ module RDoculous
 
         def blocks(prose) = term(prose).before(prose.blocks(element.parts))
 
-        def small_letter(_prose) = letter("a")
+        def small_letter(_prose) = letter("a".."zz")
 
-        def capital(_prose) = letter("A")
+        def capital(_prose) = letter("A".."ZZ")
 
         def labels(prose) = element.label ? Term.labeled(element, prose) : NoTerm.new
 
         private def term(prose) = TERMS[kind]&.then { public_send(it, prose) } || NoTerm.new
 
-        private def letter(first) = Term.text((first.ord + place).chr)
+        private def letter(letters) = Term.text(letters.to_a.fetch(place))
       end
     end
   end

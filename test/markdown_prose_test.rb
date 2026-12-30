@@ -49,6 +49,8 @@ class MarkdownProseTest < Minitest::Test
 
   def test_lists_with_numbers = assert_equal "1. one\n2. two\n", markdown("1. one\n2. two")
 
+  def test_has_two_letters_after_the_twenty_sixth_item = assert_equal "- z: tea\n- aa: tea\n", markdown("a. tea\n" * 27).lines.last(2).join
+
   def test_keeps_the_letters_of_a_list = assert_equal ["- a: one\n- b: two\n", "- A: one\n- B: two\n"], ["a. one\nb. two", "A. one\nB. two"].map { markdown(it) }
 
   def test_puts_a_term_before_what_it_means = assert_equal "- `size`: How *big*.\n- hot: Yes.\n", markdown("[+size+] How _big_.\n[hot] Yes.")
