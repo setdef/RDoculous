@@ -15,16 +15,17 @@ module RDoculous
 
     def initialize(file, head:, name: PATH, schema: Schema::SETTINGS)
       @file = file
+      @head = head
       @name = name
       @rules = Rules.new(schema:, head:)
     end
 
-    def settings = present? ? read(Text.new(string: File.read(@file), name: @name)) : Settings::DEFAULT
+    def settings = present? ? Settings.of(SettingsLayers.new(all: [layer])) : Settings::DEFAULT
+
+    def layer = SettingsLayer.new(nodes: text.checked(@rules).nodes, head: @head)
 
     def present? = File.file?(@file)
 
-    private def read(text) = Settings.of(checked(text.document, text))
-
-    private def checked(document, text) = document.tap { |read| @rules.faults(read).then { text.stop(it) unless it.empty? } }
+    private def text = Text.new(string: File.read(@file), name: @name)
   end
 end

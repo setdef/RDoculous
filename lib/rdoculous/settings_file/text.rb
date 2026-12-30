@@ -16,7 +16,13 @@ module RDoculous
         stop([], "#{name} isn't UTF-8 text")
       end
 
-      def stop(faults, *summary) = raise(Error, [*summary, *faults.map { it.report(name, string) }].join("\n"))
+      def checked(rules) = document.tap { |read| refuse(rules.faults(read)) }
+
+      private def refuse(faults) = (stop(faults) unless faults.empty?)
+
+      private def stop(faults, *summary) = raise(Error, [*summary, *lines(faults)].join("\n"))
+
+      private def lines(faults) = faults.map { it.report(name, string) }
 
       private def diagnosed(error) = error.diagnostics.map { Fault.of(it) }
     end

@@ -7,17 +7,24 @@
 
 module RDoculous
   class Setting
-    def self.by_name(document) = document.nodes.map { new(it) }.group_by(&:name)
+    def self.by_name(document, rank: 0) = document.nodes.map { new(it, rank:) }.group_by(&:name)
 
-    def initialize(node) = @node = node
+    def initialize(node, rank: 0)
+      @node = node
+      @rank = rank
+    end
 
     def name = @node.name.value
 
     def span = @node.span
 
+    def place = [@rank, span.begin]
+
     def arguments = @node.entries.reject(&:name)
 
     def string = strings.fetch(0)
+
+    def no? = arguments.fetch(0).value.as_bool == false
 
     def annotation = arguments.fetch(0).ty&.value
 
@@ -33,6 +40,6 @@ module RDoculous
 
     def children? = @node.iter_children.any?
 
-    def children = @node.children&.then { Setting.by_name(it) } || {}
+    def children = @node.children&.then { Setting.by_name(it, rank: @rank) } || {}
   end
 end

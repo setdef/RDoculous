@@ -11,6 +11,7 @@ module RDoculous
   # A file of a project's settings. It satisfies _SettingsFile.
   class SettingsFile
     @file: String
+    @head: _Revision
     @name: String
     @rules: Rules
 
@@ -34,13 +35,15 @@ module RDoculous
     # setting is wrong.
     def settings: () -> Settings
 
+    # The settings that the file has. Raises Error as #settings does, and
+    # Errno::ENOENT when there is no file.
+    def layer: () -> SettingsLayer
+
     # Whether the file exists.
     def present?: () -> bool
 
     private
 
-    def read: (Text text) -> Settings
-
-    def checked: (Ferro::Kdl::KdlDocument document, Text text) -> Ferro::Kdl::KdlDocument
+    def text: () -> Text
   end
 end

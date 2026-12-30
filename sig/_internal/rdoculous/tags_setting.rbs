@@ -13,10 +13,6 @@ module RDoculous
     # Each tags setting in +document+, which must match Schema::SETTINGS.
     def self.in: (Ferro::Kdl::KdlDocument document) -> Array[TagsSetting]
 
-    # The releases of the first tags setting in +document+, or else
-    # ReleaseTags::DEFAULT. +document+ must have no fault of one.
-    def self.release_tags: (Ferro::Kdl::KdlDocument document) -> ReleaseTags
-
     # The faults of each tags setting in +document+, which must match
     # Schema::SETTINGS.
     def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]

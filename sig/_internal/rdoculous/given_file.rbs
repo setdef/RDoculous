@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A file whose path a setting gives. The setting has been checked, so the file
+  # is there.
+  class GivenFile < Data
+    # The file's path, from the root of the folder whose files #head has.
+    attr_reader path: String
+
+    # The files that it's among, as their checkout has them now.
+    attr_reader head: _Revision
+
+    # The file at +path+ among those of +head+.
+    def self.new: (path: String, head: _Revision) -> instance
+
+    def initialize: (path: String, head: _Revision) -> void
+
+    # Writes the file at its path in +folder+, and gives its full path there,
+    # alone in an array.
+    def copy: (String folder) -> Array[String]
+
+    # The template in the file.
+    def template: () -> IndexTemplate
+
+    private
+
+    def contents: () -> Hash[String, String]
+  end
+end

@@ -8,7 +8,7 @@ module RDoculous
     # The call of +strings+, its regular expression and replacement, at the
     # byte offset +place+ in the settings file. Raises RegexpError when the
     # first doesn't compile.
-    def self.from: (Array[String] strings, place: Integer) -> RegexCall
+    def self.from: (Array[String] strings, place: Array[Integer]) -> RegexCall
 
     # The fault of +setting+, a call node whose regular expression doesn't
     # compile, or nil.
@@ -24,12 +24,12 @@ module RDoculous
     attr_reader replacement: String
 
     # The call's byte offset in the settings file.
-    attr_reader place: Integer
+    attr_reader place: Array[Integer]
 
     # The call that replaces +pattern+ with +replacement+.
-    def self.new: (pattern: Regexp, replacement: String, place: Integer) -> instance
+    def self.new: (pattern: Regexp, replacement: String, place: Array[Integer]) -> instance
 
-    def initialize: (pattern: Regexp, replacement: String, place: Integer) -> void
+    def initialize: (pattern: Regexp, replacement: String, place: Array[Integer]) -> void
 
     # The call itself.
     def under: (Array[String] _folders) -> RegexCall

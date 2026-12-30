@@ -38,7 +38,7 @@ module RDoculous
   # What Calls applies to an anchor text.
   interface _Call
     # The call's byte offset in the settings file. Calls apply in this order.
-    def place: () -> Integer
+    def place: () -> Array[Integer]
 
     # The call, with any path it matches read as a path from +folders+, the
     # names of the folders that lead there from the project's root.

@@ -118,8 +118,6 @@ module RDoculous
 
     private
 
-    def given_files: () -> GivenFiles
-
     def all_versions: () -> Versions
   end
 end

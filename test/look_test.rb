@@ -38,8 +38,6 @@ class LookTest < Minitest::Test
     assert_equal %w[theme/front-scheme.js], style(theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).scheme_scripts, theme.basename
   end
 
-  def test_copies_the_project_s_style_sheets_where_the_block_says = assert_equal %w[/site/custom.css], style(RDoculous::Theme).copied { |sheets| sheets.map { it.sub("/sheets", "/site") } }.sheets
-
   def test_brands_a_site_with_one_version_with_its_whole_title = assert_equal "Shop v1.2.3", look.brand("Shop v1.2.3")
 
   def test_brands_a_site_with_a_switcher_with_the_project_s_name = assert_equal "Shop", look(versions: 2).brand("Shop v1.2.3")

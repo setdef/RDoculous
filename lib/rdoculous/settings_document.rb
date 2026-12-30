@@ -7,34 +7,32 @@
 
 module RDoculous
   class SettingsDocument
-    def initialize(document) = @document = document
+    def initialize(layers) = @layers = layers
 
-    def settings = Settings.new(name:, check_links:, style:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, tags: TagsSetting.release_tags(@document), oldest_version:, canonical_root: CanonicalRoot.of(string(CanonicalRoot::NAME)))
+    def settings = Settings.new(name:, check_links:, theme:, style_sheet:, version_index:, main_page:, excluded:, sidebar:, root:, lineup:, tags:, oldest_version:, canonical_root: CanonicalRoot.of(@layers.string(CanonicalRoot::NAME)))
 
-    def name = string("name")
+    def name = @layers.string("name")
 
-    def check_links = @document.get_arg("check-links")&.as_bool != false
+    def check_links = @layers.named("check-links").none?(&:no?)
 
-    def style = Theme::Style.new(theme: Themes::NAMED.fetch(string("theme") || "aliki"), sheets: [string("style-sheet")].compact)
+    def theme = Themes::NAMED.fetch(@layers.string("theme") || "aliki")
 
-    def version_index = string("version-index")
+    def style_sheet = @layers.file("style-sheet")
 
-    def main_page = MainPage::DEFAULT.or(string("main-page"))
+    def version_index = @layers.file("version-index")
 
-    def excluded = patterns("exclude")
+    def main_page = MainPage::DEFAULT.or(@layers.string("main-page"))
 
-    def sidebar = Sidebar.new(hidden: patterns("hide"), sections: Sections.of(all("section"), Calls.of(all("call"))))
+    def excluded = @layers.patterns("exclude")
 
-    def root = Root::NAMED.fetch(string("root") || "index")
+    def sidebar = Sidebar.new(hidden: @layers.patterns("hide"), sections: Sections.of(@layers.named("section"), Calls.of(@layers.named("call"))))
 
-    def lineup = Lineup::NAMED.fetch(string("versions") || "minor")
+    def root = Root::NAMED.fetch(@layers.string("root") || "index")
 
-    def oldest_version = string("oldest-version")&.then { OldestVersion.of(it) } || NoOldestVersion::NONE
+    def lineup = Lineup::NAMED.fetch(@layers.string("versions") || "minor")
 
-    private def string(name) = @document.get_arg(name)&.as_string
+    def tags = @layers.named(TagsSetting::NAME).first&.then { TagsSetting.new(it).release_tags } || ReleaseTags::DEFAULT
 
-    private def patterns(name) = PathPattern.all(all(name))
-
-    private def all(name) = Setting.by_name(@document).fetch(name, [])
+    def oldest_version = @layers.string("oldest-version")&.then { OldestVersion.of(it) } || NoOldestVersion::NONE
   end
 end

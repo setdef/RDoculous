@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "test_helper"
+require_relative "support/written_settings"
 
 class SectionsTest < Minitest::Test
   README = RDoculous::Page.new(path: "docs/README_md.html", title: "Docs", file: "docs/README.md")
@@ -49,7 +50,7 @@ class SectionsTest < Minitest::Test
 
   def test_names_a_file_by_a_pattern_of_the_section_that_holds_it = assert_equal [[true, false], [false, false]], [%w[docs/.draft.md docs], %w[docs docs/.draft.md]].map { |patterns| %w[docs/.draft.md .github/a.md].map { |path| sections(patterns).names?(path) } }
 
-  def test_names_a_file_by_the_pattern_of_a_group_in_the_section_that_holds_it = assert_equal [true, false], %w[docs/.drafts/a.md docs/.old/a.md].map { |path| RDoculous::Settings.of(Ferro::Kdl::KdlDocument.parse(%(section "Docs" path="docs" {\n  group "Drafts" path="docs/.drafts/**"\n}\n))).sidebar.sections.names?(path) }
+  def test_names_a_file_by_the_pattern_of_a_group_in_the_section_that_holds_it = assert_equal [true, false], %w[docs/.drafts/a.md docs/.old/a.md].map { |path| WrittenSettings.of(%(section "Docs" path="docs" {\n  group "Drafts" path="docs/.drafts/**"\n}\n)).sidebar.sections.names?(path) }
 
   def test_selects_no_markdown_file_without_a_section_with_a_pattern = assert_equal [false, false], [RDoculous::Sections::DEFAULT, RDoculous::Sections.new(all: [catch_all])].map { it.selects?("docs/guide.md") }
 

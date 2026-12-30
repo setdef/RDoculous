@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The settings that count for one project, from every place that has some. Of
+  # settings that a file can have once, that of the first layer counts.
+  class SettingsLayers < Data
+    # The layers, first the one that counts over the others.
+    attr_reader all: Array[SettingsLayer]
+
+    # The settings in the layers +all+.
+    def self.new: (all: Array[SettingsLayer]) -> instance
+
+    def initialize: (all: Array[SettingsLayer]) -> void
+
+    # Every setting called +name+, the first layer's first.
+    def named: (String name) -> Array[Setting]
+
+    # The text of the setting called +name+ that counts, or nil without one.
+    def string: (String name) -> String?
+
+    # The patterns in every setting called +name+, in order.
+    def patterns: (String name) -> Array[PathPattern]
+
+    # The file whose path the setting called +name+ gives, or nil without one.
+    def file: (String name) -> GivenFile?
+  end
+end

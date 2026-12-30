@@ -9,7 +9,7 @@ module RDoculous
   module Call
     REGEX = "regex"
 
-    def self.of(setting) = kind(setting).from(setting.strings, place: setting.span.begin)
+    def self.of(setting) = kind(setting).from(setting.strings, place: setting.place)
 
     def self.kind(setting) = regex?(setting) ? RegexCall : PathCall
 

@@ -11,8 +11,6 @@ module RDoculous
 
     def self.in(document) = Setting.by_name(document).fetch(NAME, []).map { new(it) }
 
-    def self.release_tags(document) = self.in(document).first&.release_tags || ReleaseTags::DEFAULT
-
     def self.faults(document) = self.in(document).flat_map(&:faults)
 
     def release_tags = ReleaseTags.of(setting.strings)

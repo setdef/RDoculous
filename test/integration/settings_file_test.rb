@@ -14,7 +14,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_defaults_name_nothing_and_check_links = assert_equal [nil, true], [RDoculous::Settings::DEFAULT.name, RDoculous::Settings::DEFAULT.check_links?]
 
-  def test_s_defaults_add_no_style_sheet = assert_empty RDoculous::Settings::DEFAULT.style.sheets
+  def test_s_defaults_add_no_style_sheet = assert_nil RDoculous::Settings::DEFAULT.style_sheet
 
   def test_s_defaults_give_no_version_index = assert_nil RDoculous::Settings::DEFAULT.version_index
 
@@ -113,13 +113,13 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_gives_the_sidebar_of_its_settings = in_repository(%(hide "AGENTS.md"\n)) { assert_equal [RDoculous::PathPattern.new(text: "AGENTS.md")], it.sidebar.hidden }
 
-  def test_renders_with_rdoculous_s_theme_by_default = assert_equal RDoculous::Theme, RDoculous::Settings::DEFAULT.style.theme
+  def test_renders_with_rdoculous_s_theme_by_default = assert_equal RDoculous::Theme, RDoculous::Settings::DEFAULT.theme
 
-  def test_reads_a_theme_of_aliki_as_rdoculous_s_theme = assert_equal RDoculous::Theme, settings(%(theme aliki\n)).style.theme
+  def test_reads_a_theme_of_aliki_as_rdoculous_s_theme = assert_equal RDoculous::Theme, settings(%(theme aliki\n)).theme
 
-  def test_reads_a_theme_of_folio_as_the_folio_theme = assert_equal RDoculous::Theme::Folio, settings(%(theme folio\n)).style.theme
+  def test_reads_a_theme_of_folio_as_the_folio_theme = assert_equal RDoculous::Theme::Folio, settings(%(theme folio\n)).theme
 
-  def test_reads_a_theme_of_kumiko_as_the_kumiko_theme = assert_equal RDoculous::Theme::Kumiko, settings(%(theme kumiko\n)).style.theme
+  def test_reads_a_theme_of_kumiko_as_the_kumiko_theme = assert_equal RDoculous::Theme::Kumiko, settings(%(theme kumiko\n)).theme
 
   def test_s_project_styles_its_pages_with_its_theme_and_its_style_sheet = in_repository(%(theme folio\nstyle-sheet "doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }) do |project|
     Dir.mktmpdir { |folder| assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: [File.join(File.realpath(folder), "doc/custom.css")]), project.style(File.realpath(folder)) }

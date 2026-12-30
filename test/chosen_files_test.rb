@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "test_helper"
+require_relative "support/written_settings"
 
 class ChosenFilesTest < Minitest::Test
   README = RDoculous::MainPage::DEFAULT
@@ -40,7 +41,7 @@ class ChosenFilesTest < Minitest::Test
 
   def test_builds_from_a_file_that_can_be_private_when_rdoc_or_the_main_page_s_setting_chooses_it = assert_equal %w[docs/.draft.md .github/README.md], chosen(main_page: RDoculous::MainPage.new(names: [".github/README.md"]), documented: %w[docs/.draft.md], doubtful: RDoculous::HiddenFiles).among(%w[.github/README.md .github/NOTES.md docs/.draft.md])
 
-  GROUPED = RDoculous::Settings.of(Ferro::Kdl::KdlDocument.parse(%(section "Learn More" {\n  group "Proofs" path="proofs/**"\n}\n))).sidebar.sections
+  GROUPED = WrittenSettings.of(%(section "Learn More" {\n  group "Proofs" path="proofs/**"\n}\n)).sidebar.sections
 
   LISTING = RDoculous::Sections.new(all: [RDoculous::Section.new(title: nil, pattern: RDoculous::PathPattern.new(text: "demos/**"), file_rules: RDoculous::FileRules.new(listed: RDoculous::FileTypes.of("rb,js")))])
 

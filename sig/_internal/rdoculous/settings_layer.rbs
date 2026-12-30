@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Settings that were written in one place, such as a project's file. They must
+  # have no fault that a SettingsFile finds.
+  class SettingsLayer < Data
+    # The node of each setting, in order.
+    attr_reader nodes: Array[Ferro::Kdl::KdlNode]
+
+    # The files that a path in the settings leads to.
+    attr_reader head: _Revision
+
+    # The settings of +nodes+, whose paths lead to the files of +head+.
+    def self.new: (nodes: Array[Ferro::Kdl::KdlNode], head: _Revision) -> instance
+
+    def initialize: (nodes: Array[Ferro::Kdl::KdlNode], head: _Revision) -> void
+
+    # Each setting called +name+, in order. +rank+ is the layer's place among
+    # those that count together.
+    def all: (String name, Integer rank) -> Array[Setting]
+
+    # The file whose path the setting called +name+ gives, or nil without one.
+    def file: (String name) -> GivenFile?
+  end
+end

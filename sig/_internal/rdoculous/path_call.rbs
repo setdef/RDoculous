@@ -7,7 +7,7 @@ module RDoculous
   class PathCall < Data
     # The call of +strings+, its pattern and anchor text, at the byte offset
     # +place+ in the settings file.
-    def self.from: (Array[String] strings, place: Integer) -> PathCall
+    def self.from: (Array[String] strings, place: Array[Integer]) -> PathCall
 
     # The pattern, matched as Glob matches, against a whole path in the
     # version.
@@ -17,12 +17,12 @@ module RDoculous
     attr_reader text: String
 
     # The call's byte offset in the settings file.
-    attr_reader place: Integer
+    attr_reader place: Array[Integer]
 
     # The call that gives +text+ to what +pattern+ matches.
-    def self.new: (pattern: String, text: String, place: Integer) -> instance
+    def self.new: (pattern: String, text: String, place: Array[Integer]) -> instance
 
-    def initialize: (pattern: String, text: String, place: Integer) -> void
+    def initialize: (pattern: String, text: String, place: Array[Integer]) -> void
 
     # The call with its pattern read as a path from +folders+.
     def under: (Array[String] folders) -> PathCall

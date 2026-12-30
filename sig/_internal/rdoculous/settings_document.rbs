@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # The settings in a KDL document that has no fault a SettingsFile finds. Each
-  # method answers for a setting that the document doesn't give, too.
+  # The settings that count for a project, read from their layers. Each method
+  # answers for a setting that no layer gives, too.
   class SettingsDocument
-    @document: Ferro::Kdl::KdlDocument
+    @layers: SettingsLayers
 
-    # The settings in +document+.
-    def initialize: (Ferro::Kdl::KdlDocument document) -> void
+    # The settings in +layers+.
+    def initialize: (SettingsLayers layers) -> void
 
     # Every setting together.
     def settings: () -> Settings
@@ -19,12 +19,14 @@ module RDoculous
     # Whether a broken link stops a build, by default true.
     def check_links: () -> bool
 
-    # The theme, by default aliki, and the path of the project's style sheet,
-    # if any.
-    def style: () -> Theme::Style
+    # The theme, by default aliki.
+    def theme: () -> singleton(Theme)
 
-    # The path of the front page's template, or nil.
-    def version_index: () -> String?
+    # The project's style sheet, or nil.
+    def style_sheet: () -> GivenFile?
+
+    # The front page's template, or nil.
+    def version_index: () -> GivenFile?
 
     # The choice of a main page for every version.
     def main_page: () -> MainPage
@@ -42,15 +44,10 @@ module RDoculous
     # each minor version.
     def lineup: () -> _Lineup
 
+    # Which tags are releases, by default ReleaseTags::DEFAULT.
+    def tags: () -> ReleaseTags
+
     # The limit on releases, by default NoOldestVersion::NONE.
     def oldest_version: () -> _Oldest
-
-    private
-
-    def string: (String name) -> String?
-
-    def patterns: (String name) -> Array[PathPattern]
-
-    def all: (String name) -> Array[Setting]
   end
 end

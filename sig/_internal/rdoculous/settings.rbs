@@ -13,12 +13,14 @@ module RDoculous
     # Whether a broken link stops a build.
     attr_reader check_links: bool
 
-    # The theme, and the paths of the project's style sheets, from the
-    # project's root.
-    attr_reader style: Theme::Style
+    # The class of the pages' theme.
+    attr_reader theme: singleton(Theme)
 
-    # The path of the front page's template, from the project's root, or nil.
-    attr_reader version_index: String?
+    # The project's style sheet, or nil.
+    attr_reader style_sheet: GivenFile?
+
+    # The front page's template, or nil.
+    attr_reader version_index: GivenFile?
 
     # The choice of a main page for every version.
     attr_reader main_page: MainPage
@@ -44,17 +46,23 @@ module RDoculous
     # Which site the pages give as canonical.
     attr_reader canonical_root: _Canonical
 
-    # The settings in +document+, with the default of each that it doesn't
-    # give. +document+ must have no fault that a SettingsFile finds.
-    def self.of: (Ferro::Kdl::KdlDocument document) -> Settings
+    # The settings in +layers+, with the default of each that they don't give.
+    def self.of: (SettingsLayers layers) -> Settings
 
     # Settings with these values.
-    def self.new: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
+    def self.new: (name: String?, check_links: bool, theme: singleton(Theme), style_sheet: GivenFile?, version_index: GivenFile?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
 
-    def initialize: (name: String?, check_links: bool, style: Theme::Style, version_index: String?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> void
+    def initialize: (name: String?, check_links: bool, theme: singleton(Theme), style_sheet: GivenFile?, version_index: GivenFile?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> void
 
     # Whether a broken link stops a build.
     def check_links?: () -> bool
+
+    # How every page is styled. Writes the project's style sheet into +folder+,
+    # and gives its full path there.
+    def style: (String folder) -> Theme::Style
+
+    # The template of the front page, or else RDoculous's.
+    def index_template: () -> IndexTemplate
 
     # What the main page and the sections add to the files that each version's
     # docs are built from, and what the site leaves out.

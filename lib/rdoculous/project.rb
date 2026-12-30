@@ -24,9 +24,9 @@ module RDoculous
 
     def canonical_root = @settings.canonical_root
 
-    def style(folder) = given_files.style(folder)
+    def style(folder) = @settings.style(folder)
 
-    def version_index = given_files.version_index
+    def version_index = @settings.index_template
 
     def front_pages(look) = @settings.root.front_pages { FrontParts.new(look:, template: version_index).to_a }
 
@@ -37,8 +37,6 @@ module RDoculous
     def left_out = all_versions.left_out
 
     def latest_folder = all_versions.latest_folder
-
-    private def given_files = GivenFiles.new(settings: @settings, head: @checkout.head)
 
     private def all_versions = @all_versions ||= Versions.of(checkout: @checkout, sources: @settings.sources, settings: @settings)
   end

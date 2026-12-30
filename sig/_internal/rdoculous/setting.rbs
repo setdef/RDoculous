@@ -2,16 +2,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
+  # What has the nodes of settings, as a KDL document does.
+  interface _Nodes
+    # The node of each setting, in order.
+    def nodes: () -> Array[Ferro::Kdl::KdlNode]
+  end
+
   # A node of a settings file.
   class Setting
     @node: Ferro::Kdl::KdlNode
+    @rank: Integer
 
     # The top nodes of +document+, by name, in the order of each name's first
-    # node.
-    def self.by_name: (Ferro::Kdl::KdlDocument document) -> Hash[String, Array[Setting]]
+    # node. +rank+ is as in .new.
+    def self.by_name: (_Nodes document, ?rank: Integer) -> Hash[String, Array[Setting]]
 
-    # The setting of +node+.
-    def initialize: (Ferro::Kdl::KdlNode node) -> void
+    # The setting of +node+. +rank+ is the place of its layer among those that
+    # count together.
+    def initialize: (Ferro::Kdl::KdlNode node, ?rank: Integer) -> void
 
     # The setting's name.
     def name: () -> String
@@ -19,12 +27,19 @@ module RDoculous
     # The node's place in the text, in byte offsets.
     def span: () -> Range[Integer]
 
+    # The setting's place among those of every layer, which sorts them in the
+    # order in which they count.
+    def place: () -> Array[Integer]
+
     # The node's arguments, in order.
     def arguments: () -> Array[Ferro::Kdl::KdlEntry]
 
     # The text of the first argument, which must be a string. Raises IndexError
     # when there is none.
     def string: () -> String
+
+    # Whether the first argument is #false. Raises IndexError when there is none.
+    def no?: () -> bool
 
     # The type annotation of the first argument, or nil. Raises IndexError when
     # there is no argument.
