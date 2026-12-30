@@ -8,8 +8,6 @@
 module RDoculous
   class GemSet
     class Block < Data.define(:layer)
-      def any? = !named.empty?
-
       def setting = named.fetch(0)
 
       def patterns = Patterns.of(setting.strings)

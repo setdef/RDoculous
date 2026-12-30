@@ -5,16 +5,13 @@ module RDoculous
   class GemSet
     # The gems setting of a settings file, with the settings in its block.
     class Block < Data
-      # Every setting of the file.
+      # Every setting of the file, which must have gems.
       attr_reader layer: SettingsLayer
 
       # The gems setting in +layer+.
       def self.new: (layer: SettingsLayer) -> instance
 
       def initialize: (layer: SettingsLayer) -> void
-
-      # Whether the file has one. A set's file does, and the other methods need it.
-      def any?: () -> bool
 
       # The setting.
       def setting: () -> Setting

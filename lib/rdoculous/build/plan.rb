@@ -14,7 +14,7 @@ module RDoculous
 
       private def gem_of(above) = above.project(checkout, order.file(checkout, SettingPlaces::OF_THE_SET))
 
-      private def of_a_set = GemSet.in(checkout, file)&.then { GemSet::Build.new(set: it, order:) }
+      private def of_a_set = GemSet::Candidate.new(checkout:, file:).set&.then { GemSet::Build.new(set: it, order:) }
 
       private def of_a_project(project) = OfAProject.new(project:, order:)
 

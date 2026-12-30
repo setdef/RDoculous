@@ -144,7 +144,7 @@ class GemSetTest < Minitest::Test
 
   private def write(shared, own = "") = @repository = GemRepository.of(shared, cart: own)
 
-  private def set = RDoculous::Checkout.at(@repository.root, output: "doc").then { RDoculous::GemSet.in(it, RDoculous::SettingsFile.in(it)) }
+  private def set = RDoculous::Checkout.at(@repository.root, output: "doc").then { RDoculous::GemSet::Candidate.new(checkout: it, file: RDoculous::SettingsFile.in(it)).set }
 
   private def member(shared, own = "") = write(shared, own).then { set.checked.members.all.first }
 

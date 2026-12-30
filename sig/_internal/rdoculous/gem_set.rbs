@@ -12,13 +12,8 @@ module RDoculous
     # The set's settings file.
     attr_reader file: SettingsFile
 
-    # The set at the root of +checkout+, with the settings in +file+, or nil when
-    # the file has no gems, and so isn't a set's. Raises Error when it isn't KDL in
-    # UTF-8.
-    def self.in: (_Checkout checkout, SettingsFile file) -> GemSet?
-
-    # The set at the root of +checkout+, with the settings in +file+, which .in
-    # has found to be a set's.
+    # The set at the root of +checkout+, with the settings in +file+, which
+    # Candidate has found to be a set's.
     def self.new: (checkout: _Checkout, file: SettingsFile) -> instance
 
     def initialize: (checkout: _Checkout, file: SettingsFile) -> void

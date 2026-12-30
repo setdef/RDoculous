@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A settings file that can be a set's.
+    class Candidate < Data
+      # The checkout of the folder that has the file.
+      attr_reader checkout: _Checkout
+
+      # The file.
+      attr_reader file: SettingsFile
+
+      # The candidate +file+, in the folder of +checkout+.
+      def self.new: (checkout: _Checkout, file: SettingsFile) -> instance
+
+      def initialize: (checkout: _Checkout, file: SettingsFile) -> void
+
+      # The set, or nil when the file has no gems. Raises Error when the file isn't
+      # KDL in UTF-8.
+      def set: () -> GemSet?
+
+      private
+
+      def gems?: () -> bool
+    end
+  end
+end

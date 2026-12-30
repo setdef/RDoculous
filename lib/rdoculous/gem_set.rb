@@ -7,8 +7,6 @@
 
 module RDoculous
   class GemSet < Data.define(:checkout, :file)
-    def self.in(checkout, file) = (new(checkout:, file:) if Block.new(layer: file.layer).any?)
-
     def covers?(folder) = block.cover?(folder)
 
     def checked = tap { Complaints.new(set: self, members:).stop }

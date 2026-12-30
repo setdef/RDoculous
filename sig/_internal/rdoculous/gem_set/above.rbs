@@ -14,7 +14,7 @@ module RDoculous
 
       # The root of the set in the folder of +checkout+, from which +way+ leads to
       # the project, or nil when the folder's settings file isn't a set's. Raises
-      # Error when the file isn't KDL in UTF-8.
+      # Error as Candidate#set does.
       def self.at: (_Checkout checkout, Way way) -> Above?
 
       # +set+, from whose root +way+ leads to the project.
