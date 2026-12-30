@@ -17,6 +17,8 @@ The app contains the whole tracked checkout, tests and documents included. Those
 
 The gate doesn't cover the way an app starts that Ruby. Fledge replaces `bin/ruby`, RubyGems looks for gems only in the runtime's gem folder, and the app's launcher sets aside the person's `RUBY*`, `GEM_*`, and `BUNDLE_*` variables. Only the "Run the app from its archive" step, in CI and in `macos.yml`, runs an app that way.
 
+That step has each app build RDoculous's site, and then a repository with several gems, which `test/support/several_gems.rb` makes. For several gems, RDoculous [starts itself again for each one](building-a-site.md#processes), and an app that can't do that still builds one project.
+
 ## Notices of the crates in the app's gems
 
 Fledge writes the notices of Ruby and of what it compiles into the runtime, and leaves the app's gems out of them (Fledge's licensing reference, "Your app's own gems"). Most gems ship their licenses in their folders. commonmarker, selma, ferro-kdl, and ferro-usage_lib also compile Rust crates from crates.io into their extensions, and ship none of those crates' licenses, so RDoculous ships them in `LICENSE-crates.txt`.

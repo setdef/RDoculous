@@ -66,12 +66,14 @@ jobs:
         run: BUNDLE_WITHOUT=check mise x -- fledge build --out build/dist
 
       # With no Ruby on PATH but the system's, so that an app that reaches
-      # for a Ruby outside itself fails here.
+      # for a Ruby outside itself fails here. The app also builds a repository
+      # with several gems, for which it starts itself again.
       - name: Run the app from its archive
         run: |
           mkdir "${RUNNER_TEMP}/app"
           tar -xzf build/dist/rdoculous-arm64-darwin.tar.gz -C "${RUNNER_TEMP}/app"
-          app="${RUNNER_TEMP}/app/rdoculous-arm64-darwin/rdoculous"
+          folder="${RUNNER_TEMP}/app/rdoculous-arm64-darwin"
+          app="${folder}/rdoculous"
           expected="rdoculous $(sed -n 's/^ *VERSION = "\(.*\)"$/\1/p' lib/rdoculous/version.rb)"
           actual=$(env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" --version)
           if [[ ${actual} != "${expected}" ]]; then
@@ -79,6 +81,7 @@ jobs:
             exit 1
           fi
           env -i HOME="${HOME}" PATH=/usr/bin:/bin "${app}" build --output "${RUNNER_TEMP}/site"
+          env -i HOME="${HOME}" PATH=/usr/bin:/bin "${folder}/bin/ruby" "${folder}/app/test/support/several_gems.rb" "${app}"
 
       - name: Name the gems by what they were compiled from
         id: gems

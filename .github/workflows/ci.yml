@@ -227,7 +227,10 @@ jobs:
       # version, holds no Ruby; and the app keeps SYSTEMROOT, the Windows
       # folder, which every Windows process has.
       #
-      # The step then has the app's Ruby pass a String of 2 GiB to each of the
+      # The app then builds a repository with several gems, for which it starts
+      # itself again (test/support/several_gems.rb).
+      #
+      # Last, the step has the app's Ruby pass a String of 2 GiB to each of the
       # app's Rust gems, which Fledge compiled. The gate did so with the ones
       # that Bundler compiled.
       - name: Run the app from its archive
@@ -260,6 +263,7 @@ jobs:
             exit 1
           fi
           "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" "${app}" build --output "${RUNNER_TEMP}/site"
+          "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" "${folder}/${ruby}" "${folder}/app/test/support/several_gems.rb" "${app}"
           "${in_image[@]}" env -i "${system[@]}" HOME="${home}" PATH="${path}" BUNDLE_GEMFILE="${folder}/app/Gemfile" "${folder}/${ruby}" -rbundler/setup "${folder}/app/test/support/long_strings.rb"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
