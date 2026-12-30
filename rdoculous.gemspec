@@ -11,7 +11,12 @@ Gem::Specification.new do |spec|
   spec.version = File.read(File.expand_path("lib/rdoculous/version.rb", __dir__))[/VERSION = "([^"]+)"/, 1]
   spec.authors = ["Kerrick Long"]
   spec.summary = "Build a Ruby project's docs site with RDoc"
-  spec.homepage = "https://github.com/setdef/RDoculous"
+  # Fledge takes the homepage and these links for the page of the app's gem.
+  # It has no link for the documentation, so that is the homepage.
+  spec.homepage = "https://rdoculous.setdef.com/docs/"
+  spec.metadata["source_code_uri"] = "https://github.com/setdef/RDoculous"
+  spec.metadata["changelog_uri"] = "https://github.com/setdef/RDoculous/blob/trunk/CHANGELOG.md"
+  spec.metadata["bug_tracker_uri"] = "https://forum.setdef.com/c/rdoculous"
   # Most of the code is under the first. Each file's license is in its header or in REUSE.toml.
   spec.licenses = ["AGPL-3.0-or-later", "MIT", "MIT-0"]
 
