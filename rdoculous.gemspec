@@ -15,6 +15,11 @@ Gem::Specification.new do |spec|
   # Most of the code is under the first. Each file's license is in its header or in REUSE.toml.
   spec.licenses = ["AGPL-3.0-or-later", "MIT", "MIT-0"]
 
+  # The Gemfile and the build of the app read this file, and nobody publishes the
+  # gem that `gem build` writes from it (docs/contributors/building-the-app.md).
+  # gem push refuses it for any server but this one, which can't exist.
+  spec.metadata["allowed_push_host"] = "https://nobody-publishes-this-gem.invalid"
+
   spec.required_ruby_version = ">= 4.0"
 
   spec.files = Dir["exe/*", "lib/**/*.{rb,erb,rhtml,css,js,mjs}", "lib/rdoculous/theme/{aliki,rdoculous}-license.txt", "lib/rdoculous/libraries/mermaid/THIRD_PARTY_NOTICES", "lib/rdoculous/libraries/*/licenses/**/*{LICENSE,License,license}*", "sig/**/*.rbs", "rdoculous.usage.kdl", "rdoculous.schema.kdl", "CHANGELOG.md", "REUSE.toml", "LICENSES/*.txt"].select { File.file?(it) }

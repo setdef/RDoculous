@@ -139,6 +139,7 @@ bindgen, which the Rust gems build with, adds the include folders of the first `
 
 - **A gem that the app loads must stay out of the `check` group,** which the build leaves out through `BUNDLE_WITHOUT`. Add any other group of check-only gems to that variable in `ci.yml` and `macos.yml`.
 - **A file that RDoculous reads at run time has to be tracked by Git,** for the app, and listed in `rdoculous.gemspec`'s `spec.files`, for the gem.
+- **Never publish the gem that `gem build rdoculous.gemspec` writes.** RDoculous would run in it on the Ruby of whoever installs it, and its dependencies would be in their bundle. `gem push` refuses the gem, since its `allowed_push_host` is a server that can't exist.
 - **`fledge build` fails until `bundle exec rake sources` has run,** since Fledge stops at a missing path that `fledge.kdl` lists in `ship-ignored`.
 - **A move of a gem that compiles crates fails the gate** until you run `bundle exec rake notices`. Read the diff of `LICENSE-crates.txt` for each new crate's license.
 - **A license text in `build/notices/` needs a name that starts with `LICENSE-`.** `reuse lint` then takes it for a license file and doesn't ask for its copyright holder, which some of the texts don't give.
