@@ -15,7 +15,7 @@ module RDoculous
       end
 
       # Every reason, the one to say first first.
-      REASONS: Array[_Reason]
+      REASONS: Array[Module & _Reason]
 
       # The full path of the set's root.
       attr_reader root: String
@@ -43,6 +43,10 @@ module RDoculous
 
       # The folder, and each one between it and the root.
       def way: () -> Array[Pathname]
+
+      private
+
+      def exclusion: () -> (Module & _Reason)?
     end
   end
 end

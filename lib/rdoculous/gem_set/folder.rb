@@ -12,13 +12,15 @@ module RDoculous
 
       def exist? = full_path.directory?
 
-      def gem? = REASONS.none? { it.of?(self) }
+      def gem? = !exclusion
 
-      def to_s = "#{path}, which #{REASONS.find { it.of?(self) }}"
+      def to_s = "#{path}, which #{exclusion}"
 
       def full_path = Pathname(root).join(path)
 
       def way = full_path.ascend.take_while { it != Pathname(root) }
+
+      private def exclusion = REASONS.find { it.of?(self) }
     end
   end
 end
