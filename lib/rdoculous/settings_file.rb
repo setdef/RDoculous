@@ -20,17 +20,17 @@ module RDoculous
     end
 
     def settings
-      Error.stop(complaints)
-      Settings.of(checked(SettingsLayers.new(all: [layer])))
+      Error.stop(text.misshapen)
+      Settings.of(judged(SettingsLayers.new(all: [layer])))
     end
-
-    def complaints = text.complaints
 
     def layer = SettingsLayer.new(nodes: text.document.nodes, head: @head, file: self)
 
     def lines(faults) = text.lines(faults)
 
-    private def checked(layers) = layers.tap { Error.stop(it.complaints) }
+    private def judged(layers) = layers.tap { stop_at(SumOfLayers.new(layers: it)) }
+
+    private def stop_at(sum) = Error.stop(sum.mistakes(text.wrong_values))
 
     private def text = Text.new(string: @file.file? ? @file.read : "", name: @name)
   end

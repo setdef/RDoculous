@@ -28,10 +28,6 @@ module RDoculous
     # setting is wrong.
     def settings: () -> Settings
 
-    # The line of each mistake that the file has by itself, with its path. None when there is no
-    # file.
-    def complaints: () -> Array[String]
-
     # The settings that the file has, mistakes included, or none when there is no
     # file. Raises Error when it isn't KDL in UTF-8.
     def layer: () -> SettingsLayer
@@ -41,7 +37,9 @@ module RDoculous
 
     private
 
-    def checked: (SettingsLayers layers) -> SettingsLayers
+    def judged: (SettingsLayers layers) -> SettingsLayers
+
+    def stop_at: (SumOfLayers sum) -> void
 
     def text: () -> Text
   end

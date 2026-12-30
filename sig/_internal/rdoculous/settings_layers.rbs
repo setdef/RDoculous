@@ -25,11 +25,6 @@ module RDoculous
     # The file whose path the setting called +name+ gives, or nil without one.
     def file: (String name) -> GivenFile?
 
-    # The line of each mistake that only the settings that count have together:
-    # a file that isn't there, and a root that the versions contradict. Each
-    # layer's file must have no other.
-    def complaints: () -> Array[String]
-
     # The layer whose setting called +name+ counts, or nil without one.
     def giver: (String name) -> SettingsLayer?
   end

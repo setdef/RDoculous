@@ -15,9 +15,10 @@ module RDoculous
 
     def initialize: (layers: SettingsLayers) -> void
 
-    # The line of each file that isn't there, and of a root that the versions
+    # The line of each mistake: a file that isn't there, +wrong_values+, the lines of
+    # the values that are wrong by themselves, and a root that the versions
     # contradict.
-    def complaints: () -> Array[String]
+    def mistakes: (Array[String] wrong_values) -> Array[String]
 
     private
 

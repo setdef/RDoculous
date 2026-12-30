@@ -3,8 +3,18 @@
 
 module RDoculous
   class SettingsFile
+    # A check of a setting's values, beyond the file's shape.
+    interface _ValueCheck
+      # Each fault that it finds in +document+, which must match
+      # Schema::SETTINGS.
+      def faults: (_Nodes document) -> Array[Fault]
+    end
+
     # What a settings file has.
     class Text < Data
+      # The checks of values that need only the file.
+      VALUE_CHECKS: Array[_ValueCheck]
+
       # The file's text.
       attr_reader string: String
 
@@ -20,9 +30,13 @@ module RDoculous
       # KDL in UTF-8.
       def document: () -> Ferro::Kdl::KdlDocument
 
-      # The line of each fault, or of each that keeps the text
-      # from being KDL in UTF-8.
-      def complaints: () -> Array[String]
+      # The line of each fault that keeps the text from having the shape of a
+      # settings file, or from being KDL in UTF-8.
+      def misshapen: () -> Array[String]
+
+      # The line of each value that is wrong by itself, in a text that isn't
+      # #misshapen.
+      def wrong_values: () -> Array[String]
 
       # The line of each of +faults+.
       def lines: (Array[Fault] faults) -> Array[String]

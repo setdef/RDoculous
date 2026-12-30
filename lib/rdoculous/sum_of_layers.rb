@@ -10,8 +10,8 @@ module RDoculous
     # The settings that give the path of a file.
     FILES = %w[style-sheet version-index].freeze
 
-    # Two files can each be right alone, and wrong together.
-    def complaints = missing_files + contradictions
+    # A person hears of every mistake at once, whichever kinds they are.
+    def mistakes(wrong_values) = missing_files + wrong_values + contradictions
 
     private def missing_files = FILES.flat_map { layers.giver(it)&.lacking(it).to_a }
 

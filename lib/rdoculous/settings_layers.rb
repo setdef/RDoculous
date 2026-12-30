@@ -15,8 +15,6 @@ module RDoculous
 
     def file(name) = giver(name)&.given_file(name)
 
-    def complaints = SumOfLayers.new(layers: self).complaints
-
     def giver(name) = all.find { it.all(name, 0).any? }
   end
 end

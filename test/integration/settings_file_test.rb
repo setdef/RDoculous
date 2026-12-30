@@ -162,6 +162,11 @@ class SettingsFileTest < Minitest::Test
     stopped(%(name "Shop"\nstyle-sheet "doc/missing.css"\n))
   )
 
+  def test_stops_with_every_mistake_at_once_whichever_kinds_they_are = assert_equal(
+    ["4: style-sheet", "7: version-index", "2: call", "1: tags", "3: oldest-version", "8: canonical-root", "6: root"],
+    stopped(%(tags "v"\ncall (regex)"[a" ""\noldest-version "abc"\nstyle-sheet "nope.css"\nversions "trunk"\nroot "latest"\nversion-index "nope.erb"\ncanonical-root "docs/"\n)).lines.map { it[/config\.kdl:(\d+: [\w-]+)/, 1] }
+  )
+
   def test_stops_on_a_style_sheet_that_leads_out_of_the_project = assert_match(/\.css isn't one\z/, stopped(%(style-sheet "../outside.css"\n)))
 
   def test_stops_on_a_style_sheet_given_by_its_full_path = assert_match(/:1: style-sheet takes/, stopped(%(style-sheet "ROOT/doc/custom.css"\n), files: { "doc/custom.css" => "body {}\n" }))
