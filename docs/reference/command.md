@@ -120,3 +120,5 @@ A build of [several gems](settings.md#gems) works on some of them at once, and k
 | 1 | The build failed, and RDoculous printed the reason on standard error |
 | 2 | The command line has a mistake or lacks a command |
 | 130 | You stopped the build with Ctrl-C |
+
+RDoculous never exits with 126 or 127. A shell, such as bash, exits with 127 when it can't find `rdoculous`, and with 126 when it can't start it. So in a script, either one means that RDoculous never ran, and not that a build failed.

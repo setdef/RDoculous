@@ -33,6 +33,10 @@ class CommandLineTest < Minitest::Test
 
   def test_describes_every_exit_status = assert_empty(RDoculous::Help::SPEC.exit_codes.select { it.help.strip.empty? }.map(&:code))
 
+  # A shell exits with these when it can't start a command, so a script can tell
+  # that RDoculous never ran.
+  def test_leaves_the_statuses_of_a_command_that_never_started_to_the_shell = assert_empty([126, 127] & RDoculous::Help::SPEC.exit_codes.map(&:code))
+
   def test_reads_help_after_two_dashes_as_a_word = assert_equal 2, run_with("build", "--", "--help").first
 
   def test_prints_its_version = assert_equal [0, "rdoculous #{RDoculous::VERSION}\n", ""], run_with("--version")
