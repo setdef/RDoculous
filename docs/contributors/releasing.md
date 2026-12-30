@@ -41,7 +41,7 @@ Cutter releases nothing while it can't find one of those lines. When you reword 
 
 RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0, and releases it when someone pushes the tag `v1.0.0`. So that is the one tag that CI runs for, and CI's **Version is 0.X.Y** job fails the run. Cutter doesn't file an issue for it. It releases nothing else from trunk until someone deletes the tag, and reverts the tag's commit if that dates 1.0.0 in the changelog.
 
-A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so the code of each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
+A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64. CI runs the gate on Linux and Windows before it builds their apps, so the code of each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row, and its archive to the list in CI's **Collect the apps** job. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
 
 ### The run of a release
 
@@ -52,6 +52,8 @@ The run of CI for the push that asks for a release makes it:
 3. **Release**, Cutter's job too, tags the commit once every other job has passed, and publishes the apps that the run built.
 
 A release thus ships what its run tested, and takes one run of CI. In a run with nothing to release, Prepare gives the other jobs the run's commit, and they do the same work, so that a commit that breaks an app turns trunk red before anyone asks for a release.
+
+A release has every app that CI builds, or it doesn't come out. Cutter publishes the files that the run gives it, and can't know which apps a release should have, so **Collect the apps** fails when one is missing, and says which. Each app's artifact stays in the run after that job has read it. So when you run one app job again, or the run's failed jobs, the other apps come from the attempt before, and the release is whole. When the job reports a missing app, run the job that builds it again. The build cop can't do that for a job that passed, so it may take Cutter's commit back first, and then your next push releases the changes.
 
 When the run fails, the build cop runs the failed jobs again. If they fail again, it reverts Cutter's commit, which puts the entries back under `## [Unreleased]`, and then looks for the commit that broke trunk.
 

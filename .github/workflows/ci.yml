@@ -269,6 +269,9 @@ jobs:
           if-no-files-found: error
           # A rerun of the job replaces the archive of an earlier attempt.
           overwrite: true
+          # As long as GitHub lets anyone rerun a job of the run, so that a
+          # later attempt of the collect job finds it.
+          retention-days: 30
           # The archive is compressed already.
           compression-level: 0
 
@@ -340,21 +343,52 @@ jobs:
           if-no-files-found: error
           # As in the app job.
           overwrite: true
+          retention-days: 30
           compression-level: 0
 
   # Every platform's archive in the one artifact that the release job
-  # publishes. Its pattern leaves out Cutter's cutter-prepared artifact.
+  # publishes. Cutter can't know which apps a release should have, and nobody
+  # can add one to a release afterwards, so this job fails when one is missing.
+  # The apps' artifacts stay, since a later attempt of the run can build one
+  # app alone, and takes the others from them. The pattern leaves out Cutter's
+  # cutter-prepared artifact.
   collect:
     name: Collect the apps
     needs: [app, mac-app]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/upload-artifact/merge@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: app-*
+          merge-multiple: true
+          path: apps
+
+      - name: Check that no app is missing
+        env:
+          ARCHIVES: >-
+            rdoculous-x86_64-linux.tar.gz
+            rdoculous-aarch64-linux.tar.gz
+            rdoculous-x64-mingw-ucrt.zip
+            rdoculous-aarch64-mingw-ucrt.zip
+            rdoculous-arm64-darwin.tar.gz
+        run: |
+          missing=()
+          for archive in ${ARCHIVES}; do
+            [[ -f apps/${archive} ]] || missing+=("${archive}")
+          done
+          if (( ${#missing[@]} )); then
+            echo "::error title=Apps missing from the release::This run has no ${missing[*]}, so it releases nothing. Run the job that builds each one again, and the jobs after it follow."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
-          pattern: app-*
-          delete-merged: true
+          path: apps
+          if-no-files-found: error
+          # As in the app job, for an attempt after one that collected them.
+          overwrite: true
           compression-level: 0
 
   # Cutter's release workflow (setdef/Cutter, docs/reference/release.md at
