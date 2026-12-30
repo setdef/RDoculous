@@ -2,18 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # A source of a project's settings.
-  interface _SettingsFile
-    # The settings. Raises Error when they're wrong.
-    def settings: () -> Settings
-  end
-
-  # A file of a project's settings. It satisfies _SettingsFile.
+  # A file of a project's settings.
   class SettingsFile
-    @file: String
+    @file: Pathname
     @head: _Revision
     @name: String
-    @rules: Rules
 
     # The path of a project's settings file, from the project's root.
     PATH: String
@@ -28,21 +21,27 @@ module RDoculous
     # The settings file at +file+, a full path. +head+ is trunk's files, where
     # the files that settings give must be, and +name+ is the path that faults
     # show.
-    def initialize: (String file, head: _Revision, ?name: String, ?schema: Schema) -> void
+    def initialize: (String file, head: _Revision, ?name: String) -> void
 
-    # The settings, or Settings::DEFAULT when there is no file. Raises Error,
+    # The settings, or those by default when there is no file. Raises Error,
     # with the line of each fault, when the file isn't KDL in UTF-8, or a
     # setting is wrong.
     def settings: () -> Settings
 
-    # The settings that the file has. Raises Error as #settings does, and
-    # Errno::ENOENT when there is no file.
+    # The line of each mistake that the file has by itself, with its path. None when there is no
+    # file.
+    def complaints: () -> Array[String]
+
+    # The settings that the file has, mistakes included, or none when there is no
+    # file. Raises Error when it isn't KDL in UTF-8.
     def layer: () -> SettingsLayer
 
-    # Whether the file exists.
-    def present?: () -> bool
+    # The line of each of +faults+, found in the file.
+    def lines: (Array[Fault] faults) -> Array[String]
 
     private
+
+    def checked: (SettingsLayers layers) -> SettingsLayers
 
     def text: () -> Text
   end

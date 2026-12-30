@@ -17,10 +17,10 @@ module RDoculous
 
     # The fault of each call in +document+, at any depth, whose regular
     # expression doesn't compile.
-    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+    def self.faults: (_Nodes document) -> Array[Fault]
 
     # Every call node in +document+, at any depth.
-    def self.everywhere: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
+    def self.everywhere: (_Nodes document) -> Array[Setting]
 
     # Every call node among +named+, settings by name, and their child nodes,
     # at any depth.

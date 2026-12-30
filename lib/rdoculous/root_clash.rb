@@ -12,10 +12,8 @@ module RDoculous
       %w[trunk latest] => "root latest puts the latest release's docs at the site's root, and versions trunk leaves every release out of the site; write root trunk to put trunk's docs there",
     }.freeze
 
-    def self.faults(document) = pairs(Setting.by_name(document)).filter_map { |versions, root| fault(root, versions) }
+    def self.faults(layers) = messages(layers).map { Fault.at(layers.named("root").fetch(0), it) }
 
-    def self.pairs(named) = named.fetch("versions", []).product(named.fetch("root", []))
-
-    def self.fault(root, versions) = MESSAGES[[versions.string, root.string]]&.then { Fault.at(root, it) }
+    def self.messages(layers) = MESSAGES.slice([layers.string("versions"), layers.string("root")]).values
   end
 end

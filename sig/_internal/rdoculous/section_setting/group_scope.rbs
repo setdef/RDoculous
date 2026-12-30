@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class SectionSetting
+    # The scope of a group node, in which paths start from the folder of the
+    # section around it.
+    class GroupScope < Scope
+      # The names of the folder of the section around the group.
+      def folders: () -> Array[String]
+    end
+  end
+end

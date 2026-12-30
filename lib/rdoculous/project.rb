@@ -24,11 +24,9 @@ module RDoculous
 
     def canonical_root = @settings.canonical_root
 
-    def style(folder) = @settings.style(folder)
+    def appearance = @settings.appearance
 
-    def version_index = @settings.index_template
-
-    def front_pages(look) = @settings.root.front_pages { FrontParts.new(look:, template: version_index).to_a }
+    def front_pages(look) = @settings.root.front_pages { FrontParts.new(look:, template: appearance.index_template).to_a }
 
     def versions = all_versions.to_a
 

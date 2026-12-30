@@ -15,7 +15,7 @@ module RDoculous
 
     def initialize(document) = @settings = Children.new(document, owner: "RDoculous")
 
-    def faults(document) = @settings.faults(Setting.by_name(document)).sort_by(&:place)
+    def faults(document) = @settings.faults(SettingsIn.new(document:).by_name).sort_by(&:place)
 
     SETTINGS = parse(File.read(FILE))
   end

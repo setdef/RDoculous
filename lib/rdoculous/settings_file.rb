@@ -13,19 +13,25 @@ module RDoculous
 
     def self.in(checkout) = new(File.join(checkout.root, PATH), head: checkout.head)
 
-    def initialize(file, head:, name: PATH, schema: Schema::SETTINGS)
-      @file = file
+    def initialize(file, head:, name: PATH)
+      @file = Pathname(file)
       @head = head
       @name = name
-      @rules = Rules.new(schema:, head:)
     end
 
-    def settings = present? ? Settings.of(SettingsLayers.new(all: [layer])) : Settings::DEFAULT
+    def settings
+      Error.stop(complaints)
+      Settings.of(checked(SettingsLayers.new(all: [layer])))
+    end
 
-    def layer = SettingsLayer.new(nodes: text.checked(@rules).nodes, head: @head)
+    def complaints = text.complaints
 
-    def present? = File.file?(@file)
+    def layer = SettingsLayer.new(nodes: text.document.nodes, head: @head, file: self)
 
-    private def text = Text.new(string: File.read(@file), name: @name)
+    def lines(faults) = text.lines(faults)
+
+    private def checked(layers) = layers.tap { Error.stop(it.complaints) }
+
+    private def text = Text.new(string: @file.file? ? @file.read : "", name: @name)
   end
 end

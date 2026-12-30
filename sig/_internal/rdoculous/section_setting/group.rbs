@@ -8,7 +8,7 @@ module RDoculous
     class Group < SectionSetting
       private
 
-      def folders: () -> Array[String]
+      def scope: (Around around) -> GroupScope
     end
   end
 end

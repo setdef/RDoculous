@@ -7,16 +7,18 @@
 
 module RDoculous
   class SettingsFile
-    class Rules < Data.define(:schema, :head)
-      VALUE_CHECKS = [Call, TagsSetting, OldestVersion, CanonicalRoot, RootClash].freeze
+    module Rules
+      VALUE_CHECKS = [*TextCheck::ALL, Call].freeze
 
-      def faults(document)
+      def self.faults(document)
         # The checks beyond the schema read values that a file of the wrong shape
         # can lack.
-        schema.faults(document).then { it.empty? ? beyond_schema(document) : it }
+        Schema::SETTINGS.faults(document).then { it.empty? ? of_values(document) : it }
       end
 
-      private def beyond_schema(document) = [*CommittedFile.faults(document, head), *VALUE_CHECKS.flat_map { it.faults(document) }]
+      def self.of_values(document) = VALUE_CHECKS.flat_map { it.faults(document) }
+
+      private_class_method :of_values
     end
   end
 end

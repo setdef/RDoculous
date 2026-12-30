@@ -9,15 +9,7 @@ require "uri"
 
 module RDoculous
   class CanonicalRoot < Data.define(:url)
-    NAME = "canonical-root"
-
     def self.of(url) = NoCanonicalRoot::NONE.or(url)
-
-    def self.faults(document) = settings(document).reject { address?(it.string) }.map { fault(it) }
-
-    def self.settings(document) = Setting.by_name(document).fetch(NAME, [])
-
-    def self.fault(setting) = Fault.at(setting, "#{NAME} takes the http or https address of a folder, such as https://example.com/docs/, and #{setting.string.inspect} isn't one")
 
     def self.address?(text)
       folder?(URI.parse(text))

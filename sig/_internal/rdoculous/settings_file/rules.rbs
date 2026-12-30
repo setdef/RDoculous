@@ -7,33 +7,19 @@ module RDoculous
     interface _ValueCheck
       # Each fault that it finds in +document+, which must match
       # Schema::SETTINGS.
-      def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+      def faults: (_Nodes document) -> Array[Fault]
     end
 
-    # What a settings file has to keep to.
-    class Rules < Data
-      # The checks of values that need only the file.
+    # What each settings file has to keep to by itself.
+    module Rules
+      # The checks of values.
       VALUE_CHECKS: Array[_ValueCheck]
-
-      # The shape of the file.
-      attr_reader schema: Schema
-
-      # Trunk's files, where the files that settings give must be.
-      attr_reader head: _Revision
-
-      # The rules of +schema+, and those beyond it, for a project whose trunk
-      # has the files of +head+.
-      def self.new: (schema: Schema, head: _Revision) -> instance
-
-      def initialize: (schema: Schema, head: _Revision) -> void
 
       # Each fault of +document+: those of its shape, or when it has none, those
       # of its values.
-      def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+      def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
 
-      private
-
-      def beyond_schema: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+      def self.of_values: (_Nodes document) -> Array[Fault]
     end
   end
 end

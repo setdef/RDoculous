@@ -7,8 +7,6 @@
 
 module RDoculous
   class Setting
-    def self.by_name(document, rank: 0) = document.nodes.map { new(it, rank:) }.group_by(&:name)
-
     def initialize(node, rank: 0)
       @node = node
       @rank = rank
@@ -30,16 +28,10 @@ module RDoculous
 
     def strings = arguments.map { it.value.as_string.to_s }
 
-    def properties = @node.entries.filter_map { |entry| entry.name&.then { [it.value, entry] } }
+    def properties = Properties.new(node: @node)
 
-    def property(key) = @node.get(key)&.as_string&.to_s
+    def children = SettingsIn.new(document: self, rank: @rank).by_name
 
-    def off?(key) = @node.get(key)&.as_bool == false
-
-    def property?(key) = @node.entry(key) ? true : false
-
-    def children? = @node.iter_children.any?
-
-    def children = @node.children&.then { Setting.by_name(it, rank: @rank) } || {}
+    def nodes = @node.children&.nodes.to_a
   end
 end

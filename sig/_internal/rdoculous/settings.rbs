@@ -13,14 +13,8 @@ module RDoculous
     # Whether a broken link stops a build.
     attr_reader check_links: bool
 
-    # The class of the pages' theme.
-    attr_reader theme: singleton(Theme)
-
-    # The project's style sheet, or nil.
-    attr_reader style_sheet: GivenFile?
-
-    # The front page's template, or nil.
-    attr_reader version_index: GivenFile?
+    # How the pages look.
+    attr_reader appearance: Appearance
 
     # The choice of a main page for every version.
     attr_reader main_page: MainPage
@@ -50,19 +44,12 @@ module RDoculous
     def self.of: (SettingsLayers layers) -> Settings
 
     # Settings with these values.
-    def self.new: (name: String?, check_links: bool, theme: singleton(Theme), style_sheet: GivenFile?, version_index: GivenFile?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
+    def self.new: (name: String?, check_links: bool, appearance: Appearance, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
 
-    def initialize: (name: String?, check_links: bool, theme: singleton(Theme), style_sheet: GivenFile?, version_index: GivenFile?, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> void
+    def initialize: (name: String?, check_links: bool, appearance: Appearance, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> void
 
     # Whether a broken link stops a build.
     def check_links?: () -> bool
-
-    # How every page is styled. Writes the project's style sheet into +folder+,
-    # and gives its full path there.
-    def style: (String folder) -> Theme::Style
-
-    # The template of the front page, or else RDoculous's.
-    def index_template: () -> IndexTemplate
 
     # What the main page and the sections add to the files that each version's
     # docs are built from, and what the site leaves out.

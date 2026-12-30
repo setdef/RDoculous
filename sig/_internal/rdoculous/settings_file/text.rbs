@@ -20,17 +20,16 @@ module RDoculous
       # KDL in UTF-8.
       def document: () -> Ferro::Kdl::KdlDocument
 
-      # The text as KDL that keeps to +rules+. Raises Error, with the line of
-      # each fault, when it doesn't.
-      def checked: (Rules rules) -> Ferro::Kdl::KdlDocument
+      # The line of each fault, or of each that keeps the text
+      # from being KDL in UTF-8.
+      def complaints: () -> Array[String]
+
+      # The line of each of +faults+.
+      def lines: (Array[Fault] faults) -> Array[String]
 
       private
 
-      def refuse: (Array[Fault] faults) -> void
-
       def stop: (Array[Fault] faults, *String summary) -> bot
-
-      def lines: (Array[Fault] faults) -> Array[String]
 
       def diagnosed: (Ferro::Kdl::KdlError error) -> Array[Fault]
     end

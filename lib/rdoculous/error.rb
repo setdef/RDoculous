@@ -7,6 +7,8 @@
 
 module RDoculous
   class Error < StandardError
+    def self.stop(lines) = (raise new(lines.join("\n")) unless lines.empty?)
+
     def status = 1
 
     def report_to(stream) = status.tap { stream.puts(report) }

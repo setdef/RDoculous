@@ -11,30 +11,20 @@ module RDoculous
 
     def initialize(setting, calls, around = Around::TOP)
       @setting = setting
-      @around = around
-      @calls = calls.inside(Call.inside(setting, folders))
+      @scope = scope(around)
+      @calls = calls.inside(Call.inside(setting, @scope.folders))
     end
 
-    private attr_reader :around
+    def section = @scope.pattern&.then { Section.new(title:, pattern: it, naming:, groups:, file_rules:) } || CatchAllSection.new(title:, naming:, groups:, file_rules:)
 
-    def section = pattern&.then { Section.new(title:, pattern: it, naming:, groups:, file_rules:) } || CatchAllSection.new(title:, naming:, groups:, file_rules:)
+    private def scope(around) = Scope.new(setting: @setting, around:)
 
-    private def naming = Naming.of(mode, @calls)
-
-    private def mode = @setting.property("mode") || around.mode
+    private def naming = Naming.of(@scope.mode, @calls)
 
     private def title = @setting.strings.first
 
-    private def pattern = @setting.property("path")&.then { around.pattern(it) }
+    private def file_rules = FileRules.of(@setting.properties)
 
-    private def file_rules = FileRules.new(listed: FileTypes.of(@setting.property("with-files")), referenced:)
-
-    private def referenced = @setting.off?("reference") ? FileTypes::NONE : EveryFile
-
-    private def folders = pattern&.stem&.folders || []
-
-    private def groups = Holders.new(all: Group.sections(@setting.children.fetch("group", []), @calls, around_groups))
-
-    private def around_groups = Around.new(mode:, folders:)
+    private def groups = Holders.new(all: Group.sections(@setting.children.fetch("group", []), @calls, @scope.inside))
   end
 end

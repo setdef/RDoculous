@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class SettingsFile
+    # Which file has the settings of what someone builds: the one that --config
+    # gives, or else the one in the folder.
+    class Choice < Data
+      # The path that --config gives, or nil.
+      attr_reader path: String?
+
+      # The folder that the path starts from.
+      attr_reader folder: String
+
+      # The choice of the file at +path+, relative to +folder+.
+      def self.new: (path: String?, folder: String) -> instance
+
+      def initialize: (path: String?, folder: String) -> void
+
+      # The settings file for +checkout+. Faults show the path as given. Raises Error when --config
+      # gives one that isn't a file's.
+      def file: (_Checkout checkout) -> SettingsFile
+
+      private
+
+      def given: (String name, _Revision head) -> SettingsFile
+    end
+  end
+end

@@ -8,14 +8,10 @@ module RDoculous
     def nodes: () -> Array[Ferro::Kdl::KdlNode]
   end
 
-  # A node of a settings file.
+  # A node of a settings file. It satisfies _Nodes, with its child nodes.
   class Setting
     @node: Ferro::Kdl::KdlNode
     @rank: Integer
-
-    # The top nodes of +document+, by name, in the order of each name's first
-    # node. +rank+ is as in .new.
-    def self.by_name: (_Nodes document, ?rank: Integer) -> Hash[String, Array[Setting]]
 
     # The setting of +node+. +rank+ is the place of its layer among those that
     # count together.
@@ -48,23 +44,13 @@ module RDoculous
     # The text of each argument. All must be strings.
     def strings: () -> Array[String]
 
-    # Each property's key and entry, in order.
-    def properties: () -> Array[[String, Ferro::Kdl::KdlEntry]]
-
-    # The text of the property +key+, which must be a string, or nil when the
-    # node lacks it.
-    def property: (String key) -> String?
-
-    # Whether the property +key+ is #false. False when the node lacks it.
-    def off?: (String key) -> bool
-
-    # Whether the node has the property +key+, whatever its value.
-    def property?: (String key) -> bool
-
-    # Whether the node has child nodes.
-    def children?: () -> bool
+    # The node's properties.
+    def properties: () -> Properties
 
     # The child nodes, by name; empty when there are none.
     def children: () -> Hash[String, Array[Setting]]
+
+    # The child nodes, in order; empty when there are none.
+    def nodes: () -> Array[Ferro::Kdl::KdlNode]
   end
 end

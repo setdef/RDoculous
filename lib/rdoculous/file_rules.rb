@@ -7,6 +7,8 @@
 
 module RDoculous
   class FileRules < Data.define(:listed, :referenced)
+    def self.of(properties) = new(listed: FileTypes.of(properties.text("with-files")), referenced: properties.off?("reference") ? FileTypes::NONE : EveryFile)
+
     def initialize(listed: FileTypes::NONE, referenced: EveryFile) = super
 
     DEFAULT = new

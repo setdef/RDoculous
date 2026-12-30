@@ -20,6 +20,9 @@ module RDoculous
     # The files whose code is in the reference.
     attr_reader referenced: _PathSet
 
+    # The rules that +properties+ give, those of a section or of a group.
+    def self.of: (Setting::Properties properties) -> FileRules
+
     # The rules of a section with a listing for each file of the types +listed+,
     # by default none, and the code of the files +referenced+, by default all of
     # them, in the reference.

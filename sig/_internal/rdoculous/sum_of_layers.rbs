@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A check of the settings that count, from whichever layers.
+  class SumOfLayers < Data
+    # The names of the settings that give the path of a file.
+    FILES: Array[String]
+
+    # The layers.
+    attr_reader layers: SettingsLayers
+
+    # The check of +layers+.
+    def self.new: (layers: SettingsLayers) -> instance
+
+    def initialize: (layers: SettingsLayers) -> void
+
+    # The line of each file that isn't there, and of a root that the versions
+    # contradict.
+    def complaints: () -> Array[String]
+
+    private
+
+    def missing_files: () -> Array[String]
+
+    def contradictions: () -> Array[String]
+
+    def faults_of_root: () -> Array[Fault]
+  end
+end

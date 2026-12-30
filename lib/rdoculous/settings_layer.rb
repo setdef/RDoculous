@@ -6,9 +6,13 @@
 #++
 
 module RDoculous
-  class SettingsLayer < Data.define(:nodes, :head)
-    def all(name, rank) = Setting.by_name(self, rank:).fetch(name, [])
+  class SettingsLayer < Data.define(:nodes, :head, :file)
+    def all(name, rank) = SettingsIn.new(document: self, rank:).named(name)
 
-    def file(name) = all(name, 0).first&.then { GivenFile.new(path: it.string, head:) }
+    def given_file(name) = GivenFile.new(path: all(name, 0).fetch(0).string, head:)
+
+    def complaints(faults) = file.lines(faults)
+
+    def lacking(name) = complaints(all(name, 0).filter_map { CommittedFile.new(setting: it, head:).fault })
   end
 end

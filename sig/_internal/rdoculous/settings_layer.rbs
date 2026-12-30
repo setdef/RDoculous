@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
-  # Settings that were written in one place, such as a project's file. They must
-  # have no fault that a SettingsFile finds.
+  # Settings that were written in one place, such as a project's file.
   class SettingsLayer < Data
     # The node of each setting, in order.
     attr_reader nodes: Array[Ferro::Kdl::KdlNode]
@@ -11,16 +10,27 @@ module RDoculous
     # The files that a path in the settings leads to.
     attr_reader head: _Revision
 
-    # The settings of +nodes+, whose paths lead to the files of +head+.
-    def self.new: (nodes: Array[Ferro::Kdl::KdlNode], head: _Revision) -> instance
+    # The settings file that has them.
+    attr_reader file: SettingsFile
 
-    def initialize: (nodes: Array[Ferro::Kdl::KdlNode], head: _Revision) -> void
+    # The settings of +nodes+ in +file+, whose paths lead to the files of +head+.
+    def self.new: (nodes: Array[Ferro::Kdl::KdlNode], head: _Revision, file: SettingsFile) -> instance
+
+    def initialize: (nodes: Array[Ferro::Kdl::KdlNode], head: _Revision, file: SettingsFile) -> void
 
     # Each setting called +name+, in order. +rank+ is the layer's place among
     # those that count together.
     def all: (String name, Integer rank) -> Array[Setting]
 
-    # The file whose path the setting called +name+ gives, or nil without one.
-    def file: (String name) -> GivenFile?
+    # The file whose path the setting called +name+ gives. Raises IndexError
+    # without the setting.
+    def given_file: (String name) -> GivenFile
+
+    # The line of each of +faults+, found in these settings.
+    def complaints: (Array[Fault] faults) -> Array[String]
+
+    # The line of the setting called +name+ when #head lacks the file that it
+    # gives, alone in an array, or an empty one.
+    def lacking: (String name) -> Array[String]
   end
 end

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The settings at the top of a document, or in a block.
+  class SettingsIn < Data
+    # What has their nodes.
+    attr_reader document: _Nodes
+
+    # The place of their layer among those that count together.
+    attr_reader rank: Integer
+
+    # The settings in +document+.
+    def self.new: (document: _Nodes, ?rank: Integer) -> instance
+
+    def initialize: (document: _Nodes, ?rank: Integer) -> void
+
+    # The settings by name, in the order of each name's first node.
+    def by_name: () -> Hash[String, Array[Setting]]
+
+    # Every setting with one of +names+.
+    def named: (*String names) -> Array[Setting]
+  end
+end

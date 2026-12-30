@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The settings for how a site's pages look.
+  class Appearance < Data
+    # The look without a setting.
+    DEFAULT: Appearance
+
+    # The look that the settings in +layers+ give, by default DEFAULT.
+    def self.in: (SettingsLayers layers) -> Appearance
+
+    # The class of the pages' theme.
+    attr_reader theme: singleton(Theme)
+
+    # The project's style sheet, or nil.
+    attr_reader style_sheet: GivenFile?
+
+    # The front page's template, or nil.
+    attr_reader version_index: GivenFile?
+
+    # The look of pages with +theme+, +style_sheet+, and +version_index+.
+    def self.new: (theme: singleton(Theme), style_sheet: GivenFile?, version_index: GivenFile?) -> instance
+
+    def initialize: (theme: singleton(Theme), style_sheet: GivenFile?, version_index: GivenFile?) -> void
+
+    # How every page is styled. Writes the project's style sheet at its path in
+    # +folder+, and gives its full path there.
+    def style: (String folder) -> Theme::Style
+
+    # The template of the front page, or else RDoculous's.
+    def index_template: () -> IndexTemplate
+  end
+end

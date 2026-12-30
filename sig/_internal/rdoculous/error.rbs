@@ -4,6 +4,9 @@
 module RDoculous
   # A fault that stops a build, with a message for the person who runs it.
   class Error < StandardError
+    # Raises an error that says +lines+, unless they are empty.
+    def self.stop: (Array[String] lines) -> void
+
     # The exit status: 1.
     def status: () -> Integer
 

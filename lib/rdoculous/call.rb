@@ -15,7 +15,7 @@ module RDoculous
 
     def self.faults(document) = everywhere(document).select { regex?(it) }.filter_map { RegexCall.fault(it) }
 
-    def self.everywhere(document) = within(Setting.by_name(document))
+    def self.everywhere(document) = within(SettingsIn.new(document:).by_name)
 
     def self.within(named) = named.flat_map { |name, settings| (name == "call") ? settings : settings.flat_map { within(it.children) } }
 

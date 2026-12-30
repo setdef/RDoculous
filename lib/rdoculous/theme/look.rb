@@ -8,7 +8,7 @@
 module RDoculous
   class Theme
     class Look < Data.define(:project, :switcher, :style, :sidebar, :location)
-      def self.of(project, sheets, shared) = new(project: project.name, switcher: Switcher.of(project), style: project.style(sheets), sidebar: project.sidebar, location: Location.of(project, shared))
+      def self.of(project, sheets, shared) = new(project: project.name, switcher: Switcher.of(project), style: project.appearance.style(sheets), sidebar: project.sidebar, location: Location.of(project, shared))
 
       def initialize(project:, switcher:, style: Style::DEFAULT, sidebar: Sidebar::DEFAULT, location: Location.new) = super
 

@@ -11,7 +11,7 @@ module RDoculous
 
     @setting: Setting
     @calls: Calls
-    @around: Around
+    @scope: Scope
 
     # The section node +setting+, where +calls+ apply besides those inside it.
     # +around+ is what the section around it gives: a mode, for a node without
@@ -23,25 +23,14 @@ module RDoculous
 
     private
 
-    # What the section around the node gives.
-    attr_reader around: Around
+    def scope: (Around around) -> Scope
 
     def naming: () -> (Naming::Pages | Naming::Files)
 
     def title: () -> String?
 
-    def pattern: () -> PathPattern?
-
     def file_rules: () -> FileRules
 
-    def referenced: () -> _PathSet
-
-    def mode: () -> String?
-
     def groups: () -> Holders
-
-    def folders: () -> Array[String]
-
-    def around_groups: () -> Around
   end
 end

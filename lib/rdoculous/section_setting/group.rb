@@ -8,7 +8,7 @@
 module RDoculous
   class SectionSetting
     class Group < SectionSetting
-      private def folders = around.folders
+      private def scope(around) = super.then { GroupScope.new(setting: it.setting, around:) }
     end
   end
 end

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class SectionSetting
+    # Which files a section node is about, and what holds for the nodes inside it.
+    class Scope < Data
+      # The node.
+      attr_reader setting: Setting
+
+      # What the section around the node gives.
+      attr_reader around: Around
+
+      # The scope of +setting+, inside +around+.
+      def self.new: (setting: Setting, around: Around) -> instance
+
+      def initialize: (setting: Setting, around: Around) -> void
+
+      # The node's mode, or else that of the section around it.
+      def mode: () -> String?
+
+      # The pattern of the node's files, from the project's root, or nil when the
+      # node doesn't have a path.
+      def pattern: () -> PathPattern?
+
+      # The names of the folder that paths inside the node start from.
+      def folders: () -> Array[String]
+
+      # What the node gives to those inside it.
+      def inside: () -> Around
+    end
+  end
+end

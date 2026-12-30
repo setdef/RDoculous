@@ -8,7 +8,7 @@
 module RDoculous
   class Schema
     class Childless < Data.define(:name)
-      def faults_in(setting) = [Fault.at(setting, "#{name} can't have child nodes")].select { setting.children? }
+      def faults_in(setting) = [Fault.at(setting, "#{name} can't have child nodes")].select { setting.nodes.any? }
     end
   end
 end

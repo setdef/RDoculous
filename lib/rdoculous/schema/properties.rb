@@ -13,7 +13,7 @@ module RDoculous
         @node = node
       end
 
-      def faults(setting) = [*@properties.each_value.flat_map { it.missing(setting) }, *setting.properties.flat_map { |key, entry| faults_of(key, entry) }]
+      def faults(setting) = [*@properties.each_value.flat_map { it.missing(setting) }, *setting.properties.entries.flat_map { |key, entry| faults_of(key, entry) }]
 
       private def faults_of(key, entry) = @properties.fetch(key) { return [unknown(key, entry)] }.faults(entry)
 

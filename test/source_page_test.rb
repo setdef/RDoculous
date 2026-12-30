@@ -16,5 +16,5 @@ class SourcePageTest < Minitest::Test
 
   private def page(file) = RDoculous::SourcePage.new(path: file.sub(/\.rb\z/, "_rb.html"), title: "<code>#{File.basename(file)}</code>", file:)
 
-  private def calls(text) = RDoculous::Calls.of(RDoculous::Setting.by_name(Ferro::Kdl::KdlDocument.parse(text)).fetch("call"))
+  private def calls(text) = RDoculous::Calls.of(RDoculous::SettingsIn.new(document: Ferro::Kdl::KdlDocument.parse(text)).by_name.fetch("call"))
 end

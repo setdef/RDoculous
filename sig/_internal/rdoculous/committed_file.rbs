@@ -4,16 +4,6 @@
 module RDoculous
   # A setting that gives the path of a file of the project.
   class CommittedFile < Data
-    # The names of the settings that give such a path.
-    NAMES: Array[String]
-
-    # The fault of each such setting in +document+ whose file +head+ lacks.
-    # +document+ must match Schema::SETTINGS.
-    def self.faults: (Ferro::Kdl::KdlDocument document, _Revision head) -> Array[Fault]
-
-    # Each setting in +document+ that gives such a path.
-    def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
-
     # The setting.
     attr_reader setting: Setting
 

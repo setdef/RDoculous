@@ -8,16 +8,11 @@ module RDoculous
     # then of root.
     MESSAGES: Hash[Array[String], String]
 
-    # The fault at the root setting of +document+, in an array, or an empty
-    # array when the two settings agree. +document+ must match
-    # Schema::SETTINGS.
-    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+    # The fault at the root setting that counts in +layers+, in an array, or an
+    # empty array when the versions don't contradict it.
+    def self.faults: (SettingsLayers layers) -> Array[Fault]
 
-    # Each versions setting among +named+, settings by name, with each root
-    # setting.
-    def self.pairs: (Hash[String, Array[Setting]] named) -> Array[[Setting, Setting]]
-
-    # The fault at +root+ when it contradicts +versions+, or nil.
-    def self.fault: (Setting root, Setting versions) -> Fault?
+    # The message for the values that count in +layers+, if any.
+    def self.messages: (SettingsLayers layers) -> Array[String]
   end
 end

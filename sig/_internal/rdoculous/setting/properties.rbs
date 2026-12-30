@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Setting
+    # The properties of a node of a settings file.
+    class Properties < Data
+      # The node.
+      attr_reader node: Ferro::Kdl::KdlNode
+
+      # The properties of +node+.
+      def self.new: (node: Ferro::Kdl::KdlNode) -> instance
+
+      def initialize: (node: Ferro::Kdl::KdlNode) -> void
+
+      # Each property's key and entry, in order.
+      def entries: () -> Array[[String, Ferro::Kdl::KdlEntry]]
+
+      # The text of the property +key+, which must be a string, or nil when the
+      # node lacks it.
+      def text: (String key) -> String?
+
+      # Whether the property +key+ is #false. False when the node lacks it.
+      def off?: (String key) -> bool
+
+      # Whether the node has the property +key+, whatever its value.
+      def key?: (String key) -> bool
+    end
+  end
+end

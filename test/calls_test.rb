@@ -54,5 +54,5 @@ class CallsTest < Minitest::Test
 
   private def under(text, folders) = RDoculous::Calls::NONE.inside(RDoculous::Call.inside(settings(text).fetch("section").fetch(0), folders))
 
-  private def settings(text) = RDoculous::Setting.by_name(Ferro::Kdl::KdlDocument.parse("#{text}\n"))
+  private def settings(text) = RDoculous::SettingsIn.new(document: Ferro::Kdl::KdlDocument.parse("#{text}\n")).by_name
 end

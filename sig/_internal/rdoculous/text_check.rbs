@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A check of the texts that a setting gives. It satisfies
+  # SettingsFile::_ValueCheck.
+  class TextCheck < Data
+    # The check of each setting whose texts need one.
+    ALL: Array[TextCheck]
+
+    # The setting's name.
+    attr_reader name: String
+
+    # What a text has to be, for a person who wrote another.
+    attr_reader form: String
+
+    # Whether a text is right.
+    attr_reader right: Method
+
+    # The check that each text of the setting called +name+ is +right+, which means
+    # that it's +form+.
+    def self.new: (name: String, form: String, right: Method) -> instance
+
+    def initialize: (name: String, form: String, right: Method) -> void
+
+    # A fault for each text in +document+ that is wrong.
+    def faults: (_Nodes document) -> Array[Fault]
+
+    private
+
+    def wrong: (Setting setting) -> Array[String]
+
+    def complaint: (String text) -> String
+  end
+end

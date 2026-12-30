@@ -8,7 +8,7 @@
 module RDoculous
   class Schema
     class RequiredProperty < Property
-      def missing(setting) = setting.property?(key) ? [] : [Fault.at(setting, "#{setting.name} needs a property named #{key}")]
+      def missing(setting) = setting.properties.key?(key) ? [] : [Fault.at(setting, "#{setting.name} needs a property named #{key}")]
     end
   end
 end

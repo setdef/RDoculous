@@ -9,10 +9,7 @@ module RDoculous
   class LinkCheck < Data.define(:links, :pages)
     def self.of(folder, notes) = new(links: notes.flat_map(&:links), pages: Pages.new(folder, notes))
 
-    def run
-      lines = broken
-      raise Error, lines.join("\n") unless lines.empty?
-    end
+    def run = Error.stop(broken)
 
     def broken = Link.ordered(leading_nowhere).map(&:to_s)
 

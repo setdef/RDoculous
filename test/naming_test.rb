@@ -35,5 +35,5 @@ class NamingTest < Minitest::Test
 
   def test_names_by_pages_without_a_mode = assert_equal RDoculous::Naming::PAGES, RDoculous::Naming.of(nil, RDoculous::Calls::NONE)
 
-  private def files(text) = RDoculous::Naming::Files.new(calls: RDoculous::Calls.of(RDoculous::Setting.by_name(Ferro::Kdl::KdlDocument.parse(text)).fetch("call")))
+  private def files(text) = RDoculous::Naming::Files.new(calls: RDoculous::Calls.of(RDoculous::SettingsIn.new(document: Ferro::Kdl::KdlDocument.parse(text)).by_name.fetch("call")))
 end

@@ -10,9 +10,6 @@ module RDoculous
 
   # The oldest version a site has docs for, by the order of RubyGems' versions.
   class OldestVersion < Data
-    # The setting's name.
-    NAME: String
-
     # The version.
     attr_reader version: Gem::Version
 
@@ -20,16 +17,6 @@ module RDoculous
     # it. Check it with .readable? first, since RubyGems takes an empty text
     # for the version 0.
     def self.of: (String text) -> OldestVersion
-
-    # The fault of each oldest-version setting in +document+ that isn't a
-    # version. +document+ must match Schema::SETTINGS.
-    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
-
-    # Each oldest-version setting in +document+.
-    def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
-
-    # The fault to report at +setting+, whose text isn't a version.
-    def self.fault: (Setting setting) -> Fault
 
     # Whether +text+ is a version, and not empty or blank.
     def self.readable?: (String text) -> bool

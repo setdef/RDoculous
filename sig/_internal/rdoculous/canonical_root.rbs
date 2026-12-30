@@ -16,24 +16,11 @@ module RDoculous
   # The site that the canonical-root setting or a version's RDoc options give. It
   # satisfies _Canonical.
   class CanonicalRoot < Data
-    # The setting's name.
-    NAME: String
-
     # The address of the site's root, with or without a slash at its end.
     attr_reader url: String
 
     # The site at +url+, or NoCanonicalRoot::NONE when +url+ is nil.
     def self.of: (String? url) -> _Canonical
-
-    # The fault of each canonical-root setting in +document+ that isn't an
-    # address. +document+ must match Schema::SETTINGS.
-    def self.faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
-
-    # Each canonical-root setting in +document+.
-    def self.settings: (Ferro::Kdl::KdlDocument document) -> Array[Setting]
-
-    # The fault to report at +setting+, whose text isn't an address.
-    def self.fault: (Setting setting) -> Fault
 
     # Whether +text+ is an http or https address with a host, and without a
     # query or fragment.

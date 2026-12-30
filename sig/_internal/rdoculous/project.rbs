@@ -69,7 +69,7 @@ module RDoculous
 
     # The project of +checkout+, with the settings in +settings_file+, by
     # default the project's. Raises Error when the settings are wrong.
-    def self.of: (_Checkout checkout, ?_SettingsFile settings_file) -> Project
+    def self.of: (_Checkout checkout, ?SettingsFile settings_file) -> Project
 
     # The project of +checkout+, with +settings+.
     def initialize: (_Checkout checkout, ?settings: Settings) -> void
@@ -91,12 +91,8 @@ module RDoculous
     # Which site the pages give as canonical.
     def canonical_root: () -> _Canonical
 
-    # How every page is styled. Writes the project's style sheet, as trunk has
-    # it, into +folder+, and gives its full path there.
-    def style: (String folder) -> Theme::Style
-
-    # The template of the front page, as trunk has it, or else RDoculous'.
-    def version_index: () -> IndexTemplate
+    # How the site's pages look, with the project's files as trunk has them.
+    def appearance: () -> Appearance
 
     # The front page for +look+, its Markdown file, and the site's llms.txt, or
     # an empty array when a version's docs are at the site's root.
