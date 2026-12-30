@@ -127,6 +127,13 @@ class GemSetTest < Minitest::Test
     assert_equal([@repository.root, nil, nil], %w[gems/cart tool .].map { around(it)&.set&.root })
   end
 
+  def test_stops_at_a_settings_file_that_isn_t_kdl_above_the_set_too
+    write("{{\n")
+    @repository.gem("shop", %(gems "gems/*"\n)).gem("shop/gems/api", "").commit
+
+    assert_match(%r{\A\.\./\.\./\.\./\.config/rdoculous/config\.kdl isn't KDL}, assert_raises(RDoculous::Error) { around("shop/gems/api") }.message)
+  end
+
   def test_isn_t_around_a_folder_outside_a_repository = Dir.mktmpdir do |folder|
     FileUtils.mkdir_p(File.join(folder, "gems/cart/.config/rdoculous"))
     FileUtils.mkdir_p(File.join(folder, ".config/rdoculous"))
@@ -137,7 +144,7 @@ class GemSetTest < Minitest::Test
 
   private def write(shared, own = "") = @repository = GemRepository.of(shared, cart: own)
 
-  private def set = RDoculous::Checkout.at(@repository.root, output: "doc").then { RDoculous::GemSet.new(checkout: it, file: RDoculous::SettingsFile.in(it)) }
+  private def set = RDoculous::Checkout.at(@repository.root, output: "doc").then { RDoculous::GemSet.in(it, RDoculous::SettingsFile.in(it)) }
 
   private def member(shared, own = "") = write(shared, own).then { set.checked.members.all.first }
 

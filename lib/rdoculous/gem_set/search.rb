@@ -8,7 +8,7 @@
 module RDoculous
   class GemSet
     class Search < Data.define(:checkout)
-      def nearest = checkout.above.map { from(it) }.find(&:covers?)
+      def nearest = checkout.above.filter_map { from(it) }.find(&:covers?)
 
       private def from(holder) = Above.at(holder, Way.new(top: holder.root, folder: checkout.root))
     end

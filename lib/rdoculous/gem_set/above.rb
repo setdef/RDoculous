@@ -8,7 +8,7 @@
 module RDoculous
   class GemSet
     class Above < Data.define(:set, :way)
-      def self.at(checkout, way) = new(set: GemSet.new(checkout:, file: SettingsFile.in(checkout, name: way.up_to(SettingsFile::PATH))), way:)
+      def self.at(checkout, way) = GemSet.in(checkout, SettingsFile.in(checkout, name: way.up_to(SettingsFile::PATH)))&.then { new(set: it, way:) }
 
       def covers? = set.covers?(way.down)
 

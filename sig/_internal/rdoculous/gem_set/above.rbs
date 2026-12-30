@@ -3,26 +3,26 @@
 
 module RDoculous
   class GemSet
-    # A folder above a project, which can be the root of a set that has the
-    # project as a gem.
+    # The root of a set, in a folder above a project that can be one of its gems.
     class Above < Data
-      # The set at the root of the folder, whose faults show the path that leads to
+      # The set, whose faults show the path that leads to
       # its file from the project.
       attr_reader set: GemSet
 
       # The way between the folder and the project.
       attr_reader way: Way
 
-      # The folder of +checkout+, from which +way+ leads to the project.
-      def self.at: (_Checkout checkout, Way way) -> Above
+      # The root of the set in the folder of +checkout+, from which +way+ leads to
+      # the project, or nil when the folder's settings file isn't a set's. Raises
+      # Error when the file isn't KDL in UTF-8.
+      def self.at: (_Checkout checkout, Way way) -> Above?
 
       # +set+, from whose root +way+ leads to the project.
       def self.new: (set: GemSet, way: Way) -> instance
 
       def initialize: (set: GemSet, way: Way) -> void
 
-      # Whether the folder is the root of a set that has the project. Raises Error
-      # when its settings file isn't KDL in UTF-8.
+      # Whether the set has the project.
       def covers?: () -> bool
 
       # The project as a gem of the set, with the files of +home+, and its settings

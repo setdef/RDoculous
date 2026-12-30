@@ -28,15 +28,15 @@ module RDoculous
 
       private
 
-      def around: () -> OfAProject?
+      def of_a_gem: () -> OfAProject?
 
       def gem_of: (GemSet::Above above) -> Project
 
-      def of: (GemSet set) -> _Kind
+      def of_a_set: () -> GemSet::Build?
 
       def of_a_project: (Project project) -> OfAProject
 
-      def file: (SettingsFile::_ValueCheck places) -> SettingsFile
+      def file: () -> SettingsFile
     end
   end
 end

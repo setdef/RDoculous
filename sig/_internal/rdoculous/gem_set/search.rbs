@@ -14,13 +14,13 @@ module RDoculous
       def initialize: (checkout: _Checkout) -> void
 
       # The nearest folder above the project that is the root of a set with it, or
-      # nil when there is none. Raises Error when a settings file above it isn't
-      # KDL in UTF-8.
+      # nil when there is none. Raises Error when a settings file in any folder
+      # above it isn't KDL in UTF-8.
       def nearest: () -> Above?
 
       private
 
-      def from: (_Checkout holder) -> Above
+      def from: (_Checkout holder) -> Above?
     end
   end
 end

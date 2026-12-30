@@ -13,7 +13,7 @@ module RDoculous
 
       def initialize: (layer: SettingsLayer) -> void
 
-      # Whether the file has one. The other methods need it.
+      # Whether the file has one. A set's file does, and the other methods need it.
       def any?: () -> bool
 
       # The setting.
