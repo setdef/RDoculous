@@ -152,7 +152,9 @@ class ListingTest < Minitest::Test
 
   # RDoc::Parser.for reads the file on disk, to tell whether it is binary.
   private def parser(source = SOURCE, name: "examples/cart/app.rb", part: Parts.examples, files: {}, options: {}) = Dir.mktmpdir do |parent|
-    run = File.join(parent, "version")
+    # A build runs RDoc in a folder's real path, and macOS's temporary folder
+    # leads through a symbolic link.
+    run = File.join(RDoculous::RealFolder.of(parent).path, "version")
     files.merge(name => source).each do |file, text|
       FileUtils.mkdir_p(File.dirname(File.join(run, file)))
       File.write(File.join(run, file), text)
