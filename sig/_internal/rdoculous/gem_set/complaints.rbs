@@ -28,8 +28,6 @@ module RDoculous
       def alone: () -> Array[String]
 
       def together: () -> Array[String]
-
-      def readable: () -> Array[Outside | MemberSettings]
     end
   end
 end

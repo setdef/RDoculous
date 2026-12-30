@@ -23,10 +23,8 @@ module RDoculous
       # The settings of the set itself, such as its name.
       def settings: () -> Settings
 
-      # Whether the values can be read.
-      def readable?: () -> bool
-
-      # The line of each mistake that they have together.
+      # The line of each mistake that they have together, or none when a value
+      # can't be read.
       def conflicts: () -> Array[String]
 
       # Which site the list gives as canonical.
@@ -39,6 +37,8 @@ module RDoculous
       def list_template: () -> IndexTemplate
 
       private
+
+      def readable?: () -> bool
 
       def layers: () -> SettingsLayers
     end

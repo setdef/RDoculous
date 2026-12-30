@@ -10,11 +10,11 @@ module RDoculous
     class MemberSettings < Data.define(:set, :folder, :file)
       def complaints = file.judgment.complaints
 
-      def readable? = [file, set.file].all? { it.judgment.readable? }
-
-      def conflicts = layers.conflicts.map { folder.of(it) }
+      def conflicts = readable? ? layers.conflicts.map { folder.of(it) } : []
 
       def settings = Settings.of(layers.all).beneath(root_of_the_set, folder.name)
+
+      private def readable? = [file, set.file].all? { it.judgment.readable? }
 
       private def root_of_the_set = set.outside.canonical_root
 

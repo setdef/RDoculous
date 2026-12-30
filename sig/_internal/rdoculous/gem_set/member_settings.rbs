@@ -26,18 +26,18 @@ module RDoculous
       # The line of each mistake that the gem's file has by itself.
       def complaints: () -> Array[String]
 
-      # Whether the values can be read, in the gem's file and in the set's.
-      def readable?: () -> bool
-
       # Those that count: the gem's, then those in the block of gems, then what the
       # set has for every gem.
       def settings: () -> Settings
 
       # The line of each mistake that the gem's settings and those in the block of
-      # gems have only together, with the gem's folder.
+      # gems have only together, with the gem's folder. None when a value of the
+      # gem's file or of the set's can't be read.
       def conflicts: () -> Array[String]
 
       private
+
+      def readable?: () -> bool
 
       def root_of_the_set: () -> _Canonical
 

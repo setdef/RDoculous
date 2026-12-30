@@ -16,9 +16,7 @@ module RDoculous
       private def alone = [set, Names.new(set:), *members.written].flat_map(&:complaints)
 
       # The settings of two files can be right alone, and wrong together.
-      private def together = readable.flat_map(&:conflicts)
-
-      private def readable = [set.outside, *members.written].select(&:readable?)
+      private def together = [set.outside, *members.written].flat_map(&:conflicts)
     end
   end
 end
