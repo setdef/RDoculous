@@ -10,6 +10,9 @@ module RDoculous
     class Order < Data.define(:request, :folder, :output, :console)
       def file(checkout, places) = choice.file(checkout, places)
 
+      # A given file counts alone, so then no set above the folder has a say.
+      def set_above(checkout) = (GemSet::Search.new(checkout:).nearest unless request.config)
+
       def origin(root) = GemSet::Origin.new(root:, config: choice.full_path, output:)
 
       def enough?(outcomes) = outcomes.public_send(request.enough)

@@ -444,6 +444,8 @@ A setting in another place is a mistake. The build prints every mistake in any o
 
 **In a gem's folder,** `rdoculous build` builds that gem alone, with the settings that the root's file has for it. [Its site can take the place of the one from a whole build.](site.md#one-gem-alone) [Outside a Git repository](site.md#outside-a-git-repository), it doesn't look for settings above the gem's folder, so there, build from the root: a gem built alone would have files on its site that only the root's file excludes.
 
+When you give [`--config`](command.md#--config-file) in a gem's folder, the file that you give counts alone. RDoculous doesn't read the root's file, so the site has none of the settings that it has for the gem.
+
 #### For every gem
 
 Outside the block, `theme`, `style-sheet`, and `version-index` are for each gem whose file and block don't have the setting, and their paths start at the root. `version-index` is the template of each gem's front page, and [`gem-index`](#gem-index) that of the list.

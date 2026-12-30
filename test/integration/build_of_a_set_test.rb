@@ -198,7 +198,16 @@ class BuildOfASetTest < Minitest::Test
     assert_includes repository.read("tmp/site/index.html"), "<h1>Given documentation</h1>"
     assert_includes repository.read("tmp/site/index.html"), ">a cart</a>"
     assert_includes repository.read("gems/cart/tmp/site/index.html"), "<h1>given cart documentation</h1>"
-    assert_match(/gems is about a whole set/, repository.rdoculous("build", "--config", "../../set.kdl", folder: "gems/cart").last.last)
+    assert_match(/gems covers no folder/, repository.rdoculous("build", "--config", "../../set.kdl", folder: "gems/cart").last.last)
+  end
+
+  def test_takes_nothing_from_the_set_in_a_gem_s_folder_with_config = changing(GemRepository.of(%(version-index "theirs.erb"\ngems "gems/*" {\n  exclude "docs"\n}\n), cart: "")) do |repository|
+    repository.write("theirs.erb" => "the set's template", "gems/cart/docs/guide.md" => "# Guide\n", "mine.kdl" => "").commit
+    status, = repository.rdoculous("build", "--config", "../../mine.kdl", folder: "gems/cart")
+
+    assert_equal 0, status
+    refute_includes repository.read("gems/cart/tmp/site/index.html"), "the set's template"
+    assert repository.exist?("gems/cart/tmp/site/trunk/docs/guide_md.html")
   end
 
   def test_writes_the_list_with_the_project_s_template

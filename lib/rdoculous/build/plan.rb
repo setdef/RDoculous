@@ -10,7 +10,7 @@ module RDoculous
     class Plan < Data.define(:checkout, :order)
       def kind = around || of(GemSet.new(checkout:, file: file(SettingPlaces::OfAProject)))
 
-      private def around = GemSet::Search.new(checkout:).nearest&.then { of_a_project(gem_of(it)) }
+      private def around = order.set_above(checkout)&.then { of_a_project(gem_of(it)) }
 
       private def gem_of(above) = above.project(checkout, file(SettingPlaces::OF_THE_SET))
 

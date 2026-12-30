@@ -45,7 +45,7 @@ Default: `tmp/site`
 
 ### `--config <file>`
 
-Read the settings from this file, a path from the current folder, and ignore those in the project's .config/rdoculous/config.kdl. The project's root stays the same, and the paths in the file start there, wherever the file is. In a repository that holds several gems, the file takes the place of the one in the folder that you build, the root's or a gem's.
+Read the settings from this file, a path from the current folder, and ignore those in the project's .config/rdoculous/config.kdl. The project's root stays the same, and the paths in the file start there, wherever the file is. In a repository that holds several gems, the file takes the place of the one in the folder that you build. At the root, the gems that its gems setting covers keep their files. In a gem's folder, it counts alone, without the root's settings.
 
 ### `--jobs <n>`
 

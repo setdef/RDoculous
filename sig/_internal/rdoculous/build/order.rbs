@@ -27,6 +27,10 @@ module RDoculous
       # file's.
       def file: (_Checkout checkout, SettingsFile::_ValueCheck places) -> SettingsFile
 
+      # The set that holds the folder of +checkout+, or +nil+ when none does, or
+      # when --config gives a file.
+      def set_above: (_Checkout checkout) -> GemSet::Above?
+
       # Where the set at +root+ comes from, for the processes that build its gems.
       def origin: (String root) -> GemSet::Origin
 

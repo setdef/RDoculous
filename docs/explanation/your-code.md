@@ -15,7 +15,7 @@ RDoculous only reads. It takes the files of each version from Git, and RDoc pars
 
 You lose what only running code can tell: methods that your code defines as it runs have no docs unless a comment describes them. You gain that you can build docs for a project that you haven't read, or for a release that no longer runs.
 
-There's one exception, and you have to ask for it. If you give RDoculous a template for the front page, or for the list of several gems, it runs the Ruby in that template, with all the rights that you have. So when you build the docs of a project that isn't yours, look at whether its settings have [`version-index`](../reference/settings.md#version-index) or [`gem-index`](../reference/settings.md#gem-index). Or give settings of your own with [`--config`](../reference/command.md#--config-file), and its settings aren't read at all.
+There's one exception, and you have to ask for it. If you give RDoculous a template for the front page, or for the list of several gems, it runs the Ruby in that template, with all the rights that you have. So when you build the docs of a project that isn't yours, look at whether its settings have [`version-index`](../reference/settings.md#version-index) or [`gem-index`](../reference/settings.md#gem-index). Or give settings of your own with [`--config`](../reference/command.md#--config-file), and RDoculous reads them instead of the settings file in the folder that you build. If your file has [`gems`](../reference/settings.md#gems), you've asked for the settings of the project's gems too: RDoculous reads the settings file of each gem that its patterns cover, and runs the Ruby in the template that such a file has in `version-index`.
 
 ## It doesn't use the network
 
