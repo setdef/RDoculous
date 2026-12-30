@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-30
+
 ### Changed
 
 - A list's item that starts with a checkbox in raw HTML, such as `- <input type="checkbox" disabled> Design`, keeps its bullet, and isn't drawn as a task. GitHub's file view shows such an item without a box. For a task, write `- [ ] Design`.
@@ -693,7 +695,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.17.1...HEAD
+[0.17.1]: https://github.com/setdef/RDoculous/releases/tag/v0.17.1
 [0.17.0]: https://github.com/setdef/RDoculous/releases/tag/v0.17.0
 [0.16.1]: https://github.com/setdef/RDoculous/releases/tag/v0.16.1
 [0.16.0]: https://github.com/setdef/RDoculous/releases/tag/v0.16.0
