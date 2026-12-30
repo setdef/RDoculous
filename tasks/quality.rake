@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require "rubocop/rake_task"
+require_relative "project_files"
 
 # A cop that raises RuboCop::Warning, as one with a setting it can't read
 # does, stops checking that code, and RuboCop counts it only as a warning and
@@ -130,9 +131,19 @@ namespace :rbs do
 end
 
 namespace :reuse do
+  # reuse asks git which files it ignores once, as it starts, and lists the
+  # folders after that, so a file that another check writes meanwhile would
+  # fail it. It lints a copy of the project's files instead, from inside the
+  # copy, so that it reports each file by its path in the project. reuse looks
+  # for a repository above that folder, and the environment hides any from git.
   desc "Run the REUSE Tool to confirm REUSE compliance"
   task :lint do
-    sh "reuse", "lint"
+    require "tmpdir"
+    require_relative "git_local_variables"
+    Dir.mktmpdir("rdoculous-reuse-") do |folder|
+      ProjectFiles.copy_into(folder)
+      sh({ **GitLocalVariables.unset, "GIT_CEILING_DIRECTORIES" => File.dirname(File.realpath(folder)) }, "reuse", "--root", ".", "lint", chdir: folder)
+    end
   end
 end
 task(:reuse) { Rake::Task["reuse:lint"].invoke }
