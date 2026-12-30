@@ -10,7 +10,7 @@ module RDoculous
     class Search < Data.define(:checkout)
       def nearest = checkout.above.map { from(it) }.find(&:covers?)
 
-      private def from(holder) = Above.new(checkout: holder, way: Way.new(top: holder.root, folder: checkout.root))
+      private def from(holder) = Above.at(holder, Way.new(top: holder.root, folder: checkout.root))
     end
   end
 end
