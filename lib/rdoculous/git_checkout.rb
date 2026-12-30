@@ -11,6 +11,10 @@ module RDoculous
 
     def initialize(root:, git: Git.new(root)) = super
 
+    def within(path) = GitCheckout.new(root: File.join(root, path))
+
+    def above = ProjectRoot.of(git).above.map { GitCheckout.new(root: it) }
+
     def head = Revision.new(git:, point: Head.new(git))
 
     # pym permit next-line NullLiteral: CommandLine calls announce on whichever checkout it has and reads nothing that announce returns, so a git checkout that returns another value than nil changes nothing a caller can see

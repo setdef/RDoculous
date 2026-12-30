@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Ends a worker's process when the build that started it stops or ends.
+    class Lifeline < Data
+      # A line like that of .new, for a process that starts programs. Nothing else
+      # can read from +input+ after it.
+      def self.moved: (IO input, ^() -> void ending) -> Lifeline
+
+      # What only the build can write to.
+      attr_reader input: IO
+
+      # What ends the process.
+      attr_reader ending: ^() -> void
+
+      # A line that calls +ending+ once nobody can write to +input+ anymore.
+      def self.new: (input: IO, ending: ^() -> void) -> instance
+
+      def initialize: (input: IO, ending: ^() -> void) -> void
+
+      # Watches the input, from another thread, until the block returns.
+      def hold: () { () -> void } -> void
+
+      private
+
+      def watch: () -> Thread
+    end
+  end
+end

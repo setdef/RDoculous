@@ -7,8 +7,13 @@
 
 module RDoculous
   class SettingsFile
-    class Judgment < Data.define(:text)
+    class Judgment < Data.define(:text, :places)
       VALUE_CHECKS = [Call, *TextCheck::ALL].freeze
+
+      # A value of the wrong shape can't be read, so nothing more is said of it.
+      def complaints = readable? ? wrong_values : misshapen
+
+      def readable? = misshapen.empty?
 
       def misshapen
         lines(Schema::SETTINGS)
@@ -16,7 +21,7 @@ module RDoculous
         error.message.lines(chomp: true)
       end
 
-      def wrong_values = VALUE_CHECKS.flat_map { lines(it) }
+      def wrong_values = [places, *VALUE_CHECKS].flat_map { lines(it) }
 
       private def lines(check) = text.lines(check.faults(text.document))
     end

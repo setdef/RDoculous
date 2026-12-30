@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The folders on disk that the patterns of a set cover.
+    class Folders < Data
+      # The full path of the set's root.
+      attr_reader root: String
+
+      # The patterns, from the root.
+      attr_reader patterns: Array[Pattern]
+
+      # The folders in +root+ that +patterns+ cover.
+      def self.new: (root: String, patterns: Array[Pattern]) -> instance
+
+      def initialize: (root: String, patterns: Array[Pattern]) -> void
+
+      # The path of each folder that is a gem of the set, in order.
+      def gems: () -> Array[String]
+
+      # Says on +console+ which other folders there are, each with the reason that
+      # it isn't one.
+      def announce: (_Console console) -> void
+
+      private
+
+      def found: () -> Array[Folder]
+
+      def paths: () -> Array[String]
+
+      def matches: () -> Array[String]
+    end
+  end
+end

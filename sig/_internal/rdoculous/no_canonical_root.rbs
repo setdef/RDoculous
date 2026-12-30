@@ -11,6 +11,12 @@ module RDoculous
     def or: (String? url) -> _Canonical
 
     # Nil.
+    def url: () -> nil
+
+    # This.
+    def beneath: (String _name) -> NoCanonicalRoot
+
+    # Nil.
     def address: (SiteFolder _folder, String _page) -> nil
   end
 end

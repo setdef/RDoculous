@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Build
+    # The build of one project's site. It satisfies _Kind.
+    class OfAProject < Data
+      # The project.
+      attr_reader project: Project
+
+      # What someone asks of the build.
+      attr_reader order: Order
+
+      # The build of the site of +project+, as +order+ asks.
+      def self.new: (project: Project, order: Order) -> instance
+
+      def initialize: (project: Project, order: Order) -> void
+
+      # Builds the site, and ends the console's report. Raises Error when it can't
+      # build.
+      def run: () -> void
+
+      private
+
+      def conclude: (String message) -> void
+
+      def site: () -> Site
+
+      def console: () -> _Console
+    end
+  end
+end

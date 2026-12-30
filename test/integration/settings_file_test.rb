@@ -253,7 +253,7 @@ class SettingsFileTest < Minitest::Test
     repository = Repository.new.write("README.md" => "# Shop\n", "doc/custom.css" => "body {}\n").commit
     File.write(File.join(@root, "site.kdl"), %(style-sheet "doc/custom.css"\n))
     checkout = RDoculous::Checkout.at(repository.root, output: "doc")
-    project = RDoculous::Project.of(checkout, RDoculous::SettingsFile::Choice.new(path: "site.kdl", folder: @root).file(checkout))
+    project = RDoculous::Project.of(checkout, RDoculous::SettingsFile::Choice.new(path: "site.kdl", folder: @root).file(checkout, RDoculous::SettingPlaces::OfAProject))
 
     Dir.mktmpdir { |folder| assert_equal ["body {}\n"], project.appearance.style(folder).sheets.map { File.read(it) } }
   ensure
@@ -272,7 +272,7 @@ class SettingsFileTest < Minitest::Test
   private def given_failure(path, text)
     file = File.join(@root, path)
     text ? File.binwrite(file, text) : FileUtils.mkdir_p(file)
-    assert_raises(RDoculous::Error) { RDoculous::SettingsFile::Choice.new(path:, folder: @root).file(RDoculous::GitCheckout.new(root: @root)).settings }.message
+    assert_raises(RDoculous::Error) { RDoculous::SettingsFile::Choice.new(path:, folder: @root).file(RDoculous::GitCheckout.new(root: @root), RDoculous::SettingPlaces::OfAProject).settings }.message
   end
 
   private def write(root, text)

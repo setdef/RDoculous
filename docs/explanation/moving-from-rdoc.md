@@ -49,8 +49,8 @@ In Aliki, RDoculous repairs three places where a reader can't read something. A 
 
 ## Options are in files
 
-`rdoculous build` has two options, one for where the site goes and one for [the settings](../reference/settings.md). It has none of `rdoc`'s, because each version of your docs has its own: RDoculous takes them from the `.rdoc_options` of that version, and [from the environment variable `RDOCOPT`](../reference/rdoc-options.md#options-in-rdocopt) for all versions. If you give `rdoc` options in a Rake task or a script, `rdoc --write-options` with the same ones writes the file.
+[The options of `rdoculous build`](../reference/command.md#rdoculous-build) say where the site goes, which [settings](../reference/settings.md) count, and how to build several gems. It has none of `rdoc`'s, because each version of your docs has its own: RDoculous takes them from the `.rdoc_options` of that version, and [from the environment variable `RDOCOPT`](../reference/rdoc-options.md#options-in-rdocopt) for all versions. If you give `rdoc` options in a Rake task or a script, `rdoc --write-options` with the same ones writes the file.
 
 ## A folder in a repository isn't a project by itself
 
-`rdoc` documents the folder that you run it in. RDoculous looks for your project from there up: the nearest folder with a settings file, or else the whole repository, so that you can build your docs from any folder of it. In a repository that holds several gems, [each gem gets its own site](../how-to/document-several-gems.md) once its folder has a settings file.
+`rdoc` documents the folder that you run it in. RDoculous looks for your project from there up: the nearest folder with a settings file, or else the whole repository, so that you can build your docs from any folder of it. In a repository that holds several gems, [each gem can have a site](../how-to/document-several-gems.md).

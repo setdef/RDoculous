@@ -13,6 +13,9 @@ module RDoculous
 
     def initialize: (all: Array[SettingsLayer]) -> void
 
+    # These layers, with +layer+ as the last.
+    def above: (SettingsLayer layer) -> SettingsLayers
+
     # Every setting called +name+, the first layer's first.
     def named: (String name) -> Array[Setting]
 

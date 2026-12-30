@@ -26,7 +26,14 @@ module RDoculous
     # +folder+, and gives its full path there.
     def style: (String folder) -> Theme::Style
 
+    # The same, with the style sheet in +folder+ itself.
+    def flat_style: (String folder) -> Theme::Style
+
     # The template of the front page, or else RDoculous's.
     def index_template: () -> IndexTemplate
+
+    private
+
+    def styled: (Array[String]? sheets) -> Theme::Style
   end
 end

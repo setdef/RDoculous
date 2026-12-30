@@ -30,7 +30,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 <%- if canonical_url -%>
 <link rel="canonical" href="<%= ERB::Util.h(canonical_url) %>">
 <%- end -%>
-<script src="<%= ERB::Util.h(versions.first.folder) %>/rdoculous.js" data-libraries="libraries" defer></script>
+<script src="<%= ERB::Util.h(versions.first.folder) %>/rdoculous.js" data-libraries="<%= ERB::Util.h(libraries) %>" defer></script>
 </head>
 <body class="rdoculous-front-page">
 <main>
@@ -56,6 +56,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 | `scheme_scripts` | The paths of the scripts that give the page the color scheme that the reader chose with the button on a version's page, or else their system's |
 | `style_sheets` | The paths of the style sheets that the latest version's pages link, yours last |
 | `canonical_url` | The page's address under [`canonical-root`](settings.md#canonical-root), or `nil` without that setting |
+| `libraries` | The path of the scripts that draw math and diagrams, for the `data-libraries` that `rdoculous.js` needs, as in the example |
 | `markdown_actions` | The HTML of the "Copy as Markdown" and "View as Markdown" actions; copying needs `rdoculous.js`, as in the example |
 
 Paths start from the site's root.
@@ -100,3 +101,66 @@ SPDX-SnippetCopyrightText: 2026 setdef
 rdoculous: docs/.front-page.html.erb:1: undefined local variable or method 'nope' for main
 ```
 <!-- SPDX-SnippetEnd -->
+
+## The list of gems
+
+The [`gem-index`](settings.md#gem-index) setting takes the path of a template for the list of [a repository that holds several gems](settings.md#gems). It works as the front page's does, and [the rules](#rules) are the same. This one has everything that RDoculous's list has but the links in its head:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```erb
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= ERB::Util.h(name) %></title>
+<%- scheme_scripts.each do |path| -%>
+<script src="<%= ERB::Util.h(path) %>"></script>
+<%- end -%>
+<%- style_sheets.each do |style_sheet| -%>
+<link rel="stylesheet" href="<%= ERB::Util.h(style_sheet) %>">
+<%- end -%>
+<%- if canonical_url -%>
+<link rel="canonical" href="<%= ERB::Util.h(canonical_url) %>">
+<%- end -%>
+<script src="<%= ERB::Util.h(script) %>" data-libraries="<%= ERB::Util.h(libraries) %>" defer></script>
+</head>
+<body class="rdoculous-front-page">
+<main>
+<h1><%= ERB::Util.h(name) %></h1>
+<ul>
+<%- gems.each do |gem| -%>
+<li><a href="<%= ERB::Util.h(gem.href) %>"><%= ERB::Util.h(gem.name) %></a> <%= ERB::Util.h(gem.latest_version) %>
+<p><%= ERB::Util.h(gem.summary) %></p></li>
+<%- end -%>
+</ul>
+<%= markdown_actions %>
+</main>
+</body>
+</html>
+```
+<!-- SPDX-SnippetEnd -->
+
+| Variable | Value |
+| - | - |
+| `name` | The name of the list: [`name`](settings.md#name) in the settings at the root, or else the name of the root's folder |
+| `gems` | Every gem that has a site, in the order of their names |
+| `scheme_scripts`, `style_sheets`, `markdown_actions` | As for the front page, for the `theme` and the `style-sheet` in the settings at the root |
+| `canonical_url` | The list's address under [`canonical-root`](settings.md#canonical-root), or `nil` without that setting |
+| `script`, `libraries` | The paths of `rdoculous.js`, which "Copy as Markdown" needs, and of the scripts that draw math and diagrams |
+
+Paths start from the folder of the list.
+
+Each of `gems` has:
+
+| Method | Value | An example |
+| - | - | - |
+| `name` | The gem's name | `"shop-cart"` |
+| `summary` | The summary in [its gemspec](site.md#files-for-ai-agents), or `nil` | `"Fills a cart"` |
+| `latest_version` | The latest version that its site has, or `"trunk"` before the first release. It's `nil` when [`--keep-going`](command.md#--keep-going) kept a site without `rdoculous.json`, as from a script. | `"v1.2.3"` |
+| `href` | The path of its site's first page, with the escapes of a URL | `"shop-cart/index.html"` |
+| `folder` | The name of its site's folder | `"shop-cart"` |

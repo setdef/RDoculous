@@ -18,17 +18,27 @@ module RDoculous
       # What the file has.
       attr_reader text: Text
 
-      # The judgment of +text+.
-      def self.new: (text: Text) -> instance
+      # Finds the settings that the file can't have.
+      attr_reader places: _ValueCheck
 
-      def initialize: (text: Text) -> void
+      # The judgment of +text+, which can't have the settings that +places+ finds.
+      def self.new: (text: Text, places: _ValueCheck) -> instance
 
-      # The line of each fault that keeps the text from having the shape of a settings
-      # file, or from being KDL in UTF-8.
+      def initialize: (text: Text, places: _ValueCheck) -> void
+
+      # The line of each mistake.
+      def complaints: () -> Array[String]
+
+      # Whether the text has the shape of a settings file, so that its values can be
+      # read.
+      def readable?: () -> bool
+
+      # The line of each fault that keeps the text from having that shape, or from
+      # being KDL in UTF-8.
       def misshapen: () -> Array[String]
 
-      # The line of each value that is wrong by itself, in a text that isn't
-      # #misshapen.
+      # The line of each setting that #places finds, and of each value that is wrong
+      # by itself, in a text that is #readable?.
       def wrong_values: () -> Array[String]
 
       private

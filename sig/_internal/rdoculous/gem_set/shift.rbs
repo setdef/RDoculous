@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The work of a crew that is going on.
+    class Shift
+      @size: Integer
+      @working: Hash[untyped, Crew::_Worker]
+      @done: Thread::Queue
+
+      # Room for +size+ tasks at once.
+      def initialize: (Integer size) -> void
+
+      # Whether another task can start.
+      def room?: () -> bool
+
+      # Whether work is going on.
+      def busy?: () -> bool
+
+      # Starts +task+.
+      def start: (Crew::_Task task) -> void
+
+      # Waits until the work of a task has ended, and gives the task with its
+      # status.
+      def next_done: () -> [untyped, Process::Status]
+
+      # Stops all the work, and waits until it has ended.
+      def dismiss: () -> void
+    end
+  end
+end

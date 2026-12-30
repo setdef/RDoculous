@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What the site of a gem says about the gem, so that a later build of its set
+    # can list it. It satisfies SiteFile::_Text.
+    class Record < Data
+      # The name of the file in the gem's site.
+      PATH: String
+
+      # The record of the gem whose pages have +look+.
+      def self.of: (Theme::Look look) -> Record
+
+      # The record in the folder +site+, or when the site doesn't have one, a record
+      # with the name +or_else+ alone.
+      def self.in: (String site, or_else: String) -> Record
+
+      # The gem's name.
+      attr_reader name: String
+
+      # The gem's summary, on one line, or nil for none.
+      attr_reader summary: String?
+
+      # The label of the latest version on the site.
+      attr_reader latest_version: String?
+
+      # The record of the gem +name+.
+      def self.new: (name: String, summary: String?, latest_version: String?) -> instance
+                  | (**untyped) -> instance
+
+      def initialize: (name: String, summary: String?, latest_version: String?) -> void
+                    | (**untyped) -> void
+
+      # PATH.
+      def path: () -> String
+
+      # The record as JSON.
+      def text: () -> String
+
+      # The gem on a list, when its site is in +folder+.
+      def entry: (String folder) -> Entry
+    end
+  end
+end

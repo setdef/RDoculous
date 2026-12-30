@@ -25,7 +25,7 @@ Build the docs site of the project that the current folder is in.
 
 In a git repository, RDoculous builds the docs of the commit that HEAD points to, which it calls trunk, and of releases, from tags such as v1.2.0, or those that the tags setting names. It leaves out changes you haven't committed. Without a settings file, the site has trunk and the highest release of each minor version. Outside a git repository, RDoculous builds the folder's files as they are.
 
-RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. In a git repository, the project's root is the nearest folder with that file, from the current one up to the repository's root, or the repository's root when no folder has one. RDoculous never publishes a file from outside the project's root. Unless you turn the link check off there, the build fails when a link leads nowhere.
+RDoculous reads the project's settings from .config/rdoculous/config.kdl, committed or not. In a git repository, the project's root is the nearest folder with that file, from the current one up to the repository's root, or the repository's root when no folder has one. When that file has gems, RDoculous builds a site for each gem, and a list of them. In the folder of one of those gems, it builds that gem alone. RDoculous never publishes a file from outside the project's root. Unless you turn the link check off there, the build fails when a link leads nowhere.
 
 <!--
 SPDX-SnippetBegin
@@ -33,7 +33,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```text
-rdoculous build [-o --output <dir>] [--config <file>]
+rdoculous build [FLAGS]
 ```
 <!-- SPDX-SnippetEnd -->
 
@@ -45,7 +45,15 @@ Default: `tmp/site`
 
 ### `--config <file>`
 
-Read the settings from this file, a path from the current folder, and ignore those in the project's .config/rdoculous/config.kdl. The project's root stays the same, and the paths in the file start there, wherever the file is.
+Read the settings from this file, a path from the current folder, and ignore those in the project's .config/rdoculous/config.kdl. The project's root stays the same, and the paths in the file start there, wherever the file is. In a repository that holds several gems, the file takes the place of the one in the folder that you build, the root's or a gem's.
+
+### `--jobs <n>`
+
+Build this many gems of a repository at once, when its settings have gems: a whole number, 1 or higher. By default, as many as the computer has processors. A lower number leaves processors and memory to other programs. With one site to build, it changes nothing.
+
+### `--keep-going`
+
+Put the sites of the gems that build into the output folder, also when others fail. A gem that failed keeps the site that it had there. The build still exits with 1. Without this flag, a build of several gems that fails leaves the output folder as it was.
 
 ### Examples
 
@@ -97,6 +105,12 @@ Print the version of RDoculous.
 
 - **On standard error,** a build prints its progress, [text that RDoc took for a link](../how-to/fix-a-build-that-stops.md#what-counts-as-a-link), and the reason when it fails.
 - **On standard output,** it ends with what RDoc counts in trunk, as `rdoc` does: the files, the classes, the methods, and how much of the code has comments. A build that fails doesn't print them, and neither does one of a site without trunk's docs, since nobody can add a comment to a release. Some of RDoc's warnings are on standard output too, and so is what `--help` and `--version` print.
+
+A build of [several gems](settings.md#gems) works on some of them at once, and keeps the messages of each together:
+
+- **On standard error,** it prints when it starts a gem. When it's done with one, it prints that gem's messages and RDoc's warnings, each after the gem's name, and how many gems it's done with. At the end comes what went wrong, under the name of each gem that failed, in the order of the names.
+- **On standard output,** it ends with RDoc's counts of each gem, under its name, in the same order.
+- **On Ctrl-C,** it says so at once, ends its work on every gem, and leaves the output folder as it was.
 
 ## Exit statuses
 

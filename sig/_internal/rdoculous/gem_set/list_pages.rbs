@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The list of a set's gems, in each form that a site has.
+    class ListPages < Data
+      # The names of the files in Markdown.
+      TEXTS: Array[String]
+
+      # The list.
+      attr_reader list: List
+
+      # The page's template.
+      attr_reader template: IndexTemplate
+
+      # The forms of +list+.
+      def self.new: (list: List) -> instance
+
+      def initialize: (list: List) -> void
+
+      # The page, its Markdown copy, and its llms.txt.
+      def to_a: () -> Array[_SitePart]
+
+      private
+
+      def text: (String path) -> SiteFile
+    end
+  end
+end

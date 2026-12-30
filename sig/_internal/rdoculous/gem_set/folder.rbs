@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A path that a pattern of a set matches.
+    class Folder < Data
+      # A reason why a folder isn't a gem of a set. Its text goes after "which".
+      interface _Reason
+        # Whether it's so for +folder+.
+        def of?: (Folder folder) -> bool
+
+        # The reason, as a clause.
+        def to_s: () -> String
+      end
+
+      # Every reason, the one to say first first.
+      REASONS: Array[_Reason]
+
+      # The full path of the set's root.
+      attr_reader root: String
+
+      # The path, from the root.
+      attr_reader path: String
+
+      # What is at +path+ in +root+.
+      def self.new: (root: String, path: String) -> instance
+
+      def initialize: (root: String, path: String) -> void
+
+      # Whether it is a folder.
+      def exist?: () -> bool
+
+      # Whether it is a gem of the set: a folder with a settings file, in the
+      # set's repository, that no symbolic link leads to.
+      def gem?: () -> bool
+
+      # The path, with the reason that it isn't a gem of the set.
+      def to_s: () -> String
+
+      # The full path.
+      def full_path: () -> Pathname
+
+      # The folder, and each one between it and the root.
+      def way: () -> Array[Pathname]
+    end
+  end
+end

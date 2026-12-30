@@ -5,8 +5,11 @@
 // of a project's settings for RDoculous, .config/rdoculous/config.kdl.
 // RDoculous checks a project's settings file against this file at run time
 // (lib/rdoculous/schema.rb), and reads only the rules it uses: a node's max,
-// value, prop, and children, a value's min, max, type, and enum, and a prop's
-// key, required, type, and enum.
+// value, prop, and children, a value's min, max, type, and enum, a prop's key,
+// required, type, and enum, and a node's ref to another by its id.
+//
+// Which settings go with gems, and which without, is a rule that the KDL Schema
+// can't have (lib/rdoculous/setting_places.rb).
 document {
     info {
         title "RDoculous settings" lang=en
@@ -20,7 +23,7 @@ document {
             type string
         }
     }
-    node check-links {
+    node check-links id=check-links {
         max 1
         value {
             min 1
@@ -28,7 +31,7 @@ document {
             type boolean
         }
     }
-    node main-page {
+    node main-page id=main-page {
         max 1
         value {
             min 1
@@ -36,26 +39,26 @@ document {
             type string
         }
     }
-    node exclude {
+    node exclude id=exclude {
         value {
             min 1
             type string
         }
     }
-    node hide {
+    node hide id=hide {
         value {
             min 1
             type string
         }
     }
-    node call {
+    node call id=call {
         value {
             min 2
             max 2
             type string
         }
     }
-    node section {
+    node section id=section {
         prop path {
             type string
         }
@@ -104,7 +107,7 @@ document {
         }
         }
     }
-    node style-sheet {
+    node style-sheet id=style-sheet {
         max 1
         value {
             min 1
@@ -112,7 +115,7 @@ document {
             type string
         }
     }
-    node root {
+    node root id=root {
         max 1
         value {
             min 1
@@ -121,14 +124,14 @@ document {
             enum index trunk latest
         }
     }
-    node tags {
+    node tags id=tags {
         max 1
         value {
             min 1
             type string
         }
     }
-    node oldest-version {
+    node oldest-version id=oldest-version {
         max 1
         value {
             min 1
@@ -144,7 +147,7 @@ document {
             type string
         }
     }
-    node versions {
+    node versions id=versions {
         max 1
         value {
             min 1
@@ -153,7 +156,7 @@ document {
             enum major minor patch latest-and-trunk trunk latest
         }
     }
-    node theme {
+    node theme id=theme {
         max 1
         value {
             min 1
@@ -162,12 +165,42 @@ document {
             enum aliki folio kumiko
         }
     }
-    node version-index {
+    node version-index id=version-index {
         max 1
         value {
             min 1
             max 1
             type string
+        }
+    }
+    node gem-index {
+        max 1
+        value {
+            min 1
+            max 1
+            type string
+        }
+    }
+    node gems {
+        max 1
+        value {
+            min 1
+            type string
+        }
+        children {
+            node ref=#"[id="main-page"]"#
+            node ref=#"[id="exclude"]"#
+            node ref=#"[id="hide"]"#
+            node ref=#"[id="call"]"#
+            node ref=#"[id="section"]"#
+            node ref=#"[id="root"]"#
+            node ref=#"[id="tags"]"#
+            node ref=#"[id="oldest-version"]"#
+            node ref=#"[id="versions"]"#
+            node ref=#"[id="check-links"]"#
+            node ref=#"[id="theme"]"#
+            node ref=#"[id="style-sheet"]"#
+            node ref=#"[id="version-index"]"#
         }
     }
 }

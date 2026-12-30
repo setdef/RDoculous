@@ -11,7 +11,7 @@ Build the site [on your computer](check-your-docs.md) first, so that you publish
 
 ## To GitHub Pages
 
-If your repository holds several gems, follow [How to document a repository that holds several gems](document-several-gems.md) instead: this workflow builds one site, from the repository's root.
+If your repository holds several gems, [write the settings for them](document-several-gems.md) first. The workflow then publishes a site for each, and a list of them.
 
 1. In your repository on GitHub, open **Settings**, then **Pages**. Under **Build and deployment**, choose **GitHub Actions** as the **Source**.
 

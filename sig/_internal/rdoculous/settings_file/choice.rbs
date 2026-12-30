@@ -17,13 +17,17 @@ module RDoculous
 
       def initialize: (path: String?, folder: String) -> void
 
-      # The settings file for +checkout+. Faults show the path as given. Raises Error when --config
+      # The settings file for +checkout+, which can't have the settings that
+      # +places+ finds. Faults show the path as given. Raises Error when --config
       # gives one that isn't a file's.
-      def file: (_Checkout checkout) -> SettingsFile
+      def file: (_Checkout checkout, _ValueCheck places) -> SettingsFile
+
+      # The full path of the file that --config gives, or nil.
+      def full_path: () -> String?
 
       private
 
-      def given: (String name, _Revision head) -> SettingsFile
+      def given: (String name, _Checkout checkout, _ValueCheck places) -> SettingsFile
     end
   end
 end

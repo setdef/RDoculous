@@ -26,8 +26,8 @@ module RDoculous
     @folder: String
 
     # The command, run in +folder+, with its output on +out+ and its messages
-    # on +err+.
-    def initialize: (out: IO, err: IO, folder: String) -> void
+    # on +err+. A process that builds one gem of a set ends when +input+ does.
+    def initialize: (out: IO, err: IO, folder: String, ?input: IO) -> void
 
     # Runs the command with +arguments+ and returns its exit status: 0 for
     # success, 1 for a build that failed, 2 for a mistake in the command line,

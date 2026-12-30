@@ -11,6 +11,8 @@ module RDoculous
 
     def or(_url) = self
 
+    def beneath(name) = with(url: "#{File.join(url, PercentEscapes.write(name))}/")
+
     def address(folder, page) = File.join(url, folder.join(PercentEscapes.write(page)))
   end
 end

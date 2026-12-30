@@ -3,7 +3,7 @@
 
 module RDoculous
   class CommandLine
-    # The streams that a command writes.
+    # The streams that a command reads and writes.
     class Streams < Data
       # For the command's output.
       attr_reader out: IO
@@ -11,10 +11,13 @@ module RDoculous
       # For its messages.
       attr_reader err: IO
 
-      # The streams +out+ and +err+.
-      def self.new: (out: IO, err: IO) -> instance
+      # What it reads.
+      attr_reader input: IO
 
-      def initialize: (out: IO, err: IO) -> void
+      # The streams +out+, +err+, and +input+.
+      def self.new: (out: IO, err: IO, input: IO) -> instance
+
+      def initialize: (out: IO, err: IO, input: IO) -> void
 
       # Where a build reports.
       def console: () -> Console

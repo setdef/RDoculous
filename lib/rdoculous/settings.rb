@@ -11,6 +11,8 @@ module RDoculous
 
     DEFAULT = of(SettingsLayers.new(all: []))
 
+    def beneath(root, name) = with(canonical_root: canonical_root.or(root.beneath(name).url))
+
     def check_links? = check_links
 
     def sources = Sources.new(main_page:, excluded:, sections: sidebar.sections)

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The gems setting of a settings file, with the settings in its block.
+    class Block < Data
+      # Every setting of the file.
+      attr_reader layer: SettingsLayer
+
+      # The gems setting in +layer+.
+      def self.new: (layer: SettingsLayer) -> instance
+
+      def initialize: (layer: SettingsLayer) -> void
+
+      # Whether the file has one. The other methods need it.
+      def any?: () -> bool
+
+      # The setting.
+      def setting: () -> Setting
+
+      # The patterns of the gems' folders, from the set's root.
+      def patterns: () -> Array[Pattern]
+
+      # Whether a pattern matches +folder+, the whole path of a folder.
+      def cover?: (String folder) -> bool
+
+      # The settings in the block, for the gem with the files of +head+.
+      def for_the_files_of: (_Revision head) -> SettingsLayer
+
+      private
+
+      def named: () -> Array[Setting]
+    end
+  end
+end

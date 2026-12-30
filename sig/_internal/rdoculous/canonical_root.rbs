@@ -8,6 +8,12 @@ module RDoculous
     # in the settings counts over it.
     def or: (String? url) -> _Canonical
 
+    # The address of the site's root, or nil when pages don't give one.
+    def url: () -> String?
+
+    # The site in the folder +name+ of this one.
+    def beneath: (String name) -> _Canonical
+
     # The canonical address of +page+, a path in +folder+ of the site, or of
     # the folder itself for an empty +page+. Nil when pages don't give one.
     def address: (SiteFolder folder, String page) -> String?
@@ -31,6 +37,10 @@ module RDoculous
 
     # The site itself, whatever +_url+ is.
     def or: (String? _url) -> CanonicalRoot
+
+    # The site in the folder +name+ of this one, whose address gets the escapes
+    # of a URL.
+    def beneath: (String name) -> CanonicalRoot
 
     # The canonical address of +page+, a path in +folder+ of the site, or of
     # the folder itself, with a slash at its end, for an empty +page+. The path

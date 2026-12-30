@@ -9,10 +9,12 @@ module RDoculous
   class ProjectRoot < Data.define(:top, :prefix)
     def self.of(git) = new(top: git.top, prefix: git.prefix)
 
-    def path = folder.ascend.find { root?(it) }.to_s
+    def path = roots.first.to_s
+
+    def above = roots.drop(1)
+
+    private def roots = Ancestry.new(top:, folder:).with_settings
 
     private def folder = Pathname(File.join(top, prefix)).cleanpath
-
-    private def root?(folder) = folder.to_s == top || SettingsFile.in_folder?(folder)
   end
 end

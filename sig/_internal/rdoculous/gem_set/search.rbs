@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The search for the set that a project is a gem of.
+    class Search < Data
+      # The project.
+      attr_reader checkout: _Checkout
+
+      # The search for the set of +checkout+.
+      def self.new: (checkout: _Checkout) -> instance
+
+      def initialize: (checkout: _Checkout) -> void
+
+      # The nearest folder above the project that is the root of a set with it, or
+      # nil when there is none. Raises Error when a settings file above it isn't
+      # KDL in UTF-8.
+      def nearest: () -> Above?
+
+      private
+
+      def from: (_Checkout holder) -> Above
+    end
+  end
+end

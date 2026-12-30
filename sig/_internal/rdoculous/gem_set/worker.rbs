@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Builds the site of one gem, in a process that a build of the set started
+    # for it.
+    class Worker < Data
+      # The folder with the job.
+      attr_reader folder: WorkFolder
+
+      # Where to report progress.
+      attr_reader log: IO | StringIO
+
+      # A worker for the job in +folder+, which reports on +log+.
+      def self.new: (folder: WorkFolder, log: IO | StringIO) -> instance
+
+      def initialize: (folder: WorkFolder, log: IO | StringIO) -> void
+
+      # Builds the site, and leaves in the folder RDoc's counts, or what is wrong
+      # when it can't build.
+      def run: () -> void
+
+      private
+
+      def result: (StringIO out) -> Hash[Symbol, String]
+
+      def build: (Console console) -> void
+
+      def job: () -> Job
+    end
+  end
+end

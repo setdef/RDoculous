@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module SharedFiles
+    # Shared files that several sites have together, in a folder beside them. It
+    # satisfies _SharedFiles.
+    module BesideTheSite
+      # The name of the folder, which has the version of RDoculous.
+      NAME: String
+
+      # The folder, from the folder that holds the sites.
+      FOLDER: SiteFolder
+
+      # The folder, from the root of one of the sites.
+      def self.folder: () -> SiteFolder
+
+      # Nothing, since the site doesn't hold them.
+      def self.parts: (singleton(Theme) _theme) -> Array[_SitePart]
+    end
+  end
+end

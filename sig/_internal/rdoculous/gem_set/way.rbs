@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The way between a folder and one that holds it.
+    class Way < Data
+      # The full path of the folder that holds the other.
+      attr_reader top: String
+
+      # The full path of the folder inside it.
+      attr_reader folder: String
+
+      # The way between +folder+ and +top+, which holds it.
+      def self.new: (top: String, folder: String) -> instance
+
+      def initialize: (top: String, folder: String) -> void
+
+      # The path that leads from the folder to +file+, a path in the top.
+      def up_to: (String file) -> String
+
+      # The path that leads from the top to the folder.
+      def down: () -> String
+    end
+  end
+end

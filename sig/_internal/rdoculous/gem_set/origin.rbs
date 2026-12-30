@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Where a set comes from, so that another process can find it.
+    class Origin < Data
+      # The full path of the set's root.
+      attr_reader root: String
+
+      # The full path of the settings file that --config gives for the set, or
+      # nil.
+      attr_reader config: String?
+
+      # The full path of the output folder, which can be inside the root.
+      attr_reader output: String
+
+      # The origin of the set at +root+.
+      def self.new: (root: String, config: String?, output: String) -> instance
+                  | (**untyped) -> instance
+
+      def initialize: (root: String, config: String?, output: String) -> void
+                    | (**untyped) -> void
+
+      # The values by name.
+      def to_h: () -> Hash[Symbol, String?]
+
+      # The set.
+      def set: () -> GemSet
+
+      private
+
+      def read: (_Checkout checkout) -> GemSet
+
+      def file: (_Checkout checkout) -> SettingsFile
+    end
+  end
+end

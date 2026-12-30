@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What came of the build of one gem.
+    interface _Outcome
+      # Whether its site was built.
+      def built?: () -> bool
+
+      # The gem's name, then what is wrong; empty when nothing is.
+      def lines: () -> Array[String]
+
+      # The gem's entry on the list, alone in an array, or an empty one when it
+      # doesn't have a site. +output+ has the sites from before.
+      def entries: (String output) -> Array[Entry]
+
+      # Deletes what was written of the site, unless it's whole.
+      def clear: () -> void
+
+      # Has +console+ end with RDoc's counts, if any, under the gem's name.
+      def count: (_Console console) -> void
+    end
+
+    # What came of the build of each gem, in the order of the gems' names.
+    class Outcomes < Data
+      # Each outcome.
+      attr_reader all: Array[_Outcome]
+
+      # The outcomes +all+.
+      def self.new: (all: Array[_Outcome]) -> instance
+
+      def initialize: (all: Array[_Outcome]) -> void
+
+      # Whether every site was built.
+      def complete?: () -> bool
+
+      # Whether a site was built.
+      def any?: () -> bool
+
+      # What Verdict#complaints has.
+      def complaints: () -> Array[String]
+
+      # The entry of each gem that has a site: a built one, or else one from before
+      # in +output+.
+      def entries: (String output) -> Array[Entry]
+
+      # Deletes the unfinished sites.
+      def clear: () -> void
+
+      # Ends the report on +console+, with the counts of each gem. Raises Error with
+      # #complaints, unless there are none.
+      def end_report: (_Console console) -> void
+    end
+  end
+end

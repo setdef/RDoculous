@@ -15,18 +15,18 @@ module RDoculous
     def to_s: () -> String
 
     # Yields an empty folder, then moves what the block put there into this
-    # one, which it makes when it's missing. Raises Error when RDoc would
+    # one, which it makes when it's missing, and returns what the block does. Raises Error when RDoc would
     # refuse this folder as its output folder, and leaves it as it was. When
     # the block raises, or a signal arrives before the move, a folder that
     # existed is as it was, and one that didn't holds only created.rid. A
     # signal during the move waits for its end. Raises Error when a file can't
     # take its place, which can leave part of the site moved. The next write moves
     # all of it.
-    def write: () { (String folder) -> void } -> void
+    def write: [T] () { (String folder) -> T } -> T
 
     private
 
-    def fill: (String stage, Time started) { (String folder) -> void } -> void
+    def fill: [T] (String stage, Time started) { (String folder) -> T } -> T
 
     def publish: (String stage) -> void
   end

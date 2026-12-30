@@ -26,6 +26,26 @@ Before the first release, `latest/` has trunk's docs. The [`versions`](settings.
 
 RDoculous adds nothing to a page that loads from another server. A page loads only what you put on it, such as an image at another address, or a video that GitHub hosts. To see diagrams, [open the site through a web server](../how-to/check-your-docs.md#look-at-the-site-on-your-computer): browsers don't load the script that draws them from a file on disk.
 
+### The sites of several gems
+
+With [`gems`](settings.md#gems) in the settings, the output folder has a site for each gem, and what they share:
+
+| Path | Contents |
+| - | - |
+| `index.html` | The list of the gems, with each one's name, its summary, and its latest version, in the order of the names |
+| `shop-cart/` | The site of the gem in the folder `shop-cart`, with the folders above; one for each gem |
+| `rdoculous-X.Y.Z/` | What the pages of all the sites load: the scripts that draw math and diagrams, about 6.5 MB, and the files of the themes that you use. `X.Y.Z` is the version of RDoculous. |
+| `llms.txt`, `index.md` | The list of the gems, for AI agents |
+| `created.rid` | The file by which RDoculous and RDoc recognize an output folder |
+
+- **Each site is about one gem.** Its search, its sidebar, and its versions have nothing of the others, and it doesn't link to them or to the list.
+- **The sites need the folder `rdoculous-X.Y.Z/` beside them.** Publish it with them, and keep it until each site that an older RDoculous built is replaced: such a site loads the folder with that version.
+- **`rdoculous.json` in a gem's site** has what the list says about the gem. A build with [`--keep-going`](command.md#--keep-going) reads it when it keeps the site that a gem had.
+
+#### One gem alone
+
+A build in a gem's folder writes that gem's site alone. It has `libraries/`, and `theme/` for the `folio` and `kumiko` themes, as the site of a project with one gem does, so it works anywhere, also in the place of the gem's site from a whole build. The other sites don't change, whichever version of RDoculous built it.
+
 ## Files that get pages
 
 In a Git repository, RDoculous reads only committed files in [the project's root](settings.md#the-projects-root), which is the repository's unless a folder has settings, and skips symbolic links and submodules. Of those, each version has docs of the files that `rdoc` would choose in a checkout of the version, when you run it without arguments:
@@ -145,6 +165,7 @@ The build finishes and doesn't mention such names, as with `rdoc`. Build the sit
 ## Files for AI agents
 
 - **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. No link in a copy runs a script. A link that the page of a Markdown file leaves out, such as an `ftp:` one, is only its text in the copy. The copy of a page with hundreds of lists inside each other has a link to the page in place of the text. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.
+- **The list of [several gems](#the-sites-of-several-gems)** has a Markdown copy too, `index.md`, and an `llms.txt` that leads to each gem's.
 - **Every version has an `llms.txt`,** in the format of [the llms.txt proposal](https://llmstxt.org/), with a link to each copy in the order of the sidebar.
 - **The project's summary is in each `llms.txt`** when the project's root has one gemspec, whose `summary` is a plain string.
 

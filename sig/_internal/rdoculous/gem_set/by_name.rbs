@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What has the name of a gem.
+    interface _Named
+      # The gem's name.
+      def name: () -> String
+
+      # A folder that no other gem of the set has.
+      def folder: () -> String
+    end
+
+    # The order in which people look for gems.
+    module ByName : _Named
+      # What sorts gems by their names, whatever the case of the letters.
+      def order: () -> Array[String]
+    end
+  end
+end

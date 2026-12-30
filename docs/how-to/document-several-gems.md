@@ -5,11 +5,29 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to document a repository that holds several gems
 
-In a repository that holds several gems, or monorepo, each gem has a folder, and often tags with its name, such as `shop-cart/v1.2.0`. Give each gem a site with the docs of that gem's releases, and publish the sites beside each other, such as at `https://you.github.io/shop/shop-cart/` and `https://you.github.io/shop/shop-api/`.
+In a repository that holds several gems, or monorepo, each gem has a folder, and often tags with its name, such as `shop-cart/v1.2.0`. One build gives each gem a site with the docs of that gem's releases, and writes a page that lists them all. The sites are beside each other, such as at `https://you.github.io/shop/shop-cart/` and `https://you.github.io/shop/shop-api/`, and the list is at `https://you.github.io/shop/`.
 
-## Build one gem's site
+If you build your gems' sites with a script today, [move from the script](#move-from-a-script) instead.
 
-1. Choose a gem, and save its settings in its folder, here as `gems/shop-cart/.config/rdoculous/config.kdl`:
+## Build the sites
+
+1. At the root of your repository, save this as `.config/rdoculous/config.kdl`, with the name of your project in place of "Shop":
+
+   <!--
+   SPDX-SnippetBegin
+   SPDX-License-Identifier: MIT-0
+   SPDX-SnippetCopyrightText: 2026 setdef
+   -->
+   ```kdl
+   name "Shop"
+
+   gems "gems/*"
+   ```
+   <!-- SPDX-SnippetEnd -->
+
+   `gems` takes [patterns of folders](../reference/settings.md#gems). If your gems' folders are at the root of the repository, write `gems "*"`.
+
+2. Save a settings file in the folder of each gem, here as `gems/shop-cart/.config/rdoculous/config.kdl`:
 
    <!--
    SPDX-SnippetBegin
@@ -21,9 +39,9 @@ In a repository that holds several gems, or monorepo, each gem has a folder, and
    ```
    <!-- SPDX-SnippetEnd -->
 
-   That's the name of a release's tag, [with `*` in place of the version](../reference/settings.md#tags). If you release all your gems together, under tags such as `v1.2.0`, save an empty file.
+   That's the name of a release's tag, [with `*` in place of the version](../reference/settings.md#tags). If you release all your gems together, under tags such as `v1.2.0`, save an empty file. A folder without a settings file doesn't get a site, so you can take the gems one at a time.
 
-2. Build from the gem's folder:
+3. Build from the root of the repository:
 
    <!--
    SPDX-SnippetBegin
@@ -31,12 +49,11 @@ In a repository that holds several gems, or monorepo, each gem has a folder, and
    SPDX-SnippetCopyrightText: 2026 setdef
    -->
    ```sh
-   cd gems/shop-cart
    rdoculous build
    ```
    <!-- SPDX-SnippetEnd -->
 
-   The lines of the output that start with `rdoculous:` list the gem's releases:
+   RDoculous builds several gems at once, and prints what it did for each when it's done with it:
 
    <!--
    SPDX-SnippetBegin
@@ -44,174 +61,71 @@ In a repository that holds several gems, or monorepo, each gem has a folder, and
    SPDX-SnippetCopyrightText: 2026 setdef
    -->
    ```text
-   rdoculous: building v1.1.0
-   rdoculous: building trunk
-   rdoculous: building v1.0.0
-   rdoculous: wrote the site to /home/you/shop/gems/shop-cart/tmp/site
+   rdoculous: leaving out gems/shop-old, which has no settings file
+   rdoculous: building shop-api
+   rdoculous: building shop-cart
+   rdoculous: shop-api: building trunk
+   rdoculous: built shop-api, 1 of 2
+   rdoculous: shop-cart: building v1.1.0
+   rdoculous: shop-cart: building trunk
+   rdoculous: shop-cart: building v1.0.0
+   rdoculous: built shop-cart, 2 of 2
+   rdoculous: wrote the sites and their list to /home/you/shop/tmp/site
    ```
    <!-- SPDX-SnippetEnd -->
 
-3. Open `gems/shop-cart/tmp/site/index.html` in a browser. The site has the README, the guides, and the classes in the gem's folder, and nothing from the rest of the repository.
+4. Open `tmp/site/index.html` in a browser. It leads to each gem's site, which has the README, the guides, and the classes in the gem's folder, and nothing from the rest of the repository.
 
-> [!WARNING]
-> Without a settings file in the gem's folder, RDoculous builds the docs of the whole repository there, and doesn't tell you.
+If the output has trunk alone for a gem, compare `tags` in its settings with what `git tag` prints.
 
-If the output has trunk alone, compare `tags` in your settings with what `git tag` prints.
+A link out of a gem's folder, such as `../../LICENSE`, [leads to the file on GitHub, GitLab.com, or Codeberg](../reference/markdown.md#links-and-images). If your repository is on another host, the build stops at such a link: write its whole address. The build also stops at an image from outside the gem's folder. Copy the image into the folder.
 
-A link out of the gem's folder, such as `../../LICENSE`, [leads to the file on GitHub, GitLab.com, or Codeberg](../reference/markdown.md#links-and-images). If your repository is on another host, the build stops at such a link: write its whole address. The build also stops at an image from outside the gem's folder. Copy the image into the folder.
+## Write once what the gems share
 
-## Choose the other settings
+Settings in the block of `gems` count for every gem:
 
-[All the settings](../reference/settings.md) work in a gem's folder, and [their paths start there](../reference/settings.md#the-projects-root): with `exclude "AGENTS.md"`, RDoculous leaves out `gems/shop-cart/AGENTS.md`. The site has the folder's name in its titles. If that isn't the gem's name, as when `shop-cart` is in `gems/cart`, add `name "shop-cart"`.
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+name "Shop"
+theme "folio"
+style-sheet "docs/shop.css"
 
-RDoculous reads one settings file for each site. To give every site the same theme, write the same `theme` line in each gem's file. [A style sheet](match-your-website.md#add-a-style-sheet) or [a front page template](replace-the-front-page.md) has to be in the gem's folder too, so commit a copy of it in each. A symbolic link to one file doesn't work, because RDoculous skips symbolic links.
+gems "gems/*" {
+  versions "minor"
+  exclude "AGENTS.md" "docs/contributors"
+}
+```
+<!-- SPDX-SnippetEnd -->
 
-## Build every gem's site
+| Where you write a setting | What it's about | Where its paths start |
+| - | - | - |
+| In the root's file, inside the block | Every gem | In each gem's folder |
+| In the root's file, outside the block | The list. [`theme`, `style-sheet`, and `version-index`](../reference/settings.md#for-every-gem) are also for each gem that doesn't have its own. | At the root |
+| In a gem's file | That gem | In the gem's folder |
 
-1. Save this script as `bin/docs`, with the name of your project in place of "Shop":
+So one `docs/shop.css` styles the list and every site, and `exclude "docs/contributors"` leaves out `gems/shop-cart/docs/contributors`, and the same folder of every other gem.
 
-   <!--
-   SPDX-SnippetBegin
-   SPDX-License-Identifier: MIT-0
-   SPDX-SnippetCopyrightText: 2026 setdef
-   -->
-   ```sh
-   #!/bin/sh
-   # Builds the docs site of each gem that has settings, in tmp/sites/.
-   set -eu
-   cd "$(dirname "$0")/.."
-   sites=$PWD/tmp/sites
-   rm -rf "$sites"
+A gem's file can add to the block. When both have an `exclude`, both count, so a line for one gem doesn't bring back a file that the block leaves out. When both have a `versions`, the gem's counts. [The reference](../reference/settings.md#gems) has the rule for each setting.
 
-   links=""
-   for settings in gems/*/.config/rdoculous/config.kdl; do
-     folder=${settings%/.config/rdoculous/config.kdl}
-     gem=${folder##*/}
-     echo "Building the docs of $gem"
-     (cd "$folder" && rdoculous build --output "$sites/$gem")
-     links="$links<li><a href=\"$gem/index.html\">$gem</a></li>"
-   done
+## Change what the list says
 
-   cat > "$sites/index.html" <<HTML
-   <!DOCTYPE html>
-   <html lang="en">
-   <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="color-scheme" content="light dark">
-   <title>Shop documentation</title>
-   </head>
-   <body>
-   <h1>Shop documentation</h1>
-   <ul>$links</ul>
-   </body>
-   </html>
-   HTML
-   ```
-   <!-- SPDX-SnippetEnd -->
+For each gem, [the list](../reference/site.md#the-sites-of-several-gems) has:
 
-   If your gems' folders are at the root of the repository, write `*/.config/rdoculous/config.kdl` in the `for` line.
+- **Its name,** from [`name`](../reference/settings.md#name) in the gem's settings, or else the name of its folder. If `shop-cart` is in `gems/cart`, add `name "shop-cart"` to its file.
+- **Its summary,** from [the gemspec in its folder](../reference/site.md#files-for-ai-agents).
+- **Its latest version.**
 
-2. Make it executable, and run it:
-
-   <!--
-   SPDX-SnippetBegin
-   SPDX-License-Identifier: MIT-0
-   SPDX-SnippetCopyrightText: 2026 setdef
-   -->
-   ```sh
-   chmod +x bin/docs
-   bin/docs
-   ```
-   <!-- SPDX-SnippetEnd -->
-
-3. Open `tmp/sites/index.html`. It has a link to each gem's site, which is in a folder with the name of the gem's folder, such as `tmp/sites/shop-cart/`.
-
-The script leaves out a gem without a settings file, so you can take the gems one at a time. It stops at the first gem whose build fails. Each run deletes `tmp/sites` first, so the site of a gem that you removed doesn't stay.
+To have your website's header there, or another order, [write the page with a template of yours](../reference/front-page-template.md#the-list-of-gems).
 
 ## Publish the sites
 
 ### To GitHub Pages
 
-[RDoculous's workflow for GitHub Pages](publish-your-docs.md#to-github-pages) builds one site, from the repository's root. For several, have a workflow run your script:
-
-1. In your repository on GitHub, open **Settings**, then **Pages**. Under **Build and deployment**, choose **GitHub Actions** as the **Source**.
-
-2. Save this as `.github/workflows/docs.yml`:
-
-   <!--
-   SPDX-SnippetBegin
-   SPDX-License-Identifier: MIT-0
-   SPDX-SnippetCopyrightText: 2026 setdef
-   -->
-   ```yaml
-   name: Docs
-
-   on:
-     push:
-       branches: [main]
-       tags: ["*/v*"]
-     workflow_dispatch:
-
-   permissions: {}
-
-   # One run at a time, so that an older one can't publish last.
-   concurrency:
-     group: docs
-
-   jobs:
-     build:
-       runs-on: ubuntu-latest
-       permissions:
-         contents: read
-       env:
-         RDOCULOUS: https://github.com/setdef/RDoculous/releases/download/v0.15.2
-       steps:
-         - uses: actions/checkout@v7
-           with:
-             # Trunk's docs are those of this branch, also when a tag starts the run.
-             ref: ${{ github.event.repository.default_branch }}
-             # RDoculous builds each release from its tag.
-             fetch-depth: 0
-             persist-credentials: false
-         - name: Install RDoculous
-           working-directory: ${{ runner.temp }}
-           run: |
-             curl --fail --location --remote-name-all "${RDOCULOUS}/rdoculous-x86_64-linux.tar.gz" "${RDOCULOUS}/SHA256SUMS"
-             sha256sum --check --ignore-missing SHA256SUMS
-             tar -xzf rdoculous-x86_64-linux.tar.gz
-             echo "${RUNNER_TEMP}/rdoculous-x86_64-linux" >> "${GITHUB_PATH}"
-         - name: Build the sites
-           run: bin/docs
-         - uses: actions/upload-pages-artifact@v5
-           with:
-             path: tmp/sites
-
-     publish:
-       needs: build
-       runs-on: ubuntu-latest
-       permissions:
-         pages: write
-         id-token: write
-       environment:
-         name: github-pages
-         url: ${{ steps.deployment.outputs.page_url }}
-       steps:
-         - id: deployment
-           uses: actions/deploy-pages@v5
-   ```
-   <!-- SPDX-SnippetEnd -->
-
-   Change `main` if your default branch has another name, `"*/v*"` if your tags have another form, and `v0.15.2` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest).
-
-3. Commit the workflow, the script, and the settings, and push them. When the run ends, its page has the address of the list of gems. Each gem's site is in its folder there.
-
-[Choose when to publish](publish-your-docs.md#choose-when-to-publish) as for one site. If GitHub refuses to deploy a tag, the rule that you add there is `*/v*`: in such a rule, `*` doesn't match a slash.
-
-> [!WARNING]
-> When you push more than three tags at once, [GitHub doesn't start a workflow for them](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push). After you release many gems together, open **Actions** in your repository, choose **Docs**, and run the workflow yourself.
-
-Each run builds the site of every gem, because what you publish replaces everything on GitHub Pages. So a broken link in one gem's docs holds up the docs of them all. To find it before that, [check every pull request](check-your-docs.md#check-every-pull-request), and make this the last step of that workflow:
+[RDoculous's workflow for GitHub Pages](publish-your-docs.md#to-github-pages) builds from the settings at the root of your repository, so it publishes the list and every site. Follow the steps there, with the form of your tags in the workflow:
 
 <!--
 SPDX-SnippetBegin
@@ -219,18 +133,90 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```yaml
-      - name: Build the sites
-        run: PATH="${RUNNER_TEMP}/rdoculous-x86_64-linux:${PATH}" bin/docs
+on:
+  push:
+    branches: [main]
+    tags: ["*/v*"]
+  workflow_dispatch:
 ```
 <!-- SPDX-SnippetEnd -->
 
-To GitHub Pages, the sites of all your gems are one, which [can be no larger than 1 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). `du -sh tmp/sites` prints their size. Each gem adds the docs of its versions, and [about 6.5 MB of scripts](../reference/site.md#folders). To make the sites smaller, [drop old releases](choose-versions.md#drop-old-releases).
+[Choose when to publish](publish-your-docs.md#choose-when-to-publish) as for one site. If GitHub refuses to deploy a tag, the rule that you add there is `*/v*`: in such a rule, `*` doesn't match a slash.
+
+> [!WARNING]
+> When you push more than three tags at once, [GitHub doesn't start a workflow for them](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push). After you release many gems together, open **Actions** in your repository, choose **Docs**, and run the workflow yourself.
+
+Each run builds the site of every gem, because what you publish replaces everything on GitHub Pages. So a broken link in one gem's docs holds up the docs of them all. To find it before that, [check every pull request](check-your-docs.md#check-every-pull-request). The workflow there works for several gems as it is.
+
+To GitHub Pages, the sites of all your gems are one, which [can be no larger than 1 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). `du -sh tmp/site` prints their size. Each gem adds the docs of its versions. The scripts that draw math and diagrams, about 6.5 MB, are there once for all of them. To make the sites smaller, [drop old releases](choose-versions.md#drop-old-releases).
 
 ### To another host
 
-[Fetch the whole history with every tag](publish-your-docs.md#to-another-host), run `bin/docs`, and upload the contents of `tmp/sites`.
+[Fetch the whole history with every tag](publish-your-docs.md#to-another-host), run `rdoculous build` at the root, and upload the contents of `tmp/site`.
 
-If you can replace one folder on the host, you don't have to build every site for each release. Build the site of the gem that you released, and upload the contents of `gems/shop-cart/tmp/site` to the folder `shop-cart` there.
+If you can replace one folder on the host, you don't have to build every site for each release. Build the gem that you released, from its folder:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+cd gems/shop-cart
+rdoculous build
+```
+<!-- SPDX-SnippetEnd -->
+
+Then upload the contents of `gems/shop-cart/tmp/site` to the folder `shop-cart` there. Such a site has the shared settings, and also the files that the sites otherwise share, so it doesn't need what the others need. The list on the host still shows the gem's version from the last whole build.
+
+## Publish the others when one gem's docs break
+
+A build looks at every gem before it stops, and prints what's wrong under the name of each:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+rdoculous: shop-api:
+rdoculous: trunk/README_md.html links to docs/brewin.md, which leads nowhere
+rdoculous: trunk/index.html links to docs/brewin.md, which leads nowhere
+rdoculous: built 1 of 2 gems
+rdoculous: left /home/you/shop/tmp/site as it was
+```
+<!-- SPDX-SnippetEnd -->
+
+[How to fix a build that stops](fix-a-build-that-stops.md) helps with each message. If you can't fix it now, publish the rest:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+rdoculous build --keep-going
+```
+<!-- SPDX-SnippetEnd -->
+
+The site of a gem that failed stays as it was in the output folder. The build still exits with 1.
+
+> [!WARNING]
+> On a CI runner, the output folder starts empty. There, a gem that failed is on neither the list nor the site that you publish, so don't use `--keep-going` where a publish replaces everything, as on GitHub Pages.
+
+## Leave processors to other programs
+
+A build works on as many gems at once as your computer has processors, and each takes memory. On a computer that does other work, or one that runs out of memory, set a lower number:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+rdoculous build --jobs 2
+```
+<!-- SPDX-SnippetEnd -->
 
 ## Lead readers from one gem to another
 
@@ -248,7 +234,7 @@ Take orders over HTTP with [shop-api](https://you.github.io/shop/shop-api/latest
 
 ## Add a gem
 
-Save a settings file in the gem's folder, and commit it. The script finds it. Until the gem's first release, its site has trunk alone.
+Save a settings file in the gem's folder, and commit it. If no pattern in `gems` covers the folder yet, add one. Until the gem's first release, its site has trunk alone.
 
 ## Rename a gem
 
@@ -267,3 +253,13 @@ tags "shop-basket/v*" "shop-cart/v*"
 
 > [!WARNING]
 > Keep the name of the gem's folder, here `gems/shop-cart`. If you rename it, RDoculous [leaves out the releases that don't have the folder](../reference/settings.md#the-projects-root), which are all those from before. The site moves to another address too, and links to the old one break.
+
+## Move from a script
+
+If a script of yours runs `rdoculous build` in each gem's folder, it goes on working. To have RDoculous do its work:
+
+1. Save the settings file with `gems` at the root, as in [Build the sites](#build-the-sites). The addresses stay the same when your script puts each site in a folder with the name of the gem's folder.
+2. Move the lines that are the same in every gem's file [into the block](#write-once-what-the-gems-share), and `theme`, `style-sheet`, and `version-index` to the root's file. Then delete the copies of the style sheet and the template from the gems' folders.
+3. If each gem's file has a `canonical-root` that ends with the gem's folder, delete it, and write the part that they share in the root's file: `canonical-root "https://example.com/docs/"`.
+4. Run `rdoculous build` at the root, and look at the list and a few sites in `tmp/site`.
+5. [Publish with RDoculous's workflow](#to-github-pages) in place of yours, and delete the script.

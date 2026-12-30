@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Reports how far the build of a set has come. It satisfies Crew::_Progress.
+    class Progress
+      @tasks: Array[Task]
+      @console: _Console
+      @outcomes: Hash[Task, _Outcome]
+
+      # The progress of +tasks+, reported on +console+.
+      def initialize: (Array[Task] tasks, console: _Console) -> void
+
+      # What came of each task, in their order. Raises KeyError when one hasn't
+      # ended.
+      def outcomes: () -> Outcomes
+
+      # Says that the build of a gem started.
+      def started: (Task task) -> void
+
+      # Says what the process of a gem printed, and that it ended, with +status+.
+      def ended: (Task task, Process::Status status) -> void
+
+      # Says that the build stops.
+      def stopping: () -> void
+
+      private
+
+      def say: (*String messages) -> void
+    end
+  end
+end

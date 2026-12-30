@@ -18,9 +18,15 @@ module RDoculous
 
     def initialize: (nodes: Array[Ferro::Kdl::KdlNode], head: _Revision, file: SettingsFile) -> void
 
+    # A copy with the given values in place of its own.
+    def with: (?nodes: Array[Ferro::Kdl::KdlNode], ?head: _Revision) -> SettingsLayer
+
     # Each setting called +name+, in order. +rank+ is the layer's place among
     # those that count together.
     def all: (String name, Integer rank) -> Array[Setting]
+
+    # The layer with the settings called +names+ alone.
+    def only: (Array[String] names) -> SettingsLayer
 
     # The file whose path the setting called +name+ gives. Raises IndexError
     # without the setting.

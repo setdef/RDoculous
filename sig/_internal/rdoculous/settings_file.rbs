@@ -7,6 +7,7 @@ module RDoculous
     @file: Pathname
     @head: _Revision
     @name: String
+    @places: _ValueCheck
 
     # The path of a project's settings file, from the project's root.
     PATH: String
@@ -15,13 +16,13 @@ module RDoculous
     def self.in_folder?: (Pathname folder) -> bool
 
     # The settings file in the folder of +checkout+, as the folder has it,
-    # committed or not.
-    def self.in: (_Checkout checkout) -> SettingsFile
+    # committed or not. +name+ and +places+ are as in .new.
+    def self.in: (_Checkout checkout, ?name: String, ?places: _ValueCheck) -> SettingsFile
 
     # The settings file at +file+, a full path. +head+ is trunk's files, where
-    # the files that settings give must be, and +name+ is the path that faults
-    # show.
-    def initialize: (String file, head: _Revision, ?name: String) -> void
+    # the files that settings give must be, +name+ is the path that faults
+    # show, and +places+ finds the settings that the file can't have.
+    def initialize: (String file, head: _Revision, ?name: String, ?places: _ValueCheck) -> void
 
     # The settings, or those by default when there is no file. Raises Error,
     # with the line of each fault, when the file isn't KDL in UTF-8, or a

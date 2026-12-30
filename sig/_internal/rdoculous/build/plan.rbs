@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Build
+    # A build that knows what it builds.
+    interface _Kind
+      # Builds, and ends the console's report. Raises Error when it can't build.
+      def run: () -> void
+    end
+
+    # Finds out what a build builds: a project, one gem of a set, or a whole set.
+    class Plan < Data
+      # The project that holds the folder of the command.
+      attr_reader checkout: _Checkout
+
+      # What someone asks of the build.
+      attr_reader order: Order
+
+      # The plan for +order+, about +checkout+.
+      def self.new: (checkout: _Checkout, order: Order) -> instance
+
+      def initialize: (checkout: _Checkout, order: Order) -> void
+
+      # The build. Raises Error, with the line of each mistake, when a settings file
+      # of a gem or of a project is wrong.
+      def kind: () -> _Kind
+
+      private
+
+      def around: () -> OfAProject?
+
+      def gem_of: (GemSet::Above above) -> Project
+
+      def of: (GemSet set) -> _Kind
+
+      def of_a_project: (Project project) -> OfAProject
+
+      def file: (SettingsFile::_ValueCheck places) -> SettingsFile
+    end
+  end
+end

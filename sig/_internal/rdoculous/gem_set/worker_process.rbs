@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A process that builds the site of one gem. It satisfies Crew::_Worker.
+    class WorkerProcess
+      @ending: Process::Waiter
+      @lifeline: IO
+
+      # The path of the program that starts one.
+      PROGRAM: String
+
+      # Starts a process for the job in +folder+, with the Ruby program
+      # +program+.
+      def self.start: (WorkFolder folder, ?program: String) -> WorkerProcess
+
+      def self.spawned: (WorkFolder folder, String program, IO input) -> Integer
+
+      # The process +pid+, a child of this one, which ends when +lifeline+ closes.
+      def initialize: (Integer pid, IO lifeline) -> void
+
+      # Has the process end as soon as it can, without waiting for it.
+      def stop: () -> void
+
+      # Waits until the process has ended, and gives its status.
+      def wait: () -> Process::Status
+    end
+  end
+end

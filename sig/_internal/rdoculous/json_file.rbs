@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A file of values in JSON.
+  class JsonFile < Data
+    # The file's path.
+    attr_reader path: String
+
+    # The file at +path+.
+    def self.new: (path: String) -> instance
+
+    def initialize: (path: String) -> void
+
+    # Whether the file exists.
+    def exist?: () -> bool
+
+    # The values, with symbols for names. Raises SystemCallError when there is no
+    # file, and JSON::ParserError when it isn't JSON.
+    def read: () -> untyped
+
+    # Writes +values+ into the file.
+    def write: (untyped values) -> void
+  end
+end

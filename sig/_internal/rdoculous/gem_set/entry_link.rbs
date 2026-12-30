@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A gem in a list in Markdown.
+    class EntryLink < Data
+      # The gem.
+      attr_reader entry: Entry
+
+      # The path in the gem's site of the page that the link leads to.
+      attr_reader page: String
+
+      # The link to +page+ of the site of +entry+.
+      def self.new: (entry: Entry, page: String) -> instance
+
+      def initialize: (entry: Entry, page: String) -> void
+
+      # The link, and the entry's note.
+      def paragraph: () -> Commonmarker::Node
+
+      private
+
+      def link: () -> Commonmarker::Node
+    end
+  end
+end

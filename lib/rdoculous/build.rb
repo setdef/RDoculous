@@ -10,24 +10,13 @@ module RDoculous
     def run
       checkout = Checkout.at(folder, output:)
       checkout.announce(console)
-      build(checkout)
+      plan(checkout).kind.run
     end
 
-    private def build(checkout)
-      quiet = RDocOpt.quiet?(checkout.root)
-      write(site(checkout))
-      console.finish unless quiet
-    end
+    private def plan(checkout) = Plan.new(checkout:, order: order(checkout))
 
-    private def write(site)
-      site.build
-      console.say "wrote the site to #{output}"
-    end
-
-    private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output: OutputFolder.new(output), console:)
+    private def order(checkout) = Order.new(request:, folder:, output:, console: RDocOpt.console(checkout.root, console))
 
     private def output = File.expand_path(request.output, folder)
-
-    private def settings_file(checkout) = SettingsFile::Choice.new(path: request.config, folder:).file(checkout)
   end
 end

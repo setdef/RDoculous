@@ -26,7 +26,7 @@ Code that RDoculous would delete if RDoc did the same is under MIT-0, so that RD
 
 ## Running RDoc
 
-RDoculous runs the RDoc it pins, in the same process, on every version. Running the RDoc that a version's bundle locks would break on any version whose bundle no longer installs, and would render each version with different fixes. RDoc changes the current folder while it writes, so versions build one after another, never in threads.
+RDoculous runs the RDoc it pins, in the same process, on every version. Running the RDoc that a version's bundle locks would break on any version whose bundle no longer installs, and would render each version with different fixes. RDoc changes the current folder while it writes, so versions build one after another, never in threads. [Gems build at once](#processes) because each has a process.
 
 RDoc runs in a temporary folder that has every file of the version, a `Worktree`, as `rdoc` would run in a checkout of it. So RDoc does there what it does for `rdoc`: it finds the files that `.document` lists, that an `:include:` or an option gives, and the signatures in `sig/`, from which it takes the types of methods whichever files get docs. RDoculous doesn't look for any of these itself, and it adds the settings to RDoc's choice of files at one place, `VersionRun#gather_files`.
 
@@ -433,7 +433,7 @@ The front page has the color scheme that the reader chose with the theme's butto
 
 Trap: Aliki's script stores the scheme that a version's page first shows (RDoc 8.1.0, checked 2026-12-27), so after that the default theme's front page can't tell it from a choice, and keeps it when the system's scheme changes.
 
-A project can replace the front page with an ERB template, because a style sheet can't add markup such as a website's navigation. The template is the one file of a project whose Ruby RDoculous runs, in the same process. RDoculous reads it from the commit that `HEAD` points to, never from a release, and loads nothing else of the project. RDoculous's template has the same locals, so it is an example.
+A project can replace the front page with an ERB template, because a style sheet can't add markup such as a website's navigation. That template, and the one for [the list of a set](#a-set-of-gems), are the only files of a project whose Ruby RDoculous runs, in the same process. RDoculous reads it from the commit that `HEAD` points to, never from a release, and loads nothing else of the project. RDoculous's template has the same locals, so it is an example.
 
 ## The output folder
 
@@ -469,13 +469,56 @@ Settings come from the checkout before any version builds, so a wrong file stops
 `rdoculous.schema.kdl` is the one description of the settings file, and RDoculous checks the file against it at run time, so the schema that a release publishes is the one it enforces. No Ruby library reads KDL Schema (checked 2026-12-12 against ferro-kdl, kdl-rb, and the implementations that kdl-org/kdl's README lists), so `Schema` reads the rules these settings need, and a test fails when the schema file uses another. The schema can describe only a file's shape. Whether a style sheet is in the commit, an expression compiles, or a version is one that RubyGems reads is checked apart from it.
 
 - **The project's root is a folder with a settings file,** not one with a gemspec, nor one that an option of the command gives. Some repositories have gemspecs in folders and one site for them all, and a gem with a site to itself needs settings anyway, for the form of its tags. In a folder without settings, such as `docs/`, the command builds the project around it.
-- **A file given with `--config` replaces the project's settings, and not its root.** Merging the two files' settings would take a rule for how each setting combines. The given file must exist, since a build without it would ignore what the person asked for, and its paths lead from the project's root, so that a setting means the same in either file.
+- **A file given with `--config` replaces the project's settings, and not its root.** Merging the two files' settings would let a setting that the person didn't give count, from a file that they set aside. The given file must exist, since a build without it would ignore what the person asked for, and its paths lead from the project's root, so that a setting means the same in either file.
 - **A path pattern covers a file by the path of any folder it is in,** as `.gitignore` does. Matching the file's path alone would let through files two folders down, because a trailing `**` in `File.fnmatch?` matches one level only (checked 2026-12-12 on Ruby 4.1.0-preview2).
 
 Traps:
 
 - A misspelled `main-page` stops nothing. Each version looks for the file among its files, and falls back to its RDoc options' `main_page`, and then to its README.
 - ferro-kdl gives byte offsets, so counting characters misplaces the line of a fault after a multibyte character.
+
+## A set of gems
+
+With `gems` in its settings, a project is a set: several gems, each with a site, and a list of them (#250). `Build::Plan` finds out once whether a build is of a project, of one gem of a set, or of a whole set, and nothing after it asks.
+
+A gem of a set is an ordinary `Project`, with settings from more than one file. The site of a gem is an ordinary `Site`, which knows only that its shared files can be beside it. So whatever RDoculous learns to do for a project, it does for a gem.
+
+### Settings from two files
+
+`SettingsLayers` has the settings that count for a project, from each place that has some: the gem's file, the block of `gems`, and what the set's file has for every gem. A setting that a file can have once comes from the first layer that has it. Those that a file can repeat come from all of them, which is why a line in a gem's file can't bring back a file that the set excludes.
+
+- **Each layer has the files that its paths lead to,** since a style sheet in the block is in the gem's folder, and one outside the block is at the set's root.
+- **The gem's sections and calls come first,** because the first section that covers a page holds it, and the first call that matches it names it. After the set's, a gem's would often have no effect.
+- **KDL Schema can't say which settings go with which,** so `SettingPlaces` does. The schema has the block's settings as references to those outside it, so that each has one definition.
+- **The build looks at every file before it starts,** in the process that a person started, so that a mistake in the last gem's settings doesn't cost them the build of the others. A person hears of every mistake at once: `Judgment` finds those of one file by itself, and `SumOfLayers` those that two files have only together, wherever both have a shape that can be read.
+
+RDoculous looks for a set above a gem only inside the gem's repository. A settings file can name a template, whose Ruby a build runs, and in a folder such as `/tmp`, anybody could have put one above the gem. A folder in another repository, such as a submodule, isn't a gem of the set for the same reason: built alone, it would lack the set's `exclude`.
+
+### Processes
+
+One process can't build two sites at once, since RDoc changes the current folder, and Windows can't fork one. So a build starts a process for each gem, with the hidden command `build-gem`, and `Crew` keeps as many going as `--jobs` says.
+
+- **A process builds one gem, and ends.** Its memory goes with it, so a build takes memory for the gems that it builds at once. Processes that each build one gem after another would save about half a second a gem, and grow.
+- **The process starts through `exe/rdoculous`,** because Fledge sets up the app's gems only for a process that starts with one of the app's programs.
+- **The two talk through files in a folder,** a `WorkFolder`: a job, a log, and a result, in JSON. A pipe for each would have to be read while the build waits, or a process with much to say would stop. The log has standard output and error in the order in which RDoc and RDoculous wrote them, and a build relays it whole, so messages of two gems never mix.
+- **A process without a result failed,** and what it printed is the reason, such as the backtrace of a fault that nobody expected.
+- **A process ends when the build closes a pipe to it,** its `Lifeline`, and not by a signal. In the app on Windows, the process that the build started is Ruby's, which starts the app as another one, and ending the first would leave the second running. The system closes the pipe too when the build is killed.
+- **The process doesn't read the pipe as its standard input.** It moves it to another descriptor. On Windows, Ruby changes standard input for a moment when it starts a program, such as git, and that waits until a read there is over, so the process would hang (checked 2026-12-29 with Ruby 4.1.0). Only a test that builds whole sites on Windows finds this.
+- **Temporary files of the process are in its `WorkFolder`,** which the build deletes, because a process that ends in this way deletes nothing.
+
+### What the sites share
+
+A site alone has `libraries/`, and `theme/` for a templated theme. In a build of a set, both are once in a folder beside the sites, and `SharedFiles` is the place that knows which.
+
+- **The folder has RDoculous's version in its name.** With `--keep-going`, and when someone replaces the site of one gem on a server, sites that different releases built are beside each other. A page needs the files that its release was made with, since a library's files move from one release of it to the next.
+- **A gem built alone holds these files itself,** and nothing outside its folder changes. So it can replace a site from a whole build, by any release of RDoculous.
+- **Each version's folder still has its own scripts and style sheets from RDoc,** as in every site, because RDoc writes them there. They take up about 0.15 MB a version.
+
+### Publishing
+
+A build of a set publishes everything or nothing, as a build of one site does. On GitHub Pages, a publish replaces the whole site, so a gem that failed would disappear from there without a word.
+
+With `--keep-going`, a gem that failed keeps the site that it had. The build deletes what the process wrote of the new one before anything moves, or its pages would replace some of the old ones. The list then needs the version that the old site has, and not the one that failed, so each gem's site says it, in `rdoculous.json`. The list of an earlier build couldn't, since someone can replace one gem's site after it.
 
 ## The link check
 
@@ -503,9 +546,10 @@ Trap: a page that no run noted, such as a folder's index, has no anchors, so a l
 
 ## What it doesn't do
 
-- It keeps nothing between builds but the site. Every build rebuilds every version, so that a new RDoculous reaches them all.
+- It keeps nothing between builds but the site. In a set, that includes [what the site says about its gem](#publishing). Every build rebuilds every version, so that a new RDoculous reaches them all.
 - It doesn't excuse a broken link in an old release, though a release can't change. The link fails every build until the settings leave the file out or turn the check off.
 - It doesn't order the sidebar's pages by title, but by their files' paths.
+- It doesn't search, or link, from one gem of a set to another.
 - It doesn't add anything to the search, which is Aliki's and finds only classes, modules, constants, and methods. A reader finds guides and source files in the sidebar.
 - It doesn't color the source on a file's page, except Ruby.
 - It doesn't put the source code of methods in a page's Markdown file, which [links to it](#links-to-source) instead. The code would add 38% to the Markdown of RuboCop 1.93.0 and about 47% to that of RDoc 8.1.0 (checked 2026-12-22).

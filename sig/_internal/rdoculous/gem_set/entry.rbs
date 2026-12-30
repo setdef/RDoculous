@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A gem on the list of a set.
+    class Entry < Data
+      include ByName
+
+      # The gem's name.
+      attr_reader name: String
+
+      # The gem's summary, on one line, or nil for none.
+      attr_reader summary: String?
+
+      # The label of the latest version on the gem's site, or nil when its site
+      # doesn't say.
+      attr_reader latest_version: String?
+
+      # The name of the folder of the gem's site.
+      attr_reader folder: String
+
+      # The gem called +name+, whose site is in +folder+.
+      def self.new: (name: String, folder: String, ?summary: String?, ?latest_version: String?) -> instance
+
+      def initialize: (name: String, folder: String, ?summary: String?, ?latest_version: String?) -> void
+
+      # What follows the gem's name in a list of text: its latest version, and its
+      # summary.
+      def note: () -> String
+
+      # The path from the list to the first page of the gem's site, with the
+      # escapes of a URL.
+      def href: () -> String
+
+      # The path from the list to +page+, a path in the gem's site.
+      def to: (String page) -> String
+    end
+  end
+end

@@ -20,9 +20,10 @@ module RDoculous
     end
 
     private def fill(stage, started)
-      yield stage
+      made = yield stage
       RDocFolder.new(stage).mark(started)
       publish(stage)
+      made
     end
 
     private def publish(stage)

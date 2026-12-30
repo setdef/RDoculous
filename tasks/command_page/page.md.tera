@@ -27,6 +27,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 
 Without a command, `{{ spec.bin }}` prints its short help on standard error.
 {%- for cmd in all_commands %}
+{%- if not cmd.hide %}
 
 ## `{{ spec.bin }} {{ cmd.name }}`
 
@@ -67,6 +68,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 ```
 <!-- SPDX-SnippetEnd -->
 {%- endfor %}
+{%- endif %}
 {%- endfor %}
 {%- for flag in spec.cmd.flags %}
 
@@ -79,6 +81,12 @@ SPDX-SnippetCopyrightText: 2026 setdef
 
 - **On standard error,** a build prints its progress, [text that RDoc took for a link](../how-to/fix-a-build-that-stops.md#what-counts-as-a-link), and the reason when it fails.
 - **On standard output,** it ends with what RDoc counts in trunk, as `rdoc` does: the files, the classes, the methods, and how much of the code has comments. A build that fails doesn't print them, and neither does one of a site without trunk's docs, since nobody can add a comment to a release. Some of RDoc's warnings are on standard output too, and so is what `--help` and `--version` print.
+
+A build of [several gems](settings.md#gems) works on some of them at once, and keeps the messages of each together:
+
+- **On standard error,** it prints when it starts a gem. When it's done with one, it prints that gem's messages and RDoc's warnings, each after the gem's name, and how many gems it's done with. At the end comes what went wrong, under the name of each gem that failed, in the order of the names.
+- **On standard output,** it ends with RDoc's counts of each gem, under its name, in the same order.
+- **On Ctrl-C,** it says so at once, ends its work on every gem, and leaves the output folder as it was.
 
 ## Exit statuses
 

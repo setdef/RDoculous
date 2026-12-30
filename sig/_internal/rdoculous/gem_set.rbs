@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The gems of a repository, and what they share, as the settings file at the
+  # root of the set says. Before you use its settings or those of a gem, have
+  # it #checked.
+  class GemSet < Data
+    # The checkout of the set's root.
+    attr_reader checkout: _Checkout
+
+    # The set's settings file.
+    attr_reader file: SettingsFile
+
+    # The set at the root of +checkout+, with the settings in +file+.
+    def self.new: (checkout: _Checkout, file: SettingsFile) -> instance
+
+    def initialize: (checkout: _Checkout, file: SettingsFile) -> void
+
+    # Whether the file has gems, and so is a set's. Raises Error when it isn't KDL
+    # in UTF-8.
+    def gems?: () -> bool
+
+    # Whether the file has gems, and a pattern covers +folder+, a path from the
+    # set's root.
+    def covers?: (String folder) -> bool
+
+    # The set itself. Raises Error, with the line of each mistake, when its
+    # settings or those of a gem are wrong.
+    def checked: () -> GemSet
+
+    # The set itself, once it has said on +console+ which folders it leaves out.
+    def announced: (_Console console) -> GemSet
+
+    # The line of each mistake that the set's file has by itself.
+    def complaints: () -> Array[String]
+
+    # The gems.
+    def members: () -> Members
+
+    # The gem in +folder+, a path from the set's root.
+    def member: (String folder) -> Member
+
+    # The full path of the set's root.
+    def root: () -> String
+
+    # The gems setting of the set's file.
+    def block: () -> Block
+
+    # The other settings of the set's file.
+    def outside: () -> Outside
+
+    # The folders that the file covers.
+    def folders: () -> Folders
+  end
+end

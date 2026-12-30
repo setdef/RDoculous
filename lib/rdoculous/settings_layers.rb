@@ -7,6 +7,8 @@
 
 module RDoculous
   class SettingsLayers < Data.define(:all)
+    def above(layer) = with(all: [*all, layer])
+
     def named(name) = all.each_with_index.flat_map { |layer, rank| layer.all(name, rank) }
 
     def string(name) = named(name).first&.string

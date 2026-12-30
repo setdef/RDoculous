@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    class Folder
+      # A folder without settings. It satisfies _Reason.
+      module Bare
+        # Whether +folder+ is one.
+        def self.of?: (Folder folder) -> bool
+
+        # What to say of it.
+        def self.to_s: () -> String
+      end
+    end
+  end
+end

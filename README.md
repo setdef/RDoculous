@@ -127,7 +127,7 @@ With these lines, the site has the theme in the picture, and `AGENTS.md` isn't o
 
 To publish on [GitHub Pages](https://docs.github.com/en/pages), add a workflow that calls the one in this repository. GitHub then builds and publishes your site whenever you push a release's tag. [How to publish your docs](docs/how-to/publish-your-docs.md) has the workflow, and what to do for any other host.
 
-If your repository holds several gems, each can have a site, with the versions of that gem. [How to document a repository that holds several gems](docs/how-to/document-several-gems.md) shows how to build them all and publish them beside each other.
+If your repository holds several gems, one build gives each a site with the versions of that gem, and writes a page that lists them all. [How to document a repository that holds several gems](docs/how-to/document-several-gems.md) shows how to set that up and publish it.
 
 ## Documentation
 

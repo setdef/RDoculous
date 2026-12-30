@@ -75,6 +75,10 @@ module RDoc
 
   # The settings of one run of RDoc.
   class Options
+    # The full path of the template folder called +name+, or nil when RDoc has
+    # none.
+    def template_dir_for: (String name) -> String?
+
     prepend ::RDoculous::Placement
     prepend ::RDoculous::RootedOptions
     prepend ::RDoculous::FolderOfPages

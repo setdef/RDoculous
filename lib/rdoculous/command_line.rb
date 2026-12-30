@@ -9,10 +9,10 @@ module RDoculous
   class CommandLine
     STOPPED = 130
 
-    COMMANDS = { "build" => BuildCommand }.freeze
+    COMMANDS = { "build" => BuildCommand, "build-gem" => WorkCommand }.freeze
 
-    def initialize(out:, err:, folder:)
-      @streams = Streams.new(out:, err:)
+    def initialize(out:, err:, folder:, input: $stdin)
+      @streams = Streams.new(out:, err:, input:)
       @folder = folder
     end
 

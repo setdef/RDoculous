@@ -11,10 +11,17 @@ module RDoculous
 
     def initialize(root:, output:, reason:)
       @head = FolderFiles.new(root:, output:)
+      @output = output
       @reason = reason
     end
 
     def root = head.root
+
+    def within(path) = FolderCheckout.new(root: File.join(root, path), output: @output, reason: @reason)
+
+    # Nothing says which of them the project's own person wrote, and a settings
+    # file can name a template, whose Ruby a build runs.
+    def above = []
 
     def announce(console) = console.say("reading the files in #{root}, since #{@reason}")
 

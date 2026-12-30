@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The build of one gem, in a process of its own. It satisfies Crew::_Task.
+    class Task < Data
+      # What the process that built a gem left behind.
+      interface _Ending
+        # What a build relays of it.
+        def messages: () -> Array[String]
+
+        # What came of the build.
+        def outcome: () -> _Outcome
+      end
+
+      # A task for each of +jobs+, each with a folder in the folder +work+.
+      def self.all: (Array[Job] jobs, String work) -> Array[Task]
+
+      # What the process has to know.
+      attr_reader job: Job
+
+      # The folder through which the build and the process talk.
+      attr_reader folder: WorkFolder
+
+      # The build of a gem by +job+, through +folder+.
+      def self.new: (job: Job, folder: WorkFolder) -> instance
+
+      def initialize: (job: Job, folder: WorkFolder) -> void
+
+      # The gem's name.
+      def name: () -> String
+
+      # Starts the process.
+      def start: () -> WorkerProcess
+
+      # What the process left behind, once it ended with +status+.
+      def ending: (Process::Status status) -> _Ending
+    end
+  end
+end

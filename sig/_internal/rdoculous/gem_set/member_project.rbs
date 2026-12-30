@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The project of a gem in a set, whose site says what the list of the set has
+    # about the gem.
+    class MemberProject < Project
+
+      # Those of any project, and the record of the gem.
+      def front_pages: (Theme::Look look) -> Array[_SitePart]
+    end
+  end
+end

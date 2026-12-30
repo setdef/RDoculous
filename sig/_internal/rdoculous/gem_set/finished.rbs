@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What the process that built a gem left behind when it had a result. It
+    # satisfies Task::_Ending.
+    class Finished < Data
+      # The build of the gem.
+      attr_reader task: Task
+
+      # The ending of +task+.
+      def self.new: (task: Task) -> instance
+
+      def initialize: (task: Task) -> void
+
+      # Each line that the process printed, after the gem's name.
+      def messages: () -> Array[String]
+
+      # What came of the build, by the result.
+      def outcome: () -> _Outcome
+
+      private
+
+      def built: () -> Built
+
+      def job: () -> Job
+
+      def result: () -> Hash[Symbol, String]
+    end
+  end
+end

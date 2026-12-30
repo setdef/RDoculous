@@ -11,17 +11,18 @@ module RDoculous
 
     def self.in_folder?(folder) = folder.join(PATH).file?
 
-    def self.in(checkout) = new(File.join(checkout.root, PATH), head: checkout.head)
+    def self.in(checkout, **) = new(File.join(checkout.root, PATH), head: checkout.head, **)
 
-    def initialize(file, head:, name: PATH)
+    def initialize(file, head:, name: PATH, places: SettingPlaces::OfAProject)
       @file = Pathname(file)
       @head = head
       @name = name
+      @places = places
     end
 
     def settings = Alone.new(file: self).settings
 
-    def judgment = Judgment.new(text:)
+    def judgment = Judgment.new(text:, places: @places)
 
     def layer = SettingsLayer.new(nodes: text.document.nodes, head: @head, file: self)
 

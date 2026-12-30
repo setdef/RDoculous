@@ -15,6 +15,17 @@ class SchemaTest < Minitest::Test
     assert_equal ["exclude takes a string, not 7", "gems has no setting named hide"], faults.map(&:message)
   end
 
+  def test_passes_in_the_block_of_gems_what_a_gem_s_file_can_have = assert_empty faults(%(gem-index "a.erb"\ngems "gems/*" "libs/*" {\n  tags "v*"\n  versions "major"\n  section "Guides" path="docs/**" {\n    group path="*/pay*"\n  }\n  exclude "a"\n  exclude "b"\n  theme "folio"\n}\n))
+
+  def test_finds_in_the_block_of_gems_what_is_about_the_set = assert_equal(
+    ["2: gems has no setting named name", "3: gems has no setting named gem-index", "4: gems has no setting named canonical-root", "5: gems has no setting named gems"],
+    faults(%(gems "gems/*" {\n  name "Shop"\n  gem-index "a.erb"\n  canonical-root "https://example.com/"\n  gems "x"\n}\n))
+  )
+
+  def test_finds_a_wrong_value_in_the_block_of_gems = assert_equal ["2: versions takes major or minor or patch or latest-and-trunk or trunk or latest, not \"all\""], faults(%(gems "gems/*" {\n  versions "all"\n}\n))
+
+  def test_finds_gems_without_a_pattern_and_gems_twice = assert_equal ["1: gems takes at least 1 argument", "2: gems is given 2 times, and RDoculous takes at most 1"], faults(%(gems\ngems "gems/*"\n))
+
   def test_passes_a_style_sheet = assert_empty faults(%(style-sheet "doc/custom.css"\n))
 
   def test_finds_a_style_sheet_of_the_wrong_type = assert_equal ["1: style-sheet takes a string, not #true"], faults("style-sheet #true\n")

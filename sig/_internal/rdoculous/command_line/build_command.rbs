@@ -3,7 +3,7 @@
 
 module RDoculous
   class CommandLine
-    # Builds a site. It satisfies _Command.
+    # Builds a site, or those of a set. It satisfies _Command.
     class BuildCommand < Data
       # The command line.
       attr_reader request: Request

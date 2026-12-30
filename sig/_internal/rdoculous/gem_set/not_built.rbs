@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A gem whose site couldn't be built. It satisfies _Outcome.
+    class NotBuilt < Data
+      # The gem's job.
+      attr_reader job: Job
+
+      # What is wrong.
+      attr_reader reason: String
+
+      # The outcome of +job+.
+      def self.new: (job: Job, reason: String) -> instance
+
+      def initialize: (job: Job, reason: String) -> void
+
+      # False.
+      def built?: () -> false
+
+      # What a build says of it.
+      def to_s: () -> String
+
+      # The gem's name, then each line of the reason.
+      def lines: () -> Array[String]
+
+      # The entry of the site from before in +output+, if any.
+      def entries: (String output) -> Array[Entry]
+
+      # Deletes what there is of the site.
+      def clear: () -> void
+
+      # Does nothing.
+      def count: (_Console _console) -> nil
+    end
+  end
+end

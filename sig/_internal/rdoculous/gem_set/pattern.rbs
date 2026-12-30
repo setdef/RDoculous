@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A pattern in the gems setting, of the paths of folders from the set's root.
+    class Pattern < Data
+      # The first names of clean paths that lead to the set's root or out of it.
+      OUTSIDE: Array[String]
+
+      # Whether the pattern +text+ is #inside?.
+      def self.inside?: (String text) -> bool
+
+      # The pattern as someone wrote it.
+      attr_reader text: String
+
+      # The pattern in +text+.
+      def self.new: (text: String) -> instance
+
+      def initialize: (text: String) -> void
+
+      # Whether it can match a folder inside the set's root, and nothing else.
+      def inside?: () -> bool
+
+      # Whether it matches +folder+, the whole path of a folder.
+      def cover?: (String folder) -> bool
+
+      # The path of each file and folder in +root+ that it matches.
+      def in: (String root) -> Array[String]
+
+      private
+
+      def leads_out?: () -> bool
+
+      def path: () -> Pathname
+    end
+  end
+end

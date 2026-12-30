@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The page with the list of a set's gems. It satisfies _SitePart.
+    class ListPage < Data
+      # The list.
+      attr_reader list: List
+
+      # The page's template.
+      attr_reader template: IndexTemplate
+
+      # The page of +list+.
+      def self.new: (list: List) -> instance
+
+      def initialize: (list: List) -> void
+
+      # The root of the folder that holds the sites.
+      def folder: () -> SiteFolder
+
+      # Writes the page into the folder +site+, as index.html, and the set's style
+      # sheet into the folder with the files that the page loads. Raises Error
+      # when the template fails.
+      def write: (String site) -> void
+
+      private
+
+      def styled: (String site) -> Theme::Style
+
+      def page: (Theme::Style style) -> String
+
+      def locals: (Theme::Style style) -> Hash[Symbol, untyped]
+
+      def about_the_list: () -> Hash[Symbol, untyped]
+    end
+  end
+end

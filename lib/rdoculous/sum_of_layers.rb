@@ -8,7 +8,7 @@
 module RDoculous
   class SumOfLayers < Data.define(:layers)
     # The settings that give the path of a file.
-    FILES = %w[style-sheet version-index].freeze
+    FILES = %w[style-sheet version-index gem-index].freeze
 
     # A person hears of every mistake at once, whichever kinds they are.
     def mistakes(wrong_values) = missing_files + wrong_values + contradictions

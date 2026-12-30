@@ -1207,6 +1207,10 @@ body.rdoculous-front-page ul { margin: 0; padding: 0; list-style: none; }
 
 body.rdoculous-front-page li { padding: 8px 0; border-bottom: 1px solid var(--folio-rule); }
 
+body.rdoculous-front-page li p { margin: 0; }
+
+.rdoculous-latest-version { margin-left: 0.5em; font: 400 13px/1.6 var(--folio-mono); }
+
 body.rdoculous-front-page a { color: var(--folio-link); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
 
 .rdoculous-actions-front { margin-top: 16px; }

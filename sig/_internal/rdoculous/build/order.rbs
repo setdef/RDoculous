@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Build
+    # What someone asks of a build, whatever it builds.
+    class Order < Data
+      # The command line.
+      attr_reader request: Request
+
+      # The folder that the command runs in.
+      attr_reader folder: String
+
+      # The full path of the output folder.
+      attr_reader output: String
+
+      # Where to report progress.
+      attr_reader console: _Console
+
+      # What +request+ asks for in +folder+.
+      def self.new: (request: Request, folder: String, output: String, console: _Console) -> instance
+
+      def initialize: (request: Request, folder: String, output: String, console: _Console) -> void
+
+      # The settings file that counts for +checkout+, which can't have the settings
+      # that +places+ finds. Raises Error when --config gives one that isn't a
+      # file's.
+      def file: (_Checkout checkout, SettingsFile::_ValueCheck places) -> SettingsFile
+
+      # Where the set at +root+ comes from, for the processes that build its gems.
+      def origin: (String root) -> GemSet::Origin
+
+      # Whether a build of a set with +outcomes+ has enough to publish.
+      def enough?: (GemSet::Outcomes outcomes) -> bool
+
+      # The output folder.
+      def output_folder: () -> OutputFolder
+
+      # Where the gems of a set are built.
+      def workshop: () -> GemSet::Workshop
+
+      private
+
+      def choice: () -> SettingsFile::Choice
+    end
+  end
+end

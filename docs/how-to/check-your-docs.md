@@ -80,6 +80,8 @@ jobs:
 ```
 <!-- SPDX-SnippetEnd -->
 
+If your repository [holds several gems](document-several-gems.md), this builds the site of each, and shows what's wrong with any of them.
+
 In another CI service, do the same three things: fetch every tag and the whole history, install RDoculous, and run `rdoculous build`.
 
 > [!WARNING]

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A build of every site of a set, and of the list. It satisfies
+    # RDoculous::Build::_Kind.
+    class Build < Data
+      # The set.
+      attr_reader set: GemSet
+
+      # What someone asks of the build.
+      attr_reader order: RDoculous::Build::Order
+
+      # The build of the sites of +set+, as +order+ asks.
+      def self.new: (set: GemSet, order: RDoculous::Build::Order) -> instance
+
+      def initialize: (set: GemSet, order: RDoculous::Build::Order) -> void
+
+      # Builds the sites, publishes them, and ends the console's report. Raises
+      # Error when a settings file is wrong, or when a site couldn't be built, after
+      # it published the others when the order says to keep going. Otherwise it
+      # leaves the output folder as it was.
+      def run: () -> void
+
+      private
+
+      def publish: (GemSet set) -> Outcomes
+
+      def conclude: (Outcomes outcomes) -> void
+
+      def console: () -> _Console
+    end
+  end
+end

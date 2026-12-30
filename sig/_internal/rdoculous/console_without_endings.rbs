@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A _Console that has nothing to say at the end of a build.
+  class ConsoleWithoutEndings < Data
+    # The console for the rest.
+    attr_reader console: _Console
+
+    # The messages of +console+, without what a build ends with.
+    def self.new: (console: _Console) -> instance
+
+    def initialize: (console: _Console) -> void
+
+    # Reports +message+ on the console.
+    def say: (String message) -> void
+
+    # Keeps nothing.
+    def end_with: (String _text) -> nil
+
+    # Writes nothing.
+    def finish: () -> nil
+  end
+end

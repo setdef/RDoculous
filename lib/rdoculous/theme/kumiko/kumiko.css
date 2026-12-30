@@ -1258,6 +1258,10 @@ body.rdoculous-front-page li { padding: 8px 14px; border-top: 1px solid var(--ku
 
 body.rdoculous-front-page li:first-child { border-top: 0; }
 
+body.rdoculous-front-page li p { margin: 0; }
+
+.rdoculous-latest-version { margin-left: 0.5em; font: 400 13px/1.6 var(--kumiko-mono); }
+
 .rdoculous-actions-front { margin-top: 16px; }
 
 /* Without room for "On this page" beside the page, it folds under the title. */

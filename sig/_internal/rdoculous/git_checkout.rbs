@@ -13,6 +13,13 @@ module RDoculous
     # Trunk's files.
     def head: () -> _Revision
 
+    # The checkout of the folder at +path+ in this one, a path from its root.
+    def within: (String path) -> _Checkout
+
+    # The checkouts around this one whose settings can be about it, the nearest
+    # first.
+    def above: () -> Array[_Checkout]
+
     # The releases that +selection+ chooses, whose docs are built from what
     # +sources+ select. +latest_folder+ is the site's folder for the latest
     # release when its series has none for it.
@@ -39,6 +46,13 @@ module RDoculous
                 | (String root, ?Git git) -> instance
 
     def initialize: (root: String, ?git: Git) -> void
+
+    # The checkout of the folder at +path+ in this one.
+    def within: (String path) -> GitCheckout
+
+    # The checkout of each folder of the repository above this one that has
+    # settings, the nearest first, and of the repository's top.
+    def above: () -> Array[GitCheckout]
 
     # The files of the commit that HEAD points to.
     def head: () -> Revision

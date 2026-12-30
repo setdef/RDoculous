@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The folder beside the sites of a set's gems with the files that all of them
+    # load, and the list too. It satisfies _SitePart.
+    class ListFiles < Data
+      # The set.
+      attr_reader set: GemSet
+
+      # The files for the sites and the list of +set+.
+      def self.new: (set: GemSet) -> instance
+
+      def initialize: (set: GemSet) -> void
+
+      # The folder.
+      def folder: () -> SiteFolder
+
+      # Writes the folder into the folder +site+.
+      def write: (String site) -> void
+
+      private
+
+      def parts: () -> Array[_SitePart]
+
+      def of_themes: () -> Array[_SitePart]
+
+      def own: () -> OwnFiles
+    end
+  end
+end

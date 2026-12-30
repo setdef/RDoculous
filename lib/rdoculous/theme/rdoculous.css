@@ -475,6 +475,10 @@ body.rdoculous-front-page {
   display: block;
 }
 
+body.rdoculous-front-page li p { margin: 0; }
+
+.rdoculous-latest-version { margin-left: 0.5em; font-size: 0.875em; }
+
 /*
  * Without scripts, nothing sets data-theme, under which Aliki has its dark
  * colors, so the front page takes those that it uses from the system. A test

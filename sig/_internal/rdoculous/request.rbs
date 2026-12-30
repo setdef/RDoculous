@@ -5,7 +5,8 @@ module RDoculous
   # What a command line asks for.
   class Request < Data
     # The request of +arguments+, a command line without the program's name.
-    # Raises Mistake when the spec doesn't allow them.
+    # Raises Mistake when the spec doesn't allow them, or a flag doesn't take its
+    # value.
     def self.parse: (Array[String] arguments) -> Request
 
     # The command's name, or rdoculous without one.
@@ -28,5 +29,18 @@ module RDoculous
 
     # The path of a settings file, as given, or nil.
     def config: () -> String?
+
+    # The method of GemSet::Outcomes that says whether a build has enough to
+    # publish: by default all the sites of a set, or with --keep-going, any.
+    def enough: () -> Symbol
+
+    # How many gems of a set to build at once: by default, as many as the computer
+    # has processors. Raises Mistake when the command line gives something else
+    # than a whole number, 1 or higher.
+    def jobs: () -> Integer
+
+    # The folder with the job of a build-gem command. Raises KeyError for any
+    # other command.
+    def folder: () -> String
   end
 end

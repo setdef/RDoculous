@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A folder through which a build and the process that builds one gem for it
+    # tell each other what they need to know.
+    class WorkFolder < Data
+      # Makes a folder for the job +number+ in +folder+.
+      def self.in: (String folder, Integer number) -> WorkFolder
+
+      # The folder's full path.
+      attr_reader path: String
+
+      # The folder at +path+.
+      def self.new: (path: String) -> instance
+
+      def initialize: (path: String) -> void
+
+      # The file with the job, which the build writes.
+      def job: () -> JsonFile
+
+      # The file with the result, which the process writes. A process that ends without
+      # one leaves none.
+      def report: () -> JsonFile
+
+      # The path of the file for what the process prints.
+      def log: () -> String
+
+      # Each line that the process printed.
+      def lines: () -> Array[String]
+
+      private
+
+      def file: (String name) -> String
+    end
+  end
+end

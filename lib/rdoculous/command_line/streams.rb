@@ -7,7 +7,7 @@
 
 module RDoculous
   class CommandLine
-    class Streams < Data.define(:out, :err)
+    class Streams < Data.define(:out, :err, :input)
       def console = Console.new(out:, err:)
 
       def say(text)

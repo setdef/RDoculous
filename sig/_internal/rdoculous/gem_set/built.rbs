@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A gem whose site was built. It satisfies _Outcome.
+    class Built < Data
+      # The gem's job.
+      attr_reader job: Job
+
+      # RDoc's counts, as a build of the gem alone ends with them. Empty for a
+      # site without trunk's docs.
+      attr_reader counts: String
+
+      # The outcome of +job+.
+      def self.new: (job: Job, counts: String) -> instance
+
+      def initialize: (job: Job, counts: String) -> void
+
+      # True.
+      def built?: () -> true
+
+      # Nothing.
+      def lines: () -> Array[String]
+
+      # What a build says of it.
+      def to_s: () -> String
+
+      # The entry that its site has.
+      def entries: (String _output) -> Array[Entry]
+
+      # Does nothing, since the site is whole.
+      def clear: () -> nil
+
+      # Has +console+ end with the counts, under the gem's name.
+      def count: (_Console console) -> void
+    end
+  end
+end

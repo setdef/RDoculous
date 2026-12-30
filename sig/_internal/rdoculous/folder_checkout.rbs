@@ -5,6 +5,7 @@ module RDoculous
   # The files of a project that git can't read, taken from its folder. Trunk is
   # its only version. It satisfies _Checkout.
   class FolderCheckout
+    @output: String
     @reason: String
 
     # The folder's files, as trunk's.
@@ -16,6 +17,12 @@ module RDoculous
 
     # The folder's real path.
     def root: () -> String
+
+    # The checkout of the folder at +path+ in this one.
+    def within: (String path) -> FolderCheckout
+
+    # Nothing, since the project is its folder alone.
+    def above: () -> Array[_Checkout]
 
     # Says on +console+ which folder the files are read from, and why.
     def announce: (_Console console) -> void

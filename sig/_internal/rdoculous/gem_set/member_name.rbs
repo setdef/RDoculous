@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The name of a gem, before anything of it is built.
+    class MemberName < Data
+      # The name that the settings give, or nil without one.
+      attr_reader given: String?
+
+      # The gem's folder.
+      attr_reader folder: GemFolder
+
+      # The gem's files now.
+      attr_reader head: _Revision
+
+      # The name of the gem in +folder+ with the files of +head+, whose settings
+      # call it +given+.
+      def self.new: (given: String?, folder: GemFolder, head: _Revision) -> instance
+
+      def initialize: (given: String?, folder: GemFolder, head: _Revision) -> void
+
+      # The name with the gem's RDoc options, or without them when RDoc can't read
+      # them.
+      def to_s: () -> String
+
+      private
+
+      def name: () -> ProjectName
+    end
+  end
+end

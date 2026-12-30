@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A site that is built right where it stays, in the hidden folder of a build of
+    # a set. It satisfies _Output.
+    class SiteInPlace < Data
+      # The folder's full path.
+      attr_reader path: String
+
+      # The site at +path+.
+      def self.new: (path: String) -> instance
+
+      def initialize: (path: String) -> void
+
+      # Yields the folder itself, and marks it as RDoc's output, so that a later
+      # build of the gem alone can write into it.
+      def write: () { (String folder) -> void } -> void
+
+      private
+
+      def mark: (Time started) { (String folder) -> void } -> void
+    end
+  end
+end

@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The settings that count for a gem, from its file and from that of its set.
+    class MemberLayers < Data
+      # The set.
+      attr_reader set: GemSet
+
+      # The settings in the gem's file.
+      attr_reader own: SettingsLayer
+
+      # The settings of the gem of +set+ whose file has +own+.
+      def self.new: (set: GemSet, own: SettingsLayer) -> instance
+
+      def initialize: (set: GemSet, own: SettingsLayer) -> void
+
+      # The line of each mistake that the gem's settings and those in the block of
+      # gems have only together.
+      def conflicts: () -> Array[String]
+
+      # Those that count: the gem's, then those in the block of gems, then what the
+      # set has for every gem.
+      def all: () -> SettingsLayers
+
+      private
+
+      def written: () -> SettingsLayers
+
+      def block: () -> SettingsLayer
+    end
+  end
+end

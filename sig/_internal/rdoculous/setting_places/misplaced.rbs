@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module SettingPlaces
+    # Settings that a file can't have. It satisfies SettingsFile::_ValueCheck.
+    class Misplaced < Data
+      # The names of the settings.
+      attr_reader names: Array[String]
+
+      # What a fault says, with %s in place of the setting's name.
+      attr_reader message: String
+
+      # The settings called +names+, whose faults say +message+.
+      def self.new: (names: Array[String], message: String) -> instance
+
+      def initialize: (names: Array[String], message: String) -> void
+
+      # A fault for each such setting at the top of +document+.
+      def faults: (_Nodes document) -> Array[Fault]
+
+      private
+
+      def fault: (Setting setting) -> Fault
+    end
+  end
+end

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What is wrong with the settings of a set and of its gems.
+    class Complaints < Data
+      # The set.
+      attr_reader set: GemSet
+
+      # The gems to look at.
+      attr_reader members: Members
+
+      # The complaints about the file of +set+, which must have gems, and about
+      # those of +members+.
+      def self.new: (set: GemSet, members: Members) -> instance
+
+      def initialize: (set: GemSet, members: Members) -> void
+
+      # Raises Error with the mistakes, unless there are none.
+      def stop: () -> void
+
+      # The line of each mistake, with the path of its file.
+      def to_a: () -> Array[String]
+
+      private
+
+      def alone: () -> Array[String]
+
+      def together: () -> Array[String]
+
+      def readable: () -> Array[Outside | MemberSettings]
+    end
+  end
+end

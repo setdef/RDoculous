@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The settings of a gem, from its file and from that of its set.
+    class MemberSettings < Data
+      # A copy with +file+ in place of the gem's settings file.
+      def with: (file: SettingsFile) -> MemberSettings
+
+      # The set.
+      attr_reader set: GemSet
+
+      # The gem's folder.
+      attr_reader folder: GemFolder
+
+      # The gem's settings file.
+      attr_reader file: SettingsFile
+
+      # The settings of the gem in +folder+ of +set+, whose own are in
+      # +file+.
+      def self.new: (set: GemSet, folder: GemFolder, file: SettingsFile) -> instance
+
+      def initialize: (set: GemSet, folder: GemFolder, file: SettingsFile) -> void
+
+      # The line of each mistake that the gem's file has by itself.
+      def complaints: () -> Array[String]
+
+      # Whether the values can be read, in the gem's file and in the set's.
+      def readable?: () -> bool
+
+      # Those that count: the gem's, then those in the block of gems, then what the
+      # set has for every gem.
+      def settings: () -> Settings
+
+      # The line of each mistake that the gem's settings and those in the block of
+      # gems have only together, with the gem's folder.
+      def conflicts: () -> Array[String]
+
+      private
+
+      def root_of_the_set: () -> _Canonical
+
+      def layers: () -> MemberLayers
+    end
+  end
+end

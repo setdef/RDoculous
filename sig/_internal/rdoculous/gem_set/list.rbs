@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The list of a set's gems, which leads to the site of each.
+    class List < Data
+      # RDoculous's template of the list.
+      TEMPLATE: IndexTemplate
+
+      # The folder with the files that the list loads.
+      FOLDER: SiteFolder
+
+      # The paths of RDoculous's script and of the libraries that it loads, by the
+      # names that a template knows them by.
+      SCRIPT: Hash[Symbol, String]
+
+      # The set.
+      attr_reader set: GemSet
+
+      # The gems that have a site.
+      attr_reader entries: Array[Entry]
+
+      # The list of +entries+, gems of +set+.
+      def self.new: (set: GemSet, entries: Array[Entry]) -> instance
+
+      def initialize: (set: GemSet, entries: Array[Entry]) -> void
+
+      # The settings of the set.
+      def settings: () -> Settings
+
+      # The page's template.
+      def template: () -> IndexTemplate
+
+      # The name of the set: that in its settings, or else that of its folder.
+      def name: () -> String
+
+      # The title of the list.
+      def title: () -> String
+
+      # The entries in the order of the gems' names.
+      def in_order: () -> Array[Entry]
+
+      # How the page is styled. Writes the set's style sheet, if any, into
+      # +folder+.
+      def style: (String folder) -> Theme::Style
+
+      # The canonical address of the page, or nil when pages don't give one.
+      def address: () -> String?
+    end
+  end
+end

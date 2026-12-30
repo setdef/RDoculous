@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Makes the sites of a set in a folder, from which they can be published at
+    # once.
+    class Stage < Data
+      # The set, whose settings have no mistake.
+      attr_reader set: GemSet
+
+      # What someone asks of the build.
+      attr_reader order: RDoculous::Build::Order
+
+      # A stage for the sites of +set+, as +order+ asks for them.
+      def self.new: (set: GemSet, order: RDoculous::Build::Order) -> instance
+
+      def initialize: (set: GemSet, order: RDoculous::Build::Order) -> void
+
+      # Makes in +folder+ all that there is to publish, and gives what came of each
+      # gem. Raises Error when too few gems were built.
+      def fill: (String folder) -> Outcomes
+
+      private
+
+      def extras: (Outcomes outcomes) -> Extras
+
+      def work: (String folder) -> Outcomes
+
+      def jobs: (String folder) -> Array[Job]
+
+      def origin: () -> Origin
+
+      def checked: (Outcomes outcomes) -> Outcomes
+
+      def refuse: (Outcomes outcomes) -> bot
+    end
+  end
+end

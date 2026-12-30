@@ -7,13 +7,15 @@
 
 module RDoculous
   class Console
+    PREFIX = "rdoculous: "
+
     def initialize(out:, err:)
       @out = out
       @err = err
       @endings = []
     end
 
-    def say(message) = @err.puts("rdoculous: #{message}")
+    def say(message) = @err.puts("#{PREFIX}#{message}")
 
     def end_with(text) = @endings << text
 

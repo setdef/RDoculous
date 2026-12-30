@@ -9,6 +9,9 @@ module RDoculous
       # The path in a version's docs of Aliki's style sheet.
       ALIKI_STYLE_SHEET: String
 
+      # The full path of Aliki's style sheet, as RDoc has it.
+      def self.aliki_style_sheet: () -> String
+
       # What a page of the default theme's docs in the folder +docs+ links.
       def self.of_aliki: (SiteFolder docs) -> HeadLinks
 

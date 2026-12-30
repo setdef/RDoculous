@@ -19,20 +19,18 @@ module RDoculous
 
     def initialize: (request: Request, folder: String, console: _Console) -> void
 
-    # Builds the site of the project that holds #folder, and ends the console's
-    # report, unless RDOCOPT has RDoc be quiet. Raises Error when it can't build.
+    # Builds the site of the project that holds #folder, or when the project is a
+    # set of gems, the site of each and their list. Ends the console's report,
+    # without RDoc's counts when RDOCOPT has RDoc be quiet. Raises Error when it
+    # can't build.
     def run: () -> void
 
     private
 
-    def build: (_Checkout checkout) -> void
+    def plan: (_Checkout checkout) -> Plan
 
-    def write: (Site site) -> void
-
-    def site: (_Checkout checkout) -> Site
+    def order: (_Checkout checkout) -> Order
 
     def output: () -> String
-
-    def settings_file: (_Checkout checkout) -> SettingsFile
   end
 end

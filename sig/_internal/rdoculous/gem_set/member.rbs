@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A gem of a set, with a site to itself.
+    class Member < Data
+      # The gem in +folder+ of +set+, with the settings in the file there.
+      def self.at: (GemSet set, GemFolder folder) -> Member
+
+      # The gem's files.
+      attr_reader checkout: _Checkout
+
+      # What the settings files say about the gem.
+      attr_reader written: MemberSettings
+
+      # The gem with the files of +checkout+ and the settings +written+.
+      def self.new: (checkout: _Checkout, written: MemberSettings) -> instance
+
+      def initialize: (checkout: _Checkout, written: MemberSettings) -> void
+
+      # The gem as someone who builds it alone sees it: with the files of +checkout+,
+      # and its settings in +file+.
+      def at_home: (_Checkout checkout, SettingsFile file) -> Member
+
+      # The gem's name: that in its settings, or else the title that trunk's RDoc
+      # options give, or else the name of its folder.
+      def name: () -> String
+
+      # The settings that count for the gem.
+      def settings: () -> Settings
+
+      # The gem as a project, to build its site.
+      def project: () -> Project
+
+      # The job to build its site in the folder +stage+, for a set that comes from
+      # +origin+.
+      def job: (String stage, Origin origin) -> Job
+
+      private
+
+      def folder: () -> GemFolder
+    end
+  end
+end

@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The settings of a set's file outside the block of gems.
+    class Outside < Data
+      # The names of the settings that are about the list, and about each gem
+      # that doesn't have its own.
+      FOR_EVERY_GEM: Array[String]
+
+      # Every setting of the file.
+      attr_reader layer: SettingsLayer
+
+      # The settings in +layer+.
+      def self.new: (layer: SettingsLayer) -> instance
+
+      def initialize: (layer: SettingsLayer) -> void
+
+      # Those that count for each gem, too.
+      def for_every_gem: () -> SettingsLayer
+
+      # The settings of the set itself, such as its name.
+      def settings: () -> Settings
+
+      # Whether the values can be read.
+      def readable?: () -> bool
+
+      # The line of each mistake that they have together.
+      def conflicts: () -> Array[String]
+
+      # Which site the list gives as canonical.
+      def canonical_root: () -> _Canonical
+
+      # The theme of the list.
+      def theme: () -> singleton(Theme)
+
+      # The project's template of the list, or else RDoculous's.
+      def list_template: () -> IndexTemplate
+
+      private
+
+      def layers: () -> SettingsLayers
+    end
+  end
+end

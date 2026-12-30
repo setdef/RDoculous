@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module SettingPlaces
+    # What a project's file can't have, when no set around the project has it. It
+    # satisfies SettingsFile::_ValueCheck.
+    module OfAProject
+      # A fault for each setting that +document+ can't have: with gems, those
+      # about one gem, and without, those about a list of gems.
+      def self.faults: (_Nodes document) -> Array[Fault]
+    end
+  end
+end

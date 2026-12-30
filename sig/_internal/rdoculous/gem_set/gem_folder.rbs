@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The folder of a gem.
+    class GemFolder < Data
+      # The path, from the set's root.
+      attr_reader path: String
+
+      # The folder at +path+.
+      def self.new: (path: String) -> instance
+
+      def initialize: (path: String) -> void
+
+      # The folder's name, which the folder of the gem's site has too.
+      def name: () -> String
+
+      # The settings file in +checkout+, that of the folder. Faults show its path
+      # from the set's root.
+      def settings_file: (_Checkout checkout) -> SettingsFile
+
+      # The gem's site in the folder +stage+.
+      def site: (String stage) -> GemSite
+
+      # +complaint+, with the folder that it is about.
+      def of: (String complaint) -> String
+    end
+  end
+end

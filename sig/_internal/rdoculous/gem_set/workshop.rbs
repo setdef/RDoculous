@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Where the gems of a set are built, several at once.
+    class Workshop < Data
+      # How many gems to build at once.
+      attr_reader size: Integer
+
+      # Where to report progress.
+      attr_reader console: _Console
+
+      # A place for +size+ builds at once, reported on +console+.
+      def self.new: (size: Integer, console: _Console) -> instance
+
+      def initialize: (size: Integer, console: _Console) -> void
+
+      # Builds a gem for each of +jobs+, which it starts in order, and gives what
+      # came of each, in that order.
+      def build: (Array[Job] jobs) -> Outcomes
+
+      private
+
+      def finish: (Array[Task] tasks) -> Outcomes
+    end
+  end
+end

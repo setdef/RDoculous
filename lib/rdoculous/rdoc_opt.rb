@@ -7,6 +7,8 @@
 
 module RDoculous
   module RDocOpt
+    def self.console(root, console) = quiet?(root) ? ConsoleWithoutEndings.new(console:) : console
+
     # RDoc looks for the folders in the options from the current one.
     def self.quiet?(root) = Dir.chdir(root) { RDoc::Options.new.parse([]).quiet }
   end

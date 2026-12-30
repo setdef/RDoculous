@@ -20,6 +20,10 @@ module RDoculous
     # alone in an array.
     def copy: (String folder) -> Array[String]
 
+    # Writes the file into +folder+ itself, and gives its full path there, alone in
+    # an array.
+    def copy_flat: (String folder) -> Array[String]
+
     # The template in the file.
     def template: () -> IndexTemplate
 

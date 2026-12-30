@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What the process that built a gem left behind when it ended without a
+    # result. It satisfies Task::_Ending.
+    class CutShort < Data
+      # The build of the gem.
+      attr_reader task: Task
+
+      # The status of the process.
+      attr_reader status: Process::Status
+
+      # The ending of +task+, whose process had +status+.
+      def self.new: (task: Task, status: Process::Status) -> instance
+
+      def initialize: (task: Task, status: Process::Status) -> void
+
+      # Nothing.
+      def messages: () -> Array[String]
+
+      # A gem that wasn't built. The reason is what the process printed, where the
+      # backtrace of a fault that nobody expected is.
+      def outcome: () -> NotBuilt
+
+      private
+
+      def reason: () -> String
+    end
+  end
+end

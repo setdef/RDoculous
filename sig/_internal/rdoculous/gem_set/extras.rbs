@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What a build of a set puts beside the sites: the list, and the files that
+    # all of them load.
+    class Extras < Data
+      # The set, whose settings have no mistake.
+      attr_reader set: GemSet
+
+      # The gems that have a site.
+      attr_reader entries: Array[Entry]
+
+      # What is beside the sites of +entries+, gems of +set+.
+      def self.new: (set: GemSet, entries: Array[Entry]) -> instance
+
+      def initialize: (set: GemSet, entries: Array[Entry]) -> void
+
+      # Writes it into the folder +stage+.
+      def write: (String stage) -> void
+
+      private
+
+      def list: () -> List
+    end
+  end
+end

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What a build of a set says at its end when something went wrong.
+    class Verdict < Data
+      # What came of each gem.
+      attr_reader all: Array[_Outcome]
+
+      # The verdict on the outcomes +all+.
+      def self.new: (all: Array[_Outcome]) -> instance
+
+      def initialize: (all: Array[_Outcome]) -> void
+
+      # The name of each gem that wasn't built, with what is wrong under it, and how
+      # many were; empty when every gem was built.
+      def complaints: () -> Array[String]
+
+      # How many gems were built.
+      def to_s: () -> String
+    end
+  end
+end

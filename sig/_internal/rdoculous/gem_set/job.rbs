@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # What a process has to know to build the site of one gem.
+    class Job < Data
+      include ByName
+
+      # The job of +values+, those of #values.
+      def self.from: (untyped values) -> Job
+
+      # The gem's name.
+      attr_reader name: String
+
+      # The path of the gem's folder, from the set's root.
+      attr_reader folder: String
+
+      # The folder for the gem's site.
+      attr_reader site: GemSite
+
+      # Where the set comes from.
+      attr_reader origin: Origin
+
+      # The job for the gem +name+ in +folder+ of the set of +origin+.
+      def self.new: (name: String, folder: String, site: GemSite, origin: Origin) -> instance
+                  | (**untyped) -> instance
+
+      def initialize: (name: String, folder: String, site: GemSite, origin: Origin) -> void
+                    | (**untyped) -> void
+
+      # What makes the job, by name, as JSON can have it.
+      def values: () -> Hash[Symbol, untyped]
+
+      # Builds the site, with progress reported on +console+. Raises Error when it
+      # can't.
+      def build: (_Console console) -> void
+
+      private
+
+      def project: () -> Project
+    end
+  end
+end

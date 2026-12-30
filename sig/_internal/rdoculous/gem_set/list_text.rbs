@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The list of a set's gems in Markdown, as its page's copy and as its llms.txt
+    # have it. It satisfies SiteFile::_Text.
+    class ListText < Data
+      # The list.
+      attr_reader list: List
+
+      # The file's name, which the file of each gem's site that it leads to has
+      # too.
+      attr_reader path: String
+
+      # The file +path+ of +list+.
+      def self.new: (list: List, path: String) -> instance
+
+      def initialize: (list: List, path: String) -> void
+
+      # The title, and a link to each gem's file, with its latest version and its
+      # summary.
+      def text: () -> String
+
+      private
+
+      def blocks: () -> Array[Commonmarker::Node]
+
+      def items: () -> MarkdownFiles::ItemList
+
+      def links: () -> Array[EntryLink]
+    end
+  end
+end

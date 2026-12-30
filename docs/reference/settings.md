@@ -42,6 +42,8 @@ RDoculous also reads [the options of RDoc in `.rdoc_options`](rdoc-options.md), 
 | [`version-index`](#version-index) | A template of yours for the front page | A plain list of versions |
 | [`check-links`](#check-links) | Whether a broken link fails the build | `#true` |
 | [`canonical-root`](#canonical-root) | The address that search engines should show | The `canonical_root` in [RDoc's options](rdoc-options.md#options-that-have-a-setting), or else none |
+| [`gems`](#gems) | Which folders are gems, each with a site | One site for the project |
+| [`gem-index`](#gem-index) | A template of yours for the list of gems | A plain list of gems |
 
 ## The project's root
 
@@ -52,12 +54,12 @@ In a Git repository, the project's root is the nearest folder with a `.config/rd
 - **A link out of the root leads to the repository's host,** [when that's GitHub, GitLab.com, or Codeberg](markdown.md#links-and-images).
 - **A release whose commit doesn't have the folder isn't on the site.** The build prints which release it leaves out.
 
-So a repository that holds several gems can have a site for each, built from a settings file in each gem's folder. [How to document a repository that holds several gems](../how-to/document-several-gems.md) has the steps.
+In a repository that holds several gems, [`gems`](#gems) in the settings at the root gives each a site. The root of a gem's site is the gem's folder.
 
 ## How RDoculous reads the file
 
 - **One file is for every version.** RDoculous reads the file as it is on disk, committed or not, and applies it to trunk and to every release, however old.
-- **A setting that takes the path of your file needs that file committed.** `style-sheet` and `version-index` use the file as it is in the commit that `HEAD` points to.
+- **A setting that takes the path of your file needs that file committed.** `style-sheet`, `version-index`, and `gem-index` use the file as it is in the commit that `HEAD` points to.
 - **Give each setting once,** except `exclude`, `hide`, `section`, and `call`, which you can repeat.
 - **Any mistake stops the build** before it writes a page. RDoculous prints the line of each one:
 
@@ -360,7 +362,7 @@ version-index "docs/.front-page.html.erb"
 <!-- SPDX-SnippetEnd -->
 
 > [!WARNING]
-> [RDoculous runs the Ruby in this template](../explanation/your-code.md#it-reads-and-doesnt-run) when it builds the site. It's the only file of your project whose code a build runs.
+> [RDoculous runs the Ruby in this template](../explanation/your-code.md#it-reads-and-doesnt-run) when it builds the site. It and [`gem-index`](#gem-index) are the only files of your project whose code a build runs.
 
 ## Links
 
@@ -389,3 +391,76 @@ canonical-root "https://example.com/docs/"
 <!-- SPDX-SnippetEnd -->
 
 Each page then gives its address under that root in a `<link rel="canonical">`. The address starts with `http` or `https`, and has no query or fragment. A build with this setting writes the latest version's docs twice, so it takes longer.
+
+## Several gems
+
+### `gems`
+
+Patterns of the folders that are gems, for a repository that holds several. [How to document a repository that holds several gems](../how-to/document-several-gems.md) has the steps.
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+name "Shop"
+theme "folio"
+
+gems "gems/*" "tools/shop-lint" {
+  versions "minor"
+  exclude "docs/contributors"
+}
+```
+<!-- SPDX-SnippetEnd -->
+
+With this setting, `rdoculous build` at the root builds [a site for each gem, and a list that leads to them](site.md#the-sites-of-several-gems). It doesn't build a site of the root's files.
+
+- **A gem is a folder that a pattern matches and that has a settings file,** `.config/rdoculous/config.kdl`. The file can be empty. The pattern has to match the folder's whole path from the root, as in [Patterns](#patterns), so `gems/*` doesn't match `gems/shop-cart/examples/app`.
+- **RDoculous leaves out any other folder that a pattern matches,** and prints it with the reason: it has no settings file, a symbolic link leads to it, or it's in another Git repository, as a submodule is. When no gem is left, the build stops.
+- **Each site is in a folder with the name of the gem's folder.** Two gems whose folders have one name stop the build, and so does a gem whose folder has the name of something that RDoculous puts beside the sites, such as `llms.txt`. Capitals don't make a name another one, since some disks ignore them.
+- **A pattern can't lead out of the root,** as `../*` does, or give the root itself.
+
+The block is optional. A setting in it works as if it were in each gem's file, so its paths and patterns start in the gem's folder. When the gem's file has the setting too:
+
+| Setting | What counts for the gem |
+| - | - |
+| [`exclude`](#exclude), [`hide`](#hide) | Both |
+| [`section`](#section) | Both, the gem's first. A page is in the first section that covers it, and the sidebar has the sections in this order. |
+| [`call`](#call) | Both, the gem's first |
+| Any other | The gem's |
+
+Where a setting can be:
+
+| Setting | In the root's file, outside the block | In the block | In a gem's file |
+| - | - | - | - |
+| `gems`, `gem-index` | Yes | No | No |
+| `name` | The name of the list | No | The gem's name |
+| `canonical-root` | The address of the list. Each gem's site is in its folder there. | No | The address of the gem's site |
+| `theme`, `style-sheet`, `version-index` | For the list and [for every gem](#for-every-gem) | Yes | Yes |
+| Any other | No | Yes | Yes |
+
+A setting in another place is a mistake. The build prints every mistake in any of the files, and stops before it writes a page.
+
+**In a gem's folder,** `rdoculous build` builds that gem alone, with the settings that the root's file has for it. [Its site can take the place of the one from a whole build.](site.md#one-gem-alone) [Outside a Git repository](site.md#outside-a-git-repository), it doesn't look for settings above the gem's folder, so there, build from the root: a gem built alone would have files on its site that only the root's file excludes.
+
+#### For every gem
+
+Outside the block, `theme`, `style-sheet`, and `version-index` are for each gem whose file and block don't have the setting, and their paths start at the root. `version-index` is the template of each gem's front page, and [`gem-index`](#gem-index) that of the list.
+
+### `gem-index`
+
+The path of an ERB template [to write the list of gems with](front-page-template.md#the-list-of-gems). It needs [`gems`](#gems).
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```kdl
+gem-index "docs/.gems.html.erb"
+```
+<!-- SPDX-SnippetEnd -->
+
+> [!WARNING]
+> [RDoculous runs the Ruby in this template](../explanation/your-code.md#it-reads-and-doesnt-run) when it builds the sites.

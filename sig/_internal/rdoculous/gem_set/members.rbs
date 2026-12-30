@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Gems of a set.
+    class Members < Data
+      # Each gem, in the order of the folders' paths.
+      attr_reader all: Array[Member]
+
+      # The gems +all+.
+      def self.new: (all: Array[Member]) -> instance
+
+      def initialize: (all: Array[Member]) -> void
+
+      # Each theme that one of them has.
+      def themes: () -> Array[singleton(Theme)]
+
+      # A job for each, in the order of their names, whose site goes into the folder
+      # +stage+, for a set that comes from +origin+.
+      def jobs: (String stage, Origin origin) -> Array[Job]
+
+      # What the settings files say about each.
+      def written: () -> Array[MemberSettings]
+    end
+  end
+end

@@ -5,6 +5,11 @@ module RDoculous
   # RDoc's options in the environment variable RDOCOPT, which every run of RDoc
   # reads.
   module RDocOpt
+    # The console for the build of the project in +root+: +console+, but without
+    # RDoc's counts when they are to be left out. Call it once for a build, as
+    # .quiet?.
+    def self.console: (String root, _Console console) -> _Console
+
     # Whether they have RDoc be quiet, for the project in +root+. Every run of
     # RDoculous's is, so this is the only place that can tell. Has RDoc print, on
     # standard error, the options that it doesn't know, unless it is to be quiet:

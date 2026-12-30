@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to fix a build that stops
 
-When a build stops, RDoculous prints the reason last, and leaves your old site as it was. Find the message here by its words. If the build works but the site is wrong, [go to the end of this page](#when-the-build-works-but-the-site-is-wrong).
+When a build stops, RDoculous prints the reason last, and leaves your old site as it was. In a build of [several gems](document-several-gems.md), the reasons come under the name of each gem that failed. Find the message here by its words. If the build works but the site is wrong, [go to the end of this page](#when-the-build-works-but-the-site-is-wrong).
 
 ## "links to …, which leads nowhere"
 
@@ -133,6 +133,13 @@ The rest of the line is Git's reason. These two are common:
 ## A line of your front page template
 
 A message that starts with the path of your template, such as `docs/.front-page.html.erb:12:`, is an error in its Ruby. [The front page template](../reference/front-page-template.md) has what a template can use.
+
+## "its build ended early"
+
+RDoculous builds each of several gems in a process, and the process of this gem ended before it had a result. What it printed comes before this line:
+
+- **Nothing, or `Killed`, with `SIGKILL` in this line:** the computer may have run out of memory, and the system ended the process. Build fewer gems at once, with [`--jobs`](../reference/command.md#--jobs-n).
+- **A Ruby backtrace:** see the next section.
 
 ## A Ruby backtrace
 

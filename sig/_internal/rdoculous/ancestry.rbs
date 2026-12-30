@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # A folder of a repository, and each one above it in the repository.
+  class Ancestry < Data
+    # The top folder of the repository.
+    attr_reader top: String
+
+    # The folder.
+    attr_reader folder: Pathname
+
+    # +folder+ and those above it, up to +top+.
+    def self.new: (top: String, folder: Pathname) -> instance
+
+    def initialize: (top: String, folder: Pathname) -> void
+
+    # The full path of each that has a settings file, committed or not, the nearest
+    # first, and #top last.
+    def with_settings: () -> Array[String]
+
+    private
+
+    def all: () -> Array[Pathname]
+
+    def root?: (Pathname folder) -> bool
+  end
+end

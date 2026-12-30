@@ -42,6 +42,10 @@ module RDoculous
 
     def initialize: (name: String?, check_links: bool, appearance: Appearance, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, releases: ReleaseSettings, canonical_root: _Canonical) -> void
 
+    # The settings of a site in the folder +name+ of the one that +root+ gives as
+    # canonical. A canonical site in the settings counts over that one.
+    def beneath: (_Canonical root, String name) -> Settings
+
     # Whether a broken link stops a build.
     def check_links?: () -> bool
 

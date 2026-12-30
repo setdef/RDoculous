@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Which settings a file can have, by what the file is about.
+  module SettingPlaces
+    # Finds, in the file of a set of gems, the settings that are about one gem.
+    OF_ONE_GEM: Misplaced
+
+    # Finds, in the file of a gem, the settings that are about a whole set.
+    OF_THE_SET: Misplaced
+
+    # Finds the setting for a list of gems, in a file without gems.
+    LIST: Misplaced
+  end
+end

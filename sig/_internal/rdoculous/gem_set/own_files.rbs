@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The files that the list loads and that otherwise only a version's folder
+    # has. They satisfy _SitePart.
+    class OwnFiles < Data
+      # The theme of the list.
+      attr_reader theme: singleton(Theme)
+
+      # The files for a list with +theme+.
+      def self.new: (theme: singleton(Theme)) -> instance
+
+      def initialize: (theme: singleton(Theme)) -> void
+
+      # The root of the folder that they go into.
+      def folder: () -> SiteFolder
+
+      # Copies them into the folder +site+.
+      def write: (String site) -> void
+
+      private
+
+      def files: () -> Hash[String, String]
+
+      def named: () -> Hash[String, String]
+    end
+  end
+end

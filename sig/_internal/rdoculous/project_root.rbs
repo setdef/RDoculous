@@ -24,10 +24,14 @@ module RDoculous
     # not, from the folder up to #top, or else #top.
     def path: () -> String
 
+    # The full path of every other such folder above the root, the nearest first,
+    # and #top last.
+    def above: () -> Array[String]
+
     private
 
-    def folder: () -> Pathname
+    def roots: () -> Array[String]
 
-    def root?: (Pathname folder) -> bool
+    def folder: () -> Pathname
   end
 end

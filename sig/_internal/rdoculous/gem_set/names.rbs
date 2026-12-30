@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The names of the folders that the sites of a set's gems get.
+    class Names < Data
+      # A rule for the names.
+      interface _Rule
+        # What to say of each name that breaks the rule. +folders+ has the paths of
+        # the gems' folders, by the name of each, in lowercase.
+        def broken_by: (Hash[String, Array[String]] folders) -> Array[String]
+      end
+
+      # Every rule.
+      RULES: Array[_Rule]
+
+      # The set.
+      attr_reader set: GemSet
+
+      # The names of the sites of the gems of +set+.
+      def self.new: (set: GemSet) -> instance
+
+      def initialize: (set: GemSet) -> void
+
+      # The line of the gems setting for each name that breaks a rule.
+      def complaints: () -> Array[String]
+
+      private
+
+      def faults: () -> Array[Fault]
+
+      def wrong: () -> Array[String]
+
+      def by_name: () -> Hash[String, Array[String]]
+    end
+  end
+end

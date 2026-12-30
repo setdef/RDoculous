@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Request
+    # How many gems a build works on at once.
+    class Jobs < Data
+      # The number as the command line gives it.
+      attr_reader text: String
+
+      # The number in +text+.
+      def self.new: (text: String) -> instance
+
+      def initialize: (text: String) -> void
+
+      # The number. Raises Mistake when +text+ isn't a whole number, 1 or higher.
+      def to_i: () -> Integer
+    end
+  end
+end

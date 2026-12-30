@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # A gem can't have the name of what is beside the sites. It satisfies Names::_Rule.
+    module TakenName
+      # The names of what is beside the sites.
+      TAKEN: Array[String]
+
+      # What to say of each name that breaks the rule.
+      def self.broken_by: (Hash[String, Array[String]] folders) -> Array[String]
+    end
+  end
+end

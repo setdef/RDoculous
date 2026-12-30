@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # Runs tasks, as many at once as it has places.
+    class Crew
+      # Work that goes on by itself.
+      interface _Worker
+        # Has the work end as soon as it can, without waiting for it.
+        def stop: () -> void
+
+        # Waits until the work has ended, and gives its status.
+        def wait: () -> Process::Status
+      end
+
+      # Something to do.
+      interface _Task
+        # Starts the work.
+        def start: () -> _Worker
+
+        # The same for equal tasks, since a crew finds a task by it.
+        def hash: () -> Integer
+
+        # Whether +other+ is the same task.
+        def eql?: (untyped other) -> bool
+      end
+
+      # Whom the crew tells how far it is.
+      interface _Progress
+        # +task+ is about to start.
+        def started: (untyped task) -> void
+
+        # +task+ has ended, with +status+.
+        def ended: (untyped task, Process::Status status) -> void
+
+        # Someone stops the crew.
+        def stopping: () -> void
+      end
+
+      @shift: Shift
+      @progress: _Progress
+
+      # A crew that does +size+ tasks at once, and tells +progress+.
+      def initialize: (Integer size, _Progress progress) -> void
+
+      # Does +tasks+, which it starts in order. When a signal or an error comes,
+      # stops the work that is going on, and waits until it has ended.
+      def work_through: (Array[_Task] tasks) -> void
+
+      private
+
+      def start_some: (Array[untyped] waiting) -> bool
+
+      def start: (untyped task) -> void
+
+      def finish_one: () -> void
+    end
+  end
+end

@@ -21,6 +21,9 @@ module RDoculous
     @err: IO | StringIO
     @endings: Array[String]
 
+    # What comes before each message.
+    PREFIX: String
+
     # The console with the standard output +out+ and the standard error +err+.
     def initialize: (out: IO | StringIO, err: IO | StringIO) -> void
 

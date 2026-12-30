@@ -2,6 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module RDoculous
+  # What has options for RDoc, such as a version.
+  interface _Optioned
+    # The options in its .rdoc_options.
+    def rdoc_options: () -> RDocOptions
+  end
+
   # What the pages of a project's site call it.
   class ProjectName < Data
     # The name that the settings give, or nil without one.
@@ -21,7 +27,7 @@ module RDoculous
 
     # The name in the docs of +version+: its RDoc options' title, when they have
     # one, takes the place of the fallback.
-    def in: (_Version version) -> ProjectName
+    def in: (_Optioned version) -> ProjectName
 
     # The name.
     def to_s: () -> String

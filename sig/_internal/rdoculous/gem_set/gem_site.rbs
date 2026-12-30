@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The folder of a gem's site, among those of its set.
+    class GemSite < Data
+      # The folder's full path.
+      attr_reader path: String
+
+      # The site at +path+.
+      def self.new: (path: String) -> instance
+
+      def initialize: (path: String) -> void
+
+      # The folder's name.
+      def name: () -> String
+
+      # The folder of the same name in +folder+.
+      def in: (String folder) -> GemSite
+
+      # What a list says about the gem, as the site has it, alone in an array, or
+      # an empty one when there is no site. +gem+ is the gem's name now.
+      def entries: (String gem) -> Array[Entry]
+
+      # Deletes what there is of the site, or it would replace pages of the site
+      # from before.
+      def clear: () -> void
+
+      # Where the site is built into.
+      def output: () -> SiteInPlace
+
+      private
+
+      def written?: () -> bool
+    end
+  end
+end
