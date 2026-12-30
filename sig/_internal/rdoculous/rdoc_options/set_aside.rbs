@@ -3,40 +3,38 @@
 
 module RDoculous
   class RDocOptions
-    # An option that a site has only one value for, whatever a project's options
-    # give.
+    # What a site has in place of an option, whatever a person gives.
     class SetAside < Data
-      # The option's name, as the file has it.
-      attr_reader option: String
-
-      # The value that the project's options give, or nil without one.
-      attr_reader value: String?
-
       # The value that a site has.
-      attr_reader followed: String
+      attr_reader followed: (String | bool)
 
       # Why a site has that value, as a clause.
       attr_reader reason: String
 
-      # The option +option+, with +value+ in the project's options and +followed+
-      # on a site, for +reason+.
-      def self.new: (String option, String? value, String followed, String reason) -> instance
+      # The value +followed+ on a site, for +reason+.
+      def self.new: (String | bool followed, String reason) -> instance
+                  | (followed: String | bool, reason: String) -> instance
 
-      def initialize: (option: String, value: String?, followed: String, reason: String) -> void
+      def initialize: (followed: String | bool, reason: String) -> void
 
-      # A sentence for each option that +options+ give another value than a site
-      # has.
+      # That the build leaves out +given+, the option as the person gave it and
+      # where, and why. Nil when +value+, the option's value, is what a site has,
+      # or is missing.
+      def note: (untyped value, String given) -> String?
+
+      # A site's theme.
+      THEME: SetAside
+
+      # The encoding of a site's pages.
+      ENCODING: SetAside
+
+      # A sentence for each option that +options+, those of .rdoc_options, give
+      # another value than a site has.
       def self.notes: (RDoc::Options options) -> Array[String]
 
-      # The generator, which stands for RDoc's theme.
-      def self.theme: (RDoc::Options options) -> SetAside
+      private def self.theme: (RDoc::Options options) -> String?
 
-      # The encoding of the pages.
-      def self.encoding: (RDoc::Options options) -> SetAside
-
-      # What a site leaves out and why. Nil when the project's options have the
-      # value that a site has, or none.
-      def note: () -> String?
+      private def self.encoding: (RDoc::Options options) -> String?
     end
   end
 end

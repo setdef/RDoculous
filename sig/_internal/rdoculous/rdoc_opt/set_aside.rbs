@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module RDocOpt
+    # What of RDOCOPT a site can't follow.
+    module SetAside
+      # HTML pages, which a site has in place of docs for ri.
+      HTML: RDocOptions::SetAside
+
+      # A written site, which a build has in place of another output of RDoc's.
+      WRITTEN: RDocOptions::SetAside
+
+      # Each option that has RDoc do something other than write a site, by its
+      # flag, with the method of the options that says whether a run has it.
+      OF_ANOTHER_OUTPUT: Hash[String, Symbol]
+
+      # The flag that asked for ri's docs, by the folder that it has RDoc write
+      # them in. --ri has any other.
+      FLAGS_OF_RI: Hash[String?, String]
+
+      # A sentence for each option that a site can't follow among +options+,
+      # which are those of RDOCOPT alone.
+      def self.of: (RDoc::Options options) -> Array[String]
+
+      private def self.generator: (RDoc::Options options) -> String?
+
+      private def self.flag_of_ri: (RDoc::Options options) -> String
+
+      private def self.encoding: (RDoc::Options options) -> String?
+
+      private def self.other_outputs: (RDoc::Options options) -> Array[String?]
+    end
+  end
+end

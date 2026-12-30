@@ -7,14 +7,26 @@
 
 module RDoculous
   class RDocOptions
-    class SetAside < Data.define(:option, :value, :followed, :reason)
-      def self.notes(options) = [theme(options), encoding(options)].filter_map(&:note)
+    class SetAside < Data.define(:followed, :reason)
+      def note(value, given) = ("leaving out #{given}, since #{reason}" unless [nil, followed].include?(value))
 
-      def self.theme(options) = new("generator_name", options.generator_name, "aliki", "RDoculous has themes of its own")
+      THEME = new(followed: "aliki", reason: "RDoculous has themes of its own")
 
-      def self.encoding(options) = new("encoding", options.encoding&.name, "UTF-8", "a site's pages are in UTF-8")
+      ENCODING = new(followed: "UTF-8", reason: "a site's pages are in UTF-8")
 
-      def note = ("leaving out #{option}: #{value} in #{PATH}, since #{reason}" unless [nil, followed].include?(value))
+      def self.notes(options) = [theme(options), encoding(options)].compact
+
+      def self.theme(options)
+        name = options.generator_name
+        THEME.note(name, "generator_name: #{name} in #{PATH}")
+      end
+
+      def self.encoding(options)
+        name = options.encoding&.name
+        ENCODING.note(name, "encoding: #{name} in #{PATH}")
+      end
+
+      private_class_method :theme, :encoding
     end
   end
 end

@@ -8,28 +8,24 @@ module RDoculous
     # The variable's name.
     NAME: String
 
-    # +options+, with what RDOCOPT has and then +arguments+, which count over it.
+    # +options+, with what of RDOCOPT a site can follow, and then +arguments+,
+    # which count over it.
     # An option of the variable's that lacks its value takes none of +arguments+.
     # Prints nothing of what RDoc doesn't know in the variable. Not for use in
     # threads.
     def self.parse: (RDoc::Options options, Array[String] arguments) -> RDoc::Options
 
     # The console for the build of the project in +root+: +console+, but without
-    # RDoc's counts when they are to be left out. Call it once for a build, as
-    # .quiet?.
+    # RDoc's counts when RDOCOPT has RDoc be quiet. Every run of RDoculous's is,
+    # so this is the only place that can tell. Says on +console+ which of the
+    # variable's options a site can't follow, and has RDoc print, on standard
+    # error, those that it doesn't know, unless it is to be quiet: call it once
+    # for a build. Raises Error when RDoc refuses an option, or exits at one.
+    # Not for use in threads.
     def self.console: (String root, _Console console) -> _Console
 
-    # Whether they have RDoc be quiet, for the project in +root+. Every run of
-    # RDoculous's is, so this is the only place that can tell. Has RDoc print, on
-    # standard error, the options that it doesn't know, unless it is to be quiet:
-    # call it once for a build. Raises Error when RDoc refuses an option, or
-    # exits at one. Not for use in threads.
-    def self.quiet?: (String root) -> bool
+    private def self.read: (String root) -> RDoc::Options
 
-    private
-
-    def self.read: (String root) -> RDoc::Options
-
-    def self.apart: [T] () { () -> T } -> T
+    private def self.apart: [T] () { () -> T } -> T
   end
 end

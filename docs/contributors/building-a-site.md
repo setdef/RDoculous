@@ -46,6 +46,8 @@ RDoc reads the variable as the start of whatever command line it parses. An opti
 
 That first reading of the variable is also where a build stops at what RDoc refuses. It happens in the process that the person started, before anything is written, so they read the reason once, however many versions and gems the build has. RDoc exits at some options, such as `--help`, and a build that exited with it would report success without a site, so `RDocOpt::Refusal` turns the exit into an error too.
 
+An option that a site can't follow is taken back after RDoc has read it, by what it set, and the variable's words are never searched for flags. RDoc lets a person shorten a flag or join short ones, and an option that a later RDoc adds has to reach RDoc without a change here.
+
 In a git repository, the project's root can be a folder, so that each gem of a repository that holds several can have a site. `GitCheckout.at` finds that folder once, and git then runs there: it lists the folder's files alone, by their paths from it, in every version. So nothing else asks whether the root is the repository's.
 
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what `.gitattributes` marks `export-ignore`, as a project may mark `doc/`. Every read of a version's files takes its paths from one listing of the tree, since `HEAD` could move between two.

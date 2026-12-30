@@ -13,7 +13,7 @@ module RDoculous
       OF_ANOTHER_ENCODING: Hash[String, untyped]
 
       # Those of a run that starts with +options+.
-      def self.of: (RDoc::Options options) -> Hash[String, untyped]
+      def self.of: (_Settled options) -> Hash[String, untyped]
     end
   end
 end

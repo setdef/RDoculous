@@ -76,6 +76,36 @@ RDOCOPT="--exclude vendor --show-hash" rdoculous build
 
 They count over the options in `.rdoc_options`, and [a setting](#options-that-have-a-setting) counts over both. As in the file, `--exclude` matches [the path from the project's root](#options-that-differ-on-your-site). With `--quiet`, a build doesn't print [RDoc's counts](command.md#output), and still prints its progress and its errors. An option at the end of the variable that lacks its value, such as `--main`, is ignored, and the build prints "invalid options: --main", as `rdoc` does.
 
+### Options that a site can't follow
+
+A build leaves out each option in this table, and prints a line that says which and why, once for all versions:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+rdoculous: leaving out --encoding ISO-8859-1 in RDOCOPT, since a site's pages are in UTF-8
+```
+<!-- SPDX-SnippetEnd -->
+
+The line has the option's long name, also when the variable has a short one, such as `-C` for `--coverage-report`.
+
+| In `RDOCOPT` | What your site has |
+| - | - |
+| `--format` with a format other than `aliki` or `ri` | One of [RDoculous's themes](settings.md#theme) |
+| `--ri`, `--ri-site`, `--format ri` | HTML pages, and no docs for `ri` |
+| `--encoding` with an encoding other than UTF-8 | Pages in UTF-8 |
+| `--pipe` | Pages of your project's files, not of what's on standard input |
+| `--dry-run`, `--coverage-report` | Its files, written. [RDoc's counts](command.md#output) show how much of your code has comments. |
+| `--server` | Its files, written, for a web server of your choice |
+| `--write-options` | Its files, written. `rdoc --write-options` writes `.rdoc_options`. |
+
+`--op`, `--root`, and `--template` have no effect, and the build says nothing of them. The site goes into the folder that [`--output`](command.md) gives, and its docs are of [the project's root](settings.md#the-projects-root).
+
+### Options that stop a build
+
 A build stops with status 1, and leaves the output folder as it was, in two cases:
 
 - **RDoc refuses an option or a value,** as with `--format nope` or `--exclude [`:

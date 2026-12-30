@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What SiteOptions needs of the options of a run.
+  interface _Settled
+    # Puts the values in +map+, by the names that .rdoc_options has for them, in
+    # place of the options'.
+    def override: (Hash[String, untyped] map) -> void
+
+    # The encoding of the pages.
+    def encoding: () -> ::Encoding?
+  end
+
+  # What RDoculous adds to RDoc's options, so that a run of RDoc's writes a site.
+  module SiteOptions : _Settled
+    @write_options: bool
+
+    # Whether RDoc is to write its options to a file, in place of docs.
+    def writes_options?: () -> bool
+
+    # Takes back each option that a site can't follow, and gives what a site has
+    # in its place.
+    def keep_to_a_site: () -> void
+  end
+end

@@ -19,6 +19,16 @@ class RDocOptTest < Minitest::Test
     "vendor/cup.rb" => "# A cup.\nclass Cup\nend\n",
   }.freeze
 
+  LEFT_OUT = [
+    "--ri in RDOCOPT, since a site's pages are in HTML",
+    "--encoding ISO-8859-1 in RDOCOPT, since a site's pages are in UTF-8",
+    "--pipe in RDOCOPT, since a build writes a site",
+    "--dry-run in RDOCOPT, since a build writes a site",
+    "--coverage-report in RDOCOPT, since a build writes a site",
+    "--server in RDOCOPT, since a build writes a site",
+    "--write-options in RDOCOPT, since a build writes a site",
+  ].freeze
+
   def setup
     @before = ENV["RDOCOPT"]
     @repository = Repository.new.write(FILES).commit(tag: "v1.0.0")
@@ -81,6 +91,14 @@ class RDocOptTest < Minitest::Test
   end
 
   def test_stops_at_an_option_that_ends_rdoc_before_it_reads_a_file = ["--help", "--version", "--no-ignore-invalid --tea"].each { assert_ended(it) }
+
+  def test_builds_the_site_without_what_it_can_t_follow_and_says_so_once_for_all_versions
+    build("--ri --encoding ISO-8859-1 --pipe --dry-run --coverage-report --server --write-options")
+
+    assert_equal LEFT_OUT.map { "rdoculous: leaving out #{it}\n" }, @err.string.lines.grep(/leaving out/)
+    assert_equal [%w[Cup.html Shop.html], %w[Cup.html Shop.html]], [classes("trunk"), classes("v1.0")]
+    assert_match(/charset="UTF-8"/i, File.read(path("trunk/Shop.html")))
+  end
 
   def test_titles_the_pages_with_the_title_in_the_options = build("--title Tea").then { assert_equal "class Shop - Tea trunk", title }
 
