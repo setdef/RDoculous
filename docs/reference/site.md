@@ -32,7 +32,7 @@ With [`gems`](settings.md#gems) in the settings, the output folder has a site fo
 
 | Path | Contents |
 | - | - |
-| `index.html` | The list of the gems, with each one's name, its summary, and its latest version, in the order of the names |
+| `index.html` | The list of the gems, with each one's name, its latest version, and the summary that this version's gemspec has, in the order of the names |
 | `shop-cart/` | The site of the gem in the folder `shop-cart`, with the folders above; one for each gem |
 | `rdoculous-X.Y.Z/` | What the pages of all the sites load: the scripts that draw math and diagrams, about 6.5 MB, and the files of the themes that you use. `X.Y.Z` is the version of RDoculous. |
 | `llms.txt`, `index.md` | The list of the gems, for AI agents |

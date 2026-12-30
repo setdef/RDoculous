@@ -160,7 +160,7 @@ Each of `gems` has:
 | Method | Value | An example |
 | - | - | - |
 | `name` | The gem's name | `"shop-cart"` |
-| `summary` | The summary in [its gemspec](site.md#files-for-ai-agents), or `nil` | `"Fills a cart"` |
+| `summary` | The summary in [its gemspec](site.md#files-for-ai-agents), as the version in `latest_version` has it, or `nil` | `"Fills a cart"` |
 | `latest_version` | The latest version that its site has, or `"trunk"` before the first release. It's `nil` when [`--keep-going`](command.md#--keep-going) kept a site without `rdoculous.json`, as from a script. | `"v1.2.3"` |
 | `href` | The path of its site's first page, with the escapes of a URL | `"shop-cart/index.html"` |
 | `folder` | The name of its site's folder | `"shop-cart"` |

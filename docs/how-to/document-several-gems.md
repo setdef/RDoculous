@@ -117,8 +117,8 @@ A gem's file can add to the block. When both have an `exclude`, both count, so a
 For each gem, [the list](../reference/site.md#the-sites-of-several-gems) has:
 
 - **Its name,** from [`name`](../reference/settings.md#name) in the gem's settings, or else the name of its folder. If `shop-cart` is in `gems/cart`, add `name "shop-cart"` to its file.
-- **Its summary,** from [the gemspec in its folder](../reference/site.md#files-for-ai-agents).
 - **Its latest version.**
+- **Its summary,** from [the gemspec in its folder](../reference/site.md#files-for-ai-agents), as that version has it. A summary that you write after a release shows with the next one. Before the first release, the list has the summary of your last commit.
 
 To have your website's header there, or another order, [write the page with a template of yours](../reference/front-page-template.md#the-list-of-gems).
 
