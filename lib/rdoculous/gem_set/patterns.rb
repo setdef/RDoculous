@@ -10,6 +10,8 @@ module RDoculous
     class Patterns < Data.define(:all)
       def self.of(texts) = new(all: texts.map { Pattern.new(text: it) })
 
+      def usable? = all.any? && all.all?(&:inside?)
+
       def cover?(folder) = all.any? { it.cover?(folder) }
 
       def in(root) = all.flat_map { it.in(root) }.uniq.sort

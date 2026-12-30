@@ -134,6 +134,14 @@ class GemSetTest < Minitest::Test
     assert_match(%r{\A\.\./\.\./\.\./\.config/rdoculous/config\.kdl isn't KDL}, assert_raises(RDoculous::Error) { around("shop/gems/api") }.message)
   end
 
+  def test_is_around_the_folders_of_every_gems_setting_so_that_a_second_one_stops_the_build
+    write(%(gems "gems/*"\ngems "libs/*"\n))
+    @repository.gem("libs/api", "").commit
+
+    assert_equal([@repository.root] * 2, %w[gems/cart libs/api].map { around(it)&.set&.root })
+    assert_match(/:2: gems is given 2 times/, complaints.first)
+  end
+
   def test_isn_t_around_a_folder_outside_a_repository = Dir.mktmpdir do |folder|
     FileUtils.mkdir_p(File.join(folder, "gems/cart/.config/rdoculous"))
     FileUtils.mkdir_p(File.join(folder, ".config/rdoculous"))

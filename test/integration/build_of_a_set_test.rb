@@ -197,6 +197,30 @@ class BuildOfASetTest < Minitest::Test
     assert_equal [1, [".config/rdoculous/config.kdl:2: RDoculous has no setting named nmae"]], [status, said.grep_v(/\Areading/)]
   end
 
+  def test_prints_the_mistakes_of_the_root_s_file_alone_when_what_gems_takes_is_wrong = changing(GemRepository.of(%(gems "gems/*"\n), cart: "nope 1\n")) do |repository|
+    repository.gem("tool", "").commit
+    ['"."', '""', "7", "", '"gems/*" "../*"'].product([[".", ""], ["gems/cart", "../../"], ["tool", "../"]]).each do |taken, (folder, up)|
+      repository.write(GemRepository::SETTINGS => "gems #{taken}\n")
+      status, _, said = repository.rdoculous("build", folder:)
+
+      assert_equal [1, ["#{up}.config/rdoculous/config.kdl:1: gems takes"]], [status, said.map { it[/\A\S+ gems takes/] || it }], "gems #{taken} in #{folder}"
+    end
+    assert_empty %w[tmp gems/cart/tmp tool/tmp].select { repository.exist?(it) }
+  end
+
+  def test_prints_every_mistake_of_the_root_s_file_beside_a_wrong_gems = changing(GemRepository.of(%(style-sheet "nope.css"\ntags "v*"\ngems "."\n), cart: "nope 1\n")) do |repository|
+    lines = [".", "gems/cart"].map { |folder| repository.rdoculous("build", folder:).last.map { it[%r{\A(?:\.\./\.\./)?\.config/rdoculous/config\.kdl:\d: [\w-]+}] } }
+
+    assert_equal ["1: style-sheet", "2: tags", "3: gems"].map { ".config/rdoculous/config.kdl:#{it}" }, lines.first
+    assert_equal lines.first.map { "../../#{it}" }, lines.last
+  end
+
+  def test_builds_a_gem_with_the_file_that_config_gives_whatever_the_root_s_gems_takes = changing(GemRepository.of(%(gems "."\n), cart: "")) do |repository|
+    repository.write("mine.kdl" => "").commit
+
+    assert_equal 0, repository.rdoculous("build", "--config", "../../mine.kdl", folder: "gems/cart").first
+  end
+
   def test_takes_the_file_that_config_gives_in_place_of_the_folder_s = changing(GemRepository.of(%(name "Shop"\ngems "gems/*"\n), cart: %(name "a cart"\n))) do |repository|
     repository.write("set.kdl" => %(name "Given"\ngems "gems/*" {\n  versions "trunk"\n}\n), "gem.kdl" => %(name "given cart"\n))
     repository.rdoculous("build", "--config", "set.kdl")

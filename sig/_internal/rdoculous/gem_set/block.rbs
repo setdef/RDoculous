@@ -13,10 +13,11 @@ module RDoculous
 
       def initialize: (layer: SettingsLayer) -> void
 
-      # The setting.
+      # The setting, or the first when the file has more than one, by mistake.
       def setting: () -> Setting
 
-      # The patterns of the gems' folders, from the set's root.
+      # The patterns of the gems' folders, from the set's root. When the file has
+      # gems more than once, by mistake, they are those of every one.
       def patterns: () -> Patterns
 
       # Whether a pattern matches +folder+, the whole path of a folder.

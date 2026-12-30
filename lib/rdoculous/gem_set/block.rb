@@ -10,7 +10,7 @@ module RDoculous
     class Block < Data.define(:layer)
       def setting = named.fetch(0)
 
-      def patterns = Patterns.of(setting.strings)
+      def patterns = Patterns.of(named.flat_map(&:strings))
 
       def cover?(folder) = patterns.cover?(folder)
 

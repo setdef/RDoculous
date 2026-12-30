@@ -16,6 +16,10 @@ module RDoculous
 
       def initialize: (all: Array[Pattern]) -> void
 
+      # Whether they say which folders are gems: there is one or more, and each is
+      # Pattern#inside? the set's root.
+      def usable?: () -> bool
+
       # Whether one of them matches +folder+, the whole path of a folder.
       def cover?: (String folder) -> bool
 

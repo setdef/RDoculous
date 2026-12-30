@@ -420,6 +420,7 @@ With this setting, `rdoculous build` at the root builds [a site for each gem, an
 - **RDoculous leaves out any other folder that a pattern matches,** and prints it with the reason: it has no settings file, a symbolic link leads to it, or it's in another Git repository, as a submodule is. When no gem is left, the build stops.
 - **Each site is in a folder with the name of the gem's folder.** Two gems whose folders have one name stop the build, and so does a gem whose folder has the name of something that RDoculous puts beside the sites, such as `llms.txt`. Capitals don't make a name another one, since some disks ignore them.
 - **A pattern can't lead out of the root,** as `../*` does, or give the root itself.
+- **When what `gems` takes is wrong,** such as `"."`, `""`, or `7`, RDoculous can't tell which folders are gems. The build then prints the mistakes in the root's file alone and stops, at the root and in every folder below it. A gem built without the settings that the gems share could have files on its site that they leave out.
 
 The block is optional. A setting in it works as if it were in each gem's file, so its paths and patterns start in the gem's folder. When the gem's file has the setting too:
 

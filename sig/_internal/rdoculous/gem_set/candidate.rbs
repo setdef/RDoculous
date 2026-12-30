@@ -17,12 +17,15 @@ module RDoculous
       def initialize: (checkout: _Checkout, file: SettingsFile) -> void
 
       # The set, or nil when the file has no gems. Raises Error when the file isn't
-      # KDL in UTF-8.
+      # KDL in UTF-8, and, with the line of each mistake in the file, when what gems
+      # takes doesn't say which folders are gems.
       def set: () -> GemSet?
 
       private
 
-      def gems?: () -> bool
+      def mistakes: () -> Array[String]
+
+      def patterns: () -> Array[Patterns]
     end
   end
 end
