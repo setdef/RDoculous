@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Each release from 0.16.0 on has RDoculous as gems too, among the files on its page on GitHub and in its `SHA256SUMS`. There's one for each system that the release has an app for, with the app and its Ruby inside, and one for other systems, such as `rdoculous-0.16.0.gem`, which has no app and stops the installation with the reason. To install a gem, download the one for your system and give its file to `gem install`, as in `gem install ./rdoculous-0.16.0-arm64-darwin.gem`.
+
+### Fixed
+
+- The gems on a release's page on GitHub give AGPL-3.0-or-later, RDoculous's license, as their license. Before, they gave "AGPL-3.0-or-later AND MIT AND MIT-0". Their description says that the documentation is under CC BY-SA 4.0, and that each gem also has Ruby and other projects' work inside, with their licenses.
+- The description of those gems no longer says that RDoculous works whatever Ruby your project uses, which isn't so on Windows before Ruby 3.1. It gives the systems, versions of glibc, and Rubies on Windows that the gem works with, the RubyGems that a project with the gem in its `Gemfile` needs on Linux, the disk space that the gem takes, and that RDoculous needs Git. It also links to the documentation and the forum.
+- The app, in a release's archives and gems, has notices that it lacked and that licenses ask for. `app/LICENSE-gems.txt` has those for the Silk Icons by Mark James in RDoc, and for the settings and comments of Sanitize in selma. `app/LICENSE-crates.txt` adds those for other projects' work in the crates onig_sys, dtoa, zmij, and miette.
+
 ## [0.16.0] - 2026-12-30
 
 ### Added
