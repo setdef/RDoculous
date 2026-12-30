@@ -16,7 +16,7 @@ RDoculous is a program, shipped as a Fledge app, that builds a Ruby project's do
 
 The project practices trunk-based development.
 
-- **Run the fast tier of the gate** with `bundle exec rake gate:fast` before every push. `bin/setup` installs hooks that run it before each commit and each push. GitHub runs [the whole gate](#quality-gates) after the push.
+- **Run the fast tier of the gate** with `bundle exec rake gate:fast` before every push. `bin/setup` installs a commit hook that runs it. GitHub runs [the whole gate](#quality-gates) after the push.
 - **Check code or tests that behave differently on Windows, on Windows.** This covers anything that reads `File::ALT_SEPARATOR` or `Gem.win_platform?`, and anything that depends on paths, line endings, `fork`, or signals.
 - **Check a change to `.github/workflows/*.yml`** by loading the file with `YAML.safe_load_file` and running each changed `run:` string exactly as YAML parsed it.
 - **When the push is refused because `trunk` moved,** read the diff, rebase, run the gate again if risky, and push again. Read the diff every time, even when the incoming commit messages look unrelated: two changes can rebase cleanly and still break each other.
