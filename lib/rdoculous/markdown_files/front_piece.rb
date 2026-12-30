@@ -12,7 +12,7 @@ module RDoculous
 
       private def block = Nodes.fence("yaml", yaml)
 
-      private def yaml = GitHubMarkdown::FrontMatter::Text.new(literal: node.literal).yaml.to_s
+      private def yaml = GitHubMarkdown::FrontMatter::Yaml.of(node.literal).to_s
     end
   end
 end

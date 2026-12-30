@@ -9,6 +9,13 @@ module RDoculous
         # The text, which may be no YAML at all.
         attr_reader text: String
 
+        # The YAML of +front_matter+, what is between its delimiters.
+        def self.of: (String front_matter) -> instance
+
+        private def self.body: (String front_matter) -> String
+
+        private def self.lines: (String front_matter) -> Array[String]
+
         # The YAML +text+.
         def self.new: (text: String) -> instance
 

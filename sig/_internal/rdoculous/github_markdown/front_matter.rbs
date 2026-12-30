@@ -24,7 +24,8 @@ module RDoculous
 
       def initialize: (node: Commonmarker::Node) -> void
 
-      # Replaces the node with the HTML that shows it (Text#html).
+      # Replaces the node with the HTML that shows it: a table for one mapping
+      # in YAML, its text for anything else, or nothing when it holds nothing.
       def show: () -> void
 
       private
@@ -32,6 +33,12 @@ module RDoculous
       def shown: () -> Commonmarker::Node
 
       def html: () -> String
+
+      def table: () -> String?
+
+      def code: () -> String
+
+      def yaml: () -> Yaml
     end
   end
 end
