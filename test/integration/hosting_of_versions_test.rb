@@ -44,7 +44,7 @@ class HostingOfVersionsTest < Minitest::Test
   def test_leads_a_release_s_files_to_its_whole_tag
     add("origin", "setdef")
     @repository.git("tag", "url/v0.17.1")
-    release = project(tags: RDoculous::ReleaseTags.of(%w[url/v*])).versions.last
+    release = project(releases: RDoculous::Settings::DEFAULT.releases.with(tags: RDoculous::ReleaseTags.of(%w[url/v*]))).versions.last
 
     assert_equal ["v0.17.1", "https://codeberg.org/setdef/shop/src/url/v0.17.1/README.md"], [release.label, release.hosting.file("README.md")]
   end
