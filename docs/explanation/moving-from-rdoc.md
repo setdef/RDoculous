@@ -47,6 +47,8 @@ A site has RDoc's default theme, Aliki, or one of RDoculous's, [folio and kumiko
 
 In Aliki, RDoculous repairs three places where a reader can't read something. A project's name that is too long for one line wraps, where it would run under the search box. An image or a video that is wider than the text shrinks to fit. The button that copies a block of code is beside the code, not over it. The rest of RDoc's design is as RDoc made it.
 
+A press of Aliki's button for light or dark also counts on [every other site at the same host that RDoculous built](../reference/settings.md#theme), whatever its theme. So a reader who chose the dark form on one gem's site doesn't get a light page on the next.
+
 ## Options are in files
 
 [The options of `rdoculous build`](../reference/command.md#rdoculous-build) say where the site goes, which [settings](../reference/settings.md) count, and how to build several gems. It has none of `rdoc`'s, because each version of your docs has its own: RDoculous takes them from the `.rdoc_options` of that version, and [from the environment variable `RDOCOPT`](../reference/rdoc-options.md#options-in-rdocopt) for all versions. If you give `rdoc` options in a Rake task or a script, `rdoc --write-options` with the same ones writes the file.

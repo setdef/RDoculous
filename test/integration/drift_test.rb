@@ -109,9 +109,22 @@ class DriftOfTheDefaultThemeTest < Minitest::Test
   # around each block, then what is looked up inside a diagram and the actions.
   LOOKED_UP = ["[data-math-style]", 'pre[lang="mermaid" i]', ".code-block-wrapper", "svg", "a[type]", '[role="status"]', "span", "path"].freeze
 
+  # Aliki also stores a scheme that nobody chose, so only a press of its button
+  # says that a reader chose one, which counts on every site at a host
+  # (docs/explanation/moving-from-rdoc.md).
+  SCHEME_BUTTON = "theme-toggle"
+
+  ALIKI_HEADER = File.join(Gem.loaded_specs.fetch("rdoc").full_gem_path, "lib/rdoc/generator/template/aliki/_header.rhtml")
+
   def test_its_style_sheet_styles_rdoc_s_part_only_to_repair_it = assert_equal REPAIRED, styles.flat_map(&:selectors).grep_v(ADDED).uniq
 
-  def test_its_script_looks_up_nothing_of_rdoc_s = assert_empty script.scan(/(?:querySelector(?:All)?|closest)\('([^']+)'\)/).flatten.grep_v(ADDED) - LOOKED_UP
+  def test_its_script_looks_up_nothing_of_rdoc_s_but_the_color_scheme_button = assert_empty script.scan(/(?:querySelector(?:All)?|closest)\('([^']+)'\)/).flatten.grep_v(ADDED) - LOOKED_UP - ["##{SCHEME_BUTTON}"]
+
+  # After a move of RDoc that renames it, the script would do nothing, without a word.
+  def test_rdoc_has_the_color_scheme_button_that_its_script_looks_up
+    assert_includes script, "getElementById('#{SCHEME_BUTTON}')"
+    assert_includes File.read(ALIKI_HEADER), %(<button id="#{SCHEME_BUTTON}")
+  end
 
   # A color of an alert's that only gets a name doesn't show.
   private def styles = TextColors::StyleSheet.read(RDoculous::Theme::STYLESHEET).rules.reject { |rule| rule.declarations.keys.all? { it.start_with?("--rdoculous") } }
