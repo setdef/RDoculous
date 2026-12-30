@@ -14,9 +14,7 @@ module RDoculous
 
       private def found = paths.map { Folder.new(root:, path: it) }.select(&:exist?)
 
-      private def paths = matches.uniq.sort
-
-      private def matches = patterns.flat_map { it.in(root) }
+      private def paths = patterns.in(root)
     end
   end
 end

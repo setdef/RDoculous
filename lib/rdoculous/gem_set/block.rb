@@ -12,9 +12,9 @@ module RDoculous
 
       def setting = named.fetch(0)
 
-      def patterns = setting.strings.map { Pattern.new(text: it) }
+      def patterns = Patterns.of(setting.strings)
 
-      def cover?(folder) = patterns.any? { it.cover?(folder) }
+      def cover?(folder) = patterns.cover?(folder)
 
       def for_the_files_of(head) = layer.with(nodes: setting.nodes, head:)
 

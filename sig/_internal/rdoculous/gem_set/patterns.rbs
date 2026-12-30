@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class GemSet
+    # The patterns of a gems setting, together.
+    class Patterns < Data
+      # Each pattern.
+      attr_reader all: Array[Pattern]
+
+      # The patterns in +texts+.
+      def self.of: (Array[String] texts) -> Patterns
+
+      # The patterns in +all+.
+      def self.new: (all: Array[Pattern]) -> instance
+
+      def initialize: (all: Array[Pattern]) -> void
+
+      # Whether one of them matches +folder+, the whole path of a folder.
+      def cover?: (String folder) -> bool
+
+      # The path of each file and folder in +root+ that one of them matches, once,
+      # in order.
+      def in: (String root) -> Array[String]
+    end
+  end
+end

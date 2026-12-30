@@ -20,7 +20,7 @@ module RDoculous
       def setting: () -> Setting
 
       # The patterns of the gems' folders, from the set's root.
-      def patterns: () -> Array[Pattern]
+      def patterns: () -> Patterns
 
       # Whether a pattern matches +folder+, the whole path of a folder.
       def cover?: (String folder) -> bool

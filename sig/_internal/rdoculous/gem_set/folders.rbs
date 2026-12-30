@@ -9,12 +9,12 @@ module RDoculous
       attr_reader root: String
 
       # The patterns, from the root.
-      attr_reader patterns: Array[Pattern]
+      attr_reader patterns: Patterns
 
       # The folders in +root+ that +patterns+ cover.
-      def self.new: (root: String, patterns: Array[Pattern]) -> instance
+      def self.new: (root: String, patterns: Patterns) -> instance
 
-      def initialize: (root: String, patterns: Array[Pattern]) -> void
+      def initialize: (root: String, patterns: Patterns) -> void
 
       # The path of each folder that is a gem of the set, in order.
       def gems: () -> Array[String]
@@ -28,8 +28,6 @@ module RDoculous
       def found: () -> Array[Folder]
 
       def paths: () -> Array[String]
-
-      def matches: () -> Array[String]
     end
   end
 end
