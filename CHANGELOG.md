@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-30
+
 ### Security
 
 - **The Markdown copy of a page could keep a link that runs a script, such as a `javascript:` URL, in RDoculous 0.9.2 to 0.15.0.** The page left the link out, and a copy is text, so nothing ran on your site. A program that shows Markdown without cleaning it, where someone pasted such a copy, had a link that runs.
@@ -633,7 +635,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.15.1...HEAD
+[0.15.1]: https://github.com/setdef/RDoculous/releases/tag/v0.15.1
 [0.15.0]: https://github.com/setdef/RDoculous/releases/tag/v0.15.0
 [0.14.1]: https://github.com/setdef/RDoculous/releases/tag/v0.14.1
 [0.14.0]: https://github.com/setdef/RDoculous/releases/tag/v0.14.0
