@@ -7,10 +7,15 @@ module RDoculous
     # those that a schema should give once, the first counts.
     class Rule
       @node: Ferro::Kdl::KdlNode
+      @definitions: Definitions
       @parts: Hash[String, Array[Ferro::Kdl::KdlNode]]
 
-      # The rule of +node+.
-      def initialize: (Ferro::Kdl::KdlNode node) -> void
+      # The rule of +document+, a schema's document node, whose parts can refer to
+      # nodes inside it.
+      def self.of: (Ferro::Kdl::KdlNode document) -> Rule
+
+      # The rule of +node+, whose parts can refer to nodes of +definitions+.
+      def initialize: (Ferro::Kdl::KdlNode node, Definitions definitions) -> void
 
       # The first argument, as a string: the check-links of node check-links.
       # Raises IndexError without one.

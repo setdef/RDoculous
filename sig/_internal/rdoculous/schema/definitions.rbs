@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Schema
+    # The nodes of a KDL Schema document that others can refer to.
+    class Definitions
+      @nodes: Hash[String?, Array[Ferro::Kdl::KdlNode]]
+
+      # A KDL Query for the node with an id.
+      BY_ID: Regexp
+
+      # Every node inside +node+, at any depth.
+      def self.within: (Ferro::Kdl::KdlNode node) -> Array[Ferro::Kdl::KdlNode]
+
+      # The ref of +node+, or nil without one.
+      def self.query: (Ferro::Kdl::KdlNode node) -> String?
+
+      # The nodes with an id inside +document+, the document node.
+      def initialize: (Ferro::Kdl::KdlNode document) -> void
+
+      # The rule of +node+, or of the node that its ref leads to. Raises KeyError
+      # when no node has the id, or the ref is another query than BY_ID.
+      def rule: (Ferro::Kdl::KdlNode node) -> Rule
+
+      private
+
+      def target: (Ferro::Kdl::KdlNode node) -> Ferro::Kdl::KdlNode
+
+      def defined_by: (String query) -> Ferro::Kdl::KdlNode
+    end
+  end
+end

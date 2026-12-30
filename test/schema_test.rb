@@ -8,6 +8,13 @@ require_relative "test_helper"
 class SchemaTest < Minitest::Test
   def test_passes_settings_that_match_it = assert_empty faults(%(name "Shop"\ncheck-links #true\n))
 
+  def test_reads_a_node_that_refers_to_another_as_that_one
+    schema = RDoculous::Schema.parse(%(document {\n  node exclude id=exclude {\n    value {\n      min 1\n      type string\n    }\n  }\n  node gems {\n    children {\n      node ref=#"[id="exclude"]"#\n    }\n  }\n}\n))
+    faults = schema.faults(Ferro::Kdl::KdlDocument.parse(%(gems {\n  exclude "docs"\n  exclude 7\n  hide "docs"\n}\n)))
+
+    assert_equal ["exclude takes a string, not 7", "gems has no setting named hide"], faults.map(&:message)
+  end
+
   def test_passes_a_style_sheet = assert_empty faults(%(style-sheet "doc/custom.css"\n))
 
   def test_finds_a_style_sheet_of_the_wrong_type = assert_equal ["1: style-sheet takes a string, not #true"], faults("style-sheet #true\n")

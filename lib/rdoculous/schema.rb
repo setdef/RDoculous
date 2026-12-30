@@ -11,7 +11,7 @@ module RDoculous
   class Schema
     FILE = File.expand_path("../../rdoculous.schema.kdl", File.dirname(__FILE__))
 
-    def self.parse(text) = new(Rule.new(Ferro::Kdl::KdlDocument.parse(text).nodes.fetch(0)))
+    def self.parse(text) = Ferro::Kdl::KdlDocument.parse(text).nodes.fetch(0).then { new(Rule.of(it)) }
 
     def initialize(document) = @settings = Children.new(document, owner: "RDoculous")
 

@@ -8,8 +8,11 @@
 module RDoculous
   class Schema
     class Rule
-      def initialize(node)
+      def self.of(document) = Definitions.new(document).rule(document)
+
+      def initialize(node, definitions)
         @node = node
+        @definitions = definitions
         @parts = node.iter_children.group_by { it.name.value }
       end
 
@@ -19,7 +22,7 @@ module RDoculous
 
       def integer = @node[0].as_integer.to_i
 
-      def parts(name) = @parts.fetch(name, []).map { Rule.new(it) }
+      def parts(name) = @parts.fetch(name, []).map { @definitions.rule(it) }
 
       def part(name) = parts(name).fetch(0)
 
