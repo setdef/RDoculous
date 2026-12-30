@@ -46,10 +46,10 @@ class BuildOfASetTest < Minitest::Test
     status, _out, said = result
 
     assert_equal 0, status
-    assert_equal ["leaving out gems/bare, which has no settings file", "building api", "building shop-cart"], said.first(3)
+    assert_equal ["leaving out gems/bare, which has no settings file", "reading the gems, 2 in all", "building api", "building shop-cart"], said.first(4)
     assert_equal "wrote the sites and their list to ROOT/tmp/site", said.last
     assert_equal ["api: building trunk", "shop-cart: building v1.1.0", "shop-cart: building trunk", "shop-cart: building v1.0.0"], said.grep(/: building/).sort_by { it[/\A\S+/] }
-    assert_equal [%w[api], %w[shop-cart]], said[3..-2].chunk_while { |a, b| !a.start_with?("built") && b }.map { |lines| lines.map { it[/\A(?:built )?([\w-]+)/, 1] }.uniq }
+    assert_equal [%w[api], %w[shop-cart]], said[4..-2].chunk_while { |a, b| !a.start_with?("built") && b }.map { |lines| lines.map { it[/\A(?:built )?([\w-]+)/, 1] }.uniq }
     assert_equal ["1 of 2", "2 of 2"], said.grep(/\Abuilt/).map { it[/\d of \d/] }
   end
 
@@ -185,6 +185,7 @@ class BuildOfASetTest < Minitest::Test
     status, _, said = repository.rdoculous("build")
 
     assert_equal 1, status
+    assert_equal "reading the gems, 1 in all", said.shift
     assert_equal [".config/rdoculous/config.kdl:1", "gems/cart/.config/rdoculous/config.kdl:1"], said.map { it[/\A\S+:\d+/] }
     refute repository.exist?("tmp")
     assert_equal ["../../.config/rdoculous/config.kdl:1", ".config/rdoculous/config.kdl:1"], repository.rdoculous("build", folder: "gems/cart").last.map { it[/\A\S+:\d+/] }
@@ -242,7 +243,7 @@ class BuildOfASetTest < Minitest::Test
     before = snapshot(repository, "tmp")
     status, _, said = repository.rdoculous("build", err: CtrlCAfter.new("rdoculous: building zoo"))
 
-    assert_equal [130, ["building api", "building cart", "building zoo", "stopping", "build stopped"]], [status, said]
+    assert_equal [130, ["reading the gems, 3 in all", "building api", "building cart", "building zoo", "stopping", "build stopped"]], [status, said]
     assert_equal before, snapshot(repository, "tmp")
     assert_raises(Errno::ECHILD) { Process.wait }
   end

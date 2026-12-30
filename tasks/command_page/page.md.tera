@@ -84,7 +84,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 
 A build of [several gems](settings.md#gems) works on some of them at once, and keeps the messages of each together:
 
-- **On standard error,** it prints when it starts a gem. When it's done with one, it prints that gem's messages and RDoc's warnings, each after the gem's name, and how many gems it's done with. At the end comes what went wrong, under the name of each gem that failed, in the order of the names.
+- **On standard error,** it prints how many gems it's about to read, and then when it starts each one. When it's done with one, it prints that gem's messages and RDoc's warnings, each after the gem's name, and how many gems it's done with. At the end comes what went wrong, under the name of each gem that failed, in the order of the names.
 - **On standard output,** it ends with RDoc's counts of each gem, under its name, in the same order.
 - **On Ctrl-C,** it says so at once, ends its work on every gem, and leaves the output folder as it was.
 

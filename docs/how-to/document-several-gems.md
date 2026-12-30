@@ -62,6 +62,7 @@ If you build your gems' sites with a script today, [move from the script](#move-
    -->
    ```text
    rdoculous: leaving out gems/shop-old, which has no settings file
+   rdoculous: reading the gems, 2 in all
    rdoculous: building shop-api
    rdoculous: building shop-cart
    rdoculous: shop-api: building trunk

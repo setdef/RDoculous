@@ -71,7 +71,7 @@ class GemSetTest < Minitest::Test
 
     assert_equal %w[gems/cart tool], set.members.all.map { it.written.folder.path }
     assert_equal(
-      ["gems/bare, which has no settings file", "gems/link, which a symbolic link leads to", "gems/theirs, which is in another Git repository"].map { "rdoculous: leaving out #{it}" },
+      ["gems/bare, which has no settings file", "gems/link, which a symbolic link leads to", "gems/theirs, which is in another Git repository"].map { "rdoculous: leaving out #{it}" } << "rdoculous: reading the gems, 2 in all",
       said.string.lines(chomp: true)
     )
   end

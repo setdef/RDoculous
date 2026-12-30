@@ -13,8 +13,13 @@ module RDoculous
 
       def initialize: (folders: Folders) -> void
 
-      # Says on +console+ which folders the build leaves out, each with the reason.
+      # Says on +console+ which folders the build leaves out, each with the reason,
+      # and then how many gems it is about to read.
       def to: (_Console console) -> void
+
+      private
+
+      def lines: () -> Array[String]
     end
   end
 end
