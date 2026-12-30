@@ -38,8 +38,6 @@ module RDoculous
       @navigation = Navigation.new(look.pages(store), part.version)
     end
 
-    def alternates = Alternates.new(@navigation.clashes)
-
     def write_style_sheet
       super
       write_rdoculous_files

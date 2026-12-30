@@ -148,7 +148,7 @@ The build finishes and doesn't mention such names, as with `rdoc`. Build the sit
 - **Every version has an `llms.txt`,** in the format of [the llms.txt proposal](https://llmstxt.org/), with a link to each copy in the order of the sidebar.
 - **The project's summary is in each `llms.txt`** when the project's root has one gemspec, whose `summary` is a plain string.
 
-When a page links to a file of yours at the address of a Markdown copy, your file is there and the page has no copy. RDoculous prints which.
+When a page links to a file of yours at the address of a Markdown copy, such as `guide_md.md`, your file is there in place of the copy, and the links to the copy lead to it.
 
 ## License notices
 

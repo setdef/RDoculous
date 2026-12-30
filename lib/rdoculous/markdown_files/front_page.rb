@@ -8,19 +8,21 @@
 module RDoculous
   module MarkdownFiles
     class FrontPage < Data.define(:look)
-      FOLDER = SiteFolder.new([Counterpart.path(Page::MAIN)])
+      FILE = Counterpart.path(Page::MAIN)
+
+      FOLDER = SiteFolder.new([FILE])
 
       def folder = FOLDER
 
-      def write(site) = folder.in(site).binwrite(text(links(site)))
+      def write(site) = folder.in(site).binwrite(text(links))
 
       private def text(links) = Manuscript.new(blocks: LinkList.new(title:, links:).blocks).text
 
       private def title = "#{look.name} documentation"
 
-      private def links(site) = look.versions.to_h { first_page(it, site).entry }
+      private def links = look.versions.to_h { entry(it) }
 
-      private def first_page(version, site) = FirstPage.new(link: look.switcher.link_to(version), file: FirstFile.new(version:, site:))
+      private def entry(version) = [version.folder.join(FILE), look.switcher.link_to(version).name]
     end
   end
 end

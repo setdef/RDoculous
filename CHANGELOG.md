@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** A build no longer handles a file of yours at the address of a page's Markdown copy, such as a `guide_md.md` beside `guide.md`. Your file is still there, but the build doesn't print which page has no copy, and the page's **View as Markdown** and **Copy as Markdown** now use your file. To give the page its copy back, rename your file.
 - The list of texts that only look like links and lead nowhere, such as `row[i]` and `Shop@my-branch`, which a build printed after "RDoc made links of these". A build stops at the same broken links as before. Your site still has each such text as `rdoc` writes it, and [you can keep RDoc from linking it](docs/how-to/fix-a-build-that-stops.md#when-the-build-works-but-the-site-is-wrong).
 
 ## [0.14.1] - 2026-12-28

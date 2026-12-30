@@ -108,19 +108,18 @@ class MarkdownFilesTest < Minitest::Test
 
   def test_escapes_the_name_of_a_markdown_file_in_a_url = build({ "doc/50% off & more.md" => "# Sale\n" }).then { assert_equal ["50%25%20off%20%26%20more_md.md"], alternates("doc/50% off & more_md.html") }
 
-  def test_leads_a_page_of_any_kind_without_a_markdown_file_to_none
+  def test_leads_a_page_of_any_kind_to_its_markdown_path_also_when_a_file_of_the_project_s_is_there
     taken = %w[Shop.md README_md.md doc/guide_md.md examples/index.md index.md]
     links = taken.map { "[It](#{it})" }.join(" ")
     build(FILES.merge("README.md" => "# Shop\n\n#{links}\n", "examples/app.rb" => "puts 1\n"), others: taken.to_h { [it, "The project's.\n"] })
 
-    assert_equal taken.map { it.sub(/md\z/, "html") }.sort, pages.select { alternates(it).empty? }
-    assert_equal pages.select { alternates(it).empty? }, pages.reject { read(it).include?("rdoculous-a") }
+    assert_empty pages.select { alternates(it).empty? }
   end
 
   TAKEN = { "README.md" => "# Shop\n\nSee [the index](examples/index.md).\n", "examples/app.rb" => "puts 1\n" }.freeze
 
-  def test_keeps_a_file_of_the_project_s_at_a_page_s_markdown_path_and_says_so = assert_equal(
-    ["rdoculous: v1.2.3: leaving out the Markdown file of examples/index.html, since the project's file examples/index.md has its path\n", "# The project's\n"],
+  def test_keeps_a_file_of_the_project_s_at_a_page_s_markdown_path_and_says_nothing = assert_equal(
+    ["", "# The project's\n"],
     [build(TAKEN, others: { "examples/index.md" => "# The project's\n" }), read("examples/index.md")]
   )
 

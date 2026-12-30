@@ -10,17 +10,13 @@ module RDoculous
     class Delivery < Data.define(:run, :version, :look)
       def files = all.to_h { [it.path, it.text] }
 
-      def left_out = clashes.map { "leaving out the Markdown file of #{it}, since the project's file #{Counterpart.path(it)} has its path" }
-
       def page_files = PageFiles.new(urls: destinations.urls(run.paths))
 
       private def all = edition.then { [*it.sheets, VersionLlmsTxt.new(edition: it, look:)] }
 
       private def edition = Edition.new(run:, destinations:, standing: Standing.new(look:))
 
-      private def destinations = Destinations.of(version, run.paths - clashes)
-
-      private def clashes = Clashes.new(run:).pages
+      private def destinations = Destinations.of(version, run.paths)
     end
   end
 end

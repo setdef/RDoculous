@@ -9,7 +9,7 @@ module RDoculous
   class Additions < Data.define(:run, :version, :look)
     def files = markdown.files.merge(linked)
 
-    def left_out = [*version.rdoc_options.left_out, *run.left_out, *markdown.left_out]
+    def left_out = [*version.rdoc_options.left_out, *run.left_out]
 
     def page_files = markdown.page_files
 

@@ -6,6 +6,9 @@ module RDoculous
     # The Markdown file of the site's front page, which leads to the first page
     # of each version's docs. It satisfies _SitePart.
     class FrontPage < Data
+      # The path of the Markdown file of a version's first page, in its docs.
+      FILE: String
+
       # Where the file is in the site.
       FOLDER: SiteFolder
 
@@ -20,8 +23,7 @@ module RDoculous
       # FOLDER.
       def folder: () -> SiteFolder
 
-      # Writes the file into the site in the folder +site+, which must have the
-      # docs of every version.
+      # Writes the file into the site in the folder +site+.
       def write: (String site) -> void
 
       private
@@ -30,9 +32,9 @@ module RDoculous
 
       def title: () -> String
 
-      def links: (String site) -> Hash[String, String]
+      def links: () -> Hash[String, String]
 
-      def first_page: (_Version version, String site) -> FirstPage
+      def entry: (_Version version) -> [String, String]
     end
   end
 end

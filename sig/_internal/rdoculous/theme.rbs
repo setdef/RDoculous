@@ -79,10 +79,6 @@ module RDoculous
     # +look+. RDoc makes it through a Factory.
     def initialize: (RDoc::Store store, RDoc::Options options, Look look, _Part part) -> void
 
-    # The links from the pages' heads to their Markdown files, before any page is
-    # written.
-    def alternates: () -> Alternates
-
     # The versions that the page being rendered offers.
     def switcher: () -> Switcher
 

@@ -313,7 +313,7 @@ Each page has a Markdown file beside it, so that an agent, or a person who gives
 - **The page's sanitizer finds what a guide's raw HTML hides,** such as a comment or a script, so the file and the page can't disagree about it.
 - **Each part of a file starts at the first level of heading,** and what holds the part moves its headings down, so no part has to be told how deep it is.
 
-A file of the project's that RDoculous copies can have the path of a page's Markdown file. The copied file stays, because the links in the project's docs lead to it. RDoculous learns which files to copy only as it renders the pages that link to them, so it renders the few pages that lose their Markdown file a second time, without the link in their heads. It writes the front page's Markdown file after every version, so that it can tell which first pages lost theirs.
+A file of the project's that RDoculous copies can have the path of a page's Markdown file. The copied file stays, because the links in the project's docs lead to it, and the links to the page's Markdown file lead to it too. To tell such a page apart, RDoculous would have to write it a second time, without the link in its head, for a pair of files that none of 684 gems had (#303).
 
 One partial writes the links in the head of every theme's pages: to the page's Markdown file, and to the `llms.txt` that covers the page. RDoc puts a page's template right after `_head.rhtml` and leaves the head open, so what RDoculous puts before the template is in the head too.
 

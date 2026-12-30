@@ -17,8 +17,6 @@ module RDoculous
 
       def contents(prefix, current) = Contents.new(roots:, prefix:, current: current && FilePage.located(current))
 
-      def clashes = MarkdownFiles::Clashes.new(run:)
-
       private def roots = @roots ||= run.text.folders
     end
   end

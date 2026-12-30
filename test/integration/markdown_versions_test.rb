@@ -65,13 +65,13 @@ class MarkdownVersionsTest < Minitest::Test
     )
   end
 
-  def test_leads_to_the_page_whose_markdown_file_gave_way_to_a_file_of_the_project_s
+  def test_leads_to_a_file_of_the_project_s_at_a_page_s_markdown_path
     cart = FILES.merge("lib/shop.rb" => "# The shop.\nmodule Shop\n  # A cart.\n  class Cart\n  end\nend\n")
     taken = cart.merge("README.md" => "# The shop\n\n[It](Shop/Cart.md)\n", "Shop/Cart.md" => "The project's.\n", ".document" => "README.md lib\n")
     build(files: taken, releases: { "v1.0.0" => cart, "v1.1.0" => taken })
 
     assert_equal "The project's.\n", read("v1.1/Shop/Cart.md")
-    assert_includes first_line("v1.0/Shop/Cart.md"), "[this page for v1.1.0](../../v1.1/Shop/Cart.html)"
+    assert_includes first_line("v1.0/Shop/Cart.md"), "[this page for v1.1.0](../../v1.1/Shop/Cart.md)"
   end
 
   def test_leads_every_first_line_to_files_that_the_build_wrote = ["", "root trunk\n", "root latest\n", "versions latest-and-trunk\n", "versions latest-and-trunk\nroot latest\n", %(canonical-root "https://shop.example/"\n)].product([RELEASES, PRERELEASED]).each do |settings, releases|

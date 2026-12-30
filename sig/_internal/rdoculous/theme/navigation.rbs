@@ -18,10 +18,6 @@ module RDoculous
       # +prefix+. +current+ is the page being read, or nil.
       def contents: (Pathname prefix, _Linked? current) -> Contents
 
-      # The run's pages that have no Markdown file. Ask for them only once every
-      # page is written.
-      def clashes: () -> MarkdownFiles::Clashes
-
       private
 
       def roots: () -> Array[Folder]

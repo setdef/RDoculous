@@ -3,7 +3,7 @@
 
 module RDoculous
   module MarkdownFiles
-    # What a version's docs get of Markdown files, and what they don't.
+    # What a version's docs get of Markdown files.
     class Delivery < Data
       # The run's pages.
       attr_reader run: RunPages
@@ -20,13 +20,10 @@ module RDoculous
 
       def initialize: (run: RunPages, version: _Version, look: Theme::Look) -> void
 
-      # The text of the Markdown file of each page that has one, and of the
+      # The text of the Markdown file of each page, and of the
       # version's llms.txt, by the file's path in the version. Raises Error for a
       # guide whose raw HTML a browser could read in more than one way.
       def files: () -> Hash[String, String]
-
-      # Why each page without a Markdown file has none, a sentence for each.
-      def left_out: () -> Array[String]
 
       # The Markdown file of each page, from the version's folder.
       def page_files: () -> PageFiles
@@ -38,8 +35,6 @@ module RDoculous
       def edition: () -> Edition
 
       def destinations: () -> Destinations
-
-      def clashes: () -> Set[String]
     end
   end
 end

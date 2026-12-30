@@ -8,11 +8,8 @@ require_relative "../test_helper"
 require_relative "../support/repository"
 
 class MarkdownFrontPageTest < Minitest::Test
-  # A version whose site folder has +written+ as index.md, and whose project has
-  # +file+ there, or no such file for nil.
-  Version = Data.define(:label, :minor, :written, :file) do
+  Version = Data.define(:label, :minor) do
     def folder = RDoculous::SiteFolder.new([minor])
-    def given(paths) = file ? paths.to_h { [it, file] } : {}
     def summary = nil
   end
 
@@ -22,12 +19,7 @@ class MarkdownFrontPageTest < Minitest::Test
 
   def test_leads_to_the_markdown_file_of_each_version_s_first_page_marking_the_latest = assert_equal(
     "# Shop documentation\n\n- [trunk](trunk/index.md)\n- [v1.2.1 (latest)](v1.2/index.md)\n",
-    written(Version.new("trunk", "trunk", "ours", nil), Version.new("v1.2.1", "v1.2", "ours", nil))
-  )
-
-  def test_leads_to_the_page_whose_markdown_file_gave_way_to_a_file_of_the_project_s = assert_equal(
-    "# Shop documentation\n\n- [trunk](trunk/index.html)\n- [v1.2.1 (latest)](v1.2/index.md)\n",
-    written(Version.new("trunk", "trunk", "the project's \u00E9", "the project's \u00E9"), Version.new("v1.2.1", "v1.2", "ours", "the project's"))
+    written(Version.new("trunk", "trunk"), Version.new("v1.2.1", "v1.2"))
   )
 
   def test_is_beside_the_front_page_of_a_site = in_site("") { |public| assert_equal "# Shop documentation\n\n- [trunk](trunk/index.md)\n- [v1.0.0 (latest)](v1.0/index.md)\n", File.read(File.join(public, "index.md")) }
@@ -40,7 +32,6 @@ class MarkdownFrontPageTest < Minitest::Test
   def test_gives_way_to_docs_at_the_site_s_root = in_site("root trunk\n") { |public| assert_includes File.read(File.join(public, "index.md")), "The README." }
 
   private def written(*versions)
-    versions.each { |version| version.folder.in(@site).tap(&:mkpath).join("index.md").binwrite(version.written) }
     switcher = RDoculous::Switcher.new(versions:, latest: versions.last, current: nil)
     RDoculous::MarkdownFiles::FrontPage.new(look: RDoculous::Theme::Look.new(project: RDoculous::ProjectName.at("shop", "Shop"), switcher:)).write(@site)
     File.read(File.join(@site, "index.md"))
