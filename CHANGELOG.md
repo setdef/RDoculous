@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- One build makes a site for each gem of a repository that holds several, and a list that leads to them. Write the [`gems`](docs/reference/settings.md#gems) setting in the settings file at the root, with patterns such as `gems/*`, and run `rdoculous build` there. Each folder that they cover and that has a settings file gets a site with that gem's docs, for trunk and for its releases. What the gems share, such as a theme and a style sheet, you write once. [RDoculous's workflow for GitHub Pages](docs/how-to/document-several-gems.md#to-github-pages) publishes the list and every site, and `rdoculous build` in a gem's folder builds that gem alone, with the shared settings. [How to document a repository that holds several gems](docs/how-to/document-several-gems.md) has the steps, also for moving from a script that builds them one at a time.
+- The [`gem-index`](docs/reference/settings.md#gem-index) setting takes [a template of yours for the list of gems](docs/reference/front-page-template.md#the-list-of-gems).
+- [`rdoculous build --jobs N`](docs/reference/command.md#--jobs-n) chooses how many gems are built at once. By default, it's as many as your computer has processors, and each takes memory.
+- [`rdoculous build --keep-going`](docs/reference/command.md#--keep-going) writes the sites of the gems that build when others fail. A gem that failed keeps the site that it had in the output folder, and the build still exits with 1.
+
+### Changed
+
+- The color scheme that a reader chooses with the button on a page counts on every site at the same host that this version builds, such as all those at `you.github.io`, whichever project and [theme](docs/reference/settings.md#theme) each has. So a choice made on another project's site there counts on yours. Before, a choice didn't count between a site with `aliki`, the default theme, and one with `folio` or `kumiko`.
+- In `folio` and `kumiko`, a reader's choice of a color scheme stays until they press the button again, also when it's the scheme that their system has. Before, such a choice was forgotten, and the pages changed again when the system did.
+- **Breaking:** In a Git repository, when you build a folder that has a settings file, RDoculous also reads the settings files in the folders above it, up to the repository's root, to find out whether the folder is one of several gems. When one of them isn't KDL, or isn't UTF-8 text, the build stops and prints its path. Before, the build didn't read them. Correct that file, or give your settings with [`--config`](docs/reference/command.md#--config-file).
+
 ## [0.15.2] - 2026-12-30
 
 ### Fixed
