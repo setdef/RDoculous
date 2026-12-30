@@ -9,28 +9,17 @@ module RDoculous
     # a file's path or name with its extension.
     ADDRESS: Regexp
 
-    # The word.
-    attr_reader word: String
-
     # The text in the brackets, without RDoc's escapes.
     attr_reader target: String
 
-    # The word and its target in +node+, RDoc's node of the link that it makes.
-    def self.of: (Hash[Symbol, untyped] node) -> BracketedWord
+    # A word with +target+ in brackets after it.
+    def self.new: (target: String) -> instance
 
-    # The +word+ with +target+ in brackets.
-    def self.new: (word: String, target: String) -> instance
+    def initialize: (target: String) -> void
 
-    def initialize: (word: String, target: String) -> void
-
-    # The whole text, as in row[i], when it only looks like a link: when the
-    # target isn't an address, such as a name, a number, a string in quotes, a
-    # glob, a division, or a # and an id. Nil when it is one, whether or not it
-    # leads anywhere.
-    def lookalike: () -> String?
-
-    private
-
-    def to_s: () -> String
+    # Whether the text only looks like a link: the target isn't an address, such
+    # as a name, a number, a string in quotes, a glob, a division, or a # and an
+    # id. False when it is one, whether or not it leads anywhere.
+    def lookalike?: () -> bool
   end
 end

@@ -7,12 +7,12 @@
 
 module RDoculous
   module BracketedWords
-    def self.lookalike(node) = (node[:lookalike] if node.is_a?(Hash))
+    def self.lookalike?(node) = (node[:lookalike] if node.is_a?(Hash))
 
-    def self.keep_lookalike(node) = (node[:lookalike] = BracketedWord.of(node).lookalike if node[:type] == :TIDYLINK)
+    def self.mark(node) = (node[:lookalike] = BracketedWord.new(target: node[:url]).lookalike? if node[:type] == :TIDYLINK)
 
     # RDoc's nodes of word[target] and {word}[target] are the same, but it reads
     # the first as one token.
-    private def scan_token = super.tap { |type, _, node| BracketedWords.keep_lookalike(node) if type == :node }
+    private def scan_token = super.tap { |type, _, node| BracketedWords.mark(node) if type == :node }
   end
 end

@@ -6,12 +6,11 @@
 require_relative "test_helper"
 
 class LedNotesTest < Minitest::Test
-  def test_leads_each_link_lookalike_and_anchor_from_the_folder
-    notes = RDoculous::PageNotes.new.tap { it.of("doc/guide.html").tap { |page| page.html(%(<h2 id="install">I</h2><a href="a.html">A</a>)) }.lookalike(%(<a href="i">row</a>), "row[i]") }
+  def test_leads_each_link_and_anchor_from_the_folder
+    notes = RDoculous::PageNotes.new.tap { it.of("doc/guide.html").tap { |page| page.html(%(<h2 id="install">I</h2><a href="a.html">A</a>)) } }
     led = RDoculous::LedNotes.new(notes:, folder: RDoculous::SiteFolder.new(["v1.2"]), files: RDoculous::MarkdownFiles::PageFiles::NONE)
 
     assert_equal [["v1.2/doc/guide.html", "a.html"]], led.links.map { [it.page, it.href] }
-    assert_equal ["v1.2/doc/guide.html: row[i]"], led.lookalikes.map(&:to_s)
     assert_equal({ "v1.2/doc/guide.html" => Set["install"] }, led.anchors)
   end
 

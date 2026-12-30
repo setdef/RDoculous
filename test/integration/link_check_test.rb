@@ -39,10 +39,10 @@ class LinkCheckTest < Minitest::Test
     assert_equal ["index.html links to trunk/, which leads nowhere"], check.broken
   end
 
-  def test_passes_a_site_without_a_broken_link = write("index.html" => %(<a href="#">Top</a>)) { assert_nil check.run(RDoculous::NoConsole::NONE) }
+  def test_passes_a_site_without_a_broken_link = write("index.html" => %(<a href="#">Top</a>)) { assert_nil check.run }
 
   def test_stops_on_a_broken_link_with_each_page_and_link = write("index.html" => %(<a href="a.html">A</a>), "b.html" => %(<a href="c.html#d">C</a>)) do
-    error = assert_raises(RDoculous::Error) { check.run(RDoculous::NoConsole::NONE) }
+    error = assert_raises(RDoculous::Error) { check.run }
 
     assert_equal "b.html links to c.html#d, which leads nowhere\nindex.html links to a.html, which leads nowhere", error.message
   end

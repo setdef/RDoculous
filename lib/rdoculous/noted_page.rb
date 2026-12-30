@@ -12,17 +12,12 @@ module RDoculous
     def initialize(tag_links)
       @tag_links = tag_links
       @links = Set.new
-      @lookalikes = Set.new
       @anchors = Set.new
     end
 
     def links = @links.to_a
 
-    def lookalikes = @lookalikes.to_a
-
     def html(text) = text.tap { HtmlPage::Tag.all(it).each { |tag| note(tag) } }
-
-    def lookalike(html, text) = @lookalikes.merge(HtmlPage::Tag.all(html).flat_map { @tag_links.of(it) }.map { Lookalike.new(link: it, text:) })
 
     def missing_reference(name) = @links << MissingReference.new(page: @tag_links.page, href: "rdoc-ref:#{name}")
 

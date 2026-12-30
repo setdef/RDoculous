@@ -25,18 +25,12 @@ module RDoculous
 
     def initialize: (text: String) -> void
 
-    # Whether the text has a label.
-    def labeled?: () -> bool
-
-    # The text, when its author needn't have meant a link: its label has
-    # neither a capital nor a +, or is HEAD, a date, a version, or a commit id, or
-    # it has no label. Nil when the label reads as a heading, whether or not the
-    # page has it.
-    def lookalike: () -> String?
+    # Whether the text has a label that reads as a heading, whether or not the
+    # page has it: one with a capital or a + that isn't HEAD, a date, a version,
+    # or a commit id. False when its author needn't have meant a link.
+    def heading?: () -> bool
 
     private
-
-    def heading?: () -> bool
 
     def label: () -> String
   end

@@ -62,20 +62,13 @@ class CheckLinksTest < Minitest::Test
 
   LOOKALIKE = { "README.md" => "# Shop\n", "lib/shop.rb" => "# Reads row[i] and heap[i/2].\nmodule Shop\nend\n" }.freeze
 
-  def test_builds_a_site_with_text_that_only_looks_like_a_link_and_prints_it_once_for_every_version
+  def test_builds_a_site_with_text_that_only_looks_like_a_link_and_says_nothing_of_it
     @repository.write(LOOKALIKE).commit(tag: "v1.0.0")
     status, err = build
 
     assert_equal 0, status
-    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: row[i]", "  trunk/Shop.html: heap[i/2]", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(4)
+    refute_includes err, "row[i]"
     assert_includes File.read(File.join(output, "trunk", "Shop.html")), %(<p>Reads <a href="i">row</a> and <a href="i/2">heap</a>.</p>)
-  end
-
-  def test_doesn_t_print_such_text_when_the_settings_turn_the_check_off
-    settings("check-links #false\n")
-    @repository.write(LOOKALIKE).commit
-
-    refute_includes build.last, "row[i]"
   end
 
   def test_stops_a_build_with_the_broken_links_alone
@@ -156,12 +149,12 @@ class CheckLinksTest < Minitest::Test
     assert_equal ["rdoculous: trunk/Stall.html links to index.html#no-such-heading, which leads nowhere"], broken_links
   end
 
-  def test_prints_a_name_that_only_looks_like_a_link_with_a_heading
+  def test_says_nothing_of_a_name_that_only_looks_like_a_link_with_a_heading
     @repository.write("README.md" => "# Shop\n", "lib/shop.rb" => "# Reads Shop@v7, Shop@my-branch, and <tt>Shop@Nowhere</tt>.\nmodule Shop\nend\n").commit
     status, err = build
 
     assert_equal 0, status
-    assert_equal ["rdoculous: #{RDoculous::Lookalikes::HEADING}", "  trunk/Shop.html: Shop@v7", "  trunk/Shop.html: Shop@my-branch", "  trunk/Shop.html: Shop@Nowhere", "rdoculous: wrote the site to #{output}"], err.lines(chomp: true).last(5)
+    refute_includes err, "Shop@"
   end
 
   def test_leads_each_form_of_rdoc_s_links_in_a_comment_to_a_heading_of_a_markdown_file

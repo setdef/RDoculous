@@ -19,8 +19,6 @@ module RDoculous
 
     def links = @pages.values.flat_map(&:links)
 
-    def lookalikes = @pages.values.flat_map(&:lookalikes)
-
     def anchors = @pages.transform_values(&:anchors)
 
     def anchor_all(pages) = tap { pages.each { |page, names| of(page).anchor(*names) } }

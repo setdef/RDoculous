@@ -24,11 +24,7 @@ module RDoculous
       | (?i:(?=\h*\d)\h{7,}(?:-[\w.%-]*)?)                       # a commit
     )\z/x
 
-    def labeled? = LABEL.match?(text)
-
-    def lookalike = (text unless heading?)
-
-    private def heading? = HEADING.match?(label) && !REVISION.match?(label)
+    def heading? = HEADING.match?(label) && !REVISION.match?(label)
 
     private def label = text[LABEL, :label].to_s
   end

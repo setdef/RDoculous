@@ -5,28 +5,26 @@
 # SPDX-License-Identifier: MIT-0
 #++
 
-require "cgi/escape"
-
 module RDoculous
-  module LookalikeNotes
+  module UnnotedLookalikes
     # An address without a scheme. RDoc links it as a path from the page.
     BARE = /\Awww\./
 
     # RDoc writes each node of a line in here, and a link's text in here again.
-    def traverse_inline_nodes(nodes) = nodes.each { |node| as(BracketedWords.lookalike(node)) { super([node]) } }
+    def traverse_inline_nodes(nodes) = nodes.each { |node| as(BracketedWords.lookalike?(node)) { super([node]) } }
 
     # RDoc gives an address in the text as the link's text too, and gives the
     # text of any other link apart.
-    def gen_url(url, text) = BARE.match?(text) ? as(CGI.unescapeHTML(text)) { super } : super
+    def gen_url(url, text) = BARE.match?(text) ? as(true) { super } : super
 
-    private def as(text)
+    private def as(lookalike)
       outer = @lookalike
-      @lookalike = text
+      @lookalike = lookalike
       yield
     ensure
       @lookalike = outer
     end
 
-    private def note_links(html) = @lookalike&.then { noted_page.lookalike(html, it) } || super
+    private def note_links(html) = (super unless @lookalike)
   end
 end

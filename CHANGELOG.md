@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- The list of texts that only look like links and lead nowhere, such as `row[i]` and `Shop@my-branch`, which a build printed after "RDoc made links of these". A build stops at the same broken links as before. Your site still has each such text as `rdoc` writes it, and [you can keep RDoc from linking it](docs/how-to/fix-a-build-that-stops.md#when-the-build-works-but-the-site-is-wrong).
+
 ## [0.14.1] - 2026-12-28
 
 ### Changed

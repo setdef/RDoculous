@@ -2,15 +2,6 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # What is on a page of a built site and may lead somewhere.
-  interface _Leading
-    # The page's path.
-    def page: () -> String
-
-    # Whether it leads somewhere, as far as +pages+, the site's, can tell.
-    def leads_within?: (Pages pages) -> bool
-  end
-
   # A link on a page of a built site.
   class Link < Data
     # The page's path in the site.
@@ -25,7 +16,7 @@ module RDoculous
     def initialize: (page: String, href: String) -> void
 
     # +links+ by their pages' paths, and in the order given within a page.
-    def self.ordered: [T < _Leading] (Array[T] links) -> Array[T]
+    def self.ordered: (Array[Link] links) -> Array[Link]
 
     # Whether the link leads off the site, by a scheme or from the root of the
     # server.
@@ -43,10 +34,6 @@ module RDoculous
     # Whether the link leads somewhere, as far as +pages+, the site's, can
     # tell: true for a link off the site.
     def leads_within?: (Pages pages) -> bool
-
-    # Whether +pages+, the site's, have what the link leads to. Has no meaning
-    # when #elsewhere? is true.
-    def found_in?: (Pages pages) -> bool
 
     # Whether the link's fragment leads to a place on a page with +anchors+
     # (Fragment#reaches?).

@@ -9,16 +9,15 @@ module RDoculous
     def scan_token: () -> [Symbol, String?, untyped]
   end
 
-  # Keeps in RDoc's node of a link the text of one that only looks like a link
-  # (BracketedWord#lookalike). RDoc's HTML doesn't change.
+  # Marks RDoc's node of a link that only looks like one
+  # (BracketedWord#lookalike?). RDoc's HTML doesn't change.
   module BracketedWords : _ScanningTokens
-    # The text kept in +node+, plain text or a node of RDoc's. Nil for any other
-    # than such a link.
-    def self.lookalike: (String | Hash[Symbol, untyped] node) -> String?
+    # Whether +node+, plain text or a node of RDoc's, is marked so. Nil for any
+    # other than a marked link.
+    def self.lookalike?: (String | Hash[Symbol, untyped] node) -> bool?
 
-    # Keeps the text in +node+, which RDoc made of one token, when it is such a
-    # link.
-    def self.keep_lookalike: (Hash[Symbol, untyped] node) -> String?
+    # Marks +node+, which RDoc made of one token, when it is such a link.
+    def self.mark: (Hash[Symbol, untyped] node) -> bool?
 
     private
 

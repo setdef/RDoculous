@@ -15,22 +15,21 @@ module RDoculous
   end
 
   # Notes the link that RDoc makes of a name with a heading after an @
-  # (HeadingReference), since the page may lack the heading. LinkNotes notes it
-  # for the link check, or LookalikeNotes as text that only looks like a link,
-  # which a name in code always is. RDoc's HTML doesn't change.
-  module HeadingNotes : _WritingNames, LookalikeNotes
+  # (HeadingReference#heading?), since the page may lack the heading. A name in
+  # code is never one that someone meant as a link. RDoc's HTML doesn't change.
+  module HeadingNotes : _WritingNames, LinkNotes
     @trying: bool
 
-    # RDoc's link to a name. Notes it when the name has a label and no
+    # RDoc's link to a name. Notes it when the name has a heading and no
     # rdoc-ref: before it.
     def link: (String name, *untyped, **untyped) -> String?
 
-    # RDoc's link for code. Notes it when RDoc writes one and +code+ has a label.
+    # RDoc's link for code. Notes nothing.
     def tt_cross_reference: (String code) -> String?
 
     private
 
-    def note_heading: (String text, String? html, lookalike: String?) -> untyped
+    def note_heading: (String name, String? html) -> untyped
 
     def trying: () { () -> String? } -> String?
   end

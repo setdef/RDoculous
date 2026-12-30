@@ -15,15 +15,13 @@ class BracketedWordTest < Minitest::Test
 
   URLS = %w[https://example.com //example.com/a mailto:me@example.com link:guide.html rdoc-ref:Shop::Cart rdoc-label:here www.example.com].freeze
 
-  def test_only_looks_like_a_link_with_code_in_the_brackets = assert_empty CODE.reject { lookalike(it) }
+  def test_only_looks_like_a_link_with_code_in_the_brackets = assert_empty CODE.reject { lookalike?(it) }
 
-  def test_only_looks_like_a_link_with_a_slash_or_a_number_sign_alone_in_the_brackets = assert_empty UNCLEAR.reject { lookalike(it) }
+  def test_only_looks_like_a_link_with_a_slash_or_a_number_sign_alone_in_the_brackets = assert_empty UNCLEAR.reject { lookalike?(it) }
 
-  def test_is_a_link_with_a_file_s_path_or_name_in_the_brackets = assert_empty FILES.select { lookalike(it) }
+  def test_is_a_link_with_a_file_s_path_or_name_in_the_brackets = assert_empty FILES.select { lookalike?(it) }
 
-  def test_is_a_link_with_a_url_in_the_brackets = assert_empty URLS.select { lookalike(it) }
+  def test_is_a_link_with_a_url_in_the_brackets = assert_empty URLS.select { lookalike?(it) }
 
-  def test_reads_as_its_author_wrote_it = assert_equal "row[i]", lookalike("i")
-
-  private def lookalike(target) = RDoculous::BracketedWord.new(word: "row", target:).lookalike
+  private def lookalike?(target) = RDoculous::BracketedWord.new(target:).lookalike?
 end

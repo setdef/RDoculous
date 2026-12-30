@@ -11,8 +11,6 @@ module RDoculous
 
     def links = notes.links.map { it.in(folder) }
 
-    def lookalikes = notes.lookalikes.map { it.in(folder) }
-
     def anchors = notes.anchors.transform_keys { folder.join(it) }
   end
 end

@@ -105,6 +105,6 @@ exec rdoculous build
 ## What a build doesn't check
 
 - **Links to other sites.** RDoculous never sends a request to check one.
-- **Whether you meant a link.** RDoc makes links of code such as `row[i]` in a comment. A build [prints such text](fix-a-build-that-stops.md#when-the-build-works-but-the-site-is-wrong), and passes.
+- **Whether you meant a link.** RDoc makes links of code such as `row[i]` in a comment. A build [passes over such text](fix-a-build-that-stops.md#what-counts-as-a-link).
 - **Whether every class has a comment.** A build [prints how many don't](../reference/command.md#output), and passes. `rdoc --coverage-report` lists them.
 - **How the pages look.** [After you update RDoculous](../explanation/which-rdoc.md#what-it-means-for-you), or change the theme or your style sheet, look at a few pages yourself.
