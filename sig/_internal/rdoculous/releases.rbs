@@ -24,7 +24,7 @@ module RDoculous
   interface _Release
     include _Prerelease
 
-    # Documented#any_docs? of the release.
+    # AnyDocs#any_docs? of the release.
     def any_docs?: () -> bool
   end
 

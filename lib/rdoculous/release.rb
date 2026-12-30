@@ -9,6 +9,7 @@ module RDoculous
   class Release
     include AtRevision
     include Documented
+    include AnyDocs
 
     attr_reader :revision, :sources, :folder
 
@@ -26,16 +27,10 @@ module RDoculous
 
     def released? = true
 
-    # Parsing is much of a build, and RDoc parses every page, so only a release
-    # that doesn't open with one is parsed ahead.
-    def any_docs? = @any_docs ||= Sources.page?(opener.to_s) || Trial.documents?(self)
-
     def semver = @tag.semver
 
     def gem_version = @tag.gem_version
 
     def prerelease? = @tag.prerelease?
-
-    private def opener = main_page.opener(publishable.given(listed))
   end
 end

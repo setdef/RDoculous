@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Whether a version has docs. A site leaves out one that has none.
+  module AnyDocs : _Version
+    @any_docs: bool
+
+    # Whether RDoc writes an index for the version. A main page answers by its
+    # name, and only without one does this parse. Raises Error as
+    # Trial.documents? does.
+    def any_docs?: () -> bool
+
+    private
+
+    def opener: () -> String?
+  end
+end

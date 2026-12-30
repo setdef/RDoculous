@@ -7,10 +7,10 @@ module RDoculous
   class Release
     include AtRevision
     include Documented
+    include AnyDocs
 
     @tag: Tag
     @rdoc_options: RDocOptions?
-    @any_docs: bool?
 
     # The files of the tag.
     attr_reader revision: _Revision
@@ -35,11 +35,6 @@ module RDoculous
     # True.
     def released?: () -> true
 
-    # Whether RDoc writes an index for the release. A main page answers by its
-    # name, and only without one does this parse. Raises Error as
-    # Trial.documents? does.
-    def any_docs?: () -> bool
-
     # The version in SemVer's form, or nil when the tag isn't in it.
     def semver: () -> String?
 
@@ -48,9 +43,5 @@ module RDoculous
 
     # Whether RubyGems takes the version for a prerelease.
     def prerelease?: () -> bool
-
-    private
-
-    def opener: () -> String?
   end
 end
