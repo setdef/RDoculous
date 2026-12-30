@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- In the Markdown copy of a page, the second meaning of a term in a list, written as another line that starts with `:`, no longer starts with a stray colon.
+
 ## [0.15.1] - 2026-12-30
 
 ### Security

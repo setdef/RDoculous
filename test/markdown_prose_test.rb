@@ -55,6 +55,8 @@ class MarkdownProseTest < Minitest::Test
 
   def test_puts_the_terms_that_share_a_meaning_together = assert_equal "- a, b: Both.\n", markdown("a::\nb:: Both.")
 
+  def test_lists_a_second_meaning_of_a_term_without_the_term = assert_equal "- tea: Hot.\n- Strong.\n", markdown("tea\n:   Hot.\n\n:   Strong.\n", parser: RDoc::Markdown)
+
   def test_puts_a_term_before_anything_but_a_paragraph_on_a_line_of_its_own = assert_equal "- hot\n  - one\n", markdown("hot::\n  * one")
 
   def test_puts_a_term_on_the_line_of_a_first_paragraph_that_other_blocks_follow = assert_equal "- hot: Yes.\n  - one\n", markdown("hot::\n  Yes.\n\n  * one")

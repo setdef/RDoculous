@@ -18,7 +18,7 @@ module RDoculous
 
         def capital(_prose) = letter("A")
 
-        def labels(prose) = Term.labeled(element, prose)
+        def labels(prose) = element.label ? Term.labeled(element, prose) : NoTerm.new
 
         private def term(prose) = TERMS[kind]&.then { public_send(it, prose) } || NoTerm.new
 

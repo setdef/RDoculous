@@ -33,8 +33,9 @@ module RDoculous
         # The term of an item in a list of capitals.
         def capital: (Prose _prose) -> Term
 
-        # The term of an item in a list of labels.
-        def labels: (Prose prose) -> Term
+        # The term of an item in a list of labels, or none for one that has no
+        # label, such as a second meaning of the term before it.
+        def labels: (Prose prose) -> (Term | NoTerm)
 
         private
 
