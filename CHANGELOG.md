@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-30
+
 ### Changed
 
 - **Breaking:** A file whose name ends in `.markdown`, such as `README.markdown`, renders as GitHub renders it, as a `.md` file does, in every version of your site. Before, RDoc's Markdown rendered it. Its page keeps its address, and links to its headings still work. Alerts, task lists, emoji, math, diagrams, and the rest of [what works in a Markdown file](docs/reference/markdown.md#what-works) now work in it. What only RDoc's Markdown has no longer does:
@@ -16,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Raw HTML loses what GitHub removes, such as `<script>`, `<iframe>`, `style`, handlers, and classes.
   - A link to a footnote by RDoc's id, such as `#foottext-1`, stops the build. Link to the text that has the footnote's mark instead.
 - A sidebar `section` with a `path` gives a page to every `.markdown` file that it covers, and `with-files="markdown"` no longer shows such a file's source.
+
 ### Fixed
 
 - A sidebar `section` with a `path` gives a page to a file whose name ends in `.md` with capitals, such as `test/README.MD`, as it does to one that ends in `.md`. Before, such a file had a page only when RDoc or another setting chose it. With `with-files="MD"`, the page is now rendered as Markdown, and before, it showed the file's source.
@@ -682,7 +685,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.16.1...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/setdef/RDoculous/releases/tag/v0.17.0
 [0.16.1]: https://github.com/setdef/RDoculous/releases/tag/v0.16.1
 [0.16.0]: https://github.com/setdef/RDoculous/releases/tag/v0.16.0
 [0.15.2]: https://github.com/setdef/RDoculous/releases/tag/v0.15.2

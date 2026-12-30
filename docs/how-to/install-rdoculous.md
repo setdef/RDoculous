@@ -30,7 +30,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```toml
 [tools."github:setdef/RDoculous"]
-version = "0.16.1"
+version = "0.17.0"
 strip_components = 1
 bin_path = "."
 
@@ -169,7 +169,7 @@ rdoculous --version
 ```
 <!-- SPDX-SnippetEnd -->
 
-It prints the version, such as `rdoculous 0.16.1`.
+It prints the version, such as `rdoculous 0.17.0`.
 
 ## Update or remove RDoculous
 
