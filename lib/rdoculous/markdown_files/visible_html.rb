@@ -5,8 +5,6 @@
 # SPDX-License-Identifier: MIT-0
 #++
 
-require "cgi/escape"
-
 module RDoculous
   module MarkdownFiles
     class VisibleHtml
@@ -25,8 +23,6 @@ module RDoculous
       end
 
       def hides? = !@open.empty? && swallows?(@open, TEXT)
-
-      def links?(url) = clean(%(<a href="#{CGI.escapeHTML(url)}"></a>)).include?("href=")
 
       def read(html)
         before = @open

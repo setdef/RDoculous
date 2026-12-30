@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module MarkdownFiles
+    # The text of a Markdown file that nobody has checked for links that run a
+    # script.
+    class Draft < Data
+      # The text.
+      attr_reader markdown: String
+
+      # The draft of a file that has +document+.
+      def self.of: (Commonmarker::Node document) -> Draft
+
+      # The draft +markdown+.
+      def self.new: (markdown: String) -> instance
+
+      def initialize: (markdown: String) -> void
+
+      # The text to write. Where a program that reads the draft would find a link
+      # that runs a script, it finds the characters that write the link, as text.
+      def final: () -> String
+
+      private
+
+      def clean?: () -> bool
+
+      def corrected: () -> Commonmarker::Node
+
+      def document: () -> Commonmarker::Node
+    end
+  end
+end

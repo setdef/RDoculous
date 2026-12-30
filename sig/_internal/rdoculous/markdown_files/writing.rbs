@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module MarkdownFiles
+    # Writes nodes as Markdown.
+    module Writing
+      # commonmarker's options for writing.
+      OPTIONS: Hash[Symbol, Hash[Symbol, bool | String]]
+
+      # The Markdown of +node+ and the nodes inside it.
+      def self.of: (Commonmarker::Node node) -> String
+    end
+  end
+end

@@ -21,9 +21,6 @@ module RDoculous
       # Whether what comes after the pieces read is hidden, as in a script.
       def hides?: () -> bool
 
-      # Whether the page has the link of an <a> whose href is +url+.
-      def links?: (String url) -> bool
-
       # What the page shows of +html+, the next piece.
       def read: (String html) -> String
 

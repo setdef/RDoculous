@@ -12,6 +12,8 @@ module RDoculous
       # theme's: a Markdown file has no theme.
       SANITIZER = GitHubMarkdown::Sanitizer.new(filters: [GitHubMarkdown::Classes.new, *GitHubMarkdown::Screen.all])
 
+      LINKS = PageLinks.new(sanitizer: SANITIZER)
+
       def self.of(document, file, counterpart) = new(document:, rendering: GitHubMarkdown::Rendering.new(document:, path: counterpart.page, file:), counterpart:)
 
       def blocks = document.origin.reading { Sight.new(html: VisibleHtml.new(SANITIZER)).of(root) }
@@ -20,7 +22,9 @@ module RDoculous
 
       def lead(url) = rendering.lead(url)
 
-      private def root = document.written.tap { it.lead_from(self) }.root
+      private def root = led.tap { LINKS.unwrap_others(it) }
+
+      private def led = document.written.tap { it.lead_from(self) }.root
     end
   end
 end

@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module MarkdownFiles
+    # A link in the document of a Markdown file.
+    class Hyperlink < Data
+      # The formatter of pages, which tells a URL that runs a script.
+      PAGE: RDoc::Markup::ToHtml
+
+      # A backslash that escapes punctuation in Markdown.
+      ESCAPES: Regexp
+
+      # The link's node.
+      attr_reader node: Commonmarker::Node
+
+      # Each link in the document +root+, in order.
+      def self.all: (Commonmarker::Node root) -> Array[Hyperlink]
+
+      # The node of each link in the document +root+, in order.
+      def self.nodes: (Commonmarker::Node root) -> Array[Commonmarker::Node]
+
+      # Each link in the document +root+ that runs a script, in order.
+      def self.scripts: (Commonmarker::Node root) -> Array[Hyperlink]
+
+      # The link +node+.
+      def self.new: (node: Commonmarker::Node) -> instance
+
+      def initialize: (node: Commonmarker::Node) -> void
+
+      # Where the link leads.
+      def url: () -> String
+
+      # Whether the link runs a script.
+      def script?: () -> bool
+
+      # Puts the characters that write the link in its place, as text.
+      def spell: () -> void
+
+      # Leaves only the link's text.
+      def unwrap: () -> void
+
+      private
+
+      def source: () -> String
+    end
+  end
+end

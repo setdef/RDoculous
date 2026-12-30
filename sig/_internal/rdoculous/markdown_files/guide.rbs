@@ -10,6 +10,9 @@ module RDoculous
       # What cleans the raw HTML of the file.
       SANITIZER: GitHubMarkdown::Sanitizer
 
+      # The links that a page has.
+      LINKS: PageLinks
+
       # The page's document.
       attr_reader document: GitHubMarkdown::Document
 
@@ -45,6 +48,8 @@ module RDoculous
       private
 
       def root: () -> Commonmarker::Node
+
+      def led: () -> Commonmarker::Node
     end
   end
 end

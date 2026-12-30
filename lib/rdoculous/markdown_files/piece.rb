@@ -8,7 +8,7 @@
 module RDoculous
   module MarkdownFiles
     module Piece
-      KINDS = { frontmatter: FrontPiece, html_block: RawPiece, html_inline: RawPiece, link: LinkPiece }.freeze
+      KINDS = { frontmatter: FrontPiece, html_block: RawPiece, html_inline: RawPiece }.freeze
 
       def self.all(root) = root.walk.map { of(it) }
 

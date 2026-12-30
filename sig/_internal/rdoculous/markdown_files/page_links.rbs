@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module MarkdownFiles
+    # The links that a Markdown page has, of those in its file.
+    class PageLinks < Data
+      # What cleans the page.
+      attr_reader sanitizer: GitHubMarkdown::Sanitizer
+
+      # The links of a page that +sanitizer+ cleans.
+      def self.new: (sanitizer: GitHubMarkdown::Sanitizer) -> instance
+
+      def initialize: (sanitizer: GitHubMarkdown::Sanitizer) -> void
+
+      # Leaves only the text of each link in the document +root+ that the page
+      # doesn't have. The links must be led already.
+      def unwrap_others: (Commonmarker::Node root) -> void
+
+      private
+
+      def keep?: (String url) -> bool
+    end
+  end
+end
