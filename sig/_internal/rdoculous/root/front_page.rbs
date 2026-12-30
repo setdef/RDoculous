@@ -13,9 +13,6 @@ module RDoculous
       # trunk/.
       def trunk_folder: () -> SiteFolder
 
-      # The parts of the site that the block makes for its front page.
-      def front_pages: () { () -> Array[_SitePart] } -> Array[_SitePart]
-
       # latest/.
       def latest_folder: () -> SiteFolder
     end

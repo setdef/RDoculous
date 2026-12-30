@@ -19,6 +19,8 @@ module RDoculous
 
     def latest = releases.latest || trunk
 
+    def at_root? = to_a.any? { it.folder.root? } || latest_folder.root?
+
     def left_out = releases.left_out
   end
 end

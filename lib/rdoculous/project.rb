@@ -26,7 +26,7 @@ module RDoculous
 
     def appearance = @settings.appearance
 
-    def front_pages(look) = @settings.root.front_pages { FrontParts.new(look:, template: appearance.index_template).to_a }
+    def front_pages(look) = all_versions.at_root? ? [] : FrontParts.new(look:, template: appearance.index_template).to_a
 
     def versions = all_versions.to_a
 

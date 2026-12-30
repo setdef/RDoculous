@@ -37,6 +37,9 @@ module RDoculous
     # when there is none.
     def latest: () -> (Release | Trunk)
 
+    # Whether a version's docs are at the site's root.
+    def at_root?: () -> bool
+
     # The label of each release that isn't among the versions because its commit
     # doesn't have the project's folder.
     def left_out: () -> Array[String]

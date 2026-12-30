@@ -13,9 +13,6 @@ module RDoculous
       # The site's root.
       def trunk_folder: () -> SiteFolder
 
-      # An empty array. Doesn't call the block.
-      def front_pages: () { () -> Array[_SitePart] } -> Array[_SitePart]
-
       # latest/.
       def latest_folder: () -> SiteFolder
     end
