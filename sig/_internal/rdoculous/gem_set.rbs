@@ -29,9 +29,6 @@ module RDoculous
     # settings or those of a gem are wrong.
     def checked: () -> GemSet
 
-    # The set itself, once it has said on +console+ which folders it leaves out.
-    def announced: (_Console console) -> GemSet
-
     # The line of each mistake that the set's file has by itself.
     def complaints: () -> Array[String]
 

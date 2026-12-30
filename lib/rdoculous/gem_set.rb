@@ -13,8 +13,6 @@ module RDoculous
 
     def checked = tap { Complaints.new(set: self, members:).stop }
 
-    def announced(console) = tap { Announcement.new(folders:).to(console) }
-
     def complaints = file.judgment.complaints
 
     def members = Members.new(all: folders.gems.map { member(it) })

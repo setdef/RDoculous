@@ -25,6 +25,8 @@ module RDoculous
 
       private
 
+      def announced: () -> GemSet
+
       def publish: (GemSet set) -> Outcomes
 
       def conclude: (Outcomes outcomes) -> void

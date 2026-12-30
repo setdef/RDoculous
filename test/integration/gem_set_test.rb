@@ -67,7 +67,7 @@ class GemSetTest < Minitest::Test
     @repository.gem("tool", "").gem("other/api", "").write("gems/bare/README.md" => "", "gems/NOTES.md" => "", "gems/cart/examples/app/#{GemRepository::SETTINGS}" => "", "gems/theirs/.git" => "", "gems/theirs/#{GemRepository::SETTINGS}" => "")
     File.symlink("../other/api", File.join(@repository.root, "gems/link"))
     said = StringIO.new
-    set.announced(RDoculous::Console.new(out: said, err: said))
+    RDoculous::GemSet::Announcement.new(folders: set.folders).to(RDoculous::Console.new(out: said, err: said))
 
     assert_equal %w[gems/cart tool], set.members.all.map { it.written.folder.path }
     assert_equal(

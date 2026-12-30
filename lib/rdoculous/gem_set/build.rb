@@ -8,7 +8,9 @@
 module RDoculous
   class GemSet
     class Build < Data.define(:set, :order)
-      def run = conclude(publish(set.announced(console).checked))
+      def run = conclude(publish(announced.checked))
+
+      private def announced = set.tap { Announcement.new(folders: it.folders).to(console) }
 
       private def publish(set) = order.output_folder.write { Stage.new(set:, order:).fill(it) }
 
