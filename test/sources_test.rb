@@ -11,4 +11,6 @@ class SourcesTest < Minitest::Test
   def test_excludes_nothing_by_default = refute RDoculous::Sources::DEFAULT.excludes?("AGENTS.md")
 
   def test_takes_a_markdown_or_rdoc_file_in_any_folder_for_a_page = assert_equal [true, true, true, false, false], %w[README.md docs/setup.rdoc .github/NOTES.md LICENSE lib/shop.rb].map { RDoculous::Sources.page?(it) }
+
+  def test_takes_a_markdown_file_for_a_page_whatever_the_case_of_its_extension = assert RDoculous::Sources.page?("test/README.MD")
 end

@@ -7,13 +7,11 @@
 
 module RDoculous
   class Sources < Data.define(:main_page, :excluded, :sections)
-    PAGES = %w[.md .rdoc].freeze
-
     def initialize(main_page:, excluded: [], sections: Sections::DEFAULT) = super
 
     DEFAULT = new(main_page: MainPage::DEFAULT)
 
-    def self.page?(path) = PAGES.include?(File.extname(path))
+    def self.page?(path) = GitHubMarkdown::Choice::FILE.match?(path) || File.extname(path) == ".rdoc"
 
     def excludes?(path) = excluded.any? { it.covers?(path) }
   end

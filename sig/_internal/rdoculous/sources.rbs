@@ -5,9 +5,6 @@ module RDoculous
   # What a project's settings add to the files that RDoc chooses in each version,
   # and leave out of them.
   class Sources < Data
-    # The extensions of Markdown and RDoc files.
-    PAGES: Array[String]
-
     # The sources of a project without settings.
     DEFAULT: Sources
 

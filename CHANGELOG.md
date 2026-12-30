@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A sidebar `section` with a `path` gives a page to a file whose name ends in `.md` with capitals, such as `test/README.MD`, as it does to one that ends in `.md`. Before, such a file had a page only when RDoc or another setting chose it. With `with-files="MD"`, the page is now rendered as Markdown, and before, it showed the file's source.
+
 ## [0.16.1] - 2026-12-30
 
 ### Added
