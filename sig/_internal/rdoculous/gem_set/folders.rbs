@@ -19,9 +19,8 @@ module RDoculous
       # The path of each folder that is a gem of the set, in order.
       def gems: () -> Array[String]
 
-      # Says on +console+ which other folders there are, each with the reason that
-      # it isn't one.
-      def announce: (_Console console) -> void
+      # The other folders that the patterns cover, in order.
+      def left_out: () -> Array[Folder]
 
       private
 

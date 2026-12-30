@@ -10,7 +10,7 @@ module RDoculous
     class Folders < Data.define(:root, :patterns)
       def gems = found.select(&:gem?).map(&:path)
 
-      def announce(console) = found.reject(&:gem?).each { console.say "leaving out #{it}" }
+      def left_out = found.reject(&:gem?)
 
       private def found = paths.map { Folder.new(root:, path: it) }.select(&:exist?)
 

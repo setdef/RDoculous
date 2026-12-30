@@ -13,7 +13,7 @@ module RDoculous
 
     def checked = tap { Complaints.new(set: self, members:).stop }
 
-    def announced(console) = tap { folders.announce(console) }
+    def announced(console) = tap { Announcement.new(folders:).to(console) }
 
     def complaints = file.judgment.complaints
 
