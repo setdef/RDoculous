@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-30
+
 ### Added
 
 - Each release from 0.16.0 on has RDoculous as gems too, among the files on its page on GitHub and in its `SHA256SUMS`. There's one for each system that the release has an app for, with the app and its Ruby inside, and one for other systems, such as `rdoculous-0.16.0.gem`, which has no app and stops the installation with the reason. To install a gem, download the one for your system and give its file to `gem install`, as in `gem install ./rdoculous-0.16.0-arm64-darwin.gem`.
@@ -667,7 +669,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/setdef/RDoculous/releases/tag/v0.16.1
 [0.16.0]: https://github.com/setdef/RDoculous/releases/tag/v0.16.0
 [0.15.2]: https://github.com/setdef/RDoculous/releases/tag/v0.15.2
 [0.15.1]: https://github.com/setdef/RDoculous/releases/tag/v0.15.1
