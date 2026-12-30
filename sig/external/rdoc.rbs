@@ -748,6 +748,10 @@ module RDoc
       # The line +text+, in RDoc's markup, as HTML.
       def to_html: (String text) -> String
 
+      # Whether +url+ is in a scheme that can run a script or open a local
+      # file, so that a page has only the text of a link to it.
+      def unsafe_url?: (String url) -> bool
+
       # Whether +text+ parses as Ruby.
       def parseable?: (String text) -> bool
 

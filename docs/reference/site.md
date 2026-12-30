@@ -144,7 +144,7 @@ The build finishes and doesn't mention such names, as with `rdoc`. Build the sit
 
 ## Files for AI agents
 
-- **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. The copy of a page with hundreds of lists inside each other has a link to the page in place of the text. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.
+- **Every page has a Markdown copy** at its address with `.md` in place of `.html`, such as `Shop/Cart.md`. Its first line gives the project and the version, and says when another version is the latest. Its links lead to other Markdown copies. No link in a copy runs a script. A link that the page of a Markdown file leaves out, such as an `ftp:` one, is only its text in the copy. The copy of a page with hundreds of lists inside each other has a link to the page in place of the text. The copy of a class lists every signature first, and links each method to its lines on GitHub, GitLab.com, or Codeberg, when the repository's remote is there.
 - **Every version has an `llms.txt`,** in the format of [the llms.txt proposal](https://llmstxt.org/), with a link to each copy in the order of the sidebar.
 - **The project's summary is in each `llms.txt`** when the project's root has one gemspec, whose `summary` is a plain string.
 

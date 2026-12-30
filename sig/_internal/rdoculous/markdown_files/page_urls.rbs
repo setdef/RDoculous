@@ -12,11 +12,8 @@ module RDoculous
       # The elements to filter.
       def selector: () -> Selma::Selector
 
-      # Leads the URL of +element+.
+      # Leads the URL of +element+, when the sanitizer has left it one.
       def handle_element: (Selma::HTML::Element element) -> void
-
-      # Leads the URL of +element+ by +counterpart+.
-      def self.lead: (Selma::HTML::Element element, Counterpart counterpart) -> void
     end
   end
 end

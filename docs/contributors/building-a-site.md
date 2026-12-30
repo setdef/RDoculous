@@ -162,6 +162,11 @@ GitHub keeps some raw HTML and removes the rest, and commonmarker 3.0.1 has no t
 
 **The sanitizer comes last, over the whole page,** after commonmarker has rendered it and RDoculous has led its links. Cleaning each piece of raw HTML before that would take less time and code, but a link can become one that runs as it is led: `/javascript:x`, a path from the root, is `javascript:x` from the main page.
 
+A Markdown copy is written from commonmarker's nodes, which the sanitizer doesn't read, so a copy could have a link that its page doesn't.
+
+- **A Markdown file's copy asks the sanitizer about each link,** once the link is led. A list of schemes of the copy's own could come to differ from the page's.
+- **Each copy is read back before it's written.** Cleaning raw HTML can take away a tag, such as `<form>`, that kept the text after it from being Markdown. A link that runs a script is then in the file's text and in no node that wrote it. Which links run a script is RDoc's list, as on a comment's page.
+
 A page keeps only the classes that commonmarker and the colors of code need, since a project's class would restyle the page with the theme's rules.
 
 The text of a page can't reach the page around it. commonmarker and selma keep an end tag of an element that the text never started, such as `</div>` or `</main>`, and an element that the text never ends (checked 2026-12-24 with commonmarker 3.0.1 and selma 0.5.4). The first would end the column that holds the text, and the second would take in the rest of the page. So RDoculous removes the first and ends the second. It pairs the tags by the HTML Standard's rules, because a page can leave out an end tag correctly, as after an `<li>`.

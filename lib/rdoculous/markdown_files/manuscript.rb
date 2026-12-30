@@ -11,7 +11,7 @@ module RDoculous
       # Without prefer_fenced, only its indentation can mark code in a list.
       OPTIONS = GitHubMarkdown::OPTIONS.merge(render: GitHubMarkdown::OPTIONS.fetch(:render).merge(prefer_fenced: true)).freeze
 
-      def text = Nodes.holding(:document, blocks).to_commonmark(options: OPTIONS)
+      def text = Scriptless.text(Nodes.holding(:document, blocks))
     end
   end
 end

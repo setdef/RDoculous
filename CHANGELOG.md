@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Who is affected:** you, if someone you don't trust could change a `.md` file on your site, as with a pull request that you merged without reading its raw HTML. An old release on your site counts too.
   - **What to look for:** `<![CDATA[` in your `.md` files, outside code. `git grep -nF '<![CDATA[' HEAD $(git tag) -- '*.md'` lists each place, with its release.
   - **What to do:** build again with this version, which cleans the pages of old releases too, and replace the whole site on your web server. If you found a script, it could read and change whatever a reader's browser keeps for your site's address, such as a sign-in.
+- **The Markdown copy of a page could keep a link that runs a script, such as a `javascript:` URL, in RDoculous 0.9.2 to 0.15.0.** The page left the link out, and a copy is text, so nothing ran on your site. A program that shows Markdown without cleaning it, where someone pasted such a copy, had a link that runs.
+  - **What to do:** build again with this version, which writes the copies of old releases too, and replace the whole site on your web server.
+  - A copy also leaves out the other links that the page of a Markdown file leaves out, such as `ftp:` ones, and keeps their text.
 
 ## [0.14.0] - 2026-12-27
 
