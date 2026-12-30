@@ -191,6 +191,12 @@ class BuildOfASetTest < Minitest::Test
     assert_equal ["../../.config/rdoculous/config.kdl:1", ".config/rdoculous/config.kdl:1"], repository.rdoculous("build", folder: "gems/cart").last.map { it[/\A\S+:\d+/] }
   end
 
+  def test_says_a_setting_that_the_root_s_file_can_t_have_before_what_is_wrong_beside_it = changing(GemRepository.of(%(style-sheet "nope.css"\nnmae "x"\ngems "gems/*"\n), cart: "")) do |repository|
+    status, _, said = repository.rdoculous("build")
+
+    assert_equal [1, [".config/rdoculous/config.kdl:2: RDoculous has no setting named nmae"]], [status, said.grep_v(/\Areading/)]
+  end
+
   def test_takes_the_file_that_config_gives_in_place_of_the_folder_s = changing(GemRepository.of(%(name "Shop"\ngems "gems/*"\n), cart: %(name "a cart"\n))) do |repository|
     repository.write("set.kdl" => %(name "Given"\ngems "gems/*" {\n  versions "trunk"\n}\n), "gem.kdl" => %(name "given cart"\n))
     repository.rdoculous("build", "--config", "set.kdl")
