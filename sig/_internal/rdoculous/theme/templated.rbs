@@ -58,9 +58,9 @@ module RDoculous
       # site's theme folder.
       def self.version_files: () -> Array[String]
 
-      # The theme's style sheets in the site's theme folder, whatever folder the
-      # docs are in.
-      def self.head_links: (SiteFolder _docs) -> HeadLinks
+      # The theme's style sheets in the theme folder in +shared+, whatever folder
+      # the docs are in.
+      def self.head_links: (SiteFolder _docs, SiteFolder shared) -> HeadLinks
 
       # Partials that replace none. The theme's folder has each of its partials
       # by name.

@@ -174,6 +174,6 @@ class KumikoFrontPageTest < Minitest::Test
   def test_writes_the_color_scheme_script_that_its_front_page_loads = Dir.mktmpdir do |site|
     RDoculous::Theme::Kumiko.beside_versions.each { it.write(site) }
 
-    assert_path_exists File.join(site, RDoculous::Theme::Kumiko.head_links(RDoculous::SiteFolder::ROOT).scheme_scripts.fetch(0))
+    assert_path_exists File.join(site, RDoculous::Theme::Kumiko.head_links(RDoculous::SiteFolder::ROOT, RDoculous::SiteFolder::ROOT).scheme_scripts.fetch(0))
   end
 end

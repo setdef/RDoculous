@@ -9,7 +9,7 @@ require_relative "support/parts"
 class LookTest < Minitest::Test
   Restyled = Class.new(RDoculous::Theme) do
     def self.style_sheets = %w[/themes/restyled.css]
-    def self.head_links(docs) = RDoculous::Theme::HeadLinks.new(scheme_scripts: [], style_sheets: [docs.join("restyled.css")])
+    def self.head_links(docs, _shared) = RDoculous::Theme::HeadLinks.new(scheme_scripts: [], style_sheets: [docs.join("restyled.css")])
   end
 
   def test_renders_with_rdoculous_s_theme_and_no_other_style_sheet_by_default = assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme, sheets: []), look.style
@@ -21,21 +21,21 @@ class LookTest < Minitest::Test
     look(theme: Restyled, sheets: ["/sheets/custom.css"]).arguments(Parts.docs).drop(2)
   )
 
-  def test_keeps_nothing_beside_the_versions_with_rdoculous_s_theme = assert_empty look.beside_versions
+  def test_holds_only_the_libraries_for_every_version_with_rdoculous_s_theme = assert_equal [RDoculous::Libraries.new], look.shared_parts
 
   def test_has_rdoc_copy_only_the_project_s_style_sheets_for_a_theme_that_keeps_its_own_beside_the_versions = assert_equal(
     ["--template-stylesheets", "/sheets/custom.css"],
     look(theme: RDoculous::Theme::Folio, sheets: ["/sheets/custom.css"]).arguments(Parts.docs).drop(2)
   )
 
-  def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css v1.2/custom.css], style(RDoculous::Theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).style_sheets
+  def test_links_the_theme_s_style_sheets_then_the_project_s = assert_equal %w[v1.2/css/rdoc.css v1.2/rdoculous.css v1.2/custom.css], style(RDoculous::Theme).head_links(RDoculous::SiteFolder.new(["v1.2"]), RDoculous::SiteFolder::ROOT).style_sheets
 
-  def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).head_links(RDoculous::SiteFolder::ROOT).style_sheets
+  def test_links_the_style_sheets_of_the_theme_it_names = assert_equal %w[restyled.css custom.css], style(Restyled).head_links(RDoculous::SiteFolder::ROOT, RDoculous::SiteFolder::ROOT).style_sheets
 
-  def test_links_the_default_theme_s_color_scheme_script_from_the_folder_of_the_docs = assert_equal %w[v1.2/front-scheme.js], style(RDoculous::Theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).scheme_scripts
+  def test_links_the_default_theme_s_color_scheme_script_from_the_folder_of_the_docs = assert_equal %w[v1.2/front-scheme.js], style(RDoculous::Theme).head_links(RDoculous::SiteFolder.new(["v1.2"]), RDoculous::SiteFolder::ROOT).scheme_scripts
 
   def test_links_a_templated_theme_s_color_scheme_script_from_its_folder = [RDoculous::Theme::Folio, RDoculous::Theme::Kumiko].each do |theme|
-    assert_equal %w[theme/front-scheme.js], style(theme).head_links(RDoculous::SiteFolder.new(["v1.2"])).scheme_scripts, theme.basename
+    assert_equal %w[theme/front-scheme.js], style(theme).head_links(RDoculous::SiteFolder.new(["v1.2"]), RDoculous::SiteFolder::ROOT).scheme_scripts, theme.basename
   end
 
   def test_brands_a_site_with_one_version_with_its_whole_title = assert_equal "Shop v1.2.3", look.brand("Shop v1.2.3")

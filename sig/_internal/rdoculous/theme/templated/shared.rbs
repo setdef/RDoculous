@@ -10,6 +10,10 @@ module RDoculous
         # The site's folder for them.
         FOLDER: SiteFolder
 
+        # The path in the site of the copy of each of +files+, when the folder
+        # +place+ has FOLDER.
+        def self.paths: (Array[String] files, SiteFolder place) -> Array[String]
+
         # The full paths of the files and folders to copy.
         attr_reader files: Array[String]
 

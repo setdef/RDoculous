@@ -8,7 +8,7 @@
 module RDoculous
   class Theme
     class Look < Data.define(:project, :switcher, :style, :sidebar, :location)
-      def self.of(project, sheets) = new(project: project.name, switcher: Switcher.of(project), style: project.style(sheets), sidebar: project.sidebar, location: Location.of(project))
+      def self.of(project, sheets, shared) = new(project: project.name, switcher: Switcher.of(project), style: project.style(sheets), sidebar: project.sidebar, location: Location.of(project, shared))
 
       def initialize(project:, switcher:, style: Style::DEFAULT, sidebar: Sidebar::DEFAULT, location: Location.new) = super
 
@@ -24,7 +24,7 @@ module RDoculous
 
       def address(page = "") = location.address(page)
 
-      def beside_versions = style.theme.beside_versions
+      def shared_parts = location.shared.parts(style.theme)
 
       def showing(version, folder = version.folder) = in_version(version).with(location: location.of_version(version, folder))
 

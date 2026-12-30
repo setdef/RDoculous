@@ -107,7 +107,7 @@ class LlmsTxtSiteTest < Minitest::Test
   private def build(settings = "", files: FILES)
     FileUtils.rm_rf(@public)
     repository = Repository.new.write(files.merge(RDoculous::SettingsFile::PATH => SETTINGS + settings)).commit(tag: "v1.0.0").commit(tag: "v1.1.0")
-    RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")), output: @public, console: RDoculous::NoConsole::NONE).build
+    RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")), output: RDoculous::OutputFolder.new(@public), console: RDoculous::NoConsole::NONE).build
   ensure
     repository&.delete
   end

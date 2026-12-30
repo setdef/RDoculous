@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Where the files are that the pages of every version load, such as the
+  # libraries: a site has one copy of them.
+  interface _SharedFiles
+    # The folder that has them, from the site's root.
+    def folder: () -> SiteFolder
+
+    # Those that the site itself holds, when its pages have +theme+.
+    def parts: (singleton(Theme) theme) -> Array[_SitePart]
+  end
+
+  # The places where a site can have its shared files.
+  module SharedFiles
+  end
+end

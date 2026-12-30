@@ -243,7 +243,7 @@ class SiteTest < Minitest::Test
     versions = [VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n" }), VersionInMemory.new("v0.1.0", RDoculous::SiteFolder.new(["v0.1"]), {})]
     _, err = build_into(public, project: Project.new(CART, versions))
 
-    assert_equal "rdoculous: building trunk\nrdoculous: building v0.1.0\nrdoculous: wrote the site to #{public}\n", err
+    assert_equal "rdoculous: building trunk\nrdoculous: building v0.1.0\n", err
   end
 
   def test_builds_the_latest_version_first = in_folder do |public|
@@ -622,7 +622,7 @@ puts 1
 
   private def build_into(output, project: RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: "doc")))
     err = StringIO.new
-    RDoculous::Site.new(project:, output:, console: RDoculous::Console.new(out: StringIO.new, err:)).build
+    RDoculous::Site.new(project:, output: RDoculous::OutputFolder.new(output), console: RDoculous::Console.new(out: StringIO.new, err:)).build
     [output, err.string]
   end
 

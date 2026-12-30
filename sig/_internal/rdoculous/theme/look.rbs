@@ -8,8 +8,9 @@ module RDoculous
     class Look < Data
       # The look of every page of +project+, without a current version. Writes
       # the project's style sheet into the folder +sheets+, which must last
-      # until the pages are written.
-      def self.of: (Project project, String sheets) -> Look
+      # until the pages are written. The files that all of them load are in
+      # +shared+.
+      def self.of: (Project project, String sheets, _SharedFiles shared) -> Look
 
       # What the pages call the project.
       attr_reader project: ProjectName
@@ -55,8 +56,8 @@ module RDoculous
       # itself. Nil when pages don't give one.
       def address: (?String page) -> String?
 
-      # What the site holds for the theme besides its versions' docs.
-      def beside_versions: () -> Array[_SitePart]
+      # The files that the site holds for the pages of every version.
+      def shared_parts: () -> Array[_SitePart]
 
       # The look of the pages of +version+, in +folder+ of the site, by default
       # the version's.

@@ -12,21 +12,37 @@ module RDoculous
     def write: (String site) -> untyped
   end
 
-  # A project's docs site.
-  class Site
-    @project: Project
-    @output: OutputFolder
-    @console: _Console
+  # Where a site is built into.
+  interface _Output
+    # Yields an empty folder for the site, and keeps what the block puts there.
+    def write: () { (String folder) -> void } -> void
+  end
 
-    # The site of +project+, to be built into the folder +output+, with
-    # progress reported on +console+.
-    def initialize: (project: Project, output: String, console: _Console) -> void
+  # A project's docs site.
+  class Site < Data
+    # The project.
+    attr_reader project: Project
+
+    # Where the site is built into.
+    attr_reader output: _Output
+
+    # Where to report progress.
+    attr_reader console: _Console
+
+    # Where the site has the files that the pages of every version load.
+    attr_reader shared: _SharedFiles
+
+    # The site of +project+, to be built into +output+, with progress reported
+    # on +console+. By default, the site holds its shared files.
+    def self.new: (project: Project, output: _Output, console: _Console, ?shared: _SharedFiles) -> instance
+
+    def initialize: (project: Project, output: _Output, console: _Console, ?shared: _SharedFiles) -> void
 
     # Builds the site, the latest version's docs first, and puts it into the
     # output folder. Raises Error when RDoc would refuse the output folder, when
     # a version doesn't build, when docs at the site's root take the path of
     # another of its folders, or when a link is broken and the settings don't
-    # allow that. The output folder is then as OutputFolder#write leaves it.
+    # allow that. The output is then as _Output#write leaves it.
     def build: () -> void
 
     private

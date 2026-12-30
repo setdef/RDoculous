@@ -17,7 +17,7 @@
 <meta property="og:url" content="<%= ERB::Util.h(canonical_url) %>">
 <%- end -%>
 <%# Each version's folder has a copy of the script, so any version's does. -%>
-<script src="<%= ERB::Util.h(versions.first.folder) %>/rdoculous.js?v=<%= RDoculous::VERSION %>" data-libraries="libraries" defer></script>
+<script src="<%= ERB::Util.h(versions.first.folder) %>/rdoculous.js?v=<%= RDoculous::VERSION %>" data-libraries="<%= ERB::Util.h(libraries) %>" defer></script>
 </head>
 <body class="rdoculous-front-page">
 <main>

@@ -27,6 +27,8 @@ module RDoculous
 
     def build: (_Checkout checkout) -> void
 
+    def write: (Site site) -> void
+
     def site: (_Checkout checkout) -> Site
 
     def output: () -> String

@@ -11,19 +11,26 @@ module RDoculous
       # Which site the pages give as canonical.
       attr_reader canonical_root: _Canonical
 
-      # The root of +project+'s site.
-      def self.of: (Project project) -> Location
+      # Where the site has the files that the pages of every version load.
+      attr_reader shared: _SharedFiles
+
+      # The root of +project+'s site, whose shared files are in +shared+.
+      def self.of: (Project project, _SharedFiles shared) -> Location
 
       # Pages in +folder+, by default the site's root. By default, they don't
-      # give canonical addresses.
-      def self.new: (?folder: SiteFolder, ?canonical_root: _Canonical) -> instance
+      # give canonical addresses, and the site holds its shared files.
+      def self.new: (?folder: SiteFolder, ?canonical_root: _Canonical, ?shared: _SharedFiles) -> instance
 
-      def initialize: (?folder: SiteFolder, ?canonical_root: _Canonical) -> void
+      def initialize: (?folder: SiteFolder, ?canonical_root: _Canonical, ?shared: _SharedFiles) -> void
 
       # Where the pages of +version+ are when they are in +folder+. Their
       # canonical site is the one that the version's RDoc options give, when the
       # settings don't give one.
       def of_version: (_Version version, SiteFolder folder) -> Location
+
+      # The path to the shared files from a page whose path to #folder is
+      # +prefix+.
+      def shared_from: (Pathname | String prefix) -> Pathname
 
       # The canonical address of +page+, a path in the folder, or of the folder
       # itself for an empty +page+. Nil when pages don't give one.

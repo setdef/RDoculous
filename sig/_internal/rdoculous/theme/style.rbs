@@ -28,8 +28,8 @@ module RDoculous
       def arguments: () -> Array[String]
 
       # The theme's HeadLinks for the pages in the folder +docs+, with the
-      # project's style sheets last.
-      def head_links: (SiteFolder docs) -> HeadLinks
+      # project's style sheets last. +shared+ has the site's shared files.
+      def head_links: (SiteFolder docs, SiteFolder shared) -> HeadLinks
     end
   end
 end

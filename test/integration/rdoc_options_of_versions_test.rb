@@ -193,7 +193,7 @@ class RDocOptionsOfVersionsTest < Minitest::Test
   def test_reads_the_options_of_a_folder_that_git_can_t_read = Dir.mktmpdir do |folder|
     with_options("show_hash: true\n").each { |path, text| File.join(folder, path).then { FileUtils.mkdir_p(File.dirname(it)) && File.write(it, text) } }
     checkout = RDoculous::FolderCheckout.new(root: folder, output: File.join(folder, "public"), reason: "")
-    RDoculous::Site.new(project: RDoculous::Project.of(checkout), output: File.join(folder, "public"), console: RDoculous::NoConsole::NONE).build
+    RDoculous::Site.new(project: RDoculous::Project.of(checkout), output: RDoculous::OutputFolder.new(File.join(folder, "public")), console: RDoculous::NoConsole::NONE).build
 
     assert_includes File.read(File.join(folder, "public/trunk/Shop.html")), "<code>#open</code>"
   end
@@ -228,5 +228,5 @@ class RDocOptionsOfVersionsTest < Minitest::Test
 
   private def with_options(options) = { **FILES, ".rdoc_options" => options }
 
-  private def site(root, output) = RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(root, output: "doc")), output:, console: RDoculous::Console.new(out: StringIO.new, err: @err = StringIO.new))
+  private def site(root, output) = RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(root, output: "doc")), output: RDoculous::OutputFolder.new(output), console: RDoculous::Console.new(out: StringIO.new, err: @err = StringIO.new))
 end

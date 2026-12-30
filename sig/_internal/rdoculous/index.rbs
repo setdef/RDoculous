@@ -33,6 +33,8 @@ module RDoculous
 
     def head_links: () -> Theme::HeadLinks
 
+    def shared: () -> SiteFolder
+
     def latest: () -> _Version
 
     def canonical_url: () -> String?

@@ -16,8 +16,8 @@ module RDoculous
 
       def initialize: (project: Project, look: Theme::Look) -> void
 
-      # The latest folder, the front page and its files, the libraries, and the
-      # theme's files.
+      # The latest folder, the front page and its files, and the site's
+      # shared files.
       def to_a: () -> Array[_SitePart]
 
       private

@@ -26,7 +26,7 @@ module RDoculous
 
       def self.version_files = [SCRIPT, *Notices::ALL]
 
-      def self.head_links(_docs) = HeadLinks.new(scheme_scripts: [Shared::FOLDER.copy_of(FRONT_SCHEME_SCRIPT)], style_sheets: shared_style_sheets.map { Shared::FOLDER.copy_of(it) })
+      def self.head_links(_docs, shared) = HeadLinks.new(scheme_scripts: Shared.paths([FRONT_SCHEME_SCRIPT], shared), style_sheets: Shared.paths(shared_style_sheets, shared))
 
       def self.scripts = [THEME_SCRIPT]
 
@@ -54,7 +54,7 @@ module RDoculous
       # Each templated theme's class page has the actions in its markup.
       private def with_actions(klass) = klass
 
-      def shared(prefix) = site_root(prefix).join(Shared::FOLDER.path)
+      def shared(prefix) = look.location.shared_from(prefix).join(Shared::FOLDER.path)
 
       def project = look.name
 

@@ -63,7 +63,8 @@ module RDoculous
     def self.version_files: () -> Array[String]
 
     # What a page outside the folder +docs+ links to look like the pages in it.
-    def self.head_links: (SiteFolder docs) -> HeadLinks
+    # +shared+ has the site's shared files.
+    def self.head_links: (SiteFolder docs, SiteFolder shared) -> HeadLinks
 
     # What a site of the theme holds besides its versions' docs.
     def self.beside_versions: () -> Array[_SitePart]
@@ -85,6 +86,9 @@ module RDoculous
     # The path to the site's root from a page whose path to the root of the
     # docs is +prefix+.
     def site_root: (Pathname prefix) -> Pathname
+
+    # The path to the libraries from such a page.
+    def libraries: (Pathname prefix) -> Pathname
 
     # Writes the theme's files into the folder of the docs, which must be the
     # current folder.

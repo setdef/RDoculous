@@ -25,7 +25,7 @@ module RDoculous
 
     def self.version_files = [SCRIPT, FRONT_SCHEME_SCRIPT, *Notices::ALL]
 
-    def self.head_links(docs) = HeadLinks.of_aliki(docs)
+    def self.head_links(docs, _shared) = HeadLinks.of_aliki(docs)
 
     def self.partials = Partials::ALIKI
 
@@ -48,6 +48,8 @@ module RDoculous
     def switcher = look.switcher
 
     def site_root(prefix) = look.folder.root_from(prefix)
+
+    def libraries(prefix) = look.location.shared_from(prefix).join(Libraries::NAME)
 
     def contents(prefix, current) = @navigation.contents(prefix, current)
 

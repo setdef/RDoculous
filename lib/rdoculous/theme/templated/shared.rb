@@ -11,6 +11,8 @@ module RDoculous
       class Shared < Data.define(:files)
         FOLDER = SiteFolder.new(["theme"])
 
+        def self.paths(files, place) = files.map { place.join(FOLDER.copy_of(it)) }
+
         def folder = FOLDER
 
         def write(site)

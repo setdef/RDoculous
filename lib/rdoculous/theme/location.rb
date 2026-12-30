@@ -7,12 +7,14 @@
 
 module RDoculous
   class Theme
-    class Location < Data.define(:folder, :canonical_root)
-      def self.of(project) = new(canonical_root: project.canonical_root)
+    class Location < Data.define(:folder, :canonical_root, :shared)
+      def self.of(project, shared) = new(canonical_root: project.canonical_root, shared:)
 
-      def initialize(folder: SiteFolder::ROOT, canonical_root: NoCanonicalRoot::NONE) = super
+      def initialize(folder: SiteFolder::ROOT, canonical_root: NoCanonicalRoot::NONE, shared: SharedFiles::InTheSite) = super
 
       def of_version(version, folder) = with(folder:, canonical_root: canonical_root.or(version.rdoc_options.canonical_root))
+
+      def shared_from(prefix) = folder.root_from(prefix).join(*shared.folder.names)
 
       def address(page) = canonical_root.address(folder, page)
     end

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module SharedFiles
+    # Shared files that the site holds, so that it works alone. It satisfies
+    # _SharedFiles.
+    module InTheSite
+      # The site's root.
+      def self.folder: () -> SiteFolder
+
+      # The libraries, and what +theme+ needs besides its versions' docs.
+      def self.parts: (singleton(Theme) theme) -> Array[_SitePart]
+    end
+  end
+end

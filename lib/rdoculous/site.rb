@@ -8,28 +8,23 @@
 require "tmpdir"
 
 module RDoculous
-  class Site
-    def initialize(project:, output:, console:)
-      @project = project
-      @output = OutputFolder.new(output)
-      @console = console
-    end
+  class Site < Data.define(:project, :output, :console, :shared)
+    def initialize(project:, output:, console:, shared: SharedFiles::InTheSite) = super
 
     def build
       report_left_out
-      Dir.mktmpdir { |sheets| @output.write { write(it, sheets) } }
-      @console.say "wrote the site to #{@output}"
+      Dir.mktmpdir { |sheets| output.write { write(it, sheets) } }
     end
 
-    private def report_left_out = @project.left_out.each { @console.say "leaving out #{it}" }
+    private def report_left_out = project.left_out.each { console.say "leaving out #{it}" }
 
     private def write(folder, sheets)
-      look = Theme::Look.of(@project, sheets)
+      look = Theme::Look.of(project, sheets, shared)
       check(folder, assembly(folder, look).write)
     end
 
-    private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, console: @console), others: BesideVersions.new(project: @project, look:).to_a)
+    private def assembly(folder, look) = Assembly.new(folder:, versions: VersionDocs.new(look:, console:), others: BesideVersions.new(project:, look:).to_a)
 
-    private def check(folder, notes) = (LinkCheck.of(folder, notes).run if @project.check_links?)
+    private def check(folder, notes) = (LinkCheck.of(folder, notes).run if project.check_links?)
   end
 end

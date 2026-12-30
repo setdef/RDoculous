@@ -226,7 +226,7 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_styles_its_pages_with_the_theme_its_settings_name = in_repository(%(theme folio\n)) { assert_equal RDoculous::Theme::Style.new(theme: RDoculous::Theme::Folio, sheets: []), it.style(@root) }
 
-  def test_s_project_s_look_renders_with_the_theme_its_settings_name = in_repository(%(theme folio\n)) { assert_equal RDoculous::Theme::Folio, RDoculous::Theme::Look.of(it, @root).style.theme }
+  def test_s_project_s_look_renders_with_the_theme_its_settings_name = in_repository(%(theme folio\n)) { assert_equal RDoculous::Theme::Folio, RDoculous::Theme::Look.of(it, @root, RDoculous::SharedFiles::InTheSite).style.theme }
 
   def test_s_project_has_no_style_sheet_without_a_setting = in_repository(nil) { assert_empty it.style(@root).sheets }
 

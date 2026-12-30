@@ -12,7 +12,7 @@ module RDoculous
 
       def arguments = files.flat_map { ["--template-stylesheets", it] }
 
-      def head_links(docs) = theme.head_links(docs).with_sheets(sheets.map { docs.copy_of(it) })
+      def head_links(docs, shared) = theme.head_links(docs, shared).with_sheets(sheets.map { docs.copy_of(it) })
 
       DEFAULT = new(theme: Theme, sheets: [])
     end

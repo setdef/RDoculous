@@ -87,6 +87,6 @@ class CanonicalLinkTest < Minitest::Test
     repository = Repository.new.write(files.merge(RDoculous::SettingsFile::PATH => settings)).commit(tag: "v1.0.0")
     parent = Dir.mktmpdir("rdoculous-canonical-test-")
     (@folders ||= []).push(repository.root, parent)
-    File.join(parent, "public").tap { RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")), output: it, console: RDoculous::NoConsole::NONE).build }
+    File.join(parent, "public").tap { RDoculous::Site.new(project: RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc")), output: RDoculous::OutputFolder.new(it), console: RDoculous::NoConsole::NONE).build }
   end
 end

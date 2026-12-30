@@ -30,7 +30,7 @@ class IndexTest < Minitest::Test
 
   private def front_page = Dir.mktmpdir do |site|
     project = RDoculous::Project.of(RDoculous::Checkout.at(Shop.repository.root, output: "doc"))
-    project.front_pages(RDoculous::Theme::Look.of(project, nil)).first.write(site)
+    project.front_pages(RDoculous::Theme::Look.of(project, nil, RDoculous::SharedFiles::InTheSite)).first.write(site)
     File.read(File.join(site, "index.html"))
   end
 end

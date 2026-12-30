@@ -13,11 +13,13 @@ module RDoculous
 
     def write(site) = File.write(File.join(site, "index.html"), template.render(locals))
 
-    private def locals = { name: look.name, versions:, canonical_url:, markdown_actions: ACTIONS, **head_links.to_h }
+    private def locals = { name: look.name, versions:, canonical_url:, libraries: shared.join(Libraries::NAME), markdown_actions: ACTIONS, **head_links.to_h }
 
     private def versions = look.versions.map { Entry.of(it, latest:) }
 
-    private def head_links = look.style.head_links(latest.folder)
+    private def head_links = look.style.head_links(latest.folder, shared)
+
+    private def shared = look.location.shared.folder
 
     private def latest = look.switcher.latest
 

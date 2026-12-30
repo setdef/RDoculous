@@ -15,11 +15,16 @@ module RDoculous
 
     private def build(checkout)
       quiet = RDocOpt.quiet?(checkout.root)
-      site(checkout).build
+      write(site(checkout))
       console.finish unless quiet
     end
 
-    private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output:, console:)
+    private def write(site)
+      site.build
+      console.say "wrote the site to #{output}"
+    end
+
+    private def site(checkout) = Site.new(project: Project.of(checkout, settings_file(checkout)), output: OutputFolder.new(output), console:)
 
     private def output = File.expand_path(request.output, folder)
 

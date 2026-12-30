@@ -8,7 +8,7 @@
 module RDoculous
   class Site
     class BesideVersions < Data.define(:project, :look)
-      def to_a = [*latest, *project.front_pages(look), Libraries.new, *look.beside_versions]
+      def to_a = [*latest, *project.front_pages(look), *look.shared_parts]
 
       private def latest = LatestFolder.parts(project.latest, look:, folder: project.latest_folder)
     end
