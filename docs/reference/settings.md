@@ -331,7 +331,7 @@ With `latest` or `trunk`, the site has no front page. The build stops when a fil
 
 ### `theme`
 
-`aliki`, the theme of RDoc itself; `folio`, set like a standards manual, with the index in the margin; or `kumiko`, where a class's page opens with its description and every signature. All three have a light and a dark form.
+`aliki`, the theme of RDoc itself; `folio`, set like a standards manual, with the index in the margin; or `kumiko`, where a class's page opens with its description and every signature. All three have a light and a dark form. The form that a reader chooses with the button on a page counts on every site at the same host that RDoculous built, such as all those at `you.github.io`, whichever theme each has, because browsers keep such a choice for a whole host.
 
 ### `style-sheet`
 

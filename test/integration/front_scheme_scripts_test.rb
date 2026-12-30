@@ -15,7 +15,12 @@ class FrontSchemeScriptsTest < Minitest::Test
 
   def test_reads_the_choice_that_aliki_s_button_stores = assert_equal(
     File.read("#{ALIKI}/js/theme-toggle.js")[/STORAGE_KEY = '([^']+)'/, 1],
-    default_script[/localStorage\.getItem\('([^']+)'\)/, 1]
+    default_script.scan(/localStorage\.getItem\('([^']+)'\)/).flatten.last
+  )
+
+  def test_shares_a_choice_between_the_themes = assert_equal(
+    [templated_script, default_script].map { it[/localStorage\.getItem\('([^']+)'\)/, 1] },
+    [File.read(RDoculous::Theme::SCRIPT), File.read("#{THEME}/theme.js")].map { it[/KEY = '([^']+)'/, 1] }
   )
 
   def test_reads_the_choice_that_the_templated_themes_button_stores = assert_equal(

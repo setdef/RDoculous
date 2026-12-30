@@ -40,6 +40,7 @@ With [`gems`](settings.md#gems) in the settings, the output folder has a site fo
 
 - **Each site is about one gem.** Its search, its sidebar, and its versions have nothing of the others, and it doesn't link to them or to the list.
 - **The sites need the folder `rdoculous-X.Y.Z/` beside them.** Publish it with them, and keep it until each site that an older RDoculous built is replaced: such a site loads the folder with that version.
+- **The color scheme that a reader chooses on one page** [counts on every site](settings.md#theme) and on the list.
 - **`rdoculous.json` in a gem's site** has what the list says about the gem. A build with [`--keep-going`](command.md#--keep-going) reads it when it keeps the site that a gem had.
 
 #### One gem alone

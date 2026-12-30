@@ -78,7 +78,7 @@ With the loops over `scheme_scripts` and `style_sheets`, the page follows its re
 
 | | `aliki`, the default | `folio` and `kumiko` |
 | - | - | - |
-| The reader pressed the button on a version's page | The scheme they chose | The scheme they chose |
+| The reader pressed the button on a version's page, or on one of [another RDoculous site at the same host](settings.md#theme) | The scheme they chose | The scheme they chose |
 | They didn't, and haven't been on a version's page | Their system's | Their system's |
 | They didn't, and have been on a version's page | The one that the page first showed, which `aliki` stores as a choice, as with `rdoc` | Their system's |
 | Scripts are off, or the browser lets a page store nothing | Their system's | Their system's |
