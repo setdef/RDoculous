@@ -20,7 +20,10 @@ module RDoculous
     end
 
     # RDoc looks for the folders in the options from the current one.
-    def self.quiet?(root) = Dir.chdir(root) { RDoc::Options.new.parse([]).quiet }
+    def self.quiet?(root) = read(root).quiet
+
+    # RDoc finds a fault in exclude only once it needs the patterns.
+    def self.read(root) = Dir.chdir(root) { Refusal.guard { RDoc::Options.new.parse([]).tap(&:exclude) } }
 
     def self.apart
       held = ENV.delete(NAME)
@@ -29,6 +32,6 @@ module RDoculous
       ENV[NAME] = held
     end
 
-    private_class_method :apart
+    private_class_method :read, :apart
   end
 end

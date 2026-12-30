@@ -22,10 +22,13 @@ module RDoculous
     # Whether they have RDoc be quiet, for the project in +root+. Every run of
     # RDoculous's is, so this is the only place that can tell. Has RDoc print, on
     # standard error, the options that it doesn't know, unless it is to be quiet:
-    # call it once for a build. Not for use in threads.
+    # call it once for a build. Raises Error when RDoc refuses an option, or
+    # exits at one. Not for use in threads.
     def self.quiet?: (String root) -> bool
 
     private
+
+    def self.read: (String root) -> RDoc::Options
 
     def self.apart: [T] () { () -> T } -> T
   end

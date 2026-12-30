@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- An option or a value in `RDOCOPT` that RDoc refuses, such as `--format nope` or `--exclude [`, stops the build with "RDoc refuses an option in RDOCOPT" and RDoc's reason. Before, the build ended with a Ruby backtrace.
+- An option in `RDOCOPT` that ends `rdoc` before it reads a file, such as `--help` or `--version`, stops the build with status 1 and says that no site was written. Before, the build ended with status 0 without a site.
 - An option at the end of `RDOCOPT` that lacks its value, such as `--main` or `--title`, is ignored, and the build prints "invalid options:" with it, as `rdoc` does. Before, the option took one of RDoculous's arguments for its value, and `--main` or `--title` there ended a build with a Ruby backtrace.
 
 ## [0.17.1] - 2026-12-30

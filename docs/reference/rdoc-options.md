@@ -74,4 +74,30 @@ RDOCOPT="--exclude vendor --show-hash" rdoculous build
 ```
 <!-- SPDX-SnippetEnd -->
 
-They count over the options in `.rdoc_options`, and [a setting](#options-that-have-a-setting) counts over both. As in the file, `--exclude` matches [the path from the project's root](#options-that-differ-on-your-site). With `--quiet`, a build doesn't print [RDoc's counts](command.md#output), and still prints its progress and its errors.
+They count over the options in `.rdoc_options`, and [a setting](#options-that-have-a-setting) counts over both. As in the file, `--exclude` matches [the path from the project's root](#options-that-differ-on-your-site). With `--quiet`, a build doesn't print [RDoc's counts](command.md#output), and still prints its progress and its errors. An option at the end of the variable that lacks its value, such as `--main`, is ignored, and the build prints "invalid options: --main", as `rdoc` does.
+
+A build stops with status 1, and leaves the output folder as it was, in two cases:
+
+- **RDoc refuses an option or a value,** as with `--format nope` or `--exclude [`:
+
+  <!--
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT-0
+  SPDX-SnippetCopyrightText: 2026 setdef
+  -->
+  ```text
+  rdoculous: RDoc refuses an option in RDOCOPT: invalid argument: --format nope
+  ```
+  <!-- SPDX-SnippetEnd -->
+
+- **An option ends `rdoc` before it reads a file,** as `--help` and `--version` do. RDoc prints what it prints for the option, and then the build says:
+
+  <!--
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT-0
+  SPDX-SnippetCopyrightText: 2026 setdef
+  -->
+  ```text
+  rdoculous: wrote no site, since an option in RDOCOPT ends rdoc before it reads a file, as --help and --version do
+  ```
+  <!-- SPDX-SnippetEnd -->

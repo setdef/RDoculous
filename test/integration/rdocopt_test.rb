@@ -75,18 +75,49 @@ class RDocOptTest < Minitest::Test
     assert_equal "class Shop - #{File.basename(@repository.root)} trunk", title
   end
 
+  def test_stops_with_rdoc_s_reason_at_an_option_or_a_value_that_it_refuses
+    assert_equal "rdoculous: RDoc refuses an option in RDOCOPT: invalid argument: --format nope\n", stopped("--format nope")
+    assert_equal "rdoculous: RDoc refuses an option in RDOCOPT: premature end of char-class: /[/\n", stopped("--exclude [")
+  end
+
+  def test_stops_at_an_option_that_ends_rdoc_before_it_reads_a_file = ["--help", "--version", "--no-ignore-invalid --tea"].each { assert_ended(it) }
+
   def test_titles_the_pages_with_the_title_in_the_options = build("--title Tea").then { assert_equal "class Shop - Tea trunk", title }
 
   def test_titles_the_pages_with_the_name_in_the_settings_whatever_the_options_give = build("--title Tea", "name \"Cups\"\n").then { assert_equal "class Shop - Cups trunk", title }
 
   private def build(options, settings = "")
-    ENV["RDOCOPT"] = options
     @repository.write(RDoculous::SettingsFile::PATH => settings)
+
+    assert_equal 0, run_build(options), @err.string
+  end
+
+  # What a build that stops says, when it has left the site from before alone.
+  private def stopped(options)
+    build("")
+    before = site
+
+    assert_equal 1, run_build(options), @err.string
+    assert_equal before, site
+    @err.string
+  end
+
+  # RDoc prints what it has to say, and then exits.
+  private def assert_ended(options)
+    said = nil
+    capture_io { said = stopped(options) }
+
+    assert_equal "rdoculous: wrote no site, since an option in RDOCOPT ends rdoc before it reads a file, as --help and --version do\n", said, options
+  end
+
+  private def run_build(options)
+    ENV["RDOCOPT"] = options
     @out = StringIO.new
     @err = StringIO.new
-
-    assert_equal 0, RDoculous::CommandLine.new(out: @out, err: @err, folder: @repository.root).run(%w[build]), @err.string
+    RDoculous::CommandLine.new(out: @out, err: @err, folder: @repository.root).run(%w[build])
   end
+
+  private def site = Dir.glob("**/*", base: path(""), sort: true).to_h { [it, File.file?(path(it)) && File.binread(path(it))] }
 
   private def path(file) = File.join(@repository.root, "tmp/site", file)
 

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  module RDocOpt
+    # RDoc's refusal of what RDOCOPT has.
+    module Refusal
+      # What to say of an option at which RDoc exits.
+      ENDING: String
+
+      # What the block returns. Raises Error for a fault that the block, which has
+      # RDoc read the variable, raises, and when the block exits.
+      def self.guard: [T] () { () -> T } -> T
+    end
+  end
+end
