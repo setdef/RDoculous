@@ -5,6 +5,7 @@
 
 require "fileutils"
 require "open3"
+require "rubygems/package"
 require "tmpdir"
 require "yaml"
 require_relative "../test_helper"
@@ -13,7 +14,7 @@ require_relative "../test_helper"
 # it should have (docs/contributors/releasing.md).
 class CollectJobTest < Minitest::Test
   JOBS = YAML.safe_load_file(File.expand_path("../../.github/workflows/ci.yml", __dir__)).fetch("jobs")
-  DOWNLOAD, CHECK, UPLOAD = JOBS.fetch("collect").fetch("steps")
+  DOWNLOAD, CHECK, REFUSE, UPLOAD = JOBS.fetch("collect").fetch("steps")
 
   # The archive of each row of the app job, and of the mac-app job.
   APPS = JOBS.dig("app", "strategy", "matrix", "include").map do
@@ -58,6 +59,31 @@ class CollectJobTest < Minitest::Test
     end
   end
 
+  # The names don't tell them apart: Fledge's gem for systems without an app has
+  # this name too.
+  def test_refuses_the_gem_of_the_gemspec
+    dependencies = Gem::Specification.load(File.expand_path("../../rdoculous.gemspec", __dir__)).runtime_dependencies
+    output, status = refuse { build_gem(it, dependencies) }
+
+    refute_predicate status, :success?
+    assert_includes output, "::error title=An ordinary gem in the release::Fledge didn't write apps/rdoculous-0.1.0.gem,"
+  end
+
+  def test_takes_a_gem_that_depends_on_nothing
+    output, status = refuse { build_gem(it, []) }
+
+    assert_equal ["", true], [output, status.success?]
+  end
+
+  def test_takes_a_release_without_gems
+    output, status = refuse { FileUtils.touch(File.join(it, APPS.first)) }
+
+    assert_equal ["", true], [output, status.success?]
+  end
+
+  # A gem that nothing can read could be any gem.
+  def test_stops_at_a_gem_that_it_can_t_read = refute_predicate(refuse { File.write(File.join(it, "rdoculous-0.1.0.gem"), "no gem") }.last, :success?)
+
   # The release has what this job uploads, so it checks the files before.
   def test_uploads_for_the_release_the_folder_that_it_checked
     assert_equal ["app-*", true, "apps"], DOWNLOAD["with"].values_at("pattern", "merge-multiple", "path")
@@ -81,7 +107,23 @@ class CollectJobTest < Minitest::Test
     FileUtils.rm_rf(apps)
     # When the run has no app at all, download-artifact doesn't make the folder.
     archives.each { FileUtils.touch(File.join(FileUtils.mkdir_p(apps).first, it)) }
-    # GitHub Actions runs bash with these flags.
-    Open3.capture2e(CHECK.fetch("env"), "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", CHECK.fetch("run"), chdir: @folder)
+    bash(CHECK)
   end
+
+  private def refuse
+    yield FileUtils.mkdir_p(File.join(@folder, "apps")).first
+    bash(REFUSE)
+  end
+
+  private def build_gem(folder, dependencies)
+    spec = Gem::Specification.new("rdoculous", "0.1.0") do |gem|
+      gem.summary = "Builds docs"
+      gem.authors = ["setdef"]
+      dependencies.each { gem.add_dependency(it.name, it.requirement) }
+    end
+    Gem::DefaultUserInteraction.use_ui(Gem::SilentUI.new) { Gem::Package.build(spec, true, false, File.join(folder, spec.file_name)) }
+  end
+
+  # GitHub Actions runs bash with these flags.
+  private def bash(step) = Open3.capture2e(step.fetch("env", {}), "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", step.fetch("run"), chdir: @folder)
 end
