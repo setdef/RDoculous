@@ -4,11 +4,25 @@
 module RDoculous
   # The rdoculous command.
   class CommandLine
+    # One of the program's commands.
+    interface _Command
+      # Runs the command and returns its exit status.
+      def run: () -> Integer
+    end
+
+    # A class of commands.
+    interface _Commands
+      # The command that +request+ asks for in +folder+.
+      def new: (request: Request, folder: String, streams: Streams) -> _Command
+    end
+
     # The exit status of a build that Ctrl-C stopped.
     STOPPED: Integer
 
-    @out: IO
-    @err: IO
+    # The class of each command, by the command's name.
+    COMMANDS: Hash[String, _Commands]
+
+    @streams: Streams
     @folder: String
 
     # The command, run in +folder+, with its output on +out+ and its messages
@@ -25,13 +39,5 @@ module RDoculous
     def help: (Array[String] arguments) -> Integer
 
     def act: (Request request) -> Integer
-
-    def build: (Request request) -> Integer
-
-    def say: (String text) -> Integer
-
-    def stopped: () -> Integer
-
-    def usage: () -> Integer
   end
 end

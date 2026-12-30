@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Request
+    # A command line that ferro-usage_lib has parsed.
+    class Parsed < Data
+      # What it parsed.
+      attr_reader output: Ferro::UsageLib::Parse::ParseOutput
+
+      # The command line in +output+.
+      def self.new: (output: Ferro::UsageLib::Parse::ParseOutput) -> instance
+
+      def initialize: (output: Ferro::UsageLib::Parse::ParseOutput) -> void
+
+      # What it asks for.
+      def request: () -> Request
+
+      private
+
+      def values: () -> Hash[String, String]
+
+      def given: () -> Array[untyped]
+    end
+  end
+end

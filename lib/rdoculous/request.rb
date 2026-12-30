@@ -6,21 +6,13 @@
 #++
 
 module RDoculous
-  class Request < Data.define(:command, :flags)
-    def self.parse(arguments)
-      from(Ferro::UsageLib::Parser.new(Help::SPEC).parse([Help::SPEC.bin, *arguments]))
-    rescue Ferro::UsageLib::Miette::Error => error
-      raise Mistake, "#{error.message}\nrun rdoculous --help to see how to use RDoculous"
-    end
+  class Request < Data.define(:command, :values)
+    def self.parse(arguments) = Line.new(arguments:).request
 
-    def self.from(parsed) = new(command: parsed.cmd.name, flags: parsed.flags.to_h { |flag, value| [flag.name, value.to_s] })
+    def version? = values.key?("version")
 
-    def build? = command == "build"
+    def output = values.fetch("output")
 
-    def version? = flags.key?("version")
-
-    def output = flags.fetch("output")
-
-    def config = flags["config"]
+    def config = values["config"]
   end
 end

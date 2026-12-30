@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class CommandLine
+    # The streams that a command writes.
+    class Streams < Data
+      # For the command's output.
+      attr_reader out: IO
+
+      # For its messages.
+      attr_reader err: IO
+
+      # The streams +out+ and +err+.
+      def self.new: (out: IO, err: IO) -> instance
+
+      def initialize: (out: IO, err: IO) -> void
+
+      # Where a build reports.
+      def console: () -> Console
+
+      # Writes +text+ on #out, and returns the status of success.
+      def say: (String text) -> Integer
+    end
+  end
+end

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Request
+    # A command line, as someone wrote it.
+    class Line < Data
+      # The arguments, without the program's name.
+      attr_reader arguments: Array[String]
+
+      # The command line of +arguments+.
+      def self.new: (arguments: Array[String]) -> instance
+
+      def initialize: (arguments: Array[String]) -> void
+
+      # What it asks for. Raises Mistake when the spec doesn't allow it.
+      def request: () -> Request
+
+      private
+
+      def output: () -> Ferro::UsageLib::Parse::ParseOutput
+    end
+  end
+end

@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class CommandLine
+    # Prints the version, or without a command, the short help. It satisfies _Command.
+    class NoCommand < Data
+      # The command line.
+      attr_reader request: Request
+
+      # The folder that the command runs in.
+      attr_reader folder: String
+
+      # The command's streams.
+      attr_reader streams: Streams
+
+      # The command that +request+ asks for in +folder+.
+      def self.new: (request: Request, folder: String, streams: Streams) -> instance
+
+      def initialize: (request: Request, folder: String, streams: Streams) -> void
+
+      # Runs the command and returns its exit status.
+      def run: () -> Integer
+
+      private
+
+      def usage: () -> Integer
+    end
+  end
+end
