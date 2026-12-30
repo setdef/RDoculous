@@ -22,17 +22,7 @@ module RDoculous
     # The site at +url+, or NoCanonicalRoot::NONE when +url+ is nil.
     def self.of: (String? url) -> _Canonical
 
-    # Whether +text+ is an http or https address with a host, and without a
-    # query or fragment.
-    def self.address?: (String text) -> bool
-
-    # Whether +uri+ is such an address.
-    def self.folder?: (URI::Generic uri) -> bool
-
-    # Whether +uri+ is an http or https address with a host.
-    def self.web?: (URI::Generic uri) -> bool
-
-    # The site at +url+. One in the settings is an address (.address?).
+    # The site at +url+. One in the settings is an address (WebFolder.address?).
     def self.new: (url: String) -> instance
                 | (String url) -> instance
 

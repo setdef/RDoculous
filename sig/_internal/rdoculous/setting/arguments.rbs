@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Setting
+    # The arguments of a node of a settings file.
+    class Arguments < Data
+      # The node.
+      attr_reader node: Ferro::Kdl::KdlNode
+
+      # The arguments of +node+.
+      def self.new: (node: Ferro::Kdl::KdlNode) -> instance
+
+      def initialize: (node: Ferro::Kdl::KdlNode) -> void
+
+      # Each argument, in order.
+      def entries: () -> Array[Ferro::Kdl::KdlEntry]
+
+      # The text of each argument. All must be strings.
+      def strings: () -> Array[String]
+
+      # Whether the first argument is #false. Raises IndexError when there is none.
+      def no?: () -> bool
+
+      # The type annotation of the first argument, or nil. Raises IndexError when
+      # there is no argument.
+      def annotation: () -> String?
+
+      private
+
+      def first: () -> Ferro::Kdl::KdlEntry
+    end
+  end
+end

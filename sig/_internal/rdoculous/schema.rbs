@@ -24,6 +24,6 @@ module RDoculous
     def initialize: (Rule document) -> void
 
     # Each fault of +document+, a settings file, in the order of their places.
-    def faults: (Ferro::Kdl::KdlDocument document) -> Array[Fault]
+    def faults: (_Nodes document) -> Array[Fault]
   end
 end

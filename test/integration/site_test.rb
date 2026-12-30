@@ -16,7 +16,7 @@ class SiteTest < Minitest::Test
     def versions = raise(RDoculous::Error, "git ls-tree failed")
     def latest = nil
     def left_out = []
-    def appearance = RDoculous::Appearance::DEFAULT
+    def appearance = RDoculous::Settings::DEFAULT.appearance
   end
 
   def test_has_trunk_the_highest_release_of_each_minor_version_latest_and_the_libraries = assert_equal %w[created.rid index.html index.md latest libraries llms.txt trunk v1.1 v1.2 v1.3], Dir.children(output).sort
@@ -224,7 +224,7 @@ class SiteTest < Minitest::Test
     def latest_folder = RDoculous::LatestFolder::FOLDER
     def left_out = []
     def check_links? = false
-    def appearance = RDoculous::Appearance::DEFAULT
+    def appearance = RDoculous::Settings::DEFAULT.appearance
     def sidebar = RDoculous::Sidebar::DEFAULT
     def canonical_root = RDoculous::NoCanonicalRoot::NONE
     def front_pages(look) = RDoculous::FrontParts.new(look:, template: RDoculous::IndexTemplate::DEFAULT).to_a
@@ -468,7 +468,7 @@ puts 1
   TRUNK = VersionInMemory.new("trunk", RDoculous::SiteFolder.new(["trunk"]), { "README.md" => "# Cart\n\nOn trunk.\n" })
 
   module Folio
-    def appearance = RDoculous::Appearance::DEFAULT.with(theme: RDoculous::Theme::Folio)
+    def appearance = RDoculous::Settings::DEFAULT.appearance.with(theme: RDoculous::Theme::Folio)
   end
 
   def test_keeps_one_copy_of_a_templated_theme_s_files_beside_the_versions = in_folder do |public|

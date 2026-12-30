@@ -4,10 +4,8 @@
 module RDoculous
   # The settings for how a site's pages look.
   class Appearance < Data
-    # The look without a setting.
-    DEFAULT: Appearance
-
-    # The look that the settings in +layers+ give, by default DEFAULT.
+    # The look that the settings in +layers+ give: by default, the
+    # aliki theme alone.
     def self.in: (SettingsLayers layers) -> Appearance
 
     # The class of the pages' theme.

@@ -38,13 +38,9 @@ module RDoculous
     # The path in the version's docs of every page.
     def paths: () -> Set[String]
 
-    # The path of each file of the version that the pages written so far link
-    # to and that has no page.
+    # The path of each file that a page of the run links to or shows, and that the
+    # site can have.
     def linked_files: () -> Array[String]
-
-    # Those of +paths+, from the project's root, that a link or an image puts on
-    # the site (PublishableFiles#among).
-    def published: (Array[String] paths) -> Array[String]
 
     # What the run leaves out and why, a sentence for each (LeftOut).
     def left_out: () -> Array[String]

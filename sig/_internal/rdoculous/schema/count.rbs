@@ -29,6 +29,8 @@ module RDoculous
 
       private
 
+      def too_many: (Setting setting) -> Array[Fault]
+
       def too_few: (Setting setting) -> Fault?
 
       def short?: (Setting setting) -> bool

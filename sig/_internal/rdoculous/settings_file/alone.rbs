@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class SettingsFile
+    # A settings file that has all the settings of a project.
+    class Alone < Data
+      # The file.
+      attr_reader file: SettingsFile
+
+      # The file +file+, without another beside it.
+      def self.new: (file: SettingsFile) -> instance
+
+      def initialize: (file: SettingsFile) -> void
+
+      # The settings. Raises Error, with the line of each mistake, when there is
+      # one.
+      def settings: () -> Settings
+
+      private
+
+      def judgment: () -> Judgment
+
+      def mistakes: () -> Array[String]
+
+      def layers: () -> SettingsLayers
+    end
+  end
+end

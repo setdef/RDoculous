@@ -30,15 +30,5 @@ module RDoculous
 
     # What the site has at its root, by default the front page.
     def root: () -> _Root
-
-    # Which versions the site has docs for, by default trunk and a release of
-    # each minor version.
-    def lineup: () -> _Lineup
-
-    # Which tags are releases, by default ReleaseTags::DEFAULT.
-    def tags: () -> ReleaseTags
-
-    # The limit on releases, by default NoOldestVersion::NONE.
-    def oldest_version: () -> _Oldest
   end
 end

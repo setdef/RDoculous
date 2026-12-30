@@ -18,15 +18,11 @@ module RDoculous
 
     def place = [@rank, span.begin]
 
-    def arguments = @node.entries.reject(&:name)
+    def arguments = Arguments.new(node: @node)
 
     def string = strings.fetch(0)
 
-    def no? = arguments.fetch(0).value.as_bool == false
-
-    def annotation = arguments.fetch(0).ty&.value
-
-    def strings = arguments.map { it.value.as_string.to_s }
+    def strings = arguments.strings
 
     def properties = Properties.new(node: @node)
 

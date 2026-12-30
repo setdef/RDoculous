@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # The settings for which versions a site has docs for.
+  class ReleaseSettings < Data
+    # Those that the settings in +layers+ give: by default, a lineup of trunk and a
+    # release of each minor version, ReleaseTags::DEFAULT, and
+    # NoOldestVersion::NONE.
+    def self.in: (SettingsLayers layers) -> ReleaseSettings
+
+    def self.tags: (SettingsLayers layers) -> ReleaseTags
+
+    def self.oldest_version: (SettingsLayers layers) -> _Oldest
+
+    # Which versions the site has docs for.
+    attr_reader lineup: _Lineup
+
+    # Which of the repository's tags are releases.
+    attr_reader tags: ReleaseTags
+
+    # The limit on the releases that the site has docs for.
+    attr_reader oldest_version: _Oldest
+
+    # The settings with these values.
+    def self.new: (lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest) -> instance
+
+    def initialize: (lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest) -> void
+
+    # Which releases the site has docs for, by the lineup, the tags, and the
+    # oldest version.
+    def selection: () -> _Selection
+
+    # The class of the lineup's Versions.
+    def listing: () -> singleton(Versions)
+  end
+end

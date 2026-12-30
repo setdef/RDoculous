@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class SettingsFile
+    # A check of a setting's values, beyond the file's shape.
+    interface _ValueCheck
+      # Each fault that it finds in +document+, which must match
+      # Schema::SETTINGS.
+      def faults: (_Nodes document) -> Array[Fault]
+    end
+
+    # What is wrong with a settings file by itself.
+    class Judgment < Data
+      # The checks of values that need only the file.
+      VALUE_CHECKS: Array[_ValueCheck]
+
+      # What the file has.
+      attr_reader text: Text
+
+      # The judgment of +text+.
+      def self.new: (text: Text) -> instance
+
+      def initialize: (text: Text) -> void
+
+      # The line of each fault that keeps the text from having the shape of a settings
+      # file, or from being KDL in UTF-8.
+      def misshapen: () -> Array[String]
+
+      # The line of each value that is wrong by itself, in a text that isn't
+      # #misshapen.
+      def wrong_values: () -> Array[String]
+
+      private
+
+      def lines: (_ValueCheck check) -> Array[String]
+    end
+  end
+end

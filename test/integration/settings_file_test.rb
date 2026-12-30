@@ -28,11 +28,11 @@ class SettingsFileTest < Minitest::Test
 
   def test_reads_a_root_of_latest_as_the_latest_version_s_docs = assert_equal RDoculous::Root::LatestDocs.new, settings(%(root latest\n)).root
 
-  def test_s_defaults_leave_no_release_out = assert_equal RDoculous::NoOldestVersion::NONE, RDoculous::Settings::DEFAULT.oldest_version
+  def test_s_defaults_leave_no_release_out = assert_equal RDoculous::NoOldestVersion::NONE, RDoculous::Settings::DEFAULT.releases.oldest_version
 
-  def test_reads_the_oldest_version = assert_equal RDoculous::OldestVersion.of("1.0.0"), settings(%(oldest-version "1.0.0"\n)).oldest_version
+  def test_reads_the_oldest_version = assert_equal RDoculous::OldestVersion.of("1.0.0"), settings(%(oldest-version "1.0.0"\n)).releases.oldest_version
 
-  def test_reads_no_oldest_version_without_the_setting = assert_equal RDoculous::NoOldestVersion::NONE, settings(%(name "Shop"\n)).oldest_version
+  def test_reads_no_oldest_version_without_the_setting = assert_equal RDoculous::NoOldestVersion::NONE, settings(%(name "Shop"\n)).releases.oldest_version
 
   def test_stops_with_the_line_of_an_oldest_version_that_rubygems_can_t_read = assert_equal ".config/rdoculous/config.kdl:2: oldest-version takes a version as RubyGems reads it, such as 1.2.3, and \"v1.0.0\" isn't one", failure(%(name "Shop"\noldest-version "v1.0.0"\n))
 
@@ -44,9 +44,9 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_has_every_release_without_an_oldest_version = in_repository(%(name "Shop"\n), tags: %w[v1.0.0 v1.1.0.rc1]) { assert_equal %w[trunk v1.1.0.rc1 v1.0.0], it.versions.map(&:label) }
 
-  def test_s_defaults_take_tags_of_v_and_a_version_as_releases = assert_equal RDoculous::ReleaseTags.of(%w[v*]), RDoculous::Settings::DEFAULT.tags
+  def test_s_defaults_take_tags_of_v_and_a_version_as_releases = assert_equal RDoculous::ReleaseTags.of(%w[v*]), RDoculous::Settings::DEFAULT.releases.tags
 
-  def test_reads_each_form_of_tag = assert_equal RDoculous::ReleaseTags.of(%w[usage_lib/v* usage-lib/v*]), settings(%(tags "usage_lib/v*" "usage-lib/v*"\n)).tags
+  def test_reads_each_form_of_tag = assert_equal RDoculous::ReleaseTags.of(%w[usage_lib/v* usage-lib/v*]), settings(%(tags "usage_lib/v*" "usage-lib/v*"\n)).releases.tags
 
   def test_stops_with_the_line_of_a_form_of_tag_without_a_star = assert_match(%r{\A\.config/rdoculous/config\.kdl:2: tags takes .* and "url/v" isn't one\z}, failure(%(name "Shop"\ntags "url/v"\n)))
 
@@ -56,22 +56,22 @@ class SettingsFileTest < Minitest::Test
 
   def test_s_project_has_the_releases_of_the_tags_it_names_by_their_numbers = in_repository(%(tags "url/v*"\n), tags: %w[v3.0.0 url/v1.0.0 url/v1.1.0 form/v2.0.0]) { assert_equal [%w[trunk trunk], %w[v1.1.0 v1.1], %w[v1.0.0 v1.0]], it.versions.map { |version| [version.label, version.folder.path] } }
 
-  def test_has_a_folder_for_each_minor_version_by_default = assert_equal RDoculous::Lineup::NAMED.fetch("minor"), RDoculous::Settings::DEFAULT.lineup
+  def test_has_a_folder_for_each_minor_version_by_default = assert_equal RDoculous::Lineup::NAMED.fetch("minor"), RDoculous::Settings::DEFAULT.releases.lineup
 
   def test_reads_versions_as_the_series_of_releases_with_folders = assert_equal(
     [RDoculous::MajorVersion, RDoculous::MinorVersion, RDoculous::PatchVersion],
-    %w[major minor patch].map { settings(%(versions #{it}\n)).selection.series.level }
+    %w[major minor patch].map { settings(%(versions #{it}\n)).releases.selection.series.level }
   )
 
-  def test_reads_versions_latest_and_trunk_as_releases_without_series = assert_equal RDoculous::NoSeries::NONE, settings(%(versions latest-and-trunk\n)).selection.series
+  def test_reads_versions_latest_and_trunk_as_releases_without_series = assert_equal RDoculous::NoSeries::NONE, settings(%(versions latest-and-trunk\n)).releases.selection.series
 
-  def test_reads_versions_trunk_as_trunk_alone = assert_same RDoculous::NoSelection::NONE, settings(%(versions trunk\n)).selection
+  def test_reads_versions_trunk_as_trunk_alone = assert_same RDoculous::NoSelection::NONE, settings(%(versions trunk\n)).releases.selection
 
-  def test_reads_versions_trunk_with_a_root_of_index_or_trunk = assert_equal [RDoculous::Lineup::NAMED.fetch("trunk")] * 2, %w[index trunk].map { settings(%(versions trunk\nroot #{it}\n)).lineup }
+  def test_reads_versions_trunk_with_a_root_of_index_or_trunk = assert_equal [RDoculous::Lineup::NAMED.fetch("trunk")] * 2, %w[index trunk].map { settings(%(versions trunk\nroot #{it}\n)).releases.lineup }
 
   def test_stops_with_the_line_of_a_root_of_latest_with_versions_trunk = assert_equal ".config/rdoculous/config.kdl:2: root latest puts the latest release's docs at the site's root, and versions trunk leaves every release out of the site; write root trunk to put trunk's docs there", failure(%(versions trunk\nroot latest\n))
 
-  def test_reads_versions_latest_as_the_latest_version_alone = assert_equal RDoculous::LatestVersion, settings(%(versions latest\n)).lineup.listing
+  def test_reads_versions_latest_as_the_latest_version_alone = assert_equal RDoculous::LatestVersion, settings(%(versions latest\n)).releases.lineup.listing
 
   def test_stops_with_the_line_of_a_root_of_trunk_with_versions_latest = assert_equal ".config/rdoculous/config.kdl:1: root trunk puts trunk's docs at the site's root, and versions latest leaves trunk out of the site; write root latest to put the latest release's docs there", failure(%(root trunk\nversions latest\n))
 

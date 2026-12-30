@@ -24,19 +24,5 @@ module RDoculous
     # Writes the page into the site in the folder +site+, as index.html. Raises
     # Error when the template fails.
     def write: (String site) -> void
-
-    private
-
-    def locals: () -> Hash[Symbol, untyped]
-
-    def versions: () -> Array[Entry]
-
-    def head_links: () -> Theme::HeadLinks
-
-    def shared: () -> SiteFolder
-
-    def latest: () -> _Version
-
-    def canonical_url: () -> String?
   end
 end

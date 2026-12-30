@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class Index
+    # What the front page's template can use.
+    class Locals < Data
+      # How the site's pages look.
+      attr_reader look: Theme::Look
+
+      # What a template gets for a site whose pages have +look+.
+      def self.new: (look: Theme::Look) -> instance
+
+      def initialize: (look: Theme::Look) -> void
+
+      # Each value by its name in the template.
+      def to_h: () -> Hash[Symbol, untyped]
+
+      private
+
+      def versions: () -> Array[Entry]
+
+      def head_links: () -> Theme::HeadLinks
+
+      def shared: () -> SiteFolder
+
+      def latest: () -> _Version
+
+      def canonical_url: () -> String?
+    end
+  end
+end

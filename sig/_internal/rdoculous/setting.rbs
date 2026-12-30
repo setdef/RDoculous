@@ -27,19 +27,12 @@ module RDoculous
     # order in which they count.
     def place: () -> Array[Integer]
 
-    # The node's arguments, in order.
-    def arguments: () -> Array[Ferro::Kdl::KdlEntry]
+    # The node's arguments.
+    def arguments: () -> Arguments
 
     # The text of the first argument, which must be a string. Raises IndexError
     # when there is none.
     def string: () -> String
-
-    # Whether the first argument is #false. Raises IndexError when there is none.
-    def no?: () -> bool
-
-    # The type annotation of the first argument, or nil. Raises IndexError when
-    # there is no argument.
-    def annotation: () -> String?
 
     # The text of each argument. All must be strings.
     def strings: () -> Array[String]

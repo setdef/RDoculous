@@ -15,7 +15,7 @@ module RDoculous
         @validation = Validation.of(rule)
       end
 
-      def faults(setting) = [*@count.faults(setting), *setting.arguments.flat_map { @validation.faults(setting.name, it) }]
+      def faults(setting) = [*@count.faults(setting), *setting.arguments.entries.flat_map { @validation.faults(setting.name, it) }]
     end
   end
 end

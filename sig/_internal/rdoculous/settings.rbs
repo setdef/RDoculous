@@ -29,13 +29,7 @@ module RDoculous
     attr_reader root: _Root
 
     # Which versions the site has docs for.
-    attr_reader lineup: _Lineup
-
-    # Which of the repository's tags are releases.
-    attr_reader tags: ReleaseTags
-
-    # The limit on the releases that the site has docs for.
-    attr_reader oldest_version: _Oldest
+    attr_reader releases: ReleaseSettings
 
     # Which site the pages give as canonical.
     attr_reader canonical_root: _Canonical
@@ -44,9 +38,9 @@ module RDoculous
     def self.of: (SettingsLayers layers) -> Settings
 
     # Settings with these values.
-    def self.new: (name: String?, check_links: bool, appearance: Appearance, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> instance
+    def self.new: (name: String?, check_links: bool, appearance: Appearance, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, releases: ReleaseSettings, canonical_root: _Canonical) -> instance
 
-    def initialize: (name: String?, check_links: bool, appearance: Appearance, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, lineup: _Lineup, tags: ReleaseTags, oldest_version: _Oldest, canonical_root: _Canonical) -> void
+    def initialize: (name: String?, check_links: bool, appearance: Appearance, main_page: MainPage, excluded: Array[PathPattern], sidebar: Sidebar, root: _Root, releases: ReleaseSettings, canonical_root: _Canonical) -> void
 
     # Whether a broken link stops a build.
     def check_links?: () -> bool
@@ -54,9 +48,5 @@ module RDoculous
     # What the main page and the sections add to the files that each version's
     # docs are built from, and what the site leaves out.
     def sources: () -> Sources
-
-    # Which releases the site has docs for, by the lineup, the tags, and the
-    # oldest version.
-    def selection: () -> _Selection
   end
 end

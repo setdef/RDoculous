@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # Tells the address of a folder on the web from any other text.
+  module WebFolder
+    # Whether +text+ is an http or https address with a host, and without a
+    # query or fragment.
+    def self.address?: (String text) -> bool
+
+    # Whether +uri+ is such an address.
+    def self.folder?: (URI::Generic uri) -> bool
+
+    # Whether +uri+ is an http or https address with a host.
+    def self.web?: (URI::Generic uri) -> bool
+  end
+end

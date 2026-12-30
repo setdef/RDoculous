@@ -19,13 +19,6 @@ module RDoculous
     # expression doesn't compile.
     def self.faults: (_Nodes document) -> Array[Fault]
 
-    # Every call node in +document+, at any depth.
-    def self.everywhere: (_Nodes document) -> Array[Setting]
-
-    # Every call node among +named+, settings by name, and their child nodes,
-    # at any depth.
-    def self.within: (Hash[String, Array[Setting]] named) -> Array[Setting]
-
     # The calls right inside +setting+, a section or group node, in order. A
     # path call's pattern is read as a path from +folders+.
     def self.inside: (Setting setting, Array[String] folders) -> Array[PathCall | RegexCall]

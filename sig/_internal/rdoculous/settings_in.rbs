@@ -20,5 +20,12 @@ module RDoculous
 
     # Every setting with one of +names+.
     def named: (*String names) -> Array[Setting]
+
+    # Every setting called +name+, also those in blocks, at any depth.
+    def anywhere: (String name) -> Array[Setting]
+
+    private
+
+    def inside: (Setting setting) -> SettingsIn
   end
 end
