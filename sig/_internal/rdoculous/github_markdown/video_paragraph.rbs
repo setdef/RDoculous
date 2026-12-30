@@ -8,16 +8,6 @@ module RDoculous
       # The paragraph's node.
       attr_reader node: Commonmarker::Node
 
-      # Replaces each paragraph in the document of +root+ that is a video with
-      # a player.
-      def self.rewrite: (Commonmarker::Node root) -> void
-
-      # The paragraphs in the document of +root+ that are a video.
-      def self.all: (Commonmarker::Node root) -> Array[instance]
-
-      # The nodes of the paragraphs in the document of +root+.
-      def self.paragraphs: (Commonmarker::Node root) -> Array[Commonmarker::Node]
-
       # The paragraph of +node+.
       def self.new: (node: Commonmarker::Node) -> instance
 
@@ -27,8 +17,8 @@ module RDoculous
       # only a link to an attachment.
       def video?: () -> bool
 
-      # Replaces the node with a player that holds the link. Call it only on a
-      # paragraph that is a video.
+      # Replaces a paragraph that is a video with a player that holds the
+      # link.
       def show: () -> void
 
       private

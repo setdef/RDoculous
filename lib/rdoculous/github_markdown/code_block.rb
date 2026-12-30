@@ -8,13 +8,7 @@
 module RDoculous
   class GitHubMarkdown
     class CodeBlock < Data.define(:node)
-      def self.rewrite(root) = all(root).each(&:highlight)
-
-      def self.all(root) = blocks(root).map { new(node: it) }
-
-      def self.blocks(root) = root.walk.select { it.type == :code_block }
-
-      def highlight = (node.replace(highlighted) if language.colored?)
+      def show = (node.replace(highlighted) if language.colored?)
 
       private def language = Language.of(node.fence_info)
 

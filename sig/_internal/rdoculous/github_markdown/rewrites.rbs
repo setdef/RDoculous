@@ -6,18 +6,27 @@ module RDoculous
     # Replaces the nodes of a parsed document that GitHub shows with other HTML
     # than commonmarker writes.
     module Rewrites
-      # A kind of node to replace.
-      interface _Rewrite
-        # Replaces each node of the kind in the document of +root+.
-        def rewrite: (Commonmarker::Node root) -> void
+      # A node of a kind to replace.
+      interface _Shown
+        # Replaces the node, when GitHub shows it with other HTML.
+        def show: () -> void
       end
 
-      # The kinds of node, in the order they are replaced.
-      KINDS: Array[_Rewrite]
+      # What makes a _Shown of a node.
+      interface _Kind
+        # The _Shown of +node+.
+        def new: (node: Commonmarker::Node) -> _Shown
+      end
+
+      # The type of node that each kind reads, in the order that they are
+      # replaced.
+      KINDS: Hash[_Kind, Symbol]
 
       # Replaces the nodes of every kind in the document of +root+, and returns
       # +root+.
       def self.rewrite: (Commonmarker::Node root) -> Commonmarker::Node
+
+      private def self.show: (_Kind kind, Array[Commonmarker::Node] nodes) -> void
     end
   end
 end

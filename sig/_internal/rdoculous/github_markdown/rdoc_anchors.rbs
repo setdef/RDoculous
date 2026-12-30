@@ -14,9 +14,6 @@ module RDoculous
       # RDoc's reading of every heading that a page has had.
       HEADINGS: RDocHeadings
 
-      # The nodes of the headings in the document of +root+, in order.
-      def self.headings: (Commonmarker::Node root) -> Array[Commonmarker::Node]
-
       # The anchors for the headings of +text+, the UTF-8 text of a file.
       def initialize: (String text) -> void
 

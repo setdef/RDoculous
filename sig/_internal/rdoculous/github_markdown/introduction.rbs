@@ -36,8 +36,6 @@ module RDoculous
       def texts: () -> Enumerator::Lazy[String, void]
 
       def blocks: () -> Array[Commonmarker::Node]
-
-      def nodes: (Symbol type) -> Array[Commonmarker::Node]
     end
   end
 end

@@ -21,9 +21,7 @@ module RDoculous
 
       private def texts = blocks.lazy.map { Introduction.words(it) }
 
-      private def blocks = nodes(:paragraph) + nodes(:heading)
-
-      private def nodes(type) = root.walk.select { it.type == type }
+      private def blocks = Nodes.of(root, :paragraph) + Nodes.of(root, :heading)
     end
   end
 end

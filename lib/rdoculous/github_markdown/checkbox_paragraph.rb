@@ -8,13 +8,11 @@
 module RDoculous
   class GitHubMarkdown
     class CheckboxParagraph < Data.define(:node)
-      def self.rewrite(root) = all(root).each(&:show)
-
-      def self.all(root) = VideoParagraph.paragraphs(root).map { new(node: it) }.select(&:checkbox?)
-
       def checkbox? = ParagraphTag.new(node:).beside_checkbox?
 
-      def show = node.prepend_child(TaskItem.new(node: node.parent).give_up_checkbox)
+      def show = (node.prepend_child(taken_checkbox) if checkbox?)
+
+      private def taken_checkbox = TaskItem.new(node: node.parent).give_up_checkbox
     end
   end
 end

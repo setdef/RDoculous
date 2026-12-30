@@ -13,11 +13,9 @@ module RDoculous
 
       HEADINGS = RDocHeadings.new
 
-      def self.headings(root) = root.walk.select { it.type == :heading }
+      def initialize(text) = @anchors = Nodes.of(CONVERTER.parse(text), :heading).map { HEADINGS.anchors(it) }
 
-      def initialize(text) = @anchors = RDocAnchors.headings(CONVERTER.parse(text)).map { HEADINGS.anchors(it) }
-
-      def put_in(root) = root.tap { RDocAnchors.headings(root).zip(numbered) { |heading, anchors| put(anchors.to_a, heading) } }
+      def put_in(root) = root.tap { Nodes.of(root, :heading).zip(numbered) { |heading, anchors| put(anchors.to_a, heading) } }
 
       private def put(anchors, heading) = anchors.each { it.put_before(heading) }
 

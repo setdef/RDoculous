@@ -8,16 +8,6 @@ module RDoculous
       # The block's node.
       attr_reader node: Commonmarker::Node
 
-      # Replaces, in the document of +root+, each block whose language
-      # RDoculous colors with colored HTML.
-      def self.rewrite: (Commonmarker::Node root) -> void
-
-      # The code blocks in the document of +root+, in order.
-      def self.all: (Commonmarker::Node root) -> Array[instance]
-
-      # The nodes of the code blocks in the document of +root+, in order.
-      def self.blocks: (Commonmarker::Node root) -> Array[Commonmarker::Node]
-
       # The code block of +node+.
       def self.new: (node: Commonmarker::Node) -> instance
 
@@ -25,7 +15,7 @@ module RDoculous
 
       # Replaces the node with colored HTML, unless RDoculous doesn't color the
       # block's language.
-      def highlight: () -> void
+      def show: () -> void
 
       private
 

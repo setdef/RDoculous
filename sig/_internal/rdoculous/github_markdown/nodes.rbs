@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # Finds the nodes of a parsed document.
+    module Nodes
+      # The nodes of +type+ in +root+, +root+ included, in order.
+      def self.of: (Commonmarker::Node root, Symbol type) -> Array[Commonmarker::Node]
+    end
+  end
+end
