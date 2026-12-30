@@ -35,7 +35,7 @@ Poka-Yoke Mutation takes far longer than the gate, so it runs in none of the thr
 
 ## Releases
 
-Nobody tags or publishes by hand. CI, on trunk or on [a `release/` branch](#a-patch-of-an-older-version), makes a release when `CHANGELOG.md` lists something under `## [Unreleased]`, so an entry there is a request to release. To land a change that shouldn't release yet, land it without its entry, or behind a flag.
+Nobody tags or publishes by hand. CI, on trunk or on [a `release/` branch](#a-patch-of-an-older-version), makes a release when `CHANGELOG.md` lists something under `## [Unreleased]`, so an entry there is a request to release. A change that people can notice has its entry in its commit, so never leave an entry out, or take one out, to keep a release from coming. Land a change that shouldn't go out yet with its feature toggle off, where nobody can notice it, and add its entry in the commit that turns the toggle on.
 
 `.config/cutter.yml` lists `version.rb`, `Gemfile.lock`, and the lines of the how-to guides that give the version, with the text around it on each. Cutter writes the version there in the commit that it tags, so the docs built from a release's tag give that release. While CI runs, trunk's guides give a version that nobody can install yet.
 
@@ -103,7 +103,7 @@ Any other fix is yours to bring over, since `fixed` is an empty list under `back
 Until Cutter tags its commit, a push to the branch, trunk or a `release/` one, can stop the release, even while the run of CI goes on. Cutter looks at the branch right before it makes the tag.
 
 - **To take one change out, revert Cutter's commit first and then the change's,** as in `git revert --no-edit RELEASE CHANGE`. Cutter's commit moved the change's entry, so git may stop at a conflict in the other order. The run of your push then releases the other changes. You may reword the messages, but keep git's line `This reverts commit <SHA>.`, since Cutter tells a revert by it. A fix on top of the change doesn't stop its release.
-- **To hold everything back, revert Cutter's commit, and take the entries out from under `## [Unreleased]`** in the same push. Do that when you don't know which commit is at fault. Put the entries back to release. If you revert Cutter's commit alone, the next push releases the changes again.
+- **To hold everything back, revert Cutter's commit, and then every commit that brought a change listed under `## [Unreleased]`, entry and all,** newest first, as in `git revert --no-edit RELEASE NEWER OLDER`. Do that when you don't know which change is at fault. `git log --oneline vX.Y.Z..RELEASE~ -- CHANGELOG.md`, from the last release's tag, lists the commits that edited the changelog since. With nothing left under the heading, Cutter releases nothing. To release a change after all, revert its revert, which brings back its entry too. If you revert Cutter's commit alone, the next push releases the changes again.
 
 Canceling the run stops the release too, and the build cop then reverts Cutter's commit. The next push releases the changes, so revert one that isn't fit to go out.
 
