@@ -3,10 +3,13 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require_relative "tasks/project_files"
+
+# The target lists each file, since a folder would take in those that git
+# ignores. Restart Steep after you add one.
 target :lib do
-  signature "sig"
-  check "lib"
-  check "exe/rdoculous"
+  signature(*ProjectFiles.matching("sig/**/*.rbs"))
+  check(*ProjectFiles.matching("lib/**/*.rb"), "exe/rdoculous")
 
   library "cgi-escape", "delegate", "erb", "etc", "ferro-kdl", "ferro-usage_lib", "fileutils", "json", "open3", "pathname", "prism", "psych", "strscan", "tmpdir", "uri"
 

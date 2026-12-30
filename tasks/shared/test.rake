@@ -5,6 +5,7 @@
 
 require "minitest/test_task"
 require "shellwords"
+require_relative "../project_files"
 
 # Clear the default test task created by Minitest::TestTask if it exists
 Rake::Task["test"].clear if Rake::Task.task_defined?("test")
@@ -26,7 +27,7 @@ namespace :test do
   # The tests of the fast tier. The folders under test/ hold the tests that
   # reach outside the process.
   Minitest::TestTask.create(:unit) do |t|
-    t.test_globs = ["test/*_test.rb"]
+    t.test_globs = ProjectFiles.matching("test/*_test.rb")
     t.test_prelude = [*warnings_fail, "./test/support/unit_tests"].map { %(require "#{it}") }.join("; ")
   end
 
@@ -36,7 +37,12 @@ namespace :test do
     rm_f "coverage/.resultset.json"
     # Ruby loads these before the ones in RUBYOPT, so Bundler comes first.
     preloaded = ["bundler/setup", *warnings_fail, "./test/support/coverage_floor"].map { "-r#{it}" }
-    sh({ "PARALLEL_TESTS_EXECUTABLE" => Shellwords.join(["ruby", "-w", *preloaded]) },
-      "bundle", "exec", "parallel_test", "-n", TEST_PROCESSES.to_s, "--serialize-stdout", "--combine-stderr", "--verbose-rerun-command", "test")
+    ENV["PARALLEL_TESTS_EXECUTABLE"] = Shellwords.join(["ruby", "-w", *preloaded])
+    # parallel_test runs in the rake process, since the list of the files can be
+    # longer than the command line that Windows allows. It ends the process with
+    # a failure when a test fails.
+    require "parallel_tests"
+    require "parallel_tests/cli"
+    ParallelTests::CLI.new.run(["--type", "test", "-n", TEST_PROCESSES.to_s, "--serialize-stdout", "--combine-stderr", "--verbose-rerun-command", *ProjectFiles.matching("test/**/*_test.rb")])
   end
 end

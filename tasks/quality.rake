@@ -12,15 +12,15 @@ require_relative "project_files"
 # end the run with status 2.
 #
 # RuboCop reads every file under the project's folder, ignored ones too. The
-# task names the files git lists, tracked or not ignored, and
-# --only-recognized-file-types keeps those RuboCop reads as Ruby.
+# task hands it the project's files, and --only-recognized-file-types keeps those
+# RuboCop reads as Ruby.
 RuboCop::RakeTask.new do |task|
   task.options = %w[--raise-cop-error --only-recognized-file-types]
-  task.patterns = IO.popen(%w[git ls-files -z --cached --others --exclude-standard], &:read).split("\0")
+  task.patterns = ProjectFiles.matching
 end
 
 # Flog and Flay read the code that RDoculous runs: each Ruby file under lib/.
-DESIGN_SOURCES = Dir["lib/**/*.rb"].freeze
+DESIGN_SOURCES = ProjectFiles.matching("lib/**/*.rb").freeze
 
 # The highest Flog score a method may have: that of RDoculous' most complex
 # method. Lower it whenever that method gets simpler; never raise it.
@@ -68,17 +68,19 @@ task :reek do
   abort "Reek found code smells" if report.smells?
 end
 
-# Run rubycritic in a shell to prevent it from exiting the rake process. It
+# RubyCritic runs in the rake process, as rbs does below, since the list of the
+# files is longer than the command line that Windows allows. It
 # fails when its score falls below minimum_score in .rubycritic.yml, and it
 # reads no .rbs file, so sig/ isn't named.
 desc "Fail when RubyCritic's score of the code falls below .rubycritic.yml's minimum"
 task :rubycritic do
-  sh "bundle", "exec", "rubycritic", "--no-browser", "lib"
+  require "rubycritic/cli/application"
+  abort "RubyCritic failed" unless RubyCritic::Cli::Application.new(["--no-browser", *DESIGN_SOURCES]).execute.zero?
 end
 
 desc "Lint the shell scripts under bin/"
 task :shellcheck do
-  scripts = Dir["bin/*"].select { File.open(it, &:readline).match?(/\A#!.*\b(ba)?sh\b/) }
+  scripts = ProjectFiles.matching("bin/*").select { File.open(it, &:readline).match?(/\A#!.*\b(ba)?sh\b/) }
   sh "shellcheck", *scripts
 end
 
@@ -126,7 +128,10 @@ namespace :rbs do
     # The libraries the Steepfile gives Steep, whose types sig/ names, but
     # ferro-usage_lib, which tasks/rbs/ stands in for.
     libraries = %w[cgi-escape delegate erb ferro-kdl fileutils open3 pathname prism psych strscan tmpdir uri].flat_map { ["-r", it] }
-    sh "bundle", "exec", "rbs", *libraries, "-I", "sig", "-I", "tasks/rbs", "validate"
+    signatures = ProjectFiles.matching("sig/**/*.rbs", "tasks/rbs/**/*.rbs").flat_map { ["-I", it] }
+    require "rbs"
+    require "rbs/cli"
+    abort "rbs validate failed" unless RBS::CLI.new(stdout: $stdout, stderr: $stderr).run([*libraries, *signatures, "validate"]).zero?
   end
 end
 

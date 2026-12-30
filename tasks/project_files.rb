@@ -6,9 +6,9 @@
 require "fileutils"
 require "open3"
 
-# The project's files: those git tracks, and those it would add. A check that
-# reads these can't fail for a file that git ignores, whether the file is there
-# as the check starts or another check writes it meanwhile.
+# The project's files: those git tracks, and those it would add. The checks of
+# the gate read these, so that no file that git ignores can fail one, whether
+# the file is there as the check starts or another check writes it meanwhile.
 module ProjectFiles
   # Those that match any of +globs+, git's :(glob) pathspecs, or every one
   # without a glob.

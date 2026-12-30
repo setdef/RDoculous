@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require "simplecov"
+require_relative "../../tasks/project_files"
 
 # Only a run of every test can reach these minimums, so `rake test` loads this
 # file and a run of some of the tests doesn't. It loads in each process of that
@@ -15,7 +16,7 @@ SimpleCov.start do
   # earlier run's results, so every result is this run's, whatever its age.
   merge_timeout 86_400
   # Counts a file that no test loads, too.
-  cover "lib/**/*.rb"
+  cover(*ProjectFiles.matching("lib/**/*.rb"))
   coverage :line do
     minimum 100, per: :file
   end

@@ -5,11 +5,12 @@
 
 require_relative "../test_helper"
 require_relative "../support/steep_blind_spots"
+require_relative "../../tasks/project_files"
 
 class SteepBlindSpotsTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 
-  def test_no_method_names_a_parameter_before_passing_the_rest_on_with_dots = assert_empty(Dir.glob("lib/**/*.rb", base: ROOT).flat_map do |path|
+  def test_no_method_names_a_parameter_before_passing_the_rest_on_with_dots = assert_empty(ProjectFiles.matching("lib/**/*.rb").flat_map do |path|
     SteepBlindSpots::NamedBeforeDots.new(path:, source: File.read(File.join(ROOT, path))).places
   end)
 
@@ -21,7 +22,7 @@ class SteepBlindSpotsTest < Minitest::Test
 
   def test_dots_alone_are_left_alone = assert_empty named_before_dots("def call(...) = target(1, ...)")
 
-  def test_no_signature_declares_a_singleton_method_or_attribute_under_a_private_line = assert_empty(Dir.glob("sig/**/*.rbs", base: ROOT).flat_map do |path|
+  def test_no_signature_declares_a_singleton_method_or_attribute_under_a_private_line = assert_empty(ProjectFiles.matching("sig/**/*.rbs").flat_map do |path|
     SteepBlindSpots::SingletonUnderPrivate.new(path:, source: File.read(File.join(ROOT, path))).places
   end)
 

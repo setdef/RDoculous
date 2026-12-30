@@ -5,8 +5,9 @@
 
 require "open3"
 
-# Each check of the gate reads the tree and writes only what no other check
-# reads, so they can run in any order, and at once. Poka-Yoke Mutation runs the
+# Each check of the gate checks the project's files (project_files.rb) and
+# writes only files that git ignores, so no check checks what another writes,
+# and they can run in any order, and at once. Poka-Yoke Mutation runs the
 # whole suite once for each mutant, which takes far longer, so `rake pym` runs
 # apart from the gate, once a week (mutation.yml).
 
