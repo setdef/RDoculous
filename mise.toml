@@ -49,15 +49,15 @@ platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum
 # with a Ruby inside, which strip_components and bin_path keep off PATH. The
 # release decides which runtime an app gets.
 [tools."github:setdef/Fledge"]
-version = "0.34.0"
+version = "0.37.1"
 os = ["linux", "macos/arm64", "windows"]
 strip_components = 1
 bin_path = "."
-platforms.macos-arm64 = { asset_pattern = "fledge-arm64-darwin.tar.gz", checksum = "sha256:ed1c7b4d51c90329ce6d53c7c22b9cc20b5862bc924b6a649a499e730ec62115" }
-platforms.linux-x64 = { asset_pattern = "fledge-x86_64-linux.tar.gz", checksum = "sha256:4800157b89025bbf350d2dbb3a0b05a44309eb2ec38abea4f1a755f478d854e0" }
-platforms.linux-arm64 = { asset_pattern = "fledge-aarch64-linux.tar.gz", checksum = "sha256:14ddffd305ded5d92c875e2bd1f9d8d37ae9c1ba2acc19941985a243baed6496" }
-platforms.windows-x64 = { asset_pattern = "fledge-x64-mingw-ucrt.zip", checksum = "sha256:3d0f860449486d451dd756d7b5826141092e95a6c88d9637a3a1145428c300dc" }
-platforms.windows-arm64 = { asset_pattern = "fledge-aarch64-mingw-ucrt.zip", checksum = "sha256:223c9521dc71f191da8c4b2293568df667d4f2f4cb721e52227e1b28db42b3db" }
+platforms.macos-arm64 = { asset_pattern = "fledge-arm64-darwin.tar.gz", checksum = "sha256:292e8ec500c01c6a2bd2762c5d3f91594094943c3b72f3658fa03b5ef59e3c0f" }
+platforms.linux-x64 = { asset_pattern = "fledge-x86_64-linux.tar.gz", checksum = "sha256:5041b6007cb51128eadf37e5551ec17fbc4da4d00fc7162966658e02dd18aa50" }
+platforms.linux-arm64 = { asset_pattern = "fledge-aarch64-linux.tar.gz", checksum = "sha256:ce5ac008be04af8ee52f3d6ffd8b842f676e4dd4ec1c07ef7db61cfe521e59a2" }
+platforms.windows-x64 = { asset_pattern = "fledge-x64-mingw-ucrt.zip", checksum = "sha256:3561ccbe17d5600b5f60edfe4c6702c5a1a8c45c4aeba92185c5e4a6727252a1" }
+platforms.windows-arm64 = { asset_pattern = "fledge-aarch64-mingw-ucrt.zip", checksum = "sha256:b7d873e99efb4e83e93cfd2f5e4df2284e67a9a0c7d0635085cb474c0c4a3ccb" }
 
 # Ruby, Outfit's build of it, from the release of outfit-rb/builds that the
 # `outfit` pin of Fledge's runtime/sources.yml names at the tag of the Fledge
@@ -65,14 +65,16 @@ platforms.windows-arm64 = { asset_pattern = "fledge-aarch64-mingw-ucrt.zip", che
 # lists. Fledge's runtimes contain this build, so the gate runs on the Ruby
 # that every app ships (docs/contributors/building-the-app.md). mise's own
 # ruby installs another build. mise puts the archive's bin folder on PATH.
+# The version is Outfit's release, not Ruby's: two releases can give the same
+# Ruby, and mise skips a version it has installed, whatever the URL says now.
 [tools."http:ruby"]
-version = "4.1.0"
+version = "1.3.0"
 os = ["linux", "macos/arm64", "windows"]
-platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.macos.tar.gz", checksum = "sha256:901c57efb9f77be11b730c9b06dde7788a02f85ea43446bf03fd17ec8620fd81" }
-platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.x86_64_linux.tar.gz", checksum = "sha256:791ac8cdc6e718b732f9283848073f130d3779186bdca497262c438f8192a325" }
-platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.arm64_linux.tar.gz", checksum = "sha256:1b332d1bf9947d9c14b152ad0a942cd88f6841e2faae15b4cfe72d5a888d7b47" }
-platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.x86_64_windows.tar.gz", checksum = "sha256:7c91cb76420976e031467608aae2cb1a9e64015a5fe3e409978d42a4304d0dd9" }
-platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.0.0/ruby-4.1.0.arm64_windows.tar.gz", checksum = "sha256:dbe34cba862302ad2da5019914820363683b47d11080315c757d60aacf2713ba" }
+platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.3.0/ruby-4.1.0.macos.tar.gz", checksum = "sha256:ef14ba21d1588633ed80e7f1e7a662f9106b30402d994ad25f6e444f5a097023" }
+platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.3.0/ruby-4.1.0.x86_64_linux.tar.gz", checksum = "sha256:80c6771b35dd31adf3fe02f69f64db3971004789048fce7a0a404a5bfc2b22f4" }
+platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.3.0/ruby-4.1.0.arm64_linux.tar.gz", checksum = "sha256:2f15b096838eb5e157e5c264f69bedd1522645850b8f3f4a5c8eaf3c44313f05" }
+platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.3.0/ruby-4.1.0.x86_64_windows.tar.gz", checksum = "sha256:7ddf0a219e9c314b84ed26a3df444478937e8c2913c03be91f2103f90719febe" }
+platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.3.0/ruby-4.1.0.arm64_windows.tar.gz", checksum = "sha256:0edc8cf4f218bc9aec8b585db75d7d97b0537b2c09d2141a7f54222144969787" }
 
 # On Linux and x64 Windows, libclang, which bindgen loads to read Ruby's headers
 # when rb-sys compiles the gems written in Rust. Xcode's command line tools have

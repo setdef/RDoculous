@@ -37,6 +37,14 @@ class MiseTest < Minitest::Test
 
   def test_every_platform_has_the_ruby_of_one_release_of_outfit = assert_equal 1, MISE.scan(/^platforms\.\S+ = #{OUTFIT_RUBY}/).map(&:first).uniq.size
 
+  # mise skips a version it has installed, whatever URL the pin has now, and
+  # two releases of Outfit can give a Ruby of one version.
+  def test_mise_installs_the_ruby_under_its_release_of_outfit
+    version = MISE[/^\[tools\."http:ruby"\]\nversion = "([^"]+)"$/, 1]
+
+    assert_equal "v#{version}", MISE[/^platforms\.linux-x64 = #{OUTFIT_RUBY}/, 1]
+  end
+
   ALIBI = MISE[%r{^\[tools\."github:setdef/Alibi"\]\n.*?(?=\n\n)}m].to_s
 
   def test_mise_installs_one_exact_version_of_alibi = assert_match(/^version = "\d+\.\d+\.\d+"$/, ALIBI)
