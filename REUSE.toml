@@ -158,6 +158,10 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "MIT AND ISC AND BSD-3-Clause AND Apache-2.0"
 
+# LICENSE-gems.txt has the notices that gems of the app lack, for other
+# people's work in them. REUSE leaves it out of the files it covers, for its
+# name, as it does LICENSE-crates.txt.
+#
 # LICENSE-crates.txt quotes the license texts and notices of the crates that
 # the app's gems compile in, which `rake notices` gathers from the crates and
 # build/notices/ (docs/contributors/building-the-app.md). Its name is that of

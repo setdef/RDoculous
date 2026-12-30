@@ -29,6 +29,12 @@ Fledge writes the notices of Ruby and of what it compiles into the runtime, and 
 - **`build/notices/` has what a crate leaves out:** the license of a crate that ships none, and the licenses of work that a crate compiles in without its notice, such as Unicode's data files or syntect's syntaxes. Nothing in a crate's metadata shows the second kind, so a folder there is for one version of a crate, and the task stops once a gem compiles in another version, until someone reads what that version compiles in.
 - **The app contains the source of the crates under MPL-2.0.** Section 3.2(a) of that license requires that the source of what is distributed compiled "must also be made available in Source Code Form". A URL alone would leave that to crates.io, so `rake sources` downloads the crates into `build/sources/` before a build of the app. Git ignores that folder, since `CONTRIBUTING.md` bars copying a copyleft file into the repository without the maintainer's permission, and `fledge.kdl` lists it so that Fledge ships it anyway.
 
+## Notices that a gem lacks
+
+A gem can contain other people's work without the notice that the work's license asks for. RDoc 8.1.0 has the Silk Icons in its Darkfish theme and credits Mark James, but doesn't say that they're under CC BY 2.5. Section 4(a) of that license asks for its text or its address with every copy. The app has such notices in `LICENSE-gems.txt`, so that every gem in it stays as its authors released it.
+
+A person writes that file, since nothing in a gem shows what it leaves out. When a gem in it moves to another version, a test of the gate fails until someone has read what that version contains.
+
 ## RDoculous's changes to commonmarker and selma
 
 The Windows Ruby's Strings and Arrays have lengths of 64 bits (`rb_len_t`), and magnus, the crate through which commonmarker and selma reach Ruby, passes 32 bits, through 0.9.4. Neither gem compiles there as released. RDoculous compiles both with a magnus 0.9.4 that passes 64, and does so on every system, so that each system has the same gems.

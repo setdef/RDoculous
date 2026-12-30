@@ -1,0 +1,40 @@
+Notices of other people's work in the gems of RDoculous's app
+
+This file is for RDoculous's app. Each gem in the app holds its own license
+files in its folder under lib/ruby/gems/. The gems that this file lists also
+contain work that other people made, whose licenses ask for a notice that the
+gem lacks. This file has those notices, each under the gem's name and version.
+
+---- rdoc 8.1.0
+
+Silk Icons, by Mark James
+http://www.famfamfam.com/lab/icons/silk/
+
+The icons are licensed under the Creative Commons Attribution 2.5 License:
+http://creativecommons.org/licenses/by/2.5/
+
+They are these files of the gem, in lib/rdoc/generator/template/darkfish/images/,
+and its tag_blue.png isn't the same as the set's:
+
+  add.png
+  arrow_up.png
+  brick.png
+  brick_link.png
+  bug.png
+  bullet_black.png
+  bullet_toggle_minus.png
+  bullet_toggle_plus.png
+  date.png
+  delete.png
+  find.png
+  package.png
+  page_green.png
+  page_white_text.png
+  page_white_width.png
+  plugin.png
+  ruby.png
+  tag_blue.png
+  tag_green.png
+  wrench.png
+  wrench_orange.png
+  zoom.png

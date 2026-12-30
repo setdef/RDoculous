@@ -23,6 +23,16 @@ class NoticesTest < Minitest::Test
     assert_equal expected, notices.lines(chomp: true).grep(/, whose Cargo\.lock has the SHA-256 /), "Run `bundle exec rake notices` to write LICENSE-crates.txt again"
   end
 
+  # Nothing in a gem shows the work whose notice it lacks, so a person reads the
+  # gem again when it moves.
+  def test_each_notice_of_a_gem_is_for_the_version_that_the_app_has
+    gems = Bundler.definition.specs_for([:default]).map { "---- #{it.name} #{it.version}" }
+    headings = File.readlines(File.join(ROOT, "LICENSE-gems.txt"), chomp: true).grep(/\A---- /)
+
+    refute_empty headings
+    assert_empty headings - gems, "Read what the app's version of the gem contains, then correct LICENSE-gems.txt for it"
+  end
+
   def test_the_notices_cover_every_platform_that_ci_builds_an_app_for
     jobs = YAML.safe_load_file(File.join(ROOT, ".github/workflows/ci.yml")).fetch("jobs")
     platforms = jobs.dig("app", "strategy", "matrix", "include").map { it["platform"] } << jobs.dig("mac-app", "steps").last.dig("with", "name").delete_prefix("app-")
