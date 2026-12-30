@@ -27,10 +27,14 @@ long-description """
     * Windows on x64 or ARM64, with Ruby 3.1 or later
 
     It needs Git on your PATH. It has no build for Alpine and other systems with musl, or for a Mac with an Intel processor, and there bundle install fails for a project that has RDoculous in its Gemfile. On Linux, every computer that runs Bundler in such a project needs RubyGems 3.3.21 or later.
+
+    == Licenses
+
+    RDoculous is free software under the GNU Affero General Public License, version 3 or later, and its documentation is under CC BY-SA 4.0. The gem also has Ruby and other projects' work inside, with their licenses.
     """
-// Fledge reads the gemspec's list as a choice of one license. RDoculous has
-// files under each of them.
-license "AGPL-3.0-or-later AND MIT AND MIT-0"
+// Fledge reads the gemspec's list as a choice of one license, and the page
+// would offer all of RDoculous under MIT-0.
+license "AGPL-3.0-or-later"
 packages {
     rubygems "rdoculous"
 }

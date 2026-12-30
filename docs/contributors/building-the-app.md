@@ -139,7 +139,7 @@ With `packages` in `fledge.kdl`, Fledge writes each app as a gem too, so that pe
 
 - **An ordinary gem would undo what the app is for.** RDoculous would run on the project's Ruby, and RDoc, at the one version that RDoculous takes, would be in the project's bundle. The ordinary gem, which `gem build rdoculous.gemspec` writes, has the same file name as the gem that has no app in it. So CI's **Collect the apps** job tells the two apart by what they depend on, and refuses a gem that depends on anything.
 - **CI installs each gem but the macOS one, and builds a site with it,** on the system that it's for, before a release has it. `macos.yml` does so on a Mac, with a gem that Fledge built from the same files. The Ruby in both is the one that `mise.toml` pins, and not the runner's, since not every runner has one.
-- **`fledge.kdl` has the license again,** as one expression with `AND`. Fledge reads the gemspec's list as a choice, and the gem's page would then offer all of RDoculous under MIT-0.
+- **`fledge.kdl` has the license again,** as `AGPL-3.0-or-later` alone. Fledge reads the gemspec's list as a choice, and the gem's page would then offer all of RDoculous under MIT-0. The page gives RDoculous's license, as the README does. A list of the licenses of all that the gem contains would hide it, and RubyGems refuses a license longer than 64 characters. So the description says that the gem has other projects' work in it, with their licenses.
 
 ## The Windows app is built with mise's MSYS2
 
