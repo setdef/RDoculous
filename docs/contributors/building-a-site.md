@@ -42,6 +42,8 @@ Every run is quiet, since RDoc would say that the site is in the hidden folder w
 
 A person can ask for quiet too, in `RDOCOPT`, and a run can't tell that from RDoculous's `--quiet`. So `RDocOpt` has RDoc read the variable once, before the first run. RDoc then also says which of its options it doesn't know, once for all versions.
 
+RDoc reads the variable as the start of whatever command line it parses. An option at the variable's end that lacks its value would then take the first of RDoculous's arguments, which the person never sees. So a run has `RDocOpt` read the variable alone, and then RDoculous's arguments with the variable taken out of the environment.
+
 In a git repository, the project's root can be a folder, so that each gem of a repository that holds several can have a site. `GitCheckout.at` finds that folder once, and git then runs there: it lists the folder's files alone, by their paths from it, in every version. So nothing else asks whether the root is the repository's.
 
 A release's files come from `git ls-tree` and `git cat-file`, not `git archive`, which leaves out what `.gitattributes` marks `export-ignore`, as a project may mark `doc/`. Every read of a version's files takes its paths from one listing of the tree, since `HEAD` could move between two.

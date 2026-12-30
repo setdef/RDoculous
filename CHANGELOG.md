@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- An option at the end of `RDOCOPT` that lacks its value, such as `--main` or `--title`, is ignored, and the build prints "invalid options:" with it, as `rdoc` does. Before, the option took one of RDoculous's arguments for its value, and `--main` or `--title` there ended a build with a Ruby backtrace.
+
 ## [0.17.1] - 2026-12-30
 
 ### Changed

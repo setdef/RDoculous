@@ -35,6 +35,6 @@ module RDoculous
     end
 
     # With the options in RDOCOPT, as in a run.
-    private def for_a_site = @for_a_site ||= for_a_run.parse(["--quiet"])
+    private def for_a_site = @for_a_site ||= RDocOpt.parse(for_a_run, [])
   end
 end

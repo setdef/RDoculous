@@ -68,6 +68,13 @@ class RDocOptTest < Minitest::Test
     assert_silent { build("--tea --quiet") }
   end
 
+  # RDoc reads the variable as the start of its command line, where the option
+  # would take an argument of RDoculous's.
+  def test_ignores_an_option_without_its_value_at_the_end_as_rdoc_does
+    assert_output(nil, "invalid options: --main\n(invalid options are ignored)\n") { build("--main") }
+    assert_equal "class Shop - #{File.basename(@repository.root)} trunk", title
+  end
+
   def test_titles_the_pages_with_the_title_in_the_options = build("--title Tea").then { assert_equal "class Shop - Tea trunk", title }
 
   def test_titles_the_pages_with_the_name_in_the_settings_whatever_the_options_give = build("--title Tea", "name \"Cups\"\n").then { assert_equal "class Shop - Cups trunk", title }

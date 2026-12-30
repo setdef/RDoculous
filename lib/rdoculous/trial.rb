@@ -14,7 +14,7 @@ module RDoculous
 
     def initialize(options, folder)
       super()
-      @options = options.parse(["--quiet", "--root", folder, folder]).finish
+      @options = RDocOpt.parse(options, ["--quiet", "--root", folder, folder]).finish
       @store = RDoc::Store.new(options)
     end
 
