@@ -209,6 +209,14 @@ SPDX-License-Identifier = "MIT"
 # build/notices/ is that license as https://www.unicode.org/license.txt gave
 # it on 2026-12-14.
 
+# Four crates compile in work whose notice they leave out. onig_sys 69.9.3 has
+# Oniguruma's cp1251.c and gb18030.c, whose headers have other copyright
+# holders than Oniguruma's COPYING. dtoa 1.0.11 is a port of code from
+# RapidJSON: its notice is the header of the crate's src/diyfp.rs, then the MIT
+# License from Tencent/rapidjson's license.txt. zmij 1.0.21 is a port of
+# vitaut/zmij at b35b64a2ba63da9ea7c0a72fd2651e89743966c9, whose LICENSE it is.
+# miette 7.6.0 has code from zesterer/ariadne, whose LICENSE it is.
+
 # syntect 5.3.0 compiles in its default syntaxes and themes, which it built
 # from the repositories its tag v5.3.0 has as submodules of testdata/, at
 # these commits: sublimehq/Packages at fa6b8629c95041bf262d4c1dab95c456a0530122,
