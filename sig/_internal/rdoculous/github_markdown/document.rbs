@@ -7,7 +7,7 @@ module RDoculous
     # PageText::_Text, and renders at more than one path.
     class Document < RDoc::Markup::Document
       @text: String
-      @shown: Tree
+      @root: Commonmarker::Node
       @page_ids: PageIds?
 
       # The file that it was parsed from.
@@ -17,13 +17,12 @@ module RDoculous
       def initialize: (String text, Origin origin) -> void
 
       # The text parsed anew, as its author wrote it.
-      def written: () -> Tree
+      def written: () -> Commonmarker::Node
 
-      # Changes the URLs of the page's links, images, and raw HTML to those that
-      # +rendering+ gives, and notes the files they lead to. Raises
-      # HtmlPage::Ambiguity, with the file's path, for HTML that a browser
-      # could read in more than one way.
-      def lead_from: (_Leading rendering) -> Array[_Target]
+      # The page's cleaned HTML, with its URLs led by +leading+, which notes the
+      # files they lead to. Raises HtmlPage::Ambiguity, with the file's path,
+      # for HTML that a browser could read in more than one way.
+      def led_html: (_Leading leading) -> String
 
       # The page's HTML, led from the page that +visitor+ writes, when it is
       # RDoc's formatter of a page. Notes the links, anchors, and files of the
@@ -40,8 +39,8 @@ module RDoculous
       # The page's Introduction, as text.
       def introduction: () -> String
 
-      # The page's cleaned HTML. Each URL leads from where #lead_from last led
-      # it. Raises as that does.
+      # The page's cleaned HTML, with each URL as the file gives it. Raises as
+      # #led_html does.
       def html: () -> String
 
       # The id that +fragment+, the text after a link's #, leads to: a
@@ -50,6 +49,10 @@ module RDoculous
       def anchor: (String fragment) -> String
 
       private
+
+      def parsed: () -> Commonmarker::Node
+
+      def led: (_Leading leading) -> Commonmarker::Node
 
       def page_ids: () -> PageIds
     end

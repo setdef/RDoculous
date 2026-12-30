@@ -10,10 +10,7 @@ module RDoculous
     class Rendering < Data.define(:document, :path, :file)
       def self.of(document, formatter) = new(document:, path: formatter.from_path, file: formatter.context)
 
-      def html
-        document.lead_from(self)
-        document.html
-      end
+      def html = document.led_html(self)
 
       def href(url) = led(url).to_s
 

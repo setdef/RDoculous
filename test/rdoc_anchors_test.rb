@@ -24,7 +24,7 @@ class RDocAnchorsTest < Minitest::Test
 
   def test_gives_a_heading_that_rdoc_finds_no_name_for_its_older_id_alone = assert_includes page("## 日本語\n"), %(<a id="label-E6-97-A5-E6-9C-AC-E8-AA-9E" class="legacy-anchor"></a>)
 
-  def test_leaves_the_markdown_a_page_s_file_has_as_written = refute_includes document("## Set up\n").written.root.to_commonmark(options: {}), "legacy-anchor"
+  def test_leaves_the_markdown_a_page_s_file_has_as_written = refute_includes document("## Set up\n").written.to_commonmark(options: {}), "legacy-anchor"
 
   private def page(text) = file(text).description
 

@@ -296,7 +296,7 @@ Sites published before RDoculous have pages at two paths that RDoc doesn't write
 
 RDoc writes the page of a class `Docs::Index` at `Docs/Index.html`, and on a disk that ignores case, the index of `docs/` would replace it. So that index is at `docs/index.folder.html`, a name that RDoc can't give a page, and a link to the folder leads there. That's so on every disk, because a site has to have the same addresses wherever it's built, and can move to another disk.
 
-A main page in a folder, such as `profile/README.md`, therefore renders at two paths, from which one relative URL can't lead to the same file. So RDoculous parses a Markdown file once, and leads its links again for each page it renders, from that page's path. A `<base href>` would break the theme's links.
+A main page in a folder, such as `profile/README.md`, therefore renders at two paths, from which one relative URL can't lead to the same file. So RDoculous parses a Markdown file anew for each page it renders, and leads its links from that page's path, since a parsed document whose links are led can't be led again. A `<base href>` would break the theme's links.
 
 Traps:
 

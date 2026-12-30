@@ -24,7 +24,7 @@ module RDoculous
 
       private def root = led.tap { LINKS.unwrap_others(it) }
 
-      private def led = document.written.tap { it.lead_from(self) }.root
+      private def led = GitHubMarkdown::LedTree.new(leading: self).of(document.written)
     end
   end
 end

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  class GitHubMarkdown
+    # What gives the URLs of a page in one form of it, HTML or a Markdown file.
+    interface _Leading
+      # The URL for a link to +url+. Notes the file it leads to.
+      def href: (String url) -> String
+
+      # The URL for an image at +url+. Notes the file it leads to.
+      def lead: (String url) -> String
+    end
+
+    # A parsed document with its URLs led from one page. Leading changes the
+    # document, so lead a document from one page only.
+    class LedTree < Data
+      # What gives the URLs.
+      attr_reader leading: _Leading
+
+      # What leads a document's URLs to those that +leading+ gives.
+      def self.new: (leading: _Leading) -> instance
+
+      def initialize: (leading: _Leading) -> void
+
+      # Changes the URLs of the links, images, and raw HTML in the document of
+      # +root+, and returns +root+. Raises RuntimeError for HTML that a browser
+      # could read in more than one way.
+      def of: (Commonmarker::Node root) -> Commonmarker::Node
+
+      private
+
+      def links: (Commonmarker::Node root) -> void
+
+      def images: (Commonmarker::Node root) -> void
+
+      def raw_html: (Commonmarker::Node root) -> void
+
+      def led_html: (String html) -> String
+    end
+  end
+end
