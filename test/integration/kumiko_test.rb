@@ -125,14 +125,22 @@ class KumikoFilesTest < Minitest::Test
     File.read(File.join(@site, "theme", "kumiko.css")).scan(/^ *\.kumiko-reading \{([^}]*)\}/).flatten.flat_map { it.scan(/(?<!-)width:[^;]*;/) }
   )
 
-  # The box, its margin, and the space after it have to be as wide as the indent,
-  # or the lines of a task start apart.
+  # The box, its right margin, and the space after it have to be as wide as the
+  # indent that its left margin takes it into, or the lines of a task start apart.
   def test_hangs_the_box_of_a_task_in_the_indent_of_its_list
     css = File.read(File.join(@site, "theme", "kumiko.css"))
 
     assert_match(/:is\(ul, ol\) \{[^}]*padding-left: var\(--kumiko-indent\);/, css)
-    assert_match(/text-indent: calc\(-1 \* var\(--kumiko-indent\)\);\s*& > \* \{ text-indent: 0; \}/, css)
-    assert_match(/input\[type="checkbox"\] \{[^}]*\bwidth: ([\d.]+em);[^}]*margin: 0 calc\(var\(--kumiko-indent\) - \1 - 0\.28em\)[^}]*font-size: inherit;/, css)
+    assert_match(/input\[type="checkbox"\] \{[^}]*\bwidth: ([\d.]+em);.*?input\.task-list-item-checkbox \{\s*margin-right: calc\(var\(--kumiko-indent\) - \1 - 0\.28em\);\s*margin-left: calc\(-1 \* var\(--kumiko-indent\)\);/m, css)
+  end
+
+  # A box that follows words in its item is the first child too, so only the
+  # class tells a task's box apart.
+  def test_moves_nothing_for_a_box_that_is_no_task_s
+    css = File.read(File.join(@site, "theme", "kumiko.css"))
+
+    assert_includes css, "li:has(> .task-list-item-checkbox, > p:first-child > .task-list-item-checkbox) { list-style: none; }"
+    refute_match(/checkbox[^{,]*:first-child|text-indent: calc/, css)
   end
 end
 

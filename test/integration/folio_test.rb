@@ -121,14 +121,22 @@ class FolioFilesTest < Minitest::Test
 
   def test_lets_code_tables_and_diagrams_in_a_list_reach_past_its_measure = assert_includes File.read(File.join(@site, "theme", "folio.css")), ".folio-column :is(li, dd) > :is(pre, .rdoculous-table, .rdoculous-diagram) { margin-right: calc(-1 * var(--folio-spare)); }"
 
-  # The box, its margin, and the space after it have to be as wide as the indent,
-  # or the lines of a task start apart.
+  # The box, its right margin, and the space after it have to be as wide as the
+  # indent that its left margin takes it into, or the lines of a task start apart.
   def test_hangs_the_box_of_a_task_in_the_indent_of_its_list
     css = File.read(File.join(@site, "theme", "folio.css"))
 
     assert_match(/:is\(ul, ol\) \{[^}]*padding-left: var\(--folio-indent\);/, css)
-    assert_match(/text-indent: calc\(-1 \* var\(--folio-indent\)\);\s*& > \* \{ text-indent: 0; \}/, css)
-    assert_match(/input\[type="checkbox"\] \{[^}]*\bwidth: ([\d.]+em);[^}]*margin: 0 calc\(var\(--folio-indent\) - \1 - 0\.21em\)[^}]*font-size: inherit;/, css)
+    assert_match(/input\[type="checkbox"\] \{[^}]*\bwidth: ([\d.]+em);.*?input\.task-list-item-checkbox \{\s*margin-right: calc\(var\(--folio-indent\) - \1 - 0\.21em\);\s*margin-left: calc\(-1 \* var\(--folio-indent\)\);/m, css)
+  end
+
+  # A box that follows words in its item is the first child too, so only the
+  # class tells a task's box apart.
+  def test_moves_nothing_for_a_box_that_is_no_task_s
+    css = File.read(File.join(@site, "theme", "folio.css"))
+
+    assert_includes css, "li:has(> .task-list-item-checkbox, > p:first-child > .task-list-item-checkbox) { list-style: none; }"
+    refute_match(/checkbox[^{,]*:first-child|text-indent: calc/, css)
   end
 end
 

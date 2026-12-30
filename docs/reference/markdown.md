@@ -50,6 +50,7 @@ A page goes by the text of its first heading, of any level, [in the sidebar](set
 - **The name of a class or method is plain text.** [RDoc turns such names into links in comments](../explanation/markup.md#a-guide-has-another-reader), and not in Markdown files.
 - **A link with an id that only `rdoc` gives a heading,** such as `guide.md#label-Set+up`, works on the site. On GitHub it opens the page at its top.
 - **A file with another of GitHub's endings for Markdown, such as `.mkd` or `.mdx`, isn't a Markdown file here,** and neither is a translation such as `README.md.ja`. RDoc renders it, as `rdoc` does.
+- **A disabled checkbox in raw HTML shows,** where GitHub's file view removes it. It stays where you write it, and its item keeps its bullet. For a task, write `- [ ]` or `- [x]`.
 - **Raw HTML can look like an alert.** `<div class="markdown-alert markdown-alert-warning">` keeps its classes, which GitHub removes.
 - **Math and diagrams need JavaScript,** and [diagrams need a web server too](../how-to/check-your-docs.md#look-at-the-site-on-your-computer). Without them, a reader sees the source.
 - **A diagram that asks for Mermaid's ELK layout** stays as its source.

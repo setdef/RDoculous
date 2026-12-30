@@ -124,6 +124,8 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_class_from_a_span_that_does_not_color_ruby = assert_equal %(<span class="ruby-keyword">Text.</span>), clean(%(<span class="ruby-keyword hero">Text.</span>))
 
+  def test_keeps_the_class_of_a_task_s_checkbox = assert_equal %(<input type="checkbox" class="task-list-item-checkbox" disabled>), clean(%(<input type="checkbox" class="task-list-item-checkbox hero" disabled>))
+
   def test_removes_a_class_from_an_element_commonmarker_gives_none = assert_equal "<span>Text.</span>", clean(%(<span class="anchor">Text.</span>))
 
   def test_removes_a_data_attribute_commonmarker_doesn_t_write = assert_equal "<div>Text.</div>", clean(%(<div data-x="1">Text.</div>))

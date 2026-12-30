@@ -23,6 +23,10 @@ module RDoculous
       ELEMENTS = %w[input section video].freeze
 
       ATTRIBUTES = {
+        "ul" => %w[class],
+        "ol" => %w[class],
+        "li" => %w[class],
+        "input" => %w[class],
         "a" => %w[class data-heading-content data-footnote-ref data-footnote-backref data-footnote-backref-idx],
         "sup" => %w[class],
         "section" => %w[class data-footnotes],
@@ -36,6 +40,10 @@ module RDoculous
 
       CLASSES = {
         "pre" => [Colors::SCOPE],
+        "ul" => %w[contains-task-list],
+        "ol" => %w[contains-task-list],
+        "li" => %w[task-list-item],
+        "input" => %w[task-list-item-checkbox],
         "a" => ["anchor", "footnote-backref", RDocAnchor::CLASS],
         "sup" => %w[footnote-ref],
         "section" => %w[footnotes],

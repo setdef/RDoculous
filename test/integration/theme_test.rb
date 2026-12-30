@@ -163,6 +163,16 @@ class ThemeTest < Minitest::Test
     assert_includes read("rdoculous-license.txt"), "Copyright (c) 2026 setdef"
   end
 
+  # A box that follows words in its item is the first child too, so only the
+  # class tells a task's box apart.
+  def test_draws_a_task_by_the_class_of_its_box
+    css = read("rdoculous.css")
+
+    assert_includes css, "main li:has(> .task-list-item-checkbox, > p:first-child > .task-list-item-checkbox) {\n  list-style: none;"
+    assert_match(/^main li input\.task-list-item-checkbox \{\n  margin: [^;]*-1\.4em;/, css)
+    refute_includes css, 'input[type="checkbox"]'
+  end
+
   def test_writes_rdoculous_s_stylesheet = assert_equal File.read(RDoculous::Theme::STYLESHEET), read("rdoculous.css")
 
   private def read(path) = File.read(File.join(@site, "v1.2", path))

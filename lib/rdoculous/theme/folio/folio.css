@@ -855,30 +855,29 @@ body.folio {
 .folio-column :is(th, td):not([align], [style]) { text-align: left; }
 
 /*
- * A task's box is where a bullet would be. The first line of the task starts
- * further left by the list's indent, and the box, its margin, and the space
- * after it, which is 0.21em wide in Archivo, are as wide as the indent. The
- * blocks in the item would inherit that start, so it is set back for them.
+ * A task's box is where a bullet would be. Its left margin takes it into the
+ * list's indent, and the box, its right margin, and the space after it, which
+ * is 0.21em wide in Archivo, are as wide as that margin, so the task's text
+ * starts where the text of any other item does.
  */
-.folio-column li:has(> input[type="checkbox"]:first-child, > p:first-child > input[type="checkbox"]:first-child) { list-style: none; }
-
-.folio-column :is(li, li > p:first-child):has(> input[type="checkbox"]:first-child) {
-  text-indent: calc(-1 * var(--folio-indent));
-
-  & > * { text-indent: 0; }
-}
+.folio-column li:has(> .task-list-item-checkbox, > p:first-child > .task-list-item-checkbox) { list-style: none; }
 
 .folio-column input[type="checkbox"] {
   display: inline-grid;
   place-content: center;
   width: 0.8em;
   height: 0.8em;
-  margin: 0 calc(var(--folio-indent) - 0.8em - 0.21em) 0.1em 0;
+  margin: 0 0 0.1em;
   border: 1.5px solid var(--folio-ink);
   background: var(--folio-paper);
   font-size: inherit;
   vertical-align: middle;
   appearance: none;
+}
+
+.folio-column input.task-list-item-checkbox {
+  margin-right: calc(var(--folio-indent) - 0.8em - 0.21em);
+  margin-left: calc(-1 * var(--folio-indent));
 }
 
 .folio-column input[type="checkbox"]:checked { background: var(--folio-ink); }

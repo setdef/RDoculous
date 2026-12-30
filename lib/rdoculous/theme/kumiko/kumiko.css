@@ -736,26 +736,24 @@ ul.kumiko-tree ul { padding-left: 12px; }
   & :is(th, td):not([align], [style]) { text-align: left; }
 
   /*
-   * A task's box is where a bullet would be. The first line of the task starts
-   * further left by the list's indent, and the box, its margin, and the space
-   * after it, which is 0.28em wide in Zen Kaku Gothic New, are as wide as the
-   * indent. The blocks in the item would inherit that start, so it is set back
-   * for them.
+   * A task's box is where a bullet would be. Its left margin takes it into the
+   * list's indent, and the box, its right margin, and the space after it, which
+   * is 0.28em wide in Zen Kaku Gothic New, are as wide as that margin, so the
+   * task's text starts where the text of any other item does.
    */
-  & li:has(> input[type="checkbox"]:first-child, > p:first-child > input[type="checkbox"]:first-child) { list-style: none; }
-
-  & :is(li, li > p:first-child):has(> input[type="checkbox"]:first-child) {
-    text-indent: calc(-1 * var(--kumiko-indent));
-
-    & > * { text-indent: 0; }
-  }
+  & li:has(> .task-list-item-checkbox, > p:first-child > .task-list-item-checkbox) { list-style: none; }
 
   & input[type="checkbox"] {
     width: 0.8em;
     height: 0.8em;
-    margin: 0 calc(var(--kumiko-indent) - 0.8em - 0.28em) 0.1em 0;
+    margin: 0 0 0.1em;
     font-size: inherit;
     vertical-align: middle;
+  }
+
+  & input.task-list-item-checkbox {
+    margin-right: calc(var(--kumiko-indent) - 0.8em - 0.28em);
+    margin-left: calc(-1 * var(--kumiko-indent));
   }
 
   & kbd {

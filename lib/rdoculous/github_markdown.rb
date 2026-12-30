@@ -27,8 +27,10 @@ module RDoculous
         header_ids: ID_PREFIX,
         header_id_prefix_in_href: true,
       },
-      # The sanitizer cleans the raw HTML that unsafe lets through.
-      render: { github_pre_lang: true, gfm_quirks: true, unsafe: true },
+      # The sanitizer cleans the raw HTML that unsafe lets through. CSS has no
+      # selector for the text before a checkbox, so each theme selects a task's
+      # box by the class that GitHub gives it, and not by its place in the item.
+      render: { github_pre_lang: true, gfm_quirks: true, tasklist_classes: true, unsafe: true },
     }.freeze
 
     CONVERTER = Commonmarker.new(options: OPTIONS)

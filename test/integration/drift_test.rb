@@ -99,7 +99,7 @@ end
 # them. The default theme's touch only what RDoculous adds, but for its repairs.
 class DriftOfTheDefaultThemeTest < Minitest::Test
   # In a selector, what only RDoculous's pages have, or a Markdown file's.
-  ADDED = /rdoculous|\.markdown-alert|\.footnote|\.hl-|\.anchor\b|aria-current|type="checkbox"/
+  ADDED = /rdoculous|\.markdown-alert|\.footnote|\.hl-|\.anchor\b|aria-current|\.task-list-item/
 
   # A reader couldn't read a long name under the search box, an image or a video
   # wider than the page, or code under its copy button.

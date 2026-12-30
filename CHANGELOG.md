@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A list's item that starts with a checkbox in raw HTML, such as `- <input type="checkbox" disabled> Design`, keeps its bullet, and isn't drawn as a task. GitHub's file view shows such an item without a box. For a task, write `- [ ] Design`.
+
+### Fixed
+
+- A checkbox in raw HTML that comes after other words in a list's item is in its place in the sentence, in every theme. The item keeps its bullet. Before, in the default theme the box covered the words before it, and in folio and kumiko the item's first line started where its bullet belongs.
+
 ## [0.17.0] - 2026-12-30
 
 ### Changed

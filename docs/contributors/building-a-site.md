@@ -146,9 +146,11 @@ GitHub's file view shows YAML front matter as a table (checked 2026-12-17 on a f
 
 GitHub puts the checkbox of a task in a list with blank lines between its items inside the item's first paragraph (its Markdown API, checked 2026-12-27), so the box is on the text's line. commonmarker 3.0.1 writes it before the paragraph, where it takes a line of its own, and has no option to do otherwise. So RDoculous replaces such an item with a plain one and writes the checkbox into the paragraph. A style sheet could instead pull the paragraph up beside the box, but each theme and each project's style sheet would have to.
 
-In folio and kumiko, the box is in the list's indent, where a bullet would be, so that a task's text and the items inside the task are indented as in any other item. The whole first line starts in the indent, because a CSS selector can't match by the text before a box, and a box moved alone would cover that text in an item such as `Tick the <input type="checkbox" disabled> box`. The box stays in the line, so that the browser places it by the text's baseline. As a float, it was 3 to 5 pixels too high in a line with a footnote's number (checked 2026-12-27 in WebKit 27.2 and Chromium 160).
+In every theme, a task's box is where the item's bullet would be. To select the box, each theme uses the class that GitHub gives it, `task-list-item-checkbox`, which commonmarker writes. CSS has no selector for the text before an element, so `:first-child` also matches the box in `Tick the <input type="checkbox" disabled> box`, and a theme that moved that box would cover the words. A box of raw HTML isn't a task, wherever it is in its item: GitHub's file view removes it (checked 2026-12-30), and RDoculous keeps it in the text.
 
-Trap: the space after the box is part of the item's text, so no rule can select it, and its width depends on the font. The box's margin is narrower by the width that the space has in the theme's font. When a theme gets another font, measure its space, or a task's first line starts apart from the others.
+In folio and kumiko, the box alone moves into the list's indent, so that a task's text and the items inside the task are indented as in any other item. The box stays in the line, so that the browser places it by the text's baseline. As a float, it was 3 to 5 pixels too high in a line with a footnote's number (checked 2026-12-27 in WebKit 27.2 and Chromium 160).
+
+Trap: the space after the box is part of the item's text, so no rule can select it, and its width depends on the font. The box's right margin is narrower by the width that the space has in the theme's font. When a theme gets another font, measure its space, or a task's first line starts apart from the others.
 
 ### Colors of code
 
