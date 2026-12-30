@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT-0
 
 require_relative "test_helper"
+require_relative "support/live_html"
 require_relative "support/markup"
 require_relative "support/parts"
 
@@ -50,6 +51,27 @@ class MarkdownGuideTest < Minitest::Test
   def test_leads_a_link_to_a_file_without_a_page_to_the_file = assert_equal "[Prices](../data/prices.csv)\n", markdown("[Prices](/data/prices.csv)\n")
 
   def test_leads_an_image_from_the_page = assert_equal "![A chart](../images/chart.png)\n", markdown("![A chart](/images/chart.png)\n")
+
+  def test_keeps_the_text_of_a_link_that_the_page_leaves_out = [
+    "[*Tea*](javascript:alert(1))\n",
+    "[Tea](data:text/html,x)\n",
+    "[Tea](file:///tea)\n",
+    "[Tea](ftp://example.com/tea)\n",
+    "[Tea][r]\n\n[r]: javascript:alert(1)\n",
+  ].each { assert_equal "#{it[/\[(.*?)\]/, 1]}\n", markdown(it), it }
+
+  def test_writes_a_bare_address_that_the_page_leaves_out_as_text = assert_equal "javascript:alert(1)\n", markdown("<javascript:alert(1)>\n")
+
+  def test_keeps_the_image_of_a_link_that_the_page_leaves_out = assert_equal "![Tea](tea.png)\n", markdown("[![Tea](tea.png)](javascript:alert(1))\n")
+
+  def test_keeps_links_to_web_and_mail_addresses = assert_equal "[a](https://example.com) [b](mailto:tea@example.com) <http://example.com> [c](#tea)\n", markdown("[a](https://example.com) [b](mailto:tea@example.com) <http://example.com> [c](#tea)\n")
+
+  # The cleaning takes away the tag that kept each of these from being Markdown.
+  def test_writes_no_link_that_runs_a_script_of_the_text_of_raw_html = [
+    "<form>\n[Tea](javascript:alert(1))\n",
+    "<form>\n<javascript:alert(1)>\n",
+    "<form>\n[Tea]\n\n<form>\n[Tea]: javascript:alert(1)\n",
+  ].each { assert_empty LiveHtml.in(Commonmarker.to_html(markdown(it), options: RDoculous::GitHubMarkdown::OPTIONS)), it }
 
   def test_keeps_raw_html = assert_equal "<details>\n<summary>More</summary>\n\nHidden *until* open.\n\n</details>\n", markdown("<details>\n<summary>More</summary>\n\nHidden *until* open.\n\n</details>\n")
 

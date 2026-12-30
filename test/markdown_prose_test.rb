@@ -83,6 +83,12 @@ class MarkdownProseTest < Minitest::Test
 
   def test_keeps_only_a_video_that_is_an_attachment_on_github = assert_equal "Tea.\n", written(RDoc::Markup::Raw.new(%(<video src="https://example.com/tea.mp4">Tea.</video>)))
 
+  def test_keeps_no_url_of_a_link_in_raw_html_that_runs_a_script = assert_equal "<p><a>Tea</a></p>\n", written(RDoc::Markup::Raw.new(%(<p><a href="javascript:alert(1)">Tea</a></p>)))
+
+  def test_writes_no_link_that_runs_a_script_of_the_text_of_raw_html = assert_equal "\\[Tea\\](javascript:alert(1))\n", written(RDoc::Markup::Raw.new("<form>\n[Tea](javascript:alert(1))\n</form>"))
+
+  def test_spells_an_address_in_raw_html_that_runs_a_script = assert_equal "\\<javascript:alert(1)\\>\n", written(RDoc::Markup::Raw.new("<form>\n<javascript:alert(1)>\n</form>"))
+
   def test_leads_a_link_in_raw_html_to_the_markdown_file_of_its_page = assert_equal %(<p><a href="Teapot/Cup.md">A cup</a> <a href="/a.png">a</a></p>\n), written(RDoc::Markup::Raw.new(%(<p><a href="Teapot/Cup.html">A cup</a> <a href="/a.png">a</a></p>)))
 
   def test_keeps_the_spaces_and_blank_lines_of_code = assert_equal "```ruby\nif a\n  b  = 1\n\n\n  c\nend\n```\n", markdown("```ruby\nif a\n  b  = 1\n\n\n  c\nend\n```\n", parser: RDoc::Markdown)

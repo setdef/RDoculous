@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **The Markdown copy of a page could keep a link that runs a script, such as a `javascript:` URL, in RDoculous 0.9.2 to 0.15.0.** The page left the link out, and a copy is text, so nothing ran on your site. A program that shows Markdown without cleaning it, where someone pasted such a copy, had a link that runs.
+  - **What to do:** build again with this version, which writes the copies of old releases too, and replace the whole site on your web server.
+  - A copy also leaves out the other links that the page of a Markdown file leaves out, such as `ftp:` ones, and keeps their text.
+
 ## [0.15.0] - 2026-12-30
 
 ### Removed

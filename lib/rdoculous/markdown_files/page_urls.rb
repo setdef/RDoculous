@@ -15,9 +15,8 @@ module RDoculous
 
       def selector = SELECTOR
 
-      def handle_element(element) = PageUrls.lead(element, context.fetch(:counterpart))
-
-      def self.lead(element, counterpart) = element["href"] = counterpart.of(element["href"].to_s)
+      # The sanitizer can have removed the href that the selector matched.
+      def handle_element(element) = element["href"]&.then { element["href"] = context.fetch(:counterpart).of(it) }
     end
   end
 end

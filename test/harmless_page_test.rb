@@ -5,6 +5,7 @@
 
 require_relative "test_helper"
 require_relative "support/live_html"
+require_relative "support/markup"
 
 # Nothing in a Markdown file runs on its page.
 class HarmlessPageTest < Minitest::Test
@@ -85,5 +86,26 @@ class HarmlessPageTest < Minitest::Test
     options = RDoc::Options.new.tap { it.main_page = "README.md" }
     store = RDoc::Store.new(options)
     RDoc::Parser.for(store.add_file("/version/#{path}", relative_name: path), text, options, RDoc::Stats.new(store, 1, 0)).scan.description
+  end
+end
+
+# Nothing that a Markdown file links to runs from the Markdown copy of its page,
+# in a program that shows Markdown without cleaning it.
+class HarmlessCopyTest < Minitest::Test
+  # Without the images, which aren't links, and run nothing.
+  LINKS = HarmlessPageTest::LINKS.grep_v(/\A!/).freeze
+
+  def test_runs_no_url_from_the_copy_of_the_main_page = LINKS.product(HarmlessPageTest::URLS).each { |link, url| assert_runs_nothing(format(link, url), "README.md") }
+
+  def test_runs_no_url_from_the_copy_of_a_page_in_a_folder = LINKS.product(HarmlessPageTest::URLS).each { |link, url| assert_runs_nothing(format(link, url), "docs/guide.md") }
+
+  private def assert_runs_nothing(text, path) = assert_empty(LiveHtml.in(Commonmarker.to_html(copy(text, path), options: RDoculous::GitHubMarkdown::OPTIONS)), text)
+
+  private def copy(text, path)
+    options = RDoc::Options.new.tap { it.main_page = "README.md" }
+    store = RDoc::Store.new(options)
+    file = store.add_file("/version/#{path}", relative_name: path)
+    RDoc::Parser.for(file, text, options, RDoc::Stats.new(store, 1, 0)).scan
+    Markup.written(RDoculous::MarkdownFiles::FileText.of(file, Destinations.to(Markup::PAGES).from("index.html")).blocks)
   end
 end
