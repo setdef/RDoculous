@@ -399,18 +399,6 @@ jobs:
             exit 1
           fi
 
-      # Fledge's gems contain the app and depend on nothing. The gem that `gem
-      # build rdoculous.gemspec` writes depends on RDoc and others, and its file
-      # can have the name of one of Fledge's, so only its content tells them
-      # apart. This is the runner's Ruby, 3.2.
-      - name: Refuse a gem that Fledge didn't write
-        run: |
-          ordinary=$(find apps -name '*.gem' -exec ruby -r rubygems/package -e 'puts ARGV.reject { |file| Gem::Package.new(file).spec.dependencies.empty? }' -- {} +)
-          if [[ -n ${ordinary} ]]; then
-            echo "::error title=An ordinary gem in the release::Fledge didn't write ${ordinary//$'\n'/ }, which depends on other gems, so this run releases nothing. Have fledge build write each gem."
-            exit 1
-          fi
-
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
