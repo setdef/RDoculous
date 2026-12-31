@@ -38,6 +38,17 @@ class FrontSchemeScriptsTest < Minitest::Test
     assert_includes script, "addEventListener('pageshow', apply);"
   end
 
+  def test_applies_a_choice_again_when_the_reader_comes_back_to_a_templated_version_s_page = assert_includes(
+    File.read("#{THEME}/theme.js"), "addEventListener('pageshow', () => apply(stored()));"
+  )
+
+  # Aliki's script keeps the button's icon and name to itself, so only a press
+  # changes them with the scheme.
+  def test_presses_aliki_s_button_when_the_reader_comes_back_after_another_choice = assert_match(
+    /addEventListener\('pageshow', \(\) => \{[^}]*if \(choice && choice !== root\.dataset\.theme\) button\.click\(\);/,
+    File.read(RDoculous::Theme::SCRIPT)
+  )
+
   # A choice that the front page stored itself would outlast a change of the
   # system's scheme.
   def test_stores_nothing = [default_script, templated_script].each { refute_includes it, "setItem" }

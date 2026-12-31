@@ -447,7 +447,12 @@ Trap: Aliki's script stores the scheme that a version's page first shows (RDoc 8
 
 A browser keeps a choice for a whole host, not for one site, and Aliki keeps it under another name than the templated themes. Aliki also stores a scheme that nobody chose, so its name can't be read as a choice. So `rdoculous.js` notes a press of Aliki's button under the other themes' name, and that note counts on every page of every theme. In [a set of gems](#a-set-of-gems), the choice then counts on the list and on every site. It counts on another project's RDoculous site at the same host, too: telling a set's pages from others would take a flag in the templates of every theme (#250).
 
-Trap: no test runs these scripts. After a change to one, press the button on a page of each theme, and look at a page of the other and at a front page of each.
+A version's page applies the choice again on `pageshow` too. In the default theme, `rdoculous.js` then presses Aliki's button, only when the reader has chosen a scheme and the page shows the other one, because nothing else has Aliki's script change the scheme together with the button's icon and name. A copy of those in `rdoculous.js` could come to differ from Aliki's. Aliki's script then also writes its message for screen readers, as after any press.
+
+Traps:
+
+- **No test runs these scripts.** After a change to one, press the button on a page of each theme, and look at a page of the other and at a front page of each. Then go back to a page from before the press.
+- **In Chromium, folio and kumiko follow the choice even without `pageshow`,** because Chromium sends a page that it kept the `storage` events that the page missed. Firefox and WebKit don't (checked 2026-12-30 with Chromium 160, Firefox 162, and WebKit on macOS 27.2.1). So go back in one of those two.
 
 A project can replace the front page with an ERB template, because a style sheet can't add markup such as a website's navigation. That template, and the one for [the list of a set](#a-set-of-gems), are the only files of a project whose Ruby RDoculous runs, in the same process. RDoculous reads it from the commit that `HEAD` points to, never from a release, and loads nothing else of the project. RDoculous's template has the same locals, so it is an example.
 
