@@ -129,13 +129,16 @@ jobs:
           "Path=$path" >> $env:GITHUB_ENV
 
       - name: Set up
+        timeout-minutes: 20
         run: bin/setup
 
       - name: Run the gate
+        timeout-minutes: 20
         run: mise x -- bundle exec rake
 
       # On the runner for every row, since the container mounts the checkout.
       - name: Download the source of the crates under MPL-2.0
+        timeout-minutes: 5
         run: mise x -- bundle exec rake sources
 
       # fledge build compiles the app's gems in a folder under TMPDIR. On
@@ -144,6 +147,7 @@ jobs:
       # than 260, so the build gets the runner's temporary folder, whose
       # path is short (docs/contributors/building-the-app.md).
       - name: Build the app
+        timeout-minutes: 20
         if: ${{ !matrix.image }}
         env:
           TMPDIR: ${{ runner.temp }}
@@ -161,6 +165,7 @@ jobs:
       # the checkout and the cached home stays the runner's, and git finds
       # the checkout its user's.
       - name: Start manylinux
+        timeout-minutes: 10
         if: ${{ matrix.image }}
         env:
           IMAGE: ${{ matrix.image }}
@@ -181,6 +186,7 @@ jobs:
             "${IMAGE}" tail -f /dev/null
 
       - name: Build the app in the image
+        timeout-minutes: 20
         if: ${{ matrix.image }}
         run: |
           docker exec manylinux mise install github:setdef/Fledge rust http:libclang
@@ -204,6 +210,7 @@ jobs:
       # app's Rust gems, which Fledge compiled. The gate did so with the ones
       # that Bundler compiled.
       - name: Run the app from its archive
+        timeout-minutes: 10
         env:
           PLATFORM: ${{ matrix.platform }}
           ARCHIVE: rdoculous-${{ matrix.platform }}.${{ runner.os == 'Windows' && 'zip' || 'tar.gz' }}
@@ -239,6 +246,7 @@ jobs:
       # As a person installs it, with a Ruby that isn't the app's. RubyGems runs
       # by its library, since bash can't run the Windows Ruby's gem.cmd.
       - name: Run the app from its gem
+        timeout-minutes: 10
         env:
           PLATFORM: ${{ matrix.platform }}
           GEM_HOME: ${{ runner.temp }}/gems
@@ -300,6 +308,7 @@ jobs:
           cache_key: "{{default}}-{{env.LOCKS}}"
 
       - name: Set up
+        timeout-minutes: 15
         run: bin/setup
 
       - name: Download the gems that a Mac compiled
@@ -320,11 +329,13 @@ jobs:
           gh run download "${run}" --name "${name}" --dir vendor/fledge
 
       - name: Download the source of the crates under MPL-2.0
+        timeout-minutes: 5
         run: mise x -- bundle exec rake sources
 
       # Fledge stops when a gem's file is damaged, or was compiled from
       # anything but what this commit has.
       - name: Build the app
+        timeout-minutes: 10
         run: BUNDLE_WITHOUT=check mise x -- fledge build --target arm64-darwin --out build/dist
 
       # Every build of the app writes the same gem for the systems that have no

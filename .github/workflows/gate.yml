@@ -54,7 +54,9 @@ jobs:
           cache_key: "{{default}}-{{env.LOCKS}}"
 
       - name: Set up
+        timeout-minutes: 15
         run: bin/setup
 
       - name: Run the gate
+        timeout-minutes: 10
         run: mise x -- bundle exec rake

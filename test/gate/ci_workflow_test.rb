@@ -22,6 +22,16 @@ class CIWorkflowTest < Minitest::Test
 
   def test_every_run_passes_the_gate = refute_includes JOBS.dig("app", "steps").find { it["name"] == "Run the gate" }, "if"
 
+  # A step past its limit fails, and Cutter's build cop finds the commit at fault.
+  # One that runs until its job's limit has the job canceled, which tells the
+  # build cop nothing.
+  def test_a_step_that_hangs_fails_before_its_job_is_canceled
+    jobs = [WORKFLOW, YAML.safe_load_file(File.expand_path("../../.github/workflows/gate.yml", __dir__))].flat_map { it["jobs"].values }
+    limits = jobs.flat_map { |job| job.fetch("steps", []).select { it["run"]&.match?(/\b(?:mise|docker|curl|gh|env -i|setup)\b/) }.map { [it["name"], it["timeout-minutes"], job["timeout-minutes"]] } }
+
+    assert_empty(limits.reject { |_, step, job| step && step < job })
+  end
+
   # Without the ref, a job tests or builds the commit before Cutter's, whose
   # files state the version before, and nothing fails.
   def test_each_job_before_the_release_checks_out_the_commit_that_cutter_tags
