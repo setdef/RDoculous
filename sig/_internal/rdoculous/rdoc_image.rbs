@@ -16,6 +16,10 @@ module RDoculous
 
     def initialize: (text: String) -> void
 
+    # Whether +html+, RDoc's for a link with the label +text+, is an image that
+    # RDoc doesn't write onto the page.
+    def self.dropped?: (String html, String text) -> bool
+
     # The image's source, or nil when the URL isn't an image's.
     def source: () -> String?
 

@@ -10,7 +10,7 @@ module RDoculous
     # The project's name, or nil to use that of its folder.
     attr_reader name: String?
 
-    # Whether a broken link stops a build.
+    # Whether a broken link or image stops a build.
     attr_reader check_links: bool
 
     # How the pages look.
@@ -46,7 +46,7 @@ module RDoculous
     # canonical. A canonical site in the settings counts over that one.
     def beneath: (_Canonical root, String name) -> Settings
 
-    # Whether a broken link stops a build.
+    # Whether a broken link or image stops a build.
     def check_links?: () -> bool
 
     # What the main page and the sections add to the files that each version's

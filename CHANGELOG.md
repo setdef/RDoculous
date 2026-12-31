@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A build stops at each image whose file isn't on your site, in every version, as it does at a broken link. It prints the page and the image's address, as in "trunk/README_md.html shows ./images/menu.png, which leads nowhere". Before, readers saw a broken picture, and the build said nothing. Correct the address, or commit the file. You can't change an image in a release, so leave out its page with [`exclude`](docs/reference/settings.md#exclude), leave out that release and older ones with [`oldest-version`](docs/reference/settings.md#oldest-version), or turn off the check of links and images with [`check-links #false`](docs/reference/settings.md#check-links). [How to fix a build that stops](docs/how-to/fix-a-build-that-stops.md#shows--which-leads-nowhere) has the usual causes, and [which images count](docs/how-to/fix-a-build-that-stops.md#what-counts-as-an-image).
+
 ### Fixed
 
 - Every image of a `srcset` shows when its commas have no space after them, as in `<source srcset="menu.png 1x,menu-large.png 2x">`. Before, the file of the second image wasn't on the site.
 - A link or an image in raw HTML can have spaces or line breaks around its address, as in `<img src="menu.png ">`. Before, such an image didn't show, and the build stopped at such a link.
+- A build no longer stops at a link in RDoc's markup to an image that is outside [the project's root](docs/reference/settings.md#the-projects-root) or in a hidden file, such as `{the logo}[../../logo.png]`. RDoc writes only its text, "the logo", so the page doesn't show the image.
 
 ## [0.17.4] - 2026-12-31
 

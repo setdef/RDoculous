@@ -10,7 +10,7 @@ module RDoculous
     # RDoc's formatter passes each URL, name, and heading's id through these
     # three. A name without rdoc-ref: is a link only when RDoc finds it.
 
-    def gen_url(url, text) = super.tap { note_written(it) }
+    def gen_url(url, text) = super.tap { note_written(it) unless RDocImage.dropped?(it, text) }
 
     def link(name, *, **options) = super.tap { note_reference(name, it) if options[:rdoc_ref] }
 

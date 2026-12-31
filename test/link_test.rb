@@ -40,5 +40,7 @@ class LinkTest < Minitest::Test
     assert_equal [false, "trunk/index.html shows ../logo.png, which is outside the project's root"], [image.leads_within?(nil), image.to_s]
   end
 
+  def test_reports_an_image_that_leads_nowhere = assert_equal "trunk/index.html shows ./gone.png, which leads nowhere", RDoculous::Image.new(page: "trunk/index.html", href: "./gone.png").to_s
+
   private def link(href) = RDoculous::Link.new(page: "doc/tour.html", href:)
 end

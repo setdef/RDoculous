@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  # An image that a page of a built site shows.
+  class Image < Link
+    # Whether the site has the image's file, as far as +pages+, the site's, can
+    # tell: true for an image off the site.
+    def leads_within?: (Pages pages) -> bool
+
+    # A message that the image leads nowhere, with its page and address.
+    def to_s: () -> String
+  end
+end

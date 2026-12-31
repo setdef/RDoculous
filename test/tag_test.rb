@@ -56,6 +56,8 @@ class TagTest < Minitest::Test
 
   def test_lists_each_url_without_the_spaces_and_line_breaks_that_a_browser_ignores = assert_equal ["a b.html", "logo.png", "chart.png"], urls(%(<a href=" a b.html\n">A</a><img src="\n  logo.png "><img src="cha\r\n\trt.png">))
 
+  def test_lists_the_images_a_tag_shows_and_its_other_media = assert_equal [[%w[a.png b.png c.png], []], [%w[d.png], %w[e.mp4]], [[], []]], [%(<img src="a.png" srcset="b.png 1x, c.png 2x" longdesc="a.txt">), %(<source src="e.mp4" srcset="d.png">), %(<a href="a.html">A</a>)].map { |html| RDoculous::HtmlPage::Tag.all(html).fetch(0).then { [it.images, it.media] } }
+
   def test_leaves_out_a_tag_s_attribute_that_is_no_url = assert_empty urls(%(<a id="x">X</a><link href="style.css"><img alt="none">))
 
   def test_lists_each_id_and_the_name_of_each_link_as_anchors = assert_equal %w[top install old], anchors(%(<h1 id="top">T</h1><h2 id='install'>I</h2><a name="old"></a><input name="query">))

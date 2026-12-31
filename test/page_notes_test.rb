@@ -19,12 +19,12 @@ class PageNotesTest < Minitest::Test
     assert_equal %w[b.html a.html], notes.links.map(&:href)
   end
 
-  def test_notes_no_link_for_a_tag_without_an_href = assert_empty RDoculous::PageNotes.new.tap { it.of("a.html").html(%(<a id="x">X</a><img src="x.png"><link href="style.css">)) }.links
+  def test_notes_no_link_for_a_tag_without_an_href = assert_empty RDoculous::PageNotes.new.tap { it.of("a.html").html(%(<a id="x">X</a><img alt="X"><link href="style.css">)) }.links
 
   def test_notes_each_image_that_the_repository_has_outside_the_project
-    notes = RDoculous::PageNotes.new(Parts.gem.surroundings).tap { it.of("doc/guide.html").html(%(<img src="../../../a.png"><source srcset="../../../b.png 2x, c.png"><img src="../logo.png"><img src="../../../../x.png">)) }
+    notes = RDoculous::PageNotes.new(Parts.gem.surroundings).tap { it.of("doc/guide.html").html(%(<img src="../../../a.png"><source srcset="../../../b.png 2x, c.png"><video src="../../../d.mp4"></video><img src="../../../../x.png">)) }
 
-    assert_equal ["doc/guide.html shows ../../../a.png, which is outside the project's root", "doc/guide.html shows ../../../b.png, which is outside the project's root"], notes.links.map(&:to_s)
+    assert_equal ["../../../a.png, which is outside the project's root", "../../../b.png, which is outside the project's root", "c.png, which leads nowhere", "../../../d.mp4, which is outside the project's root", "../../../../x.png, which leads nowhere"], notes.links.map { it.to_s.delete_prefix("doc/guide.html shows ") }
   end
 
   def test_notes_a_link_and_an_image_that_lead_to_a_withheld_file = assert_equal(
@@ -36,7 +36,10 @@ class PageNotesTest < Minitest::Test
 
   def test_withholds_a_hidden_file_from_a_link_and_not_from_a_setting = assert_equal [%w[.github/NOTES.md README.md], WITHHOLDING.listed], [WITHHOLDING.among(WITHHOLDING.listed).sort, WITHHOLDING.given(WITHHOLDING.listed)]
 
-  def test_notes_no_image_of_a_project_that_is_a_whole_repository = assert_empty RDoculous::PageNotes.new.tap { it.of("index.html").html(%(<img src="../a.png">)) }.links
+  def test_notes_each_image_and_nothing_else_that_a_tag_loads_or_names = assert_equal(
+    %w[a.png b.png c.png d.png].map { RDoculous::Image.new(page: "index.html", href: it) },
+    RDoculous::PageNotes.new.tap { it.of("index.html").html(%(<img src="a.png" srcset="b.png 1x, c.png 2x" longdesc="a.txt"><source srcset="d.png"><video src="e.mp4"></video><q cite="f.html">Q</q>)) }.links
+  )
 
   def test_notes_the_id_of_each_tag_and_the_name_of_each_link_as_anchors_of_the_page
     notes = RDoculous::PageNotes.new.tap { it.of("doc/guide.html").html(%(<h2 id="install">I</h2><a name="old"></a><input name="query">)) }

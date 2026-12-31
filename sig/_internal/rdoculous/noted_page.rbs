@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The links on one page and the anchors that a link can lead to.
+  # The links and images on one page and the anchors that a link can lead to.
   class NotedPage
     @tag_links: TagLinks
     @links: Set[Link]
@@ -13,11 +13,11 @@ module RDoculous
     # The page of +tag_links+, before anything is noted.
     def initialize: (TagLinks tag_links) -> void
 
-    # Each link, OutsideImage, and MissingReference noted, in order, once.
+    # Each link, Image, and MissingReference noted, in order, once.
     def links: () -> Array[Link]
 
-    # Notes each link, anchor, and image from outside the project's root in
-    # +text+, HTML of the page, and returns +text+.
+    # Notes each link, anchor, and image (TagLinks#of) in +text+, HTML of the
+    # page, and returns +text+.
     # Raises RuntimeError for HTML that a browser could read in more than one
     # way (HtmlPage::Ambiguity.guard).
     def html: (String text) -> String

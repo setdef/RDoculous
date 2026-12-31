@@ -19,16 +19,22 @@ module RDoculous
 
     def initialize: (page: String, surroundings: Surroundings, publishable: PublishableFiles) -> void
 
-    # The link that +tag+ makes, if any, and each image that it shows from outside
-    # the project's root. One to a file that a link alone doesn't publish is a
-    # WithheldLink.
+    # The link that +tag+ makes, if any, and each Image that it shows. Of
+    # anything else that it loads, such as a video, only what RDoculous doesn't
+    # publish: an OutsideImage for one from outside the project's root, and a
+    # WithheldLink, as for a link or an image, for a file that a link alone
+    # doesn't publish.
     def of: (HtmlPage::Tag tag) -> Array[Link]
 
     private
 
-    def links: (Array[String] hrefs) -> Array[Link]
+    def links: (HtmlPage::Tag tag) -> Array[Link]
 
-    def images: (Array[String] urls) -> Array[Link]
+    def images: (HtmlPage::Tag tag) -> Array[Link]
+
+    def media: (HtmlPage::Tag tag) -> Array[Link]
+
+    def unpublished: (String href) -> Link?
 
     def withheld: (String href) -> WithheldLink?
 

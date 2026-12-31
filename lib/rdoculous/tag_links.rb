@@ -7,11 +7,15 @@
 
 module RDoculous
   class TagLinks < Data.define(:page, :surroundings, :publishable)
-    def of(tag) = links([tag.href].compact) + images(tag.shown)
+    def of(tag) = links(tag) + images(tag) + media(tag)
 
-    private def links(hrefs) = hrefs.map { withheld(it) || Link.new(page:, href: it) }
+    private def links(tag) = [tag.href].compact.map { withheld(it) || Link.new(page:, href: it) }
 
-    private def images(urls) = urls.filter_map { withheld(it) || outside(it) }
+    private def images(tag) = tag.images.map { unpublished(it) || Image.new(page:, href: it) }
+
+    private def media(tag) = tag.media.filter_map { unpublished(it) }
+
+    private def unpublished(href) = withheld(href) || outside(href)
 
     private def withheld(href) = (WithheldLink.new(page:, href:) if leading_to(href).in_version&.then { publishable.withholds?(it) })
 

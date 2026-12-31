@@ -21,6 +21,16 @@ class LinkCheckTest < Minitest::Test
     assert_equal ["trunk/index.html links to doc/gide.html, which leads nowhere"], check.broken
   end
 
+  def test_passes_images_whose_files_the_site_has_and_those_on_another_site = write(
+    "trunk/doc/guide.html" => %(<img src="a%20chart.png?raw=true#gh-dark-mode-only" srcset="../logo.svg 2x"><img src="https://example.com/a.png"><img src="//example.com/a.png"><img src="/a.png"><img src="data:image/gif;base64,AA==">),
+    "trunk/doc/a chart.png" => "A chart.",
+    "trunk/logo.svg" => "A logo."
+  ) { assert_empty check.broken }
+
+  def test_finds_each_image_whose_file_the_site_doesn_t_have = write("trunk/index.html" => %(<img src="gone.png" srcset="chart.png 1x, wide.png 2x"><img src="doc"><img src="../../secret.png">), "trunk/chart.png" => "", "trunk/doc/index.html" => "") do
+    assert_equal %w[gone.png wide.png doc ../../secret.png].map { "trunk/index.html shows #{it}, which leads nowhere" }, check.broken
+  end
+
   def test_finds_a_link_to_a_heading_that_isn_t_there = write("trunk/index.html" => %(<a href="doc/guide.html#instal">Install</a>), "trunk/doc/guide.html" => %(<h2 id="install">Install</h2>)) do
     assert_equal ["trunk/index.html links to doc/guide.html#instal, which leads nowhere"], check.broken
   end

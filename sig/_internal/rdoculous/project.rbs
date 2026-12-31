@@ -82,7 +82,7 @@ module RDoculous
     # trunk's options.
     def name: () -> ProjectName
 
-    # Whether a broken link stops a build.
+    # Whether a broken link or image stops a build.
     def check_links?: () -> bool
 
     # What every version's sidebar lists.

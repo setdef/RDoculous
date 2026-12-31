@@ -31,7 +31,7 @@ RDoc has a Markdown of its own, and shows your `.md` and `.markdown` files in it
 
 ## A broken link stops the build
 
-RDoc doesn't check your links. RDoculous does, and when one leads nowhere, it stops before it changes your site. Docs are often built by a machine after a release, when nobody is looking at them, so a reader would be the first to find the mistake.
+RDoc doesn't check your links and images. RDoculous does, and when a link leads nowhere or an image isn't there, it stops before it changes your site. Docs are often built by a machine after a release, when nobody is looking at them, so a reader would be the first to find the mistake.
 
 RDoc also makes links of some text that you never meant as one, such as `row[i]`. Your site has them, as with `rdoc`, and the build passes over them. You can [keep RDoc from linking them](../how-to/fix-a-build-that-stops.md#when-the-build-works-but-the-site-is-wrong). To turn off the check of the other links, use [`check-links #false`](../reference/settings.md#check-links).
 

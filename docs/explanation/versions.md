@@ -45,4 +45,4 @@ There's also the question of where to keep them. Old pages would need a home tha
 
 The price is time, and it grows with your releases. It's lower than it sounds: a site of about 4,300 pages takes about a minute. When that's too long, `versions` and [`oldest-version`](../reference/settings.md#oldest-version) cut the list, and the question to ask is the reader's: does anyone still use this release?
 
-The other price is that [an old release can stop a build today](../how-to/fix-a-build-that-stops.md#when-the-link-is-in-an-old-release). Its broken link was always broken, but you can't go back and fix it. What to do about it is your choice: leave out the page, leave out the release, or turn the check off.
+The other price is that [an old release can stop a build today](../how-to/fix-a-build-that-stops.md#when-the-link-is-in-an-old-release). Its broken link or image was always broken, but you can't go back and fix it. What to do about it is your choice: leave out the page, leave out the release, or turn the check off.

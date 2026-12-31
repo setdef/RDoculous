@@ -41,8 +41,8 @@ module RDoculous
     # Builds the site, the latest version's docs first, and puts it into the
     # output folder. Raises Error when RDoc would refuse the output folder, when
     # a version doesn't build, when docs at the site's root take the path of
-    # another of its folders, or when a link is broken and the settings don't
-    # allow that. The output is then as _Output#write leaves it.
+    # another of its folders, or when a link or an image is broken and the
+    # settings don't allow that. The output is then as _Output#write leaves it.
     def build: () -> void
 
     private

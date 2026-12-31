@@ -25,7 +25,9 @@ module RDoculous
 
       def urls = [href, *URL_ATTRIBUTES.map { url(it) }, *srcset].compact
 
-      def shown = [url("src"), *srcset].compact
+      def images = [(url("src") if image?), *srcset].compact
+
+      def media = [(url("src") unless image?)].compact
 
       def anchors = [attributes["id"], (attributes["name"] if link?)].compact
 
@@ -34,6 +36,8 @@ module RDoculous
       private def srcset = Srcset.new(text: attributes.fetch("srcset", "")).urls
 
       private def link? = name == "a"
+
+      private def image? = name == "img"
     end
   end
 end

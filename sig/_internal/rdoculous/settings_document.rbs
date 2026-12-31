@@ -16,7 +16,7 @@ module RDoculous
     # The project's name, or nil.
     def name: () -> String?
 
-    # Whether a broken link stops a build, by default true.
+    # Whether a broken link or image stops a build, by default true.
     def check_links: () -> bool
 
     # The choice of a main page for every version.

@@ -9,7 +9,7 @@ This page is for people who change how RDoculous builds a site. The doc comments
 
 ## The shape of a build
 
-A build reads the project's settings, works out which versions the site has and where each one's docs sit, runs RDoc for each version, checks the links, and only then puts the site into the output folder.
+A build reads the project's settings, works out which versions the site has and where each one's docs sit, runs RDoc for each version, checks the links and images, and only then puts the site into the output folder.
 
 - **The command line** comes from one spec, `rdoculous.usage.kdl`, so that parsing and `--help` can't disagree.
 - **The domain** works out what a site contains: a `Project`'s `Versions`, its `Settings`, and the `Site`.
@@ -112,7 +112,7 @@ A link to a file or folder that the repository has outside the project's root le
 
 - **git says whether the commit has the file,** since a build asks the network nothing. A link that isn't led stays as written, and the link check finds it like any other.
 - **A folder's address has the form of a file's.** GitHub, GitLab.com, and Codeberg redirect it to the page of the folder (checked 2026-12-26). GitHub answers 404 for a submodule's, so a link to one isn't led.
-- **An image isn't led,** because the address of an image on a host is a page about it. The run's notes have each image that leads out of the project's root to another place in the repository, and the link check stops the build at it. It checks no other image (#153). In a project that is a whole repository, no path leads to such a place.
+- **An image isn't led,** because the address of an image on a host is a page about it. [The link check](#the-link-check) stops the build at it, with a message of its own when the image leads to another place in the repository. In a project that is a whole repository, no path leads to such a place.
 
 GitHub leads a URL that starts with `/` from the root of the repository, and a browser from the root of the server, so on a Markdown page RDoculous leads such a URL from the page. The repository's root can be above the project's, and `Surroundings` has the way from one to the other. In RDoc's markup, such a URL leads from the project's root when the version has a file there that the settings don't exclude. Any other stays as RDoc writes it, because a project's docs can be a part of its website, and a comment can then link to the rest (#248).
 
@@ -546,7 +546,7 @@ With `--keep-going`, a gem that failed keeps the site that it had. The build del
 
 Each run of RDoc notes the links and anchors of its pages while it writes them, and the check reads those notes. Reading the finished pages again costs more than it finds. For setdef/RatatuiRuby's 4,274 pages, a build took about a minute, reading the pages again 23 to 25 seconds more, and checking their 1,399,803 links 16 to 17 seconds; most of those links were the theme's, and all 267 broken ones were in pages' markup (checked 2026-12-12 at RDoculous 609e3fb, Linux).
 
-So the check covers the links that a project writes, and [its images from outside the root](#links), and not the theme's. A test reads every page of a built site for those, so a broken link in a template fails RDoculous's tests and never a project's build. RDoc's class template has no hook, so RDoculous lists the ids it writes, and a test compares that list with a built page.
+So the check covers the links and images that a project writes, and not the theme's. A test reads every page of a built site for those, so a broken link in a template fails RDoculous's tests and never a project's build. RDoc's class template has no hook, so RDoculous lists the ids it writes, and a test compares that list with a built page.
 
 RDoc's parser of plain text takes each file that no other parser does, such as a `Gemfile`, and makes a link of a word with brackets after it. Code is full of brackets, and nobody writes RDoc's markup there. So the check skips the links of such a file, a `PlainFile` (#259), and its headings still count as anchors.
 
@@ -562,6 +562,12 @@ RDoc also makes a link of code in a comment, such as `row[i]`, which leads to a 
 
 An `rdoc-ref:` is a link that someone meant, and RDoc writes only its text when it can't find the name. Nothing on the page then shows that there was a link, so `LinkNotes` notes a `MissingReference` where RDoc looks up the name. With `warn_missing_rdoc_ref: false` in a version's options, its maintainer has said that such names are fine there, such as those of classes in another gem, so nothing is noted (#246). The option comes from the run and not from RDoc's formatter, because `AnotherPage` turns the formatter's warning off, so that each warning prints once. A class's name without `rdoc-ref:` can be an ordinary word, so the check says nothing when RDoc doesn't find one. When RDoc finds it, only a heading after it can be wrong, so `HeadingNotes` notes the link of such a name only when it has a heading.
 
+**An image counts where a reader would see a broken picture** (#153): the `src` of an `<img>`, and each address of a `srcset`. A `cite` or a `longdesc` doesn't, because browsers hardly show either. Neither does a video, unless it's outside the project's root or in a hidden file, which the build never publishes.
+
+- **An image needs a file,** so an `Image` that leads to a folder is broken, where a link would lead to the folder's index.
+- **RDoc drops the image that it makes of a link.** For `{the menu}[menu.png]`, its `gen_url` returns an `<img>`, and `handle_TIDYLINK` then writes only "the menu" (RDoc 8.1.0, checked 2026-12-31). No reader sees a broken picture there, so `LinkNotes` leaves it out. It notes what `gen_url` returns for `link:menu.png`, which RDoc does write.
+- **What the check reads wrong, the copy of files reads wrong too,** and an image that a browser would find is then missing from the site. A browser splits a `srcset` only at a comma after an address or its descriptors, as in `a.png 1x,b.png 2x`, and ignores spaces around a URL and line breaks in it (checked 2026-12-31 in the HTML and URL Standards). `Srcset` and `SingleUrl` follow that.
+
 A link off the site is skipped, so the check never makes a network request. The check and the copy of linked files read a URL the same way, so they agree on where it leads. selma reads what a `<noscript>` holds as text, as a browser with scripting on does, so RDoculous reads that text again as HTML for readers without scripts.
 
 Trap: a page that no run noted, such as a folder's index, has no anchors, so a link to an id on it counts as broken.
@@ -569,7 +575,7 @@ Trap: a page that no run noted, such as a folder's index, has no anchors, so a l
 ## What it doesn't do
 
 - It keeps nothing between builds but the site. In a set, that includes [what the site says about its gem](#publishing). Every build rebuilds every version, so that a new RDoculous reaches them all.
-- It doesn't excuse a broken link in an old release, though a release can't change. The link fails every build until the settings leave the file out or turn the check off.
+- It doesn't excuse a broken link or image in an old release, though a release can't change. Such a fault stops every build until the settings leave the file out or turn the check off.
 - It doesn't order the sidebar's pages by title, but by their files' paths.
 - It doesn't search, or link, from one gem of a set to another.
 - It doesn't add anything to the search, which is Aliki's and finds only classes, modules, constants, and methods. A reader finds guides and source files in the sidebar.

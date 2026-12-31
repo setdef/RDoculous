@@ -76,4 +76,4 @@ rdoculous build --config ../my-site/docs-sites/shop.kdl --output ../my-site/publ
 
 [`style-sheet`](../reference/settings.md#style-sheet) and [`version-index`](../reference/settings.md#version-index) take files that are committed in the project itself. Without changing the project, [choose among RDoculous's themes](match-your-website.md#choose-a-theme), and use its front page or [`root "latest"`](../reference/settings.md#root).
 
-[You can't mend the project's broken links either](fix-a-build-that-stops.md#when-the-link-is-in-an-old-release). When one stops the build, [`exclude`](../reference/settings.md#exclude) the page that has it, or turn the check off with `check-links #false`.
+[You can't mend the project's broken links and images either](fix-a-build-that-stops.md#when-the-link-is-in-an-old-release). When one stops the build, [`exclude`](../reference/settings.md#exclude) the page that has it, or turn the check off with `check-links #false`.

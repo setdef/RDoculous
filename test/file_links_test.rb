@@ -46,7 +46,7 @@ class FileLinksTest < Minitest::Test
   end
 
   def test_notes_an_image_from_outside_the_project_for_the_link_check
-    _, store = convert("rdoc-image:../../../logo.png:Logo and {a chart}[../../../chart.png]", markup: :rdoc, part: Parts.gem)
+    _, store = convert("rdoc-image:../../../logo.png:Logo and rdoc-image:../../../chart.png", markup: :rdoc, part: Parts.gem)
 
     assert_equal %w[../../../logo.png ../../../chart.png].map { RDoculous::OutsideImage.new(page: "doc/guide_md.html", href: it) }, store.page_notes.links
     assert_empty store.linked_files

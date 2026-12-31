@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: MIT-0
 
 module RDoculous
-  # The check of the links that a site's pages have in their text.
+  # The check of the links and images that a site's pages have in their text.
   class LinkCheck < Data
-    # Each link that the build noted.
+    # Each link and image that the build noted.
     attr_reader links: Array[Link]
 
     # The site's pages.
@@ -19,11 +19,12 @@ module RDoculous
 
     def initialize: (links: Array[Link], pages: Pages) -> void
 
-    # Raises Error, with a line for each broken link, when there are any.
+    # Raises Error, with a line for each broken link and image, when there are
+    # any.
     def run: () -> void
 
-    # A line for each link that leads nowhere, by the pages' paths, and in the
-    # order noted within a page.
+    # A line for each link and image that leads nowhere, by the pages' paths, and
+    # in the order noted within a page.
     def broken: () -> Array[String]
 
     private

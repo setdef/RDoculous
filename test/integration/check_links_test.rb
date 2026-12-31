@@ -60,6 +60,31 @@ class CheckLinksTest < Minitest::Test
     assert_equal 0, build.first
   end
 
+  GONE = {
+    "README.md" => "# Shop\n\n![gone](gone.png) ![there](there.png) ![root](/root.png) <picture><source srcset=\"there.png 1x,wide.png 2x\"><img src=\"raw.png\"></picture>\n",
+    "docs/notes.rdoc" => "rdoc-image:gone.png and {a chart}[chart.png]\n",
+    "lib/shop.rb" => "# Shows rdoc-image:gone.png and rdoc-image:/website.png, and reads files[*.png].\nmodule Shop\nend\n",
+    "Gemfile" => "rdoc-image:gone.png\n",
+    "there.png" => "PNG\x00",
+  }.freeze
+
+  def test_stops_a_build_at_each_image_that_isn_t_on_the_site_in_every_version
+    @repository.write(GONE).commit(tag: "v1.0.0")
+    status, err = build
+    readme = %w[./gone.png ./root.png ./wide.png ./raw.png]
+    shown = { "README_md" => readme, "Shop" => %w[gone.png], "docs/notes_rdoc" => %w[gone.png], "index" => readme }
+
+    assert_equal 1, status
+    assert_equal %w[trunk v1.0].flat_map { |version| shown.flat_map { |page, images| images.map { "rdoculous: #{version}/#{page}.html shows #{it}, which leads nowhere" } } }, err.lines(chomp: true).grep(/shows/)
+  end
+
+  def test_builds_a_site_that_lacks_an_image_when_the_settings_turn_the_check_off
+    settings("check-links #false\n")
+    @repository.write(GONE).commit
+
+    assert_equal 0, build.first
+  end
+
   LOOKALIKE = { "README.md" => "# Shop\n", "lib/shop.rb" => "# Reads row[i] and heap[i/2].\nmodule Shop\nend\n" }.freeze
 
   def test_builds_a_site_with_text_that_only_looks_like_a_link_and_says_nothing_of_it

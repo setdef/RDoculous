@@ -40,7 +40,7 @@ RDoculous also reads [the options of RDoc in `.rdoc_options`](rdoc-options.md), 
 | [`theme`](#theme) | The look of the pages | `aliki` |
 | [`style-sheet`](#style-sheet) | A CSS file of yours for every page | None |
 | [`version-index`](#version-index) | A template of yours for the front page | A plain list of versions |
-| [`check-links`](#check-links) | Whether a broken link fails the build | `#true` |
+| [`check-links`](#check-links) | Whether a broken link or image fails the build | `#true` |
 | [`canonical-root`](#canonical-root) | The address that search engines should show | The `canonical_root` in [RDoc's options](rdoc-options.md#options-that-have-a-setting), or else none |
 | [`gems`](#gems) | Which folders are gems, each with a site | One site for the project |
 | [`gem-index`](#gem-index) | A template of yours for the list of gems | A plain list of gems |
@@ -388,13 +388,13 @@ version-index "docs/.front-page.html.erb"
 
 ### `check-links`
 
-Whether the build fails when a link in your pages or comments leads to a page, heading, or file that the site doesn't have. RDoculous never checks links to other sites.
+Whether the build fails when a link in your pages or comments leads to a page, heading, or file that the site doesn't have, or when they show an image whose file the site doesn't have. RDoculous never checks links to other sites, or images on them.
 
-RDoc also makes links of code, such as `row[i]` in a comment, and of names with an `@`, such as `Shop@v7`. [The build fails only at a link that someone meant](../how-to/fix-a-build-that-stops.md#what-counts-as-a-link). It passes over the others.
+RDoc also makes links of code, such as `row[i]` in a comment, and of names with an `@`, such as `Shop@v7`. [The build fails only at a link that someone meant](../how-to/fix-a-build-that-stops.md#what-counts-as-a-link). It passes over the others. [An image counts](../how-to/fix-a-build-that-stops.md#what-counts-as-an-image) by the `src` of an `<img>`, and by each address in a `srcset`.
 
 In a file of plain text, such as a `Gemfile` or a `LICENSE`, nothing fails the build, since such a file isn't written in RDoc's markup. The files that are have a name that ends with `.rdoc` or `.txt`, or are called `README`.
 
-`check-links #false` turns off the check.
+`check-links #false` turns off the check, for links and images alike.
 
 ### `canonical-root`
 

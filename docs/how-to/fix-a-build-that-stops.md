@@ -56,19 +56,58 @@ RDoc links `Name@Heading` to a heading on the page of a class, a method, or a pa
 
 The build passes over these too. RDoc doesn't link an e-mail address with a dot after its `@`, or a name that your project doesn't have, such as `actions/checkout@v7`, so those aren't links at all.
 
-An image counts when it's [outside the project's root](#shows--which-is-outside-the-projects-root).
+For images, see [What counts as an image](#what-counts-as-an-image).
 
 ### When the link is in an old release
 
-A line that starts with a release, such as `v1.0/`, is about a file in that release's tag, which you can't change. Choose what to give up:
+A line that starts with a release, such as `v1.0/`, is about a link or an image in that release's tag, which you can't change. Choose what to give up:
 
 | You give up | How |
 | - | - |
 | That page, in every version | `exclude "docs/old.md"`, if no other page links to it |
 | The docs of that release and older ones | `oldest-version "1.1"` |
-| The check, for every link in every version | `check-links #false` |
+| The check, for every link and image in every version | `check-links #false` |
 
-The first costs readers least. With the last, you won't hear about broken links that you could fix.
+The first costs readers least. With the last, you won't hear about broken links and images that you could fix.
+
+## "shows …, which leads nowhere"
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+rdoculous: trunk/README_md.html shows ./images/menu.png, which leads nowhere
+```
+<!-- SPDX-SnippetEnd -->
+
+The page has an image whose file isn't on the site, so a reader would see a broken picture. The line has the image's address as the page has it, where the `images/menu.png` of a `.md` file is `./images/menu.png`.
+
+Look for the cause in this order:
+
+1. **The path is wrong.** In a file, it starts from the file's folder. In a comment, it starts from the folder of the class's page, which is `Shop/` for `Shop::Cart`, so start it with `/` to have it lead from [the project's root](../reference/settings.md#the-projects-root): `rdoc-image:/images/menu.png`. Capitals have to match too.
+2. **You haven't committed the file.** RDoculous sees only what is committed.
+3. **You exclude the file** with [`exclude`](../reference/settings.md#exclude) in your settings. Narrow the pattern so that it doesn't cover the image.
+4. **The path is one of GitHub's,** such as `../../raw/main/menu.png`, which leads out of the repository. Write the path of the file, or the whole address.
+5. **The file is in Git LFS.** The commit then has only a pointer to the image. Write the image's whole address.
+6. **The release you're documenting came without the image.** The files of an installed gem can lack the images of its README. Build from the gem's repository instead.
+
+If the line starts with a release, [choose what to give up](#when-the-link-is-in-an-old-release).
+
+### What counts as an image
+
+These count, in the same files as [links](#what-counts-as-a-link):
+
+- An image in Markdown, `![text](address)`, and in RDoc's markup, `rdoc-image:address`.
+- In raw HTML, the `src` of an `<img>`, and each address in a `srcset`.
+
+The build passes over these:
+
+- An address on another site, or one with a scheme, such as `data:`.
+- In a comment or an `.rdoc` file, an address that starts with `/` when the project has no such file, because [it can lead to the rest of your website](../reference/site.md#addresses-in-a-version).
+- A `cite` or a `longdesc`, which browsers hardly show to a reader.
+- In RDoc's markup, a link to an image on your site, such as `{the menu}[images/menu.png]`. RDoc writes only its text, "the menu", without a link or an image. To show the image, write `rdoc-image:images/menu.png`.
 
 ## "shows …, which is outside the project's root"
 
@@ -156,7 +195,7 @@ Any other backtrace is a bug in RDoculous. Post the whole output on [the RDoculo
 - **A class or page is missing.** Look for a line in the output that starts with "leaving out". RDoc couldn't parse that file, and the line says where. Without such a line, [RDoc didn't choose the file](../reference/site.md#files-that-get-pages): it's in a folder called `test` or `spec`, a `.document` file doesn't list it, or `exclude` in `.rdoc_options` matches it. For a page, a [`section`](../reference/settings.md#section) that covers the file brings it back, in every version.
 - **A class or page is there that you don't want.** [Keep the file out of your docs](keep-files-out.md), or only [an example's classes](show-your-examples.md#keep-the-examples-classes-out-of-the-api-reference).
 - **The text of an `:include:` is missing.** RDoc prints "Couldn't find file to include" when the file isn't [where it looks](../reference/site.md#files-that-get-pages). Correct the path, or commit the file. An `:include:` of a symbolic link finds nothing in a Git repository, so give the path that the link leads to.
-- **The build prints "leaving the raw HTML on … out of the link check".** A comment in Markdown has raw HTML with a tag where a browser doesn't expect one. The page has the HTML as `rdoc` writes it, but RDoculous can't read its links, so check them yourself, or take out the element that comes after `on_tag_name`.
+- **The build prints "leaving the raw HTML on … out of the link check".** A comment in Markdown has raw HTML with a tag where a browser doesn't expect one. The page has the HTML as `rdoc` writes it, but RDoculous can't read its links and images, so check them yourself, or take out the element that comes after `on_tag_name`.
 - **Text such as `row[i]` is a link that leads nowhere.** RDoc makes a link of it, as `rdoc` does: the word "row", with a link to `i`. The build passes over it, since [nobody meant it as a link](#what-counts-as-a-link). To keep RDoc from linking it, write it as code, `<tt>row[i]</tt>`, which works in RDoc's markup and in a comment in Markdown. A name with an `@` needs a backslash too, since RDoc links it in code: `<tt>\Shop@v7</tt>` shows as `Shop@v7`, without a link. In a comment in Markdown, put a name that starts with `#` in backticks instead, as in `` `\#pay@v7` ``. If you did mean a link, put the text in braces, as in `{row}[#rows]` or `{usage}[rdoc-ref:README@usage]`, and the next build checks it. For `www.example.com`, write `https://www.example.com`.
 - **An image in a comment is missing.** When its address starts with `/`, as in `rdoc-image:/docs/chart.png`, and [the project's root](../reference/settings.md#the-projects-root) has no such file, a browser looks for the image [at the root of your website](../reference/site.md#addresses-in-a-version). Correct the path, or commit the file.
 - **Old folders are still there.** [A build never deletes anything](../reference/site.md#the-output-folder). Delete the output folder, and build again.

@@ -15,16 +15,16 @@ module RDoculous
     def noted_page: () -> NotedPage
   end
 
-  # Notes in the run's store the links and anchors of raw HTML in RDoc's markup
-  # (NotedPages), and each file that it shows or links to (LinkedFiles). RDoc's
-  # HTML doesn't change.
+  # Notes in the run's store the links, images, and anchors of raw HTML in RDoc's
+  # markup (NotedPages), and each file that it shows or links to (LinkedFiles).
+  # RDoc's HTML doesn't change.
   module RawLinks : _ShowingRaw
     @from_path: String
     @context: RDoc::CodeObject
 
-    # Writes +raw+ as RDoc does. Notes the links, the anchors, and the files that
-    # its tags have. Of HTML that a browser could read in more than one way, notes
-    # only that nobody reads it (LeftOut).
+    # Writes +raw+ as RDoc does. Notes the links, the images, the anchors, and the
+    # files that its tags have. Of HTML that a browser could read in more than one
+    # way, notes only that nobody reads it (LeftOut).
     def accept_raw: (RDoc::Markup::Raw raw) -> untyped
 
     private

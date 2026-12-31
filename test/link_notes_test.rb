@@ -13,7 +13,16 @@ class LinkNotesTest < Minitest::Test
 
   def test_notes_each_link_of_a_page = assert_equal %w[a.html b.html], links("[a](a.html) and [b](b.html)").map(&:last)
 
-  def test_notes_no_link_for_an_image = assert_empty links("![A chart](chart.png)")
+  def test_notes_an_image_that_a_page_shows = assert_equal ["doc/guide_md.html shows chart.png, which leads nowhere"], notes_of(RDoc::Markdown.parse("![A chart](chart.png)")).links.map(&:to_s)
+
+  def test_notes_an_image_in_rdoc_s_markup_in_each_form_that_rdoc_writes_it_for = assert_equal %w[a.png b.png c.png].map { "Shop.html shows #{it}, which leads nowhere" }, references("rdoc-image:a.png link:b.png {rdoc-image:c.png}[https://example.com/]").grep(/shows/)
+
+  def test_notes_no_image_for_a_link_to_one_of_which_rdoc_writes_the_text_alone
+    store = RDoc::Store.new(RDoc::Options.new)
+
+    assert_equal "\n<p>See a chart.</p>\n", RDoc::Markup::ToHtmlCrossref.new("page.html", store.add_file("doc/guide.rdoc")).convert("See {a chart}[chart.png].")
+    assert_empty store.page_notes.links
+  end
 
   def test_notes_the_links_and_anchors_of_raw_html
     notes = notes_of(RDoc::Markup::Document.new(RDoc::Markup::Raw.new(%(<a href="a.html" id="start">A</a>), %(<a name="old"></a>))))

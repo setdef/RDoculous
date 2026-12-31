@@ -17,7 +17,7 @@ module RDoculous
     def deduplicate_heading_id: (String id) -> String
   end
 
-  # Notes each link and anchor in a page's text in the run's store
+  # Notes each link, image, and anchor in a page's text in the run's store
   # (NotedPages), for the link check, but those in raw HTML, which RawLinks
   # notes. RDoc's HTML doesn't change. Links that RDoc makes of the names of
   # classes and methods without rdoc-ref: aren't noted.
@@ -25,7 +25,8 @@ module RDoculous
     @from_path: String
     @context: RDoc::CodeObject
 
-    # RDoc's link. Notes the link, unless the text is a PlainFile's.
+    # RDoc's link, or image. Notes it, unless the text is a PlainFile's or RDoc
+    # doesn't write the image onto the page.
     def gen_url: (String url, String text) -> String
 
     # RDoc's link to a name. Notes it when it's an rdoc-ref:, unless the text is a
@@ -36,7 +37,7 @@ module RDoculous
     # RDoc's id for a heading. Notes it as an anchor.
     def deduplicate_heading_id: (String id) -> String
 
-    # Notes the links and anchors in +html+, which is on the page being
+    # Notes the links, images, and anchors in +html+, which is on the page being
     # rendered, and returns +html+. Call it for HTML that RDoc's formatter
     # didn't write.
     def note_page: (String html) -> String
