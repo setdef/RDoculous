@@ -16,7 +16,11 @@ class GemCrewTest < Minitest::Test
 
     attr_reader :name
 
-    def start = tap { @log << "start #{name}" }
+    def start
+      @log << "start #{name}"
+      @ending = Thread.new { @ends.pop.tap { |status| @log << "gone #{name}" if status == :stopped } }
+      self
+    end
 
     def end_with(status) = @ends << status
 
@@ -25,7 +29,9 @@ class GemCrewTest < Minitest::Test
       end_with(:stopped)
     end
 
-    def wait = @ends.pop.tap { |status| @log << "gone #{name}" if status == :stopped }
+    # Two threads of a shift wait for work that it stops, and both have to get the
+    # status.
+    def wait = @ending.value
   end
 
   # Notes how far a crew is, and lets the block act on it.
