@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-31
+
 ### Changed
 
 - **Breaking:** A build stops at each image whose file isn't on your site, in every version, as it does at a broken link. It prints the page and the image's address, as in "trunk/README_md.html shows ./images/menu.png, which leads nowhere". Before, readers saw a broken picture, and the build said nothing. Correct the address, or commit the file. You can't change an image in a release, so leave out its page with [`exclude`](docs/reference/settings.md#exclude), leave out that release and older ones with [`oldest-version`](docs/reference/settings.md#oldest-version), or turn off the check of links and images with [`check-links #false`](docs/reference/settings.md#check-links). [How to fix a build that stops](docs/how-to/fix-a-build-that-stops.md#shows--which-leads-nowhere) has the usual causes, and [which images count](docs/how-to/fix-a-build-that-stops.md#what-counts-as-an-image).
@@ -735,7 +737,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file of the version that a page shows or links to, such as an image in `docs/images/` or a `LICENSE.txt`, is in the site at the path the page gives, so the image shows and the link works as on GitHub. A path that starts with a slash, such as `/doc/images/chart.png`, leads from the root of the version's files, as GitHub leads it from the root of the repository.
 - A file that RDoc can't parse, such as an RBS signature that RBS can't read, no longer stops the build. RDoculous leaves the file out of that version's docs, prints the version, the file's path and why on standard error, and builds the rest.
 
-[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.17.4...HEAD
+[Unreleased]: https://github.com/setdef/RDoculous/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/setdef/RDoculous/releases/tag/v0.18.0
 [0.17.4]: https://github.com/setdef/RDoculous/releases/tag/v0.17.4
 [0.17.3]: https://github.com/setdef/RDoculous/releases/tag/v0.17.3
 [0.17.2]: https://github.com/setdef/RDoculous/releases/tag/v0.17.2
