@@ -85,7 +85,7 @@ Your project can use any version of Ruby, and any RDoc or none, because RDoculou
 | - | - | - |
 | Linux | x86_64 with glibc 2.28 or later, or ARM64 with glibc 2.39 or later | RubyGems 3.2.3 or later, or 3.3.21 or later for a project with RDoculous in its `Gemfile` |
 | macOS | macOS 26 or later, on Apple silicon | The Ruby that comes with macOS, or a later one |
-| Windows | x64 or ARM64 | Ruby 3.1 or later |
+| Windows | Windows 11 or later, on x64 or ARM64 | Ruby 3.1 or later |
 
 RDoculous needs [Git](https://git-scm.com/) on your `PATH`. It has no build for Alpine and other systems with musl, or for a Mac with an Intel processor. There, `gem install rdoculous` stops with a message that gives your platform, and so does `bundle install` in a project with RDoculous in its `Gemfile`.
 
