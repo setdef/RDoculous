@@ -48,8 +48,12 @@ class BuildOfASetTest < Minitest::Test
     assert_equal 0, status
     assert_equal ["leaving out gems/bare, which has no settings file", "reading the gems, 2 in all", "building api", "building shop-cart"], said.first(4)
     assert_equal "wrote the sites and their list to ROOT/tmp/site", said.last
-    assert_equal ["api: building trunk", "shop-cart: building v1.1.0", "shop-cart: building trunk", "shop-cart: building v1.0.0"], said.grep(/: building/).sort_by { it[/\A\S+/] }
-    assert_equal [%w[api], %w[shop-cart]], said[4..-2].chunk_while { |a, b| !a.start_with?("built") && b }.map { |lines| lines.map { it[/\A(?:built )?([\w-]+)/, 1] }.uniq }
+
+    # A Hash, since the operating system decides which gem's process ends first.
+    builds = said[4..-2].slice_after(/\Abuilt /).to_h { |*messages, ending| [ending[/\Abuilt ([\w-]+), \d of 2\z/, 1], messages] }
+
+    assert_equal({ "api" => ["api: building trunk"], "shop-cart" => ["shop-cart: building v1.1.0", "shop-cart: building trunk", "shop-cart: building v1.0.0"] }, builds.transform_values { it.grep(/: building /) })
+    assert_empty(builds.flat_map { |name, messages| messages.grep_v(/\A#{name}: /) })
     assert_equal ["1 of 2", "2 of 2"], said.grep(/\Abuilt/).map { it[/\d of \d/] }
   end
 
@@ -271,7 +275,8 @@ class BuildOfASetTest < Minitest::Test
 
   def test_stops_every_gem_on_ctrl_c_and_leaves_the_output_folder_as_it_was = changing(broken) do |repository|
     before = snapshot(repository, "tmp")
-    status, _, said = repository.rdoculous("build", err: CtrlCAfter.new("rdoculous: building zoo"))
+    # With a place for each gem, the last starts before the build waits for any.
+    status, _, said = repository.rdoculous("build", "--jobs", "3", err: CtrlCAfter.new("rdoculous: building zoo"))
 
     assert_equal [130, ["reading the gems, 3 in all", "building api", "building cart", "building zoo", "stopping", "build stopped"]], [status, said]
     assert_equal before, snapshot(repository, "tmp")
