@@ -8,13 +8,13 @@
 module RDoculous
   module HtmlPage
     class Srcset < Data.define(:text)
-      DESCRIPTOR = /\A\d+(?:\.\d+)?[wx],?\z/
+      # As a browser reads it: a comma inside a URL is a part of it, and only one
+      # after a URL or its descriptors ends an image.
+      IMAGE = /#{Candidate::URL}(?:,|[^,(]*(?:\([^)]*\)?[^,(]*)*)/
 
-      def urls = words.select(&:url?).map(&:url)
+      def urls = text.gsub(IMAGE).map { Candidate.new(text: it).url }
 
-      def map_urls(&) = text.gsub(/\S+/) { Word.new(text: it).lead(&) }
-
-      private def words = text.split.map { Word.new(text: it) }
+      def map_urls(&) = text.gsub(IMAGE) { Candidate.new(text: it).lead(&) }
     end
   end
 end

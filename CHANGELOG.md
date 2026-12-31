@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Every image of a `srcset` shows when its commas have no space after them, as in `<source srcset="menu.png 1x,menu-large.png 2x">`. Before, the file of the second image wasn't on the site.
+
 ## [0.17.4] - 2026-12-31
 
 ### Added

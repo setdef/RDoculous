@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module RDoculous
+  module HtmlPage
+    class Srcset
+      # One image of a srcset: its URL, and the descriptors or the comma that may
+      # follow it.
+      class Candidate < Data
+        # Matches the URL, without a comma after it.
+        URL: Regexp
+
+        # The image as written, from the start of its URL.
+        attr_reader text: String
+
+        # The image +text+.
+        def self.new: (text: String) -> instance
+
+        def initialize: (text: String) -> void
+
+        # The URL.
+        def url: () -> String
+
+        # The image with what the block returns for its URL in the URL's place.
+        def lead: () { (String url) -> String } -> String
+      end
+    end
+  end
+end

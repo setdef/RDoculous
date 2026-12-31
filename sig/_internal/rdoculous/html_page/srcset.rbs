@@ -6,8 +6,8 @@ module RDoculous
     # The value of a srcset attribute: URLs of images, each with an optional
     # descriptor.
     class Srcset < Data
-      # Matches a width or density descriptor.
-      DESCRIPTOR: Regexp
+      # Matches one image (Candidate), up to the comma that ends it.
+      IMAGE: Regexp
 
       # The value, with its character references read.
       attr_reader text: String
@@ -23,10 +23,6 @@ module RDoculous
       # The value with what the block returns for each URL in its place, and
       # all else as written.
       def map_urls: () { (String url) -> String } -> String
-
-      private
-
-      def words: () -> Array[Word]
     end
   end
 end
