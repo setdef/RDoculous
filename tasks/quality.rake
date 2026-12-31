@@ -100,6 +100,15 @@ task :alibi do
   sh GitLocalVariables.unset, "alibi"
 end
 
+namespace :cutter do
+  # Git sets GIT_DIR for a hook, as for alibi above.
+  desc "Fail when cutter lint finds a problem in how the project calls Cutter"
+  task :lint do
+    require_relative "git_local_variables"
+    sh GitLocalVariables.unset, "cutter", "lint"
+  end
+end
+
 # mutation.yml runs it once a week. With a shard and a count of shards, as in
 # `rake "pym[2,4]"`, which its jobs run, pym verifies only that shard's files of
 # the scope (tasks/pym/shard.rb), since the whole scope could take too long for

@@ -14,7 +14,7 @@ require "open3"
 # The checks that run before every commit and every push, so they have to take
 # under a minute.
 # docs/contributors/releasing.md says what goes in which tier.
-FAST_TIER = %w[test:unit rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint reuse:lint alibi].freeze
+FAST_TIER = %w[test:unit rubocop flog flay reek rubycritic steep rbs:validate lint:safe_rdoc_coverage shellcheck usage:lint reuse:lint alibi cutter:lint].freeze
 
 # The checks that GitHub runs after every push. test:ruby runs the unit tests
 # again, because the coverage floor is over every test.

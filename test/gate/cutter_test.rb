@@ -17,8 +17,14 @@ class CutterTest < Minitest::Test
   SETTINGS = YAML.safe_load_file(File.join(ROOT, ".config/cutter.yml"))
   BUILD_COP = CALLS.find { it["uses"].include?("/build-cop.yml@") }
 
-  # Each of Cutter's jobs reads what another one made.
-  def test_every_call_pins_one_commit_of_cutter = assert_equal 1, CALLS.map { it["uses"].split("@").last }.uniq.size
+  # Each release of cutter lint checks by the rules of that release, and finds by
+  # itself workflows whose pins differ. An editor reads the schema.
+  def test_the_gate_and_the_editors_check_by_the_release_that_the_workflows_pin
+    release = CALLS.first["uses"].split("@").last
+
+    assert_includes File.read(File.join(ROOT, "mise.toml")), %([tools."github:setdef/Cutter"]\nversion = "#{release.delete_prefix('v')}"\n)
+    assert_includes File.readlines(File.join(ROOT, ".config/cutter.yml")).first, "/setdef/Cutter/#{release}/schema/"
+  end
 
   # A job that runs RDoculous's code, or a gem's, could push what it likes.
   def test_only_cutter_s_workflows_may_write_to_the_repository = assert_equal CALLS, CALLS | JOBS.select { it.dig("permissions", "contents") == "write" }

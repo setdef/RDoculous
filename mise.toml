@@ -44,6 +44,20 @@ platforms.linux-arm64 = { asset_pattern = "alibi-aarch64-linux.tar.gz", checksum
 platforms.windows-x64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
 platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
 
+# Cutter's command line checks what the workflows give Cutter (rake cutter:lint),
+# by the rules of the release that they pin, so move the two together. The pin is
+# as Alibi's, by the SHA-256 that GitHub records for each archive, and ARM64
+# Windows runs the x64 build here too.
+[tools."github:setdef/Cutter"]
+version = "3.2.0"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64 = { asset_pattern = "cutter-arm64-darwin.tar.gz", checksum = "sha256:b13ee163076dc5a0ba80da1ae80a2be239624034e50dbe4171811081bc2eb638" }
+platforms.linux-x64 = { asset_pattern = "cutter-x86_64-linux.tar.gz", checksum = "sha256:6e6ae5efd2b84fec96c02fd1fe493af8e4c9365e70a8447731ed9ae1f7ee87e6" }
+platforms.linux-arm64 = { asset_pattern = "cutter-aarch64-linux.tar.gz", checksum = "sha256:07b83c637d9883281dacbc75955f0a718845387f9c482558d0a483459049cc40" }
+platforms.windows-x64 = { asset_pattern = "cutter-x64-mingw-ucrt.zip", checksum = "sha256:495e47ad15871b4c9402d8540fe8ff9688adcf8e7ac47516dc6ba97e70e2acbe" }
+platforms.windows-arm64 = { asset_pattern = "cutter-x64-mingw-ucrt.zip", checksum = "sha256:495e47ad15871b4c9402d8540fe8ff9688adcf8e7ac47516dc6ba97e70e2acbe" }
+
 # Fledge, which builds the app (`fledge build`), from its release's archives,
 # each pinned by the SHA-256 that the release's SHA256SUMS lists. It is an app
 # with a Ruby inside, which strip_components and bin_path keep off PATH. The

@@ -32,21 +32,6 @@ class CIWorkflowTest < Minitest::Test
     assert_empty(limits.reject { |_, step, job| step && step < job })
   end
 
-  # Without the ref, a job tests or builds the commit before Cutter's, whose
-  # files state the version before, and nothing fails.
-  def test_each_job_before_the_release_checks_out_the_commit_that_cutter_tags
-    checkouts = JOBS.slice(*JOBS.dig("release", "needs")).transform_values { |job| job.fetch("steps", []).select { it["uses"]&.start_with?("actions/checkout@") } }
-    working = checkouts.reject { |_, steps| steps.empty? }
-
-    assert_equal %w[app mac-app], working.keys
-    assert_equal ["${{ needs.prepare.outputs.commit }}"], working.values.flatten.map { it.dig("with", "ref") }.uniq
-    working.each_key { assert_includes Array(JOBS.dig(it, "needs")), "prepare" }
-  end
-
-  # Cutter releases nothing when one failed, but only a job in the needs has
-  # surely ended by then.
-  def test_the_release_waits_for_every_job_before_it = assert_equal (JOBS.keys - %w[release docs rubygems]).sort, JOBS.dig("release", "needs").sort
-
   # A condition that read anything else, such as a variable of the repository,
   # could keep a release off RubyGems.org without a word.
   def test_the_gems_of_each_release_go_to_rubygems_org = assert_equal "${{ needs.release.outputs.published == 'true' }}", JOBS.dig("rubygems", "if")

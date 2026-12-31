@@ -41,7 +41,7 @@ Nobody tags or publishes by hand. CI, on trunk or on [a `release/` branch](#a-pa
 
 `.config/cutter.yml` lists `version.rb`, `Gemfile.lock`, and the lines of the how-to guides that give the version, with the text around it on each. Cutter writes the version there in the commit that it tags, so the docs built from a release's tag give that release. While CI runs, trunk's guides give a version that nobody can install yet.
 
-Cutter releases nothing while it can't find one of those lines. When you reword one, or give the version on another line of those guides, change the file too. `test/gate/guide_versions_test.rb` fails until the two agree.
+Cutter releases nothing while it can't find one of those lines. When you reword one, or give the version on another line of those guides, change the file too. `rake cutter:lint` fails when a line is gone, and `test/gate/guide_versions_test.rb` when one isn't listed.
 
 Cutter never picks 1.0.0. A person writes and tags it, as [Cutter's guide to 1.0.0](https://github.com/setdef/Cutter/blob/v3.2.0/docs/how-to/release-1.0.md) shows, and CI's run for the tag `v1.0.0` releases it as any other version: with every app and gem, on RubyGems.org, and on the docs site.
 
@@ -166,8 +166,8 @@ To publish the site again, put the cause right, then start the workflow at the n
 
 - **Don't rename a job of CI or Gate, or change a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed. At any time, it takes a renamed job, or a row added to a matrix, for a job that wasn't there before, and reverts the commit that brought it when the job fails.
 - **Skip steps and not jobs.** Cutter counts a skipped job as one that didn't pass, and releases nothing.
-- **Give each checkout in a job of CI `ref: ${{ needs.prepare.outputs.commit }}`,** and list the job in the `needs` of Release. Without the `ref`, the job tests or builds the commit before Cutter's, whose files state the version before, and nothing fails. `test/gate/ci_workflow_test.rb` finds both mistakes.
-- **Don't let a job that runs RDoculous's code, or a gem's, write to the repository.** Only Cutter's workflows, each pinned to a commit, have `contents: write`.
+- **Give each checkout in a job of CI `ref: ${{ needs.prepare.outputs.commit }}`,** and list the job in the `needs` of Release. Without the `ref`, the job tests or builds the commit before Cutter's, whose files state the version before, and nothing fails. `rake cutter:lint` finds both mistakes.
+- **Don't let a job that runs RDoculous's code, or a gem's, write to the repository.** Only Cutter's workflows have `contents: write`.
 - **Moving or renaming `github-pages.yml` breaks every caller,** since GitHub doesn't follow a reusable workflow that moved. So does dropping the `x86_64-linux` row from CI's `app` job, or renaming its archive or the folder inside it, which the workflow installs.
 - **CI passes the `release` environment to Cutter only on trunk, `release/` branches, and version tags.** The environment's secrets include the key of the GitHub App that lets Cutter push changes to `.github/workflows/`, and GitHub won't start a job in that environment on the build cop's `bisect/` branches.
 - **A rebase over Cutter's commit can put your changelog entry under the released version's heading,** without a conflict, because git finds the lines beside it there. After such a rebase, move the entry back under `## [Unreleased]` before you push. If you push it where it is, the next release lists it when your commit changes more than documentation, and otherwise Cutter files an issue.

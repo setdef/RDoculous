@@ -57,6 +57,12 @@ class MiseTest < Minitest::Test
 
   def test_arm64_windows_runs_alibi_s_x64_build = assert_match(/^platforms\.windows-arm64 = \{ asset_pattern = "alibi-x64-mingw-ucrt\.zip", #{SHA256} \}$/, ALIBI)
 
+  CUTTER = MISE[%r{^\[tools\."github:setdef/Cutter"\]\n.*?(?=\n\n)}m].to_s
+
+  def test_each_platform_of_cutter_has_a_checked_archive = { "macos-arm64" => "arm64-darwin.tar.gz", "linux-x64" => "x86_64-linux.tar.gz", "linux-arm64" => "aarch64-linux.tar.gz", "windows-x64" => "x64-mingw-ucrt.zip", "windows-arm64" => "x64-mingw-ucrt.zip" }.each do |platform, archive|
+    assert_match(/^platforms\.#{platform} = \{ asset_pattern = "cutter-#{Regexp.escape(archive)}", #{SHA256} \}$/, CUTTER)
+  end
+
   FLEDGE = MISE[%r{^\[tools\."github:setdef/Fledge"\]\n.*?(?=\n\n)}m].to_s
 
   def test_every_system_installs_one_exact_version_of_fledge = assert_match(%r{^version = "\d+\.\d+\.\d+"\nos = \["linux", "macos/arm64", "windows"\]$}, FLEDGE)
