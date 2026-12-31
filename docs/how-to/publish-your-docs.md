@@ -35,7 +35,7 @@ If your repository holds several gems, [write the settings for them](document-se
 
    jobs:
      docs:
-       uses: setdef/RDoculous/.github/workflows/github-pages.yml@v0.18.0
+       uses: setdef/RDoculous/.github/workflows/github-pages.yml@v1.0.0
        permissions:
          contents: read
          pages: write
@@ -43,7 +43,7 @@ If your repository holds several gems, [write the settings for them](document-se
    ```
    <!-- SPDX-SnippetEnd -->
 
-   Change `main` if your default branch has another name, and `v0.18.0` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest). If your settings give [other `tags`](../reference/settings.md#tags), write them in place of `"v*"`.
+   Change `main` if your default branch has another name, and `v1.0.0` to [the latest release of RDoculous](https://github.com/setdef/RDoculous/releases/latest). If your settings give [other `tags`](../reference/settings.md#tags), write them in place of `"v*"`.
 
 3. Commit the file and push it. When the run ends, its page has the address of your site.
 
@@ -59,7 +59,7 @@ If GitHub refuses to deploy a tag, the `github-pages` environment allows only yo
 
 ### Choose the version of RDoculous
 
-The part after `@` is the release of RDoculous that builds your site, so [a new RDoculous reaches your site only when you change it](../explanation/which-rdoc.md#what-it-means-for-you). Give a release: a tag such as `v0.18.0`, or the commit of one. With a branch such as `trunk`, the workflow stops.
+The part after `@` is the release of RDoculous that builds your site, so [a new RDoculous reaches your site only when you change it](../explanation/which-rdoc.md#what-it-means-for-you). Give a release: a tag such as `v1.0.0`, or the commit of one. With a branch such as `trunk`, the workflow stops.
 
 The workflow doesn't read your `Gemfile` or `mise.toml`. If RDoculous is in one of them, give the same version in both places, and change them together. Then the site that you publish looks like the one that you checked.
 
@@ -71,7 +71,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```sh
-git ls-remote https://github.com/setdef/RDoculous "refs/tags/v0.18.0*"
+git ls-remote https://github.com/setdef/RDoculous "refs/tags/v1.0.0*"
 ```
 <!-- SPDX-SnippetEnd -->
 

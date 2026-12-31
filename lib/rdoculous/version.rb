@@ -6,5 +6,5 @@
 #++
 
 module RDoculous
-  VERSION = "0.18.0"
+  VERSION = "1.0.0"
 end
