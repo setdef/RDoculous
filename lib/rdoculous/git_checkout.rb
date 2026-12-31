@@ -20,7 +20,7 @@ module RDoculous
     # pym permit next-line NullLiteral: CommandLine calls announce on whichever checkout it has and reads nothing that announce returns, so a git checkout that returns another value than nil changes nothing a caller can see
     def announce(_console) = nil
 
-    def releases(sources, latest_folder, selection) = Releases.new(Git::Tags.new(git), places: ReleasePlaces.new(selection:, latest_folder:)) { |tag, folder| Release.new(revision: tagged(tag), tag:, sources:, folder:) }
+    def releases(sources, places) = Releases.new(Git::Tags.new(git), places:) { |tag, folder| Release.new(revision: tagged(tag), tag:, sources:, folder:) }
 
     def tagged(tag) = Revision.new(git:, point: tag)
   end

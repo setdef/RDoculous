@@ -28,6 +28,6 @@ module RDoculous
     def announce: (_Console console) -> void
 
     # No releases, whatever the arguments are.
-    def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> NoReleases
+    def releases: (Sources sources, ReleasePlaces places) -> NoReleases
   end
 end

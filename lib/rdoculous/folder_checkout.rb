@@ -25,6 +25,6 @@ module RDoculous
 
     def announce(console) = console.say("reading the files in #{root}, since #{@reason}")
 
-    def releases(_sources, _latest_folder, _selection) = NoReleases::NONE
+    def releases(_sources, _places) = NoReleases::NONE
   end
 end

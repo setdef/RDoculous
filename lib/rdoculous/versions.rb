@@ -11,7 +11,7 @@ module RDoculous
 
     def self.trunk(checkout, sources, settings) = Trunk.new(revision: checkout.head, sources:, folder: settings.root.trunk_folder)
 
-    def self.releases(checkout, sources, settings) = checkout.releases(sources, settings.root.latest_folder, settings.releases.selection)
+    def self.releases(checkout, sources, settings) = checkout.releases(sources, ReleasePlaces.new(selection: settings.releases.selection, latest_folder: settings.root.latest_folder))
 
     private_class_method :trunk, :releases
 

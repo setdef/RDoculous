@@ -20,10 +20,9 @@ module RDoculous
     # first.
     def above: () -> Array[_Checkout]
 
-    # The releases that +selection+ chooses, whose docs are built from what
-    # +sources+ select. +latest_folder+ is the site's folder for the latest
-    # release when its series has none for it.
-    def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> _Releases[Release]
+    # The releases that +places+ chooses, whose docs are built from what
+    # +sources+ select.
+    def releases: (Sources sources, ReleasePlaces places) -> _Releases[Release]
   end
 
   # A project's files in its git repository, without uncommitted changes. It
@@ -60,8 +59,8 @@ module RDoculous
     # Says nothing.
     def announce: (_Console _console) -> nil
 
-    # The releases that +selection+ chooses among the repository's tags.
-    def releases: (Sources sources, SiteFolder latest_folder, _Selection selection) -> Releases[Release]
+    # The releases that +places+ chooses among the repository's tags.
+    def releases: (Sources sources, ReleasePlaces places) -> Releases[Release]
 
     # The files of the commit that +tag+ points to.
     def tagged: (Release::Tag tag) -> Revision
