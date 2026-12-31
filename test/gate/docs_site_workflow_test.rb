@@ -40,7 +40,9 @@ class DocsSiteWorkflowTest < Minitest::Test
 
   def test_says_on_standard_error_what_it_asks_github_before_it_asks = assert_includes start(0).first, "Starting docs-site.yml of setdef/RDoculous at v0.4.0"
 
-  def test_only_a_release_from_trunk_starts_the_site = assert_equal "${{ github.ref == 'refs/heads/trunk' && needs.release.outputs.published == 'true' }}", START["if"]
+  # The run for the tag v1.0.0 releases 1.0.0. A release/ branch's releases are
+  # older than trunk's.
+  def test_a_release_from_trunk_or_of_1_0_0_starts_the_site = assert_equal "${{ !startsWith(github.ref, 'refs/heads/release/') && needs.release.outputs.published == 'true' }}", START["if"]
 
   # The job can start workflows, so it runs none of the repository's code.
   def test_the_job_that_starts_the_site_checks_nothing_out

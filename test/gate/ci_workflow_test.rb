@@ -3,7 +3,6 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-require "open3"
 require "yaml"
 require_relative "../test_helper"
 
@@ -26,7 +25,7 @@ class CIWorkflowTest < Minitest::Test
   end
 
   # YAML 1.1 reads the key `on` as true.
-  def test_no_tag_that_cutter_makes_starts_a_run = assert_equal %w[v1.0.0], WORKFLOW.fetch(true).dig("push", "tags")
+  def test_1_0_0_is_the_one_tag_that_starts_a_run = assert_equal %w[v1.0.0], WORKFLOW.fetch(true).dig("push", "tags")
 
   def test_a_run_that_cutter_starts_takes_the_place_of_the_push_that_waits = assert_equal group(PUSH), group(STARTED.merge("github.actor" => "github-actions[bot]"))
 
@@ -35,16 +34,12 @@ class CIWorkflowTest < Minitest::Test
     assert_equal "ci-refs/heads/trunk-42-2", group(PUSH.merge("github.run_attempt" => "2"))
   end
 
-  # Each app is built from the commit that Cutter tags, and in every run, so that
-  # a commit that breaks one turns trunk red without asking for a release.
-  def test_every_run_for_a_branch_passes_the_gate_and_builds_the_apps
-    app, mac_app = JOBS.values_at("app", "mac-app")
+  # Cutter releases nothing from a run in which GitHub skipped a job, that of the
+  # tag v1.0.0 included, and a commit that breaks an app turns trunk red without
+  # asking for a release.
+  def test_no_run_skips_a_job_that_the_release_waits_for = assert_empty JOBS.slice(*JOBS.dig("release", "needs")).select { |_, job| job.key?("if") }.keys
 
-    assert_equal [true, true], [app, mac_app].map { value(it["if"], "github.ref_type" => "branch") }
-    refute_includes app["steps"].find { it["name"] == "Run the gate" }, "if"
-  end
-
-  def test_the_tag_that_ci_refuses_starts_no_other_work = assert_equal [false, false], JOBS.values_at("app", "mac-app").map { value(it["if"], "github.ref_type" => "tag") }
+  def test_every_run_passes_the_gate = refute_includes JOBS.dig("app", "steps").find { it["name"] == "Run the gate" }, "if"
 
   # Without the ref, a job tests or builds the commit before Cutter's, whose
   # files state the version before, and nothing fails.
@@ -57,10 +52,6 @@ class CIWorkflowTest < Minitest::Test
     working.each_key { assert_includes Array(JOBS.dig(it, "needs")), "prepare" }
   end
 
-  def test_the_version_check_reads_what_the_run_would_release = assert_equal "${{ needs.prepare.outputs.version }}", JOBS.dig("zero", "steps", 0, "env", "VERSION")
-
-  def test_the_version_check_refuses_1_0_0_and_later = assert_equal [true, true, false, false], ["", "0.13.0", "1.0.0", "1.0.1"].map { check_version(it) }
-
   # Cutter releases nothing when one failed, but only a job in the needs has
   # surely ended by then.
   def test_the_release_waits_for_every_job_before_it = assert_equal (JOBS.keys - %w[release docs rubygems]).sort, JOBS.dig("release", "needs").sort
@@ -68,9 +59,6 @@ class CIWorkflowTest < Minitest::Test
   # The context has nothing but the release's output, so a condition that reads
   # anything else, such as a variable of the repository, fails here.
   def test_the_gems_of_each_release_go_to_rubygems_org = assert_equal [true, false], %w[true false].map { value(JOBS.dig("rubygems", "if"), "needs.release.outputs.published" => it) }
-
-  # GitHub Actions runs bash with these flags.
-  private def check_version(version) = Open3.capture2e({ "VERSION" => version }, "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", JOBS.dig("zero", "steps", 0, "run")).last.success?
 
   private def group(context) = WORKFLOW.dig("concurrency", "group").gsub(/\$\{\{.*?\}\}/) { value(it, context) }
 

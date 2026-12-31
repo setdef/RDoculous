@@ -43,7 +43,7 @@ Nobody tags or publishes by hand. CI, on trunk or on [a `release/` branch](#a-pa
 
 Cutter releases nothing while it can't find one of those lines. When you reword one, or give the version on another line of those guides, change the file too. `test/gate/guide_versions_test.rb` fails until the two agree.
 
-RDoculous releases only `0.X.Y` versions. Cutter never picks 1.0.0, and releases it when someone pushes the tag `v1.0.0`. So that is the one tag that CI runs for, and CI's **Version is 0.X.Y** job fails the run. Cutter doesn't file an issue for it. It releases nothing else from trunk until someone deletes the tag, and reverts the tag's commit if that dates 1.0.0 in the changelog.
+Cutter never picks 1.0.0. A person writes and tags it, as [Cutter's guide to 1.0.0](https://github.com/setdef/Cutter/blob/v3.2.0/docs/how-to/release-1.0.md) shows, and CI's run for the tag `v1.0.0` releases it as any other version: with every app and gem, on RubyGems.org, and on the docs site.
 
 A release ships an app for Linux and for Windows, each on x86_64 and ARM64, and for macOS on ARM64, and [each app as a gem too](building-the-app.md#the-gems). CI runs the gate on Linux and Windows before it builds their apps, so the code of each of those apps passed its tests on the system it ships for. Each is a row of CI's `app` job. To ship another platform, make `bin/setup` and the gate pass on a runner of it, then add its row, and its archive and its gem to the list in CI's **Collect the apps** job. The macOS app is the exception: CI [builds it on Linux](building-the-app.md#the-macos-app-is-built-on-linux), and only [the weekly run](#the-weekly-run-on-macos) tests RDoculous on a Mac.
 
@@ -92,7 +92,7 @@ Any other fix is yours to bring over, since `fixed` is an empty list under `back
 - **A release branch releases patches alone.** It releases nothing while its changelog has a new entry that calls for the next minor version, one marked `**Breaking:**` or listed under `### Removed`.
 - **A branch starts with the workflows and the `.config/cutter.yml` of the tag it is cut from,** whoever cuts it, and its runs use the Cutter that is pinned there. This page describes Cutter 3. When the tag's pins are older, cherry-pick the commits that moved trunk's onto the branch, with `git cherry-pick -x`. Cutter's jobs, its pins, its settings, and the tests of them in `test/gate/` have to move together. Keep the branch's lines under `version-files`, which describe the branch's guides, and its pins of mise and of the images in the `app` job, which go with its `mise.toml`.
 - **After a yank, put the fix in your first push to the branch.** When the newest tag has no release on GitHub, Cutter counts its entries as unreleased, so a push of the pins alone would release the next patch without the fix.
-- **The docs site and GitHub's latest release don't move.** Only a release from trunk publishes the site, so the patch's docs reach it with trunk's next release. The latest release stays the highest version.
+- **The docs site and GitHub's latest release don't move.** A release from a `release/` branch doesn't publish the site, so the patch's docs reach it with trunk's next release. The latest release stays the highest version.
 
 ### Stopping a release
 
@@ -155,7 +155,7 @@ A fix to this workflow reaches a project only when its maintainers move their pi
 
 ## RDoculous's docs site
 
-RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release from trunk, by the release just published, as every project's is. CI's last job starts `docs-site.yml` at the release's tag, and that workflow calls `github-pages.yml` by its path. The caller's commit is then the tag's, which is how `github-pages.yml` finds the release.
+RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release that isn't a patch of an older version, by the release just published, as every project's is. CI's last job starts `docs-site.yml` at the release's tag, and that workflow calls `github-pages.yml` by its path. The caller's commit is then the tag's, which is how `github-pages.yml` finds the release.
 
 The site isn't a job of CI, for two reasons:
 
@@ -174,7 +174,7 @@ To publish the site again, put the cause right, then start the workflow at the n
 ## Traps
 
 - **Don't rename a job of CI or Gate, or change a matrix row's platform, while trunk is red.** The build cop judges a red batch by the names of the jobs that failed. At any time, it takes a renamed job, or a row added to a matrix, for a job that wasn't there before, and reverts the commit that brought it when the job fails.
-- **In a run that may release, skip steps and not jobs.** Cutter counts a skipped job as one that didn't pass, and releases nothing. CI skips whole jobs only for the tag `v1.0.0`.
+- **Skip steps and not jobs.** Cutter counts a skipped job as one that didn't pass, and releases nothing.
 - **Give each checkout in a job of CI `ref: ${{ needs.prepare.outputs.commit }}`,** and list the job in the `needs` of Release. Without the `ref`, the job tests or builds the commit before Cutter's, whose files state the version before, and nothing fails. `test/gate/ci_workflow_test.rb` finds both mistakes.
 - **Don't let a job that runs RDoculous's code, or a gem's, write to the repository.** Only Cutter's workflows, each pinned to a commit, have `contents: write`.
 - **Moving or renaming `github-pages.yml` breaks every caller,** since GitHub doesn't follow a reusable workflow that moved. So does dropping the `x86_64-linux` row from CI's `app` job, or renaming its archive or the folder inside it, which the workflow installs.

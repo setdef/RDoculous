@@ -15,10 +15,9 @@ name: CI
 on:
   push:
     branches: [trunk, "release/**"]
-    # The one version that Cutter never makes, so that the zero job can refuse
-    # it. Cutter makes each other tag in the run that releases it, some with
-    # the App's token, whose pushes start workflows, and a run for such a tag
-    # would test the same commit again.
+    # A person tags 1.0.0, and its run releases it. Cutter makes each other tag
+    # in the run that releases it, some with the App's token, whose pushes start
+    # workflows, and a run for such a tag would test the same commit again.
     tags: [v1.0.0]
   # Cutter's release workflow starts this workflow for a change that waited
   # for the release before it, or that it brings to a release/ branch, and its
@@ -66,31 +65,12 @@ jobs:
       actions: read
       issues: write
 
-  # RDoculous releases only 0.X.Y versions for now. Cutter never picks
-  # 1.0.0, but it releases a pushed v1.0.0 tag; this job fails that tag's
-  # run, and Cutter then releases nothing from it.
-  zero:
-    name: Version is 0.X.Y
-    needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - name: Check the version
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-        run: |
-          if [[ -n ${VERSION} && ! ${VERSION} =~ ^0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "::error title=Not a 0.X.Y version::RDoculous releases only 0.X.Y versions, and this run would release ${VERSION}."
-            exit 1
-          fi
-
   # Each platform has a runner, which runs the gate before it builds the app,
   # so that every app's code passed its tests on the system it ships for. Both
   # happen in every run, so a commit that breaks an app turns trunk red also
   # when nothing asks for a release. The app states the version in
   # lib/rdoculous/version.rb, which is the release's in the commit that Cutter
-  # makes. For a tag, there is no app to build, since the zero job refuses the
-  # only one that starts a run.
+  # makes.
   #
   # On Linux the gate runs on the runner, and the app is built and run in
   # the row's image, by its digest: PyPA's manylinux_2_28 (AlmaLinux 8, glibc
@@ -102,7 +82,6 @@ jobs:
   app:
     name: Gate and app (${{ matrix.platform }})
     needs: prepare
-    if: ${{ github.ref_type != 'tag' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -308,8 +287,6 @@ jobs:
   mac-app:
     name: App (arm64-darwin)
     needs: prepare
-    # As in the app job.
-    if: ${{ github.ref_type != 'tag' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -451,7 +428,7 @@ jobs:
   # where Cutter releases nothing, passes no environment.
   release:
     name: Release
-    needs: [prepare, zero, app, mac-app, collect]
+    needs: [prepare, app, mac-app, collect]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@d5b7f890245c1b165b79b84a6d6204e9e3f0dd74 # v3.2.0
     permissions:
@@ -489,13 +466,13 @@ jobs:
   # that fails holds back the next release, and no commit is at fault for a site
   # that GitHub didn't deploy (docs/contributors/releasing.md).
   #
-  # Only a release from trunk starts it. A release from a release/X.Y branch is
-  # older than trunk's newest, and would replace the site with one built by an
-  # older RDoculous. This job can start workflows, and checks nothing out.
+  # A release from a release/X.Y branch doesn't start it, since it is older than
+  # trunk's newest, and would replace the site with one built by an older
+  # RDoculous. This job can start workflows, and checks nothing out.
   docs:
     name: Start the docs site
     needs: release
-    if: ${{ github.ref == 'refs/heads/trunk' && needs.release.outputs.published == 'true' }}
+    if: ${{ !startsWith(github.ref, 'refs/heads/release/') && needs.release.outputs.published == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
