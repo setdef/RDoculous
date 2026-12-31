@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 In this lesson we make a small Ruby project, build its docs site, and release a version of it. At the end, the site has two versions of the docs, and we switch between them.
 
-You need Ruby, a text editor, a terminal, and Git, set up with your name and email address. In PowerShell, every command works as written.
+You need a computer that [RDoculous runs on](../how-to/install-rdoculous.md#systems-that-rdoculous-runs-on), with Ruby, a text editor, a terminal, and Git, set up with your name and email address. On Windows, you need Windows 11 or later. In PowerShell, every command works as written.
 
 ## Install RDoculous
 

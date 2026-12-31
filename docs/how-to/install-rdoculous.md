@@ -7,6 +7,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 RDoculous is an app with a Ruby and RDoc inside, so [it doesn't run on your project's Ruby, or bring RDoc into its bundle](../explanation/which-rdoc.md#why-not-the-rdoc-in-your-bundle), however you install it.
 
+Check first that [RDoculous runs on your system](#systems-that-rdoculous-runs-on). Then choose how to install it:
+
 | You want | Go to |
 | - | - |
 | RDoculous on your computer, for any project | [With `gem install`](#with-gem-install) |
@@ -18,7 +20,7 @@ RDoculous is an app with a Ruby and RDoc inside, so [it doesn't run on your proj
 - Linux on x86_64, with glibc 2.28 or later
 - Linux on ARM64, with glibc 2.39 or later
 - macOS 26 or later, on Apple silicon
-- Windows on x64 or ARM64
+- Windows 11 or later, on x64 or ARM64
 
 `ldd --version` prints your glibc version. Debian 10 has 2.28, and Ubuntu 24.04 has 2.39. Alpine and other systems with musl can't run RDoculous, and neither can a Mac with an Intel processor.
 
@@ -47,8 +49,8 @@ If you switch between Rubies, `gem` installs RDoculous for the one that you're u
 First, check each computer that runs Bundler in the project, CI runners included:
 
 - **On Linux, it needs RubyGems 3.3.21 or later.** Ubuntu 22.04, Debian 12, and AlmaLinux 9 come with an older one. [Fledge's guide](https://github.com/setdef/Fledge/blob/v0.37.1/docs/how-to/packages.md#update-rubygems-on-glibc) has the commands that update it.
-- **On Windows, it needs Ruby 3.1 or later.**
-- **On Alpine, or another system that RDoculous can't run on,** `bundle install` stops, unless it leaves out the `development` group, as on a server with `BUNDLE_WITHOUT=development`.
+- **On Windows, it needs Windows 11 or later, and Ruby 3.1 or later.**
+- **On Alpine, or another system that RDoculous has no build for,** `bundle install` stops, unless it leaves out the `development` group, as on a server with `BUNDLE_WITHOUT=development`.
 
 1. Add RDoculous to the `Gemfile`:
 
