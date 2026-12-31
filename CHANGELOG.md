@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - With [`root`](docs/reference/settings.md#root) `latest` or `trunk`, the front page is at the site's root when no docs go there. Before, the site's address opened nothing.
 - `latest/` has the docs of the highest prerelease when neither trunk nor a release that isn't a prerelease has docs.
 - When a reader changes the color scheme on one page and goes back to an earlier one with the browser's Back button, the earlier page has the scheme that they chose, in every theme. Before, it could still show the other one.
+- The gem's page on RubyGems.org says that on Windows, RDoculous needs Windows 11 or later. Before, it said "Windows on x64 or ARM64".
 
 ## [0.17.3] - 2026-12-31
 
