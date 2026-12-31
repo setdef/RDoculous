@@ -16,10 +16,13 @@ module RDoculous
 
     def initialize: (look: Theme::Look, template: IndexTemplate) -> void
 
-    # The front page, its Markdown file, and the site's llms.txt.
+    # The front page, its Markdown file, and the site's llms.txt: NoDocs's when
+    # no version has docs.
     def to_a: () -> Array[_SitePart]
 
     private
+
+    def listing: () -> Array[_SitePart]
 
     def page: () -> Index
 

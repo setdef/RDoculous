@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - RDoculous is on [RubyGems.org](https://rubygems.org/gems/rdoculous). `gem install rdoculous` installs it on every system that it has an app for, and a project can have it in its `Gemfile`. The gem is the same app as in the archives, with its Ruby and its RDoc inside, and it doesn't add another gem to your bundle. [How to install RDoculous](docs/how-to/install-rdoculous.md) has the versions of RubyGems and Ruby that it takes.
 
+### Fixed
+
+- Trunk isn't on your site when it has nothing to document, as in an empty folder, and the build prints "leaving out trunk, which has nothing to document". Before, the front page and the version switcher led to a `trunk/index.html` that wasn't there.
+- When no version on your site has docs, the front page and `llms.txt` say "There are no docs yet." RDoculous writes that page itself, also when you have a [`version-index`](docs/reference/settings.md#version-index) template.
+- With [`root`](docs/reference/settings.md#root) `latest` or `trunk`, the front page is at the site's root when no docs go there. Before, the site's address opened nothing.
+- `latest/` has the docs of the highest prerelease when neither trunk nor a release that isn't a prerelease has docs.
+
 ## [0.17.3] - 2026-12-31
 
 ### Fixed

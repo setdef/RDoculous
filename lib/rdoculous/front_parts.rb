@@ -7,7 +7,9 @@
 
 module RDoculous
   class FrontParts < Data.define(:look, :template)
-    def to_a = [page, MarkdownFiles::FrontPage.new(look:), llms_txt]
+    def to_a = look.versions.empty? ? NoDocs.new(look:).to_a : listing
+
+    private def listing = [page, MarkdownFiles::FrontPage.new(look:), llms_txt]
 
     private def page = Index.new(look:, template:)
 

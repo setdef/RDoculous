@@ -39,7 +39,7 @@ class ProjectTest < Minitest::Test
   end
 
   def test_has_only_trunk_as_its_latest_version_with_versions_trunk
-    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions trunk\n").commit(tag: "v1.0.0")
+    repository = Repository.new.write(README.merge(RDoculous::SettingsFile::PATH => "versions trunk\n")).commit(tag: "v1.0.0")
     project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc"))
 
     assert_equal [%w[trunk trunk]], project.versions.map { [it.label, it.folder.path] }
@@ -59,7 +59,7 @@ class ProjectTest < Minitest::Test
   end
 
   def test_has_only_trunk_with_versions_latest_before_its_first_release
-    repository = Repository.new.write(RDoculous::SettingsFile::PATH => "versions latest\n").commit
+    repository = Repository.new.write(README.merge(RDoculous::SettingsFile::PATH => "versions latest\n")).commit
     project = RDoculous::Project.of(RDoculous::Checkout.at(repository.root, output: "doc"))
 
     assert_equal [%w[trunk trunk]], project.versions.map { [it.label, it.folder.path] }
@@ -74,7 +74,7 @@ class ProjectTest < Minitest::Test
   end
 
   def test_s_latest_version_is_trunk_before_its_first_release
-    repository = Repository.new.commit
+    repository = Repository.new.write(README).commit
     project = RDoculous::Project.new(RDoculous::GitCheckout.new(root: repository.root))
 
     assert_equal "trunk", project.latest.label

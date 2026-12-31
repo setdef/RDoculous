@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What a site has at its root when no version has docs.
+  class NoDocs < Data
+    # How the site's pages look.
+    attr_reader look: Theme::Look
+
+    # The parts of a site whose pages would have +look+.
+    def self.new: (look: Theme::Look) -> instance
+
+    def initialize: (look: Theme::Look) -> void
+
+    # The front page, its Markdown file, and the site's llms.txt.
+    def to_a: () -> Array[_SitePart]
+
+    private
+
+    def files: () -> Array[Text]
+
+    def copy: () -> String
+
+    def llms_txt: () -> String
+
+    def name: () -> String
+  end
+end

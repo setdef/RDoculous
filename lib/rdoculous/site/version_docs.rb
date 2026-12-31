@@ -8,9 +8,11 @@
 module RDoculous
   class Site
     class VersionDocs < Data.define(:look, :console)
-      def parts(aside) = after(SetAside.of(of(look.switcher.latest), aside))
+      def parts(aside) = look.switcher.listed_latest.flat_map { led_by(it, aside) }
 
       protected def beside(latest) = by_folder.merge(latest.folder => latest).values
+
+      private def led_by(latest, aside) = after(SetAside.of(of(latest), aside))
 
       private def after(latest) = with(look: look.knowing(latest.notes)).beside(latest)
 

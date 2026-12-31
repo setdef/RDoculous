@@ -10,7 +10,7 @@ module RDoculous
     class Record < Data.define(:name, :summary, :latest_version)
       PATH = "rdoculous.json"
 
-      def self.of(look) = new(name: look.name, summary: look.summary, latest_version: look.switcher.latest.label)
+      def self.of(look) = new(name: look.name, summary: look.summary, latest_version: look.switcher.latest_label)
 
       def self.in(site, or_else:)
         new(**JsonFile.new(path: File.join(site, PATH)).read)

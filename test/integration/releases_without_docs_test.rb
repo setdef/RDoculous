@@ -9,8 +9,9 @@ require_relative "../support/repository"
 require "stringio"
 
 class ReleasesWithoutDocsTest < Minitest::Test
-  # A release for each way to have nothing that RDoc writes a page of, and one
-  # with code that has no class, which RDoc writes an index of.
+  # The last release's commit is trunk's too, so trunk has nothing to document.
+  # There is a release for each way to have nothing that RDoc writes a page of,
+  # and one with code that has no class, which RDoc writes an index of.
   BARE = {
     "v0.1.0" => {},
     "v0.2.0" => { ".gitignore" => "/pkg\n" },
@@ -35,11 +36,11 @@ class ReleasesWithoutDocsTest < Minitest::Test
 
   Minitest.after_run { @repository&.delete }
 
-  def test_has_no_release_in_which_rdoc_has_nothing_to_write = assert_equal %w[trunk v1.0.0], project.versions.map(&:label)
+  def test_has_no_release_in_which_rdoc_has_nothing_to_write = assert_equal %w[v1.0.0], project.versions.map(&:label)
 
   def test_s_latest_is_the_highest_release_with_docs = assert_equal ["v1.0.0", "v1.0"], project.latest.then { [it.label, it.folder.path] }
 
-  def test_says_which_releases_it_leaves_out_and_why = assert_equal %w[v1.1.0 v0.7.0 v0.6.0 v0.5.0 v0.4.0 v0.3.0 v0.2.0 v0.1.0].map { "#{it}, whose commit has nothing to document" }, project.left_out
+  def test_says_which_releases_it_leaves_out_and_why = assert_equal ["trunk, which has nothing to document", *%w[v1.1.0 v0.7.0 v0.6.0 v0.5.0 v0.4.0 v0.3.0 v0.2.0 v0.1.0].map { "#{it}, whose commit has nothing to document" }], project.left_out
 
   def test_leads_to_no_release_without_docs_from_the_front_page = Dir.mktmpdir do |output|
     messages = StringIO.new
@@ -47,7 +48,7 @@ class ReleasesWithoutDocsTest < Minitest::Test
 
     assert_equal 0, status, messages.string
     assert_includes messages.string, "rdoculous: leaving out v0.1.0, whose commit has nothing to document\n"
-    assert_equal %w[trunk/index.html v1.0/index.html], File.read(File.join(output, "site/index.html")).scan(%r{href="((?:trunk|v[\d.]+)/index\.html)"}).flatten.uniq.sort
+    assert_equal %w[v1.0/index.html], File.read(File.join(output, "site/index.html")).scan(%r{href="((?:trunk|v[\d.]+)/index\.html)"}).flatten.uniq.sort
   end
 
   private def project = RDoculous::Project.of(RDoculous::Checkout.at(self.class.repository.root, output: "doc"))

@@ -52,7 +52,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 | Variable | Value |
 | - | - |
 | `name` | The project's name |
-| `versions` | Every version of the site: trunk, then the releases, highest first |
+| `versions` | Every version of the site: trunk, unless it has [nothing to document](settings.md#which-versions-have-docs), then the releases, highest first. There is always at least one. |
 | `scheme_scripts` | The paths of the scripts that give the page the color scheme that the reader chose with the button on a version's page, or else their system's |
 | `style_sheets` | The paths of the style sheets that the latest version's pages link, yours last |
 | `canonical_url` | The page's address under [`canonical-root`](settings.md#canonical-root), or `nil` without that setting |
@@ -89,6 +89,7 @@ With the loops over `scheme_scripts` and `style_sheets`, the page follows its re
 - **A line from `<%-` to `-%>`** doesn't leave a blank line in the page.
 - **RDoculous doesn't load your project's code or gems for the template.** Write what it needs in the template, with Ruby and its standard library.
 - **RDoculous uses the template as you last committed it.**
+- **RDoculous doesn't use the template when no version has docs.** [It writes a page that says so.](settings.md#which-versions-have-docs)
 
 [An error in the template fails the build](../how-to/fix-a-build-that-stops.md#a-line-of-your-front-page-template), with the template's line:
 
@@ -161,6 +162,6 @@ Each of `gems` has:
 | - | - | - |
 | `name` | The gem's name | `"shop-cart"` |
 | `summary` | The summary in [its gemspec](site.md#files-for-ai-agents), as the version in `latest_version` has it, or `nil` | `"Fills a cart"` |
-| `latest_version` | The latest version that its site has, or `"trunk"` before the first release. It's `nil` when [`--keep-going`](command.md#--keep-going) kept a site without `rdoculous.json`, as from a script. | `"v1.2.3"` |
+| `latest_version` | The latest version that its site has, or `"trunk"` before the first release. It's `nil` when no version of the gem [has docs](settings.md#which-versions-have-docs), or when [`--keep-going`](command.md#--keep-going) kept a site without `rdoculous.json`, as from a script. | `"v1.2.3"` |
 | `href` | The path of its site's first page, with the escapes of a URL | `"shop-cart/index.html"` |
 | `folder` | The name of its site's folder | `"shop-cart"` |

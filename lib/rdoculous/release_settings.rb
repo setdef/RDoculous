@@ -17,6 +17,8 @@ module RDoculous
 
     def selection = lineup.selection(tags, oldest_version)
 
+    def places(latest_folder, trunk) = ReleasePlaces.new(selection:, latest_folder:, trunk:)
+
     def listing = lineup.listing
   end
 end

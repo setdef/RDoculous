@@ -7,6 +7,7 @@ module RDoculous
   class Trunk
     include AtRevision
     include Documented
+    include AnyDocs
 
     # The site's folder for trunk's docs, unless the root setting gives
     # another.

@@ -4,7 +4,9 @@
 module RDoculous
   # The versions of a site with docs for the latest version alone.
   class LatestVersion < Versions
-    # The latest version alone.
-    def to_a: () -> Array[_Version]
+    private
+
+    # Trunk has docs only before the first release.
+    def parts: () -> Array[Versions::_Part]
   end
 end

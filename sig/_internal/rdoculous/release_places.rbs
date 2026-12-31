@@ -10,14 +10,21 @@ module RDoculous
     # The site's folder for a latest release whose series has none for it.
     attr_reader latest_folder: SiteFolder
 
-    # The places of the releases that +selection+ chooses.
-    def self.new: (selection: _Selection, latest_folder: SiteFolder) -> instance
+    # Trunk, which is the latest version before the first release that isn't a
+    # prerelease, unless it has nothing to document.
+    attr_reader trunk: Trunk
 
-    def initialize: (selection: _Selection, latest_folder: SiteFolder) -> void
+    # The places of the releases that +selection+ chooses, on a site that can
+    # also have docs for +trunk+.
+    def self.new: (selection: _Selection, latest_folder: SiteFolder, trunk: Trunk) -> instance
+
+    def initialize: (selection: _Selection, latest_folder: SiteFolder, trunk: Trunk) -> void
 
     # The folder of each release chosen among the tags named +names+, given in
     # any order, by its tag, highest first. Besides the highest release of each
-    # series, which may be a prerelease, it has the latest release.
+    # series, which may be a prerelease, it has the latest release, or the
+    # highest prerelease when neither a release nor trunk can be the latest
+    # version.
     def of: (Array[String] names) -> Hash[Release::Tag, SiteFolder]
 
     # The tags that have a place among +names+ and none among +kept+.
@@ -30,5 +37,7 @@ module RDoculous
     def placed: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
 
     def latest: (Array[Release::Tag] tags) -> Hash[Release::Tag, SiteFolder]
+
+    def latest_first: (Array[Release::Tag] tags) -> Array[Release::Tag]
   end
 end

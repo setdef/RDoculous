@@ -10,7 +10,9 @@ module RDoculous
     class BesideVersions < Data.define(:project, :look)
       def to_a = [*latest, *project.front_pages(look), *look.shared_parts]
 
-      private def latest = LatestFolder.parts(project.latest, look:, folder: project.latest_folder)
+      private def latest = look.switcher.listed_latest.flat_map { copies_of(it) }
+
+      private def copies_of(version) = LatestFolder.parts(version, look:, folder: project.latest_folder)
     end
   end
 end

@@ -21,6 +21,11 @@ module RDoculous
 
     def latest? = link_to(shown).latest
 
+    # Versions#latest is trunk when no version has docs.
+    def listed_latest = [latest] & versions
+
+    def latest_label = listed_latest.map(&:label).first
+
     def offers_choice? = versions.size > 1
 
     def links = versions.map { link_to(it) }

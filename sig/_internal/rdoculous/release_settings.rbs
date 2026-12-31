@@ -31,6 +31,10 @@ module RDoculous
     # oldest version.
     def selection: () -> _Selection
 
+    # The places of those releases, beside +trunk+. +latest_folder+ is the site's
+    # folder for the latest release when its series has none for it.
+    def places: (SiteFolder latest_folder, Trunk trunk) -> ReleasePlaces
+
     # The class of the lineup's Versions.
     def listing: () -> singleton(Versions)
   end

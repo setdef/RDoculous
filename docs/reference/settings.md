@@ -245,6 +245,24 @@ rdoculous: leaving out v0.1.0, whose commit has nothing to document
 ```
 <!-- SPDX-SnippetEnd -->
 
+Trunk isn't on the site either when it has nothing to document, as in an empty folder. The build then prints:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```text
+rdoculous: leaving out trunk, which has nothing to document
+```
+<!-- SPDX-SnippetEnd -->
+
+Without trunk's docs, the rest of the site can differ:
+
+- **When the only releases with docs are prereleases,** the highest one is the latest version, so `latest/` has its docs.
+- **When no docs go to the site's root,** the front page is there, also with [`root`](#root) `latest` or `trunk`.
+- **When no version on the site has docs,** the front page says "There are no docs yet." With `versions "trunk"`, that is so even if releases have docs. RDoculous writes this page itself, also when you have a [`version-index`](#version-index) template, and neither a theme nor your style sheet changes its look.
+
 ### `tags`
 
 Which Git tags are releases. Give the name of a release's tag with `*` where the version goes. The default is `"v*"`, so `v1.2.0` and `v2.0.0.rc1` are releases.
@@ -293,6 +311,8 @@ Which releases have docs. [`tags`](#tags) says which tags are releases.
 | `latest` | The latest release alone, in `latest/`, or trunk before there is one |
 | `trunk` | Trunk alone |
 
+A version [with nothing to document](#which-versions-have-docs) isn't on the site, whatever the value.
+
 [The latest release is the highest one that isn't a prerelease](../explanation/versions.md#trunk-and-latest). A prerelease has a folder's docs only while it's the highest release that belongs there: `v2.0/` has the docs of `v2.0.0.rc1` until you tag `v2.0.0`.
 
 Changing the value moves releases to other folders, so links to the old folders stop working. Links to `latest/` keep working.
@@ -311,7 +331,7 @@ oldest-version "1.0.0"
 ```
 <!-- SPDX-SnippetEnd -->
 
-A prerelease is lower than its release, so this leaves out `v1.0.0.rc1` too. Trunk always stays.
+A prerelease is lower than its release, so this leaves out `v1.0.0.rc1` too. This setting never leaves out trunk.
 
 ### `root`
 
@@ -323,7 +343,7 @@ What a reader finds at the site's root.
 | `latest` | The latest release's docs | `trunk/`, and those of the releases |
 | `trunk` | Trunk's docs | `latest/`, and those of the releases |
 
-With `latest` or `trunk`, the site has no front page. The build stops when a file or folder of the docs at the root has the name of a folder that the site needs, such as `latest/` or `v1.2/`.
+With `latest` or `trunk`, the site has no front page, unless [no docs go to the root](#which-versions-have-docs). The build stops when a file or folder of the docs at the root has the name of a folder that the site needs, such as `latest/` or `v1.2/`.
 
 `root "trunk"` can't go with `versions "latest"`, nor `root "latest"` with `versions "trunk"`: each would put docs at the root that the site doesn't have.
 
@@ -349,7 +369,7 @@ style-sheet "docs/shop.css"
 
 ### `version-index`
 
-The path of an ERB template [to write the front page with](../how-to/replace-the-front-page.md). It has no effect with `root "latest"` or `root "trunk"`.
+The path of an ERB template [to write the front page with](../how-to/replace-the-front-page.md). It has no effect when docs are at [the site's root](#root), or when [no version has docs](#which-versions-have-docs).
 
 <!--
 SPDX-SnippetBegin

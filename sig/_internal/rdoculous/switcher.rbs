@@ -46,6 +46,13 @@ module RDoculous
     # Whether #shown is the latest version.
     def latest?: () -> bool
 
+    # The latest version, alone, or an empty array when the switcher doesn't
+    # have it, as when no version has docs.
+    def listed_latest: () -> Array[_Version]
+
+    # The label of #listed_latest, or nil when it's empty.
+    def latest_label: () -> String?
+
     # Whether there is more than one version.
     def offers_choice?: () -> bool
 

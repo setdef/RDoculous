@@ -13,6 +13,15 @@ module RDoculous
     # The site's folder for a second copy of the latest version's docs.
     attr_reader latest_folder: SiteFolder
 
+    # Some of the versions: trunk, or the releases.
+    interface _Part
+      # Those that the site has docs for, highest first.
+      def to_a: () -> Array[Release | Trunk]
+
+      # Each one that the site leaves out, as its label and why.
+      def left_out: () -> Array[String]
+    end
+
     # The versions of +checkout+ that +settings+ choose, in the folders that
     # +settings+ give, with docs built from what +sources+ select. The class is
     # the one that the settings' lineup lists by.
@@ -27,21 +36,27 @@ module RDoculous
 
     def self.trunk: (_Checkout checkout, Sources sources, Settings settings) -> Trunk
 
-    def self.releases: (_Checkout checkout, Sources sources, Settings settings) -> _Releases[Release]
+    # The trunk of +places+, and the releases of +checkout+ that have places
+    # there.
+    def self.at: (ReleasePlaces places, _Checkout checkout) -> instance
 
     # Every version the site has docs for, trunk first, then the releases,
     # highest first.
-    def to_a: () -> Array[_Version]
+    def to_a: () -> Array[Release | Trunk]
 
-    # The latest version: the highest release that isn't a prerelease, or trunk
-    # when there is none.
+    # The latest version: the highest release that isn't a prerelease, or else
+    # trunk, or else the highest prerelease. When no version has docs, it's
+    # trunk, which then isn't one of #to_a.
     def latest: () -> (Release | Trunk)
 
     # Whether a version's docs are at the site's root.
     def at_root?: () -> bool
 
-    # The label of each release that isn't among the versions because its commit
-    # doesn't have the project's folder.
+    # Each version that the site leaves out, as its label and why.
     def left_out: () -> Array[String]
+
+    private
+
+    def parts: () -> Array[_Part]
   end
 end

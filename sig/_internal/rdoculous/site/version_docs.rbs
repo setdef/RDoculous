@@ -28,6 +28,8 @@ module RDoculous
 
       private
 
+      def led_by: (_Version latest, String aside) -> Array[Announced | SetAside]
+
       def after: (SetAside latest) -> Array[Announced | SetAside]
 
       def by_folder: () -> Hash[SiteFolder, Announced | SetAside]

@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  # What a site has docs for besides the releases: trunk, unless it has nothing
+  # to document.
+  class Unreleased < Data
+    # Why the site leaves out trunk.
+    WITHOUT_DOCS: String
+
+    # Trunk, whether or not it has docs.
+    attr_reader trunk: Trunk
+
+    # The part of a site for +trunk+.
+    def self.new: (trunk: Trunk) -> instance
+
+    def initialize: (trunk: Trunk) -> void
+
+    # Trunk alone, or an empty array when it has nothing to document.
+    def to_a: () -> Array[Trunk]
+
+    # Trunk's label and why the site leaves it out, or an empty array.
+    def left_out: () -> Array[String]
+
+    private
+
+    def docs?: () -> bool
+  end
+end

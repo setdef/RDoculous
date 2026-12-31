@@ -7,6 +7,6 @@
 
 module RDoculous
   class LatestVersion < Versions
-    def to_a = [latest]
+    private def parts = releases.latest ? [releases] : super
   end
 end

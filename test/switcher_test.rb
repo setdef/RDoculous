@@ -36,6 +36,10 @@ class SwitcherTest < Minitest::Test
 
   def test_tells_whether_the_version_it_shows_is_the_latest = assert_equal [false, true, true], [switcher, switcher(current: NEWEST), switcher(current: nil)].map(&:latest?)
 
+  def test_lists_the_latest_version_and_its_label = assert_equal [[NEWEST], "v1.2.1"], switcher.then { [it.listed_latest, it.latest_label] }
+
+  def test_lists_no_latest_version_when_no_version_has_docs = assert_equal [[], nil], RDoculous::Switcher.new(versions: [], latest: TRUNK, current: nil).then { [it.listed_latest, it.latest_label] }
+
   def test_offers_a_choice_when_there_are_several_versions = assert_predicate switcher, :offers_choice?
 
   def test_offers_no_choice_when_there_is_one_version = refute_predicate RDoculous::Switcher.new(versions: [TRUNK], latest: TRUNK, current: TRUNK), :offers_choice?

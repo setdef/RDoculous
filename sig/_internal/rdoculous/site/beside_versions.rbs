@@ -23,6 +23,8 @@ module RDoculous
       private
 
       def latest: () -> Array[LatestFolder]
+
+      def copies_of: (_Version version) -> Array[LatestFolder]
     end
   end
 end

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class NoDocs
+    # What the front page and the files for agents say in place of a list of
+    # versions. It satisfies MarkdownFiles::LlmsTxt::_List.
+    module Notice
+      # The sentence.
+      TEXT: String
+
+      # The sentence as a paragraph.
+      def self.blocks: () -> Array[Commonmarker::Node]
+    end
+  end
+end

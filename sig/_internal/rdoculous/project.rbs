@@ -95,18 +95,19 @@ module RDoculous
     def appearance: () -> Appearance
 
     # The front page for +look+, its Markdown file, and the site's llms.txt, or
-    # an empty array when a version's docs are at the site's root.
+    # an empty array when a version's docs are at the site's root. Without docs,
+    # the page says so, and isn't the version-index setting's.
     def front_pages: (Theme::Look look) -> Array[_SitePart]
 
     # Every version the site has docs for, trunk first, then the releases,
     # highest first.
     def versions: () -> Array[_Version]
 
-    # The latest of #versions.
+    # Versions#latest, which is among #versions unless they're empty.
     def latest: () -> (Release | Trunk)
 
-    # The label of each release that the settings choose, but whose commit
-    # doesn't have the project's folder.
+    # Each version that the settings choose but the site leaves out, as its label
+    # and why.
     def left_out: () -> Array[String]
 
     # The site's folder for a second copy of the latest version's docs.

@@ -7,20 +7,29 @@
 
 module RDoculous
   class Versions < Data.define(:trunk, :releases, :latest_folder)
-    def self.of(checkout:, sources:, settings:) = settings.releases.listing.new(trunk: trunk(checkout, sources, settings), releases: releases(checkout, sources, settings), latest_folder: settings.root.latest_folder)
+    def self.of(checkout:, sources:, settings:)
+      choice = settings.releases
+      choice.listing.at(choice.places(settings.root.latest_folder, trunk(checkout, sources, settings)), checkout)
+    end
 
     def self.trunk(checkout, sources, settings) = Trunk.new(revision: checkout.head, sources:, folder: settings.root.trunk_folder)
 
-    def self.releases(checkout, sources, settings) = checkout.releases(sources, ReleasePlaces.new(selection: settings.releases.selection, latest_folder: settings.root.latest_folder))
+    private_class_method :trunk
 
-    private_class_method :trunk, :releases
+    def self.at(places, checkout)
+      trunk = places.trunk
+      new(trunk:, releases: checkout.releases(trunk.sources, places), latest_folder: places.latest_folder)
+    end
 
-    def to_a = [trunk, *releases.to_a]
+    def to_a = parts.flat_map(&:to_a)
 
-    def latest = releases.latest || trunk
+    # Without trunk's docs, a prerelease can be all that the site has.
+    def latest = releases.latest || to_a.fetch(0, trunk)
 
-    def at_root? = to_a.any? { it.folder.root? } || latest_folder.root?
+    def at_root? = to_a.any? { it.folder.root? || latest_folder.root? }
 
-    def left_out = releases.left_out
+    def left_out = parts.flat_map(&:left_out)
+
+    private def parts = [Unreleased.new(trunk:), releases]
   end
 end

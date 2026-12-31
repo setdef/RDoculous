@@ -22,7 +22,7 @@ With no settings, the site of a project whose latest release is `v1.2.3` has:
 | `llms.txt`, `index.md` | The list of versions, for AI agents |
 | `created.rid` | The file by which RDoculous and RDoc recognize an output folder |
 
-Before the first release, `latest/` has trunk's docs. The [`versions`](settings.md#versions) and [`root`](settings.md#root) settings change which of these folders the site has.
+Before the first release, `latest/` has trunk's docs. The [`versions`](settings.md#versions) and [`root`](settings.md#root) settings change which of these folders the site has. A version [with nothing to document](settings.md#which-versions-have-docs) doesn't have a folder.
 
 RDoculous adds nothing to a page that loads from another server. A page loads only what you put on it, such as an image at another address, or a video that GitHub hosts. To see diagrams, [open the site through a web server](../how-to/check-your-docs.md#look-at-the-site-on-your-computer): browsers don't load the script that draws them from a file on disk.
 
@@ -32,7 +32,7 @@ With [`gems`](settings.md#gems) in the settings, the output folder has a site fo
 
 | Path | Contents |
 | - | - |
-| `index.html` | The list of the gems, with each one's name, its latest version, and the summary that this version's gemspec has, in the order of the names |
+| `index.html` | The list of the gems, with each one's name, its latest version, and the summary that this version's gemspec has, in the order of the names. A gem [without docs](settings.md#which-versions-have-docs) is there without a version, and its link opens a front page that says so. |
 | `shop-cart/` | The site of the gem in the folder `shop-cart`, with the folders above; one for each gem |
 | `rdoculous-X.Y.Z/` | What the pages of all the sites load: the scripts that draw math and diagrams, about 6.5 MB, and the files of the themes that you use. `X.Y.Z` is the version of RDoculous. |
 | `llms.txt`, `index.md` | The list of the gems, for AI agents |

@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module RDoculous
+  class NoDocs
+    # The front page of a site without docs. It satisfies _SitePart.
+    class Page < Data
+      # RDoculous's template for the page.
+      TEMPLATE: ERB
+
+      # How the site's pages look.
+      attr_reader look: Theme::Look
+
+      # The front page of a site whose pages would have +look+.
+      def self.new: (look: Theme::Look) -> instance
+
+      def initialize: (look: Theme::Look) -> void
+
+      # The site's root.
+      def folder: () -> SiteFolder
+
+      # Writes the page into the site in the folder +site+.
+      def write: (String site) -> void
+
+      private
+
+      def locals: () -> Hash[Symbol, String?]
+    end
+  end
+end
