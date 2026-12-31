@@ -70,13 +70,7 @@ Gate doesn't run for Cutter's commit, whose code CI is testing. When the first p
 
 ### The gems on RubyGems.org
 
-Once a release is on GitHub, CI's **RubyGems.org** job has Cutter push its gems, but only while the repository's variable `RUBYGEMS` is `true`. Until RubyGems.org trusts the job, Cutter would file an issue for each release. When it can't push a gem, it files an issue too, and the release stays on GitHub.
-
-Nobody can replace a version on RubyGems.org, so install the gems of a release from its page on GitHub, each on its system, before the first version goes there. Then the maintainer:
-
-1. runs `cutter connect rubygems --dry-run`, which shows what the next command would push: the gems of the newest release;
-2. runs `cutter connect rubygems`, which pushes them, and has RubyGems.org trust the job;
-3. runs `gh variable set RUBYGEMS --body true`.
+Once a release is on GitHub, CI's **RubyGems.org** job has Cutter push its gems. RubyGems.org trusts that job in this repository, so nobody has to store a key for it. When Cutter can't push a gem, it files an issue that says why, and the release stays on GitHub.
 
 ### Runs that Cutter starts
 
