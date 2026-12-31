@@ -5,9 +5,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # RDoculous
 
-RDoculous builds a documentation site for a Ruby project, with the docs of its releases side by side.
+A docs site for your Ruby project, with docs for every version that people still use.
 
-[![Release](https://img.shields.io/github/v/release/setdef/RDoculous?color=a2c93e)](https://github.com/setdef/RDoculous/releases/latest) [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-a2c93e)](#compatibility) [![Tests](https://img.shields.io/github/actions/workflow/status/setdef/RDoculous/gate.yml?branch=trunk&label=tests)](https://github.com/setdef/RDoculous/actions/workflows/gate.yml?query=branch%3Atrunk) [![Downloads](https://img.shields.io/github/downloads/setdef/RDoculous/total?color=a2c93e)](https://github.com/setdef/RDoculous/releases) [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-a2c93e)](#license)  
+[![Release](https://img.shields.io/github/v/release/setdef/RDoculous?color=a2c93e)](https://github.com/setdef/RDoculous/releases/latest) [![Gem](https://img.shields.io/gem/v/rdoculous?color=a2c93e)](https://rubygems.org/gems/rdoculous) [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-a2c93e)](#compatibility) [![Tests](https://img.shields.io/github/actions/workflow/status/setdef/RDoculous/gate.yml?branch=trunk&label=tests)](https://github.com/setdef/RDoculous/actions/workflows/gate.yml?query=branch%3Atrunk) [![Downloads](https://img.shields.io/github/downloads/setdef/RDoculous/total?color=a2c93e)](https://github.com/setdef/RDoculous/releases) [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-a2c93e)](#license)  
 [![Docs](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Frdoculous.setdef.com%2Fdocs%2Fllms.txt&search=v%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B&label=docs&color=1d4ed8&logo=readthedocs&logoColor=white)](https://rdoculous.setdef.com/docs/) [![For agents: llms.txt](https://img.shields.io/badge/for%20agents-llms.txt-6d28d9?logo=markdown&logoColor=white)](https://rdoculous.setdef.com/docs/llms.txt) [![RDoc inside](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsetdef%2FRDoculous%2Ftrunk%2Frdoculous.gemspec&search=%22rdoc%22%2C%20%22(.%2B)%22&replace=%241&label=RDoc%20inside&color=CC342D&logo=ruby&logoColor=white)](docs/explanation/which-rdoc.md)  
 [![Forum: Discussion](https://img.shields.io/badge/forum-discussion-5865F2.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/discussion) [![Forum: Bug Reports](https://img.shields.io/badge/forum-bug_reports-4954d5.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/bug) [![Forum: Announcements](https://img.shields.io/badge/forum-announcements-3b44ac.svg?logo=discourse)](https://forum.setdef.com/tags/c/rdoculous/21/announcement) [![Certified Shovelware](https://justin.searls.co/img/shovelware.svg)](https://justin.searls.co/shovelware/)
 
@@ -16,20 +16,82 @@ RDoculous builds a documentation site for a Ruby project, with the docs of its r
 <img alt="The page of a class named Teapot::Kettle. The versions trunk and v2.0.0 are at the top. Guides, examples, and classes are on the left, an example of the class's use and its members are in the middle, and its ancestors are on the right." src="https://github.com/user-attachments/assets/e69b39a5-ee9b-4d05-ad57-e3bd6b645adb">
 </picture>
 
-Every release makes your docs wrong for somebody. Until you publish them again, they're too old for the people who upgraded. Once you do, they're too new for everyone who didn't. RDoculous is for maintainers of [Ruby](https://www.ruby-lang.org/) gems and apps who want to release often and be right for both. It builds the docs of each release from the README, the guides, and the comments in that release's files, and keeps them side by side on one site, where a reader can switch to the version they have. On [GitHub](https://github.com/), a workflow can publish the site again with every release.
+You release 2.0 and publish its docs. Everyone still on 1.4 now reads about methods they don't have.
+
+RDoculous is for people who maintain a [Ruby](https://www.ruby-lang.org/) gem or app and care about those readers. It builds one site from your Git repository: your README, your guides, your examples, and your API reference, for your latest commit and for each minor version that you've tagged. Every page has a switcher between versions. You don't have to prepare anything: RDoculous reads the Markdown files and the comments that you've already written, in the releases that you've already made.
 
 ## How RDoculous compares
 
-- **Every version, not just the last one you published.** With [`rdoc`](https://ruby.github.io/rdoc/) or [YARD](https://yardoc.org/), you build one version's docs at a time, and publishing them replaces the ones before. With RDoculous, every minor version stays on the site, and your readers can switch between them on any page.
-- **Catch broken links before your readers do.** With `rdoc`, a link to a missing file becomes a link to a missing page, and you hear nothing about it. With RDoculous, the build stops, and shows you the page and the link.
-- **Write for GitHub, and you're done.** With `rdoc`, a GitHub warning is a quotation that starts with "[!WARNING]". With RDoculous, alerts, footnotes, emoji, math, and [Mermaid](https://mermaid.js.org/) diagrams look the way they do on GitHub.
-- **Your address, your look.** [RubyDoc.info](https://www.rubydoc.info/) puts your docs on its site, in its design. With RDoculous, they're at an address of yours, in one of three themes, with your style sheet and your sidebar.
-- **One site for your guides and your classes.** With [Jekyll](https://jekyllrb.com/) or [VitePress](https://vitepress.dev/), you get your guides, and have to find another tool for your API reference. With RDoculous, both share a sidebar, and a guide can link to a class.
-- **AI agents welcome, too.** Every guide and every class has a copy in Markdown to paste into a conversation, with each method's signature and types. Every version has an `llms.txt` that lists its copies for an agent.
+- **Docs for every version, back to your first.** [`rdoc`](https://ruby.github.io/rdoc/) and [YARD](https://yardoc.org/) document the files in front of them, so the docs of 2.0 replace those of 1.4. RDoculous builds both, and all the versions before them, from your Git tags.
+- **A tag is all it takes.** With [Docusaurus](https://docusaurus.io/docs/versioning), each version is another copy of your docs folder in your repository. With [mike](https://github.com/jimporter/mike), for [MkDocs](https://www.mkdocs.org/), you deploy each version by itself, and its pages stay as they were on that day. With RDoculous, you push the tag. Each build makes every version again, so a better theme reaches your oldest docs too.
+- **Your README as GitHub shows it.** `rdoc` and YARD print a GitHub alert as `[!WARNING]`, math as `$x^2$`, and a [Mermaid](https://mermaid.js.org/) diagram as its source. RDoculous draws all three.
+- **Guides and API reference in one place.** [Jekyll](https://jekyllrb.com/) and Docusaurus build pages from Markdown, so your classes need another tool and another site. RDoculous puts guides, examples, and classes in one sidebar.
+- **You hear about a broken link before your readers do.** `rdoc` and YARD build a site with a dead link in it and report success. RDoculous stops, prints the page and the link, and leaves your old site as it was.
+- **Your site, at your address.** On [RubyDoc.info](https://www.rubydoc.info/), a gem's docs have the look of every other gem's, and only the files that you packed into the gem. With RDoculous, you choose the theme, the front page, the order of the guides, and the host.
+- **AI agents can read it too.** Every page has a Markdown copy to paste into a conversation, and every version has an `llms.txt` that lists its copies.
+- **Nothing to compile, and nothing in your bundle but RDoculous.** The `rdoc` gem brings [Prism](https://github.com/ruby/prism) and [RBS](https://github.com/ruby/rbs), with their C extensions. RDoculous has its Ruby and its RDoc inside, so your project can use any version of either.
 
-## Example
+Comments that you wrote for `rdoc` mean what they always have, because RDoculous has RDoc read them. [About moving from `rdoc`](docs/explanation/moving-from-rdoc.md) has what does change, and the reason for each difference.
 
-These commands make a project of two files, commit it, and tag a release:
+## A first site
+
+Here is a gem named Teapot. It has a README, one guide, one class, and two releases, `v1.0.0` and `v1.1.0`. With RDoculous [installed](#installation), in its folder:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```console
+$ rdoculous build
+rdoculous: building v1.1.0
+rdoculous: building trunk
+rdoculous: building v1.0.0
+rdoculous: wrote the site to /home/you/teapot/tmp/site
+
+Files:      3
+
+Classes:    1 (0 undocumented)
+Modules:    0 (0 undocumented)
+Constants:  0 (0 undocumented)
+Attributes: 0 (0 undocumented)
+Methods:    2 (0 undocumented)
+
+Total:      3 (0 undocumented)
+100.00% documented
+
+Elapsed: 0.2s
+```
+<!-- SPDX-SnippetEnd -->
+
+Trunk is what RDoculous calls your latest commit, whatever your branch is called. The counts are RDoc's, of trunk. The site is a folder of static files:
+
+| In `tmp/site` | What a reader finds |
+| - | - |
+| `index.html` | A list of the versions |
+| `v1.0/`, `v1.1/` | The docs of each release |
+| `latest/` | The docs of the latest release, at an address that stays right after the next one, for the links in your README |
+| `trunk/` | The docs of your latest commit |
+
+A larger project takes seconds too. RDoculous built the docs of [Rack](https://github.com/rack/rack)'s trunk and of six of its releases, from 2.0.9.4 to 3.2.9, in 14 seconds on an M1 Max, with the link check off. That's 857 pages.
+
+To see finished sites, look at the docs of [RDoculous](https://rdoculous.setdef.com/docs/), [Fledge](https://fledge.setdef.com/docs/), and [Fount](https://motive-rb.github.io/Fount/).
+
+## Compatibility
+
+Your project can use any version of Ruby, and any RDoc or none, because RDoculous reads your code and never runs it. Your Ruby only installs the gem and starts it. If it's older than this table asks for, [install RDoculous from an archive](docs/how-to/install-rdoculous.md#from-an-archive), which doesn't need one. RDoculous takes types from RBS signatures, and shows YARD's tags, such as `@param`, as plain text.
+
+| Your computer | RDoculous runs on | To install the gem, you need |
+| - | - | - |
+| Linux | x86_64 with glibc 2.28 or later, or ARM64 with glibc 2.39 or later | RubyGems 3.2.3 or later, or 3.3.21 or later for a project with RDoculous in its `Gemfile` |
+| macOS | macOS 26 or later, on Apple silicon | The Ruby that comes with macOS, or a later one |
+| Windows | x64 or ARM64 | Ruby 3.1 or later |
+
+RDoculous needs [Git](https://git-scm.com/) on your `PATH`. It has no build for Alpine and other systems with musl, or for a Mac with an Intel processor. There, `gem install rdoculous` stops with a message that gives your platform, and so does `bundle install` in a project with RDoculous in its `Gemfile`.
+
+## Installation
+
+For any project on your computer:
 
 <!--
 SPDX-SnippetBegin
@@ -37,21 +99,35 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```sh
-mkdir -p teapot/lib && cd teapot
-echo "# Teapot" > README.md
-cat > lib/teapot.rb <<RUBY
-# Brews tea, one pot at a time.
-class Teapot
-  # Pours a cup.
-  def pour = "tea"
-end
-RUBY
-git init --quiet && git add . && git commit --quiet -m "Brew tea"
-git tag v1.0.0
+gem install rdoculous
 ```
 <!-- SPDX-SnippetEnd -->
 
-With RDoculous [installed](#installation), run `rdoculous build` there. It builds the project's site, and prints:
+The download is about 50 MB, since the gem has a Ruby and RDoc inside.
+
+To give everyone on a project the same version, add it to the project's `Gemfile`:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+bundle add rdoculous --strict --group development
+```
+<!-- SPDX-SnippetEnd -->
+
+Then run it as `bundle exec rdoculous`. With `--strict`, Bundler writes the exact version, so that your pages change only when you choose a later RDoculous. If you commit `Gemfile.lock`, [add the systems of your team and your CI to it](docs/how-to/install-rdoculous.md#in-your-projects-gemfile).
+
+[How to install RDoculous](docs/how-to/install-rdoculous.md) also covers the Ruby that comes with your system, [mise](https://mise.jdx.dev/), the archives that work without a Ruby, updates, and what each error message means.
+
+## Usage
+
+### Build your project's docs
+
+In your project's folder, run `rdoculous build`, and open `tmp/site/index.html` in a browser. RDoculous builds what you've committed, so commit a change to see it. Add `tmp/` to your `.gitignore`.
+
+If you've made releases, your first build may stop at a broken link in one of them, which you can't change any more. RDoculous prints each one:
 
 <!--
 SPDX-SnippetBegin
@@ -59,56 +135,15 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```text
-rdoculous: building v1.0.0
-rdoculous: building trunk
-rdoculous: wrote the site to /home/you/teapot/tmp/site
+rdoculous: v1.0/README_md.html links to docs/brewin.md, which leads nowhere
 ```
 <!-- SPDX-SnippetEnd -->
 
-After that, it counts your classes and methods as `rdoc` does, and says that they're `100.00% documented`.
+You can leave out that page, or the oldest releases, or [turn the check off](docs/how-to/fix-a-build-that-stops.md#when-the-link-is-in-an-old-release). Each is one line of settings.
 
-Open `tmp/site/index.html` in a browser. The page lists v1.0.0 and trunk, which is RDoculous's word for your latest commit. Each leads to the README, and to a page for the class `Teapot` with your comments on it. If you give `Teapot` another method, commit, and build again, trunk's docs have the method and those of v1.0.0 don't.
+### Choose what readers see
 
-## Compatibility
-
-RDoculous is an app that brings its own Ruby. It reads your project's code without running it, so the project can use any version of Ruby, and you don't add anything to its `Gemfile`. It has [RDoc](https://ruby.github.io/rdoc/) inside, so comments that you wrote for `rdoc` mean what they always have. A few other things differ from `rdoc`, and [each has a reason](docs/explanation/moving-from-rdoc.md). Types come from [RBS](https://github.com/ruby/rbs) signatures, and YARD's tags, such as `@param`, show as plain text.
-
-| System | What RDoculous needs there |
-| - | - |
-| Linux on x86_64 | [Git](https://git-scm.com/), and glibc 2.28 or later |
-| Linux on ARM64 | Git, and glibc 2.39 or later |
-| macOS 26 or later, on Apple silicon | Git |
-| Windows on x64 or ARM64 | Git |
-
-The site is a folder of static files, which any web host can serve.
-
-## Installation
-
-On Linux on x86_64, these commands download the latest release, check it, and put `rdoculous` in `~/.local/bin`:
-
-<!--
-SPDX-SnippetBegin
-SPDX-License-Identifier: MIT-0
-SPDX-SnippetCopyrightText: 2026 setdef
--->
-```sh
-curl --location --remote-name-all https://github.com/setdef/RDoculous/releases/latest/download/{rdoculous-x86_64-linux.tar.gz,SHA256SUMS}
-sha256sum --check --ignore-missing SHA256SUMS
-mkdir -p ~/.local/opt ~/.local/bin
-tar -xzf rdoculous-x86_64-linux.tar.gz -C ~/.local/opt
-ln -sf ~/.local/opt/rdoculous-x86_64-linux/rdoculous ~/.local/bin/rdoculous
-```
-<!-- SPDX-SnippetEnd -->
-
-[How to install RDoculous](docs/how-to/install-rdoculous.md) has the commands for ARM64, macOS, and Windows, and the settings for a project that installs its tools with [mise](https://mise.jdx.dev/).
-
-## Usage
-
-In your project's folder, run `rdoculous build`. You don't have to change your project first. RDoculous finds your releases by their [Git](https://git-scm.com/) tags, such as `v1.2.0` or [another form that you give](docs/reference/settings.md#tags), and builds the docs of the highest one in each minor version. It builds what you've committed, so commit a change before you look for it on the site.
-
-The first build may stop at a link that leads nowhere, perhaps in a release from years ago. The message has the page and the link, and [How to fix a build that stops](docs/how-to/fix-a-build-that-stops.md) says how to fix each cause, and what to do when the link is in a release that you can't change.
-
-When you want to arrange the site, write `.config/rdoculous/config.kdl`, a settings file in the [KDL](https://kdl.dev/) format. It's optional, and so is every line in it:
+The settings are in `.config/rdoculous/config.kdl`, a file that you add to your project when you want something other than the defaults. It's written in [KDL](https://kdl.dev/), with one setting on a line:
 
 <!--
 SPDX-SnippetBegin
@@ -116,33 +151,42 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```kdl
+name "Teapot"
 theme "folio"
-exclude "AGENTS.md"
+oldest-version "1.0.0"
+exclude "AGENTS.md" "docs/drafts"
+
 section "Guides" path="docs/**"
 section "Examples" path="examples/**" with-files="rb"
+section "The project"
 ```
 <!-- SPDX-SnippetEnd -->
 
-With these lines, the site has the theme in the picture, and `AGENTS.md` isn't on it. The sidebar has a section for your guides and another for your example programs, where every Ruby file has a page with its source.
+This one gives the site a name and the theme in the picture, one of [three](docs/how-to/match-your-website.md#choose-a-theme), starts with version 1.0.0, and leaves out what isn't for readers. Its sidebar has the guides first, then a page for each example with its source code, then everything else. The settings count for every version, old releases included. [The settings file](docs/reference/settings.md) has all of them.
 
-To publish on [GitHub Pages](https://docs.github.com/en/pages), add a workflow that calls the one in this repository. GitHub then builds and publishes your site whenever you push a release's tag. [How to publish your docs](docs/how-to/publish-your-docs.md) has the workflow, and what to do for any other host.
+If your repository holds several gems, one build gives each gem a site, and writes a page that lists them. [How to document a repository that holds several gems](docs/how-to/document-several-gems.md) has the steps.
 
-If your repository holds several gems, one build gives each a site with the versions of that gem, and writes a page that lists them all. [How to document a repository that holds several gems](docs/how-to/document-several-gems.md) shows how to set that up and publish it.
+### Publish the site
+
+On [GitHub Pages](https://docs.github.com/en/pages), RDoculous has a workflow that builds your site and publishes it. You add one file that calls it, which [How to publish your docs](docs/how-to/publish-your-docs.md#to-github-pages) has for you to copy. For any other host, have your CI fetch the whole history with its tags, run `rdoculous build`, and upload the folder. The links in the site are relative, so it works at any address.
+
+### Release
+
+Push a tag, such as `v1.2.0`. The workflow adds the docs of 1.2 to the site, moves `latest/` to them, and leaves 1.1 in the switcher for the people who still use it. If your tags have another form, [say so in the settings](docs/reference/settings.md#tags).
 
 ## Documentation
 
-If you'd like to be shown around, [Build a docs site](docs/tutorials/build-a-docs-site.md) is a lesson that takes you from an empty folder to a site with two versions. For everything else:
+[The docs site](https://rdoculous.setdef.com/docs/) is built with RDoculous, from these pages:
 
-- [How-to guides](docs/how-to/README.md), for a goal you have in mind, such as arranging the sidebar or choosing which versions to show
-- [Reference](docs/reference/README.md), for every option, setting, and address, and the Markdown that works
-- [Explanation](docs/explanation/README.md), for why RDoculous works as it does, and what it does with your code
-- [Changelog](CHANGELOG.md), for what changed in each release
+- [Build a docs site](docs/tutorials/build-a-docs-site.md): a lesson that goes from an empty folder to a site with two versions.
+- [How-to guides](docs/how-to/README.md): one task each, such as publishing, checking links in pull requests, arranging the sidebar, showing examples, and keeping files out.
+- [Reference](docs/reference/README.md): the command, every setting, which files get pages at which addresses, and the Markdown that works.
+- [Explanation](docs/explanation/README.md): what changes when you move from `rdoc`, why every version is built again, and what RDoculous does with your code.
+- [Changelog](CHANGELOG.md): what changed in each release.
 
-The same pages are on [a site that RDoculous built](https://rdoculous.setdef.com/docs/).
+## Reporting problems
 
-## Getting help
-
-Ask questions and report problems on [the RDoculous forum](https://forum.setdef.com/c/rdoculous). When something goes wrong, post the command you ran, everything it printed, what `rdoculous --version` prints, and which operating system you're on. If you've found a security vulnerability, report it privately, as [the security policy](SECURITY.md) explains.
+Ask questions and report bugs on [the RDoculous forum](https://forum.setdef.com/c/rdoculous). Include the command that you ran, everything it printed, your operating system, and what `rdoculous --version` prints. Report a security vulnerability privately, as [the security policy](SECURITY.md) says.
 
 ## Contributing
 
