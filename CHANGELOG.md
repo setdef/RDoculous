@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- In a Markdown file, an image keeps its alternative text when that has a web address in it, as in `![Join the chat at https://example.com/chat](badge.png)`. Before, the image on the page had no alternative text, so a screen reader had nothing to say for it.
+
 ## [0.17.2] - 2026-12-30
 
 ### Fixed

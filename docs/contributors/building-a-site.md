@@ -187,6 +187,7 @@ Traps:
 - A browser ends an `<a>` where another starts, so raw HTML that puts a link around a Markdown heading doesn't make the heading a link.
 - html-pipeline caps the sanitizer's memory at 5 MB for a page (#62).
 - selma 0.5.4 removes a relative URL without a slash, such as `chart.png` (#56), so RDoculous writes `./` before it. A URL that is only a query, such as `?plain=1`, is still lost.
+- selma 0.5.4.1 removes an attribute whose value has `://` in it, unless the allowlist has protocols for that attribute of that element (checked 2026-12-30). An image's `alt` has `:all` there, with which selma keeps it whatever it says. RDoculous takes an attribute with a list of protocols for a URL, which it leads and checks, and one with `:all` for a text.
 - selma reads a whole `srcset` as one URL, so it checks the scheme of the first alone (checked 2026-12-25 with selma 0.5.4).
 
 ### Video players

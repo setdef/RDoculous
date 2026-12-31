@@ -16,7 +16,9 @@ module RDoculous
 
       def self.value(name, text) = VALUES.fetch(name, HtmlPage::SingleUrl).new(text:)
 
-      def initialize(allowlist = Allowlist::CONFIG) = @by_element = allowlist[:protocols].transform_values(&:keys)
+      def self.with_urls(protocols) = protocols.reject { |_, schemes| schemes == :all }.keys
+
+      def initialize(allowlist = Allowlist::CONFIG) = @by_element = allowlist[:protocols].transform_values { UrlAttributes.with_urls(it) }
 
       def selector = Selma::Selector.new(match_element: @by_element.flat_map { |element, names| names.map { "#{element}[#{it}]" } }.join(", "))
 

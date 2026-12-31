@@ -27,6 +27,8 @@ class LedUrlsTest < Minitest::Test
 
   def test_leaves_a_url_that_a_page_would_lose_as_written = assert_equal %(<link href="a.css"><p src="b.png">x</p>), led(%(<link href="a.css"><p src="b.png">x</p>))
 
+  def test_leaves_the_alternative_text_of_an_image_as_written = assert_equal %(<img src="up:b.png" alt="b.png">), led(%(<img src="b.png" alt="b.png">))
+
   def test_leaves_the_rest_of_the_html_as_written = [%(<p align='center'>One &amp; two</P>\n), "<!-- /a -->", "</div>", "<details>", ""].each { assert_equal it, led(it) }
 
   def test_reads_a_tag_whose_element_doesn_t_end = assert_equal %(<a href="up:x">), led(%(<a href="x">))

@@ -154,6 +154,16 @@ class SanitizerTest < Minitest::Test
 
   def test_removes_a_link_to_javascript = assert_equal "<a>Click</a>", clean(%(<a href="javascript:steal()">Click</a>))
 
+  def test_keeps_the_alternative_text_of_an_image_whatever_it_says = [
+    "Join the chat at https://example.com/chat",
+    "https://example.com/chat",
+    "javascript://steal()",
+    "chart.png",
+    "&lt;b onclick=&quot;steal()&quot;&gt; at https://example.com?a=1&amp;b=2",
+  ].each { assert_equal %(<img src="./badge.png" alt="#{it}">), clean(%(<img src="badge.png" alt="#{it}">)) }
+
+  def test_removes_an_alternative_text_with_a_web_address_from_an_element_that_is_no_image = assert_equal "<p>Text.</p>", clean(%(<p alt="At https://example.com">Text.</p>))
+
   def test_keeps_a_url_in_every_attribute_the_allowlist_keeps_one_in = RDoculous::GitHubMarkdown::Allowlist::DEFAULT[:protocols].each do |element, attributes|
     attributes.each_key { |attribute| assert_equal %(<#{element} #{attribute}="../x.html">), clean(%(<#{element} #{attribute}="../x.html">)).delete_suffix("</#{element}>"), "#{element} #{attribute}" }
   end

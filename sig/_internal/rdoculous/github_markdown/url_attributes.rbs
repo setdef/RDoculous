@@ -22,6 +22,10 @@ module RDoculous
       # The value +text+ of the attribute +name+.
       def self.value: (String name, String text) -> _Value
 
+      # The names of the attributes in +protocols+, which are one element's, that
+      # have URLs. One that has :all there has a text instead.
+      def self.with_urls: (Hash[String, Array[String | Symbol] | Symbol] protocols) -> Array[String]
+
       # The attributes of +allowlist+, selma's configuration.
       def initialize: (?Hash[Symbol, untyped] allowlist) -> void
 
