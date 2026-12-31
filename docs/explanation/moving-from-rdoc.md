@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # About moving from `rdoc`
 
-If you build your docs with `rdoc` today, you can run `rdoculous build` in the same project, and your comments mean what they always have. RDoc is inside RDoculous. It reads your code, its directives, and [your `.rdoc_options`](../reference/rdoc-options.md), and it writes your pages in its default theme. RDoculous adds to those pages, with a switcher between versions, for example, and a Markdown copy of each page for AI agents.
+If you build your docs with `rdoc` today, you can run `rdoculous build` in the same project, and your comments mean what they always have. RDoc is inside RDoculous. It reads your code, its directives, and [your `.rdoc_options`](../reference/rdoc-options.md), and it writes your pages in its default theme. RDoculous adds to those pages, with a switcher between versions, for example, and a Markdown copy of each page for AI agents. If your `Gemfile` has `rdoc`, it can stay there or go: [RDoculous doesn't use it](which-rdoc.md#why-not-the-rdoc-in-your-bundle).
 
 Some things are different all the same. Each of these has a reason, and you may want to know them before you switch.
 

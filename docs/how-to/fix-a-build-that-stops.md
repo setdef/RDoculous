@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to fix a build that stops
 
-When a build stops, RDoculous prints the reason last, and leaves your old site as it was. In a build of [several gems](document-several-gems.md), the reasons come under the name of each gem that failed. Find the message here by its words. If the build works but the site is wrong, [go to the end of this page](#when-the-build-works-but-the-site-is-wrong).
+When a build stops, RDoculous prints the reason last, and leaves your old site as it was. In a build of [several gems](document-several-gems.md), the reasons come under the name of each gem that failed. Find the message here by its words. If RDoculous doesn't install or start, [the installation guide has those messages](install-rdoculous.md#if-the-installation-fails). If the build works but the site is wrong, [go to the end of this page](#when-the-build-works-but-the-site-is-wrong).
 
 ## "links to …, which leads nowhere"
 
@@ -143,7 +143,9 @@ RDoculous builds each of several gems in a process, and the process of this gem 
 
 ## A Ruby backtrace
 
-That's a bug in RDoculous. Post the whole output on [the RDoculous forum](https://forum.setdef.com/c/rdoculous), with your operating system and what `rdoculous --version` prints.
+If its first line has `bundler` or `rubygems` in it, and no line before it starts with `rdoculous:`, Bundler or RubyGems stopped before it started RDoculous. [The installation guide has the common causes](install-rdoculous.md#if-the-installation-fails).
+
+Any other backtrace is a bug in RDoculous. Post the whole output on [the RDoculous forum](https://forum.setdef.com/c/rdoculous), with your operating system and what `rdoculous --version` prints.
 
 ## When the build works but the site is wrong
 

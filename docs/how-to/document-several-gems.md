@@ -168,6 +168,8 @@ rdoculous build
 ```
 <!-- SPDX-SnippetEnd -->
 
+If RDoculous is in the `Gemfile` at the root, and the gem has a `Gemfile` too, Bundler finds the gem's first. Give it the root's: `BUNDLE_GEMFILE=../../Gemfile bundle exec rdoculous build`.
+
 Then upload the contents of `gems/shop-cart/tmp/site` to the folder `shop-cart` there. Such a site has the shared settings, and also the files that the sites otherwise share, so it doesn't need what the others need. The list on the host still shows the gem's version from the last whole build.
 
 ## Publish the others when one gem's docs break

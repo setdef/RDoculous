@@ -80,7 +80,20 @@ jobs:
 ```
 <!-- SPDX-SnippetEnd -->
 
-If your repository [holds several gems](document-several-gems.md), this builds the site of each, and shows what's wrong with any of them.
+If [your project's `Gemfile` has RDoculous](install-rdoculous.md#in-your-projects-gemfile), you don't need this workflow. In a job that installs your bundle, such as the one that runs your tests, give `actions/checkout` the same `fetch-depth: 0`, and add a step after the bundle's:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```yaml
+- name: Build the site
+  run: bundle exec rdoculous build --output "${RUNNER_TEMP}/site"
+```
+<!-- SPDX-SnippetEnd -->
+
+If your repository [holds several gems](document-several-gems.md), either one builds the site of each, and shows what's wrong with any of them.
 
 In another CI service, do the same three things: fetch every tag and the whole history, install RDoculous, and run `rdoculous build`.
 
@@ -103,6 +116,8 @@ SPDX-SnippetCopyrightText: 2026 setdef
 exec rdoculous build
 ```
 <!-- SPDX-SnippetEnd -->
+
+With RDoculous in your `Gemfile`, write `exec bundle exec rdoculous build`.
 
 ## What a build doesn't check
 

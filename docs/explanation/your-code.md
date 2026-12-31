@@ -17,6 +17,8 @@ You lose what only running code can tell: methods that your code defines as it r
 
 There's one exception, and you have to ask for it. If you give RDoculous a template for the front page, or for the list of several gems, it runs the Ruby in that template, with all the rights that you have. So when you build the docs of a project that isn't yours, look at whether its settings have [`version-index`](../reference/settings.md#version-index) or [`gem-index`](../reference/settings.md#gem-index). Or give settings of your own with [`--config`](../reference/command.md#--config-file), and RDoculous reads them instead of the settings file in the folder that you build. If your file has [`gems`](../reference/settings.md#gems), you've asked for the settings of the project's gems too: RDoculous reads the settings file of each gem that its patterns cover, and runs the Ruby in the template that such a file has in `version-index`.
 
+Bundler, on the other hand, does run code of the project: a `Gemfile` is Ruby, and so is a gemspec that it loads. If you start RDoculous with `bundle exec`, that happens before RDoculous starts. In a project of yours, it's what happens each time you run your tests. In a project that you haven't read, start `rdoculous` without Bundler.
+
 ## It doesn't use the network
 
 A build doesn't send anything or fetch anything. It doesn't check links to other sites, or ask GitHub about your repository, or tell anybody that you ran it. That's why it can't warn you that a link to another site is dead, or that the commit it links to hasn't been pushed yet.

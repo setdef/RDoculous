@@ -21,6 +21,8 @@ And RDoc in your bundle is a gem among your gems. When your project needs one ve
 
 So RDoculous is an app with everything inside, Ruby included. [It reads your project as files](your-code.md#it-reads-and-doesnt-run), and never as a program. Your project can use any Ruby, and any RDoc or none, without either one noticing the other.
 
+That's so even when [RDoculous is in your `Gemfile`](../how-to/install-rdoculous.md#in-your-projects-gemfile). The gem has the whole app in it and doesn't depend on another gem, so Bundler adds RDoculous to `Gemfile.lock`, and not the RDoc inside. If `rdoc` is there too, your project uses it, and RDoculous doesn't. Your Ruby only installs the app and starts it, which on Windows takes Ruby 3.1 or later. From then on, the app runs on the Ruby that it brought.
+
 ## Why not keep the pages that you built back then?
 
 You may already have them. If you published docs with each release, the old pages exist, and they look just as they should.
@@ -31,7 +33,7 @@ For the projects that did keep them, old pages have the trouble that [every kept
 
 ## Why exactly one RDoc?
 
-RDoc is a dependency of RDoculous, and a gem would normally accept a range of versions of such a thing. RDoculous accepts one.
+A gem that builds on RDoc would normally accept a range of its versions. RDoculous comes with one, and works with no other.
 
 The reason is how closely the two work. To render your Markdown as GitHub does, to follow a link from a guide to a source file, or to leave out a file that can't be parsed and carry on, RDoculous replaces some of RDoc's methods with its own. RDoc never promised to keep those methods as they are. A release of RDoc that changes one could break your site in a way that nobody notices until a reader does.
 
@@ -39,7 +41,7 @@ With one exact version, that can't happen to you. When RDoculous moves to a late
 
 ## What it means for you
 
-**You choose a version of RDoculous, not of RDoc.** The RDoc comes along. As long as you stay on one RDoculous, the same files give the same pages.
+**You choose a version of RDoculous, not of RDoc.** The RDoc comes along, and `bundle update rdoc` doesn't change your site. As long as you stay on one RDoculous, the same files give the same pages.
 
 **An update can change every page at once,** in every version of your docs. That's the point, since it's how improvements reach old releases, and it's also a reason to [look at your site before you publish](../how-to/check-your-docs.md#look-at-the-site-on-your-computer) with a new RDoculous.
 

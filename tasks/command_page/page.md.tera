@@ -97,3 +97,5 @@ A build of [several gems](settings.md#gems) works on some of them at once, and k
 {%- endfor %}
 
 RDoculous never exits with 126 or 127. A shell, such as bash, exits with 127 when it can't find `{{ spec.bin }}`, and with 126 when it can't start it. So in a script, either one means that RDoculous never ran, and not that a build failed.
+
+When you installed [the gem](../how-to/install-rdoculous.md#with-gem-install), RubyGems or Bundler can also stop before it starts RDoculous, with another status, such as 1 when the `Gemfile` doesn't have RDoculous. On a Linux with [an older glibc than RDoculous needs](../how-to/install-rdoculous.md#systems-that-rdoculous-runs-on), the gem's command exits with 70 or 1. [The messages](../how-to/install-rdoculous.md#if-the-installation-fails) tell these from a failed build.

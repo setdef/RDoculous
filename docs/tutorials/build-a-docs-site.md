@@ -7,7 +7,35 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 In this lesson we make a small Ruby project, build its docs site, and release a version of it. At the end, the site has two versions of the docs, and we switch between them.
 
-You need [RDoculous](../how-to/install-rdoculous.md), a text editor, a terminal, and Git, set up with your name and email address. In PowerShell, every command works as written.
+You need Ruby, a text editor, a terminal, and Git, set up with your name and email address. In PowerShell, every command works as written.
+
+## Install RDoculous
+
+RDoculous is a gem, so we install it as we would any other:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+gem install rdoculous
+```
+<!-- SPDX-SnippetEnd -->
+
+It's about 50 MB, so the download can take a moment. Then we check that it's there:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+rdoculous --version
+```
+<!-- SPDX-SnippetEnd -->
+
+We see `rdoculous` and a version number. If either command fails, look for its message [in the installation guide](../how-to/install-rdoculous.md#if-the-installation-fails).
 
 ## Make a project
 

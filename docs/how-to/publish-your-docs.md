@@ -61,6 +61,8 @@ If GitHub refuses to deploy a tag, the `github-pages` environment allows only yo
 
 The part after `@` is the release of RDoculous that builds your site, so [a new RDoculous reaches your site only when you change it](../explanation/which-rdoc.md#what-it-means-for-you). Give a release: a tag such as `v0.17.3`, or the commit of one. With a branch such as `trunk`, the workflow stops.
 
+The workflow doesn't read your `Gemfile` or `mise.toml`. If RDoculous is in one of them, give the same version in both places, and change them together. Then the site that you publish looks like the one that you checked.
+
 A commit can't be moved, and a tag can. To pin the commit, get its ID from the line that ends with `^{}`, or from the only line:
 
 <!--

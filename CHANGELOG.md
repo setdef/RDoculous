@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- RDoculous is on [RubyGems.org](https://rubygems.org/gems/rdoculous). `gem install rdoculous` installs it on every system that it has an app for, and a project can have it in its `Gemfile`. The gem is the same app as in the archives, with its Ruby and its RDoc inside, and it doesn't add another gem to your bundle. [How to install RDoculous](docs/how-to/install-rdoculous.md) has the versions of RubyGems and Ruby that it takes.
+
 ## [0.17.3] - 2026-12-31
 
 ### Fixed
