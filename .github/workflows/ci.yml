@@ -449,31 +449,34 @@ jobs:
       artifact: release
       environment: rubygems
 
-  # Starts docs-site.yml at the tag of the release that this run published.
-  # Cutter tags and publishes with the run's token, and GitHub starts no
-  # workflow for a tag or a release made with it, so a workflow that ran on
-  # either would never run. The site is no job of this workflow, because a run
-  # that fails holds back the next release, and no commit is at fault for a site
-  # that GitHub didn't deploy (docs/contributors/releasing.md).
+  # Starts docs-site.yml after every release, at the tag of the newest one, so that
+  # the newest RDoculous builds the site also when a release/ branch has published
+  # a patch of an older version. Cutter tags and publishes with the run's token,
+  # and GitHub starts no workflow for a tag or a release made with it, so a
+  # workflow that ran on either would never run. The site is no job of this
+  # workflow, because a run that fails holds back the next release, and no commit
+  # is at fault for a site that GitHub didn't deploy
+  # (docs/contributors/releasing.md).
   #
-  # A release from a release/X.Y branch doesn't start it, since it is older than
-  # trunk's newest, and would replace the site with one built by an older
-  # RDoculous. This job can start workflows, and checks nothing out.
+  # GitHub's latest release is the newest, since Cutter marks the highest version.
+  # This job can start workflows, and checks nothing out.
   docs:
     name: Start the docs site
     needs: release
-    if: ${{ !startsWith(github.ref, 'refs/heads/release/') && needs.release.outputs.published == 'true' }}
+    if: ${{ needs.release.outputs.published == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
+      contents: read
       actions: write
     steps:
-      - name: Start docs-site.yml at the release's tag
+      - name: Start docs-site.yml at the newest release's tag
         timeout-minutes: 2
         env:
-          TAG: ${{ needs.release.outputs.tag }}
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "Starting docs-site.yml of ${GH_REPO} at ${TAG}" >&2
-          gh workflow run docs-site.yml --ref "${TAG}"
+          echo "Asking GitHub for the newest release of ${GH_REPO}" >&2
+          tag=$(gh api "repos/${GH_REPO}/releases/latest" --jq .tag_name)
+          echo "Starting docs-site.yml of ${GH_REPO} at ${tag}" >&2
+          gh workflow run docs-site.yml --ref "${tag}"

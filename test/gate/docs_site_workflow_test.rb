@@ -17,8 +17,14 @@ class DocsSiteWorkflowTest < Minitest::Test
   START = YAML.safe_load_file(File.join(WORKFLOWS, "ci.yml")).dig("jobs", "docs")
   STEP = START["steps"].fetch(0)
 
-  # It writes down how it was called.
-  GH = %(#!/bin/sh\nprintf '%s\\n' "$*" >"$CALL"\nexit "$STATUS"\n)
+  # It answers with the tag of the newest release, and writes down how it was
+  # called to start a workflow.
+  GH = <<~SH
+    #!/bin/sh
+    [ "$*" = "api repos/setdef/RDoculous/releases/latest --jq .tag_name" ] && { echo v1.1.0; exit "$FOUND"; }
+    printf '%s\\n' "$*" >"$CALL"
+    exit "$STARTED"
+  SH
 
   def setup
     @folder = Dir.mktmpdir("rdoculous-docs-site-workflow-test-")
@@ -28,25 +34,28 @@ class DocsSiteWorkflowTest < Minitest::Test
 
   def teardown = FileUtils.rm_rf(@folder)
 
-  def test_ci_starts_the_site_at_the_tag_of_the_release
-    output, status = start(0)
+  # A patch of an older version is out then too, and its RDoculous is older.
+  def test_the_newest_release_builds_the_site_whichever_is_out
+    output, status = start
 
     assert_predicate status, :success?, output
-    assert_equal "workflow run docs-site.yml --ref v0.4.0\n", File.read(File.join(@folder, "call"))
-    assert_equal "${{ needs.release.outputs.tag }}", STEP.dig("env", "TAG")
+    assert_equal "workflow run docs-site.yml --ref v1.1.0\n", File.read(call_file)
   end
 
-  def test_the_job_fails_when_github_doesn_t_start_the_site = refute_predicate start(1).last, :success?
+  def test_the_job_fails_when_github_doesn_t_start_the_site = refute_predicate start(started: 1).last, :success?
 
-  def test_says_on_standard_error_what_it_asks_github_before_it_asks = assert_includes start(0).first, "Starting docs-site.yml of setdef/RDoculous at v0.4.0"
+  def test_starts_nothing_when_github_doesn_t_say_which_release_is_the_newest
+    refute_predicate start(found: 1).last, :success?
+    refute_path_exists call_file
+  end
 
-  # The run for the tag v1.0.0 releases 1.0.0. A release/ branch's releases are
-  # older than trunk's.
-  def test_a_release_from_trunk_or_of_1_0_0_starts_the_site = assert_equal "${{ !startsWith(github.ref, 'refs/heads/release/') && needs.release.outputs.published == 'true' }}", START["if"]
+  def test_says_on_standard_error_what_it_asks_github_before_it_asks = assert_match(%r{Asking GitHub for the newest release of setdef/RDoculous\n.*Starting docs-site.yml of setdef/RDoculous at v1.1.0}m, start.first)
+
+  def test_every_release_starts_the_site = assert_equal "${{ needs.release.outputs.published == 'true' }}", START["if"]
 
   # The job can start workflows, so it runs none of the repository's code.
   def test_the_job_that_starts_the_site_checks_nothing_out
-    assert_equal({ "actions" => "write" }, START["permissions"])
+    assert_equal({ "contents" => "read", "actions" => "write" }, START["permissions"])
     assert_equal [STEP], START["steps"]
     refute_includes STEP, "uses"
   end
@@ -58,9 +67,11 @@ class DocsSiteWorkflowTest < Minitest::Test
     assert_equal "./.github/workflows/github-pages.yml", SITE.dig("jobs", "docs", "uses")
   end
 
+  private def call_file = File.join(@folder, "call")
+
   # GitHub Actions runs bash with these flags.
-  private def start(status)
-    environment = { "TAG" => "v0.4.0", "GH_REPO" => "setdef/RDoculous", "CALL" => File.join(@folder, "call"), "STATUS" => status.to_s, "PATH" => "#{@folder}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}" }
+  private def start(found: 0, started: 0)
+    environment = { "GH_REPO" => "setdef/RDoculous", "CALL" => call_file, "FOUND" => found.to_s, "STARTED" => started.to_s, "PATH" => "#{@folder}#{File::PATH_SEPARATOR}#{ENV.fetch('PATH')}" }
     Open3.capture2e(environment, "bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", STEP.fetch("run"))
   end
 end

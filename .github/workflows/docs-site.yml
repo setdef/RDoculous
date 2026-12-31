@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # RDoculous's docs site, built by the release at whose tag this workflow runs.
-# CI (ci.yml) starts it after each release from trunk. A person starts it to
-# publish the site again: gh workflow run docs-site.yml --ref vX.Y.Z.
+# CI (ci.yml) starts it after each release, at the newest one's tag. A person
+# starts it there to publish the site again:
+# gh workflow run docs-site.yml --ref vX.Y.Z.
 # docs/contributors/releasing.md says how the site's settings and the release
 # fit, and what fails here.
 

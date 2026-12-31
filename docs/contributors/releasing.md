@@ -80,9 +80,8 @@ When GitHub fails a request, Prepare passes without making a version, and the ne
 
 ### A patch of an older version
 
-Fix the bug on trunk. From 1.0.0 on, Cutter brings the fix to the older versions that still get fixes, on branches such as `release/1.0`, as [its guide](https://github.com/setdef/Cutter/blob/v3.2.0/docs/how-to/patch-release.md) says. Two things are particular to RDoculous:
+Fix the bug on trunk. From 1.0.0 on, Cutter brings the fix to the older versions that still get fixes, on branches such as `release/1.0`, as [its guide](https://github.com/setdef/Cutter/blob/v3.2.0/docs/how-to/patch-release.md) says. One thing is particular to RDoculous:
 
-- **The docs site doesn't move.** The version just published builds the site, and an older one would replace it. So the patch's docs reach the site with trunk's next release.
 - **After a yank, put the fix in your first push to the branch.** When the newest tag has no release on GitHub, Cutter counts its entries as unreleased, so a push without the fix would release the next patch without it.
 
 ### Stopping a release
@@ -146,7 +145,7 @@ A fix to this workflow reaches a project only when its maintainers move their pi
 
 ## RDoculous's docs site
 
-RDoculous's site, at <https://setdef.github.io/RDoculous/>, is built after each release that isn't a patch of an older version, by the release just published, as every project's is. CI's last job starts `docs-site.yml` at the release's tag, and that workflow calls `github-pages.yml` by its path. The caller's commit is then the tag's, which is how `github-pages.yml` finds the release.
+Every release publishes RDoculous's site, at <https://setdef.github.io/RDoculous/>, a patch of an older version too. The newest RDoculous builds it each time. CI's last job starts `docs-site.yml` at the newest release's tag, and that workflow calls `github-pages.yml` by its path. The caller's commit is then the tag's, which is how `github-pages.yml` finds the release.
 
 The site isn't a job of CI, for two reasons:
 
