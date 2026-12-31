@@ -59,7 +59,7 @@ To ship another platform, make `bin/setup` and the gate pass on a runner of it. 
 
 - **The macOS app is built [on Linux](building-the-app.md#the-macos-app-is-built-on-linux).** A release would otherwise wait for a macOS runner, and GitHub often has none free.
 - **Collect the apps fails when an app or a gem is missing.** Cutter's example only merges the files. People on a system whose gem is missing would get the gem without an app, and nobody can add a file to a release that is out. When the job fails, run the job that builds the missing file again.
-- **The Release job names no environment on a `bisect/` branch.** The environment is open to trunk, `release/` branches, and version tags alone, so GitHub would refuse to start the job on a branch of the build cop's.
+- **The Release job goes without the App's environment on a `bisect/` branch.** The environment is open to trunk, `release/` branches, and version tags alone, so GitHub would refuse to start the job on a branch of the build cop's.
 - **The names of the GitHub App's variable, secret, and environment** are `RELEASE_APP_ID`, `RELEASE_APP_PRIVATE_KEY`, and `release`, as in setdef's other projects.
 
 ### The version in the guides
