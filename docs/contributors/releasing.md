@@ -76,8 +76,6 @@ Once a release is on GitHub, CI's **RubyGems.org** job has Cutter push its gems.
 
 GitHub doesn't start a workflow for a push made with a run's token, so Cutter starts CI and Gate itself: after a revert, on a release branch that it brings a fix to, and on trunk when a change waited for a release.
 
-In the last case, CI's run of the push that brought the change is often waiting too. So a run that Cutter starts is in the concurrency group of the pushes, where it replaces the waiting run. In a separate group, which Cutter's reference asks for so that no push replaces the run, both would test the same commit. Here a push may replace Cutter's run, because the push's run tests everything that Cutter's would have, and releases it.
-
 When GitHub fails a request, Prepare passes without making a version, and the next run makes it. To release before the next push, start CI: `gh workflow run ci.yml --ref trunk`. The Release job fails instead, and the build cop runs it again for a day. When a later run can't put it right, Cutter files an issue that says what to do.
 
 ### A patch of an older version

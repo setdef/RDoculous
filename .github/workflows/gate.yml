@@ -22,14 +22,6 @@ on:
 permissions:
   contents: read
 
-# Each push has a group named for its commit, so no push waits behind
-# another's run or replaces it. A run started by workflow_dispatch and a
-# rerun of a run's failed jobs each have a separate group too, so that
-# a second run of one commit doesn't wait behind the first.
-concurrency:
-  group: gate-${{ github.sha }}${{ (github.event_name == 'workflow_dispatch' || github.run_attempt != '1') && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
-  cancel-in-progress: false
-
 defaults:
   run:
     shell: bash
