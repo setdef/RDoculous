@@ -21,13 +21,15 @@ module RDoculous
         new(name: element.tag_name, attributes: element.attributes.transform_values { CGI.unescapeHTML(it) })
       end
 
-      def href = (attributes["href"] if link?)
+      def href = (url("href") if link?)
 
-      def urls = [href, *attributes.values_at(*URL_ATTRIBUTES), *srcset].compact
+      def urls = [href, *URL_ATTRIBUTES.map { url(it) }, *srcset].compact
 
-      def shown = [attributes["src"], *srcset].compact
+      def shown = [url("src"), *srcset].compact
 
       def anchors = [attributes["id"], (attributes["name"] if link?)].compact
+
+      private def url(attribute) = attributes[attribute]&.then { SingleUrl.new(text: it).url }
 
       private def srcset = Srcset.new(text: attributes.fetch("srcset", "")).urls
 

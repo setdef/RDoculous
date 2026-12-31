@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Every image of a `srcset` shows when its commas have no space after them, as in `<source srcset="menu.png 1x,menu-large.png 2x">`. Before, the file of the second image wasn't on the site.
+- A link or an image in raw HTML can have spaces or line breaks around its address, as in `<img src="menu.png ">`. Before, such an image didn't show, and the build stopped at such a link.
 
 ## [0.17.4] - 2026-12-31
 

@@ -8,7 +8,10 @@
 module RDoculous
   module HtmlPage
     class SingleUrl < Data.define(:text)
-      def map_urls = yield(text)
+      # A browser ignores a line break or a tab in a URL, and spaces around it.
+      def url = text.delete("\t\r\n").strip
+
+      def map_urls = yield(url)
     end
   end
 end

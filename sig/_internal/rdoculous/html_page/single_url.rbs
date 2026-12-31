@@ -6,7 +6,7 @@ module RDoculous
     # The value of an attribute that is one URL. It satisfies
     # GitHubMarkdown::UrlAttributes::_Value, as a Srcset does.
     class SingleUrl < Data
-      # The URL.
+      # The value as written, with its character references read.
       attr_reader text: String
 
       # The value +text+.
@@ -14,7 +14,11 @@ module RDoculous
 
       def initialize: (text: String) -> void
 
-      # What the block returns for the URL.
+      # The URL as a browser reads it, without line breaks, tabs, and the spaces
+      # around it.
+      def url: () -> String
+
+      # What the block returns for #url.
       def map_urls: () { (String url) -> String } -> String
     end
   end

@@ -21,6 +21,8 @@ class LedUrlsTest < Minitest::Test
     assert_equal %w[x?a=1&b=2], given
   end
 
+  def test_gives_the_block_a_url_without_the_spaces_and_line_breaks_that_a_browser_ignores = assert_equal %(<a href="up:a b.html"><img src="up:logo.png"></a>), led(%(<a href=" a b.html\n"><img src="\n  logo.png "></a>))
+
   def test_gives_the_block_the_name_of_the_attribute = assert_equal %(<a href="href:a"><img src="src:b.png"></a>), RDoculous::HtmlPage::LedUrls.in(%(<a href="a"><img src="b.png"></a>)) { |url, attribute| "#{attribute}:#{url}" }
 
   def test_leaves_a_url_as_written_when_the_block_returns_it = assert_equal %(<a href='x?a=1&b=2'>x</a>), RDoculous::HtmlPage::LedUrls.in(%(<a href='x?a=1&b=2'>x</a>)) { it }.tr('"', "'")

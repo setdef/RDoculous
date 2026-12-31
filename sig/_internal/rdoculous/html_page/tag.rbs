@@ -49,6 +49,8 @@ module RDoculous
 
       private
 
+      def url: (String attribute) -> String?
+
       def srcset: () -> Array[String]
 
       def link?: () -> bool
