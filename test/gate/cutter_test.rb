@@ -29,8 +29,4 @@ class CutterTest < Minitest::Test
     assert_equal "ci.yml", BUILD_COP.dig("with", "workflow")
     assert_equal "gate.yml", SETTINGS.fetch("per-push-workflow")
   end
-
-  # Below 1.0.0, Cutter brings a fix to an older version only where the settings
-  # say so.
-  def test_security_fixes_alone_reach_the_minor_version_before = assert_equal({ "before-1.0" => true, "fixed" => [] }, SETTINGS.fetch("backports"))
 end

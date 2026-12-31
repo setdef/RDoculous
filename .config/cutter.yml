@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/v3.2.0/schema/cutter.schema.json
+
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -8,13 +10,6 @@
 # A red run of Gate shows the commit that broke trunk, where a red run of CI
 # can cover several.
 per-push-workflow: gate.yml
-
-# Below 1.0.0, Cutter brings fixes to an older version only with before-1.0.
-# Security fixes then go to the newest minor version below trunk's, by Cutter's
-# default. With no rule for the others, a person brings those over.
-backports:
-  before-1.0: true
-  fixed: []
 
 # Cutter writes each version into these in the commit that it releases, so
 # that `rdoculous --version`, in the apps and on the branch it releases from,

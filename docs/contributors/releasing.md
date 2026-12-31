@@ -80,17 +80,10 @@ When GitHub fails a request, Prepare passes without making a version, and the ne
 
 ### A patch of an older version
 
-To fix a version that trunk has moved past, such as 0.11 once trunk has released 0.12.0, fix the bug on trunk first. Cutter releases patches of that version from a branch named `release/0.11`, and Cutter's `docs/how-to/patch-release.md` has the steps.
+Fix the bug on trunk. From 1.0.0 on, Cutter brings the fix to the older versions that still get fixes, on branches such as `release/1.0`, as [its guide](https://github.com/setdef/Cutter/blob/v3.2.0/docs/how-to/patch-release.md) says. Two things are particular to RDoculous:
 
-Cutter brings each security fix that it releases from trunk to the newest minor version below trunk's by itself: it cherry-picks the fix onto that version's branch, cuts the branch from the version's newest tag when it isn't there, and releases the next patch, such as `v0.11.2`, once the branch's CI passes. Below 1.0.0, that takes `before-1.0: true` under `backports` in `.config/cutter.yml`. A security fix here is a commit that adds entries under `### Security`, and none under `### Added`, `### Changed`, `### Deprecated`, or `### Removed`, or marked `**Breaking:**`, so keep a security fix in such a commit.
-
-Any other fix is yours to bring over, since `fixed` is an empty list under `backports`. So is a security fix that Cutter skips because its cherry-pick conflicts, or that the build cop reverts because the branch's CI fails with it. Cherry-pick it onto the branch with `git cherry-pick -x`. Cutter releases it in [the branch's run of CI](#the-run-of-a-release), and then copies the patch's section to trunk's changelog. While the branch is red, Cutter doesn't bring fixes to it, and files an issue.
-
-- **Cut a branch only once trunk has released a later minor version.** Before that, an addition or a fix on trunk calls for the same patch as one on the branch. Once the branch releases that patch, trunk can't release until its changelog calls for the next minor version.
-- **A release branch releases patches alone.** It releases nothing while its changelog has a new entry that calls for the next minor version, one marked `**Breaking:**` or listed under `### Removed`.
-- **A branch starts with the workflows and the `.config/cutter.yml` of the tag it is cut from,** whoever cuts it, and its runs use the Cutter that is pinned there. This page describes Cutter 3. When the tag's pins are older, cherry-pick the commits that moved trunk's onto the branch, with `git cherry-pick -x`. Cutter's jobs, its pins, its settings, and the tests of them in `test/gate/` have to move together. Keep the branch's lines under `version-files`, which describe the branch's guides, and its pins of mise and of the images in the `app` job, which go with its `mise.toml`.
-- **After a yank, put the fix in your first push to the branch.** When the newest tag has no release on GitHub, Cutter counts its entries as unreleased, so a push of the pins alone would release the next patch without the fix.
-- **The docs site and GitHub's latest release don't move.** A release from a `release/` branch doesn't publish the site, so the patch's docs reach it with trunk's next release. The latest release stays the highest version.
+- **The docs site doesn't move.** The version just published builds the site, and an older one would replace it. So the patch's docs reach the site with trunk's next release.
+- **After a yank, put the fix in your first push to the branch.** When the newest tag has no release on GitHub, Cutter counts its entries as unreleased, so a push without the fix would release the next patch without it.
 
 ### Stopping a release
 
